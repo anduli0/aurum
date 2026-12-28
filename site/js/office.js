@@ -1,0 +1,489 @@
+import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal } from './util.js';
+import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
+import { drawChar, drawEmote, portrait } from './chars.js';
+
+const ORDER = ['PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A2', 'A1'];
+const CORR_MID = 300;
+
+// ---------- 정적 배경 ----------
+const FLOOR_FILL = {
+  team: ['#b78d5f', '#a87f53'], office: ['#7a5236', '#6e4a30'], meeting: ['#36424f', '#323d49'], board: ['#2b2f36', '#272b31'],
+  pantry: ['#e7e0d2', '#cfc6b5'], lounge: ['#6e4f44', '#654840'], server: ['#23272d', '#1f2328'], library: ['#9b7550', '#8f6b48'],
+  reception: ['#e9e3d8', '#dcd4c6'], video: ['#24282f', '#20242a'],
+};
+function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
+
+function paintBackground(fl, hour, books) {
+  const cv = document.createElement('canvas'), dpr = 2;
+  cv.width = fl.w * dpr; cv.height = fl.h * dpr;
+  const c = cv.getContext('2d'); c.scale(dpr, dpr);
+  const night = hour < 6 || hour >= 19;
+  c.fillStyle = '#2a241d'; c.fillRect(0, 0, fl.w, fl.h);
+  // 바깥 창 (위쪽 외벽)
+  c.fillStyle = '#e9e1d2'; c.fillRect(0, 0, fl.w, 20);
+  const skyc = night ? '#1d2840' : hour < 8 ? '#e7b48e' : hour < 17 ? '#a9cbe2' : '#e59a6e';
+  for (let x = 96; x < fl.w - 20; x += 46) { c.fillStyle = skyc; c.fillRect(x, 4, 38, 11); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x + 4, 6, 10, 2); }
+  // 복도: 대리석과 금색 러너
+  const [cy, ch] = fl.corridor;
+  c.fillStyle = '#ddd5c6'; c.fillRect(80, cy, fl.w - 80, ch);
+  c.strokeStyle = 'rgba(120,105,85,.18)'; c.lineWidth = 1;
+  for (let x = 80; x < fl.w; x += 40) { c.beginPath(); c.moveTo(x, cy); c.lineTo(x, cy + ch); c.stroke(); }
+  c.fillStyle = '#7a2a2f'; c.fillRect(80, cy + ch / 2 - 9, fl.w - 80, 18);
+  c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(80.5, cy + ch / 2 - 8.5, fl.w - 81, 17);
+  // 엘리베이터
+  c.fillStyle = '#3a3128'; c.fillRect(0, cy - 30, 80, ch + 60);
+  c.fillStyle = '#b8954d'; rr(c, 14, cy - 8, 24, ch + 16, 2); c.fill(); rr(c, 40, cy - 8, 24, ch + 16, 2); c.fill();
+  c.fillStyle = '#8e6f33'; c.fillRect(38, cy - 8, 2, ch + 16);
+  c.fillStyle = '#17140f'; rr(c, 20, cy - 24, 40, 12, 2); c.fill();
+  c.fillStyle = '#ffb35c'; c.font = '500 9px Jost'; c.textAlign = 'center'; c.fillText(fl.id, 40, cy - 15);
+  for (const r of fl.rooms) paintRoom(c, r, fl, books);
+  return cv;
+}
+
+function plank(c, x, y, w, hh, [a, b], vertical) {
+  c.fillStyle = a; c.fillRect(x, y, w, hh);
+  c.fillStyle = b;
+  for (let i = 0, yy = y; yy < y + hh; yy += 14, i++) { c.fillRect(x, yy, w, 1); for (let xx = x + (i % 2) * 30; xx < x + w; xx += 60) c.fillRect(xx, yy, 1, 14); }
+}
+
+function paintRoom(c, r, fl, books) {
+  const [x, y, w, hh] = r.rect, pal = FLOOR_FILL[r.type] || FLOOR_FILL.team;
+  if (r.type === 'pantry' || r.type === 'reception') {
+    for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < hh; j++) { c.fillStyle = (i + j) % 2 ? pal[0] : pal[1]; c.fillRect(x + i * 20, y + j * 20, Math.min(20, w - i * 20), Math.min(20, hh - j * 20)); }
+  } else if (r.type === 'meeting' || r.type === 'lounge') {
+    c.fillStyle = pal[0]; c.fillRect(x, y, w, hh);
+    c.fillStyle = pal[1]; for (let i = 0; i < w; i += 12) for (let j = 0; j < hh; j += 12) if ((i + j) % 24 === 0) c.fillRect(x + i + 5, y + j + 5, 2, 2);
+  } else plank(c, x, y, w, hh, pal);
+  // 벽
+  c.strokeStyle = '#efe8da'; c.lineWidth = 6; c.strokeRect(x, y, w, hh);
+  c.strokeStyle = '#b9ad97'; c.lineWidth = 1; c.strokeRect(x - 3, y - 3, w + 6, hh + 6);
+  // 문
+  const [dx, dy] = r.door, top = r.row === 'top';
+  c.fillStyle = pal[0]; c.fillRect(dx - 18, dy - 5, 36, 10);
+  c.fillStyle = '#8b2c32'; c.fillRect(dx - 14, dy + (top ? 4 : -10), 28, 6);
+  // 명판
+  c.font = '600 9.5px "Noto Serif KR"'; c.textAlign = 'center';
+  const tw = c.measureText(r.name).width + 14;
+  c.fillStyle = '#17140f'; rr(c, dx - tw / 2, top ? dy + 10 : dy - 24, tw, 14, 2); c.fill();
+  c.strokeStyle = '#c9a24b'; c.lineWidth = 0.7; c.stroke();
+  c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, top ? dy + 20.5 : dy - 13.5);
+  const cx = x + w / 2, cyy = y + hh / 2;
+  // 화분
+  const plant = (px, py) => { c.fillStyle = '#8a5a3a'; rr(c, px - 6, py - 4, 12, 10, 2); c.fill(); c.fillStyle = '#3e6b4a'; c.beginPath(); c.arc(px, py - 10, 9, 0, 7); c.fill(); c.fillStyle = '#5d8f63'; c.beginPath(); c.arc(px - 3, py - 13, 4.5, 0, 7); c.fill(); };
+  switch (r.type) {
+    case 'office': {
+      c.fillStyle = '#244a3c'; rr(c, cx - 70, cyy - 40, 140, 96, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(cx - 64, cyy - 34, 128, 84);
+      c.fillStyle = '#4b3424'; c.fillRect(x + 12, y + 8, w - 24, 14); // 책장
+      for (let i = x + 16; i < x + w - 16; i += 6) { c.fillStyle = ['#7a2a2f', '#244a3c', '#c9a24b', '#2c3a55', '#d8cdb5'][hash(r.id + i) % 5]; c.fillRect(i, y + 10, 4, 10); }
+      plant(x + 18, y + hh - 14); plant(x + w - 18, y + hh - 14);
+      break;
+    }
+    case 'meeting': case 'board': {
+      const sp = r.spots; if (!sp) break;
+      const [tx, ty, tw2, th] = sp.table;
+      c.fillStyle = 'rgba(0,0,0,.25)'; rr(c, tx + 3, ty + 5, tw2, th, 18); c.fill();
+      c.fillStyle = '#5a3c27'; rr(c, tx, ty, tw2, th, 18); c.fill(); c.fillStyle = '#6e4a30'; rr(c, tx + 4, ty + 3, tw2 - 8, th - 10, 14); c.fill();
+      c.strokeStyle = '#c9a24b'; c.lineWidth = 0.6; rr(c, tx + 4, ty + 3, tw2 - 8, th - 10, 14); c.stroke();
+      const [sx, sy, sw, sh] = sp.screen; c.fillStyle = '#111'; c.fillRect(sx, sy, sw, sh);
+      plant(x + w - 16, y + 24);
+      break;
+    }
+    case 'pantry': {
+      c.fillStyle = '#5a4636'; c.fillRect(x + 10, y + 10, w - 20, 22); c.fillStyle = '#efe8da'; c.fillRect(x + 10, y + 10, w - 20, 4);
+      c.fillStyle = '#2b2b2b'; rr(c, x + 24, y + 2, 20, 24, 3); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(x + 30, y + 16, 8, 2); // 커피 머신
+      c.fillStyle = '#d6d6d6'; rr(c, x + w - 40, y + 2, 24, 30, 2); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cyy + 30, 16, 0, 7); c.fill(); c.strokeStyle = '#c9a24b'; c.stroke();
+      plant(x + 18, y + hh - 12);
+      break;
+    }
+    case 'lounge': {
+      for (const [sx, sy] of [[x + 30, y + 40], [x + w / 2 - 40, y + 40], [x + w - 110, y + 40]]) {
+        c.fillStyle = '#7a2a2f'; rr(c, sx, sy, 80, 26, 8); c.fill(); c.fillStyle = '#93373d'; rr(c, sx + 4, sy + 4, 72, 12, 5); c.fill();
+      }
+      c.fillStyle = '#c9a24b'; c.beginPath(); c.ellipse(cx, cyy + 30, 40, 14, 0, 0, 7); c.fill(); c.fillStyle = '#efe8da'; c.beginPath(); c.ellipse(cx, cyy + 28, 36, 11, 0, 0, 7); c.fill();
+      plant(x + 16, y + hh - 12); plant(x + w - 16, y + hh - 12);
+      break;
+    }
+    case 'server': {
+      for (let i = 0; i < Math.floor((w - 40) / 46); i++) for (let j = 0; j < 2; j++) {
+        const rx = x + 24 + i * 46, ry = y + 34 + j * 100;
+        c.fillStyle = '#14181e'; rr(c, rx, ry, 34, 70, 2); c.fill(); c.strokeStyle = '#3a4250'; c.stroke();
+        for (let k = 0; k < 7; k++) { c.fillStyle = '#262c35'; c.fillRect(rx + 4, ry + 6 + k * 9, 26, 6); }
+      }
+      break;
+    }
+    case 'library': {
+      for (let s = 0; s < 3; s++) {
+        const sy = y + 20 + s * 52; c.fillStyle = '#4b3424'; c.fillRect(x + 20, sy, w - 40, 36);
+        for (let i = x + 24; i < x + w - 24; i += 7) { c.fillStyle = ['#7a2a2f', '#244a3c', '#2c3a55', '#d8cdb5', '#5a4636'][hash(i + 's' + s) % 5]; c.fillRect(i, sy + 6 + hash(i + 'h' + s) % 6, 5, 30 - hash(i + 'h' + s) % 6); }
+      }
+      c.fillStyle = '#5a3c27'; rr(c, cx - 60, y + hh - 60, 120, 30, 4); c.fill();
+      break;
+    }
+    case 'reception': {
+      c.fillStyle = '#17140f'; rr(c, cx - 80, cyy - 10, 160, 34, 16); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#e2c27a'; c.font = '500 10px Jost'; c.fillText('A U R U M', cx, cyy + 11);
+      c.fillStyle = '#f3c3c8'; c.beginPath(); c.arc(cx + 60, cyy - 18, 7, 0, 7); c.fill();
+      plant(x + 18, y + 30); plant(x + w - 18, y + 30);
+      break;
+    }
+    case 'video': {
+      c.fillStyle = '#0e1014'; c.fillRect(x + 14, y + 8, w - 28, 18);
+      break;
+    }
+    case 'team': {
+      if (r.id === 'labs') { c.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 1; i < 9; i++) c.fillRect(x + i * w / 9, y + 30, 2, hh - 60); }
+      plant(x + 16, y + 28); plant(x + w - 16, y + hh - 14);
+      break;
+    }
+  }
+  // 책상과 의자 (자리 뒤쪽 의자, 앞쪽 책상은 캐릭터 위에 그린다)
+  for (const s of r.seats) if (!s.screen) { c.fillStyle = '#2a211b'; rr(c, s.x - 9, s.y - 26, 18, 18, 6); c.fill(); }
+  if (r.wait) for (const [wx, wy] of r.wait) { c.fillStyle = '#7a2a2f'; rr(c, wx - 8, wy - 9, 16, 12, 4); c.fill(); }
+  if (r.spots?.chairs) for (const [chx, chy] of r.spots.chairs) { c.fillStyle = '#20262d'; c.beginPath(); c.arc(chx, chy - 4, 7, 0, 7); c.fill(); }
+}
+
+function drawDesk(c, s, on, t, big) {
+  const w = big ? 76 : 40, x = s.x - w / 2, y = s.y - 8;
+  c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x + 2, y + 18, w, 4);
+  c.fillStyle = big ? '#3e2a1c' : '#6b4a32'; rr(c, x, y, w, 14, 2); c.fill();
+  c.fillStyle = big ? '#2e1f15' : '#553a27'; c.fillRect(x, y + 12, w, 8);
+  c.fillStyle = big ? '#c9a24b' : 'rgba(255,255,255,.08)'; c.fillRect(x, y, w, big ? 1.2 : 1);
+  // 모니터 (뒷면): 켜져 있으면 테두리가 빛난다
+  const mx = s.x + (big ? 18 : 10), my = y - 10;
+  if (on) { c.fillStyle = 'rgba(140,200,255,.35)'; rr(c, mx - 2, my - 2, 18, 14, 3); c.fill(); }
+  c.fillStyle = '#1a1c20'; rr(c, mx, my, 14, 10, 1.5); c.fill(); c.fillRect(mx + 6, my + 10, 2, 3);
+  if (on) { c.fillStyle = '#9fd0ff'; c.fillRect(mx + 1, my + 9, 12, 1); }
+  if (big) { c.fillStyle = '#efe8da'; c.fillRect(s.x - 28, y + 2, 14, 9); c.fillStyle = '#c9a24b'; c.fillRect(s.x - 6, y + 4, 12, 3); }
+  else { c.fillStyle = '#e9e2d3'; c.fillRect(s.x - 14, y + 3, 9, 6); }
+  if (s.pod) { // 종목 명패
+    c.fillStyle = '#17140f'; rr(c, s.x - 16, y + 13, 32, 8, 1); c.fill();
+    c.fillStyle = '#e2c27a'; c.font = '600 6.5px Jost'; c.textAlign = 'center'; c.fillText(s.pod, s.x, y + 19.2);
+  }
+}
+
+function bubble(c, x, y, text, demo) {
+  c.font = '500 9.5px "Noto Serif KR"';
+  const words = [...text], lines = []; let cur = '';
+  for (const ch of words) { if (c.measureText(cur + ch).width > 128) { lines.push(cur); cur = ch; } else cur += ch; }
+  lines.push(cur);
+  const w = Math.max(...lines.map(l => c.measureText(l).width)) + 14, hh = lines.length * 12 + 8;
+  const bx = Math.max(4, Math.min(1116 - w, x - w / 2)), by = y - hh - 8;
+  c.fillStyle = demo ? '#f4f0ff' : '#fffdf8'; c.strokeStyle = demo ? '#8f7fc4' : '#c9a24b'; c.lineWidth = 0.8;
+  rr(c, bx, by, w, hh, 6); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(x - 4, by + hh); c.lineTo(x, by + hh + 6); c.lineTo(x + 4, by + hh); c.fill();
+  c.fillStyle = '#2a201a'; c.textAlign = 'left';
+  lines.forEach((l, i) => c.fillText(l, bx + 7, by + 13 + i * 12));
+}
+
+function label(c, x, y, s, full) {
+  const t = s.title.replace(' 애널리스트', '').replace(' 담당', '');
+  c.font = '600 8.5px "Noto Serif KR"';
+  const w = Math.max(c.measureText(t).width, full ? c.measureText(s.name).width * 0.9 : 0) + 10, hh = full ? 22 : 13;
+  c.fillStyle = 'rgba(15,14,12,.78)'; rr(c, x - w / 2, y - hh, w, hh, 3); c.fill();
+  c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.fillText(t, x, y - hh + 9.5);
+  if (full) { c.font = '400 7.5px Jost'; c.fillStyle = '#d8cdb5'; c.fillText(s.name, x, y - 4); }
+}
+
+// ---------- 경로 ----------
+function roomAt(fl, x, y) { return fl.rooms.find(r => x >= r.rect[0] - 2 && x <= r.rect[0] + r.rect[2] + 2 && y >= r.rect[1] - 2 && y <= r.rect[1] + r.rect[3] + 2); }
+function route(fl, a, b) {
+  const ra = roomAt(fl, a[0], a[1]), rb = roomAt(fl, b[0], b[1]);
+  if (ra && ra === rb) return [b];
+  const pts = [];
+  const inside = r => r.row === 'top' ? r.door[1] - 16 : r.door[1] + 16;
+  if (ra) pts.push([a[0], inside(ra)], [ra.door[0], inside(ra)], [ra.door[0], CORR_MID]); else pts.push([a[0], CORR_MID]);
+  if (rb) pts.push([rb.door[0], CORR_MID], [rb.door[0], inside(rb)], [b[0], inside(rb)]); else pts.push([b[0], CORR_MID]);
+  pts.push(b);
+  return pts;
+}
+
+// ---------- 화면 ----------
+export async function viewFloor(main, fid, q) {
+  let floors, roster, days;
+  try { [floors, roster, days] = await Promise.all([api('org/floors.json'), api('org/roster.json'), api('events/index.json')]); }
+  catch (e) { return loadErr(main, e.message); }
+  const fl = floors.floors.find(f => f.id === fid);
+  if (!fl) { main.innerHTML = `<div class="err">없는 층입니다: ${esc(fid)}</div>`; return; }
+  const W = world(roster, floors), S = await staff();
+  let summary = null; try { summary = await api('summary.json'); } catch { }
+  const idx = ORDER.indexOf(fid);
+  const today = todayKst();
+  const st = { day: days.includes(today) ? today : days[days.length - 1], demo: true, mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
+  main.innerHTML = h`
+    <div class="floor-head">
+      <span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}</div></div>
+      <div class="nav"><a class="btn ghost" href="#/">빌딩으로</a>
+        ${idx > 0 ? `<a class="btn ghost" href="#/floor/${ORDER[idx - 1]}" aria-label="위층">▲ ${ORDER[idx - 1]}</a>` : ''}
+        ${idx < ORDER.length - 1 ? `<a class="btn ghost" href="#/floor/${ORDER[idx + 1]}" aria-label="아래층">▼ ${ORDER[idx + 1]}</a>` : ''}</div>
+    </div>
+    <div class="office-wrap">
+      <div>
+        <div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div>
+        <div class="timebar">
+          <span class="clock num" id="clk">--:--</span>
+          <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
+          <div class="chips" id="spd">${[1, 10, 60].map(s => `<button data-s="${s}" class="${s === 10 ? 'on' : ''}">${s}×</button>`).join('')}</div>
+          <input type="range" min="300" max="1439" step="1" id="rng" aria-label="시각 선택">
+          <select id="jump" aria-label="이벤트로 건너뛰기"></select>
+          <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
+          <label><input type="checkbox" id="demo" checked> 시연 시나리오</label>
+          <label><input type="checkbox" id="lab"> 이름표 모두</label>
+          <span class="replay-badge" id="badge" style="display:flex;gap:6px;margin-left:auto"></span>
+        </div>
+      </div>
+      <aside class="panel info-panel" id="info"></aside>
+    </div>`;
+  const cv = main.querySelector('#cv'), c = cv.getContext('2d'), stage = main.querySelector('#stage');
+  let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
+  const books = 0;
+
+  const fit = () => {
+    const w = stage.clientWidth; scale = Math.max(0.74, Math.min(1.15, w / fl.w));
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = fl.w * scale * dpr; cv.height = fl.h * scale * dpr;
+    cv.style.width = fl.w * scale + 'px'; cv.style.height = fl.h * scale + 'px';
+    c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  };
+  fit(); window.addEventListener('resize', fit);
+
+  async function loadDay() {
+    const f = await api(`events/${st.day}.json`).catch(() => ({ real: [], demo: [] }));
+    evs = [...f.real, ...(st.demo ? f.demo : [])].sort((a, b) => a.t.localeCompare(b.t));
+    TL = timeline(W, evs, st.day);
+    actors = new Map(); lastT = null;
+    const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
+    main.querySelector('#jump').innerHTML = `<option value="">이벤트로 건너뛰기 (${onFloor.length})</option>` +
+      onFloor.map(e => `<option value="${mins(e.t)}">${kstTime(e.t)} ${esc(S.get(e.actor)?.title.slice(0, 12) || '')} · ${esc(e.text.slice(0, 18))}${e.demo ? ' (시연)' : ''}</option>`).join('');
+    main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${st.demo && f.demo.length ? '<span class="tag demo">시연 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
+  }
+  await loadDay();
+
+  const setMode = m => {
+    st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.classList.toggle('ghost', b.dataset.m !== m); });
+    if (m === 'replay') { st.T = 5 * 60 + 50; lastT = null; }
+  };
+  main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  main.querySelectorAll('#spd button').forEach(b => b.onclick = () => { st.speed = +b.dataset.s; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); });
+  const rng = main.querySelector('#rng');
+  rng.oninput = () => { setMode('scrub'); st.T = +rng.value; lastT = null; };
+  main.querySelector('#jump').onchange = e => { if (e.target.value) { setMode('scrub'); st.T = +e.target.value - 1; lastT = null; st.mode = 'replay'; st.speed = 10; } };
+  main.querySelector('#day').onchange = async e => { st.day = e.target.value; await loadDay(); if (st.day !== today) setMode('replay'); };
+  main.querySelector('#demo').onchange = async e => { st.demo = e.target.checked; await loadDay(); };
+  main.querySelector('#lab').onchange = e => st.labels = e.target.checked;
+
+  // 이 층에 나타날 수 있는 직원
+  const candidates = [...W.staff.keys()];
+
+  function update(T, dt) {
+    const jump = lastT == null || Math.abs(T - lastT) > 8;
+    const sp = 70 * Math.min(8, Math.max(1, st.speed / 4));
+    for (const id of candidates) {
+      const s = W.staff.get(id), home = W.seatOf(id); if (!home) continue;
+      const S0 = stateAt(W, TL, id, T); if (!S0) continue;
+      const here = !S0.away && S0.floor === fid && !S0.screen;
+      const homeHere = home.floor === fid;
+      if (!here && !homeHere) { actors.delete(id); continue; }
+      let a = actors.get(id);
+      const elev = [40 + (hash(id) % 20) - 10, CORR_MID + (hash(id + 'e') % 16) - 8];
+      if (!a) {
+        if (!here) continue;
+        a = { id, x: elev[0], y: elev[1], path: [], vis: true, phase: hash(id) % 100 / 10, key: '' };
+        if (jump) { a.x = S0.x; a.y = S0.y; }
+        actors.set(id, a);
+      }
+      const tgt = here ? [S0.x, S0.y] : elev;
+      const key = tgt.map(Math.round).join(',');
+      if (jump) { a.x = tgt[0]; a.y = tgt[1]; a.path = []; a.vis = here; a.key = key; }
+      else if (key !== a.key) { a.key = key; a.path = route(fl, [a.x, a.y], tgt); if (here) a.vis = true; }
+      a.moving = false;
+      if (a.path.length) {
+        const p = a.path[0], dx = p[0] - a.x, dy = p[1] - a.y, d = Math.hypot(dx, dy), step = sp * dt;
+        if (d <= step) { a.x = p[0]; a.y = p[1]; a.path.shift(); }
+        else { a.x += dx / d * step; a.y += dy / d * step; a.moving = true; a.dir = Math.abs(dx) > Math.abs(dy) ? 'side' : dy < 0 ? 'back' : 'front'; a.flip = dx < 0; }
+        a.phase += dt * 6;
+      }
+      if (!here && !a.path.length) a.vis = false;
+      a.state = S0; a.here = here;
+    }
+  }
+
+  function render(T, now) {
+    const hour = Math.floor(T / 60);
+    if (!bg || bgHour !== hour) { bg = paintBackground(fl, hour, books); bgHour = hour; }
+    c.clearRect(0, 0, fl.w, fl.h);
+    c.drawImage(bg, 0, 0, fl.w, fl.h);
+    const t = now / 1000;
+    // 특수 방: 전광판, 서버 LED, 화상 벽, 라이브러리
+    for (const r of fl.rooms) {
+      const [x, y, w] = r.rect;
+      if (r.type === 'board' && summary) {
+        c.fillStyle = '#0b0d10'; c.fillRect(x + 20, y + 6, w - 40, 20);
+        const flash = TL.marks.some(m => m.kind === 'forecast_publish' && T >= m.s && T < m.s + 4);
+        c.save(); c.beginPath(); c.rect(x + 22, y + 7, w - 44, 18); c.clip();
+        c.font = '500 9px Jost'; c.textAlign = 'left';
+        const items = summary.cards.map(k => `${k.ticker} ${k.m12?.p_up ?? '-'}%`), span = items.length * 62, off = (t * 30) % span;
+        items.forEach((s, i) => { c.fillStyle = flash ? '#ffe7a8' : '#f3b75b'; c.fillText(s, x + 24 + i * 62 - off, y + 19); c.fillText(s, x + 24 + i * 62 - off + span, y + 19); });
+        c.restore();
+        c.fillStyle = '#e2c27a'; c.font = '600 7px Jost'; c.fillText('12M P(UP) · QUANT BASELINE', x + 24, y + 33);
+      }
+      if (r.type === 'server') for (let i = 0; i < Math.floor((w - 40) / 46); i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 7; k++) {
+        const on = Math.sin(t * 3 + i * 1.7 + j * 2.3 + k) > 0.2;
+        c.fillStyle = on ? ((i + k) % 5 ? '#5fd39a' : '#e9b85a') : '#2b3a33'; c.fillRect(x + 50 + i * 46, y + 37 + j * 100 + k * 9, 2, 2);
+      }
+      if (r.type === 'library') {
+        const pub = TL.marks.filter(m => m.kind === 'report_publish' && m.s <= T);
+        pub.forEach((m, i) => { c.fillStyle = T - m.s < 10 ? `rgba(255,220,140,${0.6 + Math.sin(t * 5) * 0.3})` : '#c9a24b'; c.fillRect(x + 28 + i * 8, y + 22, 6, 32); });
+      }
+      if (r.type === 'video') {
+        r.seats.forEach(s => {
+          const S0 = stateAt(W, TL, s.id, T), on = S0?.on, sw = 96, sh = 64;
+          c.fillStyle = on ? '#27384a' : '#14171c'; rr(c, s.x - sw / 2, s.y - 8, sw, sh, 3); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 0.8; c.stroke();
+          const p = W.staff.get(s.id);
+          if (on) { c.save(); c.beginPath(); c.rect(s.x - sw / 2 + 2, s.y - 6, sw - 4, sh - 4); c.clip(); c.translate(s.x, s.y + 62); c.scale(1.3, 1.3); drawChar(c, p.look, { mood: S0.iv ? 'smile' : null }); c.restore(); }
+          c.fillStyle = 'rgba(0,0,0,.6)'; c.fillRect(s.x - sw / 2 + 2, s.y + sh - 20, sw - 4, 12);
+          c.fillStyle = on ? '#e2c27a' : '#6f675a'; c.font = '600 8px "Noto Serif KR"'; c.textAlign = 'center';
+          c.fillText(p.title.replace(' 사무소장', '') + (on ? '' : ' · 오프라인'), s.x, s.y + sh - 11);
+        });
+      }
+      if (r.type === 'meeting' && r.spots) { // 회의 중이면 문에 안건 표시
+        const mt = TL.marks; const live = [...TL.by.values()].flat().find(iv => iv.role === 'present' && iv.at === r.id && T >= iv.s && T < iv.e);
+        if (live) {
+          const [dx, dy] = r.door, top = r.row === 'top';
+          c.fillStyle = '#3ba272'; c.beginPath(); c.arc(dx + 26, top ? dy - 8 : dy + 8, 3, 0, 7); c.fill();
+          c.fillStyle = '#fffdf8'; c.font = '600 8px "Noto Serif KR"'; c.textAlign = 'center';
+          const [sx, sy, sw, sh] = r.spots.screen; c.fillStyle = '#3b6fa0'; c.fillRect(sx + 1, sy + 1, sw - 2, sh - 2);
+          c.fillStyle = 'rgba(15,14,12,.8)'; const tt = (live.ev.title || '회의') + ' 중'; const tw = c.measureText(tt).width + 12;
+          rr(c, dx - tw / 2, top ? dy - 44 : dy + 28, tw, 13, 3); c.fill(); c.fillStyle = '#e2c27a'; c.fillText(tt, dx, top ? dy - 34.5 : dy + 37.5);
+        }
+      }
+      if (r.id === 'client_desk') {
+        const req = TL.marks.find(m => m.kind === 'client_request' && T >= m.s && T < m.e);
+        if (req) { c.fillStyle = '#fffdf8'; c.save(); c.translate(r.door[0], r.door[1] - 26); c.rotate(Math.sin(t * 2) * 0.1); c.fillRect(-7, -9, 14, 18); c.fillStyle = '#7a2a2f'; c.fillRect(-4, -5, 8, 2); c.restore(); }
+      }
+    }
+    // 캐릭터와 책상: y 순서로
+    const draws = [];
+    for (const r of fl.rooms) for (const s of r.seats) if (!s.screen) {
+      const a = actors.get(s.id), on = a?.vis && a.state?.type && !a.moving && Math.hypot(a.x - s.x, a.y - s.y) < 2;
+      draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big) });
+    }
+    for (const a of actors.values()) {
+      if (!a.vis) continue;
+      const s = W.staff.get(a.id), S0 = a.state || {};
+      const seated = !a.moving && S0.sit && Math.hypot(a.x - S0.x, a.y - S0.y) < 2;
+      draws.push({
+        y: a.y, a, f: () => {
+          c.save(); c.translate(a.x, a.y);
+          if (st.hl === a.id) { c.strokeStyle = `rgba(226,194,122,${0.6 + Math.sin(t * 5) * 0.4})`; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 16, 5, 0, 0, 7); c.stroke(); }
+          const dir = a.moving ? a.dir : seated && S0.face === 'back' ? 'back' : S0.face === 'back' ? 'back' : S0.face === 'left' || S0.face === 'right' ? 'side' : 'front';
+          drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, sit: seated && !S0.chair ? true : seated, type: seated && S0.type, hold: !a.moving && S0.hold && !seated ? true : (!a.moving && S0.hold), mood: S0.mood || (S0.filler ? 'smile' : null) });
+          if (S0.fx && !a.moving) drawEmote(c, S0.fx.fx, t);
+          else if (!a.moving && S0.iv && S0.iv.role === 'listen' && S0.iv.ev.type === 'consult') drawEmote(c, 'dots', t);
+          else if (S0.filler === 'coffee' && !a.moving) { c.fillStyle = '#fff'; rr(c, 8, -18, 5, 6, 1); c.fill(); c.fillStyle = '#7a4a2a'; c.fillRect(8.5, -17.5, 4, 1.5); }
+          c.restore();
+        }
+      });
+    }
+    draws.sort((p, q) => p.y - q.y).forEach(d => d.f());
+    // 이름표와 말풍선은 맨 위에
+    const win = Math.max(1.6, st.speed * 5 / 60);
+    for (const a of actors.values()) {
+      if (!a.vis) continue;
+      const s = W.staff.get(a.id), S0 = a.state || {};
+      const lift = S0.sit && !a.moving ? 6 : 0;
+      const active = S0.iv && S0.iv.bubble !== false;
+      const head = ['회장', '부회장', 'C-Level', '과장', '연구소장', '감사본부장'].includes(s.rank);
+      const hov = st.hover === a.id || st.hl === a.id;
+      const hasFx = S0.fx || (S0.iv && S0.iv.role === 'listen' && S0.iv.ev.type === 'consult');
+      const meeting = S0.iv && S0.iv.role === 'meet';
+      if (st.labels || hov || (head && !meeting) || active) label(c, a.x, a.y - 50 + lift - (hasFx ? 18 : 0), s, hov);
+      if (active && !a.moving && T - S0.iv.s < win && S0.iv.ev.text) bubble(c, a.x, a.y - 66 + lift - (hasFx ? 18 : 0), S0.iv.ev.text, S0.iv.demo);
+    }
+    // 밤
+    const present = [...actors.values()].filter(a => a.vis).length;
+    if (hour < 6 || hour >= 20) {
+      c.fillStyle = 'rgba(8,10,22,.38)'; c.fillRect(0, 0, fl.w, fl.h);
+      for (const a of actors.values()) if (a.vis) { const g = c.createRadialGradient(a.x, a.y - 20, 2, a.x, a.y - 20, 50); g.addColorStop(0, 'rgba(255,214,140,.28)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(a.x - 50, a.y - 70, 100, 100); }
+    }
+    if (!present && fid !== 'A2') {
+      c.fillStyle = 'rgba(15,14,12,.72)'; rr(c, fl.w / 2 - 170, fl.h / 2 - 28, 340, 56, 4); c.fill();
+      c.strokeStyle = '#8a7440'; c.stroke(); c.fillStyle = '#e8e2d5'; c.textAlign = 'center'; c.font = '500 14px "Noto Serif KR"';
+      c.fillText(TL.wd === 0 ? '일요일, 사무실이 비어 있습니다' : '지금은 이 층에 아무도 없습니다', fl.w / 2, fl.h / 2 - 4);
+      c.font = '12px "Noto Serif KR"'; c.fillStyle = '#a39a86'; c.fillText('아래 "오늘 처음부터"로 하루를 다시 볼 수 있습니다', fl.w / 2, fl.h / 2 + 16);
+    }
+  }
+
+  const info = main.querySelector('#info');
+  let infoKey = '';
+  function renderInfo(T) {
+    const act = [];
+    for (const a of actors.values()) if (a.vis && a.state?.iv && a.state.iv.bubble !== false && a.state.iv.ev.text) act.push(a);
+    act.sort((p, q) => p.state.iv.s - q.state.iv.s);
+    const done = evs.filter(e => mins(e.t) <= T && ['approve', 'reject', 'forecast_publish', 'report_publish', 'work_done'].includes(e.type) && (W.seatOf(e.actor)?.floor === fid || W.roomFloor.get(e.target) === fid)).slice(-8).reverse();
+    const key = act.map(a => a.id + a.state.iv.s).join() + '|' + done.length + '|' + Math.floor(T / 5);
+    if (key === infoKey) return; infoKey = key;
+    const members = r => r.seats.length;
+    info.innerHTML = `<p class="notice">이 화면은 실제 파이프라인 기록의 재연입니다. <span class="tag demo">시연</span> 표시는 AI 부서 가동 전 시나리오이며 실제 업무가 아닙니다.</p>
+      <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
+      <div class="eyebrow">진행 중 업무 · ${hm(T)}</div>
+      ${act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시연</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--gold)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : '<p class="small muted">지금 진행 중인 업무가 없습니다.</p>'}
+      <div class="eyebrow" style="margin-top:18px">오늘 산출물·결재</div>
+      ${done.length ? done.map(e => `<div class="task" data-id="${e.actor}"><span class="tm">${kstTime(e.t)}</span><span>${esc(S.get(e.actor)?.title)} · ${esc(e.text)} ${e.demo ? '<span class="tag demo">시연</span>' : '<span class="tag green">실제</span>'}${e.ref ? ` <a class="small" style="color:var(--gold)" href="${esc(e.ref)}">보기 →</a>` : ''}</span></div>`).join('') : '<p class="small muted">아직 없습니다.</p>'}`;
+    info.querySelectorAll('.task').forEach(el => el.onclick = e => {
+      if (e.target.closest('a')) return;
+      st.hl = el.dataset.id; const a = actors.get(st.hl);
+      if (a) stage.scrollTo({ left: a.x * scale - stage.clientWidth / 2, behavior: 'smooth' });
+    });
+  }
+
+  // 클릭 · 호버
+  const pick = e => {
+    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale, y = (e.clientY - r.top) / scale;
+    let best = null;
+    for (const a of actors.values()) if (a.vis && x > a.x - 13 && x < a.x + 13 && y > a.y - 48 && y < a.y + 4) if (!best || a.y > best.y) best = a;
+    return { a: best, x, y };
+  };
+  cv.onmousemove = e => {
+    const { a, x, y } = pick(e); st.hover = a?.id || null; cv.style.cursor = a ? 'pointer' : 'default';
+    if (a) { const s = W.staff.get(a.id); tip(`<b>${esc(s.title)}</b><br><span class="num small">${esc(s.name)}</span>${a.state?.filler ? `<br><span class="small faint">${{ coffee: '커피 한 잔', window: '창밖 보는 중', chat: '잠깐 잡담' }[a.state.filler]} (업무 아님)</span>` : ''}`, e.clientX, e.clientY); }
+    else {
+      const r = roomAt(fl, x, y);
+      if (r && r.type === 'meeting') cv.style.cursor = 'pointer';
+      tip(null);
+    }
+  };
+  cv.onmouseleave = () => { st.hover = null; tip(null); };
+  cv.onclick = e => {
+    const { a, x, y } = pick(e);
+    if (a) { import('./util.js').then(m => m.openProfile(a.id)); return; }
+    const r = roomAt(fl, x, y); if (!r) return;
+    if (r.type === 'meeting' || r.type === 'board') {
+      const T = st.T; const live = [...TL.by.values()].flat().find(iv => iv.role === 'present' && iv.at === r.id && T >= iv.s && T < iv.e);
+      openModal(`<div class="sheet-body"><div class="eyebrow">${fid} · ${esc(r.name)}</div>
+        ${live ? `<h2 class="title" style="font-size:22px">${esc(live.ev.title || '회의')}</h2><p>${hm(live.s)}~${hm(live.e)} · 발표 ${esc(W.staff.get(live.ev.actor).title)} ${live.demo ? '<span class="tag demo">시연</span>' : ''}</p>
+        <p class="muted">${esc(live.ev.text)}</p><div class="eyebrow">참석자</div><p>${[live.ev.actor, ...(live.ev.with || [])].map(id => `<button class="facebtn" data-staff="${id}">${esc(W.staff.get(id)?.title)}</button>`).join(' · ')}</p>`
+          : '<p class="muted" style="margin-top:12px">지금은 진행 중인 회의가 없습니다.</p>'}</div>`);
+      return;
+    }
+    // 자리의 모니터: 그 직원의 마지막 산출물
+    const seat = r.seats.find(s => Math.abs(s.x - x) < 22 && y > s.y - 20 && y < s.y + 14);
+    if (seat) { const last = evs.filter(e => e.actor === seat.id && e.ref && mins(e.t) <= st.T).pop(); if (last) location.hash = last.ref; else tip(`<b>${esc(W.staff.get(seat.id).title)}</b><br><span class="small">아직 연결된 산출물이 없습니다.</span>`, e.clientX, e.clientY); }
+  };
+
+  function frame(now) {
+    if (!document.body.contains(cv)) { window.removeEventListener('resize', fit); return; }
+    const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+    if (st.mode === 'live' && st.day === today) { const n = nowKst(); st.T = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; }
+    else if (st.mode === 'live') st.mode = 'replay';
+    else if (st.mode === 'replay') st.T = Math.min(1439, st.T + dt * st.speed / 60);
+    update(st.T, dt); lastT = st.T;
+    render(st.T, now);
+    main.querySelector('#clk').textContent = hm(st.T);
+    if (document.activeElement !== rng) rng.value = Math.floor(st.T);
+    renderInfo(st.T);
+    requestAnimationFrame(frame);
+  }
+  if (st.hl) { const a0 = W.seatOf(st.hl); if (a0) setTimeout(() => stage.scrollTo({ left: a0.seat.x * scale - stage.clientWidth / 2 }), 50); }
+  requestAnimationFrame(frame);
+}

@@ -1,0 +1,355 @@
+"""한 번의 실행: 수집 → 기준 예측(원장 추가) → 채점 → 백테스트 → 퀀트 일보 → 이벤트 기록 → 운영 상태 → 사이트 내보내기.
+
+사용: python scripts/run.py           (수집 포함)
+      python scripts/run.py --offline (이미 받은 시세로만)
+"""
+import datetime as dt
+import json
+import shutil
+import sys
+
+import events
+import market
+import quant
+from common import API, COMPANY, DATA, DISCLAIMER, HORIZONS, KST, now_kst, read_json, todays_session, write_json
+
+WD = "월화수목금토일"
+
+
+def kst(t):
+    return t.strftime("%H:%M")
+
+
+def main(offline=False):
+    t0 = now_kst()
+    uni = read_json(COMPANY / "universe.json")
+    if not (COMPANY / "roster.json").exists():
+        import company
+        company.build()
+        uni = read_json(COMPANY / "universe.json")
+    stocks = uni["stocks"]
+    log, real = [], []
+
+    def step(name, actor, room, fn, kind="work"):
+        s = now_kst()
+        try:
+            res = fn()
+            ok = True
+        except Exception as e:  # 실패는 실패로 기록하고 다음 단계로
+            res, ok = str(e)[:200], False
+        e_ = now_kst()
+        log.append({"step": name, "start": s.isoformat(timespec="seconds"), "end": e_.isoformat(timespec="seconds"), "ok": ok,
+                    "detail": res if not ok else None})
+        real.append(events.ev(s.isoformat(timespec="minutes"), "work_start", actor, room, f"{name} 시작합니다.",
+                              run_t=s.isoformat(timespec="seconds"), dur=3))
+        real.append(events.ev(e_.isoformat(timespec="minutes"), "work_done" if ok else "alert", actor, room,
+                              f"{name} {'끝났습니다' if ok else '실패했습니다'}.", run_t=e_.isoformat(timespec="seconds")))
+        return res if ok else None
+
+    col = None
+    if not offline:
+        col = step("시세 수집", "admin_1", "server_room", market.collect)
+    published, notes = {}, {}
+
+    def do_forecast():
+        for s in stocks:
+            if market.load(s["ticker"]) is None:
+                notes[s["ticker"]] = {"all": "시세 없음, 산출 불가"}
+                continue
+            rows, n, _ = quant.forecast_stock(s, t0)
+            published[s["ticker"]], notes[s["ticker"]] = rows, n
+        return sum(len(v) for v in published.values())
+
+    n_rows = step("기준 예측 산출", "quant_0", "quant_room", do_forecast)
+    if n_rows:
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "forecast_publish", "quant_0", "quant_room",
+                              f"기준 예측 {n_rows}건 원장에 기록했습니다.", run_t=now_kst().isoformat(timespec="seconds")))
+
+    scores, bt = {}, {}
+
+    def do_score():
+        for s in stocks:
+            if market.load(s["ticker"]):
+                scores[s["ticker"]] = quant.score_ledger(s)
+                bt[s["ticker"]] = quant.backtest(s)
+        return sum(len(v) for v in scores.values())
+
+    step("만기 예측 채점·백테스트", "quant_1", "quant_room", do_score)
+    report = step("퀀트 일보 작성", "quant_2", "quant_room", lambda: quant_report(t0, stocks, bt))
+    if report:
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
+                              "퀀트 일보를 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"),
+                              ref=f"#/report/{report['id']}"))
+    today = t0.date()
+    step("이벤트 기록·사이트 내보내기", "admin_2", "ops_desk", lambda: export(t0, uni, scores, bt, notes, log, col, real))
+    # 내보내기 단계의 끝 기록까지 담도록 이벤트와 상태를 한 번 더 쓴다
+    events.write_day(today, real)
+    write_status(t0, stocks, log, col, notes)
+    copy_events()
+    write_json(DATA / "runs" / f"{t0.strftime('%Y%m%d-%H%M%S')}.json", log)
+    return log
+
+
+def fmt_price(v, cur):
+    return f"{'€' if cur == 'EUR' else '$'}{v:,.2f}"
+
+
+def quant_report(t0, stocks, bt):
+    """퀀트 기준 예측 일보. 스크립트가 원장 수치로 쓴다 (AI 없음, 결재는 3단계 가동 전)."""
+    day = t0.date()
+    rid = f"quant-{day.isoformat()}"
+    rows = []
+    for s in stocks:
+        led = quant.read_ledger(s["ticker"])
+        last = {r["hz"]: r for r in led}
+        if "12m" in last and "1m" in last:
+            rows.append((s, last["12m"], last["1m"]))
+    if not rows:
+        raise RuntimeError("원장이 비어 있음")
+    rows.sort(key=lambda x: -x[1]["p_up"])
+    top, bot = rows[0], rows[-1]
+    vol = sorted(rows, key=lambda x: -x[2]["sigma"])
+    allbt = [r for v in bt.values() for r in v]
+    agg = {hz: quant.aggregate([r for r in allbt if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
+    hz_name = dict((h[0], h[1]) for h in HORIZONS)
+    lose = [hz_name[h] for h, a in agg.items() if a.get("skill") is not None and a["skill"] < 0]
+    win = [hz_name[h] for h, a in agg.items() if a.get("skill") is not None and a["skill"] > 0]
+    title = (f"변동성이 상승 확률을 가른다, 12개월 기준 예측 상단은 {top[0]['name']} {top[1]['p_up']}%·"
+             f"하단은 {bot[0]['name']} {bot[1]['p_up']}%")
+    us_open = todays_session("US", t0)
+    body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 종목에 대한 의견이 아니라 변동성의 차이에서 나온다. 즉, 모든 종목에 같은 장기 기대수익(연 6%)을 두면 변동성이 큰 종목일수록 상승 확률이 50%에 가까워진다는 뜻이다.
+
+## 1. 구간이 가장 넓은 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
+1개월 지평의 80% 구간 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
+
+## 2. 소급 산출 기준으로 기준선을 이긴 지평은 {', '.join(win) or '없다'}
+과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 지평은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 지평에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
+
+## 3. 오늘 시가·종가
+{('미국 정규장은 오늘 휴장이다. 이에 미국 종목의 오늘 시가·종가 예측은 내지 않았다.' if us_open is None else '미국 20종목의 오늘 시가·종가 예측을 원장에 기록했다. 개장 15분 전 이후에 기록된 것은 지각으로 표시하고 채점에서 뺀다.')}
+
+## 주석
+- 80% 구간: 하위 10%와 상위 10% 지점 사이. 실제 가격이 이 안에 들 비율이 80%가 되도록 잡는다.
+- EWMA 변동성: 최근 수익률에 큰 가중을 두는 변동성 추정(감쇠 0.94).
+- 스킬 점수: 1 − (AURUM 오차 ÷ 기준선 오차). 0보다 크면 기준선보다 낫다.
+
+## 출처
+[1] Yahoo Finance, 종목별 일봉(종가·시가·수정종가), https://finance.yahoo.com/quote/NVDA/history 외 22종목. 수집 시각 {kst(t0)} KST.
+"""
+    rep = {
+        "id": rid, "kind": "quant", "kind_name": "퀀트 일보", "title": title, "date": day.isoformat(),
+        "published_at": now_kst().isoformat(timespec="minutes"), "author": "quant_2",
+        "tickers": [top[0]["ticker"], bot[0]["ticker"], vol[0][0]["ticker"]],
+        "approval": [{"who": "quant_2", "step": "작성 (스크립트)", "result": "작성"},
+                     {"who": "qh", "step": "퀀트 총괄 확정", "result": "미가동", "note": "3단계 결재선 가동 전"},
+                     {"who": "comp_1", "step": "컴플라이언스 관문", "result": "미가동", "note": "2단계 팩트체커 가동 전"}],
+        "body": body, "disclaimer": DISCLAIMER,
+        "sources": [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/quote/NVDA/history"}],
+        "related": [{"ticker": top[0]["ticker"], "hz": "12m", "median": top[1]["median"], "p_up": top[1]["p_up"]},
+                    {"ticker": bot[0]["ticker"], "hz": "12m", "median": bot[1]["median"], "p_up": bot[1]["p_up"]}],
+    }
+    p = DATA / "reports" / "quant" / f"{rid}.json"
+    if not p.exists():  # 발행된 리포트는 고치지 않는다
+        write_json(p, rep)
+    return read_json(p)
+
+
+def export(t0, uni, scores, bt, notes, log, col, real):
+    stocks = uni["stocks"]
+    roster = read_json(COMPANY / "roster.json")
+    by = {s["id"]: s for s in roster["staff"]}
+    desks = {d["id"]: d for d in uni["desks"]}
+    hz_name = dict((h[0], h[1]) for h in HORIZONS)
+    quotes, cards = [], []
+    for s in stocks:
+        px = market.load(s["ticker"])
+        if not px:
+            continue
+        price, prev = px["c"][-1], px["c"][-2] if len(px["c"]) > 1 else px["c"][-1]
+        quotes.append({"ticker": s["ticker"], "name": s["name"], "price": price, "chg": round((price / prev - 1) * 100, 2),
+                       "currency": s["currency"], "date": px["d"][-1], "time": px["quote"]["time"]})
+        led = quant.read_ledger(s["ticker"])
+        latest = {}
+        for r in led:
+            latest[r["hz"]] = r
+        sc = {x["key"]: x for x in scores.get(s["ticker"], [])}
+        today = t0.date()
+        hz_out = []
+        for hz, label, _, years in HORIZONS:
+            f = latest.get(hz)
+            if f and hz in ("open", "close") and f["target"] < today.isoformat() and f["key"] not in sc:
+                f = None  # 지난 장의 예측을 오늘 것처럼 보이지 않는다
+            if not f:
+                hz_out.append({"hz": hz, "label": label, "status": notes.get(s["ticker"], {}).get(hz, "산출 불가")})
+                continue
+            st = "채점 완료" if f["key"] in sc else ("지각" if f["stage"] == "지각" else ("미성숙" if years else "진행 중"))
+            hz_out.append({**{k: f[k] for k in ("hz", "label", "stage", "issued_at", "as_of", "target", "base", "median", "lo",
+                                                "hi", "p_up", "conf", "reason", "prev_median")},
+                           "chg": round((f["median"] / price - 1) * 100, 1), "status": st,
+                           "actual": sc[f["key"]]["actual"] if f["key"] in sc else None})
+        s_obj = quant.Series(px)
+        i = len(px["d"]) - 1
+        early = i + 1 < quant.EARLY_N
+        one_m = next((h for h in hz_out if h["hz"] == "1m" and "median" in h), None)
+        counter = []
+        if one_m:
+            counter.append(f"종가가 1개월 80% 구간({fmt_price(one_m['lo'], s['currency'])}~{fmt_price(one_m['hi'], s['currency'])})을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.")
+        counter.append("실적 발표일이 지평 안에 들어오면 구간을 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함).")
+        btr = bt.get(s["ticker"], [])
+        track = {hz: quant.aggregate([r for r in btr if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
+        tags = (["상장 초기"] if early else []) + (["휴장"] if notes.get(s["ticker"], {}).get("close") == "휴장" else [])
+        fc = {
+            "ticker": s["ticker"], "name": s["name"], "en": s["en"], "exchange": s["exchange"], "currency": s["currency"],
+            "desk": s["desk"], "desk_name": desks[s["desk"]]["name"], "senior": s["senior"], "team": s["team"],
+            "head": f"head_{s['desk']}", "price": price, "price_date": px["d"][-1], "quote_time": px["quote"]["time"],
+            "early": early, "obs": i + 1, "tags": tags, "horizons": hz_out,
+            "facts": quant.facts(s_obj, i, early), "counter": counter,
+            "composition": [{"part": "퀀트 기준", "share": 100, "state": "가동"},
+                            {"part": "애널리스트 조정", "share": 0, "state": "2단계 가동 전"},
+                            {"part": "거시 반영", "share": 0, "state": "3단계 가동 전"},
+                            {"part": "기술적분석", "share": 0, "state": "3단계 가동 전"}],
+            "dossier": [{"item": k, "state": "미확인", "note": "종목팀 가동 전 (2단계)"} for k in
+                        ["회계", "재무", "미시 Risk·시나리오", "오너 활동", "신기술·산업", "가이던스와 실적", "공시·트렌드"]],
+            "next_event": "미확인 (실적 일정 제공처 미연동)",
+            "chart": {"d": px["d"][-260:], "c": px["c"][-260:]},
+            "history": [{k: r[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "median", "lo", "hi", "p_up", "reason")}
+                        for r in led[-200:]],
+            "track": track, "sources": [{"n": 1, "name": "Yahoo Finance 일봉", "url": px["source"]}],
+            "disclaimer": DISCLAIMER,
+        }
+        write_json(API / "forecast" / f"{s['ticker']}.json", fc)
+        g = lambda hz: next((h for h in hz_out if h["hz"] == hz), {})
+        cards.append({"ticker": s["ticker"], "name": s["name"], "exchange": s["exchange"], "currency": s["currency"],
+                      "desk": s["desk"], "senior": s["senior"], "price": price, "chg": quotes[-1]["chg"], "tags": tags,
+                      "close": g("close"), "m12": g("12m"), "m1": g("1m")})
+
+    # 성적표
+    allbt = [r for v in bt.values() for r in v]
+    live = [r for v in scores.values() for r in v]
+    by_hz = lambda rows: [{"hz": hz, "label": hz_name[hz], **quant.aggregate([r for r in rows if r["hz"] == hz])}
+                          for hz, _ in quant.BT_HZ]
+    by_tk = [{"ticker": s["ticker"], "name": s["name"], "desk": s["desk"], "senior": s["senior"],
+              **quant.aggregate([r for r in bt.get(s["ticker"], []) if r["hz"] in ("1w", "1m", "3m")])} for s in stocks]
+    by_desk = []
+    for did, d in desks.items():
+        rows = [r for s in stocks if s["desk"] == did for r in bt.get(s["ticker"], []) if r["hz"] in ("1w", "1m", "3m")]
+        by_desk.append({"desk": did, "name": d["name"], "head": f"head_{did}", **quant.aggregate(rows)})
+    long_hz = [{"hz": hz, "label": hz_name[hz], "status": "미성숙",
+                "first_maturity": min((r["target"] for s in stocks for r in quant.read_ledger(s["ticker"]) if r["hz"] == hz),
+                                      default=None)} for hz in ("2y", "3y", "5y")]
+    write_json(API / "track" / "summary.json", {
+        "as_of": t0.isoformat(timespec="minutes"),
+        "live": {"overall": quant.aggregate(live), "by_hz": by_hz(live),
+                 "ledger_rows": sum(len(quant.read_ledger(s["ticker"])) for s in stocks)},
+        "backtest": {"overall": quant.aggregate([r for r in allbt if r["hz"] != "open"]), "by_hz": by_hz(allbt),
+                     "by_ticker": by_tk, "by_desk": by_desk, "calibration": quant.calibration([r for r in allbt if r["hz"] in ("1m", "3m")]),
+                     "note": "소급 산출: 과거 각 날짜에 그날까지의 자료만으로 기준 예측을 냈다고 보고 채점한 값. 예측 원장과 섞지 않는다."},
+        "long": long_hz,
+        "value_add": [{"hz": hz_name[hz], "quant": None, "final": None, "note": "애널리스트 조정 가동 전 (최종 = 기준)"}
+                      for hz in ("close", "1w", "1m", "3m")],
+        "lessons": [],
+    })
+
+    # 리포트
+    reps = sorted((read_json(p) for p in (DATA / "reports").rglob("*.json")), key=lambda r: r["published_at"], reverse=True)
+    write_json(API / "reports" / "index.json", [{k: r[k] for k in ("id", "kind", "kind_name", "title", "date", "author", "tickers", "approval")}
+                                               for r in reps])
+    for r in reps:
+        write_json(API / "reports" / f"{r['id']}.json", r)
+
+    rk = sorted(cards, key=lambda c: -(c["m12"].get("p_up") or 0))
+    ok_n = len(col["ok"]) if col else len(quotes)
+    state = "green" if quotes and (not col or not col["fail"]) else ("yellow" if quotes else "red")
+    write_json(API / "summary.json", {
+        "date": t0.date().isoformat(), "weekday": WD[t0.weekday()], "generated_at": t0.isoformat(timespec="minutes"),
+        "publish": {"state": state, "label": f"{kst(now_kst())} 기준 예측 게시" if state != "red" else "오늘 게시 실패",
+                    "detail": f"시세 {ok_n}/{len(stocks)}종목"},
+        "daily": None, "daily_note": "AURUM 데일리(통합종합 리포트)는 3단계 결재선 가동 후 발행된다.",
+        "headline": reps[0] if reps else None,
+        "top": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[:3]],
+        "bottom": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[-3:][::-1]],
+        "notes": [], "cards": cards,
+    })
+    write_json(API / "quotes.json", {"as_of": max(q["time"] for q in quotes) if quotes else None, "delayed": True, "quotes": quotes})
+    write_json(API / "universe.json", uni)
+    write_json(API / "requests.json", {"note": "요청 창구는 저장소의 이슈 양식이다. 요청자 이름은 싣지 않는다.", "items": []})
+    (API / "org").mkdir(parents=True, exist_ok=True)
+    shutil.copy(COMPANY / "roster.json", API / "org" / "roster.json")
+    shutil.copy(COMPANY / "floors.json", API / "org" / "floors.json")
+    events.write_day(t0.date(), real)
+    for k in range(1, 6):  # 시연 시나리오가 있는 지난 날짜도 다시 볼 수 있게
+        d = t0.date() - dt.timedelta(days=k)
+        if not (DATA / "events" / f"{d.isoformat()}.json").exists():
+            events.write_day(d, [])
+    return len(cards)
+
+
+def copy_events():
+    files = sorted((DATA / "events").glob("*.json"))
+    (API / "events").mkdir(parents=True, exist_ok=True)
+    for p in files:
+        shutil.copy(p, API / "events" / p.name)
+    write_json(API / "events" / "index.json", [p.stem for p in files][-14:])
+
+
+def write_status(t0, stocks, log, col, notes):
+    day = t0.date()
+    done = {l["step"]: l for l in log}
+    hm = lambda k: dt.datetime.fromisoformat(done[k]["start"]).strftime("%H:%M") if k in done else None
+    st = lambda k: ("완료" if done[k]["ok"] else "실패") if k in done else "예정"
+    us, pa = todays_session("US", t0), todays_session("PA", t0)
+    blocks = [
+        {"name": "마감 채점", "plan": "06:10", "start": hm("만기 예측 채점·백테스트"), "status": st("만기 예측 채점·백테스트"), "ai": False},
+        {"name": "아침 결재", "plan": "06:20~07:40", "status": "미가동", "note": "3단계(결재선) 가동 전", "ai": True},
+        {"name": "발행·알림", "plan": "07:45", "start": hm("이벤트 기록·사이트 내보내기"), "status": st("이벤트 기록·사이트 내보내기"),
+         "note": "사이트 게시만. 이메일·텔레그램 미연동", "ai": False},
+        {"name": "낮 심층", "plan": "09:30~15:00", "status": "미가동", "note": "2단계 가동 전", "ai": True},
+        {"name": "파리 장전", "plan": pa[0].strftime("%H:%M") + " 개장 15분 전" if pa else "-", "status": "휴장" if not pa else (
+            "완료" if any(published_tickers(stocks, "PA", day)) else "예정"), "ai": True},
+        {"name": "미국 장전", "plan": us[0].strftime("%H:%M") + " 개장 15분 전" if us else "-", "status": "휴장" if not us else "예정", "ai": True},
+        {"name": "장중 갱신", "plan": "30~60분 간격", "start": hm("시세 수집"), "status": st("시세 수집") if "시세 수집" in done else "건너뜀", "ai": False},
+    ]
+    if t0.weekday() == 5:
+        blocks.append({"name": "주간", "plan": "토요일 오전", "start": hm("만기 예측 채점·백테스트"), "status": "진행",
+                       "note": "주간 채점 완료. 파워·인사 갱신은 6단계 가동 전 (초기값 유지)", "ai": True})
+    ylast = col["at"] if col else None
+    providers = [
+        {"name": "시세 · Yahoo Finance 차트", "state": "연동" if col and col["ok"] else ("실패" if col else "이번 실행 건너뜀"),
+         "last": ylast, "detail": f"성공 {len(col['ok'])}, 실패 {len(col['fail'])}" if col else None},
+        {"name": "공시·재무 · SEC EDGAR", "state": "미연동"}, {"name": "거시 · FRED", "state": "미연동"},
+        {"name": "뉴스 · 공개 RSS", "state": "미연동"}, {"name": "실적 일정", "state": "미연동"},
+        {"name": "알림 · 이메일", "state": "미연동"}, {"name": "알림 · 텔레그램", "state": "미연동"},
+    ]
+    hist_p = DATA / "status_log.jsonl"
+    fails = [l for l in log if not l["ok"]] + ([{"step": f"시세 수집 · {f['ticker']}", "start": col["at"], "detail": f["error"]}
+                                                 for f in col["fail"]] if col else [])
+    with hist_p.open("a", encoding="utf-8") as f:
+        for x in fails:
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    recent = [json.loads(x) for x in hist_p.read_text(encoding="utf-8").splitlines() if x.strip()]
+    cutoff = (t0 - dt.timedelta(days=7)).isoformat()
+    recent = [x for x in recent if x["start"] >= cutoff][-30:]
+    n_done = sum(1 for l in log if l["ok"])
+    write_json(API / "status.json", {
+        "date": day.isoformat(), "generated_at": t0.isoformat(timespec="minutes"), "blocks": blocks, "providers": providers,
+        "failures": recent, "runs": log,
+        "briefing": [
+            f"오늘 완료: 스크립트 단계 {n_done}/{len(log)}건 (시세 수집, 기준 예측 원장 기록, 채점·백테스트, 퀀트 일보, 사이트 게시).",
+            "진행 중: 없음. AI 부서(종목팀, 결재선)는 아직 가동되지 않았습니다.",
+            "오너 승인 대기: 없음.",
+            "막힌 것: 이메일·텔레그램, SEC EDGAR, FRED, 뉴스, 실적 일정은 미연동입니다." + (f" 실패 {len(fails)}건." if fails else ""),
+            "오늘 오너가 결정할 것: 로드맵 2단계(파일럿 3종목 애널리스트) 착수 여부.",
+        ],
+    })
+
+
+def published_tickers(stocks, mk, day):
+    for s in stocks:
+        if s["market"] == mk:
+            yield [r for r in quant.read_ledger(s["ticker"]) if r["hz"] == "close" and r["target"] == day.isoformat()]
+
+
+if __name__ == "__main__":
+    log = main(offline="--offline" in sys.argv)
+    for l in log:
+        print(("OK  " if l["ok"] else "FAIL"), l["step"], l["detail"] or "")

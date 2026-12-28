@@ -1,0 +1,7438 @@
+{
+ "generated_from": "my-company.md §2, §10 / scripts/company.py",
+ "power_note": "초기 배정값 (주간 채점 가동 전)",
+ "staff": [
+  {
+   "id": "chairman",
+   "name": "Victor Aldridge",
+   "title": "회장",
+   "rank": "회장",
+   "dept": "회장실",
+   "room": "chair_office",
+   "joined": "2014-04-05",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "꼼꼼함",
+    "신중함",
+    "유머러스"
+   ],
+   "tendency": {
+    "optimism": 0.89,
+    "trend": 0.61,
+    "risk": 0.66,
+    "conviction": 0.16
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#2e211a",
+    "style": "crop",
+    "suit": "#3f3329",
+    "tie": "#1f3a68",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 91,
+   "rel": {
+    "mentor": null,
+    "mentees": [
+     "vc"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "chair_office",
+    0
+   ]
+  },
+  {
+   "id": "chair_sec1",
+   "name": "Mirabel Bellamy",
+   "title": "일정 조율 비서",
+   "rank": "비서",
+   "dept": "회장실",
+   "room": "chair_sec",
+   "joined": "2018-09-22",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "냉철함",
+    "분석적",
+    "원칙주의"
+   ],
+   "tendency": {
+    "optimism": -0.35,
+    "trend": -0.59,
+    "risk": 0.49,
+    "conviction": 0.15
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "f",
+    "skin": "#e3b08a",
+    "hair": "#1c1612",
+    "style": "pony",
+    "suit": "#b48d5c",
+    "tie": "#8b8f99",
+    "shoes": "#ece4d4",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 38,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "chair_sec",
+    0
+   ]
+  },
+  {
+   "id": "chair_sec2",
+   "name": "Bastian Dunmore",
+   "title": "업무 분장 비서",
+   "rank": "비서",
+   "dept": "회장실",
+   "room": "chair_sec",
+   "joined": "2015-03-10",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "분석적",
+    "예민함",
+    "호기심 많음"
+   ],
+   "tendency": {
+    "optimism": 0.22,
+    "trend": 0.79,
+    "risk": 0.97,
+    "conviction": 0.33
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#9c7346",
+    "style": "slick",
+    "suit": "#17181c",
+    "tie": "#c9a24b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 30,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "chair_sec",
+    2
+   ]
+  },
+  {
+   "id": "chair_sec3",
+   "name": "Grady Carrow",
+   "title": "업무 보고 비서",
+   "rank": "비서",
+   "dept": "회장실",
+   "room": "chair_sec",
+   "joined": "2023-09-17",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "대담함",
+    "호기심 많음",
+    "신중함"
+   ],
+   "tendency": {
+    "optimism": -0.9,
+    "trend": 0.38,
+    "risk": 0.1,
+    "conviction": 0.94
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#9c7346",
+    "style": "wavy",
+    "suit": "#4d515a",
+    "tie": "#5a2a5e",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 38,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "chair_sec",
+    1
+   ]
+  },
+  {
+   "id": "vc",
+   "name": "Eleanor Whitlock",
+   "title": "부회장",
+   "rank": "부회장",
+   "dept": "본부",
+   "room": "vc_office",
+   "joined": "2016-04-11",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "경쟁적",
+    "신중함",
+    "냉철함"
+   ],
+   "tendency": {
+    "optimism": -0.71,
+    "trend": -0.77,
+    "risk": 0.57,
+    "conviction": 0.72
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#b9b6b0",
+    "style": "bun",
+    "suit": "#c99a94",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 93,
+   "rel": {
+    "mentor": "chairman",
+    "mentees": [
+     "cio",
+     "ce",
+     "qh"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "vc_office",
+    0
+   ]
+  },
+  {
+   "id": "vc_sec1",
+   "name": "Fabian Bellamy",
+   "title": "부회장 비서",
+   "rank": "비서",
+   "dept": "본부",
+   "room": "vc_sec",
+   "joined": "2016-01-01",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "경쟁적",
+    "신중함",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": 0.45,
+    "trend": 0.29,
+    "risk": 0.74,
+    "conviction": 0.21
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#1c1612",
+    "style": "wavy",
+    "suit": "#3a2f3f",
+    "tie": "#2f5a3f",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 34,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "vc_sec",
+    0
+   ]
+  },
+  {
+   "id": "vc_sec2",
+   "name": "Rosalind Rook",
+   "title": "부회장 비서",
+   "rank": "비서",
+   "dept": "본부",
+   "room": "vc_sec",
+   "joined": "2017-06-25",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "과묵함",
+    "예민함",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": 0.21,
+    "trend": -0.36,
+    "risk": 0.7,
+    "conviction": 0.31
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#c9a46a",
+    "style": "long",
+    "suit": "#17181c",
+    "tie": "#8b8f99",
+    "shoes": "#6b1f2a",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pearls"
+    ]
+   },
+   "cover": [],
+   "power": 34,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "vc_sec",
+    1
+   ]
+  },
+  {
+   "id": "cio",
+   "name": "Daniel Mercer",
+   "title": "CIO",
+   "rank": "C-Level",
+   "dept": "본부",
+   "room": "cio_office",
+   "joined": "2024-09-26",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "차분함",
+    "분석적",
+    "호기심 많음"
+   ],
+   "tendency": {
+    "optimism": -0.61,
+    "trend": -0.66,
+    "risk": 0.85,
+    "conviction": 0.31
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#b9b6b0",
+    "style": "short",
+    "suit": "#3a2f3f",
+    "tie": "#2f5a3f",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 84,
+   "rel": {
+    "mentor": "vc",
+    "mentees": [
+     "head_bigtech",
+     "head_semi",
+     "head_growth",
+     "head_consumer",
+     "head_health"
+    ],
+    "rival": "ce",
+    "collab": []
+   },
+   "seat": [
+    "cio_office",
+    0
+   ]
+  },
+  {
+   "id": "ce",
+   "name": "Serena Voss",
+   "title": "수석 이코노미스트",
+   "rank": "C-Level",
+   "dept": "본부",
+   "room": "ce_office",
+   "joined": "2020-01-01",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "완벽주의",
+    "유머러스",
+    "신중함"
+   ],
+   "tendency": {
+    "optimism": 0.38,
+    "trend": -0.43,
+    "risk": 0.54,
+    "conviction": 0.68
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#e3b08a",
+    "hair": "#9c7346",
+    "style": "bun",
+    "suit": "#b48d5c",
+    "tie": "#8b8f99",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "cuff",
+     "earrings",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 77,
+   "rel": {
+    "mentor": "vc",
+    "mentees": [],
+    "rival": "cio",
+    "collab": []
+   },
+   "seat": [
+    "ce_office",
+    0
+   ]
+  },
+  {
+   "id": "qh",
+   "name": "Julian Hartley",
+   "title": "퀀트 총괄",
+   "rank": "C-Level",
+   "dept": "본부",
+   "room": "qh_office",
+   "joined": "2016-05-24",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "대담함",
+    "열정적",
+    "사교적"
+   ],
+   "tendency": {
+    "optimism": 0.82,
+    "trend": 0.32,
+    "risk": 0.97,
+    "conviction": 0.13
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#d8d4cc",
+    "style": "slick",
+    "suit": "#3f3329",
+    "tie": "#5a2a5e",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 81,
+   "rel": {
+    "mentor": "vc",
+    "mentees": [],
+    "rival": "lab_0",
+    "collab": []
+   },
+   "seat": [
+    "qh_office",
+    0
+   ]
+  },
+  {
+   "id": "head_bigtech",
+   "name": "Ryan Calloway",
+   "title": "빅테크·플랫폼 과장",
+   "rank": "과장",
+   "dept": "RA 미시",
+   "room": "bigtech_head",
+   "joined": "2015-06-24",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "느긋함",
+    "사교적",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": -0.08,
+    "trend": 0.75,
+    "risk": 0.73,
+    "conviction": 0.44
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#c9a46a",
+    "style": "short",
+    "suit": "#1f2a44",
+    "tie": "#8b8f99",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "square"
+    ]
+   },
+   "cover": [
+    "AAPL",
+    "AMZN",
+    "META",
+    "GOOG",
+    "MSFT"
+   ],
+   "power": 63,
+   "rel": {
+    "mentor": "cio",
+    "mentees": [
+     "aapl_sr",
+     "amzn_sr",
+     "meta_sr",
+     "goog_sr",
+     "msft_sr"
+    ],
+    "rival": "head_semi",
+    "collab": []
+   },
+   "seat": [
+    "bigtech_head",
+    0
+   ]
+  },
+  {
+   "id": "head_semi",
+   "name": "Hazel Brennan",
+   "title": "반도체 과장",
+   "rank": "과장",
+   "dept": "RA 미시",
+   "room": "semi_head",
+   "joined": "2016-03-14",
+   "career": "신용평가사 출신",
+   "personality": [
+    "원칙주의",
+    "유머러스",
+    "경쟁적"
+   ],
+   "tendency": {
+    "optimism": -0.98,
+    "trend": 0.15,
+    "risk": 0.25,
+    "conviction": 0.3
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#3a3a44",
+    "style": "wave",
+    "suit": "#22304a",
+    "tie": "#8b8f99",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "watch"
+    ]
+   },
+   "cover": [
+    "NVDA",
+    "AMD",
+    "INTC",
+    "MU",
+    "TSM",
+    "ALAB"
+   ],
+   "power": 66,
+   "rel": {
+    "mentor": "cio",
+    "mentees": [
+     "nvda_sr",
+     "amd_sr",
+     "intc_sr",
+     "mu_sr",
+     "tsm_sr",
+     "alab_sr"
+    ],
+    "rival": "head_bigtech",
+    "collab": []
+   },
+   "seat": [
+    "semi_head",
+    0
+   ]
+  },
+  {
+   "id": "head_growth",
+   "name": "Chloe Ashford",
+   "title": "신성장 과장",
+   "rank": "과장",
+   "dept": "RA 미시",
+   "room": "growth_head",
+   "joined": "2018-03-24",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "신중함",
+    "고집 셈",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": 0.04,
+    "trend": -0.9,
+    "risk": 0.43,
+    "conviction": 0.32
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#9c7346",
+    "style": "bun",
+    "suit": "#17181c",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "pearls",
+     "watch"
+    ]
+   },
+   "cover": [
+    "ANT",
+    "PLTR",
+    "SPCX",
+    "TSLA"
+   ],
+   "power": 66,
+   "rel": {
+    "mentor": "cio",
+    "mentees": [
+     "ant_sr",
+     "pltr_sr",
+     "spcx_sr",
+     "tsla_sr"
+    ],
+    "rival": "head_consumer",
+    "collab": []
+   },
+   "seat": [
+    "growth_head",
+    0
+   ]
+  },
+  {
+   "id": "head_consumer",
+   "name": "Sophie Laurent",
+   "title": "소비재·럭셔리 과장",
+   "rank": "과장",
+   "dept": "RA 미시",
+   "room": "consumer_head",
+   "joined": "2025-12-10",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "다정함",
+    "꼼꼼함",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": -0.92,
+    "trend": -0.73,
+    "risk": 0.52,
+    "conviction": 0.59
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#9c7346",
+    "style": "bun",
+    "suit": "#b48d5c",
+    "tie": "#5a2a5e",
+    "shoes": "#ece4d4",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "square"
+    ]
+   },
+   "cover": [
+    "KR",
+    "COST",
+    "MC",
+    "KER",
+    "OR"
+   ],
+   "power": 62,
+   "rel": {
+    "mentor": "cio",
+    "mentees": [
+     "kr_sr",
+     "cost_sr",
+     "mc_sr",
+     "ker_sr",
+     "or_sr"
+    ],
+    "rival": "head_growth",
+    "collab": []
+   },
+   "seat": [
+    "consumer_head",
+    0
+   ]
+  },
+  {
+   "id": "head_health",
+   "name": "Owen Pryce",
+   "title": "헬스케어 과장",
+   "rank": "과장",
+   "dept": "RA 미시",
+   "room": "health_head",
+   "joined": "2021-11-03",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "예민함",
+    "느긋함",
+    "꼼꼼함"
+   ],
+   "tendency": {
+    "optimism": 0.21,
+    "trend": -0.62,
+    "risk": 0.7,
+    "conviction": 0.37
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "short",
+    "suit": "#3f3329",
+    "tie": "#8b8f99",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [
+    "PFE",
+    "JNJ",
+    "LLY"
+   ],
+   "power": 64,
+   "rel": {
+    "mentor": "cio",
+    "mentees": [
+     "pfe_sr",
+     "jnj_sr",
+     "lly_sr"
+    ],
+    "rival": "head_macro",
+    "collab": []
+   },
+   "seat": [
+    "health_head",
+    0
+   ]
+  },
+  {
+   "id": "aapl_sr",
+   "name": "Tobias Kowalski",
+   "title": "애플 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2023-03-21",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "차분함",
+    "경쟁적",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": -0.57,
+    "trend": -0.92,
+    "risk": 0.71,
+    "conviction": 0.7
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "wavy",
+    "suit": "#17181c",
+    "tie": "#8b8f99",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [
+    "AAPL"
+   ],
+   "power": 52,
+   "rel": {
+    "mentor": "head_bigtech",
+    "mentees": [
+     "aapl_fin",
+     "aapl_biz"
+    ],
+    "rival": "amzn_sr",
+    "collab": [
+     "macro_1"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    12
+   ]
+  },
+  {
+   "id": "aapl_fin",
+   "name": "Otis Lindqvist",
+   "title": "애플 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2023-09-07",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "열정적",
+    "차분함",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": -0.25,
+    "trend": 0.63,
+    "risk": 0.03,
+    "conviction": 0.55
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#2e211a",
+    "style": "short",
+    "suit": "#17181c",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [
+    "AAPL"
+   ],
+   "power": 36,
+   "rel": {
+    "mentor": "aapl_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "aapl_biz"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    13
+   ]
+  },
+  {
+   "id": "aapl_biz",
+   "name": "Fabian Iverson",
+   "title": "애플 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2023-09-16",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "꼼꼼함",
+    "과묵함",
+    "대담함"
+   ],
+   "tendency": {
+    "optimism": 0.16,
+    "trend": -0.59,
+    "risk": 0.77,
+    "conviction": 0.88
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#3a3a44",
+    "style": "slick",
+    "suit": "#3f3329",
+    "tie": "#5a2a5e",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [
+    "AAPL"
+   ],
+   "power": 36,
+   "rel": {
+    "mentor": "aapl_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "aapl_fin"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    14
+   ]
+  },
+  {
+   "id": "amzn_sr",
+   "name": "Elliot Ellery",
+   "title": "아마존 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2016-03-02",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "호기심 많음",
+    "원칙주의",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": 0.94,
+    "trend": 0.36,
+    "risk": 0.44,
+    "conviction": 0.46
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#6e4c31",
+    "style": "wavy",
+    "suit": "#22303f",
+    "tie": "#c9a24b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [
+    "AMZN"
+   ],
+   "power": 58,
+   "rel": {
+    "mentor": "head_bigtech",
+    "mentees": [
+     "amzn_fin",
+     "amzn_biz"
+    ],
+    "rival": "meta_sr",
+    "collab": [
+     "macro_2"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    0
+   ]
+  },
+  {
+   "id": "amzn_fin",
+   "name": "Florence Lindqvist",
+   "title": "아마존 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2026-12-01",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "차분함",
+    "분석적",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.96,
+    "trend": 0.84,
+    "risk": 0.51,
+    "conviction": 0.19
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#2e211a",
+    "style": "wave",
+    "suit": "#17181c",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "AMZN"
+   ],
+   "power": 43,
+   "rel": {
+    "mentor": "amzn_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "amzn_biz"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    2
+   ]
+  },
+  {
+   "id": "amzn_biz",
+   "name": "Greer Castellano",
+   "title": "아마존 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2026-08-05",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "완벽주의",
+    "대담함",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": 0.51,
+    "trend": -0.5,
+    "risk": 0.81,
+    "conviction": 0.47
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#c9a46a",
+    "style": "bob",
+    "suit": "#17181c",
+    "tie": "#5a2a5e",
+    "shoes": "#6b1f2a",
+    "bottom": "pants",
+    "acc": [
+     "brooch",
+     "square"
+    ]
+   },
+   "cover": [
+    "AMZN"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "amzn_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "amzn_fin"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    1
+   ]
+  },
+  {
+   "id": "meta_sr",
+   "name": "Beatrix Jessop",
+   "title": "메타 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2024-06-25",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "냉철함",
+    "사교적",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.63,
+    "trend": 0.91,
+    "risk": 0.96,
+    "conviction": 0.56
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#3a3a44",
+    "style": "pixie",
+    "suit": "#22304a",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pearls"
+    ]
+   },
+   "cover": [
+    "META"
+   ],
+   "power": 55,
+   "rel": {
+    "mentor": "head_bigtech",
+    "mentees": [
+     "meta_fin",
+     "meta_biz"
+    ],
+    "rival": "goog_sr",
+    "collab": [
+     "macro_3"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    6
+   ]
+  },
+  {
+   "id": "meta_fin",
+   "name": "Arlo Ferrars",
+   "title": "메타 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2018-06-03",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "원칙주의",
+    "과묵함",
+    "꼼꼼함"
+   ],
+   "tendency": {
+    "optimism": 0.98,
+    "trend": -0.84,
+    "risk": 0.84,
+    "conviction": 0.2
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#1c1612",
+    "style": "short",
+    "suit": "#3f3329",
+    "tie": "#8b8f99",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [
+    "META"
+   ],
+   "power": 40,
+   "rel": {
+    "mentor": "meta_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "meta_biz"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    7
+   ]
+  },
+  {
+   "id": "meta_biz",
+   "name": "Quentin Halloway",
+   "title": "메타 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2016-12-18",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "고집 셈",
+    "느긋함",
+    "대담함"
+   ],
+   "tendency": {
+    "optimism": -0.47,
+    "trend": 0.44,
+    "risk": 0.84,
+    "conviction": 0.85
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#1c1612",
+    "style": "crop",
+    "suit": "#3f3329",
+    "tie": "#7a1f2b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [
+    "META"
+   ],
+   "power": 36,
+   "rel": {
+    "mentor": "meta_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "meta_fin"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    8
+   ]
+  },
+  {
+   "id": "goog_sr",
+   "name": "Leander Fairfax",
+   "title": "알파벳 C 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2015-07-11",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "고집 셈",
+    "직설적",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": -0.3,
+    "trend": 0.28,
+    "risk": 0.2,
+    "conviction": 0.37
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#9c7346",
+    "style": "curly",
+    "suit": "#3a2f3f",
+    "tie": "#5a2a5e",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "square"
+    ]
+   },
+   "cover": [
+    "GOOG"
+   ],
+   "power": 54,
+   "rel": {
+    "mentor": "head_bigtech",
+    "mentees": [
+     "goog_fin",
+     "goog_biz"
+    ],
+    "rival": "msft_sr",
+    "collab": [
+     "macro_4"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    9
+   ]
+  },
+  {
+   "id": "goog_fin",
+   "name": "Una Blackwood",
+   "title": "알파벳 C 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2018-02-02",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "예민함",
+    "느긋함",
+    "고집 셈"
+   ],
+   "tendency": {
+    "optimism": -0.65,
+    "trend": -0.16,
+    "risk": 0.65,
+    "conviction": 0.24
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#9c7346",
+    "style": "wave",
+    "suit": "#c99a94",
+    "tie": "#1f3a68",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "GOOG"
+   ],
+   "power": 41,
+   "rel": {
+    "mentor": "goog_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "goog_biz"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    11
+   ]
+  },
+  {
+   "id": "goog_biz",
+   "name": "Rowan Greaves",
+   "title": "알파벳 C 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2025-01-11",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "경쟁적",
+    "직설적",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": -0.06,
+    "trend": 0.14,
+    "risk": 0.44,
+    "conviction": 0.95
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#c9a46a",
+    "style": "slick",
+    "suit": "#17181c",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [
+    "GOOG"
+   ],
+   "power": 43,
+   "rel": {
+    "mentor": "goog_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "goog_fin"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    10
+   ]
+  },
+  {
+   "id": "msft_sr",
+   "name": "Vivienne Prescott",
+   "title": "마이크로소프트 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2024-07-11",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "과묵함",
+    "예민함",
+    "고집 셈"
+   ],
+   "tendency": {
+    "optimism": -0.85,
+    "trend": -0.1,
+    "risk": 0.43,
+    "conviction": 0.57
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#6e4c31",
+    "style": "pixie",
+    "suit": "#17181c",
+    "tie": "#5a2a5e",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "watch"
+    ]
+   },
+   "cover": [
+    "MSFT"
+   ],
+   "power": 57,
+   "rel": {
+    "mentor": "head_bigtech",
+    "mentees": [
+     "msft_fin",
+     "msft_biz"
+    ],
+    "rival": "aapl_sr",
+    "collab": [
+     "macro_5"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    3
+   ]
+  },
+  {
+   "id": "msft_fin",
+   "name": "Astrid Nightingale",
+   "title": "마이크로소프트 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2025-05-08",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "예민함",
+    "과묵함",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": 0.55,
+    "trend": -0.11,
+    "risk": 0.35,
+    "conviction": 0.34
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#2e211a",
+    "style": "bun",
+    "suit": "#b48d5c",
+    "tie": "#2f5a3f",
+    "shoes": "#6b1f2a",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "MSFT"
+   ],
+   "power": 37,
+   "rel": {
+    "mentor": "msft_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "msft_biz"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    5
+   ]
+  },
+  {
+   "id": "msft_biz",
+   "name": "Jude Iverson",
+   "title": "마이크로소프트 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "bigtech_desk",
+   "joined": "2017-04-16",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "낙천적",
+    "다정함",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.11,
+    "trend": -0.4,
+    "risk": 0.66,
+    "conviction": 0.28
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#3a3a44",
+    "style": "wavy",
+    "suit": "#3a2f3f",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [
+    "MSFT"
+   ],
+   "power": 45,
+   "rel": {
+    "mentor": "msft_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "msft_fin"
+    ]
+   },
+   "seat": [
+    "bigtech_desk",
+    4
+   ]
+  },
+  {
+   "id": "nvda_sr",
+   "name": "Emery Merriweather",
+   "title": "엔비디아 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2019-09-11",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "신중함",
+    "예민함",
+    "분석적"
+   ],
+   "tendency": {
+    "optimism": -0.15,
+    "trend": 0.36,
+    "risk": 0.27,
+    "conviction": 0.77
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#3a3a44",
+    "style": "curly",
+    "suit": "#3a2f3f",
+    "tie": "#c9a24b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [
+    "NVDA"
+   ],
+   "power": 53,
+   "rel": {
+    "mentor": "head_semi",
+    "mentees": [
+     "nvda_fin",
+     "nvda_biz"
+    ],
+    "rival": "amd_sr",
+    "collab": [
+     "macro_6"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    12
+   ]
+  },
+  {
+   "id": "nvda_fin",
+   "name": "Camille Park",
+   "title": "엔비디아 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2015-12-06",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "과묵함",
+    "다정함",
+    "대담함"
+   ],
+   "tendency": {
+    "optimism": 0.72,
+    "trend": -0.65,
+    "risk": 0.14,
+    "conviction": 0.17
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#c9a46a",
+    "style": "pixie",
+    "suit": "#2f5a4f",
+    "tie": "#c9a24b",
+    "shoes": "#6b1f2a",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "glasses"
+    ]
+   },
+   "cover": [
+    "NVDA"
+   ],
+   "power": 37,
+   "rel": {
+    "mentor": "nvda_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "nvda_biz"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    14
+   ]
+  },
+  {
+   "id": "nvda_biz",
+   "name": "Yannick Carrow",
+   "title": "엔비디아 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2022-06-07",
+   "career": "신용평가사 출신",
+   "personality": [
+    "차분함",
+    "유머러스",
+    "대담함"
+   ],
+   "tendency": {
+    "optimism": 0.83,
+    "trend": -0.28,
+    "risk": 0.2,
+    "conviction": 0.48
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "slick",
+    "suit": "#3f3329",
+    "tie": "#2f5a3f",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [
+    "NVDA"
+   ],
+   "power": 40,
+   "rel": {
+    "mentor": "nvda_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "nvda_fin"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    13
+   ]
+  },
+  {
+   "id": "amd_sr",
+   "name": "Margot Moreau",
+   "title": "AMD 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2015-07-23",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "열정적",
+    "호기심 많음",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.29,
+    "trend": -0.01,
+    "risk": 0.01,
+    "conviction": 0.13
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#4a3324",
+    "style": "pony",
+    "suit": "#6b2e35",
+    "tie": "#2f5a3f",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "square"
+    ]
+   },
+   "cover": [
+    "AMD"
+   ],
+   "power": 61,
+   "rel": {
+    "mentor": "head_semi",
+    "mentees": [
+     "amd_fin",
+     "amd_biz"
+    ],
+    "rival": "intc_sr",
+    "collab": [
+     "macro_7"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    0
+   ]
+  },
+  {
+   "id": "amd_fin",
+   "name": "Saoirse Merriweather",
+   "title": "AMD 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2016-01-27",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "사교적",
+    "호기심 많음",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": -0.73,
+    "trend": 0.69,
+    "risk": 0.32,
+    "conviction": 0.69
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#c9a46a",
+    "style": "pony",
+    "suit": "#6b2e35",
+    "tie": "#c9a24b",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "AMD"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "amd_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "amd_biz"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    1
+   ]
+  },
+  {
+   "id": "amd_biz",
+   "name": "Conrad Iverson",
+   "title": "AMD 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2021-06-11",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "경쟁적",
+    "꼼꼼함",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": -0.91,
+    "trend": -0.43,
+    "risk": 0.98,
+    "conviction": 0.44
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#1c1612",
+    "style": "wavy",
+    "suit": "#17181c",
+    "tie": "#8b8f99",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "square"
+    ]
+   },
+   "cover": [
+    "AMD"
+   ],
+   "power": 36,
+   "rel": {
+    "mentor": "amd_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "amd_fin"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    2
+   ]
+  },
+  {
+   "id": "intc_sr",
+   "name": "Amara Reyes",
+   "title": "인텔 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2017-04-08",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "신중함",
+    "호기심 많음",
+    "느긋함"
+   ],
+   "tendency": {
+    "optimism": 0.99,
+    "trend": 0.12,
+    "risk": 0.69,
+    "conviction": 0.93
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "pixie",
+    "suit": "#ece4d4",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "pearls"
+    ]
+   },
+   "cover": [
+    "INTC"
+   ],
+   "power": 57,
+   "rel": {
+    "mentor": "head_semi",
+    "mentees": [
+     "intc_fin",
+     "intc_biz"
+    ],
+    "rival": "mu_sr",
+    "collab": [
+     "macro_8"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    9
+   ]
+  },
+  {
+   "id": "intc_fin",
+   "name": "Harrison Castellano",
+   "title": "인텔 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2015-01-28",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "차분함",
+    "고집 셈",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": -0.6,
+    "trend": -0.24,
+    "risk": 0.37,
+    "conviction": 0.44
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#9c7346",
+    "style": "wavy",
+    "suit": "#1f2a44",
+    "tie": "#1f3a68",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [
+    "INTC"
+   ],
+   "power": 41,
+   "rel": {
+    "mentor": "intc_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "intc_biz"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    10
+   ]
+  },
+  {
+   "id": "intc_biz",
+   "name": "Bram Halloway",
+   "title": "인텔 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2025-09-08",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "대담함",
+    "분석적",
+    "과묵함"
+   ],
+   "tendency": {
+    "optimism": 0.66,
+    "trend": 0.4,
+    "risk": 0.88,
+    "conviction": 0.33
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#2e211a",
+    "style": "wavy",
+    "suit": "#4d515a",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "square"
+    ]
+   },
+   "cover": [
+    "INTC"
+   ],
+   "power": 38,
+   "rel": {
+    "mentor": "intc_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "intc_fin"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    11
+   ]
+  },
+  {
+   "id": "mu_sr",
+   "name": "Genevieve Hale",
+   "title": "마이크론 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2016-02-14",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "신중함",
+    "완벽주의",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": 0.41,
+    "trend": 0.26,
+    "risk": 0.21,
+    "conviction": 0.15
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#9c7346",
+    "style": "pony",
+    "suit": "#22304a",
+    "tie": "#c9a24b",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "MU"
+   ],
+   "power": 58,
+   "rel": {
+    "mentor": "head_semi",
+    "mentees": [
+     "mu_fin",
+     "mu_biz"
+    ],
+    "rival": "tsm_sr",
+    "collab": [
+     "macro_9"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    6
+   ]
+  },
+  {
+   "id": "mu_fin",
+   "name": "Declan Larkspur",
+   "title": "마이크론 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2025-06-05",
+   "career": "신용평가사 출신",
+   "personality": [
+    "경쟁적",
+    "낙천적",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": 0.31,
+    "trend": 0.09,
+    "risk": 0.21,
+    "conviction": 0.97
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#9c7346",
+    "style": "short",
+    "suit": "#3a2f3f",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [
+    "MU"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "mu_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "mu_biz"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    8
+   ]
+  },
+  {
+   "id": "mu_biz",
+   "name": "Juliet Haddad",
+   "title": "마이크론 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2022-02-17",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "직설적",
+    "고집 셈",
+    "느긋함"
+   ],
+   "tendency": {
+    "optimism": -0.78,
+    "trend": 0.02,
+    "risk": 0.2,
+    "conviction": 0.07
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "wave",
+    "suit": "#c99a94",
+    "tie": "#8b8f99",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "pearls",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "MU"
+   ],
+   "power": 45,
+   "rel": {
+    "mentor": "mu_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "mu_fin"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    7
+   ]
+  },
+  {
+   "id": "tsm_sr",
+   "name": "Ellis Talbot",
+   "title": "TSMC 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2021-02-06",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "사교적",
+    "대담함",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.82,
+    "trend": -0.16,
+    "risk": 0.91,
+    "conviction": 0.49
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#9c7346",
+    "style": "wavy",
+    "suit": "#1f2a44",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [
+    "TSM"
+   ],
+   "power": 53,
+   "rel": {
+    "mentor": "head_semi",
+    "mentees": [
+     "tsm_fin",
+     "tsm_biz"
+    ],
+    "rival": "alab_sr",
+    "collab": [
+     "macro_10"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    15
+   ]
+  },
+  {
+   "id": "tsm_fin",
+   "name": "Leonie Merriweather",
+   "title": "TSMC 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2023-06-25",
+   "career": "신용평가사 출신",
+   "personality": [
+    "꼼꼼함",
+    "경쟁적",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": -0.72,
+    "trend": -0.0,
+    "risk": 0.06,
+    "conviction": 0.64
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#e3b08a",
+    "hair": "#9c7346",
+    "style": "pixie",
+    "suit": "#22304a",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "TSM"
+   ],
+   "power": 36,
+   "rel": {
+    "mentor": "tsm_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "tsm_biz"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    17
+   ]
+  },
+  {
+   "id": "tsm_biz",
+   "name": "Quinn Ormond",
+   "title": "TSMC 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2024-11-11",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "대담함",
+    "느긋함",
+    "유머러스"
+   ],
+   "tendency": {
+    "optimism": -0.71,
+    "trend": 0.46,
+    "risk": 0.32,
+    "conviction": 0.04
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#4a3324",
+    "style": "long",
+    "suit": "#ece4d4",
+    "tie": "#8b8f99",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "watch"
+    ]
+   },
+   "cover": [
+    "TSM"
+   ],
+   "power": 42,
+   "rel": {
+    "mentor": "tsm_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "tsm_fin"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    16
+   ]
+  },
+  {
+   "id": "alab_sr",
+   "name": "Greer Novak",
+   "title": "아스테라랩스 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2017-07-23",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "원칙주의",
+    "고집 셈",
+    "분석적"
+   ],
+   "tendency": {
+    "optimism": -0.29,
+    "trend": 0.62,
+    "risk": 0.72,
+    "conviction": 0.03
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#3a3a44",
+    "style": "pony",
+    "suit": "#ece4d4",
+    "tie": "#2f5a3f",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [
+    "ALAB"
+   ],
+   "power": 60,
+   "rel": {
+    "mentor": "head_semi",
+    "mentees": [
+     "alab_fin",
+     "alab_biz"
+    ],
+    "rival": "nvda_sr",
+    "collab": [
+     "macro_11"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    3
+   ]
+  },
+  {
+   "id": "alab_fin",
+   "name": "Wren Ormond",
+   "title": "아스테라랩스 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2017-03-19",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "경쟁적",
+    "유머러스",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": 0.37,
+    "trend": 0.82,
+    "risk": 0.93,
+    "conviction": 0.93
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#4a3324",
+    "style": "pony",
+    "suit": "#b48d5c",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "ALAB"
+   ],
+   "power": 35,
+   "rel": {
+    "mentor": "alab_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "alab_biz"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    5
+   ]
+  },
+  {
+   "id": "alab_biz",
+   "name": "Xavier Ellery",
+   "title": "아스테라랩스 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "semi_desk",
+   "joined": "2020-09-04",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "낙천적",
+    "고집 셈",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": -0.51,
+    "trend": 0.43,
+    "risk": 0.25,
+    "conviction": 0.58
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#3a3a44",
+    "style": "curly",
+    "suit": "#3a2f3f",
+    "tie": "#7a1f2b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pin"
+    ]
+   },
+   "cover": [
+    "ALAB"
+   ],
+   "power": 37,
+   "rel": {
+    "mentor": "alab_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "alab_fin"
+    ]
+   },
+   "seat": [
+    "semi_desk",
+    4
+   ]
+  },
+  {
+   "id": "ant_sr",
+   "name": "Josephine Finch",
+   "title": "앤트로픽 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2019-07-26",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "꼼꼼함",
+    "완벽주의",
+    "경쟁적"
+   ],
+   "tendency": {
+    "optimism": 0.48,
+    "trend": -0.54,
+    "risk": 0.91,
+    "conviction": 0.23
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#c9a46a",
+    "style": "wave",
+    "suit": "#b48d5c",
+    "tie": "#7a1f2b",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "acc": [
+     "brooch",
+     "cuff"
+    ]
+   },
+   "cover": [
+    "ANT"
+   ],
+   "power": 52,
+   "rel": {
+    "mentor": "head_growth",
+    "mentees": [
+     "ant_fin",
+     "ant_biz"
+    ],
+    "rival": "pltr_sr",
+    "collab": [
+     "macro_12"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    6
+   ]
+  },
+  {
+   "id": "ant_fin",
+   "name": "Harrison Finch",
+   "title": "앤트로픽 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2016-03-03",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "차분함",
+    "냉철함",
+    "유머러스"
+   ],
+   "tendency": {
+    "optimism": 0.93,
+    "trend": 0.2,
+    "risk": 0.59,
+    "conviction": 0.63
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#2e211a",
+    "style": "crop",
+    "suit": "#2d3038",
+    "tie": "#8b8f99",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pin"
+    ]
+   },
+   "cover": [
+    "ANT"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "ant_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "ant_biz"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    7
+   ]
+  },
+  {
+   "id": "ant_biz",
+   "name": "Blythe Gresham",
+   "title": "앤트로픽 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2021-05-04",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "열정적",
+    "유머러스",
+    "꼼꼼함"
+   ],
+   "tendency": {
+    "optimism": 0.19,
+    "trend": -0.02,
+    "risk": 0.45,
+    "conviction": 0.26
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "long",
+    "suit": "#22304a",
+    "tie": "#8b8f99",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "glasses"
+    ]
+   },
+   "cover": [
+    "ANT"
+   ],
+   "power": 37,
+   "rel": {
+    "mentor": "ant_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "ant_fin"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    8
+   ]
+  },
+  {
+   "id": "pltr_sr",
+   "name": "Adrian Nightingale",
+   "title": "팔란티어 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2017-05-26",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "냉철함",
+    "꼼꼼함",
+    "경쟁적"
+   ],
+   "tendency": {
+    "optimism": 0.35,
+    "trend": -0.06,
+    "risk": 0.3,
+    "conviction": 0.33
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#c9a46a",
+    "style": "crop",
+    "suit": "#22303f",
+    "tie": "#1f3a68",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [
+    "PLTR"
+   ],
+   "power": 61,
+   "rel": {
+    "mentor": "head_growth",
+    "mentees": [
+     "pltr_fin",
+     "pltr_biz"
+    ],
+    "rival": "spcx_sr",
+    "collab": [
+     "macro_1"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    0
+   ]
+  },
+  {
+   "id": "pltr_fin",
+   "name": "Tamsin Ormond",
+   "title": "팔란티어 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2023-10-18",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "느긋함",
+    "신중함",
+    "경쟁적"
+   ],
+   "tendency": {
+    "optimism": -0.39,
+    "trend": 0.57,
+    "risk": 0.53,
+    "conviction": 0.52
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#3a3a44",
+    "style": "pony",
+    "suit": "#6b2e35",
+    "tie": "#c9a24b",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [
+    "PLTR"
+   ],
+   "power": 40,
+   "rel": {
+    "mentor": "pltr_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "pltr_biz"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    1
+   ]
+  },
+  {
+   "id": "pltr_biz",
+   "name": "Amara Vale",
+   "title": "팔란티어 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2021-02-06",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "분석적",
+    "대담함",
+    "원칙주의"
+   ],
+   "tendency": {
+    "optimism": 0.72,
+    "trend": 0.41,
+    "risk": 0.22,
+    "conviction": 0.58
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#6e4c31",
+    "style": "bun",
+    "suit": "#17181c",
+    "tie": "#1f3a68",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "cuff"
+    ]
+   },
+   "cover": [
+    "PLTR"
+   ],
+   "power": 37,
+   "rel": {
+    "mentor": "pltr_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "pltr_fin"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    2
+   ]
+  },
+  {
+   "id": "spcx_sr",
+   "name": "Oscar Takeda",
+   "title": "스페이스X 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2020-12-05",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "냉철함",
+    "다정함",
+    "과묵함"
+   ],
+   "tendency": {
+    "optimism": -0.58,
+    "trend": -0.84,
+    "risk": 0.5,
+    "conviction": 0.81
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#9c7346",
+    "style": "crop",
+    "suit": "#17181c",
+    "tie": "#8b8f99",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [
+    "SPCX"
+   ],
+   "power": 58,
+   "rel": {
+    "mentor": "head_growth",
+    "mentees": [
+     "spcx_fin",
+     "spcx_biz"
+    ],
+    "rival": "tsla_sr",
+    "collab": [
+     "macro_2"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    3
+   ]
+  },
+  {
+   "id": "spcx_fin",
+   "name": "Elodie Bellamy",
+   "title": "스페이스X 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2021-09-07",
+   "career": "신용평가사 출신",
+   "personality": [
+    "느긋함",
+    "유머러스",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": -0.17,
+    "trend": 0.45,
+    "risk": 0.39,
+    "conviction": 0.51
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#e3b08a",
+    "hair": "#1c1612",
+    "style": "wave",
+    "suit": "#b48d5c",
+    "tie": "#8b8f99",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [
+    "SPCX"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "spcx_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "spcx_biz"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    4
+   ]
+  },
+  {
+   "id": "spcx_biz",
+   "name": "Lorelei Blackwood",
+   "title": "스페이스X 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2014-05-28",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "다정함",
+    "신중함",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": 0.47,
+    "trend": 0.69,
+    "risk": 0.09,
+    "conviction": 0.28
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#3a3a44",
+    "style": "bob",
+    "suit": "#22304a",
+    "tie": "#5a2a5e",
+    "shoes": "#ece4d4",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "SPCX"
+   ],
+   "power": 41,
+   "rel": {
+    "mentor": "spcx_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "spcx_fin"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    5
+   ]
+  },
+  {
+   "id": "tsla_sr",
+   "name": "Katarina Blackwood",
+   "title": "테슬라 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2016-11-13",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "열정적",
+    "신중함",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": -0.37,
+    "trend": 0.71,
+    "risk": 0.76,
+    "conviction": 0.69
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#9c7346",
+    "style": "pixie",
+    "suit": "#6b2e35",
+    "tie": "#c9a24b",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "cuff"
+    ]
+   },
+   "cover": [
+    "TSLA"
+   ],
+   "power": 51,
+   "rel": {
+    "mentor": "head_growth",
+    "mentees": [
+     "tsla_fin",
+     "tsla_biz"
+    ],
+    "rival": "ant_sr",
+    "collab": [
+     "macro_3"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    9
+   ]
+  },
+  {
+   "id": "tsla_fin",
+   "name": "Quentin Lockhart",
+   "title": "테슬라 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2024-04-25",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "직설적",
+    "예민함",
+    "고집 셈"
+   ],
+   "tendency": {
+    "optimism": -0.16,
+    "trend": -0.2,
+    "risk": 0.4,
+    "conviction": 0.38
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#9c7346",
+    "style": "wavy",
+    "suit": "#3f3329",
+    "tie": "#7a1f2b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [
+    "TSLA"
+   ],
+   "power": 39,
+   "rel": {
+    "mentor": "tsla_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "tsla_biz"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    11
+   ]
+  },
+  {
+   "id": "tsla_biz",
+   "name": "Romy Rook",
+   "title": "테슬라 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "growth_desk",
+   "joined": "2024-04-26",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "열정적",
+    "느긋함",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": 0.72,
+    "trend": -0.07,
+    "risk": 0.31,
+    "conviction": 0.85
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#2e211a",
+    "style": "wave",
+    "suit": "#2f5a4f",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "square"
+    ]
+   },
+   "cover": [
+    "TSLA"
+   ],
+   "power": 42,
+   "rel": {
+    "mentor": "tsla_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "tsla_fin"
+    ]
+   },
+   "seat": [
+    "growth_desk",
+    10
+   ]
+  },
+  {
+   "id": "kr_sr",
+   "name": "Yannick Rook",
+   "title": "크로거 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2018-11-17",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "다정함",
+    "차분함",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": 0.32,
+    "trend": 0.85,
+    "risk": 0.0,
+    "conviction": 0.56
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "short",
+    "suit": "#3a2f3f",
+    "tie": "#1f3a68",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [
+    "KR"
+   ],
+   "power": 60,
+   "rel": {
+    "mentor": "head_consumer",
+    "mentees": [
+     "kr_fin",
+     "kr_biz"
+    ],
+    "rival": "cost_sr",
+    "collab": [
+     "macro_4"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    0
+   ]
+  },
+  {
+   "id": "kr_fin",
+   "name": "Ulric Kowalski",
+   "title": "크로거 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2024-07-07",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "고집 셈",
+    "분석적",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": 0.23,
+    "trend": 0.31,
+    "risk": 0.53,
+    "conviction": 0.87
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#3a3a44",
+    "style": "wavy",
+    "suit": "#4d515a",
+    "tie": "#8b8f99",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [
+    "KR"
+   ],
+   "power": 41,
+   "rel": {
+    "mentor": "kr_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "kr_biz"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    1
+   ]
+  },
+  {
+   "id": "kr_biz",
+   "name": "Greer Northcott",
+   "title": "크로거 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2019-12-16",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "예민함",
+    "차분함",
+    "원칙주의"
+   ],
+   "tendency": {
+    "optimism": -0.86,
+    "trend": -0.67,
+    "risk": 0.78,
+    "conviction": 0.57
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#6e4c31",
+    "style": "wave",
+    "suit": "#2f5a4f",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "square"
+    ]
+   },
+   "cover": [
+    "KR"
+   ],
+   "power": 36,
+   "rel": {
+    "mentor": "kr_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "kr_fin"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    2
+   ]
+  },
+  {
+   "id": "cost_sr",
+   "name": "Saoirse Moreau",
+   "title": "코스트코 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2023-09-09",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "분석적",
+    "신중함",
+    "느긋함"
+   ],
+   "tendency": {
+    "optimism": -0.43,
+    "trend": -0.3,
+    "risk": 0.68,
+    "conviction": 0.49
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#c9a46a",
+    "style": "pixie",
+    "suit": "#c99a94",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "COST"
+   ],
+   "power": 59,
+   "rel": {
+    "mentor": "head_consumer",
+    "mentees": [
+     "cost_fin",
+     "cost_biz"
+    ],
+    "rival": "mc_sr",
+    "collab": [
+     "macro_5"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    3
+   ]
+  },
+  {
+   "id": "cost_fin",
+   "name": "Zane Halloway",
+   "title": "코스트코 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2017-08-03",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "열정적",
+    "느긋함",
+    "과묵함"
+   ],
+   "tendency": {
+    "optimism": -0.48,
+    "trend": -0.44,
+    "risk": 0.32,
+    "conviction": 0.96
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#2e211a",
+    "style": "short",
+    "suit": "#17181c",
+    "tie": "#c9a24b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [
+    "COST"
+   ],
+   "power": 38,
+   "rel": {
+    "mentor": "cost_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "cost_biz"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    4
+   ]
+  },
+  {
+   "id": "cost_biz",
+   "name": "Celeste Kowalski",
+   "title": "코스트코 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2016-10-26",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "대담함",
+    "예민함",
+    "호기심 많음"
+   ],
+   "tendency": {
+    "optimism": 0.96,
+    "trend": 0.56,
+    "risk": 0.36,
+    "conviction": 0.43
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#2e211a",
+    "style": "bun",
+    "suit": "#c99a94",
+    "tie": "#8b8f99",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "earrings"
+    ]
+   },
+   "cover": [
+    "COST"
+   ],
+   "power": 37,
+   "rel": {
+    "mentor": "cost_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "cost_fin"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    5
+   ]
+  },
+  {
+   "id": "mc_sr",
+   "name": "Astrid Greaves",
+   "title": "LVMH 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2026-02-24",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "예민함",
+    "냉철함",
+    "유머러스"
+   ],
+   "tendency": {
+    "optimism": -0.91,
+    "trend": 0.64,
+    "risk": 0.52,
+    "conviction": 0.11
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#1c1612",
+    "style": "bun",
+    "suit": "#22304a",
+    "tie": "#1f3a68",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pearls",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "MC"
+   ],
+   "power": 52,
+   "rel": {
+    "mentor": "head_consumer",
+    "mentees": [
+     "mc_fin",
+     "mc_biz"
+    ],
+    "rival": "ker_sr",
+    "collab": [
+     "macro_6"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    9
+   ]
+  },
+  {
+   "id": "mc_fin",
+   "name": "Kenji Kowalski",
+   "title": "LVMH 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2017-12-18",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "원칙주의",
+    "호기심 많음",
+    "대담함"
+   ],
+   "tendency": {
+    "optimism": -0.83,
+    "trend": -0.77,
+    "risk": 0.0,
+    "conviction": 0.69
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "slick",
+    "suit": "#2d3038",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [
+    "MC"
+   ],
+   "power": 39,
+   "rel": {
+    "mentor": "mc_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "mc_biz"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    11
+   ]
+  },
+  {
+   "id": "mc_biz",
+   "name": "Emery Blackwood",
+   "title": "LVMH 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2026-05-12",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "고집 셈",
+    "원칙주의",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": 0.44,
+    "trend": 0.08,
+    "risk": 0.93,
+    "conviction": 0.45
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#3a3a44",
+    "style": "crop",
+    "suit": "#3f3329",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [
+    "MC"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "mc_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "mc_fin"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    10
+   ]
+  },
+  {
+   "id": "ker_sr",
+   "name": "Jude Thorne",
+   "title": "케링 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2023-04-15",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "호기심 많음",
+    "예민함",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.87,
+    "trend": 0.08,
+    "risk": 0.07,
+    "conviction": 0.17
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#9c7346",
+    "style": "slick",
+    "suit": "#22303f",
+    "tie": "#1f3a68",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [
+    "KER"
+   ],
+   "power": 52,
+   "rel": {
+    "mentor": "head_consumer",
+    "mentees": [
+     "ker_fin",
+     "ker_biz"
+    ],
+    "rival": "or_sr",
+    "collab": [
+     "macro_7"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    12
+   ]
+  },
+  {
+   "id": "ker_fin",
+   "name": "Benedict Nightingale",
+   "title": "케링 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2023-02-21",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "유머러스",
+    "열정적",
+    "사교적"
+   ],
+   "tendency": {
+    "optimism": 0.54,
+    "trend": 0.77,
+    "risk": 0.47,
+    "conviction": 0.72
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#4a3324",
+    "style": "wavy",
+    "suit": "#4d515a",
+    "tie": "#7a1f2b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [
+    "KER"
+   ],
+   "power": 43,
+   "rel": {
+    "mentor": "ker_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "ker_biz"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    13
+   ]
+  },
+  {
+   "id": "ker_biz",
+   "name": "Ophelia Vale",
+   "title": "케링 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2021-12-08",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "경쟁적",
+    "유머러스",
+    "신중함"
+   ],
+   "tendency": {
+    "optimism": 0.62,
+    "trend": -0.59,
+    "risk": 0.66,
+    "conviction": 0.91
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#3a3a44",
+    "style": "wave",
+    "suit": "#b48d5c",
+    "tie": "#5a2a5e",
+    "shoes": "#ece4d4",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [
+    "KER"
+   ],
+   "power": 36,
+   "rel": {
+    "mentor": "ker_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "ker_fin"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    14
+   ]
+  },
+  {
+   "id": "or_sr",
+   "name": "Oscar Pembroke",
+   "title": "로레알 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2022-08-11",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "유머러스",
+    "냉철함",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": 0.05,
+    "trend": -0.8,
+    "risk": 0.07,
+    "conviction": 0.98
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#2e211a",
+    "style": "slick",
+    "suit": "#22303f",
+    "tie": "#7a1f2b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [
+    "OR"
+   ],
+   "power": 59,
+   "rel": {
+    "mentor": "head_consumer",
+    "mentees": [
+     "or_fin",
+     "or_biz"
+    ],
+    "rival": "kr_sr",
+    "collab": [
+     "macro_8"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    6
+   ]
+  },
+  {
+   "id": "or_fin",
+   "name": "Benedict Larkspur",
+   "title": "로레알 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2016-07-20",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "완벽주의",
+    "느긋함",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": 0.66,
+    "trend": -0.02,
+    "risk": 0.98,
+    "conviction": 0.03
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#4a3324",
+    "style": "slick",
+    "suit": "#4d515a",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [
+    "OR"
+   ],
+   "power": 43,
+   "rel": {
+    "mentor": "or_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "or_biz"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    7
+   ]
+  },
+  {
+   "id": "or_biz",
+   "name": "Adrian Pembroke",
+   "title": "로레알 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "consumer_desk",
+   "joined": "2016-05-24",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "경쟁적",
+    "유머러스",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": -0.11,
+    "trend": 0.95,
+    "risk": 0.22,
+    "conviction": 0.64
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#6e4c31",
+    "style": "short",
+    "suit": "#4d515a",
+    "tie": "#2f5a3f",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pin"
+    ]
+   },
+   "cover": [
+    "OR"
+   ],
+   "power": 43,
+   "rel": {
+    "mentor": "or_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "or_fin"
+    ]
+   },
+   "seat": [
+    "consumer_desk",
+    8
+   ]
+  },
+  {
+   "id": "pfe_sr",
+   "name": "Daphne Castellano",
+   "title": "화이자 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2026-01-14",
+   "career": "신용평가사 출신",
+   "personality": [
+    "원칙주의",
+    "꼼꼼함",
+    "신중함"
+   ],
+   "tendency": {
+    "optimism": 0.46,
+    "trend": 0.1,
+    "risk": 0.13,
+    "conviction": 0.16
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "wave",
+    "suit": "#b48d5c",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "earrings",
+     "pearls"
+    ]
+   },
+   "cover": [
+    "PFE"
+   ],
+   "power": 52,
+   "rel": {
+    "mentor": "head_health",
+    "mentees": [
+     "pfe_fin",
+     "pfe_biz"
+    ],
+    "rival": "jnj_sr",
+    "collab": [
+     "macro_9"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    3
+   ]
+  },
+  {
+   "id": "pfe_fin",
+   "name": "Priya Moreau",
+   "title": "화이자 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2015-09-13",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "사교적",
+    "직설적",
+    "신중함"
+   ],
+   "tendency": {
+    "optimism": -0.95,
+    "trend": -0.7,
+    "risk": 0.99,
+    "conviction": 0.16
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#6e4c31",
+    "style": "pony",
+    "suit": "#c99a94",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pearls",
+     "scarf"
+    ]
+   },
+   "cover": [
+    "PFE"
+   ],
+   "power": 43,
+   "rel": {
+    "mentor": "pfe_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "pfe_biz"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    5
+   ]
+  },
+  {
+   "id": "pfe_biz",
+   "name": "Declan Crane",
+   "title": "화이자 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2017-11-19",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "낙천적",
+    "차분함",
+    "유머러스"
+   ],
+   "tendency": {
+    "optimism": 0.91,
+    "trend": -0.42,
+    "risk": 0.13,
+    "conviction": 0.18
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#3a3a44",
+    "style": "slick",
+    "suit": "#4d515a",
+    "tie": "#c9a24b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pin"
+    ]
+   },
+   "cover": [
+    "PFE"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "pfe_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "pfe_fin"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    4
+   ]
+  },
+  {
+   "id": "jnj_sr",
+   "name": "Tobias Finch",
+   "title": "존슨앤존슨 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2014-09-07",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "분석적",
+    "대담함",
+    "과묵함"
+   ],
+   "tendency": {
+    "optimism": 0.77,
+    "trend": -0.83,
+    "risk": 0.61,
+    "conviction": 0.03
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "short",
+    "suit": "#17181c",
+    "tie": "#8b8f99",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [
+    "JNJ"
+   ],
+   "power": 59,
+   "rel": {
+    "mentor": "head_health",
+    "mentees": [
+     "jnj_fin",
+     "jnj_biz"
+    ],
+    "rival": "lly_sr",
+    "collab": [
+     "macro_10"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    0
+   ]
+  },
+  {
+   "id": "jnj_fin",
+   "name": "Lionel Ingram",
+   "title": "존슨앤존슨 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2026-09-23",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "냉철함",
+    "과묵함",
+    "경쟁적"
+   ],
+   "tendency": {
+    "optimism": 0.19,
+    "trend": 0.52,
+    "risk": 0.64,
+    "conviction": 0.15
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#2e211a",
+    "style": "short",
+    "suit": "#4d515a",
+    "tie": "#c9a24b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [
+    "JNJ"
+   ],
+   "power": 38,
+   "rel": {
+    "mentor": "jnj_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "jnj_biz"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    1
+   ]
+  },
+  {
+   "id": "jnj_biz",
+   "name": "Cyril Sterling",
+   "title": "존슨앤존슨 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2024-05-26",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "낙천적",
+    "느긋함",
+    "호기심 많음"
+   ],
+   "tendency": {
+    "optimism": -0.89,
+    "trend": -0.54,
+    "risk": 0.53,
+    "conviction": 0.29
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#2e211a",
+    "style": "curly",
+    "suit": "#3f3329",
+    "tie": "#8b8f99",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [
+    "JNJ"
+   ],
+   "power": 37,
+   "rel": {
+    "mentor": "jnj_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "jnj_fin"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    2
+   ]
+  },
+  {
+   "id": "lly_sr",
+   "name": "Percival Ferrars",
+   "title": "일라이릴리 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2017-06-11",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "차분함",
+    "분석적",
+    "꼼꼼함"
+   ],
+   "tendency": {
+    "optimism": 0.68,
+    "trend": 0.77,
+    "risk": 0.52,
+    "conviction": 0.55
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#1c1612",
+    "style": "side",
+    "suit": "#3a2f3f",
+    "tie": "#1f3a68",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "square"
+    ]
+   },
+   "cover": [
+    "LLY"
+   ],
+   "power": 52,
+   "rel": {
+    "mentor": "head_health",
+    "mentees": [
+     "lly_fin",
+     "lly_biz"
+    ],
+    "rival": "pfe_sr",
+    "collab": [
+     "macro_11"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    6
+   ]
+  },
+  {
+   "id": "lly_fin",
+   "name": "Camille Delacroix",
+   "title": "일라이릴리 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2025-12-23",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "원칙주의",
+    "다정함",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.25,
+    "trend": -0.76,
+    "risk": 0.12,
+    "conviction": 0.86
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#c9a46a",
+    "style": "pixie",
+    "suit": "#2f5a4f",
+    "tie": "#c9a24b",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "cuff",
+     "pearls"
+    ]
+   },
+   "cover": [
+    "LLY"
+   ],
+   "power": 35,
+   "rel": {
+    "mentor": "lly_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "lly_biz"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    8
+   ]
+  },
+  {
+   "id": "lly_biz",
+   "name": "Romy Wexford",
+   "title": "일라이릴리 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "room": "health_desk",
+   "joined": "2023-02-03",
+   "career": "신용평가사 출신",
+   "personality": [
+    "냉철함",
+    "호기심 많음",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": -0.61,
+    "trend": 0.7,
+    "risk": 0.46,
+    "conviction": 0.71
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#4a3324",
+    "style": "bun",
+    "suit": "#22304a",
+    "tie": "#2f5a3f",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "scarf",
+     "watch"
+    ]
+   },
+   "cover": [
+    "LLY"
+   ],
+   "power": 44,
+   "rel": {
+    "mentor": "lly_sr",
+    "mentees": [],
+    "rival": null,
+    "collab": [
+     "lly_fin"
+    ]
+   },
+   "seat": [
+    "health_desk",
+    7
+   ]
+  },
+  {
+   "id": "head_macro",
+   "name": "Henry Caldwell",
+   "title": "거시 과장",
+   "rank": "과장",
+   "dept": "RA 거시",
+   "room": "macro_head",
+   "joined": "2018-08-26",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "대담함",
+    "유머러스",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": 0.16,
+    "trend": -0.97,
+    "risk": 0.3,
+    "conviction": 0.68
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#3a3a44",
+    "style": "short",
+    "suit": "#17181c",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [],
+   "power": 63,
+   "rel": {
+    "mentor": null,
+    "mentees": [
+     "macro_1"
+    ],
+    "rival": "head_health",
+    "collab": []
+   },
+   "seat": [
+    "macro_head",
+    0
+   ]
+  },
+  {
+   "id": "macro_1",
+   "name": "Elliot Davenport",
+   "title": "거시 Risk 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2023-09-26",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "느긋함",
+    "분석적",
+    "경쟁적"
+   ],
+   "tendency": {
+    "optimism": 0.64,
+    "trend": -0.68,
+    "risk": 0.18,
+    "conviction": 0.64
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#4a3324",
+    "style": "curly",
+    "suit": "#4d515a",
+    "tie": "#c9a24b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": "head_macro",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    10
+   ]
+  },
+  {
+   "id": "macro_2",
+   "name": "Saoirse Carrow",
+   "title": "FED 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2019-09-08",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "유머러스",
+    "낙천적",
+    "냉철함"
+   ],
+   "tendency": {
+    "optimism": 0.43,
+    "trend": 0.83,
+    "risk": 0.12,
+    "conviction": 0.48
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#3a3a44",
+    "style": "wave",
+    "suit": "#22304a",
+    "tie": "#c9a24b",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "acc": [
+     "scarf",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 41,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    4
+   ]
+  },
+  {
+   "id": "macro_3",
+   "name": "Kieran Sterling",
+   "title": "인수·합병 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2023-01-08",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "경쟁적",
+    "열정적",
+    "대담함"
+   ],
+   "tendency": {
+    "optimism": -0.14,
+    "trend": -0.68,
+    "risk": 0.06,
+    "conviction": 0.53
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#c9a46a",
+    "style": "curly",
+    "suit": "#3f3329",
+    "tie": "#8b8f99",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    6
+   ]
+  },
+  {
+   "id": "macro_4",
+   "name": "Grady Davenport",
+   "title": "주식·밸류에이션 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2022-11-14",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "낙천적",
+    "예민함",
+    "냉철함"
+   ],
+   "tendency": {
+    "optimism": -0.59,
+    "trend": -0.76,
+    "risk": 0.47,
+    "conviction": 0.46
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#1c1612",
+    "style": "side",
+    "suit": "#17181c",
+    "tie": "#7a1f2b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 45,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    0
+   ]
+  },
+  {
+   "id": "macro_5",
+   "name": "Josephine Vance",
+   "title": "배당 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2023-08-15",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "신중함",
+    "느긋함",
+    "고집 셈"
+   ],
+   "tendency": {
+    "optimism": -0.93,
+    "trend": 0.96,
+    "risk": 0.15,
+    "conviction": 0.31
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#4a3324",
+    "style": "pixie",
+    "suit": "#6b2e35",
+    "tie": "#c9a24b",
+    "shoes": "#6b1f2a",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pearls"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    7
+   ]
+  },
+  {
+   "id": "macro_6",
+   "name": "Zelda Sinclair",
+   "title": "지수 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2023-04-02",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "대담함",
+    "과묵함",
+    "유머러스"
+   ],
+   "tendency": {
+    "optimism": 0.88,
+    "trend": 0.49,
+    "risk": 0.5,
+    "conviction": 0.25
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#1c1612",
+    "style": "pixie",
+    "suit": "#2f5a4f",
+    "tie": "#5a2a5e",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "scarf",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 44,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    1
+   ]
+  },
+  {
+   "id": "macro_7",
+   "name": "Ines Oakes",
+   "title": "펀드 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2015-05-21",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "경쟁적",
+    "분석적",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": 0.66,
+    "trend": -0.33,
+    "risk": 0.43,
+    "conviction": 0.09
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#3a3a44",
+    "style": "wave",
+    "suit": "#b48d5c",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 44,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    2
+   ]
+  },
+  {
+   "id": "macro_8",
+   "name": "Verity Crane",
+   "title": "지표통계 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2026-07-14",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "다정함",
+    "과묵함",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": 0.38,
+    "trend": 0.13,
+    "risk": 0.65,
+    "conviction": 0.23
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#9c7346",
+    "style": "bun",
+    "suit": "#c99a94",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "glasses"
+    ]
+   },
+   "cover": [],
+   "power": 40,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    5
+   ]
+  },
+  {
+   "id": "macro_9",
+   "name": "Clementine Yardley",
+   "title": "선물 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2023-02-20",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "고집 셈",
+    "분석적",
+    "대담함"
+   ],
+   "tendency": {
+    "optimism": 0.24,
+    "trend": -0.02,
+    "risk": 0.26,
+    "conviction": 0.31
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#c9a46a",
+    "style": "long",
+    "suit": "#b48d5c",
+    "tie": "#7a1f2b",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "cuff",
+     "pearls"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    8
+   ]
+  },
+  {
+   "id": "macro_10",
+   "name": "Juliet Sinclair",
+   "title": "외환 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2015-02-21",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "사교적",
+    "분석적",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": -0.15,
+    "trend": -0.41,
+    "risk": 0.34,
+    "conviction": 0.06
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#2e211a",
+    "style": "wave",
+    "suit": "#c99a94",
+    "tie": "#1f3a68",
+    "shoes": "#ece4d4",
+    "bottom": "pants",
+    "acc": [
+     "brooch",
+     "cuff"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    11
+   ]
+  },
+  {
+   "id": "macro_11",
+   "name": "Vivienne Yardley",
+   "title": "섹터·산업 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2018-12-23",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "차분함",
+    "꼼꼼함",
+    "분석적"
+   ],
+   "tendency": {
+    "optimism": -0.66,
+    "trend": -0.85,
+    "risk": 0.02,
+    "conviction": 0.23
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#9c7346",
+    "style": "bun",
+    "suit": "#ece4d4",
+    "tie": "#5a2a5e",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 44,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    3
+   ]
+  },
+  {
+   "id": "macro_12",
+   "name": "Otis Ainsworth",
+   "title": "부동산 담당",
+   "rank": "애널리스트",
+   "dept": "RA 거시",
+   "room": "macro_desk",
+   "joined": "2017-08-11",
+   "career": "신용평가사 출신",
+   "personality": [
+    "유머러스",
+    "예민함",
+    "원칙주의"
+   ],
+   "tendency": {
+    "optimism": -0.92,
+    "trend": -0.54,
+    "risk": 0.5,
+    "conviction": 0.33
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#6e4c31",
+    "style": "slick",
+    "suit": "#22303f",
+    "tie": "#c9a24b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "macro_desk",
+    9
+   ]
+  },
+  {
+   "id": "reg_0",
+   "name": "Grady Greaves",
+   "title": "규제·뉴스 데스크장",
+   "rank": "수석 애널리스트",
+   "dept": "규제·뉴스",
+   "room": "reg_desk",
+   "joined": "2024-04-09",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "원칙주의",
+    "냉철함",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": -0.76,
+    "trend": 0.63,
+    "risk": 0.33,
+    "conviction": 0.6
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#3a3a44",
+    "style": "slick",
+    "suit": "#4d515a",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 58,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "reg_desk",
+    0
+   ]
+  },
+  {
+   "id": "reg_1",
+   "name": "Tamsin Dunmore",
+   "title": "감독·법률 담당",
+   "rank": "애널리스트",
+   "dept": "규제·뉴스",
+   "room": "reg_desk",
+   "joined": "2019-03-09",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "꼼꼼함",
+    "고집 셈",
+    "과묵함"
+   ],
+   "tendency": {
+    "optimism": 0.34,
+    "trend": 0.14,
+    "risk": 0.67,
+    "conviction": 0.39
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#c9a46a",
+    "style": "bob",
+    "suit": "#c99a94",
+    "tie": "#8b8f99",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "brooch",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 40,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "reg_desk",
+    1
+   ]
+  },
+  {
+   "id": "reg_2",
+   "name": "Willa Kingsley",
+   "title": "정치·뉴스 담당",
+   "rank": "애널리스트",
+   "dept": "규제·뉴스",
+   "room": "reg_desk",
+   "joined": "2015-08-07",
+   "career": "신용평가사 출신",
+   "personality": [
+    "느긋함",
+    "완벽주의",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": -0.32,
+    "trend": 0.64,
+    "risk": 0.38,
+    "conviction": 0.82
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#e3b08a",
+    "hair": "#4a3324",
+    "style": "long",
+    "suit": "#22304a",
+    "tie": "#8b8f99",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "acc": [
+     "brooch",
+     "glasses"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "reg_desk",
+    2
+   ]
+  },
+  {
+   "id": "ta_0",
+   "name": "Verity Bramwell",
+   "title": "기술적분석 수석",
+   "rank": "수석 애널리스트",
+   "dept": "기술적분석",
+   "room": "ta_desk",
+   "joined": "2014-08-17",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "경쟁적",
+    "냉철함",
+    "꼼꼼함"
+   ],
+   "tendency": {
+    "optimism": 0.85,
+    "trend": -0.35,
+    "risk": 0.91,
+    "conviction": 0.49
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#2e211a",
+    "style": "long",
+    "suit": "#6b2e35",
+    "tie": "#c9a24b",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "scarf"
+    ]
+   },
+   "cover": [],
+   "power": 60,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": "nvda_sr",
+    "collab": []
+   },
+   "seat": [
+    "ta_desk",
+    0
+   ]
+  },
+  {
+   "id": "ta_1",
+   "name": "Petra Hale",
+   "title": "기술적분석 애널리스트",
+   "rank": "애널리스트",
+   "dept": "기술적분석",
+   "room": "ta_desk",
+   "joined": "2019-10-17",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "직설적",
+    "완벽주의",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": -0.44,
+    "trend": -0.2,
+    "risk": 0.74,
+    "conviction": 0.21
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#4a3324",
+    "style": "long",
+    "suit": "#2f5a4f",
+    "tie": "#5a2a5e",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 39,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "ta_desk",
+    1
+   ]
+  },
+  {
+   "id": "quant_0",
+   "name": "Wren Sterling",
+   "title": "집계 담당 퀀트",
+   "rank": "애널리스트",
+   "dept": "Quant",
+   "room": "quant_room",
+   "joined": "2015-04-27",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "고집 셈",
+    "원칙주의",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.05,
+    "trend": -0.38,
+    "risk": 0.56,
+    "conviction": 0.33
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#4a3324",
+    "style": "pixie",
+    "suit": "#ece4d4",
+    "tie": "#c9a24b",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "scarf",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 38,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "quant_room",
+    2
+   ]
+  },
+  {
+   "id": "quant_1",
+   "name": "Delphine Whitmore",
+   "title": "채점 담당 퀀트",
+   "rank": "애널리스트",
+   "dept": "Quant",
+   "room": "quant_room",
+   "joined": "2015-10-01",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "느긋함",
+    "완벽주의",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": 0.89,
+    "trend": -0.93,
+    "risk": 0.58,
+    "conviction": 0.13
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#9a6644",
+    "hair": "#c9a46a",
+    "style": "bob",
+    "suit": "#22304a",
+    "tie": "#1f3a68",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "cuff"
+    ]
+   },
+   "cover": [],
+   "power": 39,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "quant_room",
+    1
+   ]
+  },
+  {
+   "id": "quant_2",
+   "name": "Fabian Greaves",
+   "title": "구간 보정 담당 퀀트",
+   "rank": "애널리스트",
+   "dept": "Quant",
+   "room": "quant_room",
+   "joined": "2025-07-04",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "경쟁적",
+    "느긋함",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": -0.58,
+    "trend": 0.37,
+    "risk": 0.36,
+    "conviction": 0.05
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#9c7346",
+    "style": "crop",
+    "suit": "#17181c",
+    "tie": "#c9a24b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 41,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "quant_room",
+    0
+   ]
+  },
+  {
+   "id": "scout_0",
+   "name": "Xavier Park",
+   "title": "신종목발굴 팀장",
+   "rank": "팀장",
+   "dept": "신종목발굴",
+   "room": "scout_desk",
+   "joined": "2024-10-10",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "열정적",
+    "신중함",
+    "사교적"
+   ],
+   "tendency": {
+    "optimism": 0.15,
+    "trend": -0.86,
+    "risk": 0.95,
+    "conviction": 0.26
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#4a3324",
+    "style": "slick",
+    "suit": "#17181c",
+    "tie": "#7a1f2b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 53,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "scout_desk",
+    0
+   ]
+  },
+  {
+   "id": "scout_1",
+   "name": "Genevieve Davenport",
+   "title": "신종목발굴 매니저",
+   "rank": "매니저",
+   "dept": "신종목발굴",
+   "room": "scout_desk",
+   "joined": "2016-09-20",
+   "career": "신용평가사 출신",
+   "personality": [
+    "차분함",
+    "분석적",
+    "꼼꼼함"
+   ],
+   "tendency": {
+    "optimism": -0.72,
+    "trend": 0.52,
+    "risk": 0.54,
+    "conviction": 0.25
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "wave",
+    "suit": "#6b2e35",
+    "tie": "#1f3a68",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "glasses"
+    ]
+   },
+   "cover": [],
+   "power": 33,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "scout_desk",
+    1
+   ]
+  },
+  {
+   "id": "client_head",
+   "name": "Harper Quinn",
+   "title": "클라이언트팀장",
+   "rank": "팀장",
+   "dept": "클라이언트",
+   "room": "client_desk",
+   "joined": "2014-12-09",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "직설적",
+    "예민함",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": -0.26,
+    "trend": -0.0,
+    "risk": 0.23,
+    "conviction": 0.37
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#2e211a",
+    "style": "wave",
+    "suit": "#ece4d4",
+    "tie": "#2f5a3f",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 53,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "client_desk",
+    0
+   ]
+  },
+  {
+   "id": "client_1",
+   "name": "Arlo Jessop",
+   "title": "접수·회신 매니저",
+   "rank": "매니저",
+   "dept": "클라이언트",
+   "room": "client_desk",
+   "joined": "2024-05-14",
+   "career": "헤지펀드 퀀트 리서처 출신",
+   "personality": [
+    "다정함",
+    "신중함",
+    "꼼꼼함"
+   ],
+   "tendency": {
+    "optimism": -0.83,
+    "trend": -0.85,
+    "risk": 0.71,
+    "conviction": 0.96
+   },
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#4a3324",
+    "style": "slick",
+    "suit": "#2d3038",
+    "tie": "#2f5a3f",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 33,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "client_desk",
+    2
+   ]
+  },
+  {
+   "id": "client_2",
+   "name": "Fabian Holt",
+   "title": "편입·편출 매니저",
+   "rank": "매니저",
+   "dept": "클라이언트",
+   "room": "client_desk",
+   "joined": "2018-04-14",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "직설적",
+    "완벽주의",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": -0.29,
+    "trend": 0.04,
+    "risk": 0.02,
+    "conviction": 0.89
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#2e211a",
+    "style": "wavy",
+    "suit": "#2d3038",
+    "tie": "#c9a24b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 34,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "client_desk",
+    1
+   ]
+  },
+  {
+   "id": "hr_0",
+   "name": "Silas Ainsworth",
+   "title": "HR 팀장",
+   "rank": "팀장",
+   "dept": "HR",
+   "room": "hr_desk",
+   "joined": "2018-09-06",
+   "career": "신용평가사 출신",
+   "personality": [
+    "열정적",
+    "사교적",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": 0.65,
+    "trend": -0.14,
+    "risk": 0.6,
+    "conviction": 0.44
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#9c7346",
+    "style": "wavy",
+    "suit": "#1f2a44",
+    "tie": "#7a1f2b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 55,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "hr_desk",
+    0
+   ]
+  },
+  {
+   "id": "hr_1",
+   "name": "Sloane Jessop",
+   "title": "성과평가·보상 담당",
+   "rank": "매니저",
+   "dept": "HR",
+   "room": "hr_desk",
+   "joined": "2021-09-28",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "고집 셈",
+    "차분함",
+    "유머러스"
+   ],
+   "tendency": {
+    "optimism": 0.75,
+    "trend": -0.53,
+    "risk": 0.94,
+    "conviction": 0.14
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#2e211a",
+    "style": "long",
+    "suit": "#6b2e35",
+    "tie": "#c9a24b",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "hr_desk",
+    3
+   ]
+  },
+  {
+   "id": "hr_2",
+   "name": "Lionel Oakes",
+   "title": "교육 담당",
+   "rank": "매니저",
+   "dept": "HR",
+   "room": "hr_desk",
+   "joined": "2015-04-16",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "꼼꼼함",
+    "예민함",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": -0.94,
+    "trend": -0.63,
+    "risk": 0.48,
+    "conviction": 0.27
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#4a3324",
+    "style": "side",
+    "suit": "#17181c",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "hr_desk",
+    4
+   ]
+  },
+  {
+   "id": "hr_3",
+   "name": "Marlow Kessler",
+   "title": "조직·배치 담당",
+   "rank": "매니저",
+   "dept": "HR",
+   "room": "hr_desk",
+   "joined": "2015-04-06",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "분석적",
+    "예민함",
+    "고집 셈"
+   ],
+   "tendency": {
+    "optimism": 0.48,
+    "trend": -0.29,
+    "risk": 0.96,
+    "conviction": 0.33
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#4a3324",
+    "style": "crop",
+    "suit": "#17181c",
+    "tie": "#7a1f2b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 42,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "hr_desk",
+    1
+   ]
+  },
+  {
+   "id": "hr_4",
+   "name": "Benedict Ellery",
+   "title": "조직문화 담당",
+   "rank": "매니저",
+   "dept": "HR",
+   "room": "hr_desk",
+   "joined": "2018-10-23",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "호기심 많음",
+    "대담함",
+    "분석적"
+   ],
+   "tendency": {
+    "optimism": 0.59,
+    "trend": 0.53,
+    "risk": 0.33,
+    "conviction": 0.58
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#2e211a",
+    "style": "side",
+    "suit": "#17181c",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 40,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "hr_desk",
+    2
+   ]
+  },
+  {
+   "id": "admin_0",
+   "name": "Declan Kowalski",
+   "title": "서무 매니저",
+   "rank": "매니저",
+   "dept": "행정/서무",
+   "room": "admin_desk",
+   "joined": "2014-06-24",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "다정함",
+    "낙천적",
+    "직설적"
+   ],
+   "tendency": {
+    "optimism": 1.0,
+    "trend": 0.3,
+    "risk": 0.54,
+    "conviction": 0.79
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#2e211a",
+    "style": "curly",
+    "suit": "#22303f",
+    "tie": "#5a2a5e",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 41,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "admin_desk",
+    0
+   ]
+  },
+  {
+   "id": "admin_1",
+   "name": "Emery Greaves",
+   "title": "운영 매니저",
+   "rank": "매니저",
+   "dept": "행정/서무",
+   "room": "ops_desk",
+   "joined": "2015-12-05",
+   "career": "신용평가사 출신",
+   "personality": [
+    "낙천적",
+    "완벽주의",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": -0.32,
+    "trend": 0.85,
+    "risk": 0.22,
+    "conviction": 0.33
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#1c1612",
+    "style": "curly",
+    "suit": "#3f3329",
+    "tie": "#1f3a68",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 34,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "ops_desk",
+    1
+   ]
+  },
+  {
+   "id": "admin_2",
+   "name": "Astrid Kingsley",
+   "title": "배포 매니저",
+   "rank": "매니저",
+   "dept": "행정/서무",
+   "room": "ops_desk",
+   "joined": "2018-08-23",
+   "career": "자산운용사 펀드매니저 출신",
+   "personality": [
+    "완벽주의",
+    "꼼꼼함",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": -0.76,
+    "trend": 0.69,
+    "risk": 0.52,
+    "conviction": 0.72
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#2e211a",
+    "style": "wave",
+    "suit": "#2f5a4f",
+    "tie": "#1f3a68",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "pearls"
+    ]
+   },
+   "cover": [],
+   "power": 38,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "ops_desk",
+    0
+   ]
+  },
+  {
+   "id": "lab_head",
+   "name": "Nora Ellison",
+   "title": "연구소장",
+   "rank": "연구소장",
+   "dept": "연구소",
+   "room": "lab_head",
+   "joined": "2022-12-26",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "열정적",
+    "호기심 많음",
+    "과묵함"
+   ],
+   "tendency": {
+    "optimism": 0.29,
+    "trend": 0.3,
+    "risk": 0.82,
+    "conviction": 0.07
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f7dcc8",
+    "hair": "#4a3324",
+    "style": "bun",
+    "suit": "#c99a94",
+    "tie": "#5a2a5e",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "acc": [
+     "brooch",
+     "pearls"
+    ]
+   },
+   "cover": [],
+   "power": 76,
+   "rel": {
+    "mentor": null,
+    "mentees": [
+     "lab_0"
+    ],
+    "rival": "cio",
+    "collab": []
+   },
+   "seat": [
+    "lab_head",
+    0
+   ]
+  },
+  {
+   "id": "lab_sec1",
+   "name": "Willa Gresham",
+   "title": "연구소장 비서",
+   "rank": "비서",
+   "dept": "연구소",
+   "room": "lab_sec",
+   "joined": "2017-08-09",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "꼼꼼함",
+    "유머러스",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": 0.48,
+    "trend": -0.15,
+    "risk": 0.45,
+    "conviction": 0.04
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#1c1612",
+    "style": "bob",
+    "suit": "#2f5a4f",
+    "tie": "#7a1f2b",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "brooch",
+     "cuff"
+    ]
+   },
+   "cover": [],
+   "power": 33,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "lab_sec",
+    0
+   ]
+  },
+  {
+   "id": "lab_sec2",
+   "name": "Lionel Ainsworth",
+   "title": "연구소장 비서",
+   "rank": "비서",
+   "dept": "연구소",
+   "room": "lab_sec",
+   "joined": "2025-09-04",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "꼼꼼함",
+    "유머러스",
+    "열정적"
+   ],
+   "tendency": {
+    "optimism": 0.02,
+    "trend": 0.88,
+    "risk": 0.52,
+    "conviction": 0.34
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#1c1612",
+    "style": "slick",
+    "suit": "#1f2a44",
+    "tie": "#7a1f2b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 32,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "lab_sec",
+    1
+   ]
+  },
+  {
+   "id": "lab_0",
+   "name": "Marlow Dunmore",
+   "title": "통계·데이터사이언스 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2021-01-23",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "열정적",
+    "경쟁적",
+    "분석적"
+   ],
+   "tendency": {
+    "optimism": 0.9,
+    "trend": -0.52,
+    "risk": 0.67,
+    "conviction": 0.61
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "slick",
+    "suit": "#1f2a44",
+    "tie": "#7a1f2b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 38,
+   "rel": {
+    "mentor": "lab_head",
+    "mentees": [],
+    "rival": "qh",
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    2
+   ]
+  },
+  {
+   "id": "lab_1",
+   "name": "Wesley Ainsworth",
+   "title": "컴퓨터공학·AI·보안 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2019-11-28",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "다정함",
+    "분석적",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": -0.94,
+    "trend": 0.41,
+    "risk": 0.26,
+    "conviction": 0.2
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#1c1612",
+    "style": "short",
+    "suit": "#4d515a",
+    "tie": "#1f3a68",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 40,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    1
+   ]
+  },
+  {
+   "id": "lab_2",
+   "name": "Tobias Ingram",
+   "title": "경제학 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2018-08-17",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "과묵함",
+    "직설적",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": 0.74,
+    "trend": 0.88,
+    "risk": 0.48,
+    "conviction": 0.05
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#c9a46a",
+    "style": "slick",
+    "suit": "#2d3038",
+    "tie": "#1f3a68",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    7
+   ]
+  },
+  {
+   "id": "lab_3",
+   "name": "Xavier Delacroix",
+   "title": "경영학 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2016-01-01",
+   "career": "경제지 기자 출신",
+   "personality": [
+    "꼼꼼함",
+    "고집 셈",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": 0.77,
+    "trend": 0.95,
+    "risk": 0.81,
+    "conviction": 0.26
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#4a3324",
+    "style": "short",
+    "suit": "#1f2a44",
+    "tie": "#5a2a5e",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    3
+   ]
+  },
+  {
+   "id": "lab_4",
+   "name": "Felix Dunmore",
+   "title": "법학·정책학 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2021-07-14",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "완벽주의",
+    "예민함",
+    "냉철함"
+   ],
+   "tendency": {
+    "optimism": -0.57,
+    "trend": -0.87,
+    "risk": 0.73,
+    "conviction": 0.6
+   },
+   "quirk": "\"일단 커피부터요\"",
+   "look": {
+    "g": "m",
+    "skin": "#9a6644",
+    "hair": "#2e211a",
+    "style": "slick",
+    "suit": "#2d3038",
+    "tie": "#5a2a5e",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    4
+   ]
+  },
+  {
+   "id": "lab_5",
+   "name": "Yannick Lindqvist",
+   "title": "국제기구 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2015-05-10",
+   "career": "신용평가사 출신",
+   "personality": [
+    "경쟁적",
+    "다정함",
+    "냉철함"
+   ],
+   "tendency": {
+    "optimism": 0.51,
+    "trend": 0.49,
+    "risk": 0.71,
+    "conviction": 0.49
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#74492f",
+    "hair": "#4a3324",
+    "style": "side",
+    "suit": "#22303f",
+    "tie": "#c9a24b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    5
+   ]
+  },
+  {
+   "id": "lab_6",
+   "name": "Ivo Hale",
+   "title": "언론·미디어 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2025-11-22",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "고집 셈",
+    "대담함",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": -0.09,
+    "trend": -0.19,
+    "risk": 0.09,
+    "conviction": 0.38
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#9c7346",
+    "style": "crop",
+    "suit": "#2d3038",
+    "tie": "#1f3a68",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 41,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    0
+   ]
+  },
+  {
+   "id": "lab_7",
+   "name": "Margot Crane",
+   "title": "심리·정치·지리학 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2025-02-08",
+   "career": "산업 엔지니어 출신",
+   "personality": [
+    "고집 셈",
+    "직설적",
+    "사교적"
+   ],
+   "tendency": {
+    "optimism": 0.93,
+    "trend": -0.16,
+    "risk": 0.21,
+    "conviction": 0.68
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#6e4c31",
+    "style": "wave",
+    "suit": "#b48d5c",
+    "tie": "#8b8f99",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    6
+   ]
+  },
+  {
+   "id": "lab_8",
+   "name": "Tobias Lockhart",
+   "title": "철학 연구실장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "labs",
+   "joined": "2014-10-10",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "차분함",
+    "분석적",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.86,
+    "trend": -0.31,
+    "risk": 0.89,
+    "conviction": 0.2
+   },
+   "quirk": "\"표본이 얼마예요?\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "wavy",
+    "suit": "#4d515a",
+    "tie": "#c9a24b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 35,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "labs",
+    8
+   ]
+  },
+  {
+   "id": "office_0",
+   "name": "Dorian Reyes",
+   "title": "런던 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2024-10-16",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "호기심 많음",
+    "원칙주의",
+    "분석적"
+   ],
+   "tendency": {
+    "optimism": -0.72,
+    "trend": -0.88,
+    "risk": 0.14,
+    "conviction": 0.24
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#3a3a44",
+    "style": "slick",
+    "suit": "#22303f",
+    "tie": "#5a2a5e",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 44,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    0
+   ]
+  },
+  {
+   "id": "office_1",
+   "name": "Bastian Ferrars",
+   "title": "싱가포르 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2016-06-10",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "꼼꼼함",
+    "열정적",
+    "차분함"
+   ],
+   "tendency": {
+    "optimism": 0.31,
+    "trend": 0.43,
+    "risk": 0.92,
+    "conviction": 0.13
+   },
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#1c1612",
+    "style": "wavy",
+    "suit": "#22303f",
+    "tie": "#c9a24b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    6
+   ]
+  },
+  {
+   "id": "office_2",
+   "name": "Verity Reyes",
+   "title": "파리 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2025-06-17",
+   "career": "신용평가사 출신",
+   "personality": [
+    "고집 셈",
+    "대담함",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": -0.77,
+    "trend": -0.17,
+    "risk": 0.07,
+    "conviction": 0.18
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#6e4c31",
+    "style": "long",
+    "suit": "#17181c",
+    "tie": "#c9a24b",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "pearls"
+    ]
+   },
+   "cover": [],
+   "power": 43,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    2
+   ]
+  },
+  {
+   "id": "office_3",
+   "name": "Yannick Novak",
+   "title": "뉴욕 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2023-05-04",
+   "career": "경영 컨설팅 출신",
+   "personality": [
+    "열정적",
+    "예민함",
+    "경쟁적"
+   ],
+   "tendency": {
+    "optimism": 0.54,
+    "trend": 0.61,
+    "risk": 0.6,
+    "conviction": 0.07
+   },
+   "quirk": "\"확인하고 다시 올게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#6e4c31",
+    "style": "crop",
+    "suit": "#4d515a",
+    "tie": "#c9a24b",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 39,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    4
+   ]
+  },
+  {
+   "id": "office_4",
+   "name": "Vivienne Nightingale",
+   "title": "프랑크푸르트 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2014-05-22",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "예민함",
+    "직설적",
+    "낙천적"
+   ],
+   "tendency": {
+    "optimism": -0.29,
+    "trend": -0.41,
+    "risk": 0.9,
+    "conviction": 0.71
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "bob",
+    "suit": "#c99a94",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "scarf"
+    ]
+   },
+   "cover": [],
+   "power": 44,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    1
+   ]
+  },
+  {
+   "id": "office_5",
+   "name": "Ivo Finch",
+   "title": "하노이 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2026-08-27",
+   "career": "대학 연구원 출신",
+   "personality": [
+    "직설적",
+    "느긋함",
+    "호기심 많음"
+   ],
+   "tendency": {
+    "optimism": -0.34,
+    "trend": 0.12,
+    "risk": 0.16,
+    "conviction": 0.99
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f0c9aa",
+    "hair": "#4a3324",
+    "style": "side",
+    "suit": "#17181c",
+    "tie": "#1f3a68",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 43,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    3
+   ]
+  },
+  {
+   "id": "office_6",
+   "name": "Anselm Ingram",
+   "title": "베이징 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2026-11-22",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "낙천적",
+    "신중함",
+    "사교적"
+   ],
+   "tendency": {
+    "optimism": 0.56,
+    "trend": -0.99,
+    "risk": 0.16,
+    "conviction": 0.7
+   },
+   "quirk": "\"한 줄로 정리하면요\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#4a3324",
+    "style": "side",
+    "suit": "#1f2a44",
+    "tie": "#c9a24b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "glasses"
+    ]
+   },
+   "cover": [],
+   "power": 38,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    5
+   ]
+  },
+  {
+   "id": "office_7",
+   "name": "Una Kessler",
+   "title": "도쿄 사무소장",
+   "rank": "연구원",
+   "dept": "연구소",
+   "room": "situation_room",
+   "joined": "2021-02-28",
+   "career": "런던 IB 리서치 출신",
+   "personality": [
+    "원칙주의",
+    "신중함",
+    "고집 셈"
+   ],
+   "tendency": {
+    "optimism": -0.17,
+    "trend": 0.39,
+    "risk": 0.43,
+    "conviction": 0.08
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#4a3324",
+    "style": "wave",
+    "suit": "#17181c",
+    "tie": "#2f5a3f",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "brooch",
+     "earrings"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "situation_room",
+    7
+   ]
+  },
+  {
+   "id": "audit_head",
+   "name": "Gregory Stroud",
+   "title": "감사본부장",
+   "rank": "감사본부장",
+   "dept": "컴플라이언스",
+   "room": "audit_office",
+   "joined": "2023-12-27",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "신중함",
+    "낙천적",
+    "호기심 많음"
+   ],
+   "tendency": {
+    "optimism": -0.71,
+    "trend": -0.28,
+    "risk": 0.03,
+    "conviction": 0.8
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "m",
+    "skin": "#e3b08a",
+    "hair": "#6e4c31",
+    "style": "crop",
+    "suit": "#22303f",
+    "tie": "#1f3a68",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "glasses",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 73,
+   "rel": {
+    "mentor": null,
+    "mentees": [
+     "comp_0"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "audit_office",
+    0
+   ]
+  },
+  {
+   "id": "audit_sec1",
+   "name": "Tobias Haddad",
+   "title": "감사본부장 비서",
+   "rank": "비서",
+   "dept": "컴플라이언스",
+   "room": "audit_sec",
+   "joined": "2023-02-19",
+   "career": "빅테크 전략팀 출신",
+   "personality": [
+    "완벽주의",
+    "낙천적",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": -0.52,
+    "trend": 0.04,
+    "risk": 0.69,
+    "conviction": 0.39
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#4a3324",
+    "style": "side",
+    "suit": "#17181c",
+    "tie": "#8b8f99",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 33,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "audit_sec",
+    0
+   ]
+  },
+  {
+   "id": "audit_sec2",
+   "name": "Una Holt",
+   "title": "감사본부장 비서",
+   "rank": "비서",
+   "dept": "컴플라이언스",
+   "room": "audit_sec",
+   "joined": "2021-08-24",
+   "career": "중앙은행 조사국 출신",
+   "personality": [
+    "과묵함",
+    "원칙주의",
+    "분석적"
+   ],
+   "tendency": {
+    "optimism": -0.75,
+    "trend": 0.5,
+    "risk": 0.85,
+    "conviction": 0.24
+   },
+   "quirk": "\"반대로 생각해 보면요\"",
+   "look": {
+    "g": "f",
+    "skin": "#f0c9aa",
+    "hair": "#6e4c31",
+    "style": "wave",
+    "suit": "#ece4d4",
+    "tie": "#1f3a68",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "acc": [
+     "earrings",
+     "glasses"
+    ]
+   },
+   "cover": [],
+   "power": 30,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "audit_sec",
+    1
+   ]
+  },
+  {
+   "id": "comp_0",
+   "name": "Sloane Haddad",
+   "title": "Risk 관리 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "room": "compliance",
+   "joined": "2014-08-05",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "다정함",
+    "경쟁적",
+    "호기심 많음"
+   ],
+   "tendency": {
+    "optimism": -0.66,
+    "trend": 0.28,
+    "risk": 0.07,
+    "conviction": 0.67
+   },
+   "quirk": "\"리스크부터 봅시다\"",
+   "look": {
+    "g": "f",
+    "skin": "#c68d64",
+    "hair": "#6e4c31",
+    "style": "bun",
+    "suit": "#c99a94",
+    "tie": "#7a1f2b",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "acc": [
+     "glasses",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 39,
+   "rel": {
+    "mentor": "audit_head",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "compliance",
+    1
+   ]
+  },
+  {
+   "id": "comp_1",
+   "name": "Odette Crane",
+   "title": "내부규칙 심의 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "room": "compliance",
+   "joined": "2025-05-05",
+   "career": "신용평가사 출신",
+   "personality": [
+    "낙천적",
+    "원칙주의",
+    "냉철함"
+   ],
+   "tendency": {
+    "optimism": -0.36,
+    "trend": -0.62,
+    "risk": 0.42,
+    "conviction": 0.07
+   },
+   "quirk": "\"좋아요, 다음\"",
+   "look": {
+    "g": "f",
+    "skin": "#e3b08a",
+    "hair": "#6e4c31",
+    "style": "pony",
+    "suit": "#2f5a4f",
+    "tie": "#5a2a5e",
+    "shoes": "#6b1f2a",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "scarf"
+    ]
+   },
+   "cover": [],
+   "power": 38,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "compliance",
+    2
+   ]
+  },
+  {
+   "id": "comp_2",
+   "name": "Tobias Lindqvist",
+   "title": "직원 고충 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "room": "compliance",
+   "joined": "2021-01-05",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "대담함",
+    "다정함",
+    "완벽주의"
+   ],
+   "tendency": {
+    "optimism": -0.77,
+    "trend": -0.09,
+    "risk": 0.91,
+    "conviction": 0.29
+   },
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "look": {
+    "g": "m",
+    "skin": "#f7dcc8",
+    "hair": "#9c7346",
+    "style": "wavy",
+    "suit": "#17181c",
+    "tie": "#5a2a5e",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "acc": [
+     "pin",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "compliance",
+    3
+   ]
+  },
+  {
+   "id": "comp_3",
+   "name": "Jasper Thorne",
+   "title": "합목적성 감사 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "room": "compliance",
+   "joined": "2017-11-28",
+   "career": "회계법인 감사 출신",
+   "personality": [
+    "사교적",
+    "낙천적",
+    "예민함"
+   ],
+   "tendency": {
+    "optimism": 0.83,
+    "trend": -0.84,
+    "risk": 0.7,
+    "conviction": 0.64
+   },
+   "quirk": "\"출처부터 볼게요\"",
+   "look": {
+    "g": "m",
+    "skin": "#c68d64",
+    "hair": "#1c1612",
+    "style": "side",
+    "suit": "#17181c",
+    "tie": "#7a1f2b",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "pin"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "compliance",
+    4
+   ]
+  },
+  {
+   "id": "comp_4",
+   "name": "Thea Dunmore",
+   "title": "효율성 감사 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "room": "compliance",
+   "joined": "2016-05-10",
+   "career": "증권사 섹터 애널리스트 출신",
+   "personality": [
+    "원칙주의",
+    "호기심 많음",
+    "다정함"
+   ],
+   "tendency": {
+    "optimism": 0.48,
+    "trend": 0.2,
+    "risk": 0.62,
+    "conviction": 0.23
+   },
+   "quirk": "\"이건 가설입니다\"",
+   "look": {
+    "g": "f",
+    "skin": "#74492f",
+    "hair": "#1c1612",
+    "style": "wave",
+    "suit": "#22304a",
+    "tie": "#c9a24b",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "acc": [
+     "cuff",
+     "scarf"
+    ]
+   },
+   "cover": [],
+   "power": 41,
+   "rel": {
+    "mentor": null,
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "seat": [
+    "compliance",
+    0
+   ]
+  }
+ ]
+}

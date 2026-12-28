@@ -1,0 +1,213 @@
+{
+ "as_of": "2026-12-28T23:45+09:00",
+ "delayed": true,
+ "quotes": [
+  {
+   "ticker": "AAPL",
+   "name": "애플",
+   "price": 342.79,
+   "chg": -0.83,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "아마존",
+   "price": 272.75,
+   "chg": -0.53,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "META",
+   "name": "메타",
+   "price": 724.83,
+   "chg": -1.64,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "알파벳 C",
+   "price": 283.785,
+   "chg": -1.87,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "마이크로소프트",
+   "price": 462.69,
+   "chg": -0.84,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "엔비디아",
+   "price": 138.625,
+   "chg": -2.26,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "AMD",
+   "name": "AMD",
+   "price": 470.6,
+   "chg": -2.18,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "INTC",
+   "name": "인텔",
+   "price": 56.495,
+   "chg": -1.01,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "MU",
+   "name": "마이크론",
+   "price": 735.5412,
+   "chg": -3.24,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "TSM",
+   "name": "TSMC",
+   "price": 342.63,
+   "chg": -1.57,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "ALAB",
+   "name": "아스테라랩스",
+   "price": 203.675,
+   "chg": -1.63,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "ANT",
+   "name": "앤트로픽",
+   "price": 154.545,
+   "chg": -1.6,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "팔란티어",
+   "price": 204.59,
+   "chg": -1.72,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "스페이스X",
+   "price": 153.5866,
+   "chg": -1.01,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "테슬라",
+   "price": 382.655,
+   "chg": -2.76,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "KR",
+   "name": "크로거",
+   "price": 69.67,
+   "chg": 0.72,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "COST",
+   "name": "코스트코",
+   "price": 1057.225,
+   "chg": 0.51,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "MC",
+   "name": "LVMH",
+   "price": 374.65,
+   "chg": 0.39,
+   "currency": "EUR",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:30+09:00"
+  },
+  {
+   "ticker": "KER",
+   "name": "케링",
+   "price": 151.3,
+   "chg": 0.11,
+   "currency": "EUR",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:30+09:00"
+  },
+  {
+   "ticker": "OR",
+   "name": "로레알",
+   "price": 455.8,
+   "chg": -0.04,
+   "currency": "EUR",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:30+09:00"
+  },
+  {
+   "ticker": "PFE",
+   "name": "화이자",
+   "price": 26.706,
+   "chg": -0.01,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "존슨앤존슨",
+   "price": 258.4,
+   "chg": 0.25,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  },
+  {
+   "ticker": "LLY",
+   "name": "일라이릴리",
+   "price": 1341.4,
+   "chg": -0.62,
+   "currency": "USD",
+   "date": "2026-12-28",
+   "time": "2026-12-28T23:45+09:00"
+  }
+ ]
+}

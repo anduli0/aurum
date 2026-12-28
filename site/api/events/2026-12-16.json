@@ -1,0 +1,2783 @@
+{
+ "date": "2026-12-16",
+ "real": [],
+ "demo": [
+  {
+   "t": "2026-12-16T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_semi",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_growth",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_consumer",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_health",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T06:20+09:00",
+   "type": "work_start",
+   "actor": "meta_fin",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-16T06:20+09:00",
+   "type": "work_start",
+   "actor": "nvda_sr",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2026-12-16T06:20+09:00",
+   "type": "work_start",
+   "actor": "tsla_fin",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-16T06:20+09:00",
+   "type": "work_start",
+   "actor": "mc_sr",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-16T06:20+09:00",
+   "type": "work_start",
+   "actor": "mc_biz",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-16T06:20+09:00",
+   "type": "work_start",
+   "actor": "ker_sr",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "goog_sr",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "msft_fin",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "nvda_biz",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "amd_fin",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "alab_sr",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "alab_fin",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "pltr_sr",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "spcx_fin",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "mc_fin",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "or_sr",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "or_biz",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "lly_fin",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "lly_biz",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2026-12-16T06:21+09:00",
+   "type": "work_start",
+   "actor": "macro_9",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "aapl_fin",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "amzn_biz",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "meta_sr",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "meta_biz",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "intc_fin",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "tsm_fin",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "ant_biz",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "pltr_fin",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "pltr_biz",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "spcx_biz",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "pfe_sr",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "pfe_biz",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "jnj_sr",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "jnj_fin",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "jnj_biz",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "macro_3",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:22+09:00",
+   "type": "work_start",
+   "actor": "macro_10",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "amzn_sr",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "amzn_fin",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "goog_biz",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "msft_sr",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "nvda_fin",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "amd_sr",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "intc_sr",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "intc_biz",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "mu_sr",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "mu_biz",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "tsm_sr",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "tsm_biz",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "alab_biz",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "ant_sr",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "ant_fin",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "tsla_sr",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "tsla_biz",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "kr_sr",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "kr_fin",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "kr_biz",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "cost_fin",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "ker_fin",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "ker_biz",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "or_fin",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "lly_sr",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_1",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_12",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "aapl_sr",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "goog_fin",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "msft_biz",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "amd_biz",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "mu_fin",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "spcx_sr",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "cost_sr",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "cost_biz",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "pfe_fin",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 18,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "macro_2",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "macro_8",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:24+09:00",
+   "type": "work_start",
+   "actor": "macro_11",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:25+09:00",
+   "type": "work_start",
+   "actor": "macro_4",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:25+09:00",
+   "type": "work_start",
+   "actor": "macro_5",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:25+09:00",
+   "type": "work_start",
+   "actor": "macro_6",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:25+09:00",
+   "type": "work_start",
+   "actor": "macro_7",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T06:28+09:00",
+   "type": "consult",
+   "actor": "msft_fin",
+   "target": "msft_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:28+09:00",
+   "type": "consult",
+   "actor": "cost_fin",
+   "target": "cost_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:29+09:00",
+   "type": "consult",
+   "actor": "aapl_fin",
+   "target": "aapl_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:29+09:00",
+   "type": "consult",
+   "actor": "tsm_fin",
+   "target": "tsm_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:29+09:00",
+   "type": "consult",
+   "actor": "mc_fin",
+   "target": "mc_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:29+09:00",
+   "type": "consult",
+   "actor": "jnj_fin",
+   "target": "jnj_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:30+09:00",
+   "type": "consult",
+   "actor": "nvda_fin",
+   "target": "nvda_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:30+09:00",
+   "type": "consult",
+   "actor": "amd_fin",
+   "target": "amd_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:30+09:00",
+   "type": "consult",
+   "actor": "intc_fin",
+   "target": "intc_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:30+09:00",
+   "type": "consult",
+   "actor": "alab_fin",
+   "target": "alab_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:30+09:00",
+   "type": "consult",
+   "actor": "ker_fin",
+   "target": "ker_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:31+09:00",
+   "type": "consult",
+   "actor": "mu_fin",
+   "target": "mu_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:31+09:00",
+   "type": "consult",
+   "actor": "ant_fin",
+   "target": "ant_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:32+09:00",
+   "type": "consult",
+   "actor": "amzn_fin",
+   "target": "amzn_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:32+09:00",
+   "type": "consult",
+   "actor": "tsla_fin",
+   "target": "tsla_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:32+09:00",
+   "type": "consult",
+   "actor": "or_fin",
+   "target": "or_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:33+09:00",
+   "type": "consult",
+   "actor": "goog_fin",
+   "target": "goog_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:33+09:00",
+   "type": "consult",
+   "actor": "pfe_fin",
+   "target": "pfe_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "amzn_biz",
+   "target": "amzn_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "meta_fin",
+   "target": "meta_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "nvda_biz",
+   "target": "nvda_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "amd_biz",
+   "target": "amd_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "intc_biz",
+   "target": "intc_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "ant_biz",
+   "target": "ant_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "pltr_fin",
+   "target": "pltr_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "pltr_biz",
+   "target": "pltr_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "spcx_fin",
+   "target": "spcx_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "kr_fin",
+   "target": "kr_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "ker_biz",
+   "target": "ker_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:34+09:00",
+   "type": "consult",
+   "actor": "lly_fin",
+   "target": "lly_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:35+09:00",
+   "type": "consult",
+   "actor": "pfe_biz",
+   "target": "pfe_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:36+09:00",
+   "type": "consult",
+   "actor": "spcx_biz",
+   "target": "spcx_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:36+09:00",
+   "type": "consult",
+   "actor": "tsla_biz",
+   "target": "tsla_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:37+09:00",
+   "type": "consult",
+   "actor": "aapl_biz",
+   "target": "aapl_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:37+09:00",
+   "type": "consult",
+   "actor": "msft_biz",
+   "target": "msft_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:37+09:00",
+   "type": "consult",
+   "actor": "cost_biz",
+   "target": "cost_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:37+09:00",
+   "type": "consult",
+   "actor": "mc_biz",
+   "target": "mc_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:38+09:00",
+   "type": "consult",
+   "actor": "meta_biz",
+   "target": "meta_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:38+09:00",
+   "type": "consult",
+   "actor": "tsm_biz",
+   "target": "tsm_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:39+09:00",
+   "type": "consult",
+   "actor": "goog_biz",
+   "target": "goog_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:39+09:00",
+   "type": "consult",
+   "actor": "mu_biz",
+   "target": "mu_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:39+09:00",
+   "type": "consult",
+   "actor": "kr_biz",
+   "target": "kr_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:39+09:00",
+   "type": "consult",
+   "actor": "or_biz",
+   "target": "or_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:39+09:00",
+   "type": "consult",
+   "actor": "jnj_biz",
+   "target": "jnj_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:40+09:00",
+   "type": "consult",
+   "actor": "alab_biz",
+   "target": "alab_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:40+09:00",
+   "type": "consult",
+   "actor": "lly_biz",
+   "target": "lly_sr",
+   "text": "공시 변동 없는지 확인했습니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:42+09:00",
+   "type": "report_queue",
+   "actor": "aapl_sr",
+   "target": "head_bigtech",
+   "text": "애플 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-16T06:42+09:00",
+   "type": "report_queue",
+   "actor": "nvda_sr",
+   "target": "head_semi",
+   "text": "엔비디아 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-16T06:42+09:00",
+   "type": "report_queue",
+   "actor": "ant_sr",
+   "target": "head_growth",
+   "text": "앤트로픽 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-16T06:42+09:00",
+   "type": "report_queue",
+   "actor": "kr_sr",
+   "target": "head_consumer",
+   "text": "크로거 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-16T06:42+09:00",
+   "type": "report_queue",
+   "actor": "pfe_sr",
+   "target": "head_health",
+   "text": "화이자 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-16T06:44+09:00",
+   "type": "report",
+   "actor": "aapl_sr",
+   "target": "head_bigtech",
+   "text": "애플 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:44+09:00",
+   "type": "report",
+   "actor": "nvda_sr",
+   "target": "head_semi",
+   "text": "엔비디아 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:44+09:00",
+   "type": "report",
+   "actor": "ant_sr",
+   "target": "head_growth",
+   "text": "앤트로픽 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:44+09:00",
+   "type": "report",
+   "actor": "kr_sr",
+   "target": "head_consumer",
+   "text": "크로거 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:44+09:00",
+   "type": "report",
+   "actor": "pfe_sr",
+   "target": "head_health",
+   "text": "화이자 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:45+09:00",
+   "type": "report_queue",
+   "actor": "amzn_sr",
+   "target": "head_bigtech",
+   "text": "아마존 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:45+09:00",
+   "type": "report_queue",
+   "actor": "amd_sr",
+   "target": "head_semi",
+   "text": "AMD 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:45+09:00",
+   "type": "report_queue",
+   "actor": "pltr_sr",
+   "target": "head_growth",
+   "text": "팔란티어 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:45+09:00",
+   "type": "report_queue",
+   "actor": "cost_sr",
+   "target": "head_consumer",
+   "text": "코스트코 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:45+09:00",
+   "type": "report_queue",
+   "actor": "jnj_sr",
+   "target": "head_health",
+   "text": "존슨앤존슨 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-16T06:46+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "aapl_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:46+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "nvda_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:46+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "ant_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:46+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "kr_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:46+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "pfe_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:47+09:00",
+   "type": "report",
+   "actor": "amzn_sr",
+   "target": "head_bigtech",
+   "text": "아마존 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:47+09:00",
+   "type": "report",
+   "actor": "amd_sr",
+   "target": "head_semi",
+   "text": "AMD 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:47+09:00",
+   "type": "report",
+   "actor": "pltr_sr",
+   "target": "head_growth",
+   "text": "팔란티어 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:47+09:00",
+   "type": "report",
+   "actor": "cost_sr",
+   "target": "head_consumer",
+   "text": "코스트코 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:47+09:00",
+   "type": "report",
+   "actor": "jnj_sr",
+   "target": "head_health",
+   "text": "존슨앤존슨 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:48+09:00",
+   "type": "report_queue",
+   "actor": "meta_sr",
+   "target": "head_bigtech",
+   "text": "메타 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 7
+  },
+  {
+   "t": "2026-12-16T06:48+09:00",
+   "type": "report_queue",
+   "actor": "intc_sr",
+   "target": "head_semi",
+   "text": "인텔 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 7
+  },
+  {
+   "t": "2026-12-16T06:48+09:00",
+   "type": "report_queue",
+   "actor": "spcx_sr",
+   "target": "head_growth",
+   "text": "스페이스X 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 7
+  },
+  {
+   "t": "2026-12-16T06:48+09:00",
+   "type": "report_queue",
+   "actor": "mc_sr",
+   "target": "head_consumer",
+   "text": "LVMH 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 7
+  },
+  {
+   "t": "2026-12-16T06:48+09:00",
+   "type": "report_queue",
+   "actor": "lly_sr",
+   "target": "head_health",
+   "text": "일라이릴리 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 7
+  },
+  {
+   "t": "2026-12-16T06:49+09:00",
+   "type": "reject",
+   "actor": "head_bigtech",
+   "target": "amzn_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:49+09:00",
+   "type": "reject",
+   "actor": "head_semi",
+   "target": "amd_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:49+09:00",
+   "type": "reject",
+   "actor": "head_growth",
+   "target": "pltr_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:49+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "cost_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:49+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "jnj_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "work_start",
+   "actor": "amzn_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "report",
+   "actor": "meta_sr",
+   "target": "head_bigtech",
+   "text": "메타 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "work_start",
+   "actor": "amd_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "report",
+   "actor": "intc_sr",
+   "target": "head_semi",
+   "text": "인텔 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "work_start",
+   "actor": "pltr_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "report",
+   "actor": "spcx_sr",
+   "target": "head_growth",
+   "text": "스페이스X 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "report",
+   "actor": "mc_sr",
+   "target": "head_consumer",
+   "text": "LVMH 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "report",
+   "actor": "lly_sr",
+   "target": "head_health",
+   "text": "일라이릴리 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:50+09:00",
+   "type": "meeting",
+   "actor": "head_macro",
+   "target": "macro_meeting",
+   "text": "거시 판단 하나로 묶읍시다.",
+   "demo": true,
+   "dur": 12,
+   "title": "거시 아침 조율",
+   "with": [
+    "macro_1",
+    "macro_2",
+    "macro_3",
+    "macro_4",
+    "macro_5",
+    "macro_6",
+    "macro_7",
+    "macro_8",
+    "macro_9",
+    "macro_10",
+    "macro_11",
+    "macro_12"
+   ]
+  },
+  {
+   "t": "2026-12-16T06:51+09:00",
+   "type": "report_queue",
+   "actor": "goog_sr",
+   "target": "head_bigtech",
+   "text": "알파벳 C 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 10
+  },
+  {
+   "t": "2026-12-16T06:51+09:00",
+   "type": "report_queue",
+   "actor": "mu_sr",
+   "target": "head_semi",
+   "text": "마이크론 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 10
+  },
+  {
+   "t": "2026-12-16T06:51+09:00",
+   "type": "report_queue",
+   "actor": "tsla_sr",
+   "target": "head_growth",
+   "text": "테슬라 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 10
+  },
+  {
+   "t": "2026-12-16T06:51+09:00",
+   "type": "report_queue",
+   "actor": "ker_sr",
+   "target": "head_consumer",
+   "text": "케링 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 10
+  },
+  {
+   "t": "2026-12-16T06:52+09:00",
+   "type": "reject",
+   "actor": "head_bigtech",
+   "target": "meta_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:52+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "intc_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:52+09:00",
+   "type": "reject",
+   "actor": "head_growth",
+   "target": "spcx_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:52+09:00",
+   "type": "reject",
+   "actor": "head_consumer",
+   "target": "mc_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:52+09:00",
+   "type": "reject",
+   "actor": "head_health",
+   "target": "lly_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "work_start",
+   "actor": "meta_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "report",
+   "actor": "goog_sr",
+   "target": "head_bigtech",
+   "text": "알파벳 C 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "report",
+   "actor": "mu_sr",
+   "target": "head_semi",
+   "text": "마이크론 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "work_start",
+   "actor": "spcx_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "report",
+   "actor": "tsla_sr",
+   "target": "head_growth",
+   "text": "테슬라 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "work_start",
+   "actor": "mc_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "report",
+   "actor": "ker_sr",
+   "target": "head_consumer",
+   "text": "케링 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:53+09:00",
+   "type": "work_start",
+   "actor": "lly_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:54+09:00",
+   "type": "report_queue",
+   "actor": "msft_sr",
+   "target": "head_bigtech",
+   "text": "마이크로소프트 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 13
+  },
+  {
+   "t": "2026-12-16T06:54+09:00",
+   "type": "report_queue",
+   "actor": "tsm_sr",
+   "target": "head_semi",
+   "text": "TSMC 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 13
+  },
+  {
+   "t": "2026-12-16T06:54+09:00",
+   "type": "report_queue",
+   "actor": "or_sr",
+   "target": "head_consumer",
+   "text": "로레알 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 13
+  },
+  {
+   "t": "2026-12-16T06:55+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "goog_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:55+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "mu_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:55+09:00",
+   "type": "reject",
+   "actor": "head_growth",
+   "target": "tsla_sr",
+   "text": "반증 조건이 없습니다. 보완하세요.",
+   "demo": true,
+   "reason": "반려 기준 ③"
+  },
+  {
+   "t": "2026-12-16T06:55+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "ker_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:56+09:00",
+   "type": "report",
+   "actor": "msft_sr",
+   "target": "head_bigtech",
+   "text": "마이크로소프트 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:56+09:00",
+   "type": "report",
+   "actor": "tsm_sr",
+   "target": "head_semi",
+   "text": "TSMC 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:56+09:00",
+   "type": "work_start",
+   "actor": "tsla_sr",
+   "target": null,
+   "text": "지적된 곳만 고치겠습니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T06:56+09:00",
+   "type": "report",
+   "actor": "or_sr",
+   "target": "head_consumer",
+   "text": "로레알 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:57+09:00",
+   "type": "report_queue",
+   "actor": "alab_sr",
+   "target": "head_semi",
+   "text": "아스테라랩스 점검안 보고 대기합니다.",
+   "demo": true,
+   "dur": 16
+  },
+  {
+   "t": "2026-12-16T06:58+09:00",
+   "type": "report",
+   "actor": "amzn_sr",
+   "target": "head_bigtech",
+   "text": "아마존 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:58+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "msft_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:58+09:00",
+   "type": "report",
+   "actor": "amd_sr",
+   "target": "head_semi",
+   "text": "AMD 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:58+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "tsm_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:58+09:00",
+   "type": "report",
+   "actor": "pltr_sr",
+   "target": "head_growth",
+   "text": "팔란티어 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T06:58+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "or_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T06:59+09:00",
+   "type": "report",
+   "actor": "alab_sr",
+   "target": "head_semi",
+   "text": "아스테라랩스 아침 점검 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:00+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "amzn_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:00+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "amd_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:00+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "pltr_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:00+09:00",
+   "type": "report_queue",
+   "actor": "head_bigtech",
+   "target": "cio",
+   "text": "CIO님께 데스크 요약 보고 대기.",
+   "demo": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-16T07:01+09:00",
+   "type": "report",
+   "actor": "meta_sr",
+   "target": "head_bigtech",
+   "text": "메타 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:01+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "alab_sr",
+   "text": "좋아요. 통과입니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:01+09:00",
+   "type": "report",
+   "actor": "spcx_sr",
+   "target": "head_growth",
+   "text": "스페이스X 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:01+09:00",
+   "type": "report",
+   "actor": "mc_sr",
+   "target": "head_consumer",
+   "text": "LVMH 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:01+09:00",
+   "type": "report",
+   "actor": "lly_sr",
+   "target": "head_health",
+   "text": "일라이릴리 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:02+09:00",
+   "type": "report",
+   "actor": "head_bigtech",
+   "target": "cio",
+   "text": "데스크 요약 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:02+09:00",
+   "type": "report_queue",
+   "actor": "head_semi",
+   "target": "cio",
+   "text": "CIO님께 데스크 요약 보고 대기.",
+   "demo": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-16T07:03+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "meta_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:03+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "spcx_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:03+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "mc_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:03+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "lly_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:04+09:00",
+   "type": "report",
+   "actor": "tsla_sr",
+   "target": "head_growth",
+   "text": "테슬라 수정본 다시 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:04+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_bigtech",
+   "text": "확인했습니다. 원고에 넣읍시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:04+09:00",
+   "type": "report",
+   "actor": "head_semi",
+   "target": "cio",
+   "text": "데스크 요약 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:04+09:00",
+   "type": "report_queue",
+   "actor": "head_growth",
+   "target": "cio",
+   "text": "CIO님께 데스크 요약 보고 대기.",
+   "demo": true,
+   "dur": 5
+  },
+  {
+   "t": "2026-12-16T07:04+09:00",
+   "type": "report",
+   "actor": "head_macro",
+   "target": "ce",
+   "text": "오늘 거시 판단 보고드립니다.",
+   "demo": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-16T07:06+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "tsla_sr",
+   "text": "됐어요. 올립시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:06+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_semi",
+   "text": "확인했습니다. 원고에 넣읍시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:06+09:00",
+   "type": "report",
+   "actor": "head_growth",
+   "target": "cio",
+   "text": "데스크 요약 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:06+09:00",
+   "type": "report_queue",
+   "actor": "head_consumer",
+   "target": "cio",
+   "text": "CIO님께 데스크 요약 보고 대기.",
+   "demo": true,
+   "dur": 7
+  },
+  {
+   "t": "2026-12-16T07:07+09:00",
+   "type": "approve",
+   "actor": "ce",
+   "target": "head_macro",
+   "text": "보수적으로 갑시다. 통과.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:08+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_growth",
+   "text": "확인했습니다. 원고에 넣읍시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:08+09:00",
+   "type": "report",
+   "actor": "head_consumer",
+   "target": "cio",
+   "text": "데스크 요약 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:08+09:00",
+   "type": "report_queue",
+   "actor": "head_health",
+   "target": "cio",
+   "text": "CIO님께 데스크 요약 보고 대기.",
+   "demo": true,
+   "dur": 9
+  },
+  {
+   "t": "2026-12-16T07:10+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_consumer",
+   "text": "확인했습니다. 원고에 넣읍시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:10+09:00",
+   "type": "report",
+   "actor": "head_health",
+   "target": "cio",
+   "text": "데스크 요약 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:10+09:00",
+   "type": "work_start",
+   "actor": "comp_1",
+   "target": null,
+   "text": "통합 원고 팩트체크 시작합니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T07:10+09:00",
+   "type": "work_start",
+   "actor": "comp_0",
+   "target": null,
+   "text": "조정 크기 상한 점검합니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-16T07:12+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_health",
+   "text": "확인했습니다. 원고에 넣읍시다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:19+09:00",
+   "type": "report",
+   "actor": "comp_1",
+   "target": "audit_head",
+   "text": "관문 점검 결과 보고드립니다.",
+   "demo": true,
+   "dur": 2
+  },
+  {
+   "t": "2026-12-16T07:21+09:00",
+   "type": "approve",
+   "actor": "audit_head",
+   "target": "comp_1",
+   "text": "예외 없습니다. 통과.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:23+09:00",
+   "type": "meeting",
+   "actor": "cio",
+   "target": "board_room",
+   "text": "오늘 결론부터 보고드립니다.",
+   "demo": true,
+   "dur": 12,
+   "title": "AURUM 데일리 보고 회의",
+   "with": [
+    "chairman",
+    "vc",
+    "ce",
+    "qh",
+    "audit_head",
+    "head_macro"
+   ]
+  },
+  {
+   "t": "2026-12-16T07:36+09:00",
+   "type": "approve",
+   "actor": "vc",
+   "target": "cio",
+   "text": "제목과 결론 맞습니다. 올리세요.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:38+09:00",
+   "type": "approve",
+   "actor": "chairman",
+   "target": "vc",
+   "text": "결론 한 문장, 좋습니다. 발행.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:41+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "AURUM 데일리 발행 처리합니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T07:46+09:00",
+   "type": "report",
+   "actor": "chair_sec3",
+   "target": "chairman",
+   "text": "오너 브리핑 다섯 줄 올렸습니다.",
+   "demo": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-16T09:35+09:00",
+   "type": "work_start",
+   "actor": "ta_0",
+   "target": null,
+   "text": "단기 신호표 갱신합니다.",
+   "demo": true,
+   "dur": 40
+  },
+  {
+   "t": "2026-12-16T09:39+09:00",
+   "type": "work_start",
+   "actor": "ta_1",
+   "target": null,
+   "text": "단기 신호표 갱신합니다.",
+   "demo": true,
+   "dur": 40
+  },
+  {
+   "t": "2026-12-16T09:40+09:00",
+   "type": "meeting",
+   "actor": "kr_sr",
+   "target": "f4_meeting",
+   "text": "크로거 심층 점검 회의 시작합시다.",
+   "demo": true,
+   "dur": 25,
+   "title": "크로거 심층 분석",
+   "with": [
+    "kr_fin",
+    "kr_biz",
+    "head_consumer"
+   ]
+  },
+  {
+   "t": "2026-12-16T10:00+09:00",
+   "type": "work_start",
+   "actor": "reg_0",
+   "target": null,
+   "text": "규제·뉴스 영향표 정리합니다.",
+   "demo": true,
+   "dur": 50
+  },
+  {
+   "t": "2026-12-16T10:03+09:00",
+   "type": "work_start",
+   "actor": "reg_1",
+   "target": null,
+   "text": "규제·뉴스 영향표 정리합니다.",
+   "demo": true,
+   "dur": 50
+  },
+  {
+   "t": "2026-12-16T10:06+09:00",
+   "type": "work_start",
+   "actor": "reg_2",
+   "target": null,
+   "text": "규제·뉴스 영향표 정리합니다.",
+   "demo": true,
+   "dur": 50
+  },
+  {
+   "t": "2026-12-16T10:08+09:00",
+   "type": "work_start",
+   "actor": "kr_sr",
+   "target": null,
+   "text": "크로거 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-16T10:15+09:00",
+   "type": "consult",
+   "actor": "kr_sr",
+   "target": "macro_4",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-16T10:50+09:00",
+   "type": "meeting",
+   "actor": "aapl_sr",
+   "target": "f5_meeting",
+   "text": "애플 심층 점검 회의 시작합시다.",
+   "demo": true,
+   "dur": 25,
+   "title": "애플 심층 분석",
+   "with": [
+    "aapl_fin",
+    "aapl_biz",
+    "head_bigtech"
+   ]
+  },
+  {
+   "t": "2026-12-16T11:05+09:00",
+   "type": "consult",
+   "actor": "reg_0",
+   "target": "head_semi",
+   "text": "수출 통제 일정 공유드립니다.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-16T11:18+09:00",
+   "type": "work_start",
+   "actor": "aapl_sr",
+   "target": null,
+   "text": "애플 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-16T11:25+09:00",
+   "type": "consult",
+   "actor": "aapl_sr",
+   "target": "macro_1",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-16T12:00+09:00",
+   "type": "meeting",
+   "actor": "ant_sr",
+   "target": "f5_meeting",
+   "text": "앤트로픽 심층 점검 회의 시작합시다.",
+   "demo": true,
+   "dur": 25,
+   "title": "앤트로픽 심층 분석",
+   "with": [
+    "ant_fin",
+    "ant_biz",
+    "head_growth"
+   ]
+  },
+  {
+   "t": "2026-12-16T12:28+09:00",
+   "type": "work_start",
+   "actor": "ant_sr",
+   "target": null,
+   "text": "앤트로픽 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-16T12:35+09:00",
+   "type": "consult",
+   "actor": "ant_sr",
+   "target": "macro_12",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-16T13:10+09:00",
+   "type": "meeting",
+   "actor": "or_sr",
+   "target": "f4_meeting",
+   "text": "로레알 심층 점검 회의 시작합시다.",
+   "demo": true,
+   "dur": 25,
+   "title": "로레알 심층 분석",
+   "with": [
+    "or_fin",
+    "or_biz",
+    "head_consumer"
+   ]
+  },
+  {
+   "t": "2026-12-16T13:10+09:00",
+   "type": "meeting",
+   "actor": "lab_4",
+   "target": "lab_meeting",
+   "text": "이번 주 연구 노트 발표합니다.",
+   "demo": true,
+   "dur": 30,
+   "title": "연구 노트 세미나",
+   "with": [
+    "lab_head",
+    "lab_2",
+    "lab_7"
+   ]
+  },
+  {
+   "t": "2026-12-16T13:38+09:00",
+   "type": "work_start",
+   "actor": "or_sr",
+   "target": null,
+   "text": "로레알 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-16T13:45+09:00",
+   "type": "consult",
+   "actor": "or_sr",
+   "target": "macro_8",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-16T14:20+09:00",
+   "type": "praise",
+   "actor": "head_semi",
+   "target": "alab_sr",
+   "text": "반려 없는 한 주였어요. 수고했어요.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T14:40+09:00",
+   "type": "reprimand",
+   "actor": "head_semi",
+   "target": "nvda_sr",
+   "text": "출처 주소가 안 열립니다. 경위서 올리세요.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T14:45+09:00",
+   "type": "work_start",
+   "actor": "nvda_sr",
+   "target": null,
+   "text": "경위서 작성하겠습니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T16:17+09:00",
+   "type": "work_start",
+   "actor": "mc_sr",
+   "target": null,
+   "text": "LVMH 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T16:18+09:00",
+   "type": "work_start",
+   "actor": "ker_sr",
+   "target": null,
+   "text": "케링 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T16:19+09:00",
+   "type": "work_start",
+   "actor": "or_sr",
+   "target": null,
+   "text": "로레알 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-16T16:40+09:00",
+   "type": "forecast_publish",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "파리 3종목 장전 확정 게시.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-16T22:40+09:00",
+   "type": "work_start",
+   "actor": "aapl_sr",
+   "target": null,
+   "text": "애플 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:40+09:00",
+   "type": "work_start",
+   "actor": "mu_sr",
+   "target": null,
+   "text": "마이크론 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:40+09:00",
+   "type": "work_start",
+   "actor": "cost_sr",
+   "target": null,
+   "text": "코스트코 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:41+09:00",
+   "type": "work_start",
+   "actor": "amzn_sr",
+   "target": null,
+   "text": "아마존 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:41+09:00",
+   "type": "work_start",
+   "actor": "tsm_sr",
+   "target": null,
+   "text": "TSMC 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:41+09:00",
+   "type": "work_start",
+   "actor": "pfe_sr",
+   "target": null,
+   "text": "화이자 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:42+09:00",
+   "type": "work_start",
+   "actor": "meta_sr",
+   "target": null,
+   "text": "메타 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:42+09:00",
+   "type": "work_start",
+   "actor": "alab_sr",
+   "target": null,
+   "text": "아스테라랩스 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:42+09:00",
+   "type": "work_start",
+   "actor": "jnj_sr",
+   "target": null,
+   "text": "존슨앤존슨 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:43+09:00",
+   "type": "work_start",
+   "actor": "goog_sr",
+   "target": null,
+   "text": "알파벳 C 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:43+09:00",
+   "type": "work_start",
+   "actor": "ant_sr",
+   "target": null,
+   "text": "앤트로픽 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:43+09:00",
+   "type": "work_start",
+   "actor": "lly_sr",
+   "target": null,
+   "text": "일라이릴리 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:44+09:00",
+   "type": "work_start",
+   "actor": "msft_sr",
+   "target": null,
+   "text": "마이크로소프트 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:44+09:00",
+   "type": "work_start",
+   "actor": "pltr_sr",
+   "target": null,
+   "text": "팔란티어 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:45+09:00",
+   "type": "work_start",
+   "actor": "nvda_sr",
+   "target": null,
+   "text": "엔비디아 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:45+09:00",
+   "type": "work_start",
+   "actor": "spcx_sr",
+   "target": null,
+   "text": "스페이스X 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:46+09:00",
+   "type": "work_start",
+   "actor": "amd_sr",
+   "target": null,
+   "text": "AMD 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:46+09:00",
+   "type": "work_start",
+   "actor": "tsla_sr",
+   "target": null,
+   "text": "테슬라 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:47+09:00",
+   "type": "work_start",
+   "actor": "intc_sr",
+   "target": null,
+   "text": "인텔 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T22:47+09:00",
+   "type": "work_start",
+   "actor": "kr_sr",
+   "target": null,
+   "text": "크로거 장전 점검합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-16T23:12+09:00",
+   "type": "forecast_publish",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "미국 20종목 장전 확정 게시.",
+   "demo": true
+  }
+ ]
+}

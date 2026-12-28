@@ -1,0 +1,98 @@
+[
+ {
+  "id": "quant-2026-12-28",
+  "kind": "quant",
+  "kind_name": "퀀트 일보",
+  "title": "변동성이 상승 확률을 가른다, 12개월 기준 예측 상단은 존슨앤존슨 63%·하단은 스페이스X 52%",
+  "date": "2026-12-28",
+  "author": "quant_2",
+  "tickers": [
+   "JNJ",
+   "SPCX",
+   "ANT"
+  ],
+  "approval": [
+   {
+    "who": "quant_2",
+    "step": "작성 (스크립트)",
+    "result": "작성"
+   },
+   {
+    "who": "qh",
+    "step": "퀀트 총괄 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "quant-2026-12-27",
+  "kind": "quant",
+  "kind_name": "퀀트 일보",
+  "title": "변동성이 상승 확률을 가른다, 12개월 기준 예측 상단은 존슨앤존슨 63%·하단은 스페이스X 52%",
+  "date": "2026-12-27",
+  "author": "quant_2",
+  "tickers": [
+   "JNJ",
+   "SPCX",
+   "ANT"
+  ],
+  "approval": [
+   {
+    "who": "quant_2",
+    "step": "작성 (스크립트)",
+    "result": "작성"
+   },
+   {
+    "who": "qh",
+    "step": "퀀트 총괄 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "quant-2026-12-19",
+  "kind": "quant",
+  "kind_name": "퀀트 일보",
+  "title": "변동성이 상승 확률을 가른다, 12개월 기준 예측 상단은 존슨앤존슨 63%·하단은 스페이스X 52%",
+  "date": "2026-12-19",
+  "author": "quant_2",
+  "tickers": [
+   "JNJ",
+   "SPCX",
+   "ANT"
+  ],
+  "approval": [
+   {
+    "who": "quant_2",
+    "step": "작성 (스크립트)",
+    "result": "작성"
+   },
+   {
+    "who": "qh",
+    "step": "퀀트 총괄 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ }
+]

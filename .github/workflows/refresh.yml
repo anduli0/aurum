@@ -1,0 +1,29 @@
+# 무AI 갱신: 시세 수집 → 기준 예측 → 채점 → 일보 → 내보내기 → 원장 커밋 → Pages 배포
+name: refresh
+on:
+  schedule:
+    - cron: "0,30 21-23 * * 0-4"   # KST 06:00~08:30 장전 (예약 실행은 지연될 수 있다)
+    - cron: "0,30 7-8 * * 1-5"     # KST 16:00~17:30 파리 장전
+  workflow_dispatch:
+concurrency: { group: refresh, cancel-in-progress: false }
+permissions: { contents: write, pages: write, id-token: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m unittest tests.test_quant
+      - run: python scripts/run.py
+      - name: commit ledger
+        run: |
+          git config user.name "aurum-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data site/api company
+          git diff --cached --quiet || git commit -m "refresh $(date -u +%FT%TZ)"
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
