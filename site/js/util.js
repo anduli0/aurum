@@ -1,7 +1,7 @@
 import { portrait } from './chars.js';
 
 // 저장소 주소: 0단계에서 공개 저장소를 만든 뒤 채운다. 비어 있으면 요청 버튼은 안내만 한다.
-export const REPO_URL = '';
+export const REPO_URL = 'https://github.com/anduli0/aurum';
 
 const cache = new Map();
 export async function api(path) {

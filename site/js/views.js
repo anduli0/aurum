@@ -18,7 +18,7 @@ export async function viewStocks(main) {
       <div class="chips" id="f-desk"><button data-v="all" class="on">전체 데스크</button>${uni.desks.map(d => `<button data-v="${d.id}">${esc(d.name)}</button>`).join('')}</div>
       <div class="chips" id="f-ex"><button data-v="all" class="on">전 거래소</button><button data-v="US">미국</button><button data-v="PA">파리</button></div>
       <div class="chips" id="f-sort"><button data-v="desk" class="on">데스크순</button><button data-v="p">상승 확률순</button><button data-v="conf">신뢰도순</button></div>
-      <span style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" id="req" href="${REPO_URL ? REPO_URL + '/issues/new?template=coverage-request.yml' : '#/about'}" ${REPO_URL ? 'target="_blank" rel="noopener"' : ''}>종목 요청</a>
+      <span style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" id="req" href="${REPO_URL ? REPO_URL + '/issues/new?template=stock-request.yml' : '#/about'}" ${REPO_URL ? 'target="_blank" rel="noopener"' : ''}>종목 요청</a>
       <span class="small faint">GitHub 계정이 필요합니다. 없으면 운영자에게 말씀해 주세요.${REPO_URL ? '' : ' (저장소 주소 미설정)'}</span></span>
     </div>
     <div id="board"></div>

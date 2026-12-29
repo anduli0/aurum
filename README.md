@@ -26,8 +26,8 @@ Python 3.11+ 표준 라이브러리만 쓴다. 사이트는 빌드 도구 없는
 | 직원 146명 명부, 15개 층 평면, 이벤트 재연 | 가동 |
 | 종목팀·결재선·연구소 등 AI 부서 | 미가동. 화면에는 `시연` 표시 시나리오로만 보인다 |
 | SEC EDGAR, FRED, 뉴스, 실적 일정, 이메일, 텔레그램 | 미연동 |
-| GitHub 워크플로 틀 (`refresh.yml` 장전 갱신·배포, `publish-only.yml`), 종목 요청 양식 | 작성됨, 저장소 미개설이라 미가동 |
-| GitHub 저장소, Pages, Secrets | 미개설 (`site/js/util.js`의 `REPO_URL` 비어 있음) |
+| GitHub 저장소·Pages (https://anduli0.github.io/aurum/), `refresh.yml` 장전 갱신·배포, 종목 요청 양식 | 가동 |
+| Secrets (알림 토큰 등) | 미등록 (알림 미연동) |
 
 ## 구조
 
