@@ -84,7 +84,7 @@
   152.91,
   157.05,
   154.16,
-  156.845
+  150.34
  ],
  "a": [
   97.169998,
@@ -113,14 +113,14 @@
   152.910004,
   157.050003,
   154.160004,
-  156.845001
+  150.339996
  ],
  "quote": {
-  "price": 156.845,
-  "time": "2026-12-30T00:24+09:00",
+  "price": 150.34,
+  "time": "2026-12-30T06:00+09:00",
   "currency": "USD",
-  "name": "Anthropic, PBC"
+  "name": "Anthropic, PBC Class A Common Stock"
  },
  "source": "https://finance.yahoo.com/quote/ANT/history",
- "fetched_at": "2026-12-30T00:24:32+09:00"
+ "fetched_at": "2026-12-30T08:46:57+09:00"
 }
