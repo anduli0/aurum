@@ -39,9 +39,9 @@ def demo_day(day):
         say, q = talk.report(r, desk, ok)
         add(at(day, "00:00", t), "report", a, b, what, dur=5, dlg=say)
         if ok:
-            add(at(day, "00:00", t + 5), "approve", b, a, "질문에 모두 답했다. 통과.", dur=1)
+            add(at(day, "00:00", t + 5), "approve", b, a, "질문에 모두 답했다. 통과.", dur=1, dlg=[["A", "통과!"]])
             return t + 6
-        add(at(day, "00:00", t + 5), "reject", b, a, "질문에 답하지 못했다. 보완 지시.", dur=2, reason=q[0])
+        add(at(day, "00:00", t + 5), "reject", b, a, "질문에 답하지 못했다. 보완 지시.", dur=2, reason=q[0], dlg=[["A", "고쳐서 다시 오세요. 기다리겠습니다."]])
         again = again or t + 19
         ra = next((m for m in roster[a]["rel"]["mentees"]), None)
         add(at(day, "00:00", t + 7), "work_start", a, None, r.choice(talk.FIXING), dur=again - t - 8, tag="수정 중")
@@ -50,7 +50,7 @@ def demo_day(day):
             add(at(day, "00:00", t + 11), "consult", ra, a, "보완 자료를 찾아 왔습니다.", dur=3, dlg=[["B", h[0]], ["A", h[1]]])
         say, _ = talk.report(r, desk, True, retry=True, asked=q)
         add(at(day, "00:00", again), "report", a, b, "지적받은 곳을 고쳐 다시 보고한다.", dur=3, dlg=say)
-        add(at(day, "00:00", again + 3), "approve", b, a, "보완 확인. 통과.", dur=1)
+        add(at(day, "00:00", again + 3), "approve", b, a, "보완 확인. 통과.", dur=1, dlg=[["A", "통과! 수고했어요."]])
         return again + 4
 
     # 아침: 구호 → 점검 → 종목팀 보고(과장)
