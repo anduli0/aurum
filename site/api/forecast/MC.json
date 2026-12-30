@@ -13,11 +13,11 @@
   "mc_biz"
  ],
  "head": "head_consumer",
- "price": 371.55,
+ "price": 371.7,
  "price_date": "2026-12-29",
  "live": true,
  "band": 50,
- "quote_time": "2026-12-31T00:39+09:00",
+ "quote_time": "2026-12-31T00:46+09:00",
  "early": false,
  "obs": 2559,
  "tags": [],
@@ -112,7 +112,7 @@
    "prev_median": 384.57,
    "band": 50,
    "conf_hit": 59.8,
-   "chg": 3.3,
+   "chg": 3.2,
    "status": "진행 중",
    "actual": null
   },
@@ -175,7 +175,7 @@
    "prev_median": 449.15,
    "band": 50,
    "conf_hit": 71.8,
-   "chg": 20.7,
+   "chg": 20.6,
    "status": "미성숙",
    "actual": null
   },
@@ -196,7 +196,7 @@
    "prev_median": 508.59,
    "band": 50,
    "conf_hit": 71.8,
-   "chg": 36.6,
+   "chg": 36.5,
    "status": "미성숙",
    "actual": null
   }

@@ -117,11 +117,11 @@
   150.339996
  ],
  "quote": {
-  "price": 150.537,
-  "time": "2026-12-31T00:54+09:00",
+  "price": 149.815,
+  "time": "2026-12-31T01:01+09:00",
   "currency": "USD",
   "name": "Anthropic, PBC"
  },
  "source": "https://finance.yahoo.com/quote/ANT/history",
- "fetched_at": "2026-12-31T00:54:57+09:00"
+ "fetched_at": "2026-12-31T01:01:45+09:00"
 }

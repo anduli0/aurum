@@ -13,11 +13,11 @@
   "tsla_biz"
  ],
  "head": "head_growth",
- "price": 386.22,
+ "price": 386.3,
  "price_date": "2026-12-29",
  "live": true,
  "band": 50,
- "quote_time": "2026-12-31T00:54+09:00",
+ "quote_time": "2026-12-31T01:01+09:00",
  "early": false,
  "obs": 2512,
  "tags": [],

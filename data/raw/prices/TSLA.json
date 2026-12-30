@@ -10057,11 +10057,11 @@
   384.23999
  ],
  "quote": {
-  "price": 386.22,
-  "time": "2026-12-31T00:54+09:00",
+  "price": 386.3,
+  "time": "2026-12-31T01:01+09:00",
   "currency": "USD",
   "name": "Tesla, Inc."
  },
  "source": "https://finance.yahoo.com/quote/TSLA/history",
- "fetched_at": "2026-12-31T00:54:59+09:00"
+ "fetched_at": "2026-12-31T01:01:45+09:00"
 }

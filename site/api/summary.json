@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T00:54+09:00",
+ "generated_at": "2026-12-31T01:01+09:00",
  "publish": {
   "state": "green",
-  "label": "00:56 기준 예측 게시",
+  "label": "01:02 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -48,19 +48,19 @@
    "ticker": "COST",
    "name": "코스트코",
    "p_up": 73,
-   "chg": 6.8
+   "chg": 6.7
   },
   {
    "ticker": "LLY",
    "name": "일라이릴리",
    "p_up": 73,
-   "chg": 6.4
+   "chg": 6.3
   },
   {
    "ticker": "AAPL",
    "name": "애플",
    "p_up": 72,
-   "chg": 7.1
+   "chg": 7.3
   }
  ],
  "bottom": [
@@ -74,7 +74,7 @@
    "ticker": "ANT",
    "name": "앤트로픽",
    "p_up": 52,
-   "chg": 6.0
+   "chg": 6.6
   },
   {
    "ticker": "PFE",
@@ -85,27 +85,49 @@
  ],
  "notes": [
   {
-   "id": "note-aapl-2026-12-29-b50",
-   "kind": "notes",
-   "kind_name": "애플 예측 노트",
-   "title": "애플: 평소보다 조용하다, 한 달 구간은 10% 폭",
+   "id": "macro-2026-12-29",
+   "kind": "trends",
+   "kind_name": "거시 리포트",
+   "title": "금리 5.06%, 변동성 지수 15.6. 커버리지 23종목 가운데 14종목이 200일선 위",
    "date": "2026-12-31",
    "published_at": "2026-12-31T00:56+09:00",
-   "author": "aapl_sr",
+   "author": "head_macro",
    "tickers": [
-    "AAPL"
+    "MC",
+    "KER",
+    "OR"
    ]
   },
   {
-   "id": "note-alab-2026-12-29-b50",
-   "kind": "notes",
-   "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스: 석 달 동안 지수를 39%p 밑돌았다, 12개월 상승 확률 59%",
+   "id": "voices-2026-12-31",
+   "kind": "trends",
+   "kind_name": "주요 인사 발언 보도",
+   "title": "주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적",
    "date": "2026-12-31",
    "published_at": "2026-12-31T00:56+09:00",
-   "author": "alab_sr",
+   "author": "sns_0",
    "tickers": [
-    "ALAB"
+    "AMD",
+    "ANT",
+    "META",
+    "MSFT",
+    "NVDA",
+    "SPCX",
+    "TSLA"
+   ]
+  },
+  {
+   "id": "oil-2026-12-29",
+   "kind": "trends",
+   "kind_name": "유가 리포트",
+   "title": "WTI $78.93, 20거래일 -4.2%. 한 달 구간은 $73~$85",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T00:56+09:00",
+   "author": "oil_0",
+   "tickers": [
+    "MC",
+    "KER",
+    "META"
    ]
   },
   {
@@ -121,15 +143,15 @@
    ]
   },
   {
-   "id": "note-amzn-2026-12-29-b50",
+   "id": "note-intc-2026-12-29-b50",
    "kind": "notes",
-   "kind_name": "아마존 예측 노트",
-   "title": "아마존: 52주 고점까지 3.5%, 오를 확률은 68%",
+   "kind_name": "인텔 예측 노트",
+   "title": "인텔: 흔들림이 평소의 1.4배, 구간부터 봐야 할 때",
    "date": "2026-12-31",
    "published_at": "2026-12-31T00:56+09:00",
-   "author": "amzn_sr",
+   "author": "intc_sr",
    "tickers": [
-    "AMZN"
+    "INTC"
    ]
   },
   {
@@ -143,18 +165,6 @@
    "tickers": [
     "ANT"
    ]
-  },
-  {
-   "id": "note-cost-2026-12-29-b50",
-   "kind": "notes",
-   "kind_name": "코스트코 예측 노트",
-   "title": "코스트코: 석 달 동안 지수를 19%p 앞섰다, 12개월 상승 확률 73%",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T00:56+09:00",
-   "author": "cost_sr",
-   "tickers": [
-    "COST"
-   ]
   }
  ],
  "cards": [
@@ -165,13 +175,13 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "aapl_sr",
-   "price": 340.325,
-   "chg": -0.9,
+   "price": 339.87,
+   "chg": -1.03,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -190,7 +200,7 @@
     "prev_median": 367.05,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 7.1,
+    "chg": 7.3,
     "status": "진행 중",
     "actual": null
    },
@@ -211,7 +221,7 @@
     "prev_median": 347.4,
     "band": 50,
     "conf_hit": 60.2,
-    "chg": 1.4,
+    "chg": 1.5,
     "status": "진행 중",
     "actual": null
    }
@@ -223,13 +233,13 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "amzn_sr",
-   "price": 274.085,
-   "chg": 0.03,
+   "price": 273.8,
+   "chg": -0.07,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -248,7 +258,7 @@
     "prev_median": 291.17,
     "band": 50,
     "conf_hit": 78.2,
-    "chg": 6.1,
+    "chg": 6.3,
     "status": "진행 중",
     "actual": null
    },
@@ -269,7 +279,7 @@
     "prev_median": 275.58,
     "band": 50,
     "conf_hit": 55.5,
-    "chg": 0.5,
+    "chg": 0.6,
     "status": "진행 중",
     "actual": null
    }
@@ -281,13 +291,13 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "meta_sr",
-   "price": 710.88,
-   "chg": -1.55,
+   "price": 709.105,
+   "chg": -1.8,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -306,7 +316,7 @@
     "prev_median": 756.7,
     "band": 50,
     "conf_hit": 73.4,
-    "chg": 7.9,
+    "chg": 8.1,
     "status": "진행 중",
     "actual": null
    },
@@ -327,7 +337,7 @@
     "prev_median": 716.2,
     "band": 50,
     "conf_hit": 51.5,
-    "chg": 2.1,
+    "chg": 2.3,
     "status": "진행 중",
     "actual": null
    }
@@ -339,13 +349,13 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "goog_sr",
-   "price": 278.545,
-   "chg": -1.14,
+   "price": 278.165,
+   "chg": -1.27,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -364,7 +374,7 @@
     "prev_median": 297.11,
     "band": 50,
     "conf_hit": 77.9,
-    "chg": 7.4,
+    "chg": 7.6,
     "status": "진행 중",
     "actual": null
    },
@@ -385,7 +395,7 @@
     "prev_median": 281.21,
     "band": 50,
     "conf_hit": 55.7,
-    "chg": 1.7,
+    "chg": 1.8,
     "status": "진행 중",
     "actual": null
    }
@@ -397,13 +407,13 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "msft_sr",
-   "price": 463.94,
+   "price": 463.93,
    "chg": 0.45,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -455,13 +465,13 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "nvda_sr",
-   "price": 137.805,
-   "chg": -1.65,
+   "price": 137.625,
+   "chg": -1.77,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -480,7 +490,7 @@
     "prev_median": 147.3,
     "band": 50,
     "conf_hit": 77.6,
-    "chg": 8.0,
+    "chg": 8.1,
     "status": "진행 중",
     "actual": null
    },
@@ -501,7 +511,7 @@
     "prev_median": 139.42,
     "band": 50,
     "conf_hit": 55.1,
-    "chg": 2.2,
+    "chg": 2.3,
     "status": "진행 중",
     "actual": null
    }
@@ -513,13 +523,13 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "amd_sr",
-   "price": 479.26,
-   "chg": 0.48,
+   "price": 478.83,
+   "chg": 0.39,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -538,7 +548,7 @@
     "prev_median": 511.09,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 5.7,
+    "chg": 5.8,
     "status": "진행 중",
     "actual": null
    },
@@ -559,7 +569,7 @@
     "prev_median": 483.74,
     "band": 50,
     "conf_hit": 54.6,
-    "chg": 0.0,
+    "chg": 0.1,
     "status": "진행 중",
     "actual": null
    }
@@ -571,13 +581,13 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "intc_sr",
-   "price": 57.03,
-   "chg": -0.82,
+   "price": 57.01,
+   "chg": -0.85,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -617,7 +627,7 @@
     "prev_median": 58.14,
     "band": 50,
     "conf_hit": 57.5,
-    "chg": 1.3,
+    "chg": 1.4,
     "status": "진행 중",
     "actual": null
    }
@@ -629,13 +639,13 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "mu_sr",
-   "price": 704.535,
-   "chg": -1.1,
+   "price": 703.39,
+   "chg": -1.26,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -654,7 +664,7 @@
     "prev_median": 759.87,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 7.4,
+    "chg": 7.5,
     "status": "진행 중",
     "actual": null
    },
@@ -675,7 +685,7 @@
     "prev_median": 719.2,
     "band": 50,
     "conf_hit": 62.3,
-    "chg": 1.6,
+    "chg": 1.8,
     "status": "진행 중",
     "actual": null
    }
@@ -687,13 +697,13 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "tsm_sr",
-   "price": 343.03,
-   "chg": 0.13,
+   "price": 342.78,
+   "chg": 0.06,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -712,7 +722,7 @@
     "prev_median": 368.61,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.0,
+    "chg": 6.1,
     "status": "진행 중",
     "actual": null
    },
@@ -745,13 +755,13 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "alab_sr",
-   "price": 198.42,
-   "chg": 0.34,
+   "price": 197.85,
+   "chg": 0.05,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -770,7 +780,7 @@
     "prev_median": 213.28,
     "band": 50,
     "conf_hit": 78.3,
-    "chg": 5.8,
+    "chg": 6.1,
     "status": "진행 중",
     "actual": null
    },
@@ -791,7 +801,7 @@
     "prev_median": 201.86,
     "band": 50,
     "conf_hit": 52.9,
-    "chg": 0.2,
+    "chg": 0.4,
     "status": "진행 중",
     "actual": null
    }
@@ -803,15 +813,15 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "ant_sr",
-   "price": 150.537,
-   "chg": 0.13,
+   "price": 149.815,
+   "chg": -0.35,
    "tags": [
     "상장 초기"
    ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -830,7 +840,7 @@
     "prev_median": 164.11,
     "band": 50,
     "conf_hit": null,
-    "chg": 6.0,
+    "chg": 6.6,
     "status": "진행 중",
     "actual": null
    },
@@ -851,7 +861,7 @@
     "prev_median": 155.32,
     "band": 50,
     "conf_hit": null,
-    "chg": 0.4,
+    "chg": 0.9,
     "status": "진행 중",
     "actual": null
    }
@@ -863,13 +873,13 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "pltr_sr",
-   "price": 214.56,
-   "chg": 2.89,
+   "price": 214.39,
+   "chg": 2.81,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -888,7 +898,7 @@
     "prev_median": 227.86,
     "band": 50,
     "conf_hit": 76.6,
-    "chg": 3.2,
+    "chg": 3.3,
     "status": "진행 중",
     "actual": null
    },
@@ -909,7 +919,7 @@
     "prev_median": 215.67,
     "band": 50,
     "conf_hit": 59.3,
-    "chg": -2.3,
+    "chg": -2.2,
     "status": "진행 중",
     "actual": null
    }
@@ -921,15 +931,15 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "spcx_sr",
-   "price": 150.145,
-   "chg": -2.82,
+   "price": 150.085,
+   "chg": -2.86,
    "tags": [
     "상장 초기"
    ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -969,7 +979,7 @@
     "prev_median": 155.02,
     "band": 50,
     "conf_hit": null,
-    "chg": 3.4,
+    "chg": 3.5,
     "status": "진행 중",
     "actual": null
    }
@@ -981,13 +991,13 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "tsla_sr",
-   "price": 386.22,
-   "chg": 0.52,
+   "price": 386.3,
+   "chg": 0.54,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1039,13 +1049,13 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "kr_sr",
-   "price": 68.19,
-   "chg": -0.39,
+   "price": 68.31,
+   "chg": -0.22,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1064,7 +1074,7 @@
     "prev_median": 72.67,
     "band": 50,
     "conf_hit": 74.0,
-    "chg": 6.6,
+    "chg": 6.4,
     "status": "진행 중",
     "actual": null
    },
@@ -1085,7 +1095,7 @@
     "prev_median": 68.78,
     "band": 50,
     "conf_hit": 51.0,
-    "chg": 0.9,
+    "chg": 0.7,
     "status": "진행 중",
     "actual": null
    }
@@ -1097,13 +1107,13 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "cost_sr",
-   "price": 1050.26,
-   "chg": -0.62,
+   "price": 1051.34,
+   "chg": -0.52,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1122,7 +1132,7 @@
     "prev_median": 1116.85,
     "band": 50,
     "conf_hit": 75.0,
-    "chg": 6.8,
+    "chg": 6.7,
     "status": "진행 중",
     "actual": null
    },
@@ -1143,7 +1153,7 @@
     "prev_median": 1057.08,
     "band": 50,
     "conf_hit": 50.7,
-    "chg": 1.1,
+    "chg": 1.0,
     "status": "진행 중",
     "actual": null
    }
@@ -1155,13 +1165,13 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 371.55,
-   "chg": -0.2,
+   "price": 371.7,
+   "chg": -0.16,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1213,13 +1223,13 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 146.72,
-   "chg": -2.3,
+   "price": 146.78,
+   "chg": -2.26,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1238,7 +1248,7 @@
     "prev_median": 155.9,
     "band": 50,
     "conf_hit": 76.1,
-    "chg": 8.7,
+    "chg": 8.6,
     "status": "진행 중",
     "actual": null
    },
@@ -1259,7 +1269,7 @@
     "prev_median": 147.56,
     "band": 50,
     "conf_hit": 50.7,
-    "chg": 2.9,
+    "chg": 2.8,
     "status": "진행 중",
     "actual": null
    }
@@ -1271,13 +1281,13 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 453.85,
-   "chg": 0.53,
+   "price": 453.9,
+   "chg": 0.54,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1329,13 +1339,13 @@
    "currency": "USD",
    "desk": "health",
    "senior": "pfe_sr",
-   "price": 26.705,
-   "chg": 0.13,
+   "price": 26.71,
+   "chg": 0.15,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1375,7 +1385,7 @@
     "prev_median": 26.84,
     "band": 50,
     "conf_hit": 54.6,
-    "chg": 0.4,
+    "chg": 0.3,
     "status": "진행 중",
     "actual": null
    }
@@ -1387,13 +1397,13 @@
    "currency": "USD",
    "desk": "health",
    "senior": "jnj_sr",
-   "price": 258.885,
-   "chg": -0.35,
+   "price": 258.91,
+   "chg": -0.34,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1433,7 +1443,7 @@
     "prev_median": 259.05,
     "band": 50,
     "conf_hit": 61.9,
-    "chg": 0.9,
+    "chg": 0.8,
     "status": "진행 중",
     "actual": null
    }
@@ -1445,13 +1455,13 @@
    "currency": "USD",
    "desk": "health",
    "senior": "lly_sr",
-   "price": 1348.27,
-   "chg": -0.16,
+   "price": 1348.3,
+   "chg": -0.15,
    "tags": [],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "status": "직전 거래일 자료 없음, 산출 불가"
+    "status": "직전 장 종가 대기 (마감 뒤 산출)"
    },
    "m12": {
     "hz": "12m",
@@ -1470,7 +1480,7 @@
     "prev_median": 1433.28,
     "band": 50,
     "conf_hit": 79.0,
-    "chg": 6.4,
+    "chg": 6.3,
     "status": "진행 중",
     "actual": null
    },

@@ -13,11 +13,11 @@
   "spcx_biz"
  ],
  "head": "head_growth",
- "price": 150.145,
+ "price": 150.085,
  "price_date": "2026-12-29",
  "live": true,
  "band": 50,
- "quote_time": "2026-12-31T00:54+09:00",
+ "quote_time": "2026-12-31T01:01+09:00",
  "early": true,
  "obs": 138,
  "tags": [
@@ -51,7 +51,7 @@
    "prev_median": 154.43,
    "band": 50,
    "conf_hit": null,
-   "chg": 3.0,
+   "chg": 3.1,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 155.02,
    "band": 50,
    "conf_hit": null,
-   "chg": 3.4,
+   "chg": 3.5,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 158.94,
    "band": 50,
    "conf_hit": null,
-   "chg": 6.0,
+   "chg": 6.1,
    "status": "진행 중",
    "actual": null
   },
@@ -198,7 +198,7 @@
    "prev_median": 209.9,
    "band": 50,
    "conf_hit": null,
-   "chg": 40.0,
+   "chg": 40.1,
    "status": "미성숙",
    "actual": null
   }

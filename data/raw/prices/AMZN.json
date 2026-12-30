@@ -10057,11 +10057,11 @@
   273.98999
  ],
  "quote": {
-  "price": 274.085,
-  "time": "2026-12-31T00:54+09:00",
+  "price": 273.8,
+  "time": "2026-12-31T01:01+09:00",
   "currency": "USD",
   "name": "Amazon.com, Inc."
  },
  "source": "https://finance.yahoo.com/quote/AMZN/history",
- "fetched_at": "2026-12-31T00:54:48+09:00"
+ "fetched_at": "2026-12-31T01:01:43+09:00"
 }

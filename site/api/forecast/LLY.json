@@ -13,11 +13,11 @@
   "lly_biz"
  ],
  "head": "head_health",
- "price": 1348.27,
+ "price": 1348.3,
  "price_date": "2026-12-29",
  "live": true,
  "band": 50,
- "quote_time": "2026-12-31T00:55+09:00",
+ "quote_time": "2026-12-31T01:01+09:00",
  "early": false,
  "obs": 2512,
  "tags": [],
@@ -133,7 +133,7 @@
    "prev_median": 1433.28,
    "band": 50,
    "conf_hit": 79.0,
-   "chg": 6.4,
+   "chg": 6.3,
    "status": "진행 중",
    "actual": null
   },
