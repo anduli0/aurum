@@ -1,6 +1,6 @@
 import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr } from './util.js';
-import { world, timeline, floorSummary, mins, hm } from './sim.js';
-import { portrait } from './chars.js';
+import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.js';
+import { drawChar } from './chars.js';
 
 const ABOVE = ['PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F'];
 const GROUND = 880, TX = 200, TW = 360, AX = 650, AW = 190;
@@ -13,8 +13,8 @@ function sky(hour) {
   return ['#2f2b4e', '#e7895a', 'dusk'];
 }
 
-function marketState(tz, open, close) {
-  const d = new Date(new Date().toLocaleString('en-US', { timeZone: tz }));
+function marketState(tz, open, close, off = 0) {
+  const d = new Date(new Date(Date.now() + off * 60000).toLocaleString('en-US', { timeZone: tz }));
   const m = d.getHours() * 60 + d.getMinutes(), wd = d.getDay();
   // shortcut: 브라우저에서는 주말만 휴장으로 본다. 공휴일 휴장은 운영 화면(status.json)이 정확하다.
   const st = wd === 0 || wd === 6 ? '휴장' : m < open ? '개장 전' : m < close ? '장중' : '마감';
@@ -32,10 +32,11 @@ export async function viewBuilding(main) {
 
   main.innerHTML = h`
     <div class="eyebrow">AURUM TOWER · 서울</div>
-    <h1 class="title">지금, 회사는 일하는 중입니다</h1>
-    <p class="lede">층을 누르면 그 층으로 들어갑니다. 창 안의 직원과 불빛은 이벤트 기록을 그 시각에 맞춰 재연한 것입니다. AI 부서가 가동되기 전까지 결재·회의 장면은 <span class="tag demo">시연</span> 시나리오로 보입니다.</p>
+    <h1 class="title">최고의 인재가, 최고의 기준으로</h1>
+    <p class="lede">PROBATUM AURUM, 시험을 거친 금만 남는다. 층을 누르면 그 층으로 들어갑니다. 거리에는 지금 출근하거나 퇴근하는 직원만 보입니다. 결재·회의 장면은 <span class="tag demo">시연</span> 시나리오로 보입니다.</p>
     <div class="bld-wrap">
-      <div><div class="bld-stage" id="stage"></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
+      <div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
+        <div class="scene-bar"><span class="num" id="bt"></span><div class="chips" id="bs"><button data-t="" class="on">실시간</button><button data-t="350">출근길</button><button data-t="640">한낮</button><button data-t="1112">퇴근길</button><button data-t="1312">야간조 교대</button></div><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
         <div class="directory" id="dir"></div>
         <div class="panel headline" id="headline"></div>
@@ -44,16 +45,37 @@ export async function viewBuilding(main) {
 
   const S_ = { svg: main.querySelector('#stage') };
   renderHeadline(main.querySelector('#headline'), summary, S);
+  // 시각: 실시간이거나, 장면 단추를 누르면 그 시각부터 6배속
+  let shift = null, last = 0;
+  const now = () => { const n = nowKst(); return shift ? Math.min(1439, shift.t + (performance.now() - shift.p) / 10000) : n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
   const draw = () => {
-    if (!document.body.contains(S_.svg)) return clearInterval(timer);
-    const n = nowKst(), T = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60;
-    const sum = floorSummary(W, TL, T);
-    renderTower(S_.svg, floors, sum, n.getHours(), roster, T);
+    const T = now(), sum = floorSummary(W, TL, T); last = T;
+    renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T);
     renderDir(main.querySelector('#dir'), floors, sum);
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
-  draw();
-  const timer = setInterval(draw, 15000);
+  const cv = main.querySelector('#street'), c = cv.getContext('2d');
+  main.querySelectorAll('#bs button').forEach(b => b.onclick = () => {
+    shift = b.dataset.t ? { t: +b.dataset.t, p: performance.now() } : null;
+    main.querySelectorAll('#bs button').forEach(x => x.classList.toggle('on', x === b)); draw();
+  });
+  function street() { // 정문 앞 보도: 왼쪽·오른쪽 길 끝과 정문 사이를 걷는다
+    if (!document.body.contains(cv)) return;
+    const T = now(); if (Math.abs(T - last) > (shift ? 0.4 : 0.25)) draw();
+    const w = S_.svg.clientWidth, k = w / 900, dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(950 * k * dpr); cv.style.width = w + 'px'; cv.style.height = 950 * k + 'px'; }
+    c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, 900, 950);
+    const l = commuters(W, TL, T), door = TX + TW / 2;
+    for (const p of l) {
+      const h = hash(p.id), left = h % 2, far = left ? -20 : 920, x = far + (door - far) * p.f, y = GROUND - 1 + h % 9, toRight = (p.dir === 'in') === !!left;
+      c.save(); c.translate(x, y); c.scale(0.95, 0.95); c.globalAlpha = Math.min(1, (1 - p.f) * 12);
+      drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 0.9 : 5) + h % 10, mood: 'smile' }); c.restore();
+    }
+    main.querySelector('#bt').textContent = hm(T);
+    main.querySelector('#bw').textContent = l.length ? `지금 ${l.filter(p => p.dir === 'in').length}명 출근, ${l.filter(p => p.dir === 'out').length}명 퇴근 중` : '지금 거리를 오가는 직원은 없습니다';
+    requestAnimationFrame(street);
+  }
+  draw(); requestAnimationFrame(street);
 }
 
 function renderTower(el, floors, sum, hour, roster, T) {
@@ -148,12 +170,10 @@ function renderTower(el, floors, sum, hour, roster, T) {
   for (const x of [120, 600, 860]) out.push(`<g><line x1="${x}" y1="${GROUND - 6}" x2="${x}" y2="${GROUND - 66}" stroke="#2b251d" stroke-width="3"/><circle cx="${x}" cy="${GROUND - 68}" r="5" fill="${night || mode === 'dusk' ? '#ffd98a' : '#d8cdb5'}" ${night ? 'filter="url(#glow)"' : ''}/></g>`);
   for (const x of [TX + 36, TX + TW - 36]) out.push(`<rect x="${x - 10}" y="${GROUND - 18}" width="20" height="12" fill="#3a2f24"/><circle cx="${x}" cy="${GROUND - 24}" r="10" fill="#3e6b4a"/>`);
 
-  // 보도 위를 걷는 사람들 (고객 라운지 방문객 느낌, 고정 순서)
-  const walkers = roster.staff.filter((_, i) => i % 37 === 5).slice(0, 4);
   el.innerHTML = `<svg viewBox="0 0 900 950" role="img" aria-label="AURUM 빌딩 측면도">${out.join('')}
-    ${walkers.map((s, i) => `<image class="walker" style="animation-duration:${26 + i * 7}s;animation-delay:-${i * 9}s" href="${portrait(s.look, s.id, { full: true, scale: 2 })}" x="0" y="${GROUND - 62}" width="34" height="60"/>`).join('')}
     </svg><div class="bld-clocks" id="clocks"></div>`;
-  const ny = marketState('America/New_York', 570, 960), pa = marketState('Europe/Paris', 540, 1050);
+  const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
+  const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
   el.querySelector('#clocks').innerHTML = `<div><b>${hm(T)}</b><span>서울 KST</span></div><div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
@@ -190,8 +210,8 @@ function renderHeadline(el, sm, S) {
     <p class="small faint" style="margin:0 0 14px">${esc(sm.daily_note)}</p>
     <div class="mini-rank"><div><div class="eyebrow" style="color:var(--up)">12개월 상승 확률 상위</div><ol>${sm.top.map(li).join('')}</ol></div>
     <div><div class="eyebrow" style="color:var(--down)">12개월 상승 확률 하위</div><ol>${sm.bottom.map(li).join('')}</ol></div></div>
-    <hr class="rule" style="margin:18px 0 12px"><div class="eyebrow">최신 애널리스트 노트</div>
-    ${sm.notes.length ? '' : '<p class="small muted" style="margin:8px 0 0">아직 없습니다. 종목팀은 로드맵 2단계에서 가동됩니다.</p>'}`;
+    <hr class="rule" style="margin:18px 0 12px"><div class="eyebrow">새로 나온 리포트</div>
+    ${sm.notes.length ? `<ul class="nl">${sm.notes.map(r => `<li><a href="#/report/${r.id}">${esc(r.title)}</a></li>`).join('')}</ul>` : '<p class="small muted" style="margin:8px 0 0">아직 없습니다. 다음 실행 때 발행됩니다.</p>'}`;
 }
 
 function renderNews(el, evs, T, S, W) {

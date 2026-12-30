@@ -11,7 +11,10 @@ def checks():
     yield "종목 23", len(u["stocks"]) == 23
     yield "티커 중복 없음", len({s["ticker"] for s in u["stocks"]}) == 23
     yield "지평 10", len(HORIZONS) == 10
-    yield "직원 146", len(read_json(COMPANY / "roster.json")["staff"]) == 146
+    staff = read_json(COMPANY / "roster.json")["staff"]
+    ids = {s["id"] for s in staff}
+    yield f"직원 {len(staff)}명, 전원 학력·경력·자리 있음", len(ids) == len(staff) and all(s["edu"] and s["career_list"] and s.get("seat") for s in staff)
+    yield "애널리스트마다 어시스턴트 한 명", all(s["id"] + "_ra" in ids for s in staff if s["rank"] == "애널리스트")
     for f in ["CLAUDE.md", "DESIGN.md", "methodology/forecast.md", "site/index.html",
               ".github/workflows/refresh.yml", ".github/workflows/publish-only.yml"]:
         yield f"파일 {f}", (ROOT / f).exists()

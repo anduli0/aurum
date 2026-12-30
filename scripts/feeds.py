@@ -1,0 +1,112 @@
+"""유가·거시 시세와 주요 인사 보도 수집 (AI 없음).
+
+보도는 뉴스 검색 RSS에서 모은다. 기사 제목과 본문은 저장하지 않고 주제, 어조, 매체, 시각, 링크만 남긴다.
+"""
+import datetime as dt
+import email.utils
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+import market
+import staffing
+from common import DATA, KST, now_kst, read_json, write_json
+
+MACRO = {"WTI": ("CL=F", "WTI 원유"), "BRENT": ("BZ=F", "브렌트유"), "RBOB": ("RB=F", "휘발유 선물"), "GAS": ("NG=F", "천연가스"),
+         "US10Y": ("^TNX", "미국 10년물 금리"), "DXY": ("DX-Y.NYB", "달러 지수"), "VIX": ("^VIX", "변동성 지수"),
+         "SPX": ("^GSPC", "S&P 500"), "SOX": ("^SOX", "필라델피아 반도체 지수"), "KRW": ("KRW=X", "원/달러"), "GOLD": ("GC=F", "금")}
+
+
+def collect_macro():
+    ok, fail = [], []
+    for k, (sym, _) in MACRO.items():
+        try:
+            d = market.parse(market.fetch(sym), "US")
+            write_json(DATA / "raw" / "macro" / f"{k}.json", {**{x: d[x][-800:] for x in ("d", "o", "c", "a")}, "quote": d["quote"], "partial": d["partial"],
+                                                              "source": market.SOURCE_PAGE.format(sym=urllib.parse.quote(sym))})
+            ok.append(k)
+        except Exception as e:
+            fail.append({"ticker": k, "error": str(e)[:160]})
+    if not ok:
+        raise RuntimeError(f"유가·거시 시세를 하나도 받지 못함: {fail[0]['error']}")
+    return {"ok": ok, "fail": fail, "at": now_kst().isoformat(timespec="seconds")}
+
+
+def macro(k):
+    return read_json(DATA / "raw" / "macro" / f"{k}.json")
+
+
+# ---------- 주요 인사 보도 ----------
+TOPICS = [  # (주제, 제목에서 찾는 낱말)
+    ("금리·연준", r"\bfed\b|interest rate|rate cut|rate hike|\brates\b|inflation|powell|fomc"), ("관세·무역", r"tariff|trade (war|deal|talk)|import dut"),
+    ("반도체·수출통제", r"\bchip|semiconductor|export (control|ban|curb)|\bgpu|nvidia|h20|blackwell|rubin"),
+    ("AI 안전", r"ai safety|guardrail|misuse|alignment|existential|(\bai\b|claude|chatbot|model).*(safety|risk|danger|warn)|(risk|danger|warn).*\bai\b"), ("규제·소송·청문회", r"lawsuit|\bsue|court|judge|antitrust|regulat|hearing|testif|\bftc\b|\bsec\b|probe|ban\b"),
+    ("자금·상장·지분", r"\bipo\b|valuation|funding|raise|stake|shares|stock|invest|billion|votes|bond"), ("전력·데이터센터", r"data cent|power|energy|nuclear|electric grid|capex"),
+    ("제품·기술", r"launch|unveil|model|claude|gemini|copilot|grok|gpt|robot|optimus|self-driv|robotaxi|glasses|release"), ("우주·위성", r"spacex|starship|starlink|rocket|satellite|orbit"),
+    ("고용·일자리", r"\bjobs?\b|layoff|hiring|workforce|unemploy"), ("안보·전쟁", r"\bwar\b|military|defen[cs]e|pentagon|ukraine|iran|strike|weapon"), ("중국", r"china|chinese|beijing"),
+]
+POS = re.compile(r"surge|soar|record|boost|win|rall|gain|strong|optimis|bullish|praise|breakthrough|beat|jump|growth", re.I)
+NEG = re.compile(r"fall|drop|warn|risk|fear|crash|cut|lawsuit|sue|probe|slump|concern|threat|war|ban|weak|problem|worse|layoff|dangerous|delay|violat", re.I)
+
+
+def _rss(q):
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:2d", "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AURUM-research"}), timeout=20) as r:
+                return ET.fromstring(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == 2:
+                raise
+            time.sleep(12 * (i + 1))  # 요청이 잦다는 응답이면 쉬었다 다시
+
+
+def classify(title):
+    t = title.lower()
+    tp = [k for k, rx in TOPICS if re.search(rx, t)] or ["기타"]
+    return tp[:3], len(POS.findall(t)) - len(NEG.findall(t))
+
+
+def collect_voices():
+    now, out, fail = now_kst(), [], []
+    for name, group, q, tickers in staffing.WATCHLIST:
+        try:
+            items = []
+            for it in _rss(q).iter("item"):
+                title = it.findtext("title") or ""
+                at = email.utils.parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST)
+                if now - at > dt.timedelta(days=2):
+                    continue
+                tp, tone = classify(title.rsplit(" - ", 1)[0])
+                items.append({"at": at.isoformat(timespec="minutes"), "source": it.findtext("source") or "", "url": it.findtext("link"), "topics": tp, "tone": tone})
+            items.sort(key=lambda x: x["at"], reverse=True)
+            cnt = {}
+            for x in items:
+                for t in x["topics"]:
+                    cnt[t] = cnt.get(t, 0) + 1
+            top = sorted((t for t in cnt if t != "기타"), key=lambda t: -cnt[t])[:4]
+            n = len(items)
+            out.append({"name": name, "group": group, "tickers": tickers, "n": n,
+                        "topics": [{"topic": t, "n": cnt[t], "share": round(cnt[t] / n * 100)} for t in top],
+                        "tone": round(sum((x["tone"] > 0) - (x["tone"] < 0) for x in items) / n, 2) if n else 0,
+                        "links": [x for x in items if x["topics"] != ["기타"]][:5]})
+        except Exception as e:
+            fail.append({"ticker": name, "error": str(e)[:120]})
+        time.sleep(2.5)
+    if not out:
+        raise RuntimeError(f"보도를 하나도 받지 못함: {fail[0]['error']}")
+    write_json(DATA / "voices" / f"{now.date().isoformat()}.json", {"at": now.isoformat(timespec="minutes"), "people": out, "fail": fail})
+    return {"ok": [x["name"] for x in out], "fail": fail, "at": now.isoformat(timespec="seconds")}
+
+
+def voices():
+    """가장 최근 수집분과 그 전날 수집분(없으면 None)."""
+    fs = sorted((DATA / "voices").glob("*.json"))
+    return (read_json(fs[-1]) if fs else None), (read_json(fs[-2]) if len(fs) > 1 else None)
+
+
+if __name__ == "__main__":
+    print(collect_macro())
+    print(collect_voices())

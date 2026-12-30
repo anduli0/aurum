@@ -1,269 +1,273 @@
-// 2등신 캐릭터: 파츠 조합식, 캔버스에 직접 그린다. 발끝 중앙이 (0,0), 위쪽이 음수.
-// 남성은 풀정장, 여성은 비즈니스 차림. 상표 로고와 모노그램은 그리지 않는다.
+// AURUM 캐릭터: 파츠 조합식 2등신, 캔버스에 직접 그린다. 발끝 중앙이 (0,0), 위쪽이 음수.
+// 큰 머리, 낮게 놓인 큰 눈, 폭신한 머리카락, 갈색 외곽선. 전원 금색 A 배지. 상표 로고는 그리지 않는다.
 
-const GOLD = '#d8b25a', GOLD_D = '#9c7a34', INK = '#2a201a', SHIRT = '#f6f2ea';
+const GOLD = '#dcb65c', GOLD_D = '#9c7a34', INK = '#3a2519', SHIRT = '#fbf8f1', HY = -29.5;
 
 function shade(hex, k) {
   const n = parseInt(hex.slice(1), 16);
-  let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   const f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)));
-  return `rgb(${f(r)},${f(g)},${f(b)})`;
+  return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
 }
 function rr(c, x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
-function ell(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); }
+function ell(c, x, y, rx, ry, rot = 0) { c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); }
+// 칠하고 같은 색의 짙은 선으로 두른다 (부드러운 외곽선)
+function ink(c, fill, k = -0.5, w = 0.9) { c.fillStyle = fill; c.fill(); c.strokeStyle = fill[0] === '#' ? shade(fill, k) : INK; c.lineWidth = w; c.lineJoin = 'round'; c.stroke(); }
 
-// opts: {dir:'front'|'back'|'side', flip, walk:phase|null, sit, type(타이핑), mood:'smile'|'sad'|'stern'|null, hold(서류), clap}
+// opts: {dir:'front'|'back'|'side', flip, walk:phase|null, sit, type, mood, hold(서류), cup, cheer, t(초)}
 export function drawChar(c, look, opts = {}) {
-  const dir = opts.dir || 'front', walking = opts.walk != null, ph = opts.walk || 0;
-  const bob = walking ? Math.abs(Math.sin(ph * 2)) * 1.2 : (opts.type ? Math.abs(Math.sin(ph * 6)) * 0.4 : 0);
+  const dir = opts.dir || 'front', walking = opts.walk != null, ph = opts.walk || 0, t = opts.t || 0;
+  const side = dir === 'side', back = dir === 'back';
+  const breathe = walking ? 0 : Math.sin(t * 2.2 + (look.h || 1) * 40) * 0.35;
+  const bob = walking ? Math.abs(Math.sin(ph * 2)) * 2 : opts.cheer ? Math.abs(Math.sin(t * 7)) * 3 : 0;
   c.save();
   if (opts.flip) c.scale(-1, 1);
-  const side = dir === 'side', back = dir === 'back';
-  // 그림자
-  c.fillStyle = 'rgba(20,14,8,.22)'; ell(c, 0, 0, 10, 2.6); c.fill();
-  const lift = opts.sit ? 6 : 0;
-  c.translate(0, -bob + lift);
-
+  c.fillStyle = 'rgba(30,18,8,.2)'; ell(c, 0, 0, 10.5, 2.8); c.fill();
+  const k = look.h || 1; c.scale(k, k);
+  c.translate(0, -bob + (opts.sit ? 5 : 0));
   if (!opts.sit) legs(c, look, side, walking, ph);
-  // 뒷머리(긴 머리)는 몸 뒤에
-  hairBack(c, look, dir);
-  arms(c, look, side, back, walking, ph, opts, 'behind');
+  c.save(); c.translate(0, breathe);
+  const tilt = walking ? Math.sin(ph * 2) * 0.03 : 0;
+  c.save(); c.translate(0, -17); c.rotate(tilt); c.translate(0, 17); hairBack(c, look, dir, ph, walking); c.restore();
+  const p = pose(opts, walking, ph, t);
+  if (!p.front) arms(c, look, side, p);
   torso(c, look, side, back);
-  head(c, look, dir, opts.mood);
-  arms(c, look, side, back, walking, ph, opts, 'front');
+  if (p.front && back) arms(c, look, side, p);
+  c.save(); c.translate(0, -17); c.rotate(tilt); c.translate(0, 17);
+  head(c, look, dir, opts.mood, t); c.restore();
+  if (p.front && !back) arms(c, look, side, p);
+  if (side && !p.front) sideArm(c, look, p);
+  c.restore();
   c.restore();
 }
 
 function legs(c, L, side, walking, ph) {
-  const swing = walking ? Math.sin(ph * 2) : 0;
-  const pants = L.bottom === 'pants' ? shade(L.suit, -0.12) : null;
-  const stock = shade(L.skin, -0.08);
-  const shoe = (x, y, fwd) => {
-    c.fillStyle = L.shoes;
-    if (side) { rr(c, x - 2.5, y - 2.8, 6.8, 3.2, 1.6); c.fill(); }
-    else { ell(c, x, y - 1.6, 3.4, 2); c.fill(); }
-    c.fillStyle = 'rgba(255,255,255,.18)';
-    if (!side) { ell(c, x - 0.8, y - 2.4, 1.2, 0.5); c.fill(); }
-    // 홀스빗 장식(금색 가로 막대)
-    c.strokeStyle = GOLD; c.lineWidth = 0.9; c.beginPath();
-    if (side) { c.moveTo(x + 0.6, y - 2.7); c.lineTo(x + 3.2, y - 2.7); } else { c.moveTo(x - 1.5, y - 2.7); c.lineTo(x + 1.5, y - 2.7); }
-    c.stroke();
-  };
+  const sw = walking ? Math.sin(ph * 2) : 0, pants = L.bottom === 'pants';
   const leg = (x, dy, dx) => {
-    if (pants) { c.fillStyle = pants; rr(c, x - 2.8 + dx, -10, 5.6, 8.2 - dy, 1.5); c.fill(); }
-    else { c.fillStyle = stock; rr(c, x - 1.6 + dx, -8, 3.2, 6.4 - dy, 1.2); c.fill(); }
-    shoe(x + dx, -dy, true);
+    rr(c, x - 2.7 + dx, -8.5, 5.4, 7.2 - dy, 2); ink(c, pants ? shadeHex(L.suit, -0.14) : L.skin, -0.4, 0.7);
+    if (side) { rr(c, x - 3 + dx, -3.4 - dy, 7.6, 3.8, 1.9); } else { ell(c, x + dx, -1.6 - dy, 3.7, 2.3); }
+    ink(c, L.shoes, -0.5, 0.7);
+    c.strokeStyle = GOLD; c.lineWidth = 1; c.beginPath(); // 홀스빗 금장
+    c.moveTo(x + dx + (side ? 0.6 : -1.5), -2.8 - dy); c.lineTo(x + dx + (side ? 3.4 : 1.5), -2.8 - dy); c.stroke();
   };
-  if (side) {
-    leg(0, Math.max(0, swing) * 1.6, swing * 3);
-    leg(0, Math.max(0, -swing) * 1.6, -swing * 3);
-  } else {
-    leg(-3.4, Math.max(0, swing) * 1.8, 0);
-    leg(3.4, Math.max(0, -swing) * 1.8, 0);
-  }
+  if (side) { leg(0, Math.max(0, -sw) * 1.6, -sw * 3.4); leg(0, Math.max(0, sw) * 1.6, sw * 3.4); }
+  else { leg(-3.5, Math.max(0, sw) * 2.2, 0); leg(3.5, Math.max(0, -sw) * 2.2, 0); }
   if (!pants) { // 스커트
-    c.fillStyle = shade(L.suit, -0.1);
-    c.beginPath(); c.moveTo(-6.6, -12); c.lineTo(6.6, -12); c.lineTo(side ? 6 : 8, -6.2); c.lineTo(side ? -6 : -8, -6.2); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-6, -11); c.lineTo(6, -11); c.quadraticCurveTo(8.6, -8, 8.4, -5.2); c.quadraticCurveTo(0, -3.8, -8.4, -5.2); c.quadraticCurveTo(-8.6, -8, -6, -11); c.closePath();
+    ink(c, shadeHex(L.suit, -0.08), -0.4, 0.8);
   }
+}
+const hexCache = new Map();
+function shadeHex(hex, k) {
+  const key = hex + k; if (hexCache.has(key)) return hexCache.get(key);
+  const v = '#' + shade(hex, k).match(/\d+/g).map(n => (+n).toString(16).padStart(2, '0')).join('');
+  hexCache.set(key, v); return v;
 }
 
 function torso(c, L, side, back) {
-  const w = side ? 12 : 16, x = -w / 2;
-  c.fillStyle = L.suit; rr(c, x, -22.5, w, 13.5, 4.5); c.fill();
-  c.fillStyle = 'rgba(0,0,0,.12)'; rr(c, x, -12, w, 3, 2); c.fill();
-  if (back || side) {
-    if (side) { c.fillStyle = SHIRT; c.beginPath(); c.moveTo(3, -22.4); c.lineTo(6, -22.4); c.lineTo(5, -18); c.fill(); }
-    return;
+  const w = side ? 6.4 : 8;
+  c.beginPath(); c.moveTo(-w + 1.6, -19); c.quadraticCurveTo(0, -20.6, w - 1.6, -19); c.quadraticCurveTo(w + 0.8, -14, w, -8.2); c.quadraticCurveTo(0, -6.4, -w, -8.2); c.quadraticCurveTo(-w - 0.8, -14, -w + 1.6, -19); c.closePath();
+  ink(c, L.suit, -0.45, 0.9);
+  if (L.pattern !== 'plain') { // 핀스트라이프, 체크
+    c.save(); c.clip(); c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 0.4; c.beginPath();
+    for (let x = -7; x <= 7; x += 2.2) { c.moveTo(x, -20); c.lineTo(x, -6); }
+    if (L.pattern === 'check') for (let y = -19; y < -6; y += 2.6) { c.moveTo(-9, y); c.lineTo(9, y); }
+    c.stroke(); c.restore();
   }
-  const m = L.g === 'm';
-  // 셔츠 V
-  c.fillStyle = m ? SHIRT : (L.suit === '#ece4d4' ? '#2a2622' : SHIRT);
-  c.beginPath(); c.moveTo(-3.6, -22.4); c.lineTo(3.6, -22.4); c.lineTo(0, m ? -14.5 : -16); c.closePath(); c.fill();
-  // 라펠
-  c.strokeStyle = shade(L.suit, -0.35); c.lineWidth = 0.8; c.beginPath();
-  c.moveTo(-4.2, -22.2); c.lineTo(-0.6, m ? -14.5 : -15.8); c.moveTo(4.2, -22.2); c.lineTo(0.6, m ? -14.5 : -15.8); c.stroke();
-  if (m) { // 넥타이
-    c.fillStyle = L.tie; c.beginPath(); c.moveTo(-1, -21.6); c.lineTo(1, -21.6); c.lineTo(1.4, -16.4); c.lineTo(0, -15); c.lineTo(-1.4, -16.4); c.closePath(); c.fill();
-    c.fillStyle = shade(L.tie, -0.2); rr(c, -1.1, -22.2, 2.2, 1.6, 0.6); c.fill();
+  if (back) return;
+  const m = L.g === 'm', o = side ? 2.6 : 0, a = L.acc || [];
+  const inner = m ? SHIRT : (parseInt(L.suit.slice(1, 3), 16) > 200 ? '#4a3a34' : SHIRT);
+  c.beginPath(); c.moveTo(o - 3.6, -19.6); c.lineTo(o + 3.6, -19.6); c.lineTo(o, -11.8); c.closePath(); c.fillStyle = inner; c.fill();
+  if (L.vest) { c.beginPath(); c.moveTo(o - 2.4, -16.4); c.lineTo(o, -13.8); c.lineTo(o + 2.4, -16.4); c.lineTo(o + 1.4, -10.8); c.lineTo(o - 1.4, -10.8); c.closePath(); c.fillStyle = shade(L.suit, 0.22); c.fill(); }
+  c.strokeStyle = shade(L.suit, -0.4); c.lineWidth = 0.8; c.beginPath(); c.moveTo(o - 3.9, -19.4); c.lineTo(o - 0.2, -11.6); c.moveTo(o + 3.9, -19.4); c.lineTo(o + 0.2, -11.6); c.stroke();
+  if (L.tie_kind === 'bow' || L.tie_kind === 'ribbon') {
+    c.fillStyle = L.tie; c.beginPath(); c.moveTo(o, -17.6); c.lineTo(o - 3.4, -19.3); c.lineTo(o - 3.2, -15.9); c.closePath(); c.moveTo(o, -17.6); c.lineTo(o + 3.4, -19.3); c.lineTo(o + 3.2, -15.9); c.closePath(); c.fill();
+    c.fillStyle = shade(L.tie, -0.25); ell(c, o, -17.6, 0.9, 0.9); c.fill();
+  } else if (m) {
+    c.fillStyle = L.tie; c.beginPath(); c.moveTo(o - 1.1, -18.4); c.lineTo(o + 1.1, -18.4); c.lineTo(o + 1.6, -13.2); c.lineTo(o, -11.6); c.lineTo(o - 1.6, -13.2); c.closePath(); c.fill();
+    c.fillStyle = shade(L.tie, -0.25); rr(c, o - 1.2, -18.8, 2.4, 1.6, 0.6); c.fill();
   }
-  c.fillStyle = GOLD; ell(c, 0, -11.8, 0.7, 0.7); c.fill();
-  const a = L.acc || [];
-  if (a.includes('square')) { c.fillStyle = m ? '#f3ead8' : GOLD; c.beginPath(); c.moveTo(-6.6, -17.6); c.lineTo(-3.6, -17.6); c.lineTo(-5.4, -19.6); c.closePath(); c.fill(); }
-  if (a.includes('pin') || a.includes('brooch')) { c.fillStyle = GOLD; ell(c, 5, -18.4, 1.1, 1.1); c.fill(); c.fillStyle = '#fff7d6'; ell(c, 4.7, -18.7, 0.35, 0.35); c.fill(); }
-  if (a.includes('pearls')) { c.fillStyle = '#fbf7ee'; for (let i = -3; i <= 3; i++) { ell(c, i * 1.15, -21.4 + Math.abs(i) * -0.25 + 1.2, 0.62, 0.62); c.fill(); } }
-  if (a.includes('scarf')) {
-    c.fillStyle = L.tie; ell(c, 1.6, -21.6, 2.2, 1.5); c.fill();
-    c.beginPath(); c.moveTo(1.4, -21); c.lineTo(3.8, -16.8); c.lineTo(1.6, -17.4); c.closePath(); c.fill();
-    c.fillStyle = 'rgba(255,240,200,.45)'; ell(c, 1.2, -21.9, 0.6, 0.4); c.fill();
-  }
+  if (a.includes('scarf')) { c.fillStyle = L.tie; ell(c, o + 1.8, -17.6, 2.4, 1.6, 0.4); c.fill(); c.beginPath(); c.moveTo(o + 1.6, -17); c.lineTo(o + 4.4, -12.8); c.lineTo(o + 1.8, -13.2); c.closePath(); c.fill(); }
+  if (a.includes('pearls')) { c.fillStyle = '#fffaf0'; for (let i = -3; i <= 3; i++) { ell(c, o + i * 1.15, -17.4 - Math.abs(i) * 0.35, 0.66, 0.66); c.fill(); } }
+  if (a.includes('square')) { c.fillStyle = SHIRT; c.beginPath(); c.moveTo(-6.4, -14.2); c.lineTo(-3.8, -14.2); c.lineTo(-5.4, -16); c.closePath(); c.fill(); }
+  if (a.includes('brooch')) { c.fillStyle = '#e8909c'; ell(c, -5, -15.4, 1.2, 1.2); c.fill(); }
+  // 금색 A 배지: 전 직원 패용
+  const bx = side ? 5 : 5.1;
+  c.fillStyle = GOLD; c.strokeStyle = '#fff3c4'; c.lineWidth = 0.35; ell(c, bx, -15.2, 1.55, 1.55); c.fill(); c.stroke();
+  c.strokeStyle = '#6d4d14'; c.lineWidth = 0.42; c.beginPath(); c.moveTo(bx - 0.7, -14.5); c.lineTo(bx, -16.1); c.lineTo(bx + 0.7, -14.5); c.moveTo(bx - 0.4, -15); c.lineTo(bx + 0.4, -15); c.stroke();
 }
 
-function arms(c, L, side, back, walking, ph, o, layer) {
-  const sleeve = shade(L.suit, -0.06), skin = L.skin;
-  const hand = (x, y, watch) => {
-    c.fillStyle = skin; ell(c, x, y, 1.9, 1.9); c.fill();
-    if (watch) { c.fillStyle = GOLD; rr(c, x - 1.7, y - 2.9, 3.4, 1.3, 0.5); c.fill(); }
-  };
-  const a = L.acc || [], watch = a.includes('watch'), cuff = a.includes('cuff');
-  if (o.type || o.hold || o.clap) {
-    if (layer !== 'front' || back) return;
-    // 앞으로 모은 팔
-    c.fillStyle = sleeve;
-    if (o.clap) {
-      const k = Math.sin(ph * 14) * 1.5;
-      rr(c, -8.6, -20, 4, 7, 2); c.fill(); rr(c, 4.6, -20, 4, 7, 2); c.fill();
-      hand(-2 - k, -15, watch); hand(2 + k, -15, false); return;
+// 팔: 어깨에서 손까지 한 번에 굵은 선으로 긋는다 (말랑한 팔)
+function pose(o, walking, ph, t) {
+  if (o.cheer) { const k = Math.sin(t * 9) * 1.4; return { l: [-12.5, -29 + k], r: [12.5, -29 - k] }; }
+  if (o.type) { const k = Math.sin(t * 13); return { front: true, l: [-3.6, -9.6 - Math.max(0, k)], r: [3.6, -9.6 - Math.max(0, -k)] }; }
+  if (o.hold) return { front: true, paper: true, l: [-4.6, -11.4], r: [4.6, -11.4] };
+  if (o.cup) { const sip = Math.sin(t * 0.9) > 0.75; return { front: true, cup: true, l: [-8.6, -9], r: sip ? [4.2, -19] : [5.4, -13] }; }
+  if (o.point) return { l: [-9, -8.8], r: [13, -20 + Math.sin(t * 3) * 1.2] };
+  if (o.talk) { const k = Math.sin(t * 4); return { l: [-9.6, -10 - Math.max(0, k) * 3], r: [9.6, -10 - Math.max(0, -k) * 3] }; }
+  const s = walking ? Math.sin(ph * 2) : 0;
+  return { l: [-9.4, -8.8 - s * 1.6], r: [9.4, -8.8 + s * 1.6], swing: s };
+}
+function limb(c, L, x0, y0, [x1, y1], watch) {
+  const mx = (x0 + x1) / 2 + Math.sign(x0 || 1) * 1.2, my = (y0 + y1) / 2 + 0.8;
+  c.lineCap = 'round';
+  for (const [w, col] of [[5.6, shade(L.suit, -0.45)], [4.2, shade(L.suit, -0.05)]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(mx, my, x1, y1); c.stroke(); }
+  if (watch) { c.strokeStyle = GOLD; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x1 - 1.7, y1 - 1.5); c.lineTo(x1 + 1.7, y1 - 1.5); c.stroke(); }
+  ell(c, x1, y1 + 0.6, 2.2, 2.2); ink(c, L.skin, -0.35, 0.7);
+  c.lineCap = 'butt';
+}
+function arms(c, L, side, p) {
+  const w = (L.acc || []).includes('watch');
+  if (side && !p.front) { limb(c, L, -1, -16.4, [(p.swing ?? 0) * -5 - 1, p.l[1]], false); return; }
+  if (p.paper) { c.save(); c.translate(0, -13); c.rotate(-0.06); rr(c, -5, -5.4, 10, 8, 0.8); ink(c, '#fffdf7', -0.35, 0.6); c.fillStyle = '#cbbfa8'; for (let i = 0; i < 3; i++) c.fillRect(-3.4, -3.8 + i * 1.9, 6.8 - i * 1.6, 0.7); c.restore(); }
+  if (p.cup) { rr(c, p.r[0] - 0.6, p.r[1] - 3.8, 5, 5.4, 1.2); ink(c, '#fffdf7', -0.35, 0.6); c.fillStyle = GOLD; c.fillRect(p.r[0] - 0.2, p.r[1] - 1.6, 4.2, 1); }
+  limb(c, L, -6.6, -16.6, p.l, w); limb(c, L, 6.6, -16.6, p.r, false);
+}
+function sideArm(c, L, p) { limb(c, L, 0.5, -16.4, p.cheerR || (p.swing != null ? [p.swing * 5 + 0.5, p.r[1]] : [p.r[0] * 0.8, p.r[1]]), (L.acc || []).includes('watch')); }
+
+function head(c, L, dir, mood, t) {
+  const side = dir === 'side', back = dir === 'back', rx = L.face === 'long' ? 13.2 : 14.2, ry = L.face === 'long' ? 13 : 12.4;
+  if (!back) for (const x of side ? [-rx + 5] : [-rx, rx]) { ell(c, x, HY + 3, 2.4, 2.8); ink(c, L.skin, -0.35, 0.8); }
+  // 볼이 아래쪽에서 통통한 얼굴
+  c.beginPath(); c.moveTo(-rx, HY + 1); c.bezierCurveTo(-rx, HY - ry * 1.3, rx, HY - ry * 1.3, rx, HY + 1);
+  c.bezierCurveTo(rx + 0.4, HY + ry * 0.78, rx * 0.5, HY + ry, 0, HY + ry); c.bezierCurveTo(-rx * 0.5, HY + ry, -rx - 0.4, HY + ry * 0.78, -rx, HY + 1); c.closePath();
+  ink(c, L.skin, -0.4, 1);
+  if (!back) face(c, L, side ? 4 : 0, side, mood, t);
+  hairFront(c, L, dir);
+  if (!back) extras(c, L, side ? 4 : 0, side);
+}
+
+function face(c, L, o, side, mood, t) {
+  const y = HY + 3.4, xs = [o - 5.6, o + 5.6], col = L.eyes || '#3a2a20';
+  // 볼터치
+  c.globalAlpha = 0.55; c.fillStyle = L.blush || '#f4a39a'; xs.forEach((x, i) => { ell(c, x + (i ? 2.6 : -2.6) * (side && i ? 0.4 : 1), y + 4.3, 2.6, 1.5); c.fill(); }); c.globalAlpha = 1;
+  if (L.freckles) { c.fillStyle = shade(L.skin, -0.28); for (const x of xs) for (const [dx, dy] of [[-1.4, 4], [0, 4.7], [1.4, 4]]) { ell(c, x + dx, y + dy, 0.35, 0.35); c.fill(); } }
+  const blink = Math.sin(t * 0.9 + (L.h || 1) * 91) > 0.985;
+  xs.forEach((x, i) => {
+    const sq = side && i ? 0.82 : 1, out = i ? 1 : -1;
+    if (blink || mood === 'smile' || (L.eye === 'smile' && !mood)) { // 웃는 눈
+      c.strokeStyle = INK; c.lineWidth = 1.3; c.lineCap = 'round'; c.beginPath(); c.arc(x, y + 1.6, 2.5 * sq, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); c.lineCap = 'butt'; return;
     }
-    rr(c, -9, -20.5, 4.2, 8, 2); c.fill(); rr(c, 4.8, -20.5, 4.2, 8, 2); c.fill();
-    if (o.hold) { c.fillStyle = '#fbfaf6'; c.save(); c.translate(0, -15); c.rotate(-0.08); rr(c, -4.5, -5, 9, 7, 0.8); c.fill(); c.fillStyle = '#c9c2b2'; for (let i = 0; i < 3; i++) c.fillRect(-3, -3.6 + i * 1.8, 6 - i * 1.4, 0.6); c.restore(); }
-    const t = o.type ? Math.sin(ph * 12) : 0;
-    hand(-4.6, -12.6 - Math.max(0, t) * 0.8, watch); hand(4.6, -12.6 - Math.max(0, -t) * 0.8, false);
+    const h = L.eye === 'sharp' ? 2.9 : 3.7, w = (L.eye === 'sharp' ? 2.8 : 2.65) * sq;
+    c.fillStyle = INK; ell(c, x, y, w, h); c.fill();
+    c.save(); ell(c, x, y, w * 0.86, h * 0.88); c.clip();
+    c.fillStyle = col; c.fillRect(x - 4, y - 0.4, 8, 5); c.fillStyle = shade(col, 0.45); ell(c, x, y + h * 0.75, w * 0.8, h * 0.5); c.fill(); c.restore();
+    c.fillStyle = '#fff'; ell(c, x - 0.9 * sq, y - 1.4, 1.15 * sq, 1.35); c.fill(); ell(c, x + 1 * sq, y + 1.3, 0.55, 0.6); c.fill();
+    if (L.eye === 'sparkle') { ell(c, x + 0.9 * sq, y - 1.7, 0.45, 0.5); c.fill(); }
+    c.strokeStyle = INK; c.lineWidth = 1.1; c.beginPath(); // 윗눈꺼풀
+    const tilt = L.eye === 'droopy' ? 0.9 : L.eye === 'sharp' ? -0.9 : 0;
+    c.moveTo(x - out * w, y - h * 0.62 - tilt * 0.4); c.quadraticCurveTo(x, y - h - 0.7, x + out * (w + 0.4), y - h * 0.5 + tilt); c.stroke();
+    if (L.g === 'f') { c.lineWidth = 0.9; c.beginPath(); c.moveTo(x + out * w * 0.95, y - h * 0.55 + tilt); c.lineTo(x + out * (w + 1.5), y - h * 0.8 + tilt); c.stroke(); }
+  });
+  // 눈썹
+  c.strokeStyle = shade(L.hair, -0.15); c.lineWidth = L.brow === 'thick' ? 1.5 : 0.95; c.lineCap = 'round';
+  xs.forEach((x, i) => {
+    const out = i ? 1 : -1, inn = mood === 'stern' ? 1.4 : mood === 'sad' || L.brow === 'worried' ? -0.9 : 0.1;
+    c.beginPath(); c.moveTo(x - out * 1.9, y - 5.6 + inn); c.quadraticCurveTo(x, y - 6.4 - (L.brow === 'arched' ? 0.8 : 0), x + out * 1.9, y - 5.5 - inn * 0.5); c.stroke();
+  });
+  // 입
+  const my = y + 5.2; c.strokeStyle = '#8a4034'; c.lineWidth = 1; c.beginPath();
+  if (mood === 'sad') { c.arc(o, my + 2.2, 1.7, 1.2 * Math.PI, 1.8 * Math.PI); c.stroke(); }
+  else if (mood === 'stern') { c.moveTo(o - 1.5, my + 0.7); c.lineTo(o + 1.5, my + 0.4); c.stroke(); }
+  else if (mood === 'talk') { const k = Math.abs(Math.sin(t * 9)); ell(c, o, my + 0.6, 1.5, 0.6 + k * 1.3); c.fillStyle = '#8a3530'; c.fill(); }
+  else if (mood === 'smile' || L.mouth === 'open') { c.moveTo(o - 2.2, my - 0.4); c.quadraticCurveTo(o, my + 3.6, o + 2.2, my - 0.4); c.closePath(); c.fillStyle = '#9c3f3a'; c.fill(); c.fillStyle = '#f08c8c'; ell(c, o, my + 1.1, 1, 0.5); c.fill(); }
+  else if (L.mouth === 'cat') { c.moveTo(o - 2.2, my); c.quadraticCurveTo(o - 1.1, my + 1.5, o, my); c.quadraticCurveTo(o + 1.1, my + 1.5, o + 2.2, my); c.stroke(); }
+  else if (L.mouth === 'small') { c.moveTo(o - 0.8, my + 0.4); c.lineTo(o + 0.8, my + 0.4); c.stroke(); }
+  else { c.arc(o, my - 0.6, 1.9, 0.18 * Math.PI, 0.82 * Math.PI); c.stroke(); }
+  c.lineCap = 'butt';
+  if (L.mole) { c.fillStyle = '#5a3426'; ell(c, o + 7.4, y + 5.6, 0.5, 0.5); c.fill(); }
+  // 수염
+  if (L.beard === 'mustache') { c.strokeStyle = L.hair; c.lineWidth = 1.7; c.lineCap = 'round'; c.beginPath(); c.moveTo(o - 3, y + 4.6); c.quadraticCurveTo(o - 1.4, y + 3.2, o, y + 4); c.quadraticCurveTo(o + 1.4, y + 3.2, o + 3, y + 4.6); c.stroke(); c.lineCap = 'butt'; }
+  if (L.beard === 'goatee') { c.fillStyle = L.hair; ell(c, o, HY + 11.4, 2.4, 1.5); c.fill(); }
+  if (L.beard === 'stubble') { c.globalAlpha = 0.16; c.fillStyle = L.hair; ell(c, o, HY + 9, 8.6, 3.4); c.fill(); c.globalAlpha = 1; }
+}
+
+// 머리 앞쪽: 정수리 곡선 + 앞머리 뭉치 점들. [x, 끝점 y] 를 오른쪽에서 왼쪽으로
+const BANGS = {
+  short: [[10, -1], [4, -3], [-2, -1.5], [-8, -3]], side: [[11, -2], [5, -5], [-3, -1], [-9, 1]], slick: [[9, -8], [0, -9], [-9, -8]],
+  crop: [[11, -4], [5, -4.5], [0, -4], [-5, -4.5], [-11, -4]], comma: [[10, 0], [5, -6], [0, -7], [-5, 0.5], [-9, -1]], quiff: [[10, -6], [3, -9], [-4, -8], [-10, -5]],
+  mop: [[11, 0.5], [6, -0.5], [1, 0.8], [-4, -0.4], [-9, 0.8]], wavy: [[10, -2], [5, -0.5], [0, -3], [-5, -0.8], [-10, -2.5]], curly: [[11, -3], [6, -2], [1, -3], [-4, -2], [-9, -3]],
+  pixie: [[11, -1], [6, -4], [0, -1.5], [-6, 0], [-10, 1.5]], bob: [[10, -0.5], [5, -0.6], [0, -0.5], [-5, -0.6], [-10, -0.5]], long: [[11, 1], [6, -4], [1, -7], [-4, -4], [-10, 1]],
+  hime: [[10, -0.8], [5, -0.8], [0, -0.8], [-5, -0.8], [-10, -0.8]], pony: [[11, 0.5], [6, -3], [1, -1], [-4, -3], [-10, 0.5]], bun: [[11, -2], [5, -6], [0, -7.5], [-5, -6], [-11, -2]],
+  wave: [[11, 1.5], [6, -3], [0, -6], [-5, -1], [-10, 1.5]], twin: [[11, 0], [6, -1.6], [1, 0], [-4, -1.6], [-10, 0]], half: [[11, 0.5], [6, -4], [0, -1.8], [-6, -4], [-10, 0.5]], curl: [[10, -1], [5, 0.4], [0, -1.4], [-5, 0.4], [-10, -1]],
+};
+const LONG = ['long', 'wave', 'hime', 'half', 'curl'];
+
+function hairFront(c, L, dir) {
+  const s = L.style, side = dir === 'side', back = dir === 'back', H = L.hair, R = 15.2, top = HY - 15.6;
+  if (s === 'bald') {
+    c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.8; c.lineCap = 'round'; c.beginPath(); c.arc(-1, HY - 1, 10.4, Math.PI * 1.25, Math.PI * 1.42); c.stroke(); c.lineCap = 'butt';
+    for (const x of back ? [-13, 13] : side ? [-11] : [-14, 14]) { ell(c, x, HY + 1.5, 2.2, 4); ink(c, H, -0.4, 0.7); }
     return;
   }
-  const sw = walking ? Math.sin(ph * 2) * 0.55 : 0;
-  const one = (sx, ang, w) => {
-    c.save(); c.translate(sx, -20.5); c.rotate(ang);
-    c.fillStyle = sleeve; rr(c, -2.1, 0, 4.2, 10, 2); c.fill();
-    if (cuff) { c.fillStyle = SHIRT; c.fillRect(-2, 8.6, 4, 1.2); }
-    hand(0, 11, w); c.restore();
-  };
-  if (side) { if (layer === 'front') one(0, -sw, watch); else one(0, sw, false); return; }
-  if (layer !== 'behind') return;
-  one(-8.6, 0.12 + sw, watch); one(8.6, -0.12 - sw, false);
-}
-
-function head(c, L, dir, mood) {
-  const hy = -33.5, side = dir === 'side', back = dir === 'back';
-  c.fillStyle = L.skin;
-  ell(c, 0, -22.6, 2.6, 1.8); c.fill(); // 목
-  if (!back) { ell(c, side ? -1 : -11.2, hy + 1, 2, 2.4); c.fill(); if (!side) { ell(c, 11.2, hy + 1, 2, 2.4); c.fill(); } }
-  ell(c, 0, hy, 11.6, 10.6); c.fill();
-  c.fillStyle = 'rgba(0,0,0,.05)'; ell(c, 0, hy + 5, 9.5, 4); c.fill();
-  if (!back) face(c, L, side, mood, hy);
-  hairFront(c, L, dir, hy);
-  const a = L.acc || [];
-  if (!back && a.includes('glasses')) {
-    c.strokeStyle = GOLD_D; c.lineWidth = 0.7;
-    if (side) { ell(c, 5.6, hy + 2, 2.6, 2.3); c.stroke(); c.beginPath(); c.moveTo(3, hy + 1.6); c.lineTo(-3, hy + 0.8); c.stroke(); }
-    else { ell(c, -4.4, hy + 2, 2.7, 2.4); c.stroke(); ell(c, 4.4, hy + 2, 2.7, 2.4); c.stroke(); c.beginPath(); c.moveTo(-1.7, hy + 1.8); c.lineTo(1.7, hy + 1.8); c.stroke(); }
+  if (s === 'bun') { ell(c, side ? -3 : 0, top - 1.6, 5.6, 5); ink(c, H, -0.45, 0.9); }
+  if (back) { // 뒤통수
+    c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4, R + 1.4, top - 5.4, R, HY + 4); c.quadraticCurveTo(8, HY + 12, 0, HY + 11); c.quadraticCurveTo(-8, HY + 12, -R, HY + 4); c.closePath(); ink(c, H, -0.45, 1);
+    if (s === 'pony') tail(c, H, 0, HY + 4, 0); gloss(c); return;
   }
-  if (!back && a.includes('earrings')) { c.fillStyle = GOLD; ell(c, side ? -1 : -11, hy + 4.6, 0.9, 0.9); c.fill(); if (!side) { ell(c, 11, hy + 4.6, 0.9, 0.9); c.fill(); } }
-}
-
-function face(c, L, side, mood, hy) {
-  const eye = (x) => {
-    c.fillStyle = INK;
-    if (mood === 'smile') { c.strokeStyle = INK; c.lineWidth = 1.1; c.beginPath(); c.arc(x, hy + 2.6, 1.6, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); return; }
-    ell(c, x, hy + 2, 1.45, 1.95); c.fill();
-    c.fillStyle = '#fff'; ell(c, x + 0.45, hy + 1.3, 0.5, 0.5); c.fill();
-  };
-  const xs = side ? [5.4] : [-4.4, 4.4];
-  xs.forEach(eye);
-  // 눈썹
-  c.strokeStyle = shade(L.hair, -0.1); c.lineWidth = 0.8;
-  xs.forEach(x => { c.beginPath(); const tilt = mood === 'stern' ? (x < 0 ? 0.7 : -0.7) : mood === 'sad' ? (x < 0 ? -0.6 : 0.6) : 0; c.moveTo(x - 1.6, hy - 1.6 - tilt); c.lineTo(x + 1.6, hy - 1.6 + tilt); c.stroke(); });
-  // 볼
-  c.fillStyle = 'rgba(236,120,110,.28)';
-  (side ? [4] : [-7, 7]).forEach(x => { ell(c, x, hy + 5.2, 2.1, 1.1); c.fill(); });
-  // 입
-  c.strokeStyle = '#8a4a3a'; c.lineWidth = 0.85; c.beginPath();
-  const mx = side ? 4.2 : 0;
-  if (mood === 'smile') c.arc(mx, hy + 5.6, 1.9, 0.15 * Math.PI, 0.85 * Math.PI);
-  else if (mood === 'sad') c.arc(mx, hy + 8.2, 1.4, 1.2 * Math.PI, 1.8 * Math.PI);
-  else if (mood === 'stern') { c.moveTo(mx - 1.3, hy + 6.8); c.lineTo(mx + 1.3, hy + 6.8); }
-  else c.arc(mx, hy + 5.8, 1.2, 0.2 * Math.PI, 0.8 * Math.PI);
-  c.stroke();
-  if (side) { c.strokeStyle = shade(L.skin, -0.2); c.lineWidth = 0.6; c.beginPath(); c.moveTo(10.8, hy + 2.6); c.lineTo(11.6, hy + 3.8); c.stroke(); }
-}
-
-function hairBack(c, L, dir) {
-  const hy = -33.5, s = L.style;
-  c.fillStyle = L.hair;
-  if (s === 'long' || s === 'wave') {
-    c.beginPath(); c.moveTo(-12, hy - 2);
-    if (s === 'wave') { for (let i = 0; i <= 6; i++) c.lineTo(-12.6 + (i % 2) * 1.2, hy + 2 + i * 2.6); }
-    else c.lineTo(-12.2, hy + 15);
-    c.quadraticCurveTo(0, hy + 19, 12.2, hy + 15);
-    if (s === 'wave') { for (let i = 6; i >= 0; i--) c.lineTo(12.6 - (i % 2) * 1.2, hy + 2 + i * 2.6); }
-    c.lineTo(12, hy - 2); c.closePath(); c.fill();
-  } else if (s === 'bob') {
-    rr(c, -12.8, hy - 4, 25.6, 13.5, 5); c.fill();
-  } else if (s === 'pony' && dir !== 'front') {
-    c.beginPath(); c.ellipse(dir === 'side' ? -11 : 0, hy + 4, 3, 7, dir === 'side' ? -0.4 : 0, 0, Math.PI * 2); c.fill();
+  const b = (BANGS[s] || BANGS.short).map(([x, y]) => [x + (side ? 2.5 : 0), y]);
+  const vol = s === 'quiff' ? 4 : ['curly', 'mop', 'curl'].includes(s) ? 2 : 0;
+  c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4 - vol, R + 1.4, top - 5.4 - vol, R, HY + (side ? -1 : 4));
+  c.quadraticCurveTo(R - 1.4, HY + 0.5, b[0][0] + 1.6, HY - 5);
+  for (const [x, y] of b) { c.quadraticCurveTo(x + 1.8, HY + y - 1, x, HY + y); c.quadraticCurveTo(x - 0.6, HY + y - 2.4, x - 2.4, HY + Math.min(y - 3, -4)); }
+  c.quadraticCurveTo(-R + 1.6, HY - 1, -R, HY + 4); c.closePath(); ink(c, H, -0.45, 1);
+  if (s === 'curly' || s === 'curl') for (let i = 0; i < 7; i++) { const a = Math.PI * (1.05 + i * 0.15); ell(c, Math.cos(a) * 12.6, HY - 2 + Math.sin(a) * 11.6, 4, 3.8); ink(c, H, -0.3, 0.6); }
+  if (side) { c.beginPath(); c.moveTo(-3, HY - 9); c.quadraticCurveTo(-1, HY + 2, -5, HY + (L.g === 'f' ? 9 : 5)); c.quadraticCurveTo(-13, HY + 10, -R, HY + 2); c.quadraticCurveTo(-13, HY - 9, -3, HY - 9); c.closePath(); c.fillStyle = H; c.fill(); }
+  if (['bob', ...LONG].includes(s) && !side) for (const k of [-1, 1]) { // 옆머리
+    c.beginPath(); c.moveTo(k * 15.2, HY); c.quadraticCurveTo(k * 17, HY + 7, k * 14.6, HY + (s === 'bob' ? 11.5 : 13)); c.quadraticCurveTo(k * 11.6, HY + 10, k * 12, HY + 1); c.closePath(); ink(c, H, -0.45, 0.8);
   }
+  if (s === 'mop' || s === 'quiff' || s === 'comma') { c.strokeStyle = shade(H, -0.45); c.lineWidth = 1.2; c.beginPath(); c.moveTo(1, top - vol * 0.6 + 1); c.quadraticCurveTo(3, top - 4 - vol * 0.6, 6, top - 2.6 - vol * 0.4); c.stroke(); } // 삐친 머리
+  gloss(c);
+  if (L.hairpin === 'band') { c.strokeStyle = L.tie; c.lineWidth = 2; c.beginPath(); c.arc(0, HY - 1, 13.6, Math.PI * 1.16, Math.PI * 1.84); c.stroke(); }
+  if (L.hairpin === 'pin') { c.strokeStyle = GOLD; c.lineWidth = 1.5; c.beginPath(); c.moveTo(8, HY - 6.6); c.lineTo(11.8, HY - 4); c.stroke(); }
+  if (L.hairpin === 'ribbon') { const x = 9.5, y = HY - 10.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 4.4, y - 2.8); c.lineTo(x - 3.6, y + 2.6); c.closePath(); ink(c, L.tie, -0.4, 0.6); c.beginPath(); c.moveTo(x, y); c.lineTo(x + 4.4, y - 1.6); c.lineTo(x + 3.2, y + 3.2); c.closePath(); ink(c, L.tie, -0.4, 0.6); }
 }
-
-function hairFront(c, L, dir, hy) {
-  const s = L.style, side = dir === 'side', back = dir === 'back';
-  c.fillStyle = L.hair;
-  if (back) {
-    ell(c, 0, hy - 0.6, 12.1, 10.8); c.fill();
-    if (s === 'bun') { ell(c, 0, hy - 10, 4.4, 4); c.fill(); }
-    if (s === 'pony') { ell(c, 0, hy + 7, 2.6, 6); c.fill(); }
-    gloss(c, hy); return;
-  }
-  // 정수리 캡
-  c.beginPath();
-  c.ellipse(side ? -1.2 : 0, hy - 2.2, 12.2, 9.2, 0, Math.PI, Math.PI * 2);
-  c.lineTo(side ? 11 : 12.2, hy - 1);
-  c.fill();
-  if (side) { c.beginPath(); c.ellipse(-4.5, hy, 8, 9.6, 0, 0, Math.PI * 2); c.fill(); }
-  // 앞머리
-  c.beginPath();
-  switch (s) {
-    case 'side': case 'pixie':
-      c.moveTo(-12, hy - 1); c.quadraticCurveTo(-4, hy - 9, 10, hy - 3.6); c.quadraticCurveTo(2, hy - 2.8, -6, hy + 0.5); c.closePath(); break;
-    case 'slick':
-      c.moveTo(-12, hy - 2); c.quadraticCurveTo(0, hy - 7.5, 12, hy - 2); c.quadraticCurveTo(0, hy - 4.8, -12, hy - 2); break;
-    case 'curly':
-      for (let i = -4; i <= 4; i++) { c.moveTo(i * 2.7 + 2.4, hy - 3); c.arc(i * 2.7, hy - 3.6 + Math.abs(i) * 0.5, 2.4, 0, Math.PI * 2); } break;
-    case 'wavy': case 'wave':
-      c.moveTo(-12, hy - 1); for (let i = 0; i <= 6; i++) c.quadraticCurveTo(-10 + i * 3.6, hy + (i % 2 ? -1 : -5.2), -8.2 + i * 3.6, hy - 2.6); c.lineTo(12, hy - 2); c.lineTo(-12, hy - 2); break;
-    case 'bob': case 'long':
-      c.moveTo(-12.4, hy + 1); c.quadraticCurveTo(-8, hy - 9, 0, hy - 8); c.quadraticCurveTo(8, hy - 9, 12.4, hy + 1);
-      c.quadraticCurveTo(6, hy - 2.4, 1, hy - 1.6); c.quadraticCurveTo(-5, hy - 3, -12.4, hy + 1); break;
-    case 'bun': case 'pony':
-      c.moveTo(-12, hy - 1); c.quadraticCurveTo(0, hy - 8.6, 12, hy - 1); c.quadraticCurveTo(6, hy - 4.6, 0, hy - 4.2); c.quadraticCurveTo(-6, hy - 4.6, -12, hy - 1); break;
-    default: // short, crop
-      c.moveTo(-12, hy - 1.4); c.quadraticCurveTo(-6, hy - 6.4, 3, hy - 5.2); c.quadraticCurveTo(9, hy - 5, 12, hy - 1.4); c.lineTo(12, hy - 3); c.lineTo(-12, hy - 3);
-  }
-  c.fill();
-  if (s === 'bun') { ell(c, 0, hy - 10.6, 4.4, 4); c.fill(); c.fillStyle = GOLD; rr(c, -2.4, hy - 7.6, 4.8, 1, 0.5); c.fill(); }
-  if (s === 'pony' && dir === 'front') { c.fillStyle = L.hair; ell(c, 11.4, hy + 5, 2.4, 5.4); c.fill(); }
-  if ((s === 'bob' || s === 'long' || s === 'wave') && !side) { // 옆머리
-    c.fillStyle = L.hair; rr(c, -12.8, hy - 2, 3.4, s === 'bob' ? 11 : 14, 1.7); c.fill(); rr(c, 9.4, hy - 2, 3.4, s === 'bob' ? 11 : 14, 1.7); c.fill();
-  }
-  gloss(c, hy);
+function tail(c, H, x, y, rot) { c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); c.moveTo(-2, -2); c.bezierCurveTo(-7, 4, -5, 12, 0, 15); c.bezierCurveTo(5, 12, 7, 4, 2, -2); c.closePath(); ink(c, H, -0.45, 0.9); c.fillStyle = GOLD; rr(c, -2.6, -2.4, 5.2, 2, 1); c.fill(); c.restore(); }
+function hairBack(c, L, dir, ph, walking) {
+  const s = L.style, side = dir === 'side', sw = walking ? Math.sin(ph * 2) * 0.1 : 0;
+  if (LONG.includes(s)) {
+    const len = s === 'half' ? 15 : 18;
+    c.beginPath(); c.moveTo(-14.6, HY - 2); c.bezierCurveTo(-18.4, HY + 6, s === 'wave' || s === 'curl' ? -19 : -15.6, HY + len - 4, -12 + sw * 10, HY + len);
+    c.quadraticCurveTo(0, HY + len + 2.6, (side ? 4 : 12) + sw * 10, HY + len); c.bezierCurveTo(side ? 8 : s === 'wave' || s === 'curl' ? 19 : 15.6, HY + len - 4, side ? 8 : 18.4, HY + 6, side ? 8 : 14.6, HY - 2); c.closePath(); ink(c, L.hair, -0.5, 1);
+  } else if (s === 'bob') { c.beginPath(); c.moveTo(-15, HY); c.quadraticCurveTo(-17.6, HY + 11, -11, HY + 13); c.lineTo(side ? 4 : 11, HY + 13); c.quadraticCurveTo(side ? 8 : 17.6, HY + 11, side ? 8 : 15, HY); c.closePath(); ink(c, L.hair, -0.5, 1); }
+  else if (s === 'pony' && dir !== 'back') tail(c, L.hair, side ? -12.5 : 12.5, HY - 6, (side ? 0.7 : -0.7) + sw);
+  else if (s === 'twin') for (const k of side ? [-1] : [-1, 1]) tail(c, L.hair, k * 14, HY - 3, -k * 0.5 + sw);
 }
-
-function gloss(c, hy) {
-  c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1.2; c.beginPath();
-  c.arc(0, hy - 1, 9, Math.PI * 1.18, Math.PI * 1.42); c.stroke();
+function gloss(c) { // 머릿결 광택
+  c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 1.7; c.lineCap = 'round'; c.beginPath(); c.arc(0, HY - 1, 11.6, Math.PI * 1.17, Math.PI * 1.34); c.stroke();
+  c.beginPath(); c.arc(0, HY - 1, 11.6, Math.PI * 1.4, Math.PI * 1.43); c.stroke(); c.lineCap = 'butt';
+}
+function extras(c, L, o, side) {
+  const y = HY + 3.4, a = L.acc || [];
+  if (L.glasses) {
+    c.strokeStyle = L.glasses === 'square' ? '#2c2420' : GOLD_D; c.lineWidth = 0.95;
+    for (const x of [o - 5.6, o + 5.6]) {
+      if (L.glasses === 'square') rr(c, x - 4, y - 3.4, 8, 6.8, 1.8); else if (L.glasses === 'half') { c.beginPath(); c.arc(x, y - 0.4, 4, 0, Math.PI); c.closePath(); } else ell(c, x, y, 4.3, 4.3);
+      c.fillStyle = 'rgba(255,255,255,.12)'; c.fill(); c.stroke();
+    }
+    c.beginPath(); c.moveTo(o - 1.5, y - 0.4); c.quadraticCurveTo(o, y - 1.2, o + 1.5, y - 0.4); c.stroke();
+  }
+  if (a.includes('earrings')) { c.fillStyle = GOLD; for (const x of side ? [-9] : [-14, 14]) { ell(c, x, HY + 7, 1.1, 1.1); c.fill(); } }
 }
 
 // ---------- 감정·도장 표시 ----------
 export function drawEmote(c, kind, t) {
-  c.save(); c.translate(0, -50);
+  c.save(); c.translate(0, -56);
   if (kind === 'star') {
-    const s = 1 + Math.sin(t * 6) * 0.12;
-    c.scale(s, s); c.fillStyle = GOLD; c.strokeStyle = '#fff3c4'; c.lineWidth = 0.7;
-    c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 2.6 : 6, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-    c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#fff6d0'; [[-8, 2], [8, -3]].forEach(([x, y]) => { ell(c, x, y + Math.sin(t * 8 + x) * 1, 1, 1); c.fill(); });
+    c.save(); const s = 1 + Math.sin(t * 6) * 0.12; c.scale(s, s); c.fillStyle = GOLD; c.strokeStyle = '#fff3c4'; c.lineWidth = 0.7;
+    c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 2.8 : 6.4, a = -Math.PI / 2 + i * Math.PI / 5; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.fillStyle = '#fff6d0'; [[-9, 3], [9, -3], [12, 6]].forEach(([x, y]) => { ell(c, x, y + Math.sin(t * 8 + x), 1, 1); c.fill(); });
   } else if (kind === 'sweat') {
-    c.translate(12, 12 + (t * 8 % 4)); c.fillStyle = '#9cc9ef'; c.strokeStyle = '#5f97c7'; c.lineWidth = 0.6;
-    c.beginPath(); c.moveTo(0, -4); c.quadraticCurveTo(3.4, 1, 0, 3); c.quadraticCurveTo(-3.4, 1, 0, -4); c.fill(); c.stroke();
+    c.translate(14, 16 + (t * 8 % 4)); c.fillStyle = '#9cc9ef'; c.strokeStyle = '#5f97c7'; c.lineWidth = 0.6;
+    c.beginPath(); c.moveTo(0, -4.4); c.quadraticCurveTo(3.8, 1.2, 0, 3.4); c.quadraticCurveTo(-3.8, 1.2, 0, -4.4); c.fill(); c.stroke();
   } else if (kind === 'approve' || kind === 'reject') {
     const col = kind === 'approve' ? '#3ba272' : '#d05555';
-    c.rotate(-0.18); c.strokeStyle = col; c.lineWidth = 1.4; ell(c, 0, 0, 9, 9); c.stroke(); c.lineWidth = 0.6; ell(c, 0, 0, 7, 7); c.stroke();
-    c.fillStyle = col; c.font = '700 6px "Noto Serif KR", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(kind === 'approve' ? '승인' : '반려', 0, 0.4);
+    c.rotate(-0.18); c.fillStyle = 'rgba(255,253,247,.94)'; ell(c, 0, 0, 10, 10); c.fill(); c.strokeStyle = col; c.lineWidth = 1.4; c.stroke(); c.lineWidth = 0.6; ell(c, 0, 0, 7.8, 7.8); c.stroke();
+    c.fillStyle = col; c.font = '700 6.5px "Noto Serif KR", serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(kind === 'approve' ? '승인' : '반려', 0, 0.4); c.textBaseline = 'alphabetic';
   } else if (kind === 'dots') {
-    c.fillStyle = 'rgba(255,255,255,.85)'; rr(c, -9, -5, 18, 10, 5); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.9)'; rr(c, -9, -5, 18, 10, 5); c.fill();
     c.fillStyle = '#6d6252'; for (let i = 0; i < 3; i++) { ell(c, -4 + i * 4, 0 - (Math.floor(t * 3) % 3 === i ? 1 : 0), 1.1, 1.1); c.fill(); }
-  } else if (kind === 'note') {
-    c.fillStyle = GOLD; c.font = '9px serif'; c.fillText('♪', 4, -2 - Math.sin(t * 4) * 2);
-  }
+  } else if (kind === 'note') { c.fillStyle = GOLD; c.font = '10px serif'; c.fillText('♪', 8, -Math.sin(t * 4) * 2); }
   c.restore();
 }
 
@@ -273,11 +277,11 @@ export function portrait(look, key, opts = {}) {
   const k = key + JSON.stringify(opts);
   if (cache.has(k)) return cache.get(k);
   const full = opts.full, sc = opts.scale || (full ? 4 : 3);
-  const w = 34 * sc, h = (full ? 60 : 30) * sc;
+  const w = 40 * sc, h = (full ? 58 : 36) * sc;
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const c = cv.getContext('2d');
-  c.translate(w / 2, full ? h - 4 * sc : h + 8 * sc); c.scale(sc, sc);
-  drawChar(c, look, { dir: 'front', mood: opts.mood || 'smile' });
+  c.translate(w / 2, full ? h - 4 * sc : h + 12 * sc); c.scale(sc, sc);
+  drawChar(c, { ...look, h: full ? Math.min(look.h || 1, 1.02) : 1 }, { dir: opts.dir || 'front', mood: opts.mood ?? null, flip: opts.flip, walk: opts.walk });
   const url = cv.toDataURL();
   cache.set(k, url);
   return url;

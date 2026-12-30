@@ -1,4 +1,4 @@
-import { api, esc, h, price, pct, chg, kstTime, kstDate, staff, face, who, openModal, loadErr, REPO_URL } from './util.js';
+import { api, esc, h, price, pct, chg, kstTime, kstDate, staff, face, who, openSearch, openModal, loadErr, REPO_URL } from './util.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i];
@@ -31,7 +31,7 @@ export async function viewStocks(main) {
       <div class="row"><span><span class="nm">${esc(c.name)}</span> <span class="tk">${c.ticker} · ${c.exchange === 'Euronext Paris' ? 'PARIS' : esc(c.exchange)}</span></span></div>
       <div class="row"><span class="px">${price(c.price, c.currency)}</span>${chg(c.chg)}</div>
       <div class="kv"><span>오늘 종가</span><b>${cl.median ? `${price(cl.median, c.currency)}` : `<span class="faint">${esc(cl.status)}</span>`}</b>
-        ${cl.median ? `<span>80% 구간</span><b>${price(cl.lo, c.currency)}~${price(cl.hi, c.currency)}</b>` : ''}
+        ${cl.median ? `<span>50% 구간</span><b>${price(cl.lo, c.currency)}~${price(cl.hi, c.currency)}</b>` : ''}
         <span>12개월</span><b>${m.chg != null ? `<span class="${m.chg > 0 ? 'up' : 'down'}">${pct(m.chg)}</span>` : '—'}</b>
         <span>상승 확률</span><b>${m.p_up ?? '—'}%</b><span>신뢰도</span><b>${esc(m.conf || '—')}</b></div>
       <div class="pbar" title="12개월 상승 확률"><i style="width:${m.p_up || 0}%"></i></div>
@@ -71,7 +71,7 @@ export async function viewStock(main, tk) {
       <h1 class="title">${esc(f.name)} <span class="num faint" style="font-size:20px">${f.ticker}</span></h1>
       <div class="team-line">${who(S.get(f.senior))}${f.team.slice(1).map(x => who(S.get(x))).join('')}${who(S.get(f.head))}</div>
       <p class="small muted" style="margin:10px 0 0">다음 실적 발표: ${esc(f.next_event)} ${f.tags.map(t => `<span class="tag gold">${esc(t)}</span>`).join(' ')}</p>
-    </div><div style="text-align:right"><div class="px">${price(f.price, cur)}</div><div class="small muted">${f.price_date} 종가 · 지연 시세 ${kstTime(f.quote_time)} KST</div></div></div>
+    </div><div style="text-align:right"><div class="px">${price(f.price, cur)}</div><div class="small muted">${f.live ? '장중 지연 시세' : f.price_date + ' 종가 · 지연 시세'} ${kstTime(f.quote_time)} KST</div></div></div>
     ${tabsHtml([['fc', '예측'], ['rep', '리포트'], ['src', '근거 자료'], ['score', '성적']], 'fc')}<div id="body"></div>`;
   const body = main.querySelector('#body');
   const H = Object.fromEntries(f.horizons.map(x => [x.hz, x]));
@@ -79,11 +79,11 @@ export async function viewStock(main, tk) {
     const sel = H[st.hz];
     body.innerHTML = `<div class="chips" id="hzs">${f.horizons.map(x => `<button data-h="${x.hz}" class="${x.hz === st.hz ? 'on' : ''}">${esc(x.label)}</button>`).join('')}</div>
       <div class="chart-box">${fanChart(f, st.hz)}</div>
-      <div class="scroll-x"><table class="t"><tr><th>지평</th><th class="n">중앙값</th><th class="n">80% 구간</th><th class="n">현재가 대비</th><th class="n">상승 확률</th><th>신뢰도</th><th>목표일</th><th>상태</th></tr>
+      <div class="scroll-x"><table class="t"><tr><th>지평</th><th class="n">중앙값</th><th class="n">50% 구간</th><th class="n">현재가 대비</th><th class="n">상승 확률</th><th>신뢰도</th><th>목표일</th><th>상태</th></tr>
       ${f.horizons.map(x => x.median == null ? `<tr><td>${esc(x.label)}</td><td colspan="7" class="faint">${esc(x.status)}</td></tr>` :
         `<tr class="${x.hz === st.hz ? 'on' : ''}"><td>${esc(x.label)}</td><td class="n"><span class="clickable" data-why="${x.hz}">${price(x.median, cur)}</span></td><td class="n">${price(x.lo, cur)}~${price(x.hi, cur)}</td>
-        <td class="n">${chg(x.chg)}</td><td class="n">${x.p_up}%</td><td>${esc(x.conf)}</td><td class="num small">${x.target}</td><td><span class="tag ${statTag(x.status)}">${esc(x.status)}</span>${x.stage && x.stage !== '정기' ? ` <span class="tag">${esc(x.stage)}</span>` : ''}</td></tr>`).join('')}</table></div>
-      <p class="small faint">발행 ${sel?.issued_at ? kstDate(sel.issued_at) + ' ' + kstTime(sel.issued_at) : '—'} KST · 예측 원장은 추가 전용이며 고치지 않습니다. 수치를 누르면 변경 사유가 보입니다.</p>
+        <td class="n">${chg(x.chg)}</td><td class="n">${x.p_up}%</td><td>${esc(x.conf)}${x.conf_hit ? `<span class="small faint num"> · 과거 ${x.conf_hit}%</span>` : ''}</td><td class="num small">${x.target}</td><td><span class="tag ${statTag(x.status)}">${esc(x.status)}</span>${x.stage && x.stage !== '정기' ? ` <span class="tag">${esc(x.stage)}</span>` : ''}</td></tr>`).join('')}</table></div>
+      <p class="small faint">발행 ${sel?.issued_at ? kstDate(sel.issued_at) + ' ' + kstTime(sel.issued_at) : '—'} KST · 예측 원장은 추가 전용이며 고치지 않습니다. 수치를 누르면 변경 사유가 보입니다.<br>50% 구간은 실제 가격이 그 안에 들 확률이 절반이라는 뜻입니다. 신뢰도 옆 숫자는 같은 산식이 최근 500거래일 동안 방향을 맞힌 비율이며, 이 종목과 전 종목의 성적을 섞은 값입니다. 상승장이 끌어올린 몫이 들어 있습니다.</p>
       <div class="grid2" style="margin-top:22px">
         <div class="panel"><h2 class="sec"><span class="rn">I</span>핵심 근거</h2><ol class="facts">${f.facts.map(x => `<li>${fnLink(esc(x), f)}</li>`).join('')}</ol>
           <h2 class="sec" style="margin-top:20px"><span class="rn">II</span>반증 조건</h2><ul class="facts" style="list-style:none">${f.counter.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -95,7 +95,7 @@ export async function viewStock(main, tk) {
   };
   const drawRep = () => {
     const mine = reps.filter(r => r.tickers.includes(f.ticker));
-    body.innerHTML = (mine.length ? mine.map(repItem(S)).join('') : '') + `<div class="empty" style="margin-top:16px"><b>애널리스트 노트 없음</b>${esc(f.name)} 수석의 개인 리포트는 종목팀 가동(로드맵 2단계) 후 실적·공시·급등락 계기에 맞춰 나옵니다.</div>`;
+    body.innerHTML = mine.length ? mine.sort((a, b) => (b.tickers.length === 1) - (a.tickers.length === 1)).map(repItem(S)).join('') : '<div class="empty"><b>리포트 없음</b>다음 실행 때 발행됩니다.</div>';
   };
   const drawSrc = () => {
     body.innerHTML = `<div class="grid2"><div class="panel"><h2 class="sec"><span class="rn">VII</span>종목 자료철 일곱 항목</h2>
@@ -120,7 +120,7 @@ function why(f, hz, S) {
   const x = f.horizons.find(y => y.hz === hz), cur = f.currency;
   const prev = f.history.filter(r => r.hz === hz);
   openModal(`<div class="sheet-body"><div class="eyebrow">${esc(f.name)} · ${esc(x.label)} · 변경 사유</div>
-    <h2 class="title" style="font-size:22px">${price(x.median, cur)} <span class="small muted">80% 구간 ${price(x.lo, cur)}~${price(x.hi, cur)}</span></h2>
+    <h2 class="title" style="font-size:22px">${price(x.median, cur)} <span class="small muted">50% 구간 ${price(x.lo, cur)}~${price(x.hi, cur)}</span></h2>
     <dl class="kv2"><dt>직전 예측</dt><dd class="num">${x.prev_median ? price(x.prev_median, cur) : '없음 (첫 예측)'}</dd>
     <dt>바뀐 폭</dt><dd>${x.prev_median ? chg((x.median / x.prev_median - 1) * 100, 2) : '—'}</dd>
     <dt>사유</dt><dd>${esc(x.reason)}</dd><dt>결재자</dt><dd>${who(S.get('quant_0'))} <span class="small faint">스크립트 산출 · 퀀트 총괄 확정은 3단계 가동 후</span></dd></dl>
@@ -128,7 +128,7 @@ function why(f, hz, S) {
     <table class="t">${prev.slice(-8).reverse().map(r => `<tr><td class="num small">${kstDate(r.issued_at)} ${kstTime(r.issued_at)}</td><td class="n">${price(r.median, cur)}</td><td class="small muted">${esc(r.reason)}</td></tr>`).join('')}</table></div>`);
 }
 
-// 부채꼴 차트: 과거 가격선 뒤로 지평별 중앙값과 80% 구간
+// 부채꼴 차트: 과거 가격선 뒤로 지평별 중앙값과 50% 구간
 function fanChart(f, sel) {
   const Wd = 860, Hd = 300, P = { l: 56, r: 20, t: 18, b: 30 };
   const hist = f.chart.d.map((d, i) => [Date.parse(d), f.chart.c[i]]);
@@ -165,18 +165,18 @@ function overlayChart(f) {
   const segs = [];
   for (let i = 30; i + 21 < n; i += 10) {
     const r = c.slice(Math.max(1, i - 60), i + 1).map((v, k, a) => k ? Math.log(v / a[k - 1]) : 0).slice(1);
-    const sd = Math.sqrt(r.reduce((a, x) => a + x * x, 0) / r.length) * Math.sqrt(21) * 1.2816;
+    const sd = Math.sqrt(r.reduce((a, x) => a + x * x, 0) / r.length) * Math.sqrt(21) * 0.6745;
     const lo = c[i] * Math.exp(-sd), hi = c[i] * Math.exp(sd), inn = c[i + 21] >= lo && c[i + 21] <= hi;
     segs.push(`<line x1="${X(i + 21)}" x2="${X(i + 21)}" y1="${Y(lo)}" y2="${Y(hi)}" stroke="${inn ? '#3ba272' : '#d05555'}" stroke-width="3" opacity=".6"/><circle cx="${X(i + 21)}" cy="${Y(c[i + 21])}" r="2.2" fill="${inn ? '#3ba272' : '#d05555'}"/>`);
   }
-  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="과거 1개월 구간과 실제 가격 겹침"><text x="${P.l}" y="12" font-size="11" fill="#a39a86">1개월 80% 구간(막대)과 실제 종가(점) — 초록 포함, 빨강 이탈 (근사 재계산, 화면 표시용)</text>
+  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="과거 1개월 구간과 실제 가격 겹침"><text x="${P.l}" y="12" font-size="11" fill="#a39a86">1개월 50% 구간(막대)과 실제 종가(점) — 초록 포함, 빨강 이탈 (근사 재계산, 화면 표시용)</text>
     <polyline points="${c.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#6f675a" stroke-width="1"/>${segs.join('')}</svg>`;
 }
 
 function trackTable(rows) {
-  return `<div class="scroll-x"><table class="t"><tr><th>지평</th><th class="n">표본</th><th class="n">유효 표본</th><th class="n">평균 오차</th><th class="n">기준선 오차</th><th class="n">방향 적중</th><th class="n">80% 구간 포함</th><th class="n">스킬</th></tr>
+  return `<div class="scroll-x"><table class="t"><tr><th>지평</th><th class="n">표본</th><th class="n">유효 표본</th><th class="n">평균 오차</th><th class="n">기준선 오차</th><th class="n">방향 적중</th><th class="n">50% 구간 포함</th><th class="n">스킬</th></tr>
   ${rows.map(r => r.n ? `<tr><td>${esc(r.label)}</td><td class="n">${r.n.toLocaleString()}</td><td class="n">${r.n_eff}</td><td class="n">${r.mae}%</td><td class="n">${r.rw_mae}%</td>
-    <td class="n">${r.hit}%</td><td class="n ${r.enough ? (r.cover >= 70 && r.cover <= 90 ? 'up' : 'warn') : ''}">${r.cover}%</td>
+    <td class="n">${r.hit}%</td><td class="n ${r.enough ? (r.cover >= 42 && r.cover <= 58 ? 'up' : 'warn') : ''}">${r.cover}%</td>
     <td class="n ${r.enough ? (r.skill > 0 ? 'up' : r.skill < 0 ? 'down' : '') : ''}">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}${r.enough ? '' : ` <span class="faint small">표본 부족</span>`}</td></tr>` :
     `<tr><td>${esc(r.label)}</td><td colspan="7" class="faint">표본 없음 (n=0)</td></tr>`).join('')}</table></div>`;
 }
@@ -192,30 +192,33 @@ const repItem = S => r => {
 export async function viewReports(main) {
   let idx; const S = await staff();
   try { idx = await api('reports/index.json'); } catch (e) { return loadErr(main, e.message); }
-  const tabs = [['daily', '통합 리포트'], ['notes', '애널리스트 노트'], ['trends', '동향 보고'], ['research', '연구소'], ['quant', '퀀트 일보']];
-  const empty = { daily: ['AURUM 데일리는 아직 발행 전입니다', '결재선(애널리스트 → 수석 → 과장 → C-Level → 컴플라이언스 → 부회장 → 회장)은 로드맵 3단계에서 가동됩니다.'],
+  const tabs = [['all', '전체'], ['daily', '통합 리포트'], ['notes', '종목 노트'], ['trends', '유가·거시·발언'], ['research', '연구소'], ['quant', '퀀트 일보']];
+  const empty = { all: ['리포트 없음', ''], daily: ['AURUM 데일리는 아직 발행 전입니다', '결재선(애널리스트 → 수석 → 과장 → C-Level → 컴플라이언스 → 부회장 → 회장)은 로드맵 3단계에서 가동됩니다.'],
     notes: ['애널리스트 노트 없음', '종목 담당 수석의 개인 리포트는 로드맵 2단계(파일럿 3종목)부터 나옵니다.'],
     trends: ['동향 보고 없음', '일일 종합(규제·뉴스, 거시), 해외 사무소 주간 동향, 주간 외신 동향은 3단계와 6단계에서 가동됩니다.'],
     research: ['연구 노트 없음', '연구소 9개 연구실과 해외 사무소는 로드맵 6단계에서 가동됩니다.'] };
   main.innerHTML = `<div class="eyebrow">PUBLICATIONS</div><h1 class="title">리포트</h1>
-    <p class="lede">발행된 리포트는 고치거나 지우지 않습니다. 지금 발행되는 것은 스크립트가 원장 수치로 쓰는 퀀트 일보뿐이며, 다른 종류는 해당 부서가 가동되면 이곳에 쌓입니다.</p>
-    ${tabsHtml(tabs, 'quant')}<div id="list"></div>`;
+    <p class="lede">발행된 리포트는 고치거나 지우지 않습니다. 종목 노트, 데일리, 유가·거시·발언 리포트는 새 자료가 들어올 때마다 스크립트가 실제 수치로 씁니다. 사람이나 AI의 의견은 들어 있지 않습니다.</p>
+    ${tabsHtml(tabs, 'all')}<div id="list"></div>`;
   const draw = k => {
-    const l = idx.filter(r => r.kind === k);
+    const l = idx.filter(r => k === 'all' || r.kind === k);
     main.querySelector('#list').innerHTML = l.length ? l.map(repItem(S)).join('') : `<div class="empty"><b>${empty[k][0]}</b>${empty[k][1]}</div>`;
   };
-  bindTabs(main, draw); draw('quant');
+  bindTabs(main, draw); draw('all');
 }
 
 function md(src, sources) {
   const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<a class="fn" href="#src-$1" data-fn="$1">[$1]</a>');
-  const out = []; let list = false;
+  const out = []; let list = false, tb = null;
+  const flush = () => { if (tb) { const [h0, ...r] = tb; out.push(`<div class="scroll-x"><table class="t">${`<tr>${h0.map((x, i) => `<th class="${i ? 'n' : ''}">${inl(x)}</th>`).join('')}</tr>`}${r.map(l => `<tr>${l.map((x, i) => `<td class="${i ? 'n' : ''}">${inl(x)}</td>`).join('')}</tr>`).join('')}</table></div>`); tb = null; } };
   for (const line of src.split('\n')) {
+    if (line.startsWith('|')) { if (!/^\|[\s|-]+$/.test(line)) (tb = tb || []).push(line.split('|').slice(1, -1).map(x => x.trim())); continue; }
+    flush();
     if (line.startsWith('## ')) { if (list) { out.push('</ul>'); list = false; } out.push(`<h2>${inl(line.slice(3))}</h2>`); }
     else if (line.startsWith('- ')) { if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${inl(line.slice(2))}</li>`); }
     else if (line.trim()) { if (list) { out.push('</ul>'); list = false; } out.push(line.startsWith('핵심 요약') ? `<p class="lead">${inl(line)}</p>` : `<p>${inl(line)}</p>`); }
   }
-  if (list) out.push('</ul>');
+  flush(); if (list) out.push('</ul>');
   return out.join('');
 }
 
@@ -224,13 +227,14 @@ export async function viewReport(main, id) {
   try { [r, uni] = await Promise.all([api(`reports/${id}.json`), api('universe.json')]); } catch (e) { return loadErr(main, `${id}: ${e.message}`); }
   const body = r.body.split('\n## 출처')[0];
   let html = md(body);
+  const fc = r.chart ? await api(`forecast/${r.chart}.json`).catch(() => null) : null;
   for (const s of uni.stocks) html = html.replace(new RegExp(`${s.name}\\(${s.ticker}\\)`, 'g'), `<a href="#/stock/${s.ticker}" style="color:var(--gold2)">${s.name}(${s.ticker})</a>`);
   main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.date)} · ${kstTime(r.published_at)} 발행</div>
     <h1 class="title" style="max-width:860px">${esc(r.title)}</h1>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}<span class="small faint">스크립트 산출 · AI 작성 아님</span></div>
     <div class="stamps" id="stamps">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : '작성'}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
-    <hr class="rule"><div class="reader"><article class="prose">${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p></article>
-    <aside><div class="panel"><div class="eyebrow">관련 예측</div>${r.related.map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker} · 12개월</span><span class="num">${x.p_up}%</span></a>`).join('')}</div>
+    <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div class="chart-box">${fanChart(fc, '12m')}</div><p class="small faint">차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p></article>
+    <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월', '3m': '3개월', '12m': '12개월' })[x.hz] : ''}</span><span class="num">${x.p_up ? x.p_up + '%' : '→'}</span></a>`).join('')}</div>
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--gold)">${esc(s.url)}</a></li>`).join('')}</ol></div></aside></div>`;
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   main.querySelector('#stamps').onclick = () => openModal(`<div class="sheet-body"><div class="eyebrow">결재 이력</div><h2 class="title" style="font-size:20px">${esc(r.title)}</h2>
@@ -248,7 +252,7 @@ export async function viewTrack(main, q) {
     <p class="lede">맞은 것과 틀린 것을 모두 공개합니다. 성적은 언제나 기준선(어제 종가 그대로)과 비교합니다. 예측 원장의 실제 성적은 만기가 오는 대로 쌓이며, 그 전까지는 같은 산식으로 과거를 다시 계산한 <b>소급 산출</b>을 따로 표시합니다.</p>
     <div class="stat-row"><div><div class="k">원장 기록</div><div class="v">${lv.ledger_rows.toLocaleString()}</div><div class="s">채점 완료 ${lv.overall.n || 0}건</div></div>
       <div><div class="k">방향 적중 · 소급</div><div class="v">${o.hit}%</div><div class="s">n=${o.n.toLocaleString()}</div></div>
-      <div><div class="k">80% 구간 포함 · 소급</div><div class="v">${o.cover}%</div><div class="s">목표 70~90%</div></div>
+      <div><div class="k">50% 구간 포함 · 소급</div><div class="v">${o.cover}%</div><div class="s">목표 45~55%</div></div>
       <div><div class="k">스킬 점수 · 소급</div><div class="v ${o.skill > 0 ? 'up' : o.skill < 0 ? 'down' : ''}">${o.skill > 0 ? '+' : ''}${o.skill.toFixed(3)}</div><div class="s">0 초과면 기준선보다 나음</div></div></div>
     ${tabsHtml([['all', '전체'], ['hz', '지평별'], ['tk', '종목별'], ['who', '직원·데스크별'], ['les', '교훈']], pre ? 'tk' : 'all')}<div id="tb"></div>`;
   const tb = main.querySelector('#tb');
@@ -285,11 +289,13 @@ function calib(bins) {
 // ---------------- 조직 ----------------
 export async function viewOrg(main) {
   const S = await staff(); let floors;
-  try { floors = await api('org/floors.json'); } catch (e) { return loadErr(main, e.message); }
+  let cul; try { [floors, cul] = await Promise.all([api('org/floors.json'), api('org/culture.json')]); } catch (e) { return loadErr(main, e.message); }
   const flOf = room => floors.floors.find(f => f.rooms.some(r => r.id === room))?.id;
-  main.innerHTML = `<div class="eyebrow">ORGANIZATION · 146명</div><h1 class="title">조직</h1>
+  main.innerHTML = `<div class="eyebrow">ORGANIZATION · ${S.size}명</div><h1 class="title">조직</h1>
     <p class="lede">회장 아래 본부, 연구소, 컴플라이언스의 세 갈래입니다. 성격과 관계는 누구와 협의하고 다투는지, 그리고 화면 연출에만 쓰이고, 수치의 가중에는 성적만 들어갑니다.</p>
+    <button class="btn" id="of" style="margin-bottom:18px">업무·경력으로 직원 찾기</button>
     ${tabsHtml([['tree', '조직도'], ['power', '파워 순위'], ['hr', '인사 소식'], ['rel', '관계도']], 'tree')}<div id="ob"></div>`;
+  main.querySelector('#of').onclick = () => openSearch();
   const ob = main.querySelector('#ob');
   const all = [...S.values()];
   const node = (s, extra = '') => `<span class="node" data-staff="${s.id}" role="button" tabindex="0">${face(s)}${esc(s.title)} <small>${esc(s.name)}</small>${extra}</span>`;
@@ -306,6 +312,8 @@ export async function viewOrg(main) {
           <li>${node(S.get('cio'))} ${node(S.get('ce'))} ${node(S.get('qh'))}</li>
           ${desks.map(d => `<li>${node(S.get('head_' + d))}<ul>${group('종목팀', by(s => s.room === d + '_desk'), d + '_desk')}</ul></li>`).join('')}
           <li>${node(S.get('head_macro'))}<ul>${group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk')}</ul></li>
+          ${group('유가 분석팀', by(s => s.dept === '유가 분석'), 'oil_desk')}
+          ${group('여론 분석팀', by(s => s.dept === '여론 분석'), 'sns_desk')}
           ${group('감독·규제·정치·법률·뉴스 데스크', by(s => s.dept === '규제·뉴스'), 'reg_desk')}
           ${group('기술적분석', by(s => s.dept === '기술적분석'), 'ta_desk')}
           ${group('Quant', by(s => s.dept === 'Quant'), 'quant_room')}
@@ -323,7 +331,9 @@ export async function viewOrg(main) {
       ob.innerHTML = `<p class="small muted">${esc(S.note)}. 파워는 위원회 집계 가중치, 리포트 게재 순서, 심층 분석 배정, 회의 발언 순서, 자리, 승진 심사에 쓰입니다. 주간 채점이 가동되면(6단계) 성적으로 다시 계산되고 순위 변동이 표시됩니다.</p>
         ${l.map((s, i) => `<div class="power-row" data-staff="${s.id}"><span class="num faint">${i + 1}</span>${face(s)}<span>${esc(s.title)} <span class="faint small num">${esc(s.name)}</span></span><div class="pbar"><i style="width:${s.power}%"></i></div><span class="num">${s.power}</span></div>`).join('')}`;
     }
-    if (k === 'hr') ob.innerHTML = `<div class="empty"><b>인사 소식 없음</b>승진·강등·담당 변경은 HR의 월간 심사(로드맵 6단계)부터 성적 근거와 함께 기록됩니다. 떠난 직원의 기록도 지우지 않습니다.</div>`;
+    if (k === 'hr') ob.innerHTML = `${cul.hr_news.map(n => `<div class="hrn"><span class="num faint">${n.date}</span><span><b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span></span></div>`).join('')}
+      <h2 class="sec" style="margin-top:26px">이번에 합류한 팀</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${all.filter(s => s.new && s.rank !== '리서치 어시스턴트').map(who).join('')}</div>
+      <p class="small muted" style="margin-top:18px">승진과 강등은 HR 월간 심사(로드맵 6단계)부터 성적 근거와 함께 기록됩니다.</p>`;
     if (k === 'rel') ob.innerHTML = relGraph(S);
   };
   bindTabs(main, draw); draw('tree');
@@ -366,17 +376,22 @@ export async function viewStatus(main) {
 
 // ---------------- 소개 ----------------
 export async function viewAbout(main) {
+  const S = await staff(), cul = await api('org/culture.json');
   main.innerHTML = `<div class="eyebrow">ABOUT AURUM</div><h1 class="title">정보와 논리로, 확률을 정직하게</h1>
     <p class="lede">AURUM은 라틴어로 금입니다. 지정한 개별 종목의 주가를 10개 시간 지평으로 예측하고, 그 근거와 과거 성적을 함께 공개하는 AI 리서치 회사입니다.</p>
-    <section class="about-sec"><div class="lab">I<b>회사 소개</b></div><div><p>직원 146명은 모두 AI 캐릭터입니다. 애널리스트부터 회장까지 각자 성격과 분석 성향이 다르고, 성과에 따라 영향력이 달라집니다. 성격과 관계는 화면 연출과 토론 상대를 정할 뿐, 예측 수치의 가중에는 성적만 들어갑니다.</p>
+    <section class="about-sec"><div class="lab">A<b>AURUM 정신</b></div><div><p style="font-size:20px;color:var(--gold2);margin-top:0">${esc(cul.motto)}</p>
+      <ul class="credo">${cul.credo.map(c => `<li>${esc(c)}</li>`).join('')}</ul><p class="muted">${cul.ritual.map(esc).join(' · ')}</p></div></section>
+    <section class="about-sec"><div class="lab">B<b>일하는 방식</b></div><div><p>리서치 하우스, 전략 컨설팅, 사모펀드의 운영 관행을 정리해 부서마다 맞는 것을 가져왔습니다.</p>
+      ${cul.practice.map(p => `<h3 class="ph">${esc(p.from)} → ${esc(p.to)}</h3><ul class="muted">${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`).join('')}</div></section>
+    <section class="about-sec"><div class="lab">I<b>회사 소개</b></div><div><p>직원 ${S.size}명은 모두 AI 캐릭터입니다. 애널리스트부터 회장까지 각자 성격과 분석 성향이 다르고, 성과에 따라 영향력이 달라집니다. 성격과 관계는 화면 연출과 토론 상대를 정할 뿐, 예측 수치의 가중에는 성적만 들어갑니다.</p>
       <p class="muted">커버리지 23종목 · 5개 섹터 데스크 · 미국과 파리 두 거래소 · 오늘 시가부터 5년까지 10개 지평</p></div></section>
     <section class="about-sec"><div class="lab">II<b>예측 방법</b></div><div><div class="flow">
       ${[['8F', '1 · 스크립트', '퀀트 기준 예측', '과거 수익률과 변동성으로 지평별 분포. "의견 없는 상태"의 기준선.'],
         ['5F', '2 · AI', '애널리스트 조정', '수석이 근거 등급(A·B·C)을 붙여 중앙값을 옮긴다. 등급이 낮을수록 폭이 작다.'],
         ['8F', '3 · 스크립트', '위원회 집계', '종목팀·기술적분석·거시·연구소를 과거 성적 가중(0.5~2배)으로 합친다.'],
         ['8F', '4 · 스크립트', '안정화', '작은 흔들림은 버리고, 큰 변경에는 사유를 요구한다.']].map(([f, k, b, s]) => `<button onclick="location.hash='#/floor/${f}'"><span class="k">${k}</span><b>${b}</b><span>${s}</span></button>`).join('')}
-      </div><p class="small muted">지금 가동 중인 것은 1단계(퀀트 기준 예측)입니다. 장기 기대수익은 연 6%로 두고, 최근 변동성(EWMA)과 장기 변동성을 지평에 따라 섞어 80% 구간을 정합니다. 상장 후 250거래일 미만이면 구간을 1.5배 넓힙니다.</p></div></section>
-    <section class="about-sec"><div class="lab">III<b>채점 방법</b></div><div><p>모든 예측은 발행 시각과 함께 추가 전용 원장에 기록하고 고치지 않습니다. 만기가 되면 절대 오차율, 방향 적중, 80% 구간 포함, 분위수 손실로 자동 채점합니다. 대표 성적은 기준선(어제 종가 그대로) 대비 스킬 점수입니다.</p>
+      </div><p class="small muted">지금 가동 중인 것은 1단계(퀀트 기준 예측)입니다. 장기 기대수익은 연 6%로 두고, 최근 변동성(EWMA)과 장기 변동성을 지평에 따라 섞어 50% 구간을 정합니다. 6개월 이상 지평의 상승 확률에는 그 종목이 과거 같은 기간에 실제로 오른 빈도를 섞습니다. 상장 후 250거래일 미만이면 구간을 1.5배 넓힙니다.</p></div></section>
+    <section class="about-sec"><div class="lab">III<b>채점 방법</b></div><div><p>모든 예측은 발행 시각과 함께 추가 전용 원장에 기록하고 고치지 않습니다. 만기가 되면 절대 오차율, 방향 적중, 50% 구간 포함, 분위수 손실로 자동 채점합니다. 대표 성적은 기준선(어제 종가 그대로) 대비 스킬 점수입니다.</p>
       <p>긴 지평은 매일 낸 예측의 기간이 겹쳐 독립된 표본이 아닙니다. 그래서 겹침을 감안한 유효 표본 수를 함께 적고, 표본이 30 미만이면 색을 입히지 않습니다. 개장 15분 전 이후에 기록된 오늘 예측은 지각으로 표시하고 채점에서 뺍니다.</p></div></section>
     <section class="about-sec"><div class="lab">IV<b>한계와 면책</b></div><div><p>예측은 적중을 보장하지 않습니다. 단기 지평에서 기준선을 이기기는 매우 어렵고, 기준선을 못 이기는 지평은 성적표에 그대로 보입니다. 시세는 무료 제공처의 지연 시세이며, 모든 시각은 KST입니다. 빌딩 화면의 업무 연출은 이벤트 기록의 재연이고, AI 부서 가동 전의 장면은 시연으로 표시합니다.</p>
       <p style="border-left:2px solid var(--gold);padding-left:14px">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></div></section>

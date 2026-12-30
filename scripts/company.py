@@ -1,8 +1,11 @@
 """직원 명부(roster.json)와 층 구성(floors.json)을 만든다. 같은 입력이면 언제나 같은 결과."""
+import staffing
 from common import COMPANY, read_json, rng, write_json
 
-W, H = 1120, 600          # 층 평면의 논리 크기
-CORR_Y, CORR_H = 270, 60  # 복도
+W = 1300                  # 층 평면의 최대 너비
+CORR_H = 70               # 복도
+TALL, LOW = 315, 222      # 방 높이: 자리가 여러 줄인 층과 아닌 층
+TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "4F"}, {"5F", "4F"}
 X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
@@ -34,33 +37,35 @@ FLOORS = [
         ("top", "ta_desk", "기술적분석 데스크", "team", 300),
         ("bot", "score_room", "채점실", "meeting", 360),
         ("bot", "q8_pantry", "탕비실", "pantry", 240)]),
-    ("7F", "RA 거시", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산", [
-        ("top", "macro_desk", "거시 데스크", "team", 640),
+    ("7F", "RA 거시 · 유가", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀", [
+        ("top", "macro_desk", "거시 데스크", "team", 760),
         ("top", "macro_head", "거시 과장실", "office", 260),
+        ("bot", "oil_desk", "유가 분석팀", "team", 400),
         ("bot", "macro_meeting", "거시 회의실", "meeting", 340),
         ("bot", "m7_pantry", "탕비실", "pantry", 240)]),
     ("6F", "RA 미시 Ⅲ", "반도체 데스크 (6종목)", [
-        ("top", "semi_desk", "반도체 데스크", "team", 640),
+        ("top", "semi_desk", "반도체 데스크", "team", 660),
         ("top", "semi_head", "반도체 과장실", "office", 260),
         ("bot", "semi_meeting", "반도체 회의실", "meeting", 340),
         ("bot", "s6_pantry", "탕비실", "pantry", 240)]),
     ("5F", "RA 미시 Ⅱ", "빅테크·플랫폼 데스크 (5종목), 신성장 데스크 (4종목)", [
-        ("top", "bigtech_desk", "빅테크·플랫폼 데스크", "team", 540),
+        ("top", "bigtech_desk", "빅테크·플랫폼 데스크", "team", 660),
         ("top", "bigtech_head", "빅테크 과장실", "office", 210),
         ("top", "growth_head", "신성장 과장실", "office", 210),
         ("bot", "growth_desk", "신성장 데스크", "team", 460),
         ("bot", "f5_meeting", "회의실", "meeting", 300),
         ("bot", "f5_pantry", "탕비실", "pantry", 200)]),
     ("4F", "RA 미시 Ⅰ", "소비재·럭셔리 데스크 (5종목), 헬스케어 데스크 (3종목)", [
-        ("top", "consumer_desk", "소비재·럭셔리 데스크", "team", 540),
+        ("top", "consumer_desk", "소비재·럭셔리 데스크", "team", 660),
         ("top", "consumer_head", "소비재 과장실", "office", 210),
         ("top", "health_head", "헬스케어 과장실", "office", 210),
-        ("bot", "health_desk", "헬스케어 데스크", "team", 400),
+        ("bot", "health_desk", "헬스케어 데스크", "team", 440),
         ("bot", "f4_meeting", "회의실", "meeting", 320),
         ("bot", "f4_pantry", "탕비실", "pantry", 220)]),
-    ("3F", "규제·뉴스 · 신종목발굴", "감독·규제·정치·법률·뉴스 데스크, 신종목발굴팀", [
+    ("3F", "규제·뉴스 · 여론 · 신종목발굴", "감독·규제·정치·법률·뉴스 데스크, 여론 분석팀(주요 인사 발언 추적), 신종목발굴팀", [
         ("top", "reg_desk", "규제·뉴스 데스크", "team", 380),
-        ("top", "scout_desk", "신종목발굴팀", "team", 300),
+        ("top", "sns_desk", "여론 분석팀", "team", 440),
+        ("top", "scout_desk", "신종목발굴팀", "team", 260),
         ("bot", "f3_meeting", "회의실", "meeting", 320),
         ("bot", "f3_pantry", "탕비실", "pantry", 240)]),
     ("2F", "HR · 행정/서무", "성과평가·보상, 교육, 조직·승진·배치, 채용·구조조정, 조직문화, 행정/서무", [
@@ -105,26 +110,6 @@ LAST = ["Ainsworth", "Blackwood", "Carrow", "Davenport", "Ellery", "Fairfax", "G
         "Talbot", "Vale", "Wexford", "Asquith", "Bramwell", "Cavendish", "Delacroix", "Ferrars", "Holt", "Marchetti",
         "Okafor", "Park", "Takeda", "Moreau", "Lindqvist", "Novak", "Haddad", "Castellano", "Reyes", "Kowalski"]
 
-PERSONALITY = ["꼼꼼함", "대담함", "차분함", "경쟁적", "느긋함", "직설적", "다정함", "냉철함", "호기심 많음", "고집 셈",
-               "유머러스", "완벽주의", "신중함", "열정적", "과묵함", "분석적", "사교적", "원칙주의", "낙천적", "예민함"]
-QUIRKS = ["\"숫자로 말씀드리면요\"", "\"출처부터 볼게요\"", "\"한 줄로 정리하면요\"", "\"근거 등급이 뭐죠?\"",
-          "\"반대로 생각해 보면요\"", "\"일단 커피부터요\"", "\"제 판단은 이렇습니다\"", "\"확인하고 다시 올게요\"",
-          "\"이건 가설입니다\"", "\"표본이 얼마예요?\"", "\"리스크부터 봅시다\"", "\"좋아요, 다음\""]
-CAREERS = ["런던 IB 리서치 출신", "헤지펀드 퀀트 리서처 출신", "회계법인 감사 출신", "빅테크 전략팀 출신",
-           "중앙은행 조사국 출신", "자산운용사 펀드매니저 출신", "경영 컨설팅 출신", "증권사 섹터 애널리스트 출신",
-           "신용평가사 출신", "산업 엔지니어 출신", "경제지 기자 출신", "대학 연구원 출신"]
-
-SKIN = ["#f7dcc8", "#f0c9aa", "#e3b08a", "#c68d64", "#9a6644", "#74492f"]
-HAIR = ["#1c1612", "#2e211a", "#4a3324", "#6e4c31", "#9c7346", "#c9a46a", "#3a3a44"]
-HAIR_GREY = ["#b9b6b0", "#d8d4cc", "#8f8b85"]
-M_STYLES = ["short", "side", "slick", "curly", "wavy", "crop"]
-F_STYLES = ["bob", "long", "pony", "bun", "wave", "pixie"]
-M_SUIT = ["#1f2a44", "#2d3038", "#17181c", "#4d515a", "#3f3329", "#22303f", "#3a2f3f"]
-F_SUIT = ["#ece4d4", "#b48d5c", "#17181c", "#22304a", "#c99a94", "#2f5a4f", "#6b2e35"]
-TIE = ["#7a1f2b", "#c9a24b", "#1f3a68", "#2f5a3f", "#8b8f99", "#5a2a5e"]
-F_SHOES = ["#17181c", "#c99a7a", "#6b1f2a", "#ece4d4"]
-M_SHOES = ["#3a2418", "#17181c", "#5b3a24"]
-
 
 def build():
     uni = read_json(COMPANY / "universe.json")
@@ -138,35 +123,23 @@ def build():
                 used.add(n)
                 return n
 
-    def add(sid, title, rank, dept, room, fixed=None, gender=None, cover=None, exec_=False):
+    def add(sid, title, rank, dept, room, fixed=None, gender=None, cover=None, exec_=False, new_hire=False, desk=None):
         r = rng("staff", sid)
         g = gender or r.choice("mf")
         nm = fixed or name(g, r)
         used.add(nm)
-        old = exec_ or rank in ("회장", "부회장")
-        look = {
-            "g": g, "skin": r.choice(SKIN),
-            "hair": r.choice(HAIR_GREY if old and r.random() < 0.6 else HAIR),
-            "style": r.choice(M_STYLES if g == "m" else F_STYLES),
-            "suit": r.choice(M_SUIT if g == "m" else F_SUIT),
-            "tie": r.choice(TIE),
-            "shoes": r.choice(M_SHOES if g == "m" else F_SHOES),
-            "bottom": "pants" if g == "m" or r.random() < 0.45 else "skirt",
-            "acc": sorted(r.sample(["watch", "square", "glasses", "pearls", "scarf", "brooch", "earrings", "cuff"]
-                                   if g == "f" else ["watch", "square", "glasses", "cuff", "pin"], 2 if not old else 3)),
-        }
+        new = new_hire or rank == "리서치 어시스턴트"
+        look = staffing.look(g, exec_ or rank in ("회장", "부회장"), r)
         base = {"회장": 95, "부회장": 88, "C-Level": 80, "연구소장": 76, "감사본부장": 78, "과장": 66,
-                "수석 애널리스트": 56, "팀장": 54, "애널리스트": 40, "매니저": 38, "비서": 34, "연구원": 44}.get(rank, 40)
+                "수석 애널리스트": 56, "팀장": 54, "애널리스트": 40, "매니저": 38, "비서": 34, "연구원": 44, "리서치 어시스턴트": 22}.get(rank, 40)
         if dept == "연구소":
             base -= 4
         staff.append({
             "id": sid, "name": nm, "title": title, "rank": rank, "dept": dept, "room": room,
-            "joined": f"20{r.randint(14, 26)}-{r.randint(1, 12):02d}-{r.randint(1, 28):02d}",
-            "career": r.choice(CAREERS),
-            "personality": r.sample(PERSONALITY, 3),
+            "new": new, **staffing.make(sid, title, rank, dept, desk, r, new),
             "tendency": {"optimism": round(r.uniform(-1, 1), 2), "trend": round(r.uniform(-1, 1), 2),
                          "risk": round(r.uniform(0, 1), 2), "conviction": round(r.uniform(0, 1), 2)},
-            "quirk": r.choice(QUIRKS), "look": look,
+            "look": look,
             "cover": cover or [], "power": max(5, min(99, base + r.randint(-5, 5))),
             "rel": {"mentor": None, "mentees": [], "rival": None, "collab": []},
         })
@@ -188,13 +161,13 @@ def build():
              "growth": ("신성장 과장", "Chloe Ashford", "f"), "consumer": ("소비재·럭셔리 과장", "Sophie Laurent", "f"),
              "health": ("헬스케어 과장", "Owen Pryce", "m")}
     for did, (t, nm, g) in heads.items():
-        add(f"head_{did}", t, "과장", "RA 미시", f"{did}_head", nm, g, cover=[s["ticker"] for s in stocks if s["desk"] == did])
+        add(f"head_{did}", t, "과장", "RA 미시", f"{did}_head", nm, g, desk=did, cover=[s["ticker"] for s in stocks if s["desk"] == did])
     for s in stocks:
         tk, nm, did = s["ticker"].lower(), s["name"], s["desk"]
         room = f"{did}_desk"
-        sr = add(f"{tk}_sr", f"{nm} 수석", "수석 애널리스트", "RA 미시", room, cover=[s["ticker"]])
-        a1 = add(f"{tk}_fin", f"{nm} 재무 담당 애널리스트", "애널리스트", "RA 미시", room, cover=[s["ticker"]])
-        a2 = add(f"{tk}_biz", f"{nm} 사업 담당 애널리스트", "애널리스트", "RA 미시", room, cover=[s["ticker"]])
+        sr = add(f"{tk}_sr", f"{nm} 수석", "수석 애널리스트", "RA 미시", room, desk=did, cover=[s["ticker"]])
+        a1 = add(f"{tk}_fin", f"{nm} 재무 담당 애널리스트", "애널리스트", "RA 미시", room, desk=did, cover=[s["ticker"]])
+        a2 = add(f"{tk}_biz", f"{nm} 사업 담당 애널리스트", "애널리스트", "RA 미시", room, desk=did, cover=[s["ticker"]])
         s["senior"], s["team"] = sr, [sr, a1, a2]
 
     # 거시 · 규제 · 기술 · 퀀트 · 기타 본부
@@ -207,6 +180,11 @@ def build():
         add(f"ta_{i}", k, "수석 애널리스트" if i == 0 else "애널리스트", "기술적분석", "ta_desk")
     for i, k in enumerate(["집계 담당 퀀트", "채점 담당 퀀트", "구간 보정 담당 퀀트"]):
         add(f"quant_{i}", k, "애널리스트", "Quant", "quant_room")
+    # 2026-12-31 신설: 유가 분석팀, 여론 분석팀
+    for i, k in enumerate(["유가 분석팀장", "원유 수급 담당", "에너지 지정학 담당"]):
+        add(f"oil_{i}", k, "팀장" if i == 0 else "애널리스트", "유가 분석", "oil_desk", new_hire=True)
+    for i, k in enumerate(["여론 분석팀장", "정책 인사 발언 담당", "빅테크·AI 경영진 발언 담당", "SNS 데이터 담당"]):
+        add(f"sns_{i}", k, "팀장" if i == 0 else "애널리스트", "여론 분석", "sns_desk", new_hire=True)
     for i, k in enumerate(["신종목발굴 팀장", "신종목발굴 매니저"]):
         add(f"scout_{i}", k, "팀장" if i == 0 else "매니저", "신종목발굴", "scout_desk")
     add("client_head", "클라이언트팀장", "팀장", "클라이언트", "client_desk", "Harper Quinn", "f")
@@ -235,13 +213,31 @@ def build():
     for i, k in enumerate(["Risk 관리 담당", "내부규칙 심의 담당", "직원 고충 담당", "합목적성 감사 담당", "효율성 감사 담당"]):
         add(f"comp_{i}", k, "매니저", "컴플라이언스", "compliance")
 
-    assert len(staff) == 146, len(staff)
+    # 애널리스트마다 자료 수집과 기초 분석을 나눠 맡는 리서치 어시스턴트를 한 명씩 붙인다
+    helped = [s for s in staff if s["rank"] == "애널리스트"]
+    for s in helped:
+        t = s["title"].replace(" 애널리스트", "").replace(" 담당 퀀트", " 퀀트").replace(" 담당", "")
+        add(f"{s['id']}_ra", f"{t} 리서치 어시스턴트", "리서치 어시스턴트", s["dept"], s["room"], cover=s["cover"],
+            desk=next((x["desk"] for x in stocks if x["ticker"] in s["cover"]), None))
     by = {s["id"]: s for s in staff}
+    # 야간조: 미국 장(22:30~05:00 KST)을 두 종목에 한 명꼴로 돌아가며 지킨다. nights 는 근무하는 밤의 요일(월=0 … 금=4)
+    for i, s in enumerate(x for x in stocks if x["market"] == "US"):
+        crew = [s["team"][1], s["team"][2] + "_ra", s["team"][2], s["team"][1] + "_ra"]
+        for k, n in enumerate(n for n in range(5) if (n + i) % 2 == 0):
+            by[crew[(i // 2 + k) % 4]].setdefault("nights", []).append(n)
+    for sid, n in (("quant_0_ra", [0, 3]), ("quant_1_ra", [1, 4]), ("quant_2_ra", [2])):
+        by[sid]["nights"] = n
 
     # 관계: 사수·부사수, 경쟁, 협력 (화면 연출에만 쓰고 수치 가중에는 쓰지 않는다)
     def link(mentor, mentee):
         by[mentee]["rel"]["mentor"] = mentor
         by[mentor]["rel"]["mentees"].append(mentee)
+
+    for s in helped:
+        link(s["id"], f"{s['id']}_ra")
+    for s in helped:
+        if s["id"].startswith(("oil_", "sns_")):
+            link(s["id"][:3] + "_0", s["id"])
 
     for s in stocks:
         sr, a1, a2 = s["team"]
@@ -270,6 +266,14 @@ def build():
     write_json(COMPANY / "floors.json", floors)
     uni["stocks"] = stocks
     write_json(COMPANY / "universe.json", uni)
+    write_json(COMPANY / "culture.json", {
+        **staffing.CULTURE, "practice": staffing.PRACTICE, "smalltalk": staffing.SMALLTALK,
+        "watchlist": [{"name": n, "group": g, "tickers": t} for n, g, _, t in staffing.WATCHLIST],
+        "hr_news": [
+            {"date": staffing.HIRED, "title": "유가 분석팀 신설", "text": "7F에 유가 분석팀 3명을 새로 뽑았다. 원유 트레이딩과 에너지 리서치 경력자로 채웠다."},
+            {"date": staffing.HIRED, "title": "여론 분석팀 신설", "text": "3F에 여론 분석팀 4명을 새로 뽑았다. 주요 인사의 공개 발언을 매일 모아 방향과 의도를 읽는다."},
+            {"date": staffing.HIRED, "title": f"리서치 어시스턴트 {len(helped)}명 채용", "text": "애널리스트마다 한 명씩 붙여 자료 수집과 기초 분석을 나눠 맡긴다."},
+            {"date": staffing.HIRED, "title": "업무와 전공·경력 재배치", "text": "전 직원의 전공과 경력을 맡은 일에 맞췄다. 금융감독당국, 중앙은행, 경제학·통계학 교수, 반도체 엔지니어, 스타트업 출신이 해당 업무에 배치됐다."}]})
     return roster, floors
 
 
@@ -281,8 +285,10 @@ def layout(by):
     out = []
     for fid, name, desc, rooms in FLOORS:
         x_top = x_bot = X0
+        CORR_Y = 20 + (TALL if fid in TALL_TOP else LOW)
+        H = CORR_Y + CORR_H + (TALL if fid in TALL_BOT else LOW) + 20
         rs = []
-        for row, rid, rname, rtype, w in rooms:
+        for row, rid, rname, rtype, w in rooms + [("bot", f"wc_{fid}", "화장실", "wc", 96)]:
             if row == "top":
                 rect = [x_top, 20, w, CORR_Y - 20]
                 x_top += w + 10
@@ -293,17 +299,20 @@ def layout(by):
                 door = [rect[0] + w // 2, CORR_Y + CORR_H]
             assert rect[0] + rect[2] <= W - 10, (fid, rid)
             room = {"id": rid, "name": rname, "type": rtype, "row": row, "rect": rect, "door": door}
+            if rid in staffing.VIBE:
+                v = staffing.VIBE[rid]
+                room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}
             members = room_members.get(rid, [])
             room["seats"] = seats(room, members, by)
             if rtype == "office":
                 x, y, w_, h_ = rect
-                room["visit"] = [x + w_ // 2, y + h_ // 2 + (22 if row == "top" else -10)]
+                room["visit"] = [x + w_ // 2, min(y + h_ // 2 + 78, y + h_ - 16)]
                 side = 1 if row == "top" else -1
-                room["wait"] = [[door[0] + 34 + i * 26, door[1] + side * 14] for i in range(4)]
-            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server"):
+                room["wait"] = [[door[0] + 66 + i * 30, door[1] + side * 14] for i in range(4)]
+            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc"):
                 room["spots"] = spots(room)
             rs.append(room)
-        fw = max(r["rect"][0] + r["rect"][2] for r in rs) + 16  # 층마다 방 끝까지만 그린다
+        fw = max(r["rect"][0] + r["rect"][2] for r in rs) + (110 if fid == "1F" else 16)  # 층마다 방 끝까지만 그린다. 1F는 오른쪽 끝이 정문
         out.append({"id": fid, "name": name, "desc": desc, "w": fw, "h": H, "corridor": [CORR_Y, CORR_H],
                     "elevator": [40, CORR_Y + CORR_H // 2], "rooms": rs})
     return {"generated_from": "화면기획서.md 층 안내도 / scripts/company.py", "floors": out}
@@ -316,40 +325,37 @@ def seats(room, members, by):
     if room["type"] == "office":
         sid = members[0]
         by[sid]["seat"] = [room["id"], 0]
-        return [{"id": sid, "x": x + w // 2, "y": y + h // 2 - (18 if room["row"] == "top" else 38), "big": True}]
+        return [{"id": sid, "x": x + w // 2, "y": y + h // 2 - 12, "big": True}]
     if room["type"] == "video":  # 해외 사무소장은 화상 벽의 화면에 나온다
         out = []
         for i, sid in enumerate(members):
             by[sid]["seat"] = [room["id"], i]
             out.append({"id": sid, "x": x + 50 + (i % 4) * ((w - 100) // 3), "y": y + 40 + (i // 4) * 80, "screen": True})
         return out
-    # 팀 자리: 종목팀은 3명씩 한 묶음, 가운데 통로를 비운다
-    stock_room = room["id"].endswith("_desk") and any(by[m]["cover"] for m in members if by[m]["rank"] != "과장")
+    # 팀 자리: 종목팀 5명(수석·재무·사업·어시스턴트 2)은 한 묶음, 나머지는 애널리스트와 어시스턴트가 옆자리
+    leads = [m for m in members if not m.endswith("_ra")]
+    stock_room = any(m.endswith("_sr") for m in members)
     if stock_room:
-        groups = {}
-        for m in members:
-            groups.setdefault(by[m]["cover"][0], []).append(m)
-        order = sorted(groups, key=lambda t: -max(by[m]["power"] for m in groups[t]))
-        units = [sorted(groups[t], key=lambda m: by[m]["rank"] != "수석 애널리스트") for t in order]
-        unit_w = 3 * 50 + 16
+        units = [[m, f"{m[:-3]}_fin", f"{m[:-3]}_biz", f"{m[:-3]}_fin_ra", f"{m[:-3]}_biz_ra"] for m in leads if m.endswith("_sr")]
+        unit_w, step = 3 * 56 + 24, 56
     else:
-        units = [[m] for m in members]
-        unit_w = 66
-    usable = w - 40
-    per_row = max(1, usable // unit_w)
+        paired = any(m.endswith("_ra") for m in members)
+        units = [[m] + ([m + "_ra"] if m + "_ra" in members else []) for m in leads]
+        unit_w, step = (2 * 54 + 20 if paired else 74), 54
+    per_row = max(1, (w - 30) // unit_w)
     rows = (len(units) + per_row - 1) // per_row
-    gap_y = min(96, (h - 40) // max(rows, 1))
+    gap_y = min(136 if stock_room else 100, (h - 60) // max(rows, 1))
     out = []
     for i, unit in enumerate(units):
         r, c = divmod(i, per_row)
         n_in_row = min(per_row, len(units) - r * per_row)
-        row_w = n_in_row * unit_w
-        ux = x + (w - row_w) // 2 + c * unit_w + (14 if c >= n_in_row / 2 else 0) - 7
-        uy = y + 46 + r * gap_y
+        ux = x + (w - n_in_row * unit_w) // 2 + c * unit_w
+        uy = y + 74 + r * gap_y
         for j, sid in enumerate(unit):
-            sx = ux + (j * 50 + 25 if len(unit) > 1 else unit_w // 2)
+            k, line = (j, 0) if j < 3 else (j - 2, 1)
+            sx = ux + (unit_w - step * (min(3, len(unit)) - 1)) // 2 + k * step
             by[sid]["seat"] = [room["id"], len(out)]
-            out.append({"id": sid, "x": sx, "y": uy, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None})
+            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None})
     return out
 
 
@@ -357,12 +363,15 @@ def spots(room):
     x, y, w, h = room["rect"]
     cx, cy = x + w // 2, y + h // 2
     if room["type"] in ("meeting", "board"):
-        tw = min(w - 90, 70 + 30 * 8)
+        cx += 26
+        tw = min(w - 130, 70 + 30 * 8)
         n = max(2, tw // 34)
         top = [[cx - tw // 2 + 17 + i * 34, cy - 32] for i in range(n)]
         bot = [[cx - tw // 2 + 17 + i * 34, cy + 38] for i in range(n)]
         return {"table": [cx - tw // 2, cy - 18, tw, 40], "chairs": [p for ab in zip(top, bot) for p in ab],
-                "presenter": [x + 36, cy], "screen": [x + 12, cy - 40, 10, 80]}
+                "presenter": [x + 40, cy + 8], "screen": [x + 12, cy - 40, 10, 80]}
+    if room["type"] == "wc":
+        return {"stand": [[x + 26, y + 84], [x + 70, y + 84], [x + 26, y + 158], [x + 70, y + 158]]}
     return {"stand": [[x + 40 + i * ((w - 80) // 4), cy + (12 if i % 2 else -12)] for i in range(5)]}
 
 

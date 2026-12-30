@@ -9,8 +9,10 @@ import shutil
 import sys
 
 import events
+import feeds
 import market
 import quant
+import reports
 from common import API, COMPANY, DATA, DISCLAIMER, HORIZONS, KST, now_kst, read_json, todays_session, write_json
 
 WD = "월화수목금토일"
@@ -46,9 +48,12 @@ def main(offline=False):
                               f"{name} {'끝났습니다' if ok else '실패했습니다'}.", run_t=e_.isoformat(timespec="seconds")))
         return res if ok else None
 
-    col = None
+    col, extra = None, {}
     if not offline:
         col = step("시세 수집", "admin_1", "server_room", market.collect)
+        mac = step("유가·거시 시세 수집", "oil_1", "oil_desk", feeds.collect_macro)
+        voi = step("주요 인사 보도 수집", "sns_3", "sns_desk", feeds.collect_voices)
+        extra = {"macro": mac, "voices": voi}
     published, notes = {}, {}
 
     def do_forecast():
@@ -80,11 +85,16 @@ def main(offline=False):
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
                               "퀀트 일보를 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"),
                               ref=f"#/report/{report['id']}"))
+    desks = {d["id"]: d for d in uni["desks"]}
+    made = step("예측 리포트 작성", "quant_2", "quant_room", lambda: reports.write_all([s for s in stocks if market.load(s["ticker"])], desks, bt, t0.date()))
+    if made:
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
+                              f"예측 리포트 {len(made)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
     today = t0.date()
     step("이벤트 기록·사이트 내보내기", "admin_2", "ops_desk", lambda: export(t0, uni, scores, bt, notes, log, col, real))
     # 내보내기 단계의 끝 기록까지 담도록 이벤트와 상태를 한 번 더 쓴다
     events.write_day(today, real)
-    write_status(t0, stocks, log, col, notes)
+    write_status(t0, stocks, log, col, notes, extra)
     copy_events()
     write_json(DATA / "runs" / f"{t0.strftime('%Y%m%d-%H%M%S')}.json", log)
     return log
@@ -114,13 +124,13 @@ def quant_report(t0, stocks, bt):
     hz_name = dict((h[0], h[1]) for h in HORIZONS)
     lose = [hz_name[h] for h, a in agg.items() if a.get("skill") is not None and a["skill"] < 0]
     win = [hz_name[h] for h, a in agg.items() if a.get("skill") is not None and a["skill"] > 0]
-    title = (f"변동성이 상승 확률을 가른다, 12개월 기준 예측 상단은 {top[0]['name']} {top[1]['p_up']}%·"
+    title = (f"12개월 기준 예측 상단은 {top[0]['name']} {top[1]['p_up']}%·"
              f"하단은 {bot[0]['name']} {bot[1]['p_up']}%")
     us_open = todays_session("US", t0)
-    body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 종목에 대한 의견이 아니라 변동성의 차이에서 나온다. 즉, 모든 종목에 같은 장기 기대수익(연 6%)을 두면 변동성이 큰 종목일수록 상승 확률이 50%에 가까워진다는 뜻이다.
+    body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목에 대한 의견은 아직 들어가지 않았다.
 
 ## 1. 구간이 가장 넓은 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
-1개월 지평의 80% 구간 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
+1개월 지평의 50% 구간 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
 
 ## 2. 소급 산출 기준으로 기준선을 이긴 지평은 {', '.join(win) or '없다'}
 과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 지평은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 지평에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
@@ -129,7 +139,7 @@ def quant_report(t0, stocks, bt):
 {('미국 정규장은 오늘 휴장이다. 이에 미국 종목의 오늘 시가·종가 예측은 내지 않았다.' if us_open is None else '미국 20종목의 오늘 시가·종가 예측을 원장에 기록했다. 개장 15분 전 이후에 기록된 것은 지각으로 표시하고 채점에서 뺀다.')}
 
 ## 주석
-- 80% 구간: 하위 10%와 상위 10% 지점 사이. 실제 가격이 이 안에 들 비율이 80%가 되도록 잡는다.
+- 50% 구간: 하위 25%와 상위 25% 지점 사이. 실제 가격이 이 안에 들 비율이 절반이 되도록 잡는다.
 - EWMA 변동성: 최근 수익률에 큰 가중을 두는 변동성 추정(감쇠 0.94).
 - 스킬 점수: 1 − (AURUM 오차 ÷ 기준선 오차). 0보다 크면 기준선보다 낫다.
 
@@ -165,7 +175,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         px = market.load(s["ticker"])
         if not px:
             continue
-        price, prev = px["c"][-1], px["c"][-2] if len(px["c"]) > 1 else px["c"][-1]
+        price, prev = (px["quote"]["price"], px["c"][-1]) if px.get("partial") else (px["c"][-1], px["c"][-2] if len(px["c"]) > 1 else px["c"][-1])
         quotes.append({"ticker": s["ticker"], "name": s["name"], "price": price, "chg": round((price / prev - 1) * 100, 2),
                        "currency": s["currency"], "date": px["d"][-1], "time": px["quote"]["time"]})
         led = quant.read_ledger(s["ticker"])
@@ -184,7 +194,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
                 continue
             st = "채점 완료" if f["key"] in sc else ("지각" if f["stage"] == "지각" else ("미성숙" if years else "진행 중"))
             hz_out.append({**{k: f[k] for k in ("hz", "label", "stage", "issued_at", "as_of", "target", "base", "median", "lo",
-                                                "hi", "p_up", "conf", "reason", "prev_median")},
+                                                "hi", "p_up", "conf", "reason", "prev_median")}, "band": f.get("band", 80), "conf_hit": f.get("conf_hit"),
                            "chg": round((f["median"] / price - 1) * 100, 1), "status": st,
                            "actual": sc[f["key"]]["actual"] if f["key"] in sc else None})
         s_obj = quant.Series(px)
@@ -193,7 +203,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         one_m = next((h for h in hz_out if h["hz"] == "1m" and "median" in h), None)
         counter = []
         if one_m:
-            counter.append(f"종가가 1개월 80% 구간({fmt_price(one_m['lo'], s['currency'])}~{fmt_price(one_m['hi'], s['currency'])})을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.")
+            counter.append(f"종가가 1개월 50% 구간({fmt_price(one_m['lo'], s['currency'])}~{fmt_price(one_m['hi'], s['currency'])})을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.")
         counter.append("실적 발표일이 지평 안에 들어오면 구간을 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함).")
         btr = bt.get(s["ticker"], [])
         track = {hz: quant.aggregate([r for r in btr if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
@@ -201,7 +211,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         fc = {
             "ticker": s["ticker"], "name": s["name"], "en": s["en"], "exchange": s["exchange"], "currency": s["currency"],
             "desk": s["desk"], "desk_name": desks[s["desk"]]["name"], "senior": s["senior"], "team": s["team"],
-            "head": f"head_{s['desk']}", "price": price, "price_date": px["d"][-1], "quote_time": px["quote"]["time"],
+            "head": f"head_{s['desk']}", "price": price, "price_date": px["d"][-1], "live": bool(px.get("partial")), "band": quant.BAND, "quote_time": px["quote"]["time"],
             "early": early, "obs": i + 1, "tags": tags, "horizons": hz_out,
             "facts": quant.facts(s_obj, i, early), "counter": counter,
             "composition": [{"part": "퀀트 기준", "share": 100, "state": "가동"},
@@ -252,11 +262,14 @@ def export(t0, uni, scores, bt, notes, log, col, real):
 
     # 리포트
     reps = sorted((read_json(p) for p in (DATA / "reports").rglob("*.json")), key=lambda r: r["published_at"], reverse=True)
-    write_json(API / "reports" / "index.json", [{k: r[k] for k in ("id", "kind", "kind_name", "title", "date", "author", "tickers", "approval")}
-                                               for r in reps])
+    write_json(API / "reports" / "index.json", [{k: r[k] for k in ("id", "kind", "kind_name", "title", "date", "published_at", "author", "tickers", "approval")}
+                                               for r in reps[:600]])
+    vo, _ = feeds.voices()
+    write_json(API / "voices.json", vo or {"people": []})
     for r in reps:
         write_json(API / "reports" / f"{r['id']}.json", r)
 
+    head_keys = ("id", "kind", "kind_name", "title", "date", "published_at", "author", "tickers")
     rk = sorted(cards, key=lambda c: -(c["m12"].get("p_up") or 0))
     ok_n = len(col["ok"]) if col else len(quotes)
     state = "green" if quotes and (not col or not col["fail"]) else ("yellow" if quotes else "red")
@@ -264,11 +277,11 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         "date": t0.date().isoformat(), "weekday": WD[t0.weekday()], "generated_at": t0.isoformat(timespec="minutes"),
         "publish": {"state": state, "label": f"{kst(now_kst())} 기준 예측 게시" if state != "red" else "오늘 게시 실패",
                     "detail": f"시세 {ok_n}/{len(stocks)}종목"},
-        "daily": None, "daily_note": "AURUM 데일리(통합종합 리포트)는 3단계 결재선 가동 후 발행된다.",
-        "headline": reps[0] if reps else None,
+        "daily": None, "daily_note": "지금 리포트는 스크립트가 수집 자료로 쓴다. 결재선은 3단계에서 가동한다.",
+        "headline": next(({k: r[k] for k in head_keys} for r in reps if r["kind"] == "daily"), None) or ({k: reps[0][k] for k in head_keys} if reps else None),
         "top": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[:3]],
         "bottom": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[-3:][::-1]],
-        "notes": [], "cards": cards,
+        "notes": [{k: r[k] for k in head_keys} for r in reps if r["kind"] in ("notes", "trends")][:6], "cards": cards,
     })
     write_json(API / "quotes.json", {"as_of": max(q["time"] for q in quotes) if quotes else None, "delayed": True, "quotes": quotes})
     write_json(API / "universe.json", uni)
@@ -292,7 +305,7 @@ def copy_events():
     write_json(API / "events" / "index.json", [p.stem for p in files][-14:])
 
 
-def write_status(t0, stocks, log, col, notes):
+def write_status(t0, stocks, log, col, notes, extra):
     day = t0.date()
     done = {l["step"]: l for l in log}
     hm = lambda k: dt.datetime.fromisoformat(done[k]["start"]).strftime("%H:%M") if k in done else None
@@ -316,8 +329,10 @@ def write_status(t0, stocks, log, col, notes):
     providers = [
         {"name": "시세 · Yahoo Finance 차트", "state": "연동" if col and col["ok"] else ("실패" if col else "이번 실행 건너뜀"),
          "last": ylast, "detail": f"성공 {len(col['ok'])}, 실패 {len(col['fail'])}" if col else None},
-        {"name": "공시·재무 · SEC EDGAR", "state": "미연동"}, {"name": "거시 · FRED", "state": "미연동"},
-        {"name": "뉴스 · 공개 RSS", "state": "미연동"}, {"name": "실적 일정", "state": "미연동"},
+        *[{"name": n, "state": "연동" if (x := extra.get(k)) and x["ok"] else ("실패" if extra else "이번 실행 건너뜀"), "last": x["at"] if (x := extra.get(k)) else None,
+           "detail": f"성공 {len(x['ok'])}, 실패 {len(x['fail'])}" if (x := extra.get(k)) else None}
+          for k, n in (("macro", "유가·금리·환율 · Yahoo Finance"), ("voices", "주요 인사 보도 · Google 뉴스 RSS"))],
+        {"name": "X·Threads 원문", "state": "미연동"}, {"name": "공시·재무 · SEC EDGAR", "state": "미연동"}, {"name": "거시 · FRED", "state": "미연동"}, {"name": "실적 일정", "state": "미연동"},
         {"name": "알림 · 이메일", "state": "미연동"}, {"name": "알림 · 텔레그램", "state": "미연동"},
     ]
     hist_p = DATA / "status_log.jsonl"
@@ -334,10 +349,10 @@ def write_status(t0, stocks, log, col, notes):
         "date": day.isoformat(), "generated_at": t0.isoformat(timespec="minutes"), "blocks": blocks, "providers": providers,
         "failures": recent, "runs": log,
         "briefing": [
-            f"오늘 완료: 스크립트 단계 {n_done}/{len(log)}건 (시세 수집, 기준 예측 원장 기록, 채점·백테스트, 퀀트 일보, 사이트 게시).",
+            f"오늘 완료: 스크립트 단계 {n_done}/{len(log)}건 (시세 수집, 기준 예측 원장 기록, 채점·백테스트, 유가·보도 수집, 예측 리포트, 사이트 게시).",
             "진행 중: 없음. AI 부서(종목팀, 결재선)는 아직 가동되지 않았습니다.",
             "오너 승인 대기: 없음.",
-            "막힌 것: 이메일·텔레그램, SEC EDGAR, FRED, 뉴스, 실적 일정은 미연동입니다." + (f" 실패 {len(fails)}건." if fails else ""),
+            "막힌 것: 이메일·텔레그램, SEC EDGAR, FRED, X·Threads 원문, 실적 일정은 미연동입니다." + (f" 실패 {len(fails)}건." if fails else ""),
             "오늘 오너가 결정할 것: 로드맵 2단계(파일럿 3종목 애널리스트) 착수 여부.",
         ],
     })

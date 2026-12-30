@@ -1,4 +1,4 @@
-import { api, esc, kstTime, kstDate, price, arrow, pct, dirCls, closeModal, tip, REPO_URL } from './util.js';
+import { api, esc, kstTime, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, REPO_URL } from './util.js';
 import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout } from './views.js';
@@ -56,6 +56,8 @@ async function chrome() {
   if (REPO_URL) { repo.href = REPO_URL; repo.target = '_blank'; } else repo.textContent = '저장소 (개설 전)';
 }
 
+document.getElementById('find').onclick = () => openSearch();
+document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
 window.addEventListener('hashchange', route);
 chrome();
 route();

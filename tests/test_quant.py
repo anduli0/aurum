@@ -50,12 +50,33 @@ class QuantTest(unittest.TestCase):
         self.assertIsNone(baseline_at(s, 0, "1m", 21))
 
     def test_score_row(self):
-        f = {"base": 100, "median": 102, "lo": 95, "hi": 110, "p_up": 60}
+        f = {"base": 100, "median": 102, "lo": 95, "hi": 110, "p_up": 60, "band": 50}
         r = score_row(f, 104)
         self.assertTrue(r["hit"] and r["in"])
         self.assertAlmostEqual(r["err"], 2 / 104)
         self.assertAlmostEqual(r["rw"], 4 / 104)
         self.assertGreater(aggregate([{**r, "hz": "1m"}])["skill"], 0)
+
+    def test_up_freq_uses_only_finished_windows(self):
+        px = synth()
+        a = Series(px).up_freq(1000, 63)
+        cut = {k: v[:1001] for k, v in px.items()}  # 1000일 이후 자료를 지워도 값이 같아야 한다
+        self.assertEqual(a, Series(cut).up_freq(1000, 63))
+
+    def test_band_covers_half(self):
+        s = Series(synth(n=3000, seed=7))
+        hit = [baseline_at(s, i, "1w", 5) for i in range(1300, 2990)]
+        inside = sum(f["lo"] <= s.c[i + 5] <= f["hi"] for i, f in zip(range(1300, 2990), hit)) / len(hit)
+        self.assertTrue(0.42 < inside < 0.60, inside)
+
+    def test_old_band_rows_not_mixed_into_coverage(self):
+        r = {"err": .1, "rw": .1, "hit": True, "in": True, "pin": .1, "up": True, "p": 60, "hz": "1m"}
+        self.assertIsNone(aggregate([{**r, "band": 80}])["cover"])
+
+    def test_headline_classifier(self):
+        import feeds
+        self.assertEqual(feeds.classify("Fed holds interest rates as inflation cools")[0][0], "금리·연준")
+        self.assertLess(feeds.classify("CEO warns of dangerous risk")[1], 0)
 
     def test_calendar(self):
         self.assertFalse(is_trading_day("US", dt.date(2026, 12, 25)))

@@ -4,7 +4,7 @@ import json
 import time
 import urllib.request
 
-from common import COMPANY, DATA, KST, NY, PARIS, now_kst, read_json, write_json
+from common import COMPANY, DATA, KST, NY, PARIS, now_kst, read_json, session_kst, write_json
 
 URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=10y&interval=1d"
 SOURCE_PAGE = "https://finance.yahoo.com/quote/{sym}/history"
@@ -34,7 +34,13 @@ def parse(res, market):
         rows[dt.datetime.fromtimestamp(t, tz).date().isoformat()] = (round(o, 4), round(c, 4), round(a, 6))
     m = res["meta"]
     d = sorted(rows)
+    today = dt.datetime.now(tz).date()
+    # 장이 끝나지 않은 날의 봉은 종가가 아니다. 예측 기준가로 쓰지 않고 지연 시세로만 보인다
+    partial = bool(d) and d[-1] == today.isoformat() and now_kst() < session_kst(market, today)[1] + dt.timedelta(minutes=10)
+    if partial:
+        d = d[:-1]
     return {
+        "partial": partial,
         "d": d, "o": [rows[k][0] for k in d], "c": [rows[k][1] for k in d], "a": [rows[k][2] for k in d],
         "quote": {"price": m.get("regularMarketPrice"),  # 전일 대비는 일봉 끝 두 개로 계산한다
                   "time": dt.datetime.fromtimestamp(m["regularMarketTime"], KST).isoformat(timespec="minutes"),

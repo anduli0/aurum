@@ -113,7 +113,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 .floor-head .fid { font: 400 44px/1 var(--num); color: var(--gold2); letter-spacing: .02em; }
 .floor-head .fname { font: 500 20px var(--serif); } .floor-head .fdesc { color: var(--dim); font-size: 13.5px; }
 .floor-head .nav { margin-left: auto; display: flex; gap: 6px; }
-.office-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; }
+.office-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.office-wrap .info-panel { columns: 3 300px; column-gap: 30px; } .office-wrap .info-panel > * { break-inside: avoid; }
 .office-stage { border: 1px solid var(--line); border-radius: var(--r); overflow: auto; background: #1a1714; position: relative; cursor: default; touch-action: pan-x pan-y; }
 .office-stage canvas { display: block; }
 .office-stage .replay-badge { position: absolute; left: 6px; bottom: 6px; pointer-events: none; display: flex; gap: 6px; }
@@ -286,7 +287,23 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 .beacon { animation: blink 1.2s steps(2) infinite; }
 .flag { animation: flag 2.4s ease-in-out infinite; transform-origin: left center; transform-box: fill-box; }
 @keyframes flag { 50% { transform: scaleX(.82) skewY(4deg); } }
-.walker { animation: walk 30s linear infinite; }
+
 @keyframes walk { from { transform: translateX(-40px); } to { transform: translateX(920px); } }
 .t tr.on td { background: rgba(201,162,75,.06); }
-@media (prefers-reduced-motion: reduce) { .ppl, .led, .twinkle, .clouds g, .beacon, .flag, .walker { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ppl, .led, .twinkle, .clouds g, .beacon, .flag { animation: none; } }
+
+/* 거리, 직원 찾기, 이력 */
+#street { position: absolute; left: 0; top: 0; pointer-events: none; }
+.scene-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 10px 2px 0; } .scene-bar .num { font-size: 18px; color: var(--gold2); min-width: 52px; }
+.find { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--dim); border: 1px solid var(--line2); border-radius: 20px; padding: 5px 12px; white-space: nowrap; } .find:hover { color: var(--gold2); border-color: var(--gold-d); }
+.find svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.search-in { width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--gold-d); border-radius: var(--r); padding: 11px 14px; font: 16px var(--serif); }
+.sr-row { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 9px 4px; border-bottom: 1px solid var(--line); line-height: 1.5; } .sr-row:hover { background: var(--panel2); }
+mark { background: rgba(201,162,75,.22); color: var(--gold2); padding: 0 4px; border-radius: 2px; }
+.prof-bio { margin: 0 0 12px; } .pride { margin: 0 0 18px; padding: 10px 16px; border-left: 2px solid var(--gold); background: rgba(201,162,75,.07); color: var(--gold2); }
+.ph { font: 500 13px var(--serif); color: var(--gold); margin: 18px 0 8px; } .cv { list-style: none; margin: 0; padding: 0; } .cv li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); line-height: 1.5; } .cv .num { color: var(--dim); font-size: 13px; }
+.tend { display: grid; grid-template-columns: 84px 1fr 32px; gap: 12px; align-items: center; font-size: 13.5px; padding: 5px 0; }
+.credo { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; padding: 0; margin: 14px 0; list-style: none; } .credo li { border: 1px solid var(--gold-d); border-radius: var(--r); padding: 16px 18px; font-size: 16px; line-height: 1.6; color: var(--gold2); }
+.hrn { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.nl { list-style: none; margin: 8px 0 0; padding: 0; } .nl li { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; } .nl a:hover { color: var(--gold2); }
+.prose table.t { margin: 6px 0 16px; font-size: 13.5px; } .prose table.t td { white-space: nowrap; }

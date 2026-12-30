@@ -7,11 +7,13 @@ import json
 import math
 from statistics import NormalDist
 
-from common import (COMPANY, DATA, HORIZONS, NY, PARIS, add_trading_days, now_kst, read_json,
+from common import (API, COMPANY, DATA, HORIZONS, NY, PARIS, add_trading_days, now_kst, read_json,
                     target_date, todays_session, trading_days_between, write_json)
 import market
 
-Z80 = NormalDist().inv_cdf(0.9)      # 80% 구간의 반폭
+BAND = 50                             # 발행 구간: 가운데 50% (2026-12-30 오너 지시로 80%에서 좁힘)
+ZB = NormalDist().inv_cdf(0.75)       # 50% 구간의 반폭
+EMP_FROM = 126                        # 이 지평부터 상승 확률에 과거 상승 빈도를 섞는다
 DRIFT = 0.06 / 252                    # 일 단위 기대 로그수익 (주식 장기 사전값)
 LAMBDA = 0.94                         # EWMA 감쇠
 LONG_N = 1260                         # 장기 변동성 창 (약 5년)
@@ -34,6 +36,7 @@ class Series:
         for i in range(1, n):
             v = LAMBDA * v + (1 - LAMBDA) * r[i] * r[i]
             self.ewma[i] = v
+        self._up = {}
         self.sr, self.sr2, self.sg2 = [0.0], [0.0], [0.0]
         for i in range(n):
             self.sr.append(self.sr[-1] + r[i])
@@ -47,6 +50,16 @@ class Series:
             return None
         m = (self.sr[i + 1] - self.sr[lo]) / k
         return math.sqrt(max(0.0, (self.sr2[i + 1] - self.sr2[lo]) / k - m * m) * k / (k - 1))
+
+    def up_freq(self, i, h):
+        """i일까지 끝난 h거래일 창 가운데 오른 비율과 창의 수. 미래 자료는 쓰지 않는다."""
+        if h not in self._up:
+            u = [0]
+            for t in range(len(self.c) - h):
+                u.append(u[-1] + (self.c[t + h] > self.c[t]))
+            self._up[h] = u
+        k = min(i - h + 1, len(self._up[h]) - 1)
+        return (self._up[h][k] / k, k) if k >= 250 else (None, 0)
 
     def gap_sd(self, i):
         lo = max(1, i + 1 - 250)
@@ -79,12 +92,48 @@ def baseline_at(s, i, hz, h):
     if early:
         lvl = max(0, lvl - 1)
     p = NormalDist().cdf(mean / sig) if sig > 0 else 0.5
+    if hz != "open" and h >= EMP_FROM:  # 중장기: 이 종목이 과거 같은 기간에 실제로 오른 빈도를 섞는다
+        pe, k = s.up_freq(i, h)
+        if pe is not None:
+            w_e = (k / h) / (k / h + 10)
+            p = (1 - w_e) * p + w_e * pe
     return {
         "base": round(base, 2), "median": round(base * math.exp(mean), 2),
-        "lo": round(base * math.exp(mean - Z80 * sig), 2), "hi": round(base * math.exp(mean + Z80 * sig), 2),
+        "lo": round(base * math.exp(mean - ZB * sig), 2), "hi": round(base * math.exp(mean + ZB * sig), 2), "band": BAND,
         "p_up": int(min(99, max(1, round(p * 100)))), "conf": CONF[lvl], "sigma": round(sig, 5),
         "early": early,
     }
+
+
+def _pooled():
+    """직전 실행의 전 종목 소급 성적 (지평별)."""
+    t = read_json(API / "track" / "summary.json", {})
+    return {r["hz"]: r for r in t.get("backtest", {}).get("by_hz", [])}
+
+
+def confidence(s, i, hz, h, early):
+    """신뢰도: 같은 산식이 최근 500거래일 동안 방향을 맞힌 비율. 한 종목은 겹치지 않는 표본이 적으므로 전 종목 성적과 섞는다."""
+    hh = min(h, 252) if hz != "open" else 0   # 1년 넘는 지평은 채점된 표본이 없어 12개월 성적을 빌리고 한 단계 낮춘다
+    hit = n = 0
+    step = max(1, hh)
+    for j in range(max(300, i - 500), i - step + 1):
+        f = baseline_at(s, j, hz, hh)
+        if f is None:
+            continue
+        actual = s.o[j + 1] if hz == "open" else s.c[j + step]
+        hit += (f["p_up"] >= 50) == (actual > f["base"])
+        n += 1
+    if n < 60:
+        return "낮음", None
+    own, k = hit / n, n / step
+    allr = _pooled().get(hz if h <= 252 else "12m", {})
+    rate = (own * k + allr.get("hit", 50) / 100 * 10) / (k + 10)
+    lvl = 2 if rate >= 0.65 else 1 if rate >= 0.55 else 0
+    if not allr.get("enough"):  # 전 종목을 합쳐도 유효 표본이 30 미만이면 '높음'을 주지 않는다
+        lvl = min(1, lvl)
+    if h > 252 or early:
+        lvl = max(0, lvl - 1)
+    return CONF[lvl], round(rate * 100, 1)
 
 
 def facts(s, i, early):
@@ -95,7 +144,7 @@ def facts(s, i, early):
     lg = (s.window_sd(i, LONG_N) or 0) * math.sqrt(252)
     hi52, lo52 = max(c[max(0, i - 251):i + 1]), min(c[max(0, i - 251):i + 1])
     out = [
-        f"최근 20거래일 종가 수익률 {r20 * 100:+.1f}% [1]. 기준 예측은 이 추세를 연장하지 않고 장기 기대수익(연 6%)만 반영한다.",
+        f"최근 20거래일 종가 수익률 {r20 * 100:+.1f}% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
         f"연환산 변동성은 최근(EWMA) {ew * 100:.0f}%, 장기 {lg * 100:.0f}%다 [1]. 즉, 짧은 지평의 구간은 최근 값, 긴 지평은 장기 값에 가깝게 잡힌다.",
     ]
     if early:
@@ -145,6 +194,9 @@ def forecast_stock(stock, now=None):
                 notes[hz] = "휴장"
                 continue
             open_kst = sess[0]
+            if now >= open_kst:
+                notes[hz] = "이미 개장한 장"
+                continue
             tdate = open_kst.astimezone(NY if mk == "US" else PARIS).date()
             if s.d[i] >= tdate.isoformat():
                 notes[hz] = "이미 개장한 장"
@@ -157,24 +209,27 @@ def forecast_stock(stock, now=None):
                 stage = "잠정"
             h = 1 if hz == "close" else 0
             if add_trading_days(mk, as_of, 1) != tdate:
-                notes[hz] = "직전 거래일 자료 없음, 산출 불가"
+                notes[hz] = "직전 장 종가 대기 (마감 뒤 산출)"
                 continue
         else:
             stage = "정기"
             tdate = target_date(mk, as_of, hz)
             h = days or trading_days_between(mk, as_of, tdate)
-        key = f"{stock['ticker']}|{hz}|{as_of}|{stage}"
+        key = f"{stock['ticker']}|{hz}|{as_of}|{stage}|b{BAND}"
         if key in keys:
             continue
         f = baseline_at(s, i, hz, h)
         if f is None:
             notes[hz] = "산출 불가"
             continue
+        f["conf"], f["conf_hit"] = confidence(s, i, hz, h, f["early"])
         prev = last.get(hz)
         reason = "첫 예측"
         if prev:
             chg = f["median"] / prev["median"] - 1
-            if hz not in ("open", "close", "1w") and abs(chg) < STABLE and prev["stage"] == stage:
+            if prev.get("band", 80) != BAND:
+                reason = f"구간 기준을 {prev.get('band', 80)}%에서 {BAND}%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+            elif hz not in ("open", "close", "1w") and abs(chg) < STABLE and prev["stage"] == stage:
                 f.update({k: prev[k] for k in ("median", "lo", "hi", "p_up")})
                 reason = f"변경 폭 {chg * 100:+.2f}%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
             else:
@@ -195,9 +250,12 @@ def score_row(f, actual):
     rw = abs(f["base"] - actual) / actual
     up = actual > f["base"]
     q = lambda tau, pred: max(tau * (actual - pred), (tau - 1) * (actual - pred)) / actual
+    band = f.get("band", 80)
+    t_lo = (100 - band) / 200
     return {
+        "band": band,
         "err": err, "rw": rw, "hit": (f["p_up"] >= 50) == up, "in": f["lo"] <= actual <= f["hi"],
-        "pin": (q(0.1, f["lo"]) + q(0.5, f["median"]) + q(0.9, f["hi"])) / 3, "up": up, "p": f["p_up"],
+        "pin": (q(t_lo, f["lo"]) + q(0.5, f["median"]) + q(1 - t_lo, f["hi"])) / 3, "up": up, "p": f["p_up"],
     }
 
 
@@ -242,12 +300,13 @@ def aggregate(rows):
     hmap = dict(BT_HZ)
     n_eff = sum(1 / max(1, hmap.get(r["hz"], 1)) for r in rows)  # 기간이 겹치는 표본을 감안
     mae = sum(r["err"] for r in rows) / n
+    cov = [r for r in rows if r.get("band", 80) == BAND]  # 구간 포함률은 지금 기준(50%)으로 낸 예측만 센다
     rw = sum(r["rw"] for r in rows) / n
     return {
         "n": n, "n_eff": round(n_eff, 1), "mae": round(mae * 100, 2), "rw_mae": round(rw * 100, 2),
         "skill": round(1 - mae / rw, 3) if rw > 0 else None,
         "hit": round(sum(r["hit"] for r in rows) / n * 100, 1),
-        "cover": round(sum(r["in"] for r in rows) / n * 100, 1),
+        "cover": round(sum(r["in"] for r in cov) / len(cov) * 100, 1) if cov else None,
         "pin": round(sum(r["pin"] for r in rows) / n * 100, 3),
         "enough": n_eff >= 30,
     }

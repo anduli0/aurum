@@ -1,15 +1,16 @@
 import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
-import { drawChar, drawEmote, portrait } from './chars.js';
+import { drawChar, drawEmote } from './chars.js';
+import { decorate, cafe } from './decor.js';
 
 const ORDER = ['PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A2', 'A1'];
-const CORR_MID = 300;
+let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 
 // ---------- 정적 배경 ----------
 const FLOOR_FILL = {
   team: ['#b78d5f', '#a87f53'], office: ['#7a5236', '#6e4a30'], meeting: ['#36424f', '#323d49'], board: ['#2b2f36', '#272b31'],
   pantry: ['#e7e0d2', '#cfc6b5'], lounge: ['#6e4f44', '#654840'], server: ['#23272d', '#1f2328'], library: ['#9b7550', '#8f6b48'],
-  reception: ['#e9e3d8', '#dcd4c6'], video: ['#24282f', '#20242a'],
+  reception: ['#e9e3d8', '#dcd4c6'], video: ['#24282f', '#20242a'], wc: ['#dfe7ea', '#cddadf'],
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
@@ -36,6 +37,11 @@ function paintBackground(fl, hour, books) {
   c.fillStyle = '#8e6f33'; c.fillRect(38, cy - 8, 2, ch + 16);
   c.fillStyle = '#17140f'; rr(c, 20, cy - 24, 40, 12, 2); c.fill();
   c.fillStyle = '#ffb35c'; c.font = '500 9px Jost'; c.textAlign = 'center'; c.fillText(fl.id, 40, cy - 15);
+  if (fl.id === '1F') { // 정문과 사훈
+    c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16); c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 44, cy + 24, 2, 18); c.fillRect(fl.w - 37, cy + 24, 2, 18);
+    c.font = '500 11px Jost'; c.textAlign = 'center'; c.fillStyle = '#e2c27a'; c.fillText('A U R U M', fl.w - 39, cy - 28); c.font = '700 7.5px "Noto Serif KR"'; c.fillText('시험을 거친 금만', fl.w - 39, cy - 16);
+  }
   for (const r of fl.rooms) paintRoom(c, r, fl, books);
   return cv;
 }
@@ -48,12 +54,13 @@ function plank(c, x, y, w, hh, [a, b], vertical) {
 
 function paintRoom(c, r, fl, books) {
   const [x, y, w, hh] = r.rect, pal = FLOOR_FILL[r.type] || FLOOR_FILL.team;
-  if (r.type === 'pantry' || r.type === 'reception') {
+  if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc') {
     for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < hh; j++) { c.fillStyle = (i + j) % 2 ? pal[0] : pal[1]; c.fillRect(x + i * 20, y + j * 20, Math.min(20, w - i * 20), Math.min(20, hh - j * 20)); }
   } else if (r.type === 'meeting' || r.type === 'lounge') {
     c.fillStyle = pal[0]; c.fillRect(x, y, w, hh);
     c.fillStyle = pal[1]; for (let i = 0; i < w; i += 12) for (let j = 0; j < hh; j += 12) if ((i + j) % 24 === 0) c.fillRect(x + i + 5, y + j + 5, 2, 2);
   } else plank(c, x, y, w, hh, pal);
+  decorate(c, r);
   // 벽
   c.strokeStyle = '#efe8da'; c.lineWidth = 6; c.strokeRect(x, y, w, hh);
   c.strokeStyle = '#b9ad97'; c.lineWidth = 1; c.strokeRect(x - 3, y - 3, w + 6, hh + 6);
@@ -72,7 +79,7 @@ function paintRoom(c, r, fl, books) {
   const plant = (px, py) => { c.fillStyle = '#8a5a3a'; rr(c, px - 6, py - 4, 12, 10, 2); c.fill(); c.fillStyle = '#3e6b4a'; c.beginPath(); c.arc(px, py - 10, 9, 0, 7); c.fill(); c.fillStyle = '#5d8f63'; c.beginPath(); c.arc(px - 3, py - 13, 4.5, 0, 7); c.fill(); };
   switch (r.type) {
     case 'office': {
-      c.fillStyle = '#244a3c'; rr(c, cx - 70, cyy - 40, 140, 96, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(cx - 64, cyy - 34, 128, 84);
+      c.fillStyle = '#244a3c'; rr(c, cx - 80, cyy - 36, 160, Math.min(128, hh / 2 + 26), 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(cx - 74, cyy - 30, 148, Math.min(116, hh / 2 + 14));
       c.fillStyle = '#4b3424'; c.fillRect(x + 12, y + 8, w - 24, 14); // 책장
       for (let i = x + 16; i < x + w - 16; i += 6) { c.fillStyle = ['#7a2a2f', '#244a3c', '#c9a24b', '#2c3a55', '#d8cdb5'][hash(r.id + i) % 5]; c.fillRect(i, y + 10, 4, 10); }
       plant(x + 18, y + hh - 14); plant(x + w - 18, y + hh - 14);
@@ -92,7 +99,7 @@ function paintRoom(c, r, fl, books) {
       c.fillStyle = '#5a4636'; c.fillRect(x + 10, y + 10, w - 20, 22); c.fillStyle = '#efe8da'; c.fillRect(x + 10, y + 10, w - 20, 4);
       c.fillStyle = '#2b2b2b'; rr(c, x + 24, y + 2, 20, 24, 3); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(x + 30, y + 16, 8, 2); // 커피 머신
       c.fillStyle = '#d6d6d6'; rr(c, x + w - 40, y + 2, 24, 30, 2); c.fill();
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cyy + 30, 16, 0, 7); c.fill(); c.strokeStyle = '#c9a24b'; c.stroke();
+      cafe(c, r.rect);
       plant(x + 18, y + hh - 12);
       break;
     }
@@ -127,13 +134,18 @@ function paintRoom(c, r, fl, books) {
       plant(x + 18, y + 30); plant(x + w - 18, y + 30);
       break;
     }
+    case 'wc': { // 칸막이 두 줄과 세면대. 사람은 문이 닫히면 보이지 않는다
+      for (const [px, py] of r.spots.stand) { c.fillStyle = '#9fb3bb'; rr(c, px - 19, py - 56, 38, 58, 2); c.fill(); c.fillStyle = '#6f8791'; rr(c, px - 15, py - 52, 30, 52, 2); c.fill(); c.fillStyle = '#e9b85a'; c.beginPath(); c.arc(px + 11, py - 24, 1.8, 0, 7); c.fill(); }
+      c.fillStyle = '#fff'; rr(c, x + w - 34, y + hh - 34, 26, 14, 6); c.fill(); c.strokeStyle = '#9fb3bb'; c.stroke();
+      break;
+    }
     case 'video': {
       c.fillStyle = '#0e1014'; c.fillRect(x + 14, y + 8, w - 28, 18);
       break;
     }
     case 'team': {
       if (r.id === 'labs') { c.fillStyle = 'rgba(0,0,0,.08)'; for (let i = 1; i < 9; i++) c.fillRect(x + i * w / 9, y + 30, 2, hh - 60); }
-      plant(x + 16, y + 28); plant(x + w - 16, y + hh - 14);
+      plant(x + w - 16, y + hh - 14);
       break;
     }
   }
@@ -143,7 +155,7 @@ function paintRoom(c, r, fl, books) {
   if (r.spots?.chairs) for (const [chx, chy] of r.spots.chairs) { c.fillStyle = '#20262d'; c.beginPath(); c.arc(chx, chy - 4, 7, 0, 7); c.fill(); }
 }
 
-function drawDesk(c, s, on, t, big) {
+function drawDesk(c, s, on, t, big, why) {
   const w = big ? 76 : 40, x = s.x - w / 2, y = s.y - 8;
   c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x + 2, y + 18, w, 4);
   c.fillStyle = big ? '#3e2a1c' : '#6b4a32'; rr(c, x, y, w, 14, 2); c.fill();
@@ -156,28 +168,39 @@ function drawDesk(c, s, on, t, big) {
   if (on) { c.fillStyle = '#9fd0ff'; c.fillRect(mx + 1, my + 9, 12, 1); }
   if (big) { c.fillStyle = '#efe8da'; c.fillRect(s.x - 28, y + 2, 14, 9); c.fillStyle = '#c9a24b'; c.fillRect(s.x - 6, y + 4, 12, 3); }
   else { c.fillStyle = '#e9e2d3'; c.fillRect(s.x - 14, y + 3, 9, 6); }
+  if (why) { // 자리 비움 팻말: 어디 갔는지 적는다
+    c.font = '700 7.5px "Noto Serif KR"'; const tw = c.measureText(why).width + 9;
+    c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, s.x - tw / 2 + 1, y - 11, tw, 12, 2); c.fill();
+    c.fillStyle = why === '퇴근' || why === '출근 전' || why.startsWith('야간') ? '#cfc4ae' : '#fff6dc'; rr(c, s.x - tw / 2, y - 12.5, tw, 12, 2); c.fill();
+    c.strokeStyle = '#8a7440'; c.lineWidth = 0.7; c.stroke(); c.fillStyle = '#4a3420'; c.textAlign = 'center'; c.fillText(why, s.x, y - 3.8);
+  }
   if (s.pod) { // 종목 명패
     c.fillStyle = '#17140f'; rr(c, s.x - 16, y + 13, 32, 8, 1); c.fill();
     c.fillStyle = '#e2c27a'; c.font = '600 6.5px Jost'; c.textAlign = 'center'; c.fillText(s.pod, s.x, y + 19.2);
   }
 }
 
-function bubble(c, x, y, text, demo) {
-  c.font = '500 9.5px "Noto Serif KR"';
-  const words = [...text], lines = []; let cur = '';
-  for (const ch of words) { if (c.measureText(cur + ch).width > 128) { lines.push(cur); cur = ch; } else cur += ch; }
+function bubble(c, x, y, text, tone, fw, taken) {
+  c.font = '500 10.5px "Noto Serif KR"';
+  const lines = []; let cur = '';
+  for (const wd of text.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > 150) { lines.push(cur); cur = wd; } else cur = nx; }
   lines.push(cur);
-  const w = Math.max(...lines.map(l => c.measureText(l).width)) + 14, hh = lines.length * 12 + 8;
-  const bx = Math.max(4, Math.min(1116 - w, x - w / 2)), by = y - hh - 8;
-  c.fillStyle = demo ? '#f4f0ff' : '#fffdf8'; c.strokeStyle = demo ? '#8f7fc4' : '#c9a24b'; c.lineWidth = 0.8;
-  rr(c, bx, by, w, hh, 6); c.fill(); c.stroke();
-  c.beginPath(); c.moveTo(x - 4, by + hh); c.lineTo(x, by + hh + 6); c.lineTo(x + 4, by + hh); c.fill();
-  c.fillStyle = '#2a201a'; c.textAlign = 'left';
-  lines.forEach((l, i) => c.fillText(l, bx + 7, by + 13 + i * 12));
+  const w = Math.max(...lines.map(l => c.measureText(l).width)) + 16, hh = lines.length * 14 + 9;
+  const bx = Math.max(4, Math.min(fw - 4 - w, x - w / 2)); let by = y - hh - 8;
+  const hit = () => taken.some(([a, b, p, q]) => bx < a + p + 3 && bx + w + 3 > a && by < b + q + 2 && by + hh + 2 > b);
+  for (let k = 0; k < 4 && hit(); k++) by -= 18;
+  if (hit()) return; by = Math.max(3, by); taken.push([bx, by, w, hh]);
+  const [bg, line] = { stern: ['#fff0ec', '#c9524a'], sad: ['#eef4fb', '#7f9fc4'], cheer: ['#fff3cf', '#c9a24b'] }[tone] || ['#fffdf8', '#b59a62'];
+  c.fillStyle = 'rgba(20,12,6,.18)'; rr(c, bx + 1.5, by + 2, w, hh, 8); c.fill();
+  c.fillStyle = bg; c.strokeStyle = line; c.lineWidth = 1.1; rr(c, bx, by, w, hh, 8); c.fill(); c.stroke();
+  const tx = Math.max(bx + 9, Math.min(bx + w - 9, x));
+  c.beginPath(); c.moveTo(tx - 4.5, by + hh - 0.7); c.lineTo(x, Math.min(y, by + hh + 9)); c.lineTo(tx + 4.5, by + hh - 0.7); c.fill(); c.stroke();
+  c.fillStyle = bg; c.fillRect(tx - 4, by + hh - 1.6, 8, 1.8);
+  c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));
 }
 
 function label(c, x, y, s, full) {
-  const t = s.title.replace(' 애널리스트', '').replace(' 담당', '');
+  const t = s.title.replace('리서치 어시스턴트', 'RA').replace(' 애널리스트', '').replace(' 담당', '');
   c.font = '600 8.5px "Noto Serif KR"';
   const w = Math.max(c.measureText(t).width, full ? c.measureText(s.name).width * 0.9 : 0) + 10, hh = full ? 22 : 13;
   c.fillStyle = 'rgba(15,14,12,.78)'; rr(c, x - w / 2, y - hh, w, hh, 3); c.fill();
@@ -205,6 +228,7 @@ export async function viewFloor(main, fid, q) {
   catch (e) { return loadErr(main, e.message); }
   const fl = floors.floors.find(f => f.id === fid);
   if (!fl) { main.innerHTML = `<div class="err">없는 층입니다: ${esc(fid)}</div>`; return; }
+  CORR_MID = fl.corridor[0] + fl.corridor[1] / 2;
   const W = world(roster, floors), S = await staff();
   let summary = null; try { summary = await api('summary.json'); } catch { }
   const idx = ORDER.indexOf(fid);
@@ -225,6 +249,7 @@ export async function viewFloor(main, fid, q) {
           <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
           <div class="chips" id="spd">${[1, 10, 60].map(s => `<button data-s="${s}" class="${s === 10 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="300" max="1439" step="1" id="rng" aria-label="시각 선택">
+          <div class="chips" id="scene">${[['출근', 351], ['아침 구호', 374.6], ['보고', 392], ['커피', 640], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]].map(([l, m]) => `<button data-t="${m}">${l}</button>`).join('')}</div>
           <select id="jump" aria-label="이벤트로 건너뛰기"></select>
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="demo" checked> 시연 시나리오</label>
@@ -239,7 +264,7 @@ export async function viewFloor(main, fid, q) {
   const books = 0;
 
   const fit = () => {
-    const w = stage.clientWidth; scale = Math.max(0.74, Math.min(1.15, w / fl.w));
+    const w = stage.clientWidth; scale = Math.max(0.8, Math.min(1.35, w / fl.w));
     const dpr = window.devicePixelRatio || 1;
     cv.width = fl.w * scale * dpr; cv.height = fl.h * scale * dpr;
     cv.style.width = fl.w * scale + 'px'; cv.style.height = fl.h * scale + 'px';
@@ -268,6 +293,7 @@ export async function viewFloor(main, fid, q) {
   const rng = main.querySelector('#rng');
   rng.oninput = () => { setMode('scrub'); st.T = +rng.value; lastT = null; };
   main.querySelector('#jump').onchange = e => { if (e.target.value) { setMode('scrub'); st.T = +e.target.value - 1; lastT = null; st.mode = 'replay'; st.speed = 10; } };
+  main.querySelectorAll('#scene button').forEach(b => b.onclick = () => { setMode('replay'); st.T = +b.dataset.t; lastT = null; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); st.speed = 10; });
   main.querySelector('#day').onchange = async e => { st.day = e.target.value; await loadDay(); if (st.day !== today) setMode('replay'); };
   main.querySelector('#demo').onchange = async e => { st.demo = e.target.checked; await loadDay(); };
   main.querySelector('#lab').onchange = e => st.labels = e.target.checked;
@@ -275,6 +301,7 @@ export async function viewFloor(main, fid, q) {
   // 이 층에 나타날 수 있는 직원
   const candidates = [...W.staff.keys()];
 
+  const a0 = (id, T) => W.seatOf(id).floor === '1F' && TL.pres.get(id).some(([a]) => T - a < 3 && T >= a); // 1층 직원은 정문으로 들어온다
   function update(T, dt) {
     const jump = lastT == null || Math.abs(T - lastT) > 8;
     const sp = 70 * Math.min(8, Math.max(1, st.speed / 4));
@@ -283,25 +310,27 @@ export async function viewFloor(main, fid, q) {
       const S0 = stateAt(W, TL, id, T); if (!S0) continue;
       const here = !S0.away && S0.floor === fid && !S0.screen;
       const homeHere = home.floor === fid;
-      if (!here && !homeHere) { actors.delete(id); continue; }
       let a = actors.get(id);
+      if (!here && !homeHere && (!a || jump || (a.leave && !a.path.length))) { actors.delete(id); continue; }
       const elev = [40 + (hash(id) % 20) - 10, CORR_MID + (hash(id + 'e') % 16) - 8];
       if (!a) {
         if (!here) continue;
-        a = { id, x: elev[0], y: elev[1], path: [], vis: true, phase: hash(id) % 100 / 10, key: '' };
+        const src = S0.from || (fid === '1F' && a0(id, T) ? W.gate : elev);
+        a = { id, x: src[0], y: src[1] + (hash(id) % 22) - 11, path: [], vis: true, phase: hash(id) % 100 / 10, key: '' };
         if (jump) { a.x = S0.x; a.y = S0.y; }
         actors.set(id, a);
       }
-      const tgt = here ? [S0.x, S0.y] : elev;
+      const tgt = here ? [S0.x, S0.y + (S0.commute ? hash(id) % 22 - 11 : 0)] : fid === '1F' && homeHere && S0.why === '퇴근' ? W.gate : elev;
+      a.leave = !here;
       const key = tgt.map(Math.round).join(',');
-      if (jump) { a.x = tgt[0]; a.y = tgt[1]; a.path = []; a.vis = here; a.key = key; }
+      if (jump) { a.x = tgt[0]; a.y = tgt[1]; a.path = []; a.vis = here; a.key = key; if (S0.commute) { a.x = S0.from[0] + (tgt[0] - S0.from[0]) * S0.f; a.path = [tgt]; } }
       else if (key !== a.key) { a.key = key; a.path = route(fl, [a.x, a.y], tgt); if (here) a.vis = true; }
       a.moving = false;
       if (a.path.length) {
         const p = a.path[0], dx = p[0] - a.x, dy = p[1] - a.y, d = Math.hypot(dx, dy), step = sp * dt;
         if (d <= step) { a.x = p[0]; a.y = p[1]; a.path.shift(); }
         else { a.x += dx / d * step; a.y += dy / d * step; a.moving = true; a.dir = Math.abs(dx) > Math.abs(dy) ? 'side' : dy < 0 ? 'back' : 'front'; a.flip = dx < 0; }
-        a.phase += dt * 6;
+        a.phase += dt * 5.5;
       }
       if (!here && !a.path.length) a.vis = false;
       a.state = S0; a.here = here;
@@ -366,10 +395,12 @@ export async function viewFloor(main, fid, q) {
     const draws = [];
     for (const r of fl.rooms) for (const s of r.seats) if (!s.screen) {
       const a = actors.get(s.id), on = a?.vis && a.state?.type && !a.moving && Math.hypot(a.x - s.x, a.y - s.y) < 2;
-      draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big) });
+      const atSeat = a?.vis && Math.hypot(a.x - s.x, a.y - s.y) < 12, st0 = stateAt(W, TL, s.id, T);
+      const why = atSeat || !st0 ? null : st0.why || '자리 비움';
+      draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big, why) });
     }
     for (const a of actors.values()) {
-      if (!a.vis) continue;
+      if (!a.vis || (a.state?.inside && !a.path.length)) continue;
       const s = W.staff.get(a.id), S0 = a.state || {};
       const seated = !a.moving && S0.sit && Math.hypot(a.x - S0.x, a.y - S0.y) < 2;
       draws.push({
@@ -377,34 +408,45 @@ export async function viewFloor(main, fid, q) {
           c.save(); c.translate(a.x, a.y);
           if (st.hl === a.id) { c.strokeStyle = `rgba(226,194,122,${0.6 + Math.sin(t * 5) * 0.4})`; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 16, 5, 0, 0, 7); c.stroke(); }
           const dir = a.moving ? a.dir : seated && S0.face === 'back' ? 'back' : S0.face === 'back' ? 'back' : S0.face === 'left' || S0.face === 'right' ? 'side' : 'front';
-          drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, sit: seated && !S0.chair ? true : seated, type: seated && S0.type, hold: !a.moving && S0.hold && !seated ? true : (!a.moving && S0.hold), mood: S0.mood || (S0.filler ? 'smile' : null) });
-          if (S0.fx && !a.moving) drawEmote(c, S0.fx.fx, t);
-          else if (!a.moving && S0.iv && S0.iv.role === 'listen' && S0.iv.ev.type === 'consult') drawEmote(c, 'dots', t);
-          else if (S0.filler === 'coffee' && !a.moving) { c.fillStyle = '#fff'; rr(c, 8, -18, 5, 6, 1); c.fill(); c.fillStyle = '#7a4a2a'; c.fillRect(8.5, -17.5, 4, 1.5); }
+          const still = !a.moving;
+          drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, t: t + (hash(a.id) % 50) / 7, sit: seated,
+            type: seated && S0.type, hold: still ? S0.hold : S0.iv?.role === 'office' || S0.iv?.role === 'queue', cup: still && S0.cup, cheer: still && S0.cheer, talk: still && S0.talk, point: still && S0.point && !S0.say,
+            mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : S0.mood || (S0.filler || S0.cheer ? 'smile' : null) });
+          if (still && S0.fx) drawEmote(c, S0.fx.fx, t);
+          else if (still && S0.iv?.role === 'listen' && S0.iv.ev.type === 'consult' && !S0.say) drawEmote(c, 'dots', t);
+          else if (still && S0.filler === 'stretch') drawEmote(c, 'note', t);
           c.restore();
         }
       });
     }
     draws.sort((p, q) => p.y - q.y).forEach(d => d.f());
-    // 이름표와 말풍선은 맨 위에
-    const win = Math.max(1.6, st.speed * 5 / 60);
-    for (const a of actors.values()) {
-      if (!a.vis) continue;
-      const s = W.staff.get(a.id), S0 = a.state || {};
-      const lift = S0.sit && !a.moving ? 6 : 0;
-      const active = S0.iv && S0.iv.bubble !== false;
-      const head = ['회장', '부회장', 'C-Level', '과장', '연구소장', '감사본부장'].includes(s.rank);
-      const hov = st.hover === a.id || st.hl === a.id;
-      const hasFx = S0.fx || (S0.iv && S0.iv.role === 'listen' && S0.iv.ev.type === 'consult');
-      const meeting = S0.iv && S0.iv.role === 'meet';
-      if (st.labels || hov || (head && !meeting) || active) label(c, a.x, a.y - 50 + lift - (hasFx ? 18 : 0), s, hov);
-      if (active && !a.moving && T - S0.iv.s < win && S0.iv.ev.text) bubble(c, a.x, a.y - 66 + lift - (hasFx ? 18 : 0), S0.iv.ev.text, S0.iv.demo);
+    // 화장실 사용 중 표시
+    for (const r of fl.rooms) if (r.type === 'wc') for (const [px, py] of r.spots.stand) {
+      const use = [...actors.values()].some(a => a.state?.inside && !a.path.length && Math.abs(a.x - px) < 4 && Math.abs(a.y - py) < 4);
+      c.fillStyle = use ? '#d05555' : '#5fd39a'; c.beginPath(); c.arc(px, py - 45, 2.6, 0, 7); c.fill();
     }
+    // 이름표와 말풍선은 맨 위에. 업무 대화가 잡담보다 먼저 자리를 잡는다
+    const win = Math.max(1.6, st.speed * 5 / 60), taken = [], talks = [];
+    for (const a of actors.values()) {
+      if (!a.vis || (a.state?.inside && !a.path.length)) continue;
+      const s = W.staff.get(a.id), S0 = a.state || {}, k = s.look.h || 1;
+      const lift = S0.sit && !a.moving ? 5 : 0, active = S0.iv && S0.iv.bubble !== false;
+      const head = ['회장', '부회장', 'C-Level', '과장', '연구소장', '감사본부장'].includes(s.rank);
+      const hov = st.hover === a.id || st.hl === a.id, busy = S0.iv && ['meet', 'cheer'].includes(S0.iv.role);
+      const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && S0.iv.role !== 'work');
+      if (named) label(c, a.x, topY - 2, s, hov);
+      if (S0.tag && !a.moving) { c.font = '700 8.5px "Noto Serif KR"'; c.fillStyle = '#c9524a'; rr(c, a.x - 20, topY - 15, 40, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, topY - 5.4); }
+      if (a.moving) continue;
+      const y = topY - (named ? (hov ? 24 : 15) : 0) - (S0.tag ? 15 : 0);
+      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood]);
+      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood]);
+    }
+    talks.sort((p, q) => p[0] - q[0]).forEach(([, x, y, tx, tone]) => bubble(c, x, y, tx, tone, fl.w, taken));
     // 밤
     const present = [...actors.values()].filter(a => a.vis).length;
     if (hour < 6 || hour >= 20) {
-      c.fillStyle = 'rgba(8,10,22,.38)'; c.fillRect(0, 0, fl.w, fl.h);
-      for (const a of actors.values()) if (a.vis) { const g = c.createRadialGradient(a.x, a.y - 20, 2, a.x, a.y - 20, 50); g.addColorStop(0, 'rgba(255,214,140,.28)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(a.x - 50, a.y - 70, 100, 100); }
+      c.fillStyle = 'rgba(8,10,22,.26)'; c.fillRect(0, 0, fl.w, fl.h);
+      for (const a of actors.values()) if (a.vis && !a.path.length) { const g = c.createRadialGradient(a.x, a.y - 20, 2, a.x, a.y - 20, 50); g.addColorStop(0, 'rgba(255,214,140,.2)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(a.x - 50, a.y - 70, 100, 100); }
     }
     if (!present && fid !== 'A2') {
       c.fillStyle = 'rgba(15,14,12,.72)'; rr(c, fl.w / 2 - 170, fl.h / 2 - 28, 340, 56, 4); c.fill();
@@ -424,8 +466,8 @@ export async function viewFloor(main, fid, q) {
     const key = act.map(a => a.id + a.state.iv.s).join() + '|' + done.length + '|' + Math.floor(T / 5);
     if (key === infoKey) return; infoKey = key;
     const members = r => r.seats.length;
-    info.innerHTML = `<p class="notice">이 화면은 실제 파이프라인 기록의 재연입니다. <span class="tag demo">시연</span> 표시는 AI 부서 가동 전 시나리오이며 실제 업무가 아닙니다.</p>
-      <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
+    info.innerHTML = `<p class="notice"><span class="tag green">실제</span>는 파이프라인이 실제로 한 일입니다. 보고·질책·회의·잡담 장면과 말풍선은 <span class="tag demo">시연</span> 연출이며 실제 업무 기록이 아닙니다.</p>
+      <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}${r.vibe?.mood ? `<br><span class="small faint">${esc(r.vibe.mood)}</span>` : ''}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
       <div class="eyebrow">진행 중 업무 · ${hm(T)}</div>
       ${act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시연</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--gold)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : '<p class="small muted">지금 진행 중인 업무가 없습니다.</p>'}
       <div class="eyebrow" style="margin-top:18px">오늘 산출물·결재</div>
@@ -446,7 +488,7 @@ export async function viewFloor(main, fid, q) {
   };
   cv.onmousemove = e => {
     const { a, x, y } = pick(e); st.hover = a?.id || null; cv.style.cursor = a ? 'pointer' : 'default';
-    if (a) { const s = W.staff.get(a.id); tip(`<b>${esc(s.title)}</b><br><span class="num small">${esc(s.name)}</span>${a.state?.filler ? `<br><span class="small faint">${{ coffee: '커피 한 잔', window: '창밖 보는 중', chat: '잠깐 잡담' }[a.state.filler]} (업무 아님)</span>` : ''}`, e.clientX, e.clientY); }
+    if (a) { const s = W.staff.get(a.id); tip(`<b>${esc(s.title)}</b><br><span class="num small">${esc(s.name)}</span><br><span class="small faint">${esc(s.edu[0].school)} · ${esc(s.career)}</span>${a.state?.filler ? `<br><span class="small faint">${{ coffee: '커피타임', window: '창밖 보는 중', chat: '잠깐 잡담', wc: '화장실 가는 길', stretch: '기지개' }[a.state.filler]}</span>` : ''}`, e.clientX, e.clientY); }
     else {
       const r = roomAt(fl, x, y);
       if (r && r.type === 'meeting') cv.style.cursor = 'pointer';

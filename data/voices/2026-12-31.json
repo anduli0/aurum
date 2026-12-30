@@ -1,0 +1,764 @@
+{
+ "at": "2026-12-31T00:55+09:00",
+ "people": [
+  {
+   "name": "도널드 트럼프",
+   "group": "정책·정치",
+   "tickers": [],
+   "n": 52,
+   "topics": [
+    {
+     "topic": "규제·소송·청문회",
+     "n": 21,
+     "share": 40
+    },
+    {
+     "topic": "금리·연준",
+     "n": 15,
+     "share": 29
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 6,
+     "share": 12
+    },
+    {
+     "topic": "안보·전쟁",
+     "n": 4,
+     "share": 8
+    }
+   ],
+   "tone": -0.35,
+   "links": [
+    {
+     "at": "2026-12-30T20:35+09:00",
+     "source": "Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPRWc1QU92UWwtUFhTdHdNaFlPSlRZck5paVc2VXB6TjZXMmNfbVFhV3BmYjRYTklla05PeWtwVHZyTnZiN1g0WURFWklNcG1tSlBBZ1BhVkZXQ2FhUGRkWGotLU1mdnBrNHowNlZPaVRoS0lRUDY2YW5laFZwZEFlMmcydF95YndMeDdRMXo4RnhsSVVhSkR5UUxKQ0VjN0hKcnBMckM5QXNCU08tTTdVc3JQamJMLUhxVURLQ2l1RTNPUkhMSWhhcFQ1d09qQQ?oc=5",
+     "topics": [
+      "금리·연준",
+      "반도체·수출통제"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T20:05+09:00",
+     "source": "Antigua News",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZmQzVlRqME04UU5pQ2VjUUJPSndpdV95WGxLbkx1TzJLYk9iNHVOS0QteG95dEo4T3o5eUlmZ0hmYjlOU0hGR2hjX2tRT1ZxQVBnQjlvdWFwRno4OWdmdzdBWml6TVpFUi04QVJjX2lRSDFWdE4xY0tPbG5VNEFZWmNtbzIwQ2c?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": -1
+    },
+    {
+     "at": "2026-12-30T19:51+09:00",
+     "source": "The Globe and Mail",
+     "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxQQmlyeGRfdExISGdBNkVhTDVaTmtnVklCOTRES04td1IxM2RnWnBzODJZRGhsZVNKVldNNDRSbmxmbFpfbFdzVTlzOWMxcFBzZUZOaWhZc1EteUs5eUlwM3MySVNIcy0tWkx3b21sV0tpRmhNUmMxRUZKQTNBT1pRSTM2VFJnMmt3X2NSZHIzR1RLUVlCLWdTREo2VHpWNnljZS1VWUtLYVl0YjRRbFU1bjdUNHlJR1lwWi1lXzdvbHNFMzJzejJXM3pKZm9zOUg0eHYwdy1CZl95c21ibEJPT3pFTzdyNDJ2Qk9tUl9FUk91RWJnVmF2SkdNb2lBRkE0bTFDZnhsdXZyTGZoVTB0X2QyenhHZ0tIdTVSYUx2bmc?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": -1
+    },
+    {
+     "at": "2026-12-30T18:31+09:00",
+     "source": "Digg",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9IdHI0N0xFZWF1eUlPbW1ERjZJYktkeldZUEJGX05nVm9HQ05CUmtNb1ZwLXI2c3d1TjJsQ1RQQVNLYy1VTURWamk5a0VBWGtSaWc?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T16:16+09:00",
+     "source": "News9live",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcUJaZFAycHQtdDdoQ0JFTjRTaktmYnpHMThWcW8tVmRmSmhCM3Y0VjA4ZlcyV2RwR2dpVmdpTE5hY3dzRUNQcUZfTHA0Q1VOaWxGbDFjVGxvdGVhZThBVThIUWZibnJkTVpMY3FMVUdtVzhLRWhnY2ktUjVBV21aRGsxdVJCWno1SFJfWHFDSlprb0JDOGljSTJrbUc0TnAwek5ZcUtDcnFiRk5GX1VsQnlFU2ZlMHgtWE44YXMzcXU4eXVzY3hnMlQ2U3Y5Y0pF0gHWAUFVX3lxTE9ORHMtUGxDbzBadjdVdXZDenV0Zlc5aVZudko4cVFUTEhSSnB2NXNfSU9Lc2VTMXVwd3Zrd1FtOEFPaVVrQ3BKRy1WMzlxdFc1c3lDZTR2cm1yc1Ayb3NIQmcwbEsxNWtqQ0VFR0pleGtCT3A1X1pPSnh2ZkRESURpam5uWVV4VTFoZTJfM1ZpLWR5amgtOXk4VjlWYVdMdFNlem1xbHhYNUJmdURKb3dkYlF0ejV0b0FJYWdiSENVM0l1R2JlX2gzTVlRZm1iY2ZnbzV4dWc?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": -1
+    }
+   ]
+  },
+  {
+   "name": "연준 의장·위원",
+   "group": "정책·정치",
+   "tickers": [],
+   "n": 38,
+   "topics": [
+    {
+     "topic": "금리·연준",
+     "n": 25,
+     "share": 66
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 8,
+     "share": 21
+    },
+    {
+     "topic": "중국",
+     "n": 4,
+     "share": 11
+    },
+    {
+     "topic": "안보·전쟁",
+     "n": 2,
+     "share": 5
+    }
+   ],
+   "tone": -0.37,
+   "links": [
+    {
+     "at": "2026-12-31T00:48+09:00",
+     "source": "Periskopi",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYTRpREt4OU9oWnlxSk9UdDlmdV9OOHB5SVI3MlRMTzZDT1lydzV5cmtLRlJSd2IzV2hNYU1CUmpYS1dWalpLVnllcXhkZnJyWVIwU1VhT2JtMDlJN0JSQjRqZEV1ZmhkNEpLc3BzdENpOHgzZnJ4X29heEpKYW91QW9wd2lWWGVzR1NMbEVXbHpkaWlSdTRMTg?oc=5",
+     "topics": [
+      "금리·연준"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T20:00+09:00",
+     "source": "Yahoo! Finance Canada",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdHBlU3pOZWNWeGhtaVJQdWdIYW5tY0l1QzBlMDhtV1AwWXpPZVNDMlVUZzIySFNfUmgwZEp3dUlzZzJqaExQdVlJbXRfRkRfVzlPOFkxVXpSTEs0Q2lXNXduYWtJblBzZ2M1MlR4S2J1UERzQkFqUU5XanI2Uy1VVmZ4VmgxeExPbkdQdEgzTDZ6VDBzOVlRcTJMVC1sUHRuYkVKelpRMFFBNGo1enFiNzVoNGMzUldTUVZzRFhXeXY2MEh3S3FBNzdB?oc=5",
+     "topics": [
+      "금리·연준",
+      "전력·데이터센터"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T18:26+09:00",
+     "source": "AOL.com",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE95c2RSNnJCV0xpRjg2SzM3Mjh5Q1Roc2RaOTFXb1hFdE1rTVM0UWM1clg4UzBHUzBsNHdVc3FUM09tWEVaZVFwWGtqZi1qMlllZjFzTzN3RlFyN0pXS2RPWTJpb2tmSXA3UkFYSm1WZi1mcXpocmdzeFdB?oc=5",
+     "topics": [
+      "금리·연준",
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T18:06+09:00",
+     "source": "The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPV3I5V3o4MERHRTZEenlRRl9kbDhub0J4T2xJWmhNbVZWUWJCYUtJb3A4ZjllRDUwZGNmYk13Q3hrdWlvOXBMRHdfdnpVWkR6MjFHZE5CcWtfX0hKNmNtUkRpUXo5NnhzSWdHMlFjYklwNmdnRTdPOFgzQXRxYk55NWdvcWhsaTFxS1l0S0dQcGVNcXhRd0ZTQUZxTHVRQVIzQzF1akNpUTZkbFBtcnpxcHJJLWFseUd6Sk9nYXhNTnhfV2s?oc=5",
+     "topics": [
+      "금리·연준",
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T15:08+09:00",
+     "source": "Barron's",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNRnV0VkdJNVU3dTFCNk9rcXd2NVRYLU81Y2pCdzVRWnZkNVVNVlhzUzhJTDRYSGNMTHFHbGtuTXJEaVJ2WXFZOEFYRENSWDdDMjBZMGpuUDNueUtkaG81V0kyVmdUTjJveWZGLUpyd3RqWlNaX05xTG41aEVWblpxNC12TFNpYUl0RXF6NTZCcU8tZlJLZms4VjdaQ201d0xlanZHa1BB?oc=5",
+     "topics": [
+      "금리·연준",
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "일론 머스크",
+   "group": "빅테크·AI 경영진",
+   "tickers": [
+    "TSLA",
+    "SPCX"
+   ],
+   "n": 100,
+   "topics": [
+    {
+     "topic": "우주·위성",
+     "n": 43,
+     "share": 43
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 19,
+     "share": 19
+    },
+    {
+     "topic": "반도체·수출통제",
+     "n": 15,
+     "share": 15
+    },
+    {
+     "topic": "제품·기술",
+     "n": 10,
+     "share": 10
+    }
+   ],
+   "tone": 0.05,
+   "links": [
+    {
+     "at": "2026-12-30T23:21+09:00",
+     "source": "Crypto Briefing",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNX05mMFBIUzJ3WF9xX0NWdDY3ZVhVdTNJQndRblZXVWJRRm9lR3NiT3ZKZ3ViaGUwbG1CRE40a1hnd1BYYzBXNHdITldMbTFPY0FlanBYbUxHVFlIckwtQW5RSnVRdmptNG81VFVHbnR4V1BFWDdUeWJiZWwwNUJmZXZsNmNyNVk?oc=5",
+     "topics": [
+      "전력·데이터센터"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T23:16+09:00",
+     "source": "NewsBreak: Local News & Alerts",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNSGJpYURHclBMbHVFZEUzN0RLbjFkeHFLNnVkd0xSMFBkOTY0bWpxMWRmUFJDLWNNYmEwYU1XckxrTGEyelQ0Smx4Vkx0dDhBbEpOck5ialdycFItMTQzeEFKRHc1dll4Nkc3bXFZdFNick1FTWs2eGdFY1hUVnJBQ0huSlNYYlVYTnBEWWtlU3BwenBwa2JTT2xxXzVTYXREYkZPUHhzSXIzQjEtYUdSb2U4a0JQdEw2cVpubGVoOFdiSnA4ZWhYSVRSekNob3hvZzdVX2dmaEw5bUhPb3BUcWJaWXNwSi1nTGlPZElBZmpmUi1RZXc?oc=5",
+     "topics": [
+      "우주·위성"
+     ],
+     "tone": -1
+    },
+    {
+     "at": "2026-12-30T23:05+09:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE8zZTJ1ZkM3dlozaEVSckh4cW1lVDNjS2g5SVNQdUJmUGdQNElXN0Jmdl9EeUhnVUxJaG8xaWV5NlBjOVp0aWw3VDlQdXNjZzVaVFhFamw1Mjc1N1FNUFBFQ2lzMmRvcUVDNC1jdUV4ay1xZUEtUEE?oc=5",
+     "topics": [
+      "반도체·수출통제",
+      "우주·위성"
+     ],
+     "tone": 1
+    },
+    {
+     "at": "2026-12-30T22:40+09:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNlNUOHh2R3IxRXNjOHIzNDViZUlGSVhmS00yalNTY1RMa1BhZTZ6TURKdGQ1cGlGOGlfOFhpM1RKd2JYTWg2TjJjd1c2aWgxUFJqVS1pR0JjVkM1eUUtdTJYdm85WmRJbGFLYS1HaUxtOWt4MUFJMS1SYUNSek1Cek1rR013RkV1WGRySFctMTNSek9xbWl3d3k2VUhUaE5oSUFMTHprSG54azNHaGFzT2pVRzZiajUzc2ppek1pLXA5WjRuWVhLa3VILWZoMmx4ODdjXzFB?oc=5",
+     "topics": [
+      "우주·위성"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T21:42+09:00",
+     "source": "International Business Times UK",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS3FGcFBxS2dsVC1YbXBGYTMyMVUxT2RlTklfSy1TMG9vcXdsajBNdlpvdEM0azM3bDR1Wm9BdkY1MTNFbUFmYllfVWRpQkcxWk85SzAwcDVhaUtRM0hLWlFRZmZCRUdRY3Ayc1hka01HRlNlRUV6WTFremRLYVVwM2p3?oc=5",
+     "topics": [
+      "중국"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "다리오 아모데이",
+   "group": "Anthropic 경영진",
+   "tickers": [
+    "ANT"
+   ],
+   "n": 100,
+   "topics": [
+    {
+     "topic": "규제·소송·청문회",
+     "n": 57,
+     "share": 57
+    },
+    {
+     "topic": "AI 안전",
+     "n": 15,
+     "share": 15
+    },
+    {
+     "topic": "제품·기술",
+     "n": 7,
+     "share": 7
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 4,
+     "share": 4
+    }
+   ],
+   "tone": -0.03,
+   "links": [
+    {
+     "at": "2026-12-30T23:53+09:00",
+     "source": "Observer",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5aQzQyT1NkdVlTMzN3d0NESXY5emlCY3BUa1VZb21lRWE0ZkRhTldsVklhZlBqc3c2NlhPWnpESGl5bHFCRHVBQ2Z6QTRsdk8xaTU4eTNoSVo5N285TmNHcVphM01CcGFjTzE3aEUxODIzZ0t4dldkTm9JMDc2ZnM?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T22:28+09:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPVHAwZmZaU2VIQjlIbUJ5NXVKeTJSY0RGZkhUOUdPa2RGd1p6OFA4bWY4ZnZId2lULVczN1RMdWpiUUlVOTNlVDdPU2ZUT3Q2eEpfV0p6dDctdnZ3SWp4T0NuaDh6cWd1blljQXBhM21hZjlzV3BoNm9vYUh3Y3puMkZZbzljbk5jUzFqVU5UMnNtSVM1NjhZYlJPTFQ?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T21:37+09:00",
+     "source": "Arageek",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYlFWaHJWV1ZVX1JZNkloeUVfd2prS01fYnZpQ0tSQm50YnM1dlRXTXlZdEQtMWxvUGhiU1VEZjdGU3YwQkhXYmlyall6RS1yRU5kQ2pqeDVST0YxRXhvWkx1eEN6YUR0NXY1VmpHcG9IUm1KVnlpQldGX1hlLXlXU2tXb0trNWdhWXZ2TVZjMmwyY3lLS2UtdGNfU1pVUXVKRng4Y0FmNA?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T21:37+09:00",
+     "source": "Tempo.co English",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeXl6MVpOeXdzdGJSZDkwWEliM2tna25BVVFxSE5XZHR1RS1NZThqa3RHTGw5bTRrckFSWHc5Z0Y0ZWszcGRtVjAtOGZTS21SR0JUaDFRQUdMa3U2a0NzZnlpZWpNbDFPRW5PczM1UUVOM3BBLXZwVmswRGo3VDQ2ZTVpRnRCckk4bkhRUQ?oc=5",
+     "topics": [
+      "제품·기술"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T21:35+09:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBOeHdBY0R4MGFVeEF3WWk2d3FoX0VKQTE2WE45V3dxa1U2cFBQZHFYSjNXRGY0cVlMVGtDdVI2bU1DVWloV1ZMTnRYNlp0UEpDUHhCRWJhQk12QlFHY0JiemxmXzZjMjd3U2lybFJaQWZqLWJESUE?oc=5",
+     "topics": [
+      "AI 안전"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "다니엘라 아모데이·Anthropic 임원",
+   "group": "Anthropic 경영진",
+   "tickers": [
+    "ANT"
+   ],
+   "n": 10,
+   "topics": [
+    {
+     "topic": "자금·상장·지분",
+     "n": 2,
+     "share": 20
+    },
+    {
+     "topic": "제품·기술",
+     "n": 1,
+     "share": 10
+    },
+    {
+     "topic": "규제·소송·청문회",
+     "n": 1,
+     "share": 10
+    },
+    {
+     "topic": "고용·일자리",
+     "n": 1,
+     "share": 10
+    }
+   ],
+   "tone": -0.1,
+   "links": [
+    {
+     "at": "2026-12-30T23:53+09:00",
+     "source": "Observer",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5aQzQyT1NkdVlTMzN3d0NESXY5emlCY3BUa1VZb21lRWE0ZkRhTldsVklhZlBqc3c2NlhPWnpESGl5bHFCRHVBQ2Z6QTRsdk8xaTU4eTNoSVo5N285TmNHcVphM01CcGFjTzE3aEUxODIzZ0t4dldkTm9JMDc2ZnM?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T21:37+09:00",
+     "source": "Tempo.co English",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeXl6MVpOeXdzdGJSZDkwWEliM2tna25BVVFxSE5XZHR1RS1NZThqa3RHTGw5bTRrckFSWHc5Z0Y0ZWszcGRtVjAtOGZTS21SR0JUaDFRQUdMa3U2a0NzZnlpZWpNbDFPRW5PczM1UUVOM3BBLXZwVmswRGo3VDQ2ZTVpRnRCckk4bkhRUQ?oc=5",
+     "topics": [
+      "제품·기술"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T12:56+09:00",
+     "source": "Vietnam.vn",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAwYUktd1ZMN19iU2hXOHNRMW93Uk1TeVg5NkhHRFlvbGxVOUQ5YTA4bWV6NkRTWHFsc2xGYUVsdEp6aVZDd0RHaGhjc2Y5d0FJLS1XTmlwYVhDcHltZnZXZG5velNiR0gxQVZBRFlZbDhzbzhyb1lRVkxFNERDblE?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T09:42+09:00",
+     "source": "Pasquale Pillitteri",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaEZPd2trdk1oSE80ajZsb3JteVg0MnFrNk53OXZJdUp0bnhSUTE3WGVmajlwZi1TM29PTkRmd01NcDZSSzJnUFVkVXUtU1V2N2ZLR0VHNHRsTnprV1BNQ1ZHeTZMSFpxWWFCNnBwa0J3MFJRWEgwbE80dy16dDk5OUNITk5YaUs0cmN5Z25lWQ?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T03:44+09:00",
+     "source": "Digg",
+     "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5ZMXJDa0VpU3JSX1BaMGl3ZS1naVhIOU5IVGFNaWlUcEJRTzVNakwyR3JyVDJQMkx3dTNESVJLRU14QQ?oc=5",
+     "topics": [
+      "고용·일자리"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "샘 올트먼",
+   "group": "빅테크·AI 경영진",
+   "tickers": [
+    "MSFT",
+    "ANT"
+   ],
+   "n": 53,
+   "topics": [
+    {
+     "topic": "자금·상장·지분",
+     "n": 8,
+     "share": 15
+    },
+    {
+     "topic": "규제·소송·청문회",
+     "n": 7,
+     "share": 13
+    },
+    {
+     "topic": "AI 안전",
+     "n": 4,
+     "share": 8
+    },
+    {
+     "topic": "제품·기술",
+     "n": 4,
+     "share": 8
+    }
+   ],
+   "tone": -0.13,
+   "links": [
+    {
+     "at": "2026-12-30T20:48+09:00",
+     "source": "Billionaires.Africa",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWm15aU9ZV1pXRElHTHZuYnpqVmduQ1JOcThWTVVoZFQ0UHAxWHNVOUNOU2RjelRzZThnaTI3bDVnUl9VcC1QcklSNkNDXzdPRVU5WGI3amN5enlwenR3aGJKeW0taUEzcEswSTZ2aTByS2FvNXMxdzZNUG5rbU9MUG9sWTdxUzJBX1kzZWZDaXhiSDZHc0kteHlqazhPQjZRMWpRY2NtYkNIajViTXVKdExQTS1xNGVNS2FWZUljaw?oc=5",
+     "topics": [
+      "AI 안전",
+      "규제·소송·청문회",
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T16:30+09:00",
+     "source": "LADbible",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNU0lITzNvbDNTU0o0TGRXQzlVRUY1Q0paNXhCdjZZcHNiOU9YWTlIVktTZlJ4WXlGZzBOclAxYTVmMkVZOXVPdkcwaGtmbE81ZGRkQld3TlFLQ3JxUzBiWDVUX21EZV9lX20yOFg4TmZ5ZnpXRGplcWxZX3REUUNvY2pSQ3M2amVTU196LUtmYVpCR3UwNjhPb2twU2RJSzJZZXc?oc=5",
+     "topics": [
+      "고용·일자리"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T13:53+09:00",
+     "source": "The Times of India",
+     "url": "https://news.google.com/rss/articles/CBMiiARBVV95cUxQUEJwbW9oMS1Lczd1WW5YbU5fYk1UUmtUZVN0cFZSVEVXZlVuZ1k2UEltM1pBV093X2UzV2pmMjIzSURDT0NxcXhmbV9hcU5ldzl6X0lEMWJxOGhfSjVSQ05sZGxLbnotaG02RVVRWTVmdmtmZkZLcDM3T3lYaTMwSWNQYmNjQWpXNTNJeXJYRmxUWjg2Q0RVZE9ESEhpX0o3R2VGQmp6WUIyeUI5UzFiSkFkWWVMQVE5ZzZ0YTgwb0dqT0J1azB4QWowRE83MTMta2RXc1g4d3pXMXBTaTlucGV0anlKeW5pblJac2JNb0ZGbmNLcENIZElyZG1RRnlMWE9Gb2pyZkt3T1ZfTnNkdWdGSGJSOWlscnJJZHpHZ1NmSmZUcTdQS0RHTVQxenhhTm5rVUZUOE13UEg2ZXF3TnhicXdpUGZycDROZjlvaWFoejV5ZHNKUXNON1pLTmxja2gzUFF1Z2NzZkFRNk5IT2NQWlYzSFFRNGJSNDZ5Z2hQd19tLUt0S2dUV29wbnhPYThEVmpUVWxya1YwSW8yRGdvNk9hclZCV2NUSjdyZmU0LVljcUZOcHV5ZTE0X2dmYmUwcEw1b2dJY3Z0NXQ0Y2R1T2ViWmlkaVFMbHVGMnZqMV9NYTFaSFBHdzE5X3dUTk1MbDVUeXVlY19Oc0hYcW1Fa3RjaFNf0gGOBEFVX3lxTFBXeUxJNWw5UlZKX0Z4TFRDT0QxVGFEa2E4T2E5OXQ3LVNualFzOEVZcExROXp4bXJBTDQwR2tnVDlhd1lfWk9IbGFGWGVzVGNLQVdLZTRHU2VweG9fWDVqWlQ2WkVQaEcxcHk1cjdZUThnS25FNlBPeE0tN2RfOXh2T0dVRzR4cDRUeEN1cFcwYnJBNHl3UE1ZNmVtZl9LM0RPWk9ub3loN3BodXQ1WDVLV2pSNjk0LVhTa1d0RlBFSE5INGpITzlGZ1VHMzBjdFJWNWd5RUhiOWRScENmMVRVU3JhOHVxWmRxd0xfbTdXYjBINUZsZkJHdERqODlrak1zMlNILWVoTDZTWXppblkxVlhENXFZUjZnTEJjRHBEY3ZuLWF0WnF4TWNyQzZNMjlBVzBnWGotYjdnTHFwcml5dnVnU1JjU2JNLV9EYVJuTVNaOGNwTXVJb2tJMnRKbnBHSV9BSE1SYS1QTFdLRmNQZzVKNXhONUtrZVVqTTJveE1Hb3dYNHludkRNRjYtNTF3TTZHenhjcjRQeW1WN0xtZ0hKMVB0YksyTm9Cd0RaSGhqaFlIeUoxeUR6WGVRZ1FnN2M3QWtSV3pGLUp2X0k5Qzc3YmJJbG5JQl9BTTdsU3A1QVNiZjVvMjMzRVR6TGNWYUxXV0VGQzJjZzN4QlJVNXZRMU5ld0ctZC03WlE?oc=5",
+     "topics": [
+      "고용·일자리"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T12:40+09:00",
+     "source": "uInterview",
+     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUWNPcGliRFdUcGVKV2R5WkUtUFRiZEVOZDdBUzFtWkgtdVB2ei1vZ0xCQ2EzTURIalpCOENNSE1FUUsweUMxOFMzU1Z4d1U4QkpaaG0wNE5pTERTdy1uelpnZ0hESGYydVZpRG9FVjlTaTN0d2NUVGVnUnZ4WVZOVFdWeXYzUnlZWW5nZ05nVTFSSk43bHJla3lvZnJ0dEowSGwzTmZjaFI1dEtfa1hReGhfcE9FNjNwdGVJMldpXzFveTVwV0M0THBaTVBTTVdsX2Q0bkRrajRwWWhlWDhOZ3FwRTkwR3laUFHSAe8BQVVfeXFMTld4X05TNTctQkd1WkxwQ01GRDRDMnNCU2lHSTlicHFOcnJmblFWNFA2RTZlTGEtTVI3TFpzWEI2WmR1TkREVzhuU25fYmwtMk9yVGFudl9TT29Ed1g3b25iRWFvbVpjX0dSMk9vVHNfQkZEdW9iSU55YVZERWNibHdqUzZ0ZTh2cmJEQU1hNWNGSDUtbWdOLUd0TkJxeks2NTBmR0NmT0liR1ZUdDJqWVZCa2RZRXVCSTMwMmNtNnBGVUlUWGtfcktWSXJVMGlBTlcycHhHS1pqUjVER1dmVU1UNGw1Q21HSFlVS2YtWXc?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T11:47+09:00",
+     "source": "Newsweek",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNc01KTzVuQUY4cDEtSGJhWXRLWV8xZEhmQ2dFd0x5QVBONllhejRMNkRuaWU5NWh6bWh5YmhMaEQ5SjlHNHN2XzRLbk1GMHZtZDFrdE4yWmpVZ3pkenhYUnJJamxJWDNXV2drZ2hIdC12b1MxSWtUNVY2RDk1NVphbVFnOVptTUpGNFJJYVlPTmprMFVmcHQ2U0hMa1k0U0VDSERrYnVHRE9CTVF1UnNFcXhwNGd3UQ?oc=5",
+     "topics": [
+      "AI 안전"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "젠슨 황",
+   "group": "빅테크·AI 경영진",
+   "tickers": [
+    "NVDA"
+   ],
+   "n": 45,
+   "topics": [
+    {
+     "topic": "반도체·수출통제",
+     "n": 38,
+     "share": 84
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 16,
+     "share": 36
+    },
+    {
+     "topic": "중국",
+     "n": 7,
+     "share": 16
+    },
+    {
+     "topic": "규제·소송·청문회",
+     "n": 4,
+     "share": 9
+    }
+   ],
+   "tone": -0.07,
+   "links": [
+    {
+     "at": "2026-12-30T23:37+09:00",
+     "source": "The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQM3RvREZWSWxUa3czTG81X2N6SVFQQ2VjZ0FveFJxSXVsVjUwWmhhR2lJbFpLSGdoaUw4aHBmZUlTaE5iMkp4ZkV1NjlYQWhuQk13NVZJVk1rN0IxWHp2RnNVMDNWUkNtekJKYjZWdXBDSXkxLTQ2TVNvbEt3X1V3NVZCcXNQYnQ0QXRIaUVvMnJOd05COHJwQ0stbw?oc=5",
+     "topics": [
+      "반도체·수출통제",
+      "중국"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T23:17+09:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNeXNDbk9rM1ROLWI5S18tTlhDb0NhWG5uSWQtY00xTl9qTlhGLUhOeFRnRHcyT0VheFZqLVZTYk1qNFdnWmdnSlEzVk5icmNxb3ZjSHBCSkJ1alhyZm9EQWxNLW5FaE5vd0piMW1yLVluTmN6WjhQT0JqbzM1Ni0zNzY4eEh6LUVKT2Y0Q2tPVzI3SGp6UzVhY2EwMk5kNllYRG44WEhaZ2t5UFRZcm43WFNGM1N5dmRNYWJXWEx2b3B3WXhWVnRDb2ZKNzRuVHpEVkhpaDQ1Zmk4SmlVMlUzbXFWOXlSRnhDVldNa0hZQjFnMG9iZTBFdzNqNFc?oc=5",
+     "topics": [
+      "반도체·수출통제"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T22:43+09:00",
+     "source": "The Nightly",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOMXF0VDVfRFNiSFY2R1kwU2R1eFF4YmF6TFBHSFFCS2RodmVSb2l2QUFwb2JkOVhCNFc2OUNNNENHbFY4N1VFOXNQSm9ackRNeDRsUGlTZXVMa3NLUl9wU0JEandxaGYxWTRmVHdSbzQ0UnUwVWk4ZENKdl9pS2dWUEU3eG51VzQ5WkNSb2Zqa0k0alJXQU9sN3A2X2N4bjdKSWdnX0NXZUJxdWlZNnE0cUNRRHhRMERWbDFkc1dydGlWUUNaVnJ5dVRVMXF4RGg4Qnc?oc=5",
+     "topics": [
+      "반도체·수출통제"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T22:37+09:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcTJXWVkzdHhOSTZNV1NjeFVPa3JBcnZqU21FaHNDSWlmUjNBT294aURPQXRxZnV2WXprUGl1a0JOSDRtbXdPZmx6N2RSc0JMN2IweDluX1pDVFRDVHBiMnJrdnAtcWkyMkJFM1pQRTVOUW5SaXdZN1VYb1hfMnVwX1ZJVXYzcGM4eWpuWjgwaExtd2w5X1luTnEwYkdnNUlDSHJhSmREQVZ5LVlDQll3Um5sMkEtRkhXMi1LMTdFTDVhbkp4aEN2Z1NESQ?oc=5",
+     "topics": [
+      "반도체·수출통제",
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T22:32+09:00",
+     "source": "The Verge",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOU2llVFEzTzBjQ2VGVjBFbTFScmR1NjVfbFY1MHc3eHFEc3NMWHIySnZZVEUtb2xKc0p5UmRoYkFSbWpuVldIMHNRVFJhc2tlaHUzVDNfZ3p6MkprcDZ4MTI5V2JrTDhXSG9Ja211enlHd201SmFxemZvbHF5ZTVMNHpYTmlRVDZMQmR1dG1fWGhXWnFqU1NLcy11WENrV3haVWc?oc=5",
+     "topics": [
+      "반도체·수출통제",
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "마크 저커버그",
+   "group": "빅테크·AI 경영진",
+   "tickers": [
+    "META"
+   ],
+   "n": 52,
+   "topics": [
+    {
+     "topic": "규제·소송·청문회",
+     "n": 10,
+     "share": 19
+    },
+    {
+     "topic": "AI 안전",
+     "n": 3,
+     "share": 6
+    },
+    {
+     "topic": "안보·전쟁",
+     "n": 2,
+     "share": 4
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 2,
+     "share": 4
+    }
+   ],
+   "tone": -0.04,
+   "links": [
+    {
+     "at": "2026-12-30T23:07+09:00",
+     "source": "JFeed",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPajBNQVVPVXBtbHdpcVUxTDZiYUZMMmkzbjktQnR5ODdTMXVHTlZXLXJyR1NuMXN6Q3ZQanJIVmwxa0RCSXhFQnZNWG9GSFFQQ0JnUms5dXh1aG0tNVA5QlBJSmxSVnR1TzRoUlRFU2trcURIdjJLZXVIdVd5S0p5V0ZKeWpQYmc5UE01LW1iR013N2Q0NUlEUFVKaURsVW1mUlNhWTZjNA?oc=5",
+     "topics": [
+      "안보·전쟁"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T21:37+09:00",
+     "source": "The Crypto Times",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQN0I5a2RRZWZ4Rm1sVXdSZUZmVVlERmlDTGZHc3V4QzFGbjdueGs2dUJhWnp1azFTdmNWWTFsMjRVT0FlbUNseW5IdTdvZkY3bVg5TU9IcmlFRTVDZVkxNHRKd1VacUVRblFFb1ZkVlY4dDBPbW51LS1yUHRFdnZ6YVFXbjZTaEJlaHpLelp3dDI1a2RQUkppb3RCeUlpdTRvZzF2cUEzenB5elA1V1VXZmc0dw?oc=5",
+     "topics": [
+      "규제·소송·청문회",
+      "우주·위성"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T19:44+09:00",
+     "source": "Forbes Middle East",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNLXZ5S1J3aG1MUjBTUWVxajRiTUNHdzZLZF9hRkdsM0hFaVRTTVNQMC1yanJERGt2V1hSRDRRWXVnYUZFamFNeVE0U3ptSFJpbDNRc0w4ek5wNGtfczdqVkJUb0VJZ1c2Rk9FalpHQV8xVmlQQ0lhN1kxRklBQmtGYXFyMEQtM1E4ZTR2ZlM2VC1ZdGhENUl2VHFxYXFMYmtETHBvb2ZFdGVUOF9nVXVNMHRKd0t0Q2p2c1VLWDdZeklHOElFWU4wZjhWYjU5NFRmZWtERTdn?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T14:27+09:00",
+     "source": "NST Online",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQczRuRVNnc3JucmJCb29yekFHT3Z6UW1iUFhGTVlnanFKbVRoWG9NOVpOakdkaHpfR0YwdXVaS2NDTXRlRVgxdGoyT0NUQ3BLdERyT3lwVl9Nck5UbDlhZmpEN3V3MlFQYms4MUxVNFFwSWJJel84b3JZMEJZS1lfb2xKSmxCWHI1NGNZdnlpSUp3OEstbEZDbUIySmFodXpwczFOTnMzR2oxLWw2UlZneG5wZG1hZ9IBqAFBVV95cUxOTGFEY195c0pQRmt0N3JYOTBGUmJrQm1mbzEyejhGck8xc2tIZlFWT3FuVDBCM2plNzBUYzBOaWlzYllGd25LZ0QxenhCSDhibllYMllrTEFtaEpBS2c0UU9HYjlxYjd1SkhQUlB6V195RjNTVDVVUEk0OFVkRVROd1YzUWZzYTJQdnBNTTNacGdYNVF4VDRhTllBLW11ZVZSMS05eXp3ZTg?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T08:41+09:00",
+     "source": "TMZ",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOMjlIYVptUXYwVlRRcWJweXA3TE9LMG5ncnB0aHd3VU9CM3Y4Y284VGVidzg0angwVlplWUEzODU2aTgzRnVxU3EtTS0tS01FdVpVZE1QZXdNRzFsTUVDNTQ3S0dzVjVETEQzMVNIQjFkZ3pXZXFwbkZBcF95dW5zSExjQ1RnZ3c?oc=5",
+     "topics": [
+      "제품·기술"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "사티아 나델라",
+   "group": "빅테크·AI 경영진",
+   "tickers": [
+    "MSFT"
+   ],
+   "n": 44,
+   "topics": [
+    {
+     "topic": "AI 안전",
+     "n": 5,
+     "share": 11
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 5,
+     "share": 11
+    },
+    {
+     "topic": "전력·데이터센터",
+     "n": 2,
+     "share": 5
+    },
+    {
+     "topic": "규제·소송·청문회",
+     "n": 2,
+     "share": 5
+    }
+   ],
+   "tone": -0.14,
+   "links": [
+    {
+     "at": "2026-12-30T20:48+09:00",
+     "source": "gadget.qoo10.co.id",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSW9UZ21QaS1yNXNpS0dLc0xIQU9vckhQVllZOTFTdDFjeEg2UGk0dlJFUWlQWWcxZGpuR3RtcmR2bEtlRmZJdi1iak9DeW1heTNyVHZqSWJja1B3dTBSMV9GamhFZkt0WVh4MUYzMXA1NWZSUVp2ckp1QzdUMW9zc0dRTnYxc0FnaGpDM3NJcmdKRkd2V0tqS0Jicw?oc=5",
+     "topics": [
+      "AI 안전",
+      "전력·데이터센터"
+     ],
+     "tone": -1
+    },
+    {
+     "at": "2026-12-30T10:08+09:00",
+     "source": "Firstpost",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdGFINzB0UmlkVFRlbEhMM2lJUnJIYjhNNG4xX0RnYXFfUndVbWh5UGdvYnRpNjhUcjAyWFNBc3pkVEkyVzdsWXpSOHZ6R0JfaXd4ek5WaktsUzNsdXREMVhmYjA5TmNsNi1tZjVLc3REOUJXeGd1dFhJeGhMd0dySS1iVmN0aFRnRzJJbEVRcThxbE1JaXljZV90eDRNeWw1MVo2RGxkNlpRaDN0NzZZRkVqZTUtSEZyUVHSAb8BQVVfeXFMTjhTZHZFczdiY3RBUXFvSE1LMmVVdVdTQVVyZEpNM1VqXzRIN0d6T2Vvc2RZZ3pLN21abG9KSHcwUFE1WTZWRzVmT3ZEalBUWEdDMVd4RU4ybXh3Y2pzaTJ1S3kxeUpHeUk3NjVNb1dSRmRDYnBWMmhzSldkcXNtZldENDVUcXJFUDJBb2dDallXeGNDNzA1RjhFSWJDRncwVG4taTNPTDViZzE0QmRKV0pGVzJXNlpSbms5SHhZaGs?oc=5",
+     "topics": [
+      "AI 안전"
+     ],
+     "tone": -1
+    },
+    {
+     "at": "2026-12-30T08:32+09:00",
+     "source": "The Business Times",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZHBxdHpndEVGcFhwUER5VVJvR2VHQk5wUmNHNVhVVTU1TVZiLS10WFYxU3NiOFptak5zMjBHQTVGOHh6LXo5QUJEa2tSSGNsMnAtOUI1dUxfVU9fZUlncm0yTTMxbnlhYnBBVmM4OHBjWUh3TDNhWm1HYXFqSWFIbmFvSXNSa0VxOUkyVXRobWFCWldITnZ5UGlOWWZjWG1EdW5ZbE80anVGUko4WkNZTkgydGZoT2ly?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T05:56+09:00",
+     "source": "The Hill",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeDRKZDFHYmxoX2ZhZlFGUHFRdU9aeS05c21mNWNxMTNqOGZERU9nUnJBWGd2MmJtRV9uZWlYeTYwM2Y2VS1WaFhHVHpxbXVDZFlPRXVRM3N1RXBjdEx3TFhjcnpUYXpIcW1DTGZjSkhWSGJUbzRHV19zY3c2WjAtMEZiaURPWGMxak1aaXVkZWdGeVZxcWliQkdHRWV1Z3PSAaQBQVVfeXFMTklPc09RYUd5V2RyczhSb0twTnYtNjJreUZFTnBsT0lqd0tzV2p5MVhIU0ZqeUJ6cFhGNkJmYmljd3FTdk5zck9aOGNFb3l1RnBWRTdaMnV0YXZIQ3pESHotc2w1alIzd2hBclJhQ0FiNUdvMDA5ekpjWmRQT2oyczVScFRUeGZicDMwLTJGdTUxYzZPVzVkUThCMDIxY1phdldQVmg?oc=5",
+     "topics": [
+      "규제·소송·청문회"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-30T04:11+09:00",
+     "source": "LinkedIn",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQUhRbzZxaHVDaF9KWThtZ1hHSUEzcDg2UmxxZ0tVVlkwbURkdU43bFk5X3hoU0VMY1RaVVhUREFpOGFXVE5IbllUZ1lBSWtOSV9uZ3kxaXhsdEZaczJhSjNqTU5OUFFHUFZERURzRjl4RTU4QTFRN2RJVkxmNmlCQkxFdjQ0SldJTFI4TThRX2NaTER0M3hMbWlYNXlFU2M?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    }
+   ]
+  },
+  {
+   "name": "리사 수",
+   "group": "빅테크·AI 경영진",
+   "tickers": [
+    "AMD"
+   ],
+   "n": 5,
+   "topics": [
+    {
+     "topic": "자금·상장·지분",
+     "n": 3,
+     "share": 60
+    }
+   ],
+   "tone": 0.0,
+   "links": [
+    {
+     "at": "2026-12-30T21:57+09:00",
+     "source": "Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnhHOUFyMEFPaUM1ajJabENQVU15U2dtQVFVNjkwUEk1c2Rrb1p3T1haWkZwSGZ2UFctVHY5UnFXTlAwbEMyX2N2a3pDenU3RlZ2MHVXUUxic2hXQTlJbmhmWHNPVXdfVFVMbGRmWkt1a3lNaWtuNm1mZUVXdXFya3QwU1JQVTZybW5hdDBvV3hXWEFVWUJDcS1oQUt0bzlTYU9CaUU2TEs?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-29T03:17+09:00",
+     "source": "Pluang",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTmdQQlZzWE1LMWp2Sm03N0twRWhmcV9Xc2RoQVJianp6MVA2VW40MHpib1F0U29WSUc4ZDgwY3RJWURjelhCSWhyQnMweTVoczN0akk2dVVkbHJ4ODNMakkzVjJjVExtX0xFWldjUXNTaVJyTHFkcHYtdjBjV3R2emhSWmpRZ25sNmc?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2026-12-29T02:53+09:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTFJtT0RxOXdDakxGdHhnVDE3UmFvb0ZFRzZFOGJMQkF6d0g2MEdXMnNOTktqY010QWVOYmZPSlB6Y2Y1SHJVanZVaDNLdElQMjJzV3lDN1ZGeGxMQzlPQzJHWnB6Z09mYURTTGl1aTM5M3hCQVpob1BNYlo1bnQ1QzhsRTJxUHJSU1RvVnNR?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    }
+   ]
+  }
+ ],
+ "fail": []
+}
