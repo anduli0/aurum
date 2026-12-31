@@ -439,7 +439,7 @@ def layout(by):
             if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe"):
                 room["spots"] = spots(room)
             rs.append(room)
-        fw = max(r["rect"][0] + r["rect"][2] for r in rs) + (110 if fid == "1F" else 16)  # 층마다 방 끝까지만 그린다. 1F는 오른쪽 끝이 정문
+        fw = max(r["rect"][0] + r["rect"][2] for r in rs) + (110 if fid in ("1F", "A1") else 16)  # 층마다 방 끝까지만 그린다. 1F(본사)와 A1(연구소)은 오른쪽 끝이 정문
         fl = {"id": fid, "name": name, "desc": desc, "w": fw, "h": H, "corridor": [CORR_Y, CORR_H],
               "elevator": [40, CORR_Y + CORR_H // 2], "rooms": rs}
         b = next((b for b in BRANCHES if b[0] == fid), None)
@@ -482,23 +482,29 @@ def seats(room, members, by):
     per_row = max(1, (w - 30) // unit_w)
     if lab_room:  # 한 연구실(3명)이 줄을 넘지 않게
         per_row = max(3, per_row - per_row % 3)
-    if macro_room:  # 팀마다 새 줄에서 시작해야 줄 사이 칸막이로 팀을 나눌 수 있다 (None = 빈칸)
+    if macro_room:  # 팀마다 네모난 구획: 팀을 나란히 세우고 팀 안에서는 세로 3줄로 앉힌다 (칸막이로 사방을 두른다)
         team = lambda u: MACRO_TEAM.get(by[u[0]]["title"].replace(" 담당", ""), 9)
-        padded = []
-        for i, u in enumerate(units):
-            if i and team(u) != team(units[i - 1]) and len(padded) % per_row:
-                padded += [None] * (per_row - len(padded) % per_row)
-            padded.append(u)
-        units = padded
+        T = {}
+        for u in units:
+            T.setdefault(team(u), []).append(u)
+        cols = {k: (len(v) + 2) // 3 for k, v in T.items()}
+        gx, gap_y = 36, min(100, (h - 60) // 3)
+        cx = x + (w - sum(cols.values()) * unit_w - gx * (len(T) - 1)) // 2
+        out = []
+        for k in sorted(T):
+            for n, unit in enumerate(T[k]):
+                ux, uy = cx + (n // 3) * unit_w, y + 74 + (n % 3) * gap_y
+                for j, sid in enumerate(unit):
+                    by[sid]["seat"] = [room["id"], len(out)]
+                    out.append({"id": sid, "x": ux + (unit_w - step * (len(unit) - 1)) // 2 + j * step, "y": uy, "pod": None, "grp": f"macro_{k}", "gname": MACRO_NAMES[k], "box": True})
+            cx += cols[k] * unit_w + gx
+        return out
     rows = (len(units) + per_row - 1) // per_row
     gap_y = min(136 if stock_room else 100, (h - 60) // max(rows, 1))
     out = []
     for i, unit in enumerate(units):
-        if unit is None:
-            continue
-        r = i // per_row
-        row = units[r * per_row:(r + 1) * per_row]
-        c, n_in_row = sum(1 for u in row[:i - r * per_row] if u), sum(1 for u in row if u)
+        r, c = divmod(i, per_row)
+        n_in_row = min(per_row, len(units) - r * per_row)
         ux = x + (w - n_in_row * unit_w) // 2 + c * unit_w
         uy = y + 74 + r * gap_y
         for j, sid in enumerate(unit):

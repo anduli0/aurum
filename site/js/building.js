@@ -183,6 +183,13 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
     <text x="${AX + AW / 2}" y="${pos.A3[1] - 14}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
     ${skyBridge(TX + TW, AX, pos.A3[1] + 6, night)}`);
   out.push(floorG('A3', pos.A3, 'annex'), floorG('A2', pos.A2, 'annex'), floorG('A1', pos.A1, 'annex'));
+  // 연구소 정문: 별관 옆에 따로 낸 출입구. 본사 로비를 거치지 않는다 (연구소의 독립성)
+  const ex = AX + AW;
+  out.push(`<a href="#/floor/A1" aria-label="연구소 정문, 연구소 본부로 들어가기"><g class="lab-gate" style="cursor:pointer">
+    <rect x="${ex}" y="${GROUND - 44}" width="40" height="44" fill="#2a2e2b" stroke="#8fb3a0" stroke-width="1.2"/>
+    <rect x="${ex - 4}" y="${GROUND - 50}" width="48" height="7" rx="1.5" fill="#8fb3a0"/>
+    <rect x="${ex + 8}" y="${GROUND - 34}" width="11" height="34" fill="${night ? '#f2cf86' : '#bcd6e6'}"/><rect x="${ex + 21}" y="${GROUND - 34}" width="11" height="34" fill="${night ? '#f2cf86' : '#bcd6e6'}"/>
+    <text x="${ex + 20}" y="${GROUND + 15}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="9.5" font-weight="700" fill="#cfe3d6">연구소 정문</text></g></a>`);
   // 해외 지사 지구본: 누르면 세계 지도로 간다
   const gx = 836, gy = 58; // 오른쪽 맨 위
   out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 13곳, 지구본 열기"><g class="globe-g">

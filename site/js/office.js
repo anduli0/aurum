@@ -49,7 +49,12 @@ function paintBackground(fl, hour, books, w) {
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
     c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16); c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 44, cy + 24, 2, 18); c.fillRect(fl.w - 37, cy + 24, 2, 18);
     c.font = '500 12.1px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#e2c27a'; c.fillText('A U R U M', fl.w - 39, cy - 28); c.font = '700 8.2px "Pretendard Variable"'; c.fillText('시험을 거친 금만', fl.w - 39, cy - 16);
+  }  if (fl.id === 'A1') { // 연구소 정문: 본사 로비를 거치지 않고 드나든다
+    c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#8fb3a0'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16);
+    c.font = '700 9.4px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#cfe3d6'; c.fillText('연구소 정문', fl.w - 39, cy - 24);
   }
+
   for (const r of fl.rooms) paintRoom(c, r, fl, books);
   for (const r of fl.rooms) { props(c, r); banner(c, r, fl); }
   localize(c, fl);
@@ -186,12 +191,16 @@ function paintRoom(c, r, fl, books) {
   }
   // 파티션: 한 방 안에서 팀(종목팀·연구실)이 나뉘면 낮은 칸막이와 팀 이름표로 구분한다
   const groups = new Map();
-  for (const st of r.seats) if (st.grp) { if (!groups.has(st.grp)) groups.set(st.grp, { name: st.gname, xs: [], ys: [] }); const g = groups.get(st.grp); g.xs.push(st.x); g.ys.push(st.y); if (st.pod) g.tk = st.pod; }
+  for (const st of r.seats) if (st.grp) { if (!groups.has(st.grp)) groups.set(st.grp, { name: st.gname, xs: [], ys: [] }); const g = groups.get(st.grp); g.xs.push(st.x); g.ys.push(st.y); if (st.pod) g.tk = st.pod; if (st.box) g.box = true; }
   const G = [...groups.values()].map(g => ({ ...g, x0: Math.min(...g.xs) - 26, x1: Math.max(...g.xs) + 26, y0: Math.min(...g.ys) - 31, y1: Math.max(...g.ys) + 14 }));
   // 낮은 칸막이 벽: 팀과 팀 사이에만 세운다 (위에서 본 얇은 패널)
   const wall = (ax, ay, bx, by) => { c.strokeStyle = 'rgba(60,44,30,.55)'; c.lineWidth = 4.2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.strokeStyle = '#d9cdb3'; c.lineWidth = 2.4; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .7; c.stroke(); };
+  for (const g of G) if (g.box) { // 네모난 팀 구획: 사방을 낮은 칸막이로 두르고 아래쪽 가운데를 출입구로 비운다
+    const L = g.x0 - 4, R = g.x1 + 4, T = g.y0 - 6, B = g.y1 + 10, mid = (L + R) / 2;
+    wall(L, T, R, T); wall(L, T, L, B); wall(R, T, R, B); wall(L, B, mid - 16, B); wall(mid + 16, B, R, B);
+  }
   for (const a of G) for (const b of G) {
-    if (a === b) continue;
+    if (a === b || (a.box && b.box)) continue;
     const sameRow = a.y0 < b.y1 && b.y0 < a.y1;
     if (sameRow && a.x1 <= b.x0 + 4 && b.x0 - a.x1 < 60 && !G.some(g => g !== a && g !== b && g.x0 > a.x1 - 2 && g.x1 < b.x0 + 2 && g.y0 < a.y1 && a.y0 < g.y1)) {
       const mx = (a.x1 + b.x0) / 2; wall(mx, Math.max(a.y0, b.y0) - 4, mx, Math.min(a.y1, b.y1) + 2);
@@ -413,7 +422,7 @@ export async function viewFloor(main, fid, q) {
         if (jump) { a.x = S0.x; a.y = S0.y; }
         actors.set(id, a);
       }
-      const tgt = here ? [S0.x, S0.y + (S0.commute ? hash(id) % 22 - 11 : 0)] : fid === '1F' && homeHere && S0.why === '퇴근' ? W.gate : elev;
+      const tgt = here ? [S0.x, S0.y + (S0.commute ? hash(id) % 22 - 11 : 0)] : (fid === '1F' || fid === 'A1') && S0.why === '퇴근' && W.door(W.staff.get(id)).floor === fid ? W.door(W.staff.get(id)).gate : elev;
       a.leave = !here;
       const key = tgt.map(Math.round).join(',');
       if (jump) { a.x = tgt[0]; a.y = tgt[1]; a.path = []; a.vis = here; a.key = key; if (S0.commute) { a.x = S0.from[0] + (tgt[0] - S0.from[0]) * S0.f; a.path = [tgt]; } }
@@ -580,7 +589,7 @@ export async function viewFloor(main, fid, q) {
   const pick = e => {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale, y = (e.clientY - r.top) / scale;
     let best = null;
-    for (const a of actors.values()) if (a.vis && x > a.x - 13 && x < a.x + 13 && y > a.y - 48 && y < a.y + 4) if (!best || a.y > best.y) best = a;
+    for (const a of actors.values()) { const m = a.path.length ? 10 : 0; if (a.vis && x > a.x - 13 - m && x < a.x + 13 + m && y > a.y - 48 - m && y < a.y + 4 + m) if (!best || a.y > best.y) best = a; } // 걷는 사람(출퇴근)은 움직이니 누르는 범위를 넓힌다
     return { a: best, x, y };
   };
   cv.onmousemove = e => {

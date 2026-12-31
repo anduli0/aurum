@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "13:49",
+ "as_of": "13:55",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -893,6 +893,91 @@
    "ref": null,
    "info": false,
    "cross": false
+  },
+  {
+   "t": "2026-12-31T13:51+09:00",
+   "cat": "커피챗",
+   "text": "기술적분석 수석, 기술적분석 애널리스트의 커피챗. 'WTI 유가 -1.2%' 소식이 오갔고, 빗나간 신호 이야기로 가까워졌다.",
+   "who": [
+    "ta_0",
+    "ta_1"
+   ],
+   "ref": null,
+   "info": true,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:52+09:00",
+   "cat": "커피챗",
+   "text": "테슬라 수석, 신성장 과장의 커피챗. 마감 없는 오후 이야기로 가까워졌다.",
+   "who": [
+    "tsla_sr",
+    "head_growth"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:54+09:00",
+   "cat": "커피챗",
+   "text": "LVMH 수석, LVMH 재무 담당 애널리스트의 커피챗. 새해 시나리오 이야기로 가까워졌다.",
+   "who": [
+    "mc_sr",
+    "mc_fin"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:54+09:00",
+   "cat": "커피챗",
+   "text": "국제기구 연구실장, 심리·정치·지리학 선임연구원, 심리·정치·지리학 연구원의 커피챗. 연휴 피아노 이야기로 가까워졌다.",
+   "who": [
+    "lab_5",
+    "lab_7_s",
+    "lab_7_r"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:55+09:00",
+   "cat": "커피챗",
+   "text": "아스테라랩스 수석, 반도체 과장의 커피챗. 팀 송년 사진 이야기로 가까워졌다.",
+   "who": [
+    "alab_sr",
+    "head_semi"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:55+09:00",
+   "cat": "커피챗",
+   "text": "서무 매니저, 언론·미디어 선임연구원의 커피챗. 서로 다른 팀의 사정을 묻고 들었다. 층별 연말 인사 이야기로 가까워졌다.",
+   "who": [
+    "admin_0",
+    "lab_6_s"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": true
+  },
+  {
+   "t": "2026-12-31T13:55+09:00",
+   "cat": "커피챗",
+   "text": "지사 운영 코디네이터, 유럽·미주 권역 코디네이터의 커피챗. 한 장 정리 이야기로 가까워졌다.",
+   "who": [
+    "lab_intl_1",
+    "lab_intl_2"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
   }
  ],
  "messenger": [
@@ -1475,6 +1560,13 @@
    "from": "ant_biz",
    "text": "올해 정말 든든했어요. 오늘은 일찍 마쳐요.",
    "to": "ant_biz_ra"
+  },
+  {
+   "t": "2026-12-31T13:51+09:00",
+   "ch": "dm:office_6_d|office_6_l2",
+   "from": "office_6_l2",
+   "text": "저녁 약속 없으시면 저희와 드시죠.",
+   "to": "office_6_d"
   }
  ],
  "board": [
@@ -1602,7 +1694,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 12
+   "reach": 15
   }
  ],
  "relations": [],
@@ -1610,7 +1702,7 @@
  "dissent": null,
  "ai": {
   "decided": 312,
-  "used": 231,
+  "used": 234,
   "by": "Claude Code agents",
   "from": "11:27",
   "last": "13:43"

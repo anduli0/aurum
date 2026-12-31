@@ -2680,67 +2680,75 @@
      "seats": [
       {
        "id": "macro_10",
-       "x": 317,
+       "x": 153,
        "y": 94,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_10_ra",
-       "x": 371,
+       "x": 207,
        "y": 94,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_2",
-       "x": 445,
-       "y": 94,
+       "x": 153,
+       "y": 191,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_2_ra",
-       "x": 499,
-       "y": 94,
+       "x": 207,
+       "y": 191,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_8",
-       "x": 573,
-       "y": 94,
+       "x": 153,
+       "y": 288,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_8_ra",
-       "x": 627,
-       "y": 94,
+       "x": 207,
+       "y": 288,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_3",
-       "x": 189,
-       "y": 191,
+       "x": 317,
+       "y": 94,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_3_ra",
-       "x": 243,
-       "y": 191,
+       "x": 371,
+       "y": 94,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_4",
@@ -2748,7 +2756,8 @@
        "y": 191,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_4_ra",
@@ -2756,119 +2765,134 @@
        "y": 191,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_5",
+       "x": 317,
+       "y": 288,
+       "pod": null,
+       "grp": "macro_1",
+       "gname": "자본시장팀",
+       "box": true
+      },
+      {
+       "id": "macro_5_ra",
+       "x": 371,
+       "y": 288,
+       "pod": null,
+       "grp": "macro_1",
+       "gname": "자본시장팀",
+       "box": true
+      },
+      {
+       "id": "macro_6",
+       "x": 445,
+       "y": 94,
+       "pod": null,
+       "grp": "macro_1",
+       "gname": "자본시장팀",
+       "box": true
+      },
+      {
+       "id": "macro_6_ra",
+       "x": 499,
+       "y": 94,
+       "pod": null,
+       "grp": "macro_1",
+       "gname": "자본시장팀",
+       "box": true
+      },
+      {
+       "id": "macro_7",
        "x": 445,
        "y": 191,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
-       "id": "macro_5_ra",
+       "id": "macro_7_ra",
        "x": 499,
        "y": 191,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
-      },
-      {
-       "id": "macro_6",
-       "x": 573,
-       "y": 191,
-       "pod": null,
-       "grp": "macro_1",
-       "gname": "자본시장팀"
-      },
-      {
-       "id": "macro_6_ra",
-       "x": 627,
-       "y": 191,
-       "pod": null,
-       "grp": "macro_1",
-       "gname": "자본시장팀"
-      },
-      {
-       "id": "macro_7",
-       "x": 701,
-       "y": 191,
-       "pod": null,
-       "grp": "macro_1",
-       "gname": "자본시장팀"
-      },
-      {
-       "id": "macro_7_ra",
-       "x": 755,
-       "y": 191,
-       "pod": null,
-       "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_1",
-       "x": 253,
-       "y": 288,
+       "x": 609,
+       "y": 94,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_1_ra",
-       "x": 307,
-       "y": 288,
+       "x": 663,
+       "y": 94,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_11",
-       "x": 381,
-       "y": 288,
+       "x": 609,
+       "y": 191,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_11_ra",
-       "x": 435,
-       "y": 288,
+       "x": 663,
+       "y": 191,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_12",
-       "x": 509,
+       "x": 609,
        "y": 288,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_12_ra",
-       "x": 563,
+       "x": 663,
        "y": 288,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_9",
-       "x": 637,
-       "y": 288,
+       "x": 737,
+       "y": 94,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_9_ra",
-       "x": 691,
-       "y": 288,
+       "x": 791,
+       "y": 94,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       }
      ]
     },
@@ -7172,7 +7196,7 @@
    "id": "A1",
    "name": "연구소 본부 · 연구실 Ⅰ",
    "desc": "연구소장실, 부소장실, 세미나실, 통계·컴퓨터공학·경제학·경영학 연구실",
-   "w": 1266,
+   "w": 1360,
    "h": 554,
    "corridor": [
     242,

@@ -900,6 +900,71 @@ def reputation(soc, st, i):
 
 
 # ---------- 실행 ----------
+
+EXECS = ("chairman", "vc", "cio", "ce", "qh", "hr_0", "lab_head")
+
+
+def exec_people(D):
+    """임원이 직원과 점심을 하거나 커피를 사며 회사 돌아가는 얘기를 듣고 힘을 북돋운다. 하는지와 방식은 성격이 정한다:
+    외향적이고 다정할수록 자주, 외향적이면 점심, 아니면 오후 커피. 과장·CIO는 직원을 방으로 부르기도 한다
+    (꼼꼼할수록 자주. 반려가 잦은 사람은 면담, 칭찬받은 사람은 격려)."""
+    S, A, r = D.S, D.A, D.r
+    staff = [i for i in S if not S[i].get("branch") and S[i]["rank"] not in ("회장", "부회장", "C-Level", "비서", "바리스타") and i not in EXECS and i != "cafe_0"]
+    for x in EXECS:
+        if x not in S or x not in D.tr:
+            continue
+        t = D.tr[x]
+        if r.random() > 0.12 + 0.55 * t["E"] * t["A"]:
+            continue
+        lunch = t["E"] > 0.55
+        dur, place = (45, "dining_room") if lunch else (15, "lobby_cafe")
+        m = next((m for m in ((12 * 60 + 5, 12 * 60 + 25) if lunch else (10 * 60 + 20, 15 * 60 + 35, 16 * 60 + 10)) if D.free(x, m, m + dur)), None)
+        if m is None:
+            continue
+        # 기분이 가라앉은 사람과 다른 부서 사람을 섞어 고른다
+        pool = sorted((i for i in staff if D.free(i, m, m + dur)), key=lambda i: (A[i]["mood"] + r.uniform(0, .6), i))
+        g, seen = [], set()
+        for i in pool:
+            if S[i]["dept"] not in seen:
+                g.append(i); seen.add(S[i]["dept"])
+            if len(g) == 3:
+                break
+        if len(g) < 2:
+            continue
+        warm = t["A"] > 0.6
+        T = S[x]["title"]
+        lines = [["A", "요즘 현장은 어때요? 편하게 얘기해 주세요." if warm else "요즘 팀에서 막히는 게 뭡니까?"],
+                 ["0", "자료 정리가 늦어지는 게 제일 힘듭니다."],
+                 ["A", "그건 제가 챙기겠습니다. 다들 잘하고 있어요." if warm else "알겠습니다. 다음 주까지 방법을 찾죠."],
+                 ["1", "감사합니다. 힘이 나네요."]]
+        D.add(m, "lunch" if lunch else "coffee", x, place, lines[0][1], dur=dur, with_=g, dlg=lines, topic="회사 이야기")
+        for i in g:
+            A[i]["mood"] = min(1, A[i]["mood"] + .04)
+            A[i]["stress"] = max(0, A[i]["stress"] - .03)
+            D.soc.bump(D.st, x, i, aff=3, why=f"{T} {'점심' if lunch else '커피'}", day=D.day)
+        A[x]["mood"] = min(1, A[x]["mood"] + .03)
+        D.say(m, "점심" if lunch else "커피챗", f"{josa(T, '이', '가')} {', '.join(S[i]['title'] for i in g)}에게 {'점심을 함께하며' if lunch else '커피를 사며'} 회사 돌아가는 얘기를 듣고 힘을 북돋웠다.", [x] + g)
+    # 호출: 과장과 CIO가 직원을 방으로 부른다
+    for b in [i for i in S if S[i]["rank"] == "과장" and not S[i].get("branch")] + ["cio"]:
+        if b not in D.tr or r.random() > 0.15 + 0.35 * D.tr[b]["C"]:
+            continue
+        sub = S[b]["rel"]["mentees"]  # 보고 라인: 직속 부하와 그 아래까지
+        team = [i for i in dict.fromkeys(sub + [y for z in sub if z in S for y in S[z]["rel"]["mentees"]]) if i in staff]
+        if not team:
+            continue
+        x = max(team, key=lambda i: (A[i]["no"] - A[i]["ok"] * .5, A[i].get("praise", 0), i)) if r.random() < .6 else r.choice(team)
+        talk = A[x]["no"] > A[x]["ok"] * .6 and A[x]["no"] >= 2
+        m = r.choice([10 * 60 + 40, 11 * 60 + 15, 14 * 60 + 20, 16 * 60 + 5])
+        if not (D.free(b, m, m + 10) and D.free(x, m - 2, m + 10)):
+            continue
+        Tb, Tx = S[b]["title"], S[x]["title"]
+        D.dm(m - 2, b, x, [(b, "잠깐 제 방으로 와 주시겠어요?"), (x, "네, 바로 가겠습니다.")])
+        dlg = ([["B", "요즘 반려가 잦네요. 어디서 막히는지 같이 봅시다."], ["A", "근거 등급에서 자주 걸립니다."], ["B", "출처부터 먼저 확인하고 올리세요."]] if talk else
+               [["B", "지난번 분석 좋았어요. 그 방식대로 계속 갑시다."], ["A", "감사합니다. 다음 건도 그렇게 하겠습니다."]])
+        D.add(m, "consult", x, b, dlg[0][1], dur=10, dlg=dlg, tag="호출")
+        A[x]["stress" if talk else "mood"] = round(min(1, A[x]["stress" if talk else "mood"] + (.03 if talk else .04)), 3)
+        D.say(m, "보고", f"{josa(Tb, '이', '가')} {josa(Tx, '을', '를')} 방으로 불러 {'반려가 잦은 이유를 함께 짚었다' if talk else '최근 분석을 격려했다'}.", [b, x])
+
 SECRETARY = {"chairman": "chair_sec1", "vc": "vc_sec1", "lab_head": "lab_sec1", "audit_head": "audit_sec1",
              "cio": "vc_sec2", "ce": "vc_sec2", "qh": "vc_sec2", "hr_0": "vc_sec2"}
 
@@ -1063,6 +1128,7 @@ def simulate(day, roster, stocks, cut=None):
         meetings(D)
         chains(D)
         branches(D)
+        exec_people(D)
         socials(D)
         rest(D)
         secretaries(D)

@@ -19,7 +19,10 @@ export function world(roster, floors) {
   for (const f of floors.floors) for (const r of f.rooms) { room.set(r.id, r); roomFloor.set(r.id, f.id); }
   const seatOf = id => { const s = staff.get(id); if (!s || !s.seat) return null; const r = room.get(s.seat[0]); return { room: r, seat: r.seats[s.seat[1]], floor: roomFloor.get(r.id) }; };
   const lobby = floors.floors.find(f => f.id === '1F'), my = lobby.corridor[0] + lobby.corridor[1] / 2;
-  return { staff, room, roomFloor, floors: floors.floors, seatOf, gate: [lobby.w - 34, my], lift: [40, my] };
+  const lab = floors.floors.find(f => f.id === 'A1'), ly = lab ? lab.corridor[0] + lab.corridor[1] / 2 : my;
+  // 연구소는 독립성을 위해 별관 A1에 따로 정문을 둔다. 연구소 사람은 그 문으로 드나든다
+  const door = s => s.dept === '연구소' && !s.branch && lab ? { floor: 'A1', gate: [lab.w - 34, ly], lift: [40, ly] } : { floor: '1F', gate: [lobby.w - 34, my], lift: [40, my] };
+  return { staff, room, roomFloor, floors: floors.floors, seatOf, gate: [lobby.w - 34, my], lift: [40, my], door };
 }
 
 // 이벤트 → 구간. role: 연출 종류, me: 대본에서 이 사람의 배역(A 보고자, B 상대, 숫자 참석자)
@@ -178,8 +181,9 @@ export function stateAt(W, TL, id, T) {
   if (!now && !iv && s.tz_off != null) return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: '현지 퇴근' };
   if (!now && !iv) {
     for (const [a, b] of pres) {
-      if (a > 0 && T >= a - WALK && T < a) return { floor: '1F', x: W.lift[0], y: W.lift[1], from: W.gate, commute: 'in', f: (T - a + WALK) / WALK, why: '출근 중' };
-      if (T > b && T <= b + WALK) return { floor: '1F', x: W.gate[0], y: W.gate[1], from: W.lift, commute: 'out', f: (T - b) / WALK, why: '퇴근' };
+      const D = W.door(s);
+      if (a > 0 && T >= a - WALK && T < a) return { floor: D.floor, x: D.lift[0], y: D.lift[1], from: D.gate, commute: 'in', f: (T - a + WALK) / WALK, why: '출근 중' };
+      if (T > b && T <= b + WALK) return { floor: D.floor, x: D.gate[0], y: D.gate[1], from: D.lift, commute: 'out', f: (T - b) / WALK, why: '퇴근' };
     }
     const N = s.nights || [], next = pres.find(([a]) => a > T);
     return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: next ? (next[0] > 1200 ? '야간조' : '출근 전') : N.includes(TL.wd - 2) ? '야간 후 휴무' : '퇴근' };
