@@ -669,3 +669,4 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
   #headline .eyebrow { font-size: 15px; } #headline .ttl { font: 600 30px/1.4 var(--sans); margin: 10px 0 16px; } #headline .ttl + .small { font-size: 15.5px; }
   #headline .mini-rank { gap: 36px; margin-top: 6px; } #headline .mini-rank ol { font-size: 18px; } #headline .mini-rank li { padding: 8px 0; } #headline li, #headline p { font-size: 17px; }
 }
+@media (min-width: 1101px) { .bld-wrap { grid-template-rows: auto 1fr auto; } }
