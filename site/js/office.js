@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -609,13 +609,14 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   };
   // 지나간 시각만 보여 준다. 오늘 아직 오지 않은 시각을 고르면 어제의 같은 시각으로 간다
   const goPast = async T => {
-    if (st.day === today && T > realT() && prevDay()) { st.day = prevDay(); main.querySelector('#day').value = st.day; await loadDay(); }
+    if (st.day === today && T > realT() && prevDay()) { st.day = prevDay(); main.querySelector('#day').value = st.day; main.querySelector('#day').dispatchEvent(new Event('sync')); await loadDay(); }
     return st.day === today ? Math.min(T, realT()) : T;
   };
   main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m === 'replay') scrubbed = false; setMode(b.dataset.m); });
   main.querySelectorAll('#spd button').forEach(b => b.onclick = () => { st.speed = +b.dataset.s; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); });
   const rng = main.querySelector('#rng');
   rng.oninput = () => { setMode('scrub'); st.T = st.day === today ? Math.min(+rng.value, realT()) : +rng.value; lastT = null; };
+  dayPick(main.querySelector('#day'));
   main.querySelector('#day').onchange = async e => { st.day = e.target.value; await loadDay(); if (st.day !== today) setMode('replay'); };
   main.querySelector('#lab').onchange = e => st.labels = e.target.checked;
 

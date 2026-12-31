@@ -2,7 +2,7 @@ import { tower } from './local.js';
 import { globe } from './globe.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog } from './util.js';
+import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick } from './util.js';
 import { playMeeting } from './meeting.js';
 import { playReport, playTalk } from './report.js';
 
@@ -29,7 +29,7 @@ export async function viewCompany(main, q) {
     <div id="co-body"></div>`;
   const go = (t, d = day) => location.hash = `#/company?tab=${t}&d=${d}`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
-  main.querySelector('#co-day').onchange = e => go(tab, e.target.value);
+  main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day'));
   { const on = main.querySelector('.tabs .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 40; } // 고른 탭이 줄 밖으로 밀려나지 않게
   const body = main.querySelector('#co-body');
   const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에

@@ -37,6 +37,15 @@ export const personCard = (s, now, p, more) => { const mood = p ? (p.stress > .6
   return `<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}${s.age ? ` · ${s.age}세` : ''}</span></div></div>
     ${now ? `<p class="pc-now">${esc(now)}</p>` : ''}${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
     <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>${more ? `<button class="btn on pc-go" data-staff="${s.id}">프로필 상세보기</button>` : ''}`; };
+// 날짜 고르기: 최근 닷새는 단추로, 그 앞 날짜는 접어 둔 목록으로. 원래의 select 는 숨겨 두고 값을 그대로 쓴다
+export function dayPick(sel) {
+  const days = [...sel.options].map(o => o.value), lab = d => `${+d.slice(5, 7)}.${+d.slice(8)} <small>${'일월화수목금토'[new Date(d + 'T12:00:00+09:00').getDay()]}</small>`;
+  const box = document.createElement('div'); box.className = 'daypick'; sel.hidden = true; sel.after(box);
+  const draw = () => { const cur = sel.value, near = days.slice(0, 5), old = days.slice(5);
+    box.innerHTML = `<div class="dp-row">${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<details class="dp-more" ${old.includes(cur) ? 'open' : ''}><summary>이전 날짜 ${old.length}일${old.includes(cur) ? ` · ${+cur.slice(5, 7)}.${+cur.slice(8)} 보는 중` : ''}</summary><div class="dp-row">${old.map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div></details>` : ''}`;
+    box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { sel.value = b.dataset.d; sel.dispatchEvent(new Event('change')); draw(); }); };
+  sel.addEventListener('sync', draw); draw();
+}
 export const touch = () => matchMedia('(hover: none)').matches;
 
 export const $ = (s, el = document) => el.querySelector(s);
