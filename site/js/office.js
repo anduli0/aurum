@@ -5,7 +5,7 @@ import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './deco
 import { loadWeather, wx, outfit } from './weather.js';
 import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART, PANTRYLOOK, drawPantry } from './local.js';
 
-const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+const ORDER = ['12F', 'PH', '11F', 'H', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 
 // ---------- 정적 배경 ----------
