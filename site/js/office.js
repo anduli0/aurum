@@ -277,7 +277,7 @@ function paintRoom(c, r, fl, books) {
   const G = [...groups.values()].map(g => ({ ...g, x0: Math.min(...g.xs) - 26, x1: Math.max(...g.xs) + 26, y0: Math.min(...g.ys) - 31, y1: Math.max(...g.ys) + (r.narrow ? 27 : 14) }));
   // 낮은 칸막이 벽: 팀과 팀 사이에만 세운다 (위에서 본 얇은 패널)
   const wall = (ax, ay, bx, by) => { c.strokeStyle = 'rgba(60,44,30,.55)'; c.lineWidth = 4.2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.strokeStyle = '#d9cdb3'; c.lineWidth = 2.4; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .7; c.stroke(); };
-  for (const s of r.seats) if (s.lead) { c.strokeStyle = 'rgba(120,150,170,.95)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(s.x - 10, s.y + 34); c.lineTo(s.x - 30, s.y + 34); c.lineTo(s.x - 30, s.y - 32); c.lineTo(s.x + 30, s.y - 32); c.lineTo(s.x + 30, s.y + 34); c.lineTo(s.x + 10, s.y + 34); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = .5; c.stroke(); } // 유리 칸막이
+  for (const s of r.seats) if (s.lead) { const L = s.x - 37, R = s.x + 37, T = s.y - 36, B = s.y + 38; c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(L, T, R - L, B - T); for (const [col, lw] of [['rgba(60,44,30,.5)', 3.4], ['#d9cdb3', 2], ['rgba(255,255,255,.6)', .6]]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(s.x - 11, B); c.lineTo(L, B); c.lineTo(L, T); c.lineTo(R, T); c.lineTo(R, B); c.lineTo(s.x + 11, B); c.stroke(); } } // 낮은 칸막이로 두른 자리. 앞쪽 가운데가 출입구
   for (const a of G) for (const b of G) {
     if (a === b) continue; // 팀을 네모로 두르지 않고, 팀과 팀 사이에만 낮은 칸막이를 세운다
     const sameRow = a.y0 < b.y1 && b.y0 < a.y1;
@@ -289,12 +289,12 @@ function paintRoom(c, r, fl, books) {
     }
   }
   for (const g of G) {
-    if (g.name === NOTEAM) continue;
+    if (NOTEAM) continue; // 팀 구획에 들어가 있으면 팀 이름은 문 위에만 적는다 (옆 팀 팻말이 잘려 보이지 않게)
     const { x0, y1 } = g;
     // 팻말: 칸막이 모서리에 세운 표지판 (종목팀은 티커와 종목명, 연구실은 연구실 이름)
     const tk = g.tk, nm = tk ? g.name.replace(' 팀', '') : g.name; // 한 줄 팻말: 티커 · 종목명 (연구실은 이름만)
     c.font = '700 11.4px "Pretendard Variable"'; const w1 = tk ? c.measureText(tk).width + 6 : 0; c.font = '600 10.4px "Pretendard Variable"'; const w2 = c.measureText(nm).width;
-    const pw = w1 + w2 + 14, ph = 16, px = x0 + 2, py = y1 + 2;
+    const pw = w1 + w2 + 14, ph = 16, px = Math.max(x + 8, Math.min(x + w - pw - 8, x0 + 2)), py = Math.min(y1 + 2, y + hh - ph - 4);
     BLOCK.push([px, py, pw, ph]);
     c.fillStyle = '#3a2a1c'; c.fillRect(px + 4, py - 3, 2, 3); c.fillRect(px + pw - 6, py - 3, 2, 3);
     c.fillStyle = '#17140f'; rr(c, px, py, pw, ph, 2.5); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .9; c.stroke();
@@ -311,7 +311,7 @@ function paintRoom(c, r, fl, books) {
 const RANK = { '수석 애널리스트': '수석', '애널리스트': '분석', '리서치 어시스턴트': 'RA', '선임연구원': '선임', '연구실장': '실장', '연구원': '연구원', '현지 애널리스트': '현지', '매니저': '매니저', '팀장': '팀장', '비서': '비서', '과장': '과장', 'C-Level': '', '부회장': '부회장', '회장': '회장', '연구소장': '소장', '부소장': '부소장', '감사본부장': '본부장', '지사장': '지사장' };
 const DOLLS = ['#e8c39e', '#f2b8c6', '#b9d7f0', '#f6e08a', '#cfe8c2'];
 function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이름표를 직급과 이름 두 줄로 (세로 배치)
-  const w = big ? 76 : s.lead ? 50 : 40, x = s.x - w / 2, y = s.y - 8;
+  const w = big ? 76 : s.lead ? 54 : 40, x = s.x - w / 2, y = s.y - 8;
   c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x + 2, y + 18, w, 4);
   c.fillStyle = big ? '#3e2a1c' : LOOK?.desk || '#6b4a32'; rr(c, x, y, w, 14, 2); c.fill();
   c.fillStyle = big ? '#2e1f15' : '#553a27'; c.fillRect(x, y + 12, w, 8);
@@ -335,9 +335,9 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이�
   }
   if (plate && two) {
     const i = plate.lastIndexOf(' '), a = i > 0 ? plate.slice(0, i) : '', n = plate.slice(i + 1); c.textAlign = 'center';
-    c.font = '700 10px "Pretendard Variable"'; const m = big ? 92 : 59, tw = Math.min(m, Math.max(w, c.measureText(n).width + 7)), th = a ? 21.5 : 13;
+    c.font = '700 10px "Pretendard Variable"'; const m = big ? 92 : s.lead ? 68 : 59, nw = c.measureText(n).width, fs = Math.max(7.4, Math.min(10, 10 * (m - 7) / nw)), tw = Math.min(m, Math.max(w, nw * fs / 10 + 7)), th = a ? 21.5 : 13;
     c.fillStyle = '#17140f'; rr(c, s.x - tw / 2, y + 12.2, tw, th, 1.5); c.fill(); c.strokeStyle = 'rgba(201,162,75,.7)'; c.lineWidth = .6; c.stroke();
-    c.fillStyle = '#f6e7bd'; c.fillText(n, s.x, y + 12.2 + th - 3.4, tw - 4); if (a) { c.font = '600 7.8px "Pretendard Variable"'; c.fillStyle = '#c9a24b'; c.fillText(a, s.x, y + 20.2, tw - 4); }
+    c.font = `700 ${fs}px "Pretendard Variable"`; c.fillStyle = '#f6e7bd'; c.fillText(n, s.x, y + 12.2 + th - 3.4); if (a) { c.font = '600 7.8px "Pretendard Variable"'; c.fillStyle = '#c9a24b'; c.fillText(a, s.x, y + 20.2, tw - 4); }
   } else if (plate) { // 책상 앞 명패: 직급과 이름. 방이 작게 보이면 이름만 크게 적는다
     const k = ZS < .85 ? Math.min(2.1, .85 / ZS) : 1, txt = k > 1.15 ? plate.split(' ').pop() : plate, fp = 7.4 * k;
     c.font = `600 ${fp}px "Pretendard Variable"`; const tw = Math.min(k > 1.15 ? 54 : w + 18, c.measureText(txt).width + 6), th = fp + 2.2;

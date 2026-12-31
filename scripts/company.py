@@ -725,7 +725,7 @@ def leads_apart(room, by):
             if by[s["id"]]["rank"] in LEAD:
                 s["lead"] = True
                 if room.get("narrow"):
-                    s["x"] -= 6
+                    s["x"] -= 10
 
 
 def seats(room, members, by):

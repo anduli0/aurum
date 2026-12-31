@@ -422,13 +422,13 @@ const SEEN = 'aurum_inq_seen';
 const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN)) || []; } catch { return []; } }; // 이 기기에서 열어 본 회신 (없어도 화면은 그대로 돈다)
 const mark = id => { try { localStorage.setItem(SEEN, JSON.stringify([...new Set([...seen(), id])].slice(-300))); } catch { } };
 const letter = (x, S) => { const p = S.get(x.expert), li = a => a.map(t => `<li>${esc(t)}</li>`).join('');
-  return `<article class="letter"><header><div class="lh-mark">A</div><div class="lh-name">AURUM</div><div class="lh-sub">RESEARCH · SEOUL</div></header>
+  return `<article class="reply"><header><div class="lh-mark">A</div><div class="lh-name">AURUM</div><div class="lh-sub">RESEARCH · SEOUL</div></header>
     <p class="lt-date">${kstTime(x.at)}</p><p class="lt-to">오너께</p><p class="lt-re">물으신 것 · ${esc(x.q)}</p>
     <p class="lt-main">${esc(x.summary)}</p>${(x.more || []).map(t => `<p>${esc(t)}</p>`).join('')}
     ${x.basis?.length ? `<h3>근거</h3><ul>${li(x.basis)}</ul>` : ''}${x.flip?.length ? `<h3>생각을 바꿀 조건</h3><ul>${li(x.flip)}</ul>` : ''}${x.deep ? `<h3>덧붙이는 말</h3><p>${esc(x.deep)}</p>` : ''}${x.gaps ? `<h3>확인하지 못한 것</h3><p>${esc(x.gaps)}</p>` : ''}
     <footer><div><p>${esc(p?.title || '')} 드림</p><p class="lt-name">${esc(p?.name || '')}</p><p class="small">${x.steps.map(s => `${esc(s.step)} ${esc(S.get(s.who)?.title || '')}`).join(' · ')}</p></div><div class="lt-seal">A</div></footer>
     <p class="lt-fine">AURUM의 회신은 AI가 만든 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></article>`; };
-export async function openLetter(x) { const S = await staff(); mark(x.id); openModal(`<div class="letter-wrap">${letter(x, S)}<p class="letter-act"><a class="btn" href="#/inbox" data-close>답신함</a><a class="btn ghost" href="#/inquiry/${x.id}" data-close>결재 과정 보기</a></p></div>`, sh => sh.classList.add('paper')); }
+export async function openLetter(x) { const S = await staff(); mark(x.id); openModal(`<div class="reply-wrap">${letter(x, S)}<p class="reply-act"><a class="btn" href="#/inbox" data-close>답신함</a><a class="btn ghost" href="#/inquiry/${x.id}" data-close>결재 과정 보기</a></p></div>`, sh => sh.classList.add('paper')); }
 // 봉투: 화면 가운데에 뜨고, 누르면 열려 답신이 나온다
 export function showEnvelope(x, more = 0) {
   document.getElementById('env')?.remove();
