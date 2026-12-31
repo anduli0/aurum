@@ -31,6 +31,8 @@ def main(offline=False):
         import company
         company.build()
         uni = read_json(COMPANY / "universe.json")
+    import needs
+    needs.sync(t0)  # 비어 있는 자리, 직원이 낸 요청을 살피고 채용을 명부에 반영한다
     stocks = uni["stocks"]
     log, real = [], []
     last = max((p.stem for p in (DATA / "runs").glob("*.json")), default="")

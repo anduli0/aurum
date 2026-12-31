@@ -13,7 +13,7 @@ export function wx(city, day, T) {
   const key = `${day}T${String(Math.floor(T / 60)).padStart(2, '0')}:00`;
   let i = -1; for (let k = 0; k < c.time.length; k++) if (c.time[k] <= key) i = k;
   if (i < 0) return null;
-  const kind = KIND(c.weather_code[i]), temp = c.temperature_2m[i];
+  const temp = c.temperature_2m[i], k0 = KIND(c.weather_code[i]), kind = k0 === 'rain' && temp <= 1 ? 'snow' : k0; // 제공처가 비로 알려도 기온이 1도 이하면 눈으로 내린다
   return { kind, name: NAME[kind], temp, cloud: c.cloud_cover[i], precip: c.precipitation[i], wet: kind === 'rain' || kind === 'snow',
     coat: temp < 8, scarf: temp < 0, hot: temp >= 27, at: c.time[i] };
 }

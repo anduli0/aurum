@@ -53,8 +53,8 @@ def macro(k):
     calm = [f"{n} 때문에 결론을 바꿀 일은 없다고 봅니다.", f"{josa(n, '은', '는')} 이번 글에서 한 줄이면 충분하다는 의견입니다.", f"{n}보다 종목 자체의 이유를 앞세워야 합니다.", f"{josa(n, '은', '는')} 지켜보되 본문은 그대로 두자는 쪽입니다."]
     loud = [f"{n} 변화를 첫 문단에 넣어야 합니다.", f"{josa(n, '을', '를')} 빼고는 오늘 판단을 설명할 수 없다고 봅니다."]
     m = MEAN[k][0 if up else 1] if s["big"] else MEAN[k][2]
-    return {"key": k, "mat": s["big"], "subj": n, "pos": loud if s["big"] else calm, "why": f"20거래일 동안 {s['chs']}, 지금 {s['last']}입니다. {m}.",
-            "flip": f"{josa(s['hi'], '을', '를')} 넘거나 {s['lo']} 아래로 내려가면 제가 먼저 다시 올리겠습니다.", "dec": f"{josa(n, '은', '는')} {'본문 첫 문단에' if s['big'] else '한 줄로만 언급'}", "do": f"{n} 20일 범위({s['lo']}~{s['hi']}) 이탈 확인"}
+    return {"key": k, "mat": s["big"], "subj": n, "pos": loud if s["big"] else calm, "why": f"{josa(n, '은', '는')} 20거래일 동안 {s['chs']} 움직여 지금 {s['last']}입니다. {m}.",
+            "flip": f"{josa(n, '이', '가')} {josa(s['hi'], '을', '를')} 넘거나 {s['lo']} 아래로 내려가면 제가 먼저 다시 올리겠습니다.", "dec": f"{josa(n, '은', '는')} {'본문 첫 문단에' if s['big'] else '한 줄로만 언급'}", "do": f"{n} 20일 범위({s['lo']}~{s['hi']}) 이탈 확인"}
 
 
 def stock(D, t, role="sr"):
@@ -72,7 +72,7 @@ def stock(D, t, role="sr"):
         vol = (sum(x * x for x in r) / len(r)) ** .5 * 252 ** .5 * 100
         low = dd < -25 or vol > 50
         return {"key": t + "f", "mat": low, "subj": f"{nm}의 확신 수준", "pos": f"{nm}의 확신을 한 단계 낮추자는 의견입니다." if low else f"{nm}의 확신은 지금 수준이 맞다고 봅니다.",
-                "why": f"1년 고점보다 {abs(dd):.0f}% 아래에 있고, 최근 석 달 변동성이 연 {vol:.0f}%입니다.", "flip": f"변동성이 연 {vol * (.8 if low else 1.3):.0f}%{' 아래로 내려오면 되돌리겠습니다' if low else '를 넘으면 낮추겠습니다'}.",
+                "why": f"{nm} 주가는 1년 고점보다 {abs(dd):.0f}% 아래에 있고, 최근 석 달 주가 변동성이 연 {vol:.0f}%입니다.", "flip": f"{nm}의 주가 변동성이 연 {vol * (.8 if low else 1.3):.0f}%{' 아래로 내려오면 되돌리겠습니다' if low else '를 넘으면 낮추겠습니다'}.",
                 "dec": f"{nm} 확신 {'한 단계 하향' if low else '유지'}", "do": f"{nm} 변동성 재계산"}
     if role == "biz":
         sp = _once(("m", "SPX"), lambda: feeds.macro("SPX"))
@@ -81,12 +81,12 @@ def stock(D, t, role="sr"):
             return None
         rel = (c[-1] / c[-64] - q[-1] / q[-64]) * 100
         return {"key": t + "b", "mat": abs(rel) > 5, "subj": f"{josa(nm, '과', '와')} 지수의 차이", "pos": f"{josa(nm, '이', '가')} 지수보다 {'강했다' if rel > 0 else '약했다'}는 사실을 앞에 써야 합니다." if abs(rel) > 5 else f"{josa(nm, '은', '는')} 지수와 따로 설명할 이유가 없습니다.",
-                "why": f"석 달 동안 S&P 500과 {rel:+.0f}%p 차이가 났습니다.", "flip": f"다음 한 달에 이 차이가 {abs(rel) / 2:.0f}%p 안으로 줄면 그 문장을 빼겠습니다." if abs(rel) > 5 else "차이가 5%p를 넘으면 따로 쓰겠습니다.",
+                "why": f"{nm}의 석 달 수익률은 S&P 500과 {rel:+.0f}%p 차이가 났습니다.", "flip": f"다음 한 달에 {nm}과 지수의 수익률 차이가 {abs(rel) / 2:.0f}%p 안으로 줄면 그 문장을 빼겠습니다." if abs(rel) > 5 else f"{nm}과 지수의 수익률 차이가 5%p를 넘으면 따로 쓰겠습니다.",
                 "dec": f"{nm} 지수 대비 성과를 {'첫 문단에' if abs(rel) > 5 else '주석에'}", "do": f"{nm} 상대 성과 표 작성"}
     ok = lo < d1 < hi
     return {"key": t, "subj": f"{nm} 판단", "pos": (f"{josa(nm, '이', '가')} 하루 {d1:+.1f}% 움직였지만 판단을 바꿀 일은 아니라고 봅니다." if ok else f"{nm}의 구간을 다시 내야 한다고 봅니다.") if abs(d1) >= 2 else [f"{nm}의 12개월 상승 확률 {y['p_up']}%를 유지하자는 의견입니다.", f"{josa(nm, '은', '는')} 숫자는 두고 설명을 고쳐야 합니다. 지금 {y['p_up']}%가 확신처럼 읽힙니다.", f"{josa(nm, '은', '는')} 12개월 {y['p_up']}%보다 한 달 구간을 앞에 써야 한다고 봅니다."],
-            "why": f"한 달 구간이 {lo:+.0f}%에서 {hi:+.0f}%인데 {'아직 그 안입니다' if ok else '하루 만에 벗어났습니다'}." if abs(d1) >= 2 else f"1개월은 {m['p_up']}%로 동전 던지기에 가깝습니다. 어제는 {d1:+.1f}%, 한 달 구간은 {lo:+.0f}%에서 {hi:+.0f}%입니다.",
-            "flip": f"종가가 {p(m['lo'])} 아래로 내려가면 제 판단부터 접겠습니다.", "dec": f"{nm} {'판단 유지' if ok else '구간 재산출'}", "do": f"{p(m['lo'])} 이탈 시 볼 항목 정리"}
+            "why": f"{nm}의 한 달 예측 구간은 현재가 대비 {lo:+.0f}%에서 {hi:+.0f}%인데, 어제 주가 등락 {d1:+.1f}%는 {'아직 그 안입니다' if ok else '하루 만에 그 구간을 벗어났습니다'}." if abs(d1) >= 2 else f"{nm}의 1개월 상승 확률은 {m['p_up']}%로 동전 던지기에 가깝습니다. 어제 주가 등락은 {d1:+.1f}%, 한 달 예측 구간은 현재가 대비 {lo:+.0f}%에서 {hi:+.0f}%입니다.",
+            "flip": f"{nm} 종가가 한 달 구간 하단인 {p(m['lo'])} 아래로 내려가면 제 판단부터 접겠습니다.", "dec": f"{nm} {'판단 유지' if ok else '구간 재산출'}", "do": f"{nm} 종가 {p(m['lo'])} 이탈 시 볼 항목 정리"}
 
 
 def track():
@@ -96,7 +96,7 @@ def track():
     if not o.get("hit"):
         return None
     w, y = hz.get("1w", {}).get("hit"), hz.get("12m", {}).get("hit")
-    return {"key": "track", "subj": "짧은 기간 예측의 쓰임", "pos": "짧은 기간 예측은 참고로만 쓰자는 의견입니다.", "why": f"소급 채점에서 방향을 맞힌 비율이 {'1주 ' + str(w) + '%, 12개월 ' + str(y) + '%' if w and y else '전체 ' + str(o['hit']) + '%'}입니다. 게다가 긴 기간은 겹친 표본이 많습니다.",
+    return {"key": "track", "subj": "짧은 기간 예측의 쓰임", "pos": "짧은 기간 예측은 참고로만 쓰자는 의견입니다.", "why": f"소급 채점에서 방향을 맞힌 비율이 {'1주 예측 ' + str(w) + '%, 12개월 예측 ' + str(y) + '%' if w and y else '전체 ' + str(o['hit']) + '%'}입니다. 게다가 긴 기간은 겹친 표본이 많습니다.",
             "flip": "실제 원장의 1주 성적이 석 달 연속 55%를 넘으면 생각을 바꾸겠습니다.", "dec": "짧은 기간 수치는 참고로 표시", "do": "기간별 적중률 표 갱신"}
 
 
@@ -122,8 +122,8 @@ def care(D, skip=0):
     if not ids:
         return None
     i, a = ids[0], D.A[ids[0]]
-    return {"key": "care" + str(skip), "subj": f"{D.S[i]['title']}의 업무량", "pos": f"이번 주는 {D.S[i]['title']}의 업무를 줄여야 합니다.", "why": f"스트레스가 {a['stress'] * 100:.0f}점이고 이달 반려가 {a.get('no', 0)}번 있었습니다.",
-            "flip": "다음 주에 스트레스가 40점 아래로 내려오면 원래대로 돌리겠습니다.", "dec": f"{D.S[i]['title']} 심층 분석 한 건 덜기", "do": "대신 맡을 사람 찾기"}
+    return {"key": "care" + str(skip), "subj": f"{D.S[i]['title']}의 업무량", "pos": f"이번 주는 {D.S[i]['title']}의 업무를 줄여야 합니다.", "why": f"{D.S[i]['title']}의 스트레스 지수가 100점 만점에 {a['stress'] * 100:.0f}점이고 이달 보고 반려가 {a.get('no', 0)}번 있었습니다.",
+            "flip": "다음 주에 스트레스 지수가 40점 아래로 내려오면 원래대로 돌리겠습니다.", "dec": f"{D.S[i]['title']} 심층 분석 한 건 덜기", "do": "대신 맡을 사람 찾기"}
 
 
 def _day(t):

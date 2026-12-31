@@ -940,22 +940,66 @@ def reputation(soc, st, i):
 EXECS = ("chairman", "vc", "cio", "ce", "qh", "hr_0", "lab_head")
 
 
-HIRES = {"2026-12-31": (17 * 60 + 20, "lab_head", ["lab_front_0", "lab_front_1"], "연구소 로비 안내 데스크", "로비를 연 뒤로 안내 데스크가 비어 있습니다. 방문객 접수와 출입 확인, 자료실 열람 안내를 맡을 사람이 필요합니다.")}
-
-
 def hires(D):
-    """인력 요청과 채용: 부서장이 HR에 요청하고, CPO가 승인해 뽑는다."""
-    h = HIRES.get(D.day.isoformat())
-    if not h or any(i not in D.S for i in h[2]):
+    """인력 요청과 채용: 책임자가 HR에 요청하고, CPO가 승인해 뽑는다 (company/hires.json, needs.py)."""
+    import needs
+    G = {}
+    for h in needs.load():
+        if h["date"] == D.day.isoformat() and h["id"] in D.S and h["by"] in D.S:
+            G.setdefault((h["by"], h["room"]), []).append(h)
+    for (boss, _), hs in G.items():
+        m, new, where, why, T = hs[0]["at"], [h["id"] for h in hs], hs[0]["where"], hs[0]["why"], D.S[boss]["title"]
+        D.memo(m, boss, "hr_0", f"인력 요청: {where}", f"{why} {len(new)}명을 요청드립니다.")
+        D.dm(m + 3, "hr_0", boss, [("hr_0", "요청 확인했습니다. 오늘 안으로 채용 절차를 마치겠습니다."), (boss, "고맙습니다. 자리가 비어 있는 동안 불편이 없게 서둘러 주세요."), ("hr_0", "네, 배치까지 제가 직접 챙기겠습니다.")])
+        D.memo(m + 12, "hr_0", "hr_5", "채용 일정", f"{where} {len(new)}명 채용 건입니다. 면접 일정과 입사 안내를 맡아 주세요.")
+        D.memo(m + 18, "hr_5", "hr_0", "Re: 채용 일정", "넵! 면접 일정 잡고 입사 안내 자료 준비해 두겠습니다.")
+        D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(D.S[i]['title'] for i in new)}.", ["hr_0", boss] + new)
+        D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청을 CPO가 승인했다. {', '.join(D.S[i]['title'] + ' ' + D.S[i]['name'] for i in new)}."})
+
+
+def requests(D):
+    """직원이 스스로 낸 요청과 받은 부서의 답 (needs.py 가 처리한 결과)."""
+    for x in read_json(DATA / "needs" / f"{D.day.isoformat()}.json") or []:
+        if x["by"] not in D.S or x["to"] not in D.S or x["by"] == x["to"]:
+            continue
+        D.memo(x["at"], x["by"], x["to"], f"{x['kind']} 요청", x["text"])
+        D.memo(x["at"] + 15, x["to"], x["by"], f"Re: {x['kind']} 요청", x["reply"])
+        D.say(x["at"] + 15, "인사" if x["kind"] == "인력" else "일정", f"[요청] {D.S[x['by']]['title']}의 {x['kind']} 요청: {x['text']} → {D.S[x['to']]['title']}: {x['reply']}", [x["by"], x["to"]])
+
+
+CUTE = [("입사 안내 자료 봤어요. 처음 온 사람도 헤매지 않겠던데요.", "넵! 감사합니다. 혹시... 빠진 건 없었나요?"), ("면접 일정표, 한 번에 맞춰 놨네요. 덕분에 살았어요.", "넵! 다행이에요."),
+        ("교육 자료 정리해 둔 거 봤어요. 손이 정말 야무지네요.", "넵! 감사합니다."), ("인사 서류 색인 누가 했나 했더니 Miru님이었군요. 찾기 쉬워졌어요.", "넵! 혹시... 불편한 데 있으면 말씀해 주세요."),
+        ("어제 부탁한 것 벌써 해 놨네요. 믿고 맡기게 돼요.", "넵! 감사합니다.")]
+TREAT = ["딸기 케이크", "쿠키", "귤", "초콜릿", "밀크티", "마카롱"]
+
+
+def miru(D):
+    """Miru는 팀의 귀여움을 받는다: 선배들이 일을 칭찬하고, 다른 부서 사람이 간식을 두고 가고, CPO가 챙긴다. 그만큼 친밀도와 평판이 오른다."""
+    S, A, r, me = D.S, D.A, rng("miru", D.day.isoformat()), "hr_5"
+    if D.wd >= 5 or me not in S:
         return
-    m, boss, new, where, why = h
-    T = D.S[boss]["title"]
-    D.memo(m, boss, "hr_0", f"인력 요청: {where}", f"{why} {len(new)}명을 요청드립니다.")
-    D.dm(m + 3, "hr_0", boss, [("hr_0", "요청 확인했습니다. 늦어져 죄송합니다. 오늘 안으로 채용 절차를 마치겠습니다."), (boss, "고맙습니다. 방문객이 그냥 돌아가는 일이 없게 서둘러 주세요."), ("hr_0", "네, 배치까지 제가 직접 챙기겠습니다.")])
-    D.memo(m + 12, "hr_0", "hr_5", "채용 일정", f"{where} {len(new)}명 채용 건입니다. 면접 일정과 입사 안내를 맡아 주세요.")
-    D.memo(m + 18, "hr_5", "hr_0", "Re: 채용 일정", "넵! 면접 일정 잡고 입사 안내 자료 준비해 두겠습니다.")
-    D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(D.S[i]['title'] for i in new)}.", ["hr_0", boss] + new)
-    D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청을 CPO가 승인했다. {', '.join(D.S[i]['title'] + ' ' + D.S[i]['name'] for i in new)}. {why.split('. ')[-1]}"})
+    k = D.day.toordinal()
+    a = ["hr_1", "hr_2", "hr_3", "hr_4"][k % 4]
+    m = 10 * 60 + 40 + r.randint(0, 30)
+    if D.free(a, m, m + 3) and D.free(me, m, m + 3):
+        x = CUTE[k % len(CUTE)]
+        D.add(m, "praise", a, me, x[0], dur=2, dlg=[["A", x[0]], ["B", x[1]]])
+        D.praised(a, me)
+        D.say(m, "칭찬", f"{josa(S[a]['title'], '이', '가')} Miru의 일을 칭찬했다: {x[0]}", [a, me])
+    pool = sorted((i for i in S if S[i]["dept"] != "HR" and not S[i].get("branch") and S[i]["rank"] not in ("회장", "부회장") and D.tr[i]["E"] + D.tr[i]["A"] > 1.1), key=lambda i: sum(map(ord, i)) * 7 % 101)
+    v, m2 = pool[k % len(pool)] if pool else None, 15 * 60 + 5 + r.randint(0, 25)
+    if v and D.free(v, m2, m2 + 4) and D.free(me, m2, m2 + 4):
+        t = TREAT[k % len(TREAT)]
+        D.add(m2, "consult", v, me, f"Miru님, {t} 두고 갈게요.", dur=3, dlg=[["A", f"Miru님, 지난번 입사 안내 고마웠어요. {t} 좀 드세요."], ["B", "넵! 감사합니다. 혹시... 같이 드실래요?"], ["A", "그럼 하나만요. 팀 분들이랑 나눠 드세요."]])
+        D.soc.bump(D.st, v, me, aff=2.5, why="간식 선물", day=D.day)
+        A[me]["mood"] = min(1, A[me]["mood"] + .04)
+        D.say(m2, "커피챗", f"{josa(S[v]['title'], '이', '가')} HR에 들러 Miru에게 {josa(t, '을', '를')} 두고 갔다.", [v, me])
+    if D.wd in (1, 3):
+        D.dm(16 * 60 + 40 + r.randint(0, 15), "hr_0", me, [("hr_0", "오늘 정리한 채용 일정표, 그대로 써도 되겠어요. 잘했어요."), (me, "넵! 감사합니다. 혹시... 고칠 곳 있으면 말씀해 주세요."), ("hr_0", "지금처럼만 하면 돼요. 퇴근 늦지 않게 하고요.")])
+        D.soc.bump(D.st, "hr_0", me, aff=1.5, why="CPO의 격려", day=D.day)
+    for j in ("hr_1", "hr_2", "hr_3", "hr_4"):  # 한 팀에서 매일 보는 사이
+        D.soc.bump(D.st, j, me, aff=.6)
+    A[me]["stress"] = max(0, A[me]["stress"] - .02)
 
 
 def exec_people(D):
@@ -1292,6 +1336,8 @@ def simulate(day, roster, stocks, cut=None):
         records_routine(D)
         exec_people(D)
         hires(D)
+        requests(D)
+        miru(D)
         socials(D)
         rest(D)
         secretaries(D)

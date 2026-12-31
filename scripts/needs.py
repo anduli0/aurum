@@ -1,0 +1,93 @@
+"""필요한 것은 각자 요청한다. 누가 시켜서가 아니라 그 자리의 책임자나 직원이 필요를 보고 요청을 내고,
+받는 부서가 실제 상태를 보고 정하며, 승인된 채용은 명부에 반영된다.
+
+- 규칙으로 보이는 필요: 사람이 있어야 하는 안내 데스크가 비어 있으면 그 건물 책임자가 HR에 인력을 요청한다.
+- 직원 에이전트의 요청: 그날 결정의 request ({"kind": "인력|교육|장비|일정", "text": ...}). 인력 요청은 그 방의 평균 스트레스가 50점을 넘을 때만 승인한다.
+- 요청과 답은 그날 사내 기록(쪽지, 메신저, 공지)에 남는다 (society.requests).
+기록: company/hires.json (채용), data/needs/<날짜>.json (그날 처리한 요청)"""
+import datetime as dt
+
+from common import COMPANY, DATA, now_kst, read_json, write_json
+
+PATH = COMPANY / "hires.json"
+OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0"}
+
+
+def load():
+    return read_json(PATH) or []
+
+
+def workday(d, n=0):
+    """d 뒤 n번째 평일 (n=0이면 d가 평일일 때 d)."""
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    for _ in range(n):
+        d += dt.timedelta(days=1)
+        while d.weekday() >= 5:
+            d += dt.timedelta(days=1)
+    return d
+
+
+def slot(now):
+    """요청을 낼 날짜와 시각(분). 근무 시간이 남았으면 20분 뒤, 아니면 다음 평일 아침."""
+    if now.weekday() < 5 and 9 <= now.hour < 17:
+        return now.date(), now.hour * 60 + now.minute + 20
+    return workday(now.date() + dt.timedelta(days=1 if now.hour >= 9 else 0)), 9 * 60 + 30
+
+
+def detect(now=None):
+    """새로 생긴 필요를 요청으로 만든다. 돌려주는 것: 새 채용 목록."""
+    now = now or now_kst()
+    H, new = load(), []
+    roster = {s["id"]: s for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]}
+    floors = (read_json(COMPANY / "floors.json") or {"floors": []})["floors"]
+    asked = {h["room"] for h in H}
+    day, at = slot(now)
+    for fl in floors:
+        for r in fl["rooms"]:
+            if r["type"] == "reception" and not r["seats"] and r["id"] not in asked:
+                boss = "lab_head" if fl["id"].startswith("A") else "admin_0"
+                why = "안내 데스크가 비어 있습니다. 방문객 접수와 출입 확인을 맡을 사람이 필요합니다."
+                new += [{"id": f"{r['id']}_f{k}", "title": f"{r['name']} {t}", "rank": "매니저", "dept": "행정/서무", "room": r["id"], "date": day.isoformat(), "at": at,
+                         "start": workday(day, 1).isoformat(), "by": boss, "where": f"{fl['id']} {r['name']}", "why": why} for k, t in enumerate(("매니저", "방문객 안내 담당"))]
+    import agents
+    st = (read_json(DATA / "society" / "state.json") or {}).get("agents", {})
+    done = read_json(DATA / "needs" / f"{now.date().isoformat()}.json") or []
+    seen = {x["by"] for x in done}
+    for i, d in ((agents.load(now.date()) or {}).get("people") or {}).items():
+        q = d.get("request")
+        if not q or i in seen or i not in roster:
+            continue
+        s, kind = roster[i], q["kind"]
+        x = {"by": i, "kind": kind, "text": q["text"], "to": OWNER.get(kind, "admin_0"), "at": slot(now)[1]}
+        if kind == "인력":
+            mates = [st[j]["stress"] for j, m in roster.items() if m["room"] == s["room"] and j in st]
+            load_ = sum(mates) / len(mates) * 100 if mates else 0
+            recent = any(h["room"] == s["room"] and h["date"] >= (now.date() - dt.timedelta(days=30)).isoformat() for h in H + new)
+            x["ok"] = load_ >= 50 and not recent
+            x["reply"] = (f"팀 평균 스트레스 지수가 {load_:.0f}점이라 한 명을 뽑겠습니다." if x["ok"] else
+                          "지난 30일 안에 같은 팀에 채용이 있었습니다. 새 사람이 자리 잡은 뒤 다시 보겠습니다." if recent else f"팀 평균 스트레스 지수가 {load_:.0f}점으로 기준(50점)에 못 미칩니다. 업무 조정부터 해 보겠습니다.")
+            if x["ok"]:
+                n = sum(h["room"] == s["room"] for h in H + new)
+                new.append({"id": f"{s['room']}_h{n}", "title": f"{s['title'].split(' ')[0]} 지원 담당", "rank": "매니저", "dept": s["dept"], "room": s["room"], "date": now.date().isoformat(), "at": x["at"],
+                            "start": workday(now.date(), 1).isoformat(), "by": i, "where": s["title"].split(" ")[0] + " 팀", "why": q["text"]})
+        else:
+            x["ok"], x["reply"] = True, {"교육": "다음 교육 일정에 넣겠습니다.", "장비": "오늘 안에 처리하겠습니다.", "일정": "일정 조정해 두었습니다."}.get(kind, "확인했습니다.")
+        done.append(x)
+        seen.add(i)
+    if done:
+        write_json(DATA / "needs" / f"{now.date().isoformat()}.json", done)
+    if new:
+        write_json(PATH, H + new)
+    return new
+
+
+def sync(now=None):
+    """필요를 살피고, 출근일이 된 채용이 명부에 없으면 명부를 다시 만든다."""
+    now = now or now_kst()
+    new = detect(now)
+    have = {s["id"] for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]}
+    if any(h["start"] <= now.date().isoformat() and h["id"] not in have for h in load()):
+        import company
+        company.build()
+    return len(new)

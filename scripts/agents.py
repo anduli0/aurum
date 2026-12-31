@@ -34,6 +34,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 낼 판단 그 자체(60자 이내). 무엇을 어떻게 하자는지 들어 있어야 한다. '제 판단은 이렇습니다'처럼 내용 없는 말은 쓰지 않는다", "meeting_why": "그 판단의 이유. brief 에 있는 숫자나 사실(90자 이내)", "meeting_flip": "내 판단이 틀렸다고 볼 조건(70자 이내)",
  "dm": null 또는 {"to": "id", "lines": [["me", "메신저 대화창에 보낼 말"], ["you", "상대 답"], ... 2~8줄]},
  "memo": null 또는 {"to": "id", "title": "쪽지 제목(20자 이내)", "body": "쪽지 본문. 대화창보다 조금 격식 있게 한두 문장"},
+ "request": null 또는 {"kind": "인력|교육|장비|일정", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다"},
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
  "rest": true 또는 false,
  "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치만)"}]}
@@ -148,6 +149,9 @@ def check(day=None):
             dm = p.get("dm")
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
                 clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 2)}
+            rq = p.get("request")
+            if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정") and rq.get("text"):
+                clean["request"] = {"kind": rq["kind"], "text": str(rq["text"])[:160]}
             mm = p.get("memo")
             if isinstance(mm, dict) and mm.get("to") in ok and mm.get("to") in roster and mm.get("body"):
                 clean["memo"] = {"to": mm["to"], "title": str(mm.get("title") or "쪽지")[:24], "body": str(mm["body"])[:160]}

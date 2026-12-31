@@ -37,7 +37,7 @@ export async function viewBuilding(main) {
     <div class="eyebrow">본사 · 서울</div>
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1>
     <div class="bld-wrap">
-      <div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
+      <div><div class="stage-date" id="sdate"></div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
         <div class="scene-bar"><span class="num" id="bt"></span><div class="chips" id="bs"><button data-t="" class="on">실시간</button><button data-t="350">출근길</button><button data-t="640">한낮</button><button data-t="1112">퇴근길</button><button data-t="1312">야간조 교대</button></div><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
         <div class="directory" id="dir"></div>
@@ -208,7 +208,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   for (const x of [TX + 36, TX + TW - 36]) out.push(`<rect x="${x - 10}" y="${GROUND - 18}" width="20" height="12" fill="#3a2f24"/><circle cx="${x}" cy="${GROUND - 24}" r="10" fill="#3e6b4a"/>`);
 
   el.innerHTML = `<svg viewBox="0 0 900 950" role="img" aria-label="AURUM 빌딩 측면도">${out.join('')}
-    </svg><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div>`;
+    </svg><div class="bld-clocks" id="clocks"></div>`;
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
   el.querySelector('#clocks').innerHTML = `<div><b>${md(todayKst())} ${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
@@ -231,8 +231,7 @@ function skyBridge(x0, x1, y, night) {
     <rect x="${x0}" y="${y + h - 4}" width="${w}" height="5" fill="#3a3128"/><rect x="${x0}" y="${y + h + 1}" width="${w}" height="2" fill="#c9a24b"/>
     ${Array.from({ length: 5 }, (_, i) => { const xx = x0 + (i + 1) * w / 6; return `<line x1="${xx}" y1="${y + 3 - Math.sin((i + 1) / 6 * Math.PI) * 8}" x2="${xx}" y2="${y + h - 4}" stroke="#c9a24b" stroke-width=".9"/>`; }).join('')}
     ${Array.from({ length: 6 }, (_, i) => `<line x1="${x0 + i * w / 6}" y1="${y + h - 4}" x2="${x0 + (i + 1) * w / 6}" y2="${y + 10}" stroke="rgba(201,162,75,.55)" stroke-width=".6"/>`).join('')}
-    <text x="${x0 + w / 2}" y="${y - 12}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="7.5" letter-spacing="2.2" fill="#e2c27a">SKY BRIDGE</text>
-    <text x="${x0 + w / 2}" y="${y + h + 13}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="9" fill="#f4eee2">구름다리</text></g>`;
+    <text x="${x0 + w / 2}" y="${y - 12}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="7.5" letter-spacing="2.2" fill="#e2c27a">SKY BRIDGE</text></g>`;
 }
 
 // AURUM 로고: 가는 금선 이중 원 안의 세리프 A 모노그램과 넓은 자간의 세리프 워드마크. 옥상 간판은 밤에 은은하게 빛난다

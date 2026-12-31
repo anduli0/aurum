@@ -56,7 +56,7 @@ function paintBackground(fl, hour, books, w) {
   }  if (fl.id === '3F' || fl.id === 'A3') { // 구름다리 문: 본관 3F와 연구소 A3를 잇는다. 누르면 건너간다
     c.fillStyle = '#bcd6e6'; rr(c, fl.w - 34, cy - 4, 28, ch + 8, 3); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1.6; c.stroke();
     c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 21, cy - 4, 2, ch + 8);
-    c.font = '700 8.8px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#5a4a2a'; c.fillText(fl.id === '3F' ? '구름다리 →' : '← 구름다리', fl.w - 20, cy - 8);
+    c.font = '700 8.8px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#5a4a2a'; c.fillText(fl.id === '3F' ? '연구소 →' : '← 본사', fl.w - 20, cy - 8);
   }
   if (fl.id === 'A1') { // 연구소 정문: 본사 로비를 거치지 않고 드나든다
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#8fb3a0'; c.lineWidth = 2; c.stroke();
@@ -378,7 +378,7 @@ export async function viewFloor(main, fid, q) {
     </div>
     <div class="office-wrap">
       <div>
-        <button class="skip" id="unfocus" hidden></button><div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="stage-date" id="sdate"></div></div>
+        <button class="skip" id="unfocus" hidden></button><div class="stage-date" id="sdate"></div><div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div></div>
 
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
@@ -409,7 +409,6 @@ export async function viewFloor(main, fid, q) {
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
     cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px';
     c.setTransform(scale * dpr, 0, 0, scale * dpr, -ox * scale * dpr, -oy * scale * dpr);
-    main.querySelector('#sdate')?.classList.toggle('up', !!focus && focus.row === 'top'); // 방문이 아래에 있으면 시각은 위로 비킨다
     const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
   };
   fit(); window.addEventListener('resize', fit);
@@ -675,7 +674,7 @@ export async function viewFloor(main, fid, q) {
     if (!a && x < 80 && Math.abs(y - CORR_MID) < 80) { // 엘리베이터: 층 버튼 창
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
       popover(`<div class="eyebrow">${br ? '해외 지사 이동' : fid[0] === 'A' ? '연구소 엘리베이터' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
-        ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : fid[0] === 'A' ? '<p class="small muted" style="margin:8px 0 0">본사는 A3의 구름다리 문으로 건너갑니다.</p>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);
+        ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : fid[0] === 'A' ? '<p class="small muted" style="margin:8px 0 0">본사는 A3 복도 끝 문으로 건너갑니다.</p>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);
       return;
     }
     if (focus && atDoor(x, y)) { focus = focus.parent || null; fit(); tip(null); return; } // 방문을 누르면 층 전체로 나간다
@@ -695,6 +694,20 @@ export async function viewFloor(main, fid, q) {
       return;
     }
     if (!focus.parent) { const tm = teamsOf(focus).find(k => x >= k.rect[0] && x <= k.rect[0] + k.rect[2] && y >= k.rect[1] && y <= k.rect[1] + k.rect[3]); if (tm) return enter(tm); } // 팀이 여럿인 방에서는 팀 구획으로 한 번 더
+    if (r.id === 'archive') { // 기록보관소: 보관 중인 기록의 목록. 누르면 그 기록을 연다
+      Promise.all([api('reports/index.json'), api('society/index.json'), api('universe.json'), api('records.json').catch(() => null)]).then(([reps, ds, uni, rec]) => {
+        const days = ds.slice().reverse(), sec = (t, n, body, open) => `<details class="acc" ${open ? 'open' : ''}><summary><span><b>${t}</b></span><span class="tag">${n}</span></summary><div style="padding:10px 16px">${body}</div></details>`;
+        const byDay = (tab, l) => days.map(d => `<a class="tag" data-close href="#/company?tab=${tab}&d=${d}">${d} ${l}</a>`).join(' ');
+        openModal(`<div class="sheet-body"><div class="eyebrow">B1 · 기록보관소</div><h2 class="title" style="font-size:22px">보관 기록</h2>
+          ${rec ? `<p class="small muted">보관 파일 ${rec.files_after.toLocaleString()}개 · ${(rec.bytes_after / 1048576).toFixed(1)}MB · 마지막 정리 ${esc(rec.date)}. 예측 원장, 리포트, 이벤트 기록은 지우지 않습니다.</p>` : ''}
+          ${sec('리포트', reps.length + '건', `<ul class="nl">${reps.map(x => `<li><a data-close href="#/report/${x.id}"><span class="num faint">${esc(x.date)}</span> ${esc(x.title)}</a></li>`).join('')}</ul>`, true)}
+          ${sec('회의록', days.length + '일', byDay('minutes', '회의록'))}${sec('결재 기록', days.length + '일', byDay('sign', '결재'))}${sec('업무 산출물', days.length + '일', byDay('work', '산출물'))}
+          ${sec('활동 일지', days.length + '일', byDay('log', '일지'))}${sec('공지·브리핑', days.length + '일', byDay('notice', '공지'))}
+          ${sec('예측 원장', uni.stocks.length + '종목', uni.stocks.map(s => `<a class="tag" data-close href="#/stock/${s.ticker}">${esc(s.name)} 원장</a>`).join(' '))}
+          ${sec('성적과 자체 개선 기록', '1', '<a class="tag" data-close href="#/track">성적표와 바꾼 기록</a>')}</div>`, sh => sh.classList.add('wide'));
+      });
+      return;
+    }
     if (r.type === 'meeting' || r.type === 'board') {
       const T = st.T; const live = [...TL.by.values()].flat().find(iv => iv.role === 'present' && iv.at === r.id && T >= iv.s && T < iv.e);
       openModal(`<div class="sheet-body"><div class="eyebrow">${fid} · ${esc(r.name)}</div>

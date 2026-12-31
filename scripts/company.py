@@ -1,7 +1,7 @@
 """직원 명부(roster.json)와 층 구성(floors.json)을 만든다. 같은 입력이면 언제나 같은 결과."""
 import staffing
 import voice
-from common import COMPANY, read_json, rng, write_json
+from common import COMPANY, now_kst, read_json, rng, write_json
 
 W = 1300                  # 층 평면의 최대 너비
 CORR_H = 70               # 복도
@@ -390,11 +390,17 @@ def build():
         link("brief_0", f"brief_{i}")
     by["brief_2"]["rel"]["collab"].append("hr_2")
 
-    # 2026-12-31: 연구소장의 인력 요청으로 HR이 연구소 로비 안내 데스크 직원 2명을 뽑았다 (society.hires). 기존 직원의 이름과 얼굴이 바뀌지 않게 맨 뒤에 더한다
-    add("lab_front_0", "연구소 안내 데스크 매니저", "매니저", "행정/서무", "lab_lobby", gender="f", new_hire=True)
-    add("lab_front_1", "연구소 방문객 안내 담당", "매니저", "행정/서무", "lab_lobby", new_hire=True)
-    by.update({s["id"]: s for s in staff[-2:]})
-    link("admin_0", "lab_front_0"), link("lab_front_0", "lab_front_1")
+    # 요청으로 뽑은 사람들 (needs.py 가 company/hires.json 에 쌓는다). 기존 직원의 이름과 얼굴이 바뀌지 않게 맨 뒤에 더한다
+    for h in read_json(COMPANY / "hires.json") or []:
+        if h["start"] <= now_kst().date().isoformat():
+            add(h["id"], h["title"], h["rank"], h["dept"], h["room"], gender=h.get("gender"), new_hire=True)
+            staff[-1]["joined"] = h["start"]
+            if "안내" in h["title"]:  # 직무에 맞는 채용: 안내 데스크는 접객 실무 경력으로 뽑는다
+                y = 2013 + sum(map(ord, h["id"])) % 8
+                staff[-1].update(edu=[{"school": ["경희대학교", "세종대학교", "한양대학교"][y % 3], "degree": "학사", "major": "호텔경영학", "year": y}], career="호텔 접객 출신", awards=["서비스 우수 직원 표창"],
+                                 career_list=[{"org": "특급 호텔 프런트 데스크", "years": f"{y}~{y + 4}"}, {"org": "대기업 본사 안내 데스크 매니저", "years": f"{y + 4}~2026"}])
+            by[h["id"]] = staff[-1]
+            link(h["by"] if h["by"] in by and h["rank"] != by[h["by"]]["rank"] and not h["id"].endswith("1") else "admin_0", h["id"])
     for sid, tone in (("chairman", "#f9d9c2"), ("vc", "#fde6d6")):  # 오너 지시: 회장·부회장은 백인
         by[sid]["look"]["skin"] = tone
     unique_faces(staff)
@@ -415,10 +421,10 @@ def build():
     m["in_team"] = "HR 막내지만 회사가 가장 기대하는 유망주다. 조용히 일을 똑부러지게 해내 팀에서 귀여움을 받는다."
     m["power"] = max(m["power"], 44)
     for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
-        role = {"리서치 어시스턴트", "보조"} | {b[1] for b in BRANCHES}  # 직급·지역 이름은 업무가 아니다
-        x["duties"] = [k for k in x["keywords"] if k not in role]
         x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]  # 박사 학위 없는 사람에게 박사 논문상은 없다
         x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
+    import duties
+    duties.assign(staff, stocks, {k: d["name"] for k, d in desks.items()}, staffing.MACRO_KW)  # 사람마다 정해진 자기 일
     voice.assign(staff)  # 사람마다 다른 말투와 말버릇
     floors = layout(by)
     roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "초기 배정값 (주간 채점 가동 전)",
