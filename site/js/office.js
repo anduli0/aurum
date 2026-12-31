@@ -277,10 +277,10 @@ function paintRoom(c, r, fl, books) {
     if (a === b) continue; // 팀을 네모로 두르지 않고, 팀과 팀 사이에만 낮은 칸막이를 세운다
     const sameRow = a.y0 < b.y1 && b.y0 < a.y1;
     if (sameRow && a.x1 <= b.x0 + 4 && b.x0 - a.x1 < 60 && !G.some(g => g !== a && g !== b && g.x0 > a.x1 - 2 && g.x1 < b.x0 + 2 && g.y0 < a.y1 && a.y0 < g.y1)) {
-      const mx = (a.x1 + b.x0) / 2; wall(mx, Math.max(a.y0, b.y0) - 4, mx, Math.min(a.y1, b.y1) + 2);
+      const mx = (a.x1 + b.x0) / 2, ya = Math.max(a.y0, b.y0) - 4, yb = Math.min(a.y1, b.y1) + 2, ym = (ya + yb) / 2; wall(mx, ya, mx, ym - 17); wall(mx, ym + 17, mx, yb); // 가운데는 터서 옆 팀과 오간다
     }
     if (!sameRow && a.y1 <= b.y0 + 6 && b.y0 - a.y1 < 72 && a.x0 < b.x1 && b.x0 < a.x1) {
-      const my = (a.y1 + b.y0) / 2 + 4; wall(Math.min(a.x0, b.x0) + 6, my, Math.max(a.x1, b.x1) - 6, my);
+      const my = (a.y1 + b.y0) / 2 + 4, xa = Math.min(a.x0, b.x0) + 6, xb = Math.max(a.x1, b.x1) - 6, xm = (xa + xb) / 2; wall(xa, my, xm - 20, my); wall(xm + 20, my, xb, my);
     }
   }
   for (const g of G) {
@@ -288,14 +288,14 @@ function paintRoom(c, r, fl, books) {
     const { x0, y1 } = g;
     // 팻말: 칸막이 모서리에 세운 표지판 (종목팀은 티커와 종목명, 연구실은 연구실 이름)
     const tk = g.tk, nm = tk ? g.name.replace(' 팀', '') : g.name; // 한 줄 팻말: 티커 · 종목명 (연구실은 이름만)
-    c.font = '700 8.8px "Pretendard Variable"'; const w1 = tk ? c.measureText(tk).width + 5 : 0; c.font = '600 7.7px "Pretendard Variable"'; const w2 = c.measureText(nm).width;
-    const pw = w1 + w2 + 12, ph = 12, px = x0 + 2, py = y1 + 3;
+    c.font = '700 11.4px "Pretendard Variable"'; const w1 = tk ? c.measureText(tk).width + 6 : 0; c.font = '600 10.4px "Pretendard Variable"'; const w2 = c.measureText(nm).width;
+    const pw = w1 + w2 + 14, ph = 16, px = x0 + 2, py = y1 + 2;
     BLOCK.push([px, py, pw, ph]);
     c.fillStyle = '#3a2a1c'; c.fillRect(px + 4, py - 3, 2, 3); c.fillRect(px + pw - 6, py - 3, 2, 3);
-    c.fillStyle = '#17140f'; rr(c, px, py, pw, ph, 2); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.stroke();
+    c.fillStyle = '#17140f'; rr(c, px, py, pw, ph, 2.5); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .9; c.stroke();
     c.textAlign = 'left';
-    if (tk) { c.fillStyle = '#e2c27a'; c.font = '700 8.8px "Pretendard Variable"'; c.fillText(tk, px + 6, py + 9); }
-    c.fillStyle = '#f4eee2'; c.font = '600 7.7px "Pretendard Variable"'; c.fillText(nm, px + 6 + w1, py + 8.9);
+    if (tk) { c.fillStyle = '#e2c27a'; c.font = '700 11.4px "Pretendard Variable"'; c.fillText(tk, px + 7, py + 12); }
+    c.fillStyle = '#f4eee2'; c.font = '600 10.4px "Pretendard Variable"'; c.fillText(nm, px + 7 + w1, py + 11.8);
   }
   // 책상과 의자 (자리 뒤쪽 의자, 앞쪽 책상은 캐릭터 위에 그린다)
   for (const s of r.seats) if (!s.screen && r.type !== 'cafe' && r.type !== 'kitchen') { c.fillStyle = '#2a211b'; rr(c, s.x - 9, s.y - 26, 18, 18, 6); c.fill(); }

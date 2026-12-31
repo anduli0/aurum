@@ -846,7 +846,7 @@ def spots(room):
     if room["type"] == "wc":
         if room["id"].startswith("wc_m"):  # 남자 화장실: 소변기 둘과 칸막이 둘
             return {"stand": [[x + 20, y + 146], [x + w - 20, y + 146]], "urinal": [[x + 18, y + 70], [x + w - 18, y + 70]]}
-        return {"stand": [[x + 20, y + 84], [x + w - 20, y + 84], [x + 20, y + 146]]}
+        return {"stand": [[x + 20, y + 84], [x + w - 20, y + 84], [x + 20, y + 146], [x + w - 20, y + 146]]}  # 여자 화장실: 칸 넷
     if room["type"] == "canteen":  # 4인 식탁을 두 줄로. 식사 약속은 한 식탁에 둘러앉는다
         cols, rows = max(1, (w - 40) // 112), max(1, (h - 30) // 80)
         tables = []
