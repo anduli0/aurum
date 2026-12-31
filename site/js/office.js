@@ -273,7 +273,7 @@ function paintRoom(c, r, fl, books) {
   }
   // 파티션: 한 방 안에서 팀(종목팀·연구실)이 나뉘면 낮은 칸막이와 팀 이름표로 구분한다
   const groups = new Map();
-  for (const st of r.seats) if (st.grp) { if (!groups.has(st.grp)) groups.set(st.grp, { name: st.gname, xs: [], ys: [] }); const g = groups.get(st.grp); g.xs.push(st.x); g.ys.push(st.y); if (st.pod) g.tk = st.pod; if (st.box) g.box = true; }
+  for (const st of r.seats) if (st.grp) { if (!groups.has(st.grp)) groups.set(st.grp, { name: st.gname, xs: [], ys: [] }); const g = groups.get(st.grp); g.xs.push(st.x); g.ys.push(st.y); if (st.pod) g.tk = st.pod; if (st.box) g.box = true; if (/_sr$|_l$/.test(st.id || '') && !g.lead) g.lead = st; }
   const G = [...groups.values()].map(g => ({ ...g, x0: Math.min(...g.xs) - 26, x1: Math.max(...g.xs) + 26, y0: Math.min(...g.ys) - 31, y1: Math.max(...g.ys) + (r.narrow ? 27 : 14) }));
   // 낮은 칸막이 벽: 팀과 팀 사이에만 세운다 (위에서 본 얇은 패널)
   const wall = (ax, ay, bx, by) => { c.strokeStyle = 'rgba(60,44,30,.55)'; c.lineWidth = 4.2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.strokeStyle = '#d9cdb3'; c.lineWidth = 2.4; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .7; c.stroke(); };
@@ -294,7 +294,7 @@ function paintRoom(c, r, fl, books) {
     // 팻말: 칸막이 모서리에 세운 표지판 (종목팀은 티커와 종목명, 연구실은 연구실 이름)
     const tk = g.tk, nm = tk ? g.name.replace(' 팀', '') : g.name; // 한 줄 팻말: 티커 · 종목명 (연구실은 이름만)
     c.font = '700 11.4px "Pretendard Variable"'; const w1 = tk ? c.measureText(tk).width + 6 : 0; c.font = '600 10.4px "Pretendard Variable"'; const w2 = c.measureText(nm).width;
-    const pw = w1 + w2 + 14, ph = 16, px = Math.max(x + 8, Math.min(x + w - pw - 8, x0 - 2)), py = Math.max(y + 6, g.y0 - ph - 7); // 팀 바로 위 왼쪽 모서리에 건다 (아래에 달면 아랫줄 팀 것으로 보인다)
+    const pw = w1 + w2 + 14, ph = 16, px = Math.max(x + 8, Math.min(x + w - pw - 8, g.lead ? g.lead.x - pw / 2 : x0 - 2)), py = Math.max(y + 6, (g.lead ? g.lead.y - 31 : g.y0) - ph - 7); // 수석 자리 앞에 세운다 // 팀 바로 위 왼쪽 모서리에 건다 (아래에 달면 아랫줄 팀 것으로 보인다)
     BLOCK.push([px, py, pw, ph]);
     c.fillStyle = '#3a2a1c'; c.fillRect(px + 4, py + ph, 2, 4); c.fillRect(px + pw - 6, py + ph, 2, 4);
     c.fillStyle = '#17140f'; rr(c, px, py, pw, ph, 2.5); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .9; c.stroke();
