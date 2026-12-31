@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "14:58",
+ "as_of": "15:00",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -2018,7 +2018,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 11
+   "reach": 13
   }
  ],
  "relations": [],
@@ -2026,7 +2026,7 @@
  "dissent": null,
  "ai": {
   "decided": 312,
-  "used": 228,
+  "used": 237,
   "by": "Claude Code agents",
   "from": "11:27",
   "last": "13:43"

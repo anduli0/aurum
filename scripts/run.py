@@ -106,7 +106,9 @@ def main(offline=False):
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
                               f"예측 리포트 {len(made)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
     today = t0.date()
-    step("예측 오차 진단", "quant_1", "score_room", lambda: len(diagnose.run(stocks)["groups"]))
+    step("예측 오차 진단 (모델 검증팀)", "valid_1", "valid_desk", lambda: len(diagnose.run(stocks)["groups"]))
+    import stress
+    step("스트레스 시나리오 산출", "stress_1", "stress_desk", lambda: stress.run(stocks))
     step("이벤트 기록·사이트 내보내기", "admin_2", "ops_desk", lambda: export(t0, uni, scores, bt, notes, log, col, real))
     pers = step("개인 리포트 작성", "head_bigtech", "bigtech_head", lambda: reports.write_personal(stocks, today))
     if pers:

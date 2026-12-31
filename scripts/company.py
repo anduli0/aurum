@@ -39,10 +39,12 @@ FLOORS = [
         ("bot", "compliance", "컴플라이언스 부문", "team", 520),
         ("bot", "c9_pantry", "탕비실", "pantry", 240)]),
     ("8F", "퀀트 · 기술적분석", "예측 집계실, 기술적분석 데스크, 채점실", [
-        ("top", "quant_room", "예측 집계실", "board", 560),
+        ("top", "quant_room", "예측 집계실", "board", 500),
         ("top", "ta_desk", "기술적분석 데스크", "team", 300),
-        ("bot", "score_room", "채점실", "meeting", 360),
-        ("bot", "q8_pantry", "탕비실", "pantry", 240)]),
+        ("top", "stress_desk", "스트레스테스트 시나리오팀", "team", 280),
+        ("bot", "score_room", "채점실", "meeting", 320),
+        ("bot", "valid_desk", "모델 검증팀", "team", 280),
+        ("bot", "q8_pantry", "탕비실", "pantry", 200)]),
     ("7F", "RA 거시 · 유가", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀", [
         ("top", "macro_desk", "거시 데스크", "team", 760),
         ("top", "macro_head", "거시 과장실", "office", 260),
@@ -232,6 +234,11 @@ def build():
         add(f"ta_{i}", k, "수석 애널리스트" if i == 0 else "애널리스트", "기술적분석", "ta_desk")
     for i, k in enumerate(["집계 담당 퀀트", "채점 담당 퀀트", "구간 보정 담당 퀀트"]):
         add(f"quant_{i}", k, "애널리스트", "Quant", "quant_room")
+    # 스트레스테스트 시나리오팀과 모델 검증팀 (2026-12-31 신설). 검증팀은 예측 쪽과 독립되게 감사본부장에게 보고한다
+    for i, k in enumerate(["스트레스테스트 팀장", "시나리오 설계 담당", "충격 분석 담당"]):
+        add(f"stress_{i}", k, "팀장" if i == 0 else "애널리스트", "Quant", "stress_desk", new_hire=True)
+    for i, k in enumerate(["모델 검증 팀장", "예측 오차 진단 담당", "독립 재현 담당"]):
+        add(f"valid_{i}", k, "팀장" if i == 0 else "애널리스트", "Quant", "valid_desk", new_hire=True)
     # 2026-12-31 신설: 유가 분석팀, 여론 분석팀
     for i, k in enumerate(["유가 분석팀장", "원유 수급 담당", "에너지 지정학 담당"]):
         add(f"oil_{i}", k, "팀장" if i == 0 else "애널리스트", "유가 분석", "oil_desk", new_hire=True)
@@ -330,6 +337,8 @@ def build():
         by[s["senior"]]["rel"]["collab"].append(f"macro_{1 + i % 12}")
     link("vc", "cio"), link("vc", "ce"), link("vc", "qh"), link("chairman", "vc")
     link("head_macro", "macro_1"), link("audit_head", "comp_0")
+    link("qh", "stress_0"), link("stress_0", "stress_1"), link("stress_0", "stress_2")
+    link("audit_head", "valid_0"), link("valid_0", "valid_1"), link("valid_0", "valid_2")
     # 연구소 보고선: 연구원 → 선임연구원 → 연구실장 → 부소장 → 연구소장. 지사 직원 → 지사장 → 부소장
     link("lab_head", "lab_deputy")
     for i in range(len(LABS)):
@@ -409,6 +418,7 @@ def build():
             {"date": staffing.HIRED, "title": "여론 분석팀 신설", "text": "3F에 여론 분석팀 4명을 새로 뽑았다. 주요 인사의 공개 발언을 매일 모아 방향과 의도를 읽는다."},
             {"date": staffing.HIRED, "title": "연구소 확대 개편", "text": "부소장직을 새로 두고, 연구실 9곳에 선임연구원과 연구원을 한 명씩 더 배치했다. 해외협력실을 신설해 연구소 별관을 3개 층으로 늘렸다."},
             {"date": staffing.HIRED, "title": "해외 지사 12곳 개소", "text": "런던, 싱가포르, 파리, 뉴욕, 프랑크푸르트, 호찌민, 상하이, 도쿄, 홍콩, 뭄바이, 두바이, 모스크바 지사에 지사장과 파견 선임연구원, 현지 채용 인력을 배치했다."},
+            {"date": "2026-12-31", "title": "스트레스테스트 시나리오팀·모델 검증팀 신설", "text": "8F에 두 팀을 새로 뒀다. 시나리오팀은 종목마다 과거 최악의 한 달과 꼬리 충격을 계산해 예측 구간이 견디는지 본다. 검증팀은 예측 쪽과 독립되게 감사본부장에게 보고하며, 예측 오차를 진단하고 결과를 다시 계산해 확인한다."},
             {"date": "2026-12-31", "title": "HR 신입 채용: Miru", "text": "HR팀에 막내 코디네이터 Miru를 뽑았다. 고려대 국제학부, LSE 인사·조직 석사, 부쉐론 HR 경력. 회사가 가장 기대하는 유망주다."},
             {"date": "2026-12-31", "title": "샌프란시스코 지사 개소", "text": "AI 산업과 연구 동향을 가장 먼저 파악하려고 미국 서부 샌프란시스코에 지사를 열었다. 지사장, 파견 선임연구원, AI 산업 애널리스트, AI 연구·모델 동향 담당, 운영 매니저 5명을 배치했다."},
             {"date": staffing.HIRED, "title": "HR 조직개편: 거시 데스크 3개 팀", "text": "HR이 업무 묶음을 검토해 거시 데스크를 통화·금리팀(FED·지표통계·외환), 자본시장팀(M&A·밸류에이션·배당·지수·펀드), 리스크·실물팀(거시 Risk·선물·섹터·부동산)으로 나누고 낮은 칸막이로 구획했다. 연구소 경제학 연구실의 의견을 받았다."},

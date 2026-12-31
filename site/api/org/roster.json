@@ -1062,7 +1062,9 @@
    "power": 85,
    "rel": {
     "mentor": "vc",
-    "mentees": [],
+    "mentees": [
+     "stress_0"
+    ],
     "rival": "lab_0",
     "collab": []
    },
@@ -12034,6 +12036,637 @@
    "seat": [
     "quant_room",
     4
+   ]
+  },
+  {
+   "id": "stress_0",
+   "name": "Vaughn Takeda",
+   "title": "스트레스테스트 팀장",
+   "rank": "팀장",
+   "dept": "Quant",
+   "room": "stress_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "하버드대",
+     "degree": "학사",
+     "major": "경영학",
+     "year": 2001
+    },
+    {
+     "school": "시카고대",
+     "degree": "MBA",
+     "major": "",
+     "year": 2007
+    }
+   ],
+   "career_list": [
+    {
+     "org": "자산운용사 리서치 애널리스트",
+     "years": "2007~2016"
+    },
+    {
+     "org": "롱숏 헤지펀드 섹터 포트폴리오 매니저",
+     "years": "2016~2026"
+    }
+   ],
+   "career": "바이사이드 출신",
+   "awards": [
+    "CFA",
+    "사내 최우수 리포트상",
+    "올해의 딜 실사팀 선정"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "직설적",
+    "섬세함",
+    "엉뚱함"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "수영",
+    "와인 테이스팅"
+   ],
+   "strength": "가설을 빨리 세우고 빨리 버린다",
+   "weakness": "커피 없이는 오전이 없다",
+   "quirk": "\"그래서 숫자가 뭐예요?\"",
+   "pride": "성적표를 전부 공개하는 회사는 여기뿐입니다. 자신 있으니까요.",
+   "bio": "하버드대에서 경영학 전공. 직전 경력은 롱숏 헤지펀드 섹터 포트폴리오 매니저. AURUM에서는 스트레스테스트 팀장 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": 0.75,
+    "trend": 0.4,
+    "risk": 0.29,
+    "conviction": 0.63
+   },
+   "look": {
+    "g": "m",
+    "skin": "#f2c9a8",
+    "hair": "#6e4c31",
+    "style": "crop",
+    "eyes": "#55505e",
+    "eye": "sharp",
+    "brow": "arched",
+    "mouth": "smile",
+    "face": "soft",
+    "h": 1.02,
+    "suit": "#1f2a44",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#1f3a68",
+    "tie_kind": "bow",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": true,
+    "mole": false,
+    "blush": "#f4a39a",
+    "hairpin": null,
+    "glasses": "round",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 51,
+   "rel": {
+    "mentor": "qh",
+    "mentees": [
+     "stress_1",
+     "stress_2"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "age": 49,
+   "seat": [
+    "stress_desk",
+    0
+   ]
+  },
+  {
+   "id": "stress_1",
+   "name": "Kenji Dunmore",
+   "title": "시나리오 설계 담당",
+   "rank": "애널리스트",
+   "dept": "Quant",
+   "room": "stress_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "싱가포르국립대",
+     "degree": "학사",
+     "major": "경제학",
+     "year": 2017
+    },
+    {
+     "school": "MIT",
+     "degree": "MBA",
+     "major": "",
+     "year": 2020
+    }
+   ],
+   "career_list": [
+    {
+     "org": "글로벌 투자은행 주식리서치부 어소시에이트",
+     "years": "2020~2026"
+    }
+   ],
+   "career": "셀사이드 리서치 출신",
+   "awards": [
+    "CAIA",
+    "전미 대학 토론대회 우승"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "섬세함",
+    "사교적",
+    "수줍음"
+   ],
+   "work_style": "반대 논리부터 세우고 시작한다",
+   "hobby": [
+    "요트",
+    "와인 테이스팅"
+   ],
+   "strength": "남들이 안 보는 각주를 읽는다",
+   "weakness": "월요일 아침에 말수가 없다",
+   "quirk": "\"그래서 숫자가 뭐예요?\"",
+   "pride": "최고가 모인 곳에서 최고 기준으로 일합니다. 그게 AURUM입니다.",
+   "bio": "싱가포르국립대에서 경제학 전공. 직전 경력은 글로벌 투자은행 주식리서치부 어소시에이트. AURUM에서는 시나리오 설계 담당 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": -0.27,
+    "trend": -0.07,
+    "risk": 0.93,
+    "conviction": 0.14
+   },
+   "look": {
+    "g": "m",
+    "skin": "#f2c9a8",
+    "hair": "#5a2f3a",
+    "style": "wavy",
+    "eyes": "#55505e",
+    "eye": "sharp",
+    "brow": "worried",
+    "mouth": "open",
+    "face": "soft",
+    "h": 1.03,
+    "suit": "#2a2f55",
+    "pattern": "pinstripe",
+    "vest": false,
+    "tie": "#8b8f99",
+    "tie_kind": "tie",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "beard": "goatee",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f4a39a",
+    "hairpin": null,
+    "glasses": "half",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 35,
+   "rel": {
+    "mentor": "stress_0",
+    "mentees": [
+     "stress_1_ra"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "age": 32,
+   "seat": [
+    "stress_desk",
+    1
+   ]
+  },
+  {
+   "id": "stress_2",
+   "name": "Imogen Yardley",
+   "title": "충격 분석 담당",
+   "rank": "애널리스트",
+   "dept": "Quant",
+   "room": "stress_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "스탠퍼드대",
+     "degree": "학사",
+     "major": "경영학",
+     "year": 2013
+    }
+   ],
+   "career_list": [
+    {
+     "org": "자산운용사 리서치 애널리스트",
+     "years": "2013~2026"
+    }
+   ],
+   "career": "바이사이드 출신",
+   "awards": [
+    "학부 수석 졸업 (숨마 쿰 라우데)"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "사교적",
+    "대담함",
+    "엉뚱함"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "필름 카메라",
+    "퍼즐"
+   ],
+   "strength": "누구와도 금방 친해진다",
+   "weakness": "메모가 본인만 알아보는 암호다",
+   "quirk": "\"이건 가설입니다\"",
+   "pride": "틀린 예측도 지우지 않는 회사, 그래서 제 이름을 걸 수 있습니다.",
+   "bio": "스탠퍼드대에서 경영학 전공. 직전 경력은 자산운용사 리서치 애널리스트. AURUM에서는 충격 분석 담당 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": 0.53,
+    "trend": 0.47,
+    "risk": 0.19,
+    "conviction": 0.87
+   },
+   "look": {
+    "g": "f",
+    "skin": "#f9d9c2",
+    "hair": "#3a3a44",
+    "style": "pixie",
+    "eyes": "#3a2a20",
+    "eye": "sparkle",
+    "brow": "thick",
+    "mouth": "smile",
+    "face": "round",
+    "h": 0.98,
+    "suit": "#d9c7e0",
+    "pattern": "check",
+    "vest": false,
+    "tie": "#3a7a8a",
+    "tie_kind": "none",
+    "shoes": "#17181c",
+    "bottom": "skirt",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f4a39a",
+    "hairpin": "band",
+    "glasses": "square",
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 35,
+   "rel": {
+    "mentor": "stress_0",
+    "mentees": [
+     "stress_2_ra"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "age": 37,
+   "seat": [
+    "stress_desk",
+    3
+   ]
+  },
+  {
+   "id": "valid_0",
+   "name": "Lorelei Kingsley",
+   "title": "모델 검증 팀장",
+   "rank": "팀장",
+   "dept": "Quant",
+   "room": "valid_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "칼텍",
+     "degree": "학사",
+     "major": "재무·금융",
+     "year": 1996
+    },
+    {
+     "school": "도쿄대",
+     "degree": "MBA",
+     "major": "",
+     "year": 1999
+    }
+   ],
+   "career_list": [
+    {
+     "org": "자산운용사 리서치 애널리스트",
+     "years": "1999~2012"
+    },
+    {
+     "org": "자산운용사 펀드매니저",
+     "years": "2012~2026"
+    }
+   ],
+   "career": "바이사이드 출신",
+   "awards": [
+    "CFA",
+    "학부 수석 졸업 (숨마 쿰 라우데)",
+    "올해의 딜 실사팀 선정",
+    "리서치 정확도 평가 섹터 1위"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "꼼꼼함",
+    "차분함",
+    "사교적"
+   ],
+   "work_style": "새벽형. 개장 세 시간 전에 이미 자리에 있다",
+   "hobby": [
+    "SF 소설",
+    "첼로"
+   ],
+   "strength": "가설을 빨리 세우고 빨리 버린다",
+   "weakness": "디저트를 못 지나친다",
+   "quirk": "\"좋아요, 다음\"",
+   "pride": "틀린 예측도 지우지 않는 회사, 그래서 제 이름을 걸 수 있습니다.",
+   "bio": "칼텍에서 재무·금융 전공. 직전 경력은 자산운용사 펀드매니저. AURUM에서는 모델 검증 팀장 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": -0.56,
+    "trend": 0.63,
+    "risk": 0.69,
+    "conviction": 0.38
+   },
+   "look": {
+    "g": "f",
+    "skin": "#e6b48c",
+    "hair": "#5a2f3a",
+    "style": "half",
+    "eyes": "#1f1a18",
+    "eye": "round",
+    "brow": "thick",
+    "mouth": "open",
+    "face": "long",
+    "h": 1.02,
+    "suit": "#e8d5a0",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#8b8f99",
+    "tie_kind": "none",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f29aa8",
+    "hairpin": "band",
+    "glasses": null,
+    "acc": [
+     "earrings",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 53,
+   "rel": {
+    "mentor": "audit_head",
+    "mentees": [
+     "valid_1",
+     "valid_2"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "age": 54,
+   "seat": [
+    "valid_desk",
+    0
+   ]
+  },
+  {
+   "id": "valid_1",
+   "name": "Genevieve Prescott",
+   "title": "예측 오차 진단 담당",
+   "rank": "애널리스트",
+   "dept": "Quant",
+   "room": "valid_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "하버드대",
+     "degree": "학사",
+     "major": "경제학",
+     "year": 2012
+    }
+   ],
+   "career_list": [
+    {
+     "org": "글로벌 전략 컨설팅펌 비즈니스 애널리스트",
+     "years": "2012~2019"
+    },
+    {
+     "org": "글로벌 전략 컨설팅펌 인게이지먼트 매니저",
+     "years": "2019~2026"
+    }
+   ],
+   "career": "전략 컨설팅 출신",
+   "awards": [
+    "CFA",
+    "학과 최우수 졸업논문상"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "의리파",
+    "카리스마",
+    "대담함"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "베이킹",
+    "서예"
+   ],
+   "strength": "틀렸을 때 가장 먼저 인정한다",
+   "weakness": "회의가 길어지면 낙서를 한다",
+   "quirk": "\"좋아요, 다음\"",
+   "pride": "이 팀에서 일한다는 게 제 가장 큰 자랑입니다.",
+   "bio": "하버드대에서 경제학 전공. 직전 경력은 글로벌 전략 컨설팅펌 인게이지먼트 매니저. AURUM에서는 예측 오차 진단 담당 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": -0.48,
+    "trend": -0.98,
+    "risk": 1.0,
+    "conviction": 0.65
+   },
+   "look": {
+    "g": "f",
+    "skin": "#fde6d6",
+    "hair": "#1c1612",
+    "style": "hime",
+    "eyes": "#55505e",
+    "eye": "round",
+    "brow": "soft",
+    "mouth": "smile",
+    "face": "soft",
+    "h": 1.03,
+    "suit": "#e8d5a0",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#2f5a3f",
+    "tie_kind": "ribbon",
+    "shoes": "#c99a7a",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f29aa8",
+    "hairpin": "ribbon",
+    "glasses": null,
+    "acc": [
+     "earrings",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 36,
+   "rel": {
+    "mentor": "valid_0",
+    "mentees": [
+     "valid_1_ra"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "age": 37,
+   "seat": [
+    "valid_desk",
+    3
+   ]
+  },
+  {
+   "id": "valid_2",
+   "name": "Wren Finch",
+   "title": "독립 재현 담당",
+   "rank": "애널리스트",
+   "dept": "Quant",
+   "room": "valid_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "예일대",
+     "degree": "학사",
+     "major": "경영학",
+     "year": 2019
+    }
+   ],
+   "career_list": [
+    {
+     "org": "글로벌 전략 컨설팅펌 비즈니스 애널리스트",
+     "years": "2019~2022"
+    },
+    {
+     "org": "글로벌 전략 컨설팅펌 인게이지먼트 매니저",
+     "years": "2022~2026"
+    }
+   ],
+   "career": "전략 컨설팅 출신",
+   "awards": [
+    "사내 최우수 리포트상"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "허당미",
+    "냉철함",
+    "수다쟁이"
+   ],
+   "work_style": "새벽형. 개장 세 시간 전에 이미 자리에 있다",
+   "hobby": [
+    "첼로",
+    "고양이 집사"
+   ],
+   "strength": "회의를 20분 안에 끝낸다",
+   "weakness": "완벽주의라 마감이 아슬아슬하다",
+   "quirk": "\"좋아요, 다음\"",
+   "pride": "우리 리포트에는 근거 없는 문장이 한 줄도 없습니다.",
+   "bio": "예일대에서 경영학 전공. 직전 경력은 글로벌 전략 컨설팅펌 인게이지먼트 매니저. AURUM에서는 독립 재현 담당 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": 0.2,
+    "trend": 0.55,
+    "risk": 0.76,
+    "conviction": 0.35
+   },
+   "look": {
+    "g": "f",
+    "skin": "#e6b48c",
+    "hair": "#7b3b2a",
+    "style": "twin",
+    "eyes": "#1f1a18",
+    "eye": "smile",
+    "brow": "soft",
+    "mouth": "small",
+    "face": "soft",
+    "h": 1.05,
+    "suit": "#17181c",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#1f3a68",
+    "tie_kind": "none",
+    "shoes": "#6b1f2a",
+    "bottom": "skirt",
+    "beard": "none",
+    "freckles": true,
+    "mole": false,
+    "blush": "#f7b0a0",
+    "hairpin": null,
+    "glasses": null,
+    "acc": [
+     "pearls",
+     "scarf"
+    ]
+   },
+   "cover": [],
+   "power": 42,
+   "rel": {
+    "mentor": "valid_0",
+    "mentees": [
+     "valid_2_ra"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "age": 31,
+   "seat": [
+    "valid_desk",
+    1
    ]
   },
   {
@@ -26658,7 +27291,8 @@
    "rel": {
     "mentor": null,
     "mentees": [
-     "comp_0"
+     "comp_0",
+     "valid_0"
     ],
     "rival": null,
     "collab": []
@@ -34212,6 +34846,406 @@
    "seat": [
     "quant_room",
     5
+   ]
+  },
+  {
+   "id": "stress_1_ra",
+   "name": "Rafferty Whitmore",
+   "title": "시나리오 설계 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "Quant",
+   "room": "stress_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "예일대",
+     "degree": "학사",
+     "major": "경영학",
+     "year": 2022
+    }
+   ],
+   "career_list": [
+    {
+     "org": "전략 컨설팅펌 인턴",
+     "years": "2022~2026"
+    }
+   ],
+   "career": "신진 리서치 인재",
+   "awards": [
+    "전미 대학 토론대회 우승"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "데이터 정리",
+    "리서치 어시스턴트",
+    "보조",
+    "자료 수집",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "유머러스",
+    "대담함",
+    "수다쟁이"
+   ],
+   "work_style": "혼자 깊게 파고든 뒤 한 번에 공유한다",
+   "hobby": [
+    "피아노",
+    "마라톤"
+   ],
+   "strength": "틀렸을 때 가장 먼저 인정한다",
+   "weakness": "회의가 길어지면 낙서를 한다",
+   "quirk": "\"일단 커피부터요\"",
+   "pride": "AURUM 배지를 달고 출근하는 아침이 제일 좋습니다.",
+   "bio": "예일대에서 경영학 전공. 직전 경력은 전략 컨설팅펌 인턴. AURUM에서는 시나리오 설계 리서치 어시스턴트 자리에서 자료 수집 · 데이터 정리 · 보조 업무를 맡는다.",
+   "tendency": {
+    "optimism": 0.19,
+    "trend": 0.58,
+    "risk": 0.83,
+    "conviction": 0.35
+   },
+   "look": {
+    "g": "m",
+    "skin": "#f9d9c2",
+    "hair": "#e3cfa0",
+    "style": "slick",
+    "eyes": "#3a2a20",
+    "eye": "droopy",
+    "brow": "soft",
+    "mouth": "cat",
+    "face": "round",
+    "h": 0.95,
+    "suit": "#3f3329",
+    "pattern": "plain",
+    "vest": true,
+    "tie": "#8b8f99",
+    "tie_kind": "bow",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "beard": "goatee",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f7b0a0",
+    "hairpin": null,
+    "glasses": null,
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 18,
+   "rel": {
+    "mentor": "stress_1",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "age": 27,
+   "seat": [
+    "stress_desk",
+    2
+   ]
+  },
+  {
+   "id": "stress_2_ra",
+   "name": "Felix Whitmore",
+   "title": "충격 분석 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "Quant",
+   "room": "stress_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "스탠퍼드대",
+     "degree": "학사",
+     "major": "재무·금융",
+     "year": 2021
+    }
+   ],
+   "career_list": [
+    {
+     "org": "전략 컨설팅펌 인턴",
+     "years": "2021~2026"
+    }
+   ],
+   "career": "신진 리서치 인재",
+   "awards": [
+    "국제수학올림피아드 은메달"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "데이터 정리",
+    "리서치 어시스턴트",
+    "보조",
+    "자료 수집",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "직설적",
+    "과묵함",
+    "냉철함"
+   ],
+   "work_style": "새벽형. 개장 세 시간 전에 이미 자리에 있다",
+   "hobby": [
+    "필름 카메라",
+    "테니스"
+   ],
+   "strength": "회의를 20분 안에 끝낸다",
+   "weakness": "커피 없이는 오전이 없다",
+   "quirk": "\"반증 조건은요?\"",
+   "pride": "어디 다니냐고 물으면 그냥 웃습니다. AURUM이니까요.",
+   "bio": "스탠퍼드대에서 재무·금융 전공. 직전 경력은 전략 컨설팅펌 인턴. AURUM에서는 충격 분석 리서치 어시스턴트 자리에서 자료 수집 · 데이터 정리 · 보조 업무를 맡는다.",
+   "tendency": {
+    "optimism": 0.13,
+    "trend": -0.54,
+    "risk": 0.36,
+    "conviction": 0.24
+   },
+   "look": {
+    "g": "m",
+    "skin": "#f9d9c2",
+    "hair": "#2e211a",
+    "style": "mop",
+    "eyes": "#3a2a20",
+    "eye": "round",
+    "brow": "arched",
+    "mouth": "open",
+    "face": "soft",
+    "h": 1.05,
+    "suit": "#1f2a44",
+    "pattern": "pinstripe",
+    "vest": false,
+    "tie": "#2f5a3f",
+    "tie_kind": "tie",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": true,
+    "mole": false,
+    "blush": "#f7b0a0",
+    "hairpin": null,
+    "glasses": "round",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 27,
+   "rel": {
+    "mentor": "stress_2",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "age": 29,
+   "seat": [
+    "stress_desk",
+    4
+   ]
+  },
+  {
+   "id": "valid_1_ra",
+   "name": "Ines Bellamy",
+   "title": "예측 오차 진단 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "Quant",
+   "room": "valid_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "도쿄대",
+     "degree": "학사",
+     "major": "경제학",
+     "year": 2024
+    }
+   ],
+   "career_list": [
+    {
+     "org": "전략 컨설팅펌 인턴",
+     "years": "2024~2026"
+    }
+   ],
+   "career": "신진 리서치 인재",
+   "awards": [
+    "학부 수석 졸업 (숨마 쿰 라우데)"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "데이터 정리",
+    "리서치 어시스턴트",
+    "보조",
+    "자료 수집",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "경쟁적",
+    "호기심 많음",
+    "고집 셈"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "미술관 순례",
+    "수영"
+   ],
+   "strength": "남들이 안 보는 각주를 읽는다",
+   "weakness": "경쟁 상대의 성적표를 자꾸 확인한다",
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "pride": "AURUM의 숫자는 우리가 끝까지 책임집니다.",
+   "bio": "도쿄대에서 경제학 전공. 직전 경력은 전략 컨설팅펌 인턴. AURUM에서는 예측 오차 진단 리서치 어시스턴트 자리에서 자료 수집 · 데이터 정리 · 보조 업무를 맡는다.",
+   "tendency": {
+    "optimism": 0.48,
+    "trend": -0.95,
+    "risk": 0.88,
+    "conviction": 0.8
+   },
+   "look": {
+    "g": "f",
+    "skin": "#f2c9a8",
+    "hair": "#6e4c31",
+    "style": "bun",
+    "eyes": "#3a2a20",
+    "eye": "sharp",
+    "brow": "worried",
+    "mouth": "smile",
+    "face": "round",
+    "h": 0.96,
+    "suit": "#22304a",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#3a7a8a",
+    "tie_kind": "ribbon",
+    "shoes": "#ece4d4",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f7b0a0",
+    "hairpin": null,
+    "glasses": null,
+    "acc": [
+     "earrings",
+     "pearls"
+    ]
+   },
+   "cover": [],
+   "power": 22,
+   "rel": {
+    "mentor": "valid_1",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "age": 25,
+   "seat": [
+    "valid_desk",
+    4
+   ]
+  },
+  {
+   "id": "valid_2_ra",
+   "name": "Magnus Delacroix",
+   "title": "독립 재현 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "Quant",
+   "room": "valid_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "프린스턴대",
+     "degree": "학사",
+     "major": "경제학",
+     "year": 2024
+    }
+   ],
+   "career_list": [
+    {
+     "org": "AI 스타트업 데이터 인턴",
+     "years": "2024~2026"
+    }
+   ],
+   "career": "신진 리서치 인재",
+   "awards": [
+    "국제수학올림피아드 은메달"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "데이터 정리",
+    "리서치 어시스턴트",
+    "보조",
+    "자료 수집",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "차분함",
+    "신중함",
+    "냉철함"
+   ],
+   "work_style": "숫자를 세 번 검산한 뒤에야 보낸다",
+   "hobby": [
+    "미술관 순례",
+    "마라톤"
+   ],
+   "strength": "남들이 안 보는 각주를 읽는다",
+   "weakness": "디저트를 못 지나친다",
+   "quirk": "\"AURUM답게 갑시다\"",
+   "pride": "이 팀에서 일한다는 게 제 가장 큰 자랑입니다.",
+   "bio": "프린스턴대에서 경제학 전공. 직전 경력은 AI 스타트업 데이터 인턴. AURUM에서는 독립 재현 리서치 어시스턴트 자리에서 자료 수집 · 데이터 정리 · 보조 업무를 맡는다.",
+   "tendency": {
+    "optimism": -0.25,
+    "trend": 0.46,
+    "risk": 0.79,
+    "conviction": 0.72
+   },
+   "look": {
+    "g": "m",
+    "skin": "#fde6d6",
+    "hair": "#2c3550",
+    "style": "short",
+    "eyes": "#6b4a2a",
+    "eye": "smile",
+    "brow": "soft",
+    "mouth": "open",
+    "face": "round",
+    "h": 1.06,
+    "suit": "#3a2f3f",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#8b8f99",
+    "tie_kind": "tie",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f29aa8",
+    "hairpin": null,
+    "glasses": null,
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "cover": [],
+   "power": 20,
+   "rel": {
+    "mentor": "valid_2",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "age": 26,
+   "seat": [
+    "valid_desk",
+    2
    ]
   },
   {

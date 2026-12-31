@@ -70,8 +70,8 @@ function houseView(f, S) {
 }
 
 export async function viewStock(main, tk) {
-  let f, reps, track; const S = await staff();
-  try { [f, reps, track] = await Promise.all([api(`forecast/${tk}.json`), api('reports/index.json'), api('track/summary.json')]); }
+  let f, reps, track, sx; const S = await staff();
+  try { [f, reps, track, sx] = await Promise.all([api(`forecast/${tk}.json`), api('reports/index.json'), api('track/summary.json'), api('stress.json').catch(() => null)]); }
   catch (e) { return loadErr(main, `${tk}: ${e.message}`); }
   const st = { hz: '12m', tab: 'fc' };
   const cur = f.currency;
@@ -94,6 +94,7 @@ export async function viewStock(main, tk) {
         <td class="n">${chg(x.chg)}</td><td class="n">${x.p_up}%</td><td>${esc(x.conf)}${x.conf_hit ? `<span class="small faint num"> · 과거 ${x.conf_hit}%</span>` : ''}</td><td class="num small">${x.target}</td><td><span class="tag ${statTag(x.status)}">${esc(x.status)}</span>${x.stage && x.stage !== '정기' ? ` <span class="tag">${esc(x.stage)}</span>` : ''}</td></tr>`).join('')}</table></div>
       <p class="small faint">발행 ${sel?.issued_at ? kstDate(sel.issued_at) + ' ' + kstTime(sel.issued_at) : '—'} KST. 수치를 누르면 변경 사유가 보입니다.<br>50% 구간은 실제 가격이 그 안에 들 확률이 절반이라는 뜻입니다. 신뢰도 옆 숫자는 같은 산식이 최근 500거래일 동안 방향을 맞힌 비율이며, 이 종목과 전 종목의 성적을 섞은 값입니다. 상승장이 끌어올린 몫이 들어 있습니다.</p>
       ${houseView(f, S)}
+      ${(x => x ? `<div class="panel" style="margin-top:16px"><h2 class="sec">스트레스테스트</h2><p>과거 최악의 한 달 <b class="down">${x.worst_1m}%</b>, 하위 1% 한 달 <b class="down">${x.tail1_1m}%</b>${x.band_lo_1m != null ? `. 지금 1개월 50% 구간 하단은 ${x.band_lo_1m}%로, 1% 꼬리 충격보다 ${x.gap}%p 얕습니다` : ''}.</p><p class="small muted">스트레스테스트 시나리오팀 · 과거 ${x.obs}개 한 달 구간</p></div>` : '')((sx?.rows || []).find(r => r.ticker === tk))}
       <div class="grid2" style="margin-top:22px">
         <div class="panel"><h2 class="sec"><span class="rn">I</span>핵심 근거</h2><ol class="facts">${f.facts.map(x => `<li>${fnLink(esc(x), f)}</li>`).join('')}</ol>
           <h2 class="sec" style="margin-top:20px"><span class="rn">II</span>반증 조건</h2><ul class="facts" style="list-style:none">${f.counter.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -211,7 +212,10 @@ export async function viewReports(main) {
     ${tabsHtml(tabs, 'all')}<div id="list"></div>`;
   const draw = k => {
     const l = idx.filter(r => k === 'all' || r.kind === k);
-    main.querySelector('#list').innerHTML = l.length ? l.map(repItem(S)).join('') : `<div class="empty"><b>${empty[k][0]}</b>${empty[k][1]}</div>`;
+    // 날짜별 아코디언: 가장 최근 날만 펼쳐 두고 나머지는 접는다
+    const by = new Map(); for (const r of l) { if (!by.has(r.date)) by.set(r.date, []); by.get(r.date).push(r); }
+    main.querySelector('#list').innerHTML = l.length ? [...by.entries()].map(([d, rs], i) => `<details class="acc" ${i ? '' : 'open'}><summary><b>${kstDate(d + 'T12:00:00+09:00')}</b><span class="muted small">${rs.length}건</span></summary>${rs.map(repItem(S)).join('')}</details>`).join('')
+      : `<div class="empty"><b>${empty[k][0]}</b>${empty[k][1]}</div>`;
   };
   bindTabs(main, draw); draw('all');
 }
