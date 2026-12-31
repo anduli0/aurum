@@ -85,7 +85,7 @@ BOSS = 70  # 이 파워부터는 임원: 말에 격이 있어야 한다
 
 def accept(r, S, x, a):
     """x가 a의 식사·커피 청에 답한다. 말투는 두 사람의 위아래를 따른다."""
-    px, pa = S[x]["power"], S[a]["power"]
+    px, pa = S[x].get("power_base", S[x]["power"]), S[a].get("power_base", S[a]["power"])
     if px >= BOSS:
         return r.choice(["좋습니다. 나도 함께하지요.", "시간 됩니다. 같이 합시다.", "좋지요. 그때 봅시다."])
     if px - pa >= 12:
@@ -96,15 +96,15 @@ def accept(r, S, x, a):
 
 
 def invite(r, kind, S, a, b, group=None):
-    up = lambda x: S[x]["power"] - S[a]["power"] >= 12  # 윗사람에게 청할 때
+    up = lambda x: S[x].get("power_base", S[x]["power"]) - S[a].get("power_base", S[a]["power"]) >= 12  # 윗사람에게 청할 때
     if group:
-        top = S[a]["power"] >= BOSS
+        top = S[a].get("power_base", S[a]["power"]) >= BOSS
         return [(a, f"오늘 {kind} 같이 합시다. 12층에서 봅시다." if top else f"오늘 {kind} 함께하실 분 계신가요? 12층에서 뵙겠습니다." if any(up(x) for x in group[1:]) else f"오늘 {kind} 같이 하실 분! 12층에서 봬요.")] +             [(x, accept(r, S, x, a)) for x in group[1:]] + [(a, f"{len(group)}명이군요. 자리는 잡아 두라고 하겠습니다." if top else f"{len(group)}명이네요. 제가 자리 잡아 두겠습니다.")]
     if kind == "저녁":
         ask = "오늘 저녁 시간 괜찮으십니까? 드릴 말씀도 있습니다." if up(b) else r.choice(["오늘 저녁 시간 돼요? 한잔 살게요.", "퇴근하고 저녁 어때요? 할 얘기도 있고요."])
-        return [(a, ask), (b, accept(r, S, b, a) if abs(S[a]["power"] - S[b]["power"]) >= 12 or S[b]["power"] >= BOSS else r.choice(["좋아요. 일곱 시쯤?", "오늘 딱 그게 필요했어요."]))]
+        return [(a, ask), (b, accept(r, S, b, a) if abs(S[a].get("power_base", S[a]["power"]) - S[b].get("power_base", S[b]["power"])) >= 12 or S[b].get("power_base", S[b]["power"]) >= BOSS else r.choice(["좋아요. 일곱 시쯤?", "오늘 딱 그게 필요했어요."]))]
     ask = f"오늘 {kind} 함께하실 시간 있으십니까?" if up(b) else r.choice([f"오늘 {kind} 같이 해요?", "12층 식당 같이 가요?", "점심 약속 있어요?"])
-    return [(a, ask), (b, accept(r, S, b, a) if abs(S[a]["power"] - S[b]["power"]) >= 12 or S[b]["power"] >= BOSS else r.choice(["좋아요! 11시 반?", "콜이요.", "네, 거기서 봬요."]))]
+    return [(a, ask), (b, accept(r, S, b, a) if abs(S[a].get("power_base", S[a]["power"]) - S[b].get("power_base", S[b]["power"])) >= 12 or S[b].get("power_base", S[b]["power"]) >= BOSS else r.choice(["좋아요! 11시 반?", "콜이요.", "네, 거기서 봬요."]))]
 
 
 def meeting_lines(r, title, S, chair, att, order, hold, shared, tone):

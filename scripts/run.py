@@ -350,12 +350,8 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     write_json(API / "requests.json", {"note": "1F 창구에서 종목을 적어 올리면 다음 갱신(약 5분) 때 처리한다.", "items": [{k: x.get(k) for k in ("q", "kind", "at", "status", "reason", "ticker", "name")} for x in (read_json(DATA / "intake" / "log.json") or [])][::-1][:30]})
     (API / "org").mkdir(parents=True, exist_ok=True)
     ro = read_json(COMPANY / "roster.json")
-    bonus = (read_json(DATA / "society" / "state.json") or {}).get("bonus", {})
-    for s_ in ro["staff"]:  # 월간 포상 가산점을 파워에 더한다
-        if bonus.get(s_["id"]):
-            s_["power"] = min(99, s_["power"] + bonus[s_["id"]])
-    if bonus:
-        ro["power_note"] = "초기 배정값 + 월간 포상 가산점 (주간 채점 가동 전)"
+    import company
+    company.real_power(ro["staff"])  # 실질 파워: 직함은 한 요소일 뿐이고, 평판·결재 성과·신망이 날마다 반영된다
     write_json(API / "org" / "roster.json", ro)
     shutil.copy(COMPANY / "floors.json", API / "org" / "floors.json")
     shutil.copy(COMPANY / "floors_m.json", API / "org" / "floors_m.json")

@@ -463,6 +463,7 @@ def build():
     for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
         x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]  # 박사 학위 없는 사람에게 박사 논문상은 없다
         x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
+    real_power(staff)
     for t in rotations(now_kst().date()):  # HR이 정한 해외 순환 근무 (society.hr_review). 기간이 끝나면 저절로 돌아온다
         a, b = by.get(t["who"]), by.get(t["with"])
         if a and b and b.get("branch"):
@@ -486,7 +487,7 @@ def build():
     duties.assign(staff, stocks, {k: d["name"] for k, d in desks.items()}, staffing.MACRO_KW)  # 사람마다 정해진 자기 일
     voice.assign(staff)  # 사람마다 다른 말투와 말버릇
     floors = layout(by)
-    roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "초기 배정값 (주간 채점 가동 전)",
+    roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "실질 파워 = 직급 50% + 평판 25% + 결재 성과 15% + 사내 신망 10% + 포상 가산점",
               "staff": staff}
     write_json(COMPANY / "roster.json", roster)
     write_json(COMPANY / "floors.json", floors)
@@ -739,6 +740,28 @@ def layout_portrait(by):
             fl["branch"] = {"city": b[1], "country": b[2], "iso": b[3], "lat": b[4], "lon": b[5], "off": b[6]}
         out.append(fl)
     return {"generated_from": "scripts/company.py layout_portrait (좁은 화면용 세로 배치)", "floors": out}
+
+
+def real_power(staff, st=None):
+    """실질 파워. 직함은 중요한 고려 요소일 뿐이다: 직급 50% + 평판 25% + 결재 성과 15% + 사내 신망 10%, 여기에 포상 가산점.
+    평판은 칭찬·질책과 예측 정산으로, 결재 성과는 올린 보고가 통과된 비율로, 신망은 가깝게 지내는 사람 수에서 등 돌린 사람 수를 뺀 것으로 잰다."""
+    st = st if st is not None else (read_json(DATA / "society" / "state.json") or {})
+    A, near, foe = st.get("agents", {}), {}, {}
+    for k, v in st.get("rel", {}).items():
+        for i in k.split("|"):
+            near[i] = near.get(i, 0) + (v.get("aff", 50) >= 62)
+            foe[i] = foe.get(i, 0) + (v.get("riv", 0) >= 70)
+    for s in staff:
+        base = s.setdefault("power_base", s["power"])
+        a = A.get(s["id"], {})
+        rep = a.get("rep", min(90, base * .7 + 15))
+        n = a.get("ok", 0) + a.get("no", 0)
+        done = a.get("ok", 0) / n * 100 if n >= 3 else 50
+        trust = max(0, min(100, 30 + 6 * near.get(s["id"], 0) - 8 * foe.get(s["id"], 0)))
+        bonus = st.get("bonus", {}).get(s["id"], 0)
+        s["power"] = max(5, min(99, round(.5 * base + .25 * rep + .15 * done + .1 * trust) + bonus))
+        s["power_parts"] = {"직급": base, "평판": round(rep), "결재 성과": round(done), "신망": round(trust), "포상": bonus}
+    return staff
 
 
 def rotations(day):

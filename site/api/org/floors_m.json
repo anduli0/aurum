@@ -1378,7 +1378,7 @@
      },
      "seats": [
       {
-       "id": "vc_sec2",
+       "id": "vc_sec1",
        "x": 151,
        "y": 472,
        "pod": null,
@@ -1386,7 +1386,7 @@
        "gname": null
       },
       {
-       "id": "vc_sec1",
+       "id": "vc_sec2",
        "x": 151,
        "y": 584,
        "pod": null,
@@ -2273,7 +2273,7 @@
        "gname": null
       },
       {
-       "id": "comp_2",
+       "id": "comp_1",
        "x": 280,
        "y": 844,
        "pod": null,
@@ -2281,7 +2281,7 @@
        "gname": null
       },
       {
-       "id": "comp_3",
+       "id": "comp_2",
        "x": 415,
        "y": 844,
        "pod": null,
@@ -2289,7 +2289,7 @@
        "gname": null
       },
       {
-       "id": "comp_4",
+       "id": "comp_3",
        "x": 179,
        "y": 956,
        "pod": null,
@@ -2297,7 +2297,7 @@
        "gname": null
       },
       {
-       "id": "comp_1",
+       "id": "comp_4",
        "x": 382,
        "y": 956,
        "pod": null,
@@ -3727,54 +3727,8 @@
      },
      "seats": [
       {
-       "id": "tsm_sr",
-       "x": 107,
-       "y": 196,
-       "pod": "TSM",
-       "grp": "tsm_sr",
-       "gname": "TSMC 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "tsm_fin",
-       "x": 179,
-       "y": 196,
-       "pod": null,
-       "grp": "tsm_sr",
-       "gname": "TSMC 팀",
-       "box": true
-      },
-      {
-       "id": "tsm_biz",
-       "x": 241,
-       "y": 196,
-       "pod": null,
-       "grp": "tsm_sr",
-       "gname": "TSMC 팀",
-       "box": true
-      },
-      {
-       "id": "tsm_fin_ra",
-       "x": 179,
-       "y": 270,
-       "pod": null,
-       "grp": "tsm_sr",
-       "gname": "TSMC 팀",
-       "box": true
-      },
-      {
-       "id": "tsm_biz_ra",
-       "x": 241,
-       "y": 270,
-       "pod": null,
-       "grp": "tsm_sr",
-       "gname": "TSMC 팀",
-       "box": true
-      },
-      {
        "id": "intc_sr",
-       "x": 310,
+       "x": 107,
        "y": 196,
        "pod": "INTC",
        "grp": "intc_sr",
@@ -3784,7 +3738,7 @@
       },
       {
        "id": "intc_fin",
-       "x": 382,
+       "x": 179,
        "y": 196,
        "pod": null,
        "grp": "intc_sr",
@@ -3793,7 +3747,7 @@
       },
       {
        "id": "intc_biz",
-       "x": 444,
+       "x": 241,
        "y": 196,
        "pod": null,
        "grp": "intc_sr",
@@ -3802,7 +3756,7 @@
       },
       {
        "id": "intc_fin_ra",
-       "x": 382,
+       "x": 179,
        "y": 270,
        "pod": null,
        "grp": "intc_sr",
@@ -3811,7 +3765,7 @@
       },
       {
        "id": "intc_biz_ra",
-       "x": 444,
+       "x": 241,
        "y": 270,
        "pod": null,
        "grp": "intc_sr",
@@ -3820,8 +3774,8 @@
       },
       {
        "id": "mu_sr",
-       "x": 107,
-       "y": 352,
+       "x": 310,
+       "y": 196,
        "pod": "MU",
        "grp": "mu_sr",
        "gname": "마이크론 팀",
@@ -3830,8 +3784,8 @@
       },
       {
        "id": "mu_fin",
-       "x": 179,
-       "y": 352,
+       "x": 382,
+       "y": 196,
        "pod": null,
        "grp": "mu_sr",
        "gname": "마이크론 팀",
@@ -3839,8 +3793,8 @@
       },
       {
        "id": "mu_biz",
-       "x": 241,
-       "y": 352,
+       "x": 444,
+       "y": 196,
        "pod": null,
        "grp": "mu_sr",
        "gname": "마이크론 팀",
@@ -3848,8 +3802,8 @@
       },
       {
        "id": "mu_fin_ra",
-       "x": 179,
-       "y": 426,
+       "x": 382,
+       "y": 270,
        "pod": null,
        "grp": "mu_sr",
        "gname": "마이크론 팀",
@@ -3857,11 +3811,57 @@
       },
       {
        "id": "mu_biz_ra",
-       "x": 241,
-       "y": 426,
+       "x": 444,
+       "y": 270,
        "pod": null,
        "grp": "mu_sr",
        "gname": "마이크론 팀",
+       "box": true
+      },
+      {
+       "id": "tsm_sr",
+       "x": 107,
+       "y": 352,
+       "pod": "TSM",
+       "grp": "tsm_sr",
+       "gname": "TSMC 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "tsm_fin",
+       "x": 179,
+       "y": 352,
+       "pod": null,
+       "grp": "tsm_sr",
+       "gname": "TSMC 팀",
+       "box": true
+      },
+      {
+       "id": "tsm_biz",
+       "x": 241,
+       "y": 352,
+       "pod": null,
+       "grp": "tsm_sr",
+       "gname": "TSMC 팀",
+       "box": true
+      },
+      {
+       "id": "tsm_fin_ra",
+       "x": 179,
+       "y": 426,
+       "pod": null,
+       "grp": "tsm_sr",
+       "gname": "TSMC 팀",
+       "box": true
+      },
+      {
+       "id": "tsm_biz_ra",
+       "x": 241,
+       "y": 426,
+       "pod": null,
+       "grp": "tsm_sr",
+       "gname": "TSMC 팀",
        "box": true
       },
       {
@@ -3911,54 +3911,8 @@
        "box": true
       },
       {
-       "id": "amd_sr",
-       "x": 107,
-       "y": 508,
-       "pod": "AMD",
-       "grp": "amd_sr",
-       "gname": "AMD 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "amd_fin",
-       "x": 179,
-       "y": 508,
-       "pod": null,
-       "grp": "amd_sr",
-       "gname": "AMD 팀",
-       "box": true
-      },
-      {
-       "id": "amd_biz",
-       "x": 241,
-       "y": 508,
-       "pod": null,
-       "grp": "amd_sr",
-       "gname": "AMD 팀",
-       "box": true
-      },
-      {
-       "id": "amd_fin_ra",
-       "x": 179,
-       "y": 582,
-       "pod": null,
-       "grp": "amd_sr",
-       "gname": "AMD 팀",
-       "box": true
-      },
-      {
-       "id": "amd_biz_ra",
-       "x": 241,
-       "y": 582,
-       "pod": null,
-       "grp": "amd_sr",
-       "gname": "AMD 팀",
-       "box": true
-      },
-      {
        "id": "alab_sr",
-       "x": 310,
+       "x": 107,
        "y": 508,
        "pod": "ALAB",
        "grp": "alab_sr",
@@ -3968,7 +3922,7 @@
       },
       {
        "id": "alab_fin",
-       "x": 382,
+       "x": 179,
        "y": 508,
        "pod": null,
        "grp": "alab_sr",
@@ -3977,7 +3931,7 @@
       },
       {
        "id": "alab_biz",
-       "x": 444,
+       "x": 241,
        "y": 508,
        "pod": null,
        "grp": "alab_sr",
@@ -3986,7 +3940,7 @@
       },
       {
        "id": "alab_fin_ra",
-       "x": 382,
+       "x": 179,
        "y": 582,
        "pod": null,
        "grp": "alab_sr",
@@ -3995,11 +3949,57 @@
       },
       {
        "id": "alab_biz_ra",
-       "x": 444,
+       "x": 241,
        "y": 582,
        "pod": null,
        "grp": "alab_sr",
        "gname": "아스테라랩스 팀",
+       "box": true
+      },
+      {
+       "id": "amd_sr",
+       "x": 310,
+       "y": 508,
+       "pod": "AMD",
+       "grp": "amd_sr",
+       "gname": "AMD 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "amd_fin",
+       "x": 382,
+       "y": 508,
+       "pod": null,
+       "grp": "amd_sr",
+       "gname": "AMD 팀",
+       "box": true
+      },
+      {
+       "id": "amd_biz",
+       "x": 444,
+       "y": 508,
+       "pod": null,
+       "grp": "amd_sr",
+       "gname": "AMD 팀",
+       "box": true
+      },
+      {
+       "id": "amd_fin_ra",
+       "x": 382,
+       "y": 582,
+       "pod": null,
+       "grp": "amd_sr",
+       "gname": "AMD 팀",
+       "box": true
+      },
+      {
+       "id": "amd_biz_ra",
+       "x": 444,
+       "y": 582,
+       "pod": null,
+       "grp": "amd_sr",
+       "gname": "AMD 팀",
        "box": true
       }
      ]
@@ -4381,54 +4381,8 @@
      },
      "seats": [
       {
-       "id": "meta_sr",
-       "x": 107,
-       "y": 196,
-       "pod": "META",
-       "grp": "meta_sr",
-       "gname": "메타 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "meta_fin",
-       "x": 179,
-       "y": 196,
-       "pod": null,
-       "grp": "meta_sr",
-       "gname": "메타 팀",
-       "box": true
-      },
-      {
-       "id": "meta_biz",
-       "x": 241,
-       "y": 196,
-       "pod": null,
-       "grp": "meta_sr",
-       "gname": "메타 팀",
-       "box": true
-      },
-      {
-       "id": "meta_fin_ra",
-       "x": 179,
-       "y": 270,
-       "pod": null,
-       "grp": "meta_sr",
-       "gname": "메타 팀",
-       "box": true
-      },
-      {
-       "id": "meta_biz_ra",
-       "x": 241,
-       "y": 270,
-       "pod": null,
-       "grp": "meta_sr",
-       "gname": "메타 팀",
-       "box": true
-      },
-      {
        "id": "goog_sr",
-       "x": 310,
+       "x": 107,
        "y": 196,
        "pod": "GOOG",
        "grp": "goog_sr",
@@ -4438,7 +4392,7 @@
       },
       {
        "id": "goog_fin",
-       "x": 382,
+       "x": 179,
        "y": 196,
        "pod": null,
        "grp": "goog_sr",
@@ -4447,7 +4401,7 @@
       },
       {
        "id": "goog_biz",
-       "x": 444,
+       "x": 241,
        "y": 196,
        "pod": null,
        "grp": "goog_sr",
@@ -4456,7 +4410,7 @@
       },
       {
        "id": "goog_fin_ra",
-       "x": 382,
+       "x": 179,
        "y": 270,
        "pod": null,
        "grp": "goog_sr",
@@ -4465,11 +4419,57 @@
       },
       {
        "id": "goog_biz_ra",
-       "x": 444,
+       "x": 241,
        "y": 270,
        "pod": null,
        "grp": "goog_sr",
        "gname": "알파벳 C 팀",
+       "box": true
+      },
+      {
+       "id": "meta_sr",
+       "x": 310,
+       "y": 196,
+       "pod": "META",
+       "grp": "meta_sr",
+       "gname": "메타 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "meta_fin",
+       "x": 382,
+       "y": 196,
+       "pod": null,
+       "grp": "meta_sr",
+       "gname": "메타 팀",
+       "box": true
+      },
+      {
+       "id": "meta_biz",
+       "x": 444,
+       "y": 196,
+       "pod": null,
+       "grp": "meta_sr",
+       "gname": "메타 팀",
+       "box": true
+      },
+      {
+       "id": "meta_fin_ra",
+       "x": 382,
+       "y": 270,
+       "pod": null,
+       "grp": "meta_sr",
+       "gname": "메타 팀",
+       "box": true
+      },
+      {
+       "id": "meta_biz_ra",
+       "x": 444,
+       "y": 270,
+       "pod": null,
+       "grp": "meta_sr",
+       "gname": "메타 팀",
        "box": true
       },
       {
@@ -4828,54 +4828,8 @@
        "box": true
       },
       {
-       "id": "spcx_sr",
-       "x": 107,
-       "y": 1209,
-       "pod": "SPCX",
-       "grp": "spcx_sr",
-       "gname": "스페이스X 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "spcx_fin",
-       "x": 179,
-       "y": 1209,
-       "pod": null,
-       "grp": "spcx_sr",
-       "gname": "스페이스X 팀",
-       "box": true
-      },
-      {
-       "id": "spcx_biz",
-       "x": 241,
-       "y": 1209,
-       "pod": null,
-       "grp": "spcx_sr",
-       "gname": "스페이스X 팀",
-       "box": true
-      },
-      {
-       "id": "spcx_fin_ra",
-       "x": 179,
-       "y": 1283,
-       "pod": null,
-       "grp": "spcx_sr",
-       "gname": "스페이스X 팀",
-       "box": true
-      },
-      {
-       "id": "spcx_biz_ra",
-       "x": 241,
-       "y": 1283,
-       "pod": null,
-       "grp": "spcx_sr",
-       "gname": "스페이스X 팀",
-       "box": true
-      },
-      {
        "id": "ant_sr",
-       "x": 310,
+       "x": 107,
        "y": 1209,
        "pod": "ANT",
        "grp": "ant_sr",
@@ -4885,7 +4839,7 @@
       },
       {
        "id": "ant_fin",
-       "x": 382,
+       "x": 179,
        "y": 1209,
        "pod": null,
        "grp": "ant_sr",
@@ -4894,7 +4848,7 @@
       },
       {
        "id": "ant_biz",
-       "x": 444,
+       "x": 241,
        "y": 1209,
        "pod": null,
        "grp": "ant_sr",
@@ -4903,7 +4857,7 @@
       },
       {
        "id": "ant_fin_ra",
-       "x": 382,
+       "x": 179,
        "y": 1283,
        "pod": null,
        "grp": "ant_sr",
@@ -4912,11 +4866,57 @@
       },
       {
        "id": "ant_biz_ra",
-       "x": 444,
+       "x": 241,
        "y": 1283,
        "pod": null,
        "grp": "ant_sr",
        "gname": "앤트로픽 팀",
+       "box": true
+      },
+      {
+       "id": "spcx_sr",
+       "x": 310,
+       "y": 1209,
+       "pod": "SPCX",
+       "grp": "spcx_sr",
+       "gname": "스페이스X 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "spcx_fin",
+       "x": 382,
+       "y": 1209,
+       "pod": null,
+       "grp": "spcx_sr",
+       "gname": "스페이스X 팀",
+       "box": true
+      },
+      {
+       "id": "spcx_biz",
+       "x": 444,
+       "y": 1209,
+       "pod": null,
+       "grp": "spcx_sr",
+       "gname": "스페이스X 팀",
+       "box": true
+      },
+      {
+       "id": "spcx_fin_ra",
+       "x": 382,
+       "y": 1283,
+       "pod": null,
+       "grp": "spcx_sr",
+       "gname": "스페이스X 팀",
+       "box": true
+      },
+      {
+       "id": "spcx_biz_ra",
+       "x": 444,
+       "y": 1283,
+       "pod": null,
+       "grp": "spcx_sr",
+       "gname": "스페이스X 팀",
        "box": true
       }
      ]
@@ -5299,54 +5299,8 @@
        "box": true
       },
       {
-       "id": "ker_sr",
-       "x": 107,
-       "y": 352,
-       "pod": "KER",
-       "grp": "ker_sr",
-       "gname": "케링 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "ker_fin",
-       "x": 179,
-       "y": 352,
-       "pod": null,
-       "grp": "ker_sr",
-       "gname": "케링 팀",
-       "box": true
-      },
-      {
-       "id": "ker_biz",
-       "x": 241,
-       "y": 352,
-       "pod": null,
-       "grp": "ker_sr",
-       "gname": "케링 팀",
-       "box": true
-      },
-      {
-       "id": "ker_fin_ra",
-       "x": 179,
-       "y": 426,
-       "pod": null,
-       "grp": "ker_sr",
-       "gname": "케링 팀",
-       "box": true
-      },
-      {
-       "id": "ker_biz_ra",
-       "x": 241,
-       "y": 426,
-       "pod": null,
-       "grp": "ker_sr",
-       "gname": "케링 팀",
-       "box": true
-      },
-      {
        "id": "kr_sr",
-       "x": 310,
+       "x": 107,
        "y": 352,
        "pod": "KR",
        "grp": "kr_sr",
@@ -5356,7 +5310,7 @@
       },
       {
        "id": "kr_fin",
-       "x": 382,
+       "x": 179,
        "y": 352,
        "pod": null,
        "grp": "kr_sr",
@@ -5365,7 +5319,7 @@
       },
       {
        "id": "kr_biz",
-       "x": 444,
+       "x": 241,
        "y": 352,
        "pod": null,
        "grp": "kr_sr",
@@ -5374,7 +5328,7 @@
       },
       {
        "id": "kr_fin_ra",
-       "x": 382,
+       "x": 179,
        "y": 426,
        "pod": null,
        "grp": "kr_sr",
@@ -5383,7 +5337,7 @@
       },
       {
        "id": "kr_biz_ra",
-       "x": 444,
+       "x": 241,
        "y": 426,
        "pod": null,
        "grp": "kr_sr",
@@ -5392,8 +5346,8 @@
       },
       {
        "id": "cost_sr",
-       "x": 209,
-       "y": 508,
+       "x": 310,
+       "y": 352,
        "pod": "COST",
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -5402,8 +5356,8 @@
       },
       {
        "id": "cost_fin",
-       "x": 281,
-       "y": 508,
+       "x": 382,
+       "y": 352,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -5411,8 +5365,8 @@
       },
       {
        "id": "cost_biz",
-       "x": 343,
-       "y": 508,
+       "x": 444,
+       "y": 352,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -5420,8 +5374,8 @@
       },
       {
        "id": "cost_fin_ra",
-       "x": 281,
-       "y": 582,
+       "x": 382,
+       "y": 426,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -5429,11 +5383,57 @@
       },
       {
        "id": "cost_biz_ra",
-       "x": 343,
-       "y": 582,
+       "x": 444,
+       "y": 426,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
+       "box": true
+      },
+      {
+       "id": "ker_sr",
+       "x": 209,
+       "y": 508,
+       "pod": "KER",
+       "grp": "ker_sr",
+       "gname": "케링 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "ker_fin",
+       "x": 281,
+       "y": 508,
+       "pod": null,
+       "grp": "ker_sr",
+       "gname": "케링 팀",
+       "box": true
+      },
+      {
+       "id": "ker_biz",
+       "x": 343,
+       "y": 508,
+       "pod": null,
+       "grp": "ker_sr",
+       "gname": "케링 팀",
+       "box": true
+      },
+      {
+       "id": "ker_fin_ra",
+       "x": 281,
+       "y": 582,
+       "pod": null,
+       "grp": "ker_sr",
+       "gname": "케링 팀",
+       "box": true
+      },
+      {
+       "id": "ker_biz_ra",
+       "x": 343,
+       "y": 582,
+       "pod": null,
+       "grp": "ker_sr",
+       "gname": "케링 팀",
        "box": true
       }
      ]
@@ -5562,8 +5562,54 @@
      },
      "seats": [
       {
-       "id": "lly_sr",
+       "id": "pfe_sr",
        "x": 107,
+       "y": 1054,
+       "pod": "PFE",
+       "grp": "pfe_sr",
+       "gname": "화이자 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "pfe_fin",
+       "x": 179,
+       "y": 1054,
+       "pod": null,
+       "grp": "pfe_sr",
+       "gname": "화이자 팀",
+       "box": true
+      },
+      {
+       "id": "pfe_biz",
+       "x": 241,
+       "y": 1054,
+       "pod": null,
+       "grp": "pfe_sr",
+       "gname": "화이자 팀",
+       "box": true
+      },
+      {
+       "id": "pfe_fin_ra",
+       "x": 179,
+       "y": 1128,
+       "pod": null,
+       "grp": "pfe_sr",
+       "gname": "화이자 팀",
+       "box": true
+      },
+      {
+       "id": "pfe_biz_ra",
+       "x": 241,
+       "y": 1128,
+       "pod": null,
+       "grp": "pfe_sr",
+       "gname": "화이자 팀",
+       "box": true
+      },
+      {
+       "id": "lly_sr",
+       "x": 310,
        "y": 1054,
        "pod": "LLY",
        "grp": "lly_sr",
@@ -5573,7 +5619,7 @@
       },
       {
        "id": "lly_fin",
-       "x": 179,
+       "x": 382,
        "y": 1054,
        "pod": null,
        "grp": "lly_sr",
@@ -5582,7 +5628,7 @@
       },
       {
        "id": "lly_biz",
-       "x": 241,
+       "x": 444,
        "y": 1054,
        "pod": null,
        "grp": "lly_sr",
@@ -5591,7 +5637,7 @@
       },
       {
        "id": "lly_fin_ra",
-       "x": 179,
+       "x": 382,
        "y": 1128,
        "pod": null,
        "grp": "lly_sr",
@@ -5600,7 +5646,7 @@
       },
       {
        "id": "lly_biz_ra",
-       "x": 241,
+       "x": 444,
        "y": 1128,
        "pod": null,
        "grp": "lly_sr",
@@ -5609,8 +5655,8 @@
       },
       {
        "id": "jnj_sr",
-       "x": 310,
-       "y": 1054,
+       "x": 209,
+       "y": 1209,
        "pod": "JNJ",
        "grp": "jnj_sr",
        "gname": "존슨앤존슨 팀",
@@ -5619,8 +5665,8 @@
       },
       {
        "id": "jnj_fin",
-       "x": 382,
-       "y": 1054,
+       "x": 281,
+       "y": 1209,
        "pod": null,
        "grp": "jnj_sr",
        "gname": "존슨앤존슨 팀",
@@ -5628,8 +5674,8 @@
       },
       {
        "id": "jnj_biz",
-       "x": 444,
-       "y": 1054,
+       "x": 343,
+       "y": 1209,
        "pod": null,
        "grp": "jnj_sr",
        "gname": "존슨앤존슨 팀",
@@ -5637,8 +5683,8 @@
       },
       {
        "id": "jnj_fin_ra",
-       "x": 382,
-       "y": 1128,
+       "x": 281,
+       "y": 1283,
        "pod": null,
        "grp": "jnj_sr",
        "gname": "존슨앤존슨 팀",
@@ -5646,57 +5692,11 @@
       },
       {
        "id": "jnj_biz_ra",
-       "x": 444,
-       "y": 1128,
+       "x": 343,
+       "y": 1283,
        "pod": null,
        "grp": "jnj_sr",
        "gname": "존슨앤존슨 팀",
-       "box": true
-      },
-      {
-       "id": "pfe_sr",
-       "x": 209,
-       "y": 1209,
-       "pod": "PFE",
-       "grp": "pfe_sr",
-       "gname": "화이자 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "pfe_fin",
-       "x": 281,
-       "y": 1209,
-       "pod": null,
-       "grp": "pfe_sr",
-       "gname": "화이자 팀",
-       "box": true
-      },
-      {
-       "id": "pfe_biz",
-       "x": 343,
-       "y": 1209,
-       "pod": null,
-       "grp": "pfe_sr",
-       "gname": "화이자 팀",
-       "box": true
-      },
-      {
-       "id": "pfe_fin_ra",
-       "x": 281,
-       "y": 1283,
-       "pod": null,
-       "grp": "pfe_sr",
-       "gname": "화이자 팀",
-       "box": true
-      },
-      {
-       "id": "pfe_biz_ra",
-       "x": 343,
-       "y": 1283,
-       "pod": null,
-       "grp": "pfe_sr",
-       "gname": "화이자 팀",
        "box": true
       }
      ]
@@ -7461,7 +7461,7 @@
        "lead": true
       },
       {
-       "id": "records_1",
+       "id": "records_3",
        "x": 382,
        "y": 756,
        "pod": null,
@@ -7469,7 +7469,7 @@
        "gname": null
       },
       {
-       "id": "records_3",
+       "id": "records_1",
        "x": 179,
        "y": 868,
        "pod": null,
@@ -7737,7 +7737,7 @@
        "gname": null
       },
       {
-       "id": "lab_intl_3",
+       "id": "lab_intl_1",
        "x": 415,
        "y": 196,
        "pod": null,
@@ -7745,7 +7745,7 @@
        "gname": null
       },
       {
-       "id": "lab_intl_1",
+       "id": "lab_intl_3",
        "x": 179,
        "y": 308,
        "pod": null,
@@ -9443,7 +9443,7 @@
      "art": true,
      "seats": [
       {
-       "id": "office_0_d",
+       "id": "office_0_ops",
        "x": 179,
        "y": 498,
        "pod": null,
@@ -9451,7 +9451,7 @@
        "gname": null
       },
       {
-       "id": "office_0_ops",
+       "id": "office_0_d",
        "x": 382,
        "y": 498,
        "pod": null,
@@ -10673,7 +10673,7 @@
      "art": true,
      "seats": [
       {
-       "id": "office_3_d",
+       "id": "office_3_l2",
        "x": 179,
        "y": 498,
        "pod": null,
@@ -10681,7 +10681,7 @@
        "gname": null
       },
       {
-       "id": "office_3_l2",
+       "id": "office_3_d",
        "x": 382,
        "y": 498,
        "pod": null,
@@ -10689,7 +10689,7 @@
        "gname": null
       },
       {
-       "id": "office_3_ops",
+       "id": "office_3_l1",
        "x": 179,
        "y": 591,
        "pod": null,
@@ -10697,7 +10697,7 @@
        "gname": null
       },
       {
-       "id": "office_3_l1",
+       "id": "office_3_ops",
        "x": 382,
        "y": 591,
        "pod": null,
@@ -11091,7 +11091,7 @@
        "gname": null
       },
       {
-       "id": "office_4_ops",
+       "id": "office_4_l2",
        "x": 382,
        "y": 498,
        "pod": null,
@@ -11107,7 +11107,7 @@
        "gname": null
       },
       {
-       "id": "office_4_l2",
+       "id": "office_4_ops",
        "x": 382,
        "y": 591,
        "pod": null,
@@ -11903,7 +11903,7 @@
      "art": true,
      "seats": [
       {
-       "id": "office_6_d",
+       "id": "office_6_l1",
        "x": 179,
        "y": 498,
        "pod": null,
@@ -11911,7 +11911,7 @@
        "gname": null
       },
       {
-       "id": "office_6_l1",
+       "id": "office_6_d",
        "x": 382,
        "y": 498,
        "pod": null,
@@ -12329,7 +12329,7 @@
        "gname": null
       },
       {
-       "id": "office_7_l1",
+       "id": "office_7_l2",
        "x": 179,
        "y": 591,
        "pod": null,
@@ -12337,7 +12337,7 @@
        "gname": null
       },
       {
-       "id": "office_7_l2",
+       "id": "office_7_l1",
        "x": 382,
        "y": 591,
        "pod": null,
@@ -12731,7 +12731,7 @@
        "gname": null
       },
       {
-       "id": "office_8_l1",
+       "id": "office_8_ops",
        "x": 382,
        "y": 498,
        "pod": null,
@@ -12739,7 +12739,7 @@
        "gname": null
       },
       {
-       "id": "office_8_ops",
+       "id": "office_8_l1",
        "x": 179,
        "y": 591,
        "pod": null,
@@ -13141,7 +13141,7 @@
        "gname": null
       },
       {
-       "id": "office_9_l1",
+       "id": "office_9_l2",
        "x": 382,
        "y": 498,
        "pod": null,
@@ -13149,7 +13149,7 @@
        "gname": null
       },
       {
-       "id": "office_9_l2",
+       "id": "office_9_l1",
        "x": 179,
        "y": 591,
        "pod": null,
@@ -13551,7 +13551,7 @@
        "gname": null
       },
       {
-       "id": "office_10_ops",
+       "id": "office_10_l1",
        "x": 382,
        "y": 498,
        "pod": null,
@@ -13559,7 +13559,7 @@
        "gname": null
       },
       {
-       "id": "office_10_l1",
+       "id": "office_10_ops",
        "x": 179,
        "y": 591,
        "pod": null,
@@ -13969,7 +13969,7 @@
        "gname": null
       },
       {
-       "id": "office_11_l1",
+       "id": "office_11_l2",
        "x": 179,
        "y": 591,
        "pod": null,
@@ -13977,7 +13977,7 @@
        "gname": null
       },
       {
-       "id": "office_11_l2",
+       "id": "office_11_l1",
        "x": 382,
        "y": 591,
        "pod": null,
