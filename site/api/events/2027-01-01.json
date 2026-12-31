@@ -866,6 +866,23 @@
    "target": "records_desk",
    "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
    "run_t": "2027-01-01T01:35:54+09:00"
+  },
+  {
+   "t": "2027-01-01T01:40+09:00",
+   "type": "forecast_publish",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 24건 원장에 기록했습니다.",
+   "run_t": "2027-01-01T01:40:59+09:00"
+  },
+  {
+   "t": "2027-01-01T01:41+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "리포트 3건의 자료를 작성자들에게 넘겼습니다.",
+   "run_t": "2027-01-01T01:41:00+09:00",
+   "ref": "#/company?tab=sign"
   }
  ],
  "demo": [
