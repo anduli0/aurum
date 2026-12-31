@@ -17,6 +17,7 @@ const FLOOR_FILL = {
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
 let BLOCK = []; // 말풍선과 이름표가 가리면 안 되는 자리 [x, y, w, h]: 방 명판, 팀 팻말, 현수막
+let KEEP = null; // 다시 보기 중인 날짜와 시각. 실시간을 누르기 전까지 층을 옮겨도 이어진다
 let PK = 1; // 방 명판의 배율: 화면에서 13px쯤으로 읽히게 한다
 let ZS = 1; // 방 안을 볼 때의 배율. 1보다 작으면 글씨를 그만큼 키워 그린다
 let VIEW = null; // 지금 화면에 보이는 범위 [x0, y0, x1, y1]
@@ -221,7 +222,11 @@ function paintRoom(c, r, fl, books) {
       c.fillStyle = '#dfe4e8'; rr(c, x + w - 46, y + 30, 32, 52, 3); c.fill(); c.strokeStyle = '#aab2b9'; c.lineWidth = 1; c.strokeRect(x + w - 45.5, y + 30.5, 31, 51); c.beginPath(); c.moveTo(x + w - 46, y + 52); c.lineTo(x + w - 14, y + 52); c.stroke(); // 냉장고
       c.fillStyle = '#c7ced3'; rr(c, x + 14, y + hh - 92, w - 28, 20, 3); c.fill(); c.fillStyle = '#eef1f3'; c.fillRect(x + 14, y + hh - 92, w - 28, 5); // 조리대
       for (let i = 0; i < 4; i++) { c.fillStyle = ['#d9553a', '#7bb36a', '#e8c14e', '#f4f1ea'][i]; c.beginPath(); c.arc(x + 30 + i * 22, y + hh - 80, 5, 0, 7); c.fill(); }
-      c.fillStyle = '#6e4a30'; rr(c, x + 10, y + hh - 30, w - 20, 12, 2); c.fill(); c.fillStyle = '#e2c27a'; c.font = '700 8.4px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText('배식구', cx, y + hh - 21); // 배식구
+{ const hy = y + hh / 2 - 44, hh2 = 88; // 배식구: 구내식당 쪽 벽을 뚫어 낸 창. 조리한 음식이 이리로 나간다
+        c.fillStyle = '#f4efe4'; c.fillRect(x - 15, hy, 22, hh2); c.fillStyle = '#6e4a30'; rr(c, x - 20, hy - 4, 32, 6, 2); c.fill(); rr(c, x - 20, hy + hh2 - 2, 32, 6, 2); c.fill();
+        c.fillStyle = '#b9c2c9'; rr(c, x - 22, hy + 4, 36, hh2 - 8, 3); c.fill(); c.fillStyle = '#e9edf0'; rr(c, x - 20, hy + 6, 32, hh2 - 12, 2); c.fill(); // 스테인리스 배식대
+        for (let i = 0; i < 3; i++) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x - 4, hy + 20 + i * 24, 8, 0, 7); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.stroke(); c.fillStyle = ['#d9553a', '#7bb36a', '#e8c14e'][i]; c.beginPath(); c.arc(x - 4, hy + 20 + i * 24, 4.6, 0, 7); c.fill(); }
+        c.fillStyle = '#17140f'; rr(c, x - 22, hy - 20, 44, 14, 2); c.fill(); c.fillStyle = '#e2c27a'; c.font = '700 9px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText('배식구', x, hy - 9.6); }
       break;
     }
     case 'cafe': { // 카페: 원목 카운터, 에스프레소 머신, 메뉴판, 작은 원탁
@@ -452,6 +457,7 @@ export async function viewFloor(main, fid, q) {
   const near = k => ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
+  const keep = !q.get('t') && KEEP && days.includes(KEEP.day) ? KEEP : null; // 다시 보던 시각이 있으면 다른 층에서도 그 시각을 이어 본다
   const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 60, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
@@ -465,7 +471,7 @@ export async function viewFloor(main, fid, q) {
         <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
 
         <div class="timebar">
-          <span class="clock num" id="clk">--:--</span>
+          <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
           <button class="btn" id="play" hidden></button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">오늘 처음부터</button>
           <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="300" max="1439" step="0.25" id="rng" aria-label="시각 선택">
@@ -583,9 +589,9 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     { const k = st.ct; st.ct = null; if (k) setTab(k); }
     main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
   }
-  if (days.includes(q.get('d'))) st.day = q.get('d');
+  if (days.includes(q.get('d'))) st.day = q.get('d'); else if (keep) st.day = keep.day;
   await loadDay();
-  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 10; setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
+  if (q.get('t') || keep) { st.mode = 'replay'; st.T = keep ? keep.T : +q.get('t') + .2; st.speed = keep ? keep.speed : 10; st.paused = !!keep?.paused; const sp0 = String(st.speed); setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === sp0)); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
@@ -919,6 +925,8 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   function frame(now) {
     if (!document.body.contains(cv)) { window.removeEventListener('resize', fit); return; }
     const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+    KEEP = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
+    { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } }
     if (st.mode === 'live' && st.day === today) { const n = nowKst(); st.T = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; }
     else if (st.mode === 'live') st.mode = 'replay';
     else if (st.mode === 'replay') { if (!st.paused) st.T = Math.min(1439, st.T + dt * st.speed / 60); if (st.day === today && st.T >= realT()) setMode('live'); } // 지금을 따라잡으면 실시간으로

@@ -24,12 +24,12 @@ FLOORS = [
         ("top", "reception_room", "접견실", "meeting", 330),
         ("bot", "ph_lounge", "라운지", "pantry", 300)]),
     ("11F", "임원층", "부회장실, C-Level 2실", [
+        ("bot", "exec_meeting", "임원 회의실", "meeting", 320),  # 사람이 모이는 방을 앞에 둔다 (세로 배치에서 맨 위)
         ("top", "vc_sec", "부회장 비서실", "team", 200),  # 부회장실 바로 앞 작은 방: 비서실을 거쳐 들어간다
         ("top", "vc_office", "부회장실", "office", 320),
         ("top", "cio_office", "CIO실", "office", 240),
         ("top", "ce_office", "수석 이코노미스트실", "office", 240),
-        ("bot", "qh_office", "퀀트 총괄실", "office", 260),
-        ("bot", "exec_meeting", "임원 회의실", "meeting", 320)]),
+        ("bot", "qh_office", "퀀트 총괄실", "office", 260)]),
     ("10F", "대회의실 · AURUM 홀", "통합 리포트 보고 회의실, 행사장", [
         ("bot", "event_hall", "AURUM 홀", "hall", 480),  # 시상식과 사내 행사를 여는 곳. 사람이 많이 모이는 방을 앞에 둔다 (세로 배치에서 맨 위)
         ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 720),
@@ -642,6 +642,10 @@ def layout_portrait(by):
                 size[off][0] = PW - size[s_][0] - 10
                 units.append([s_, off])
                 used |= {s_, off}
+            elif rid == "canteen" and "kitchen" in size:
+                size["canteen"], size["kitchen"] = [PW - 160, 460], [150, 460]
+                units.append(["canteen", "kitchen"])
+                used |= {"canteen", "kitchen"}
             elif rtype == "wc":
                 units.append([r_[1] for r_ in rooms if r_[3] == "wc"])
                 used |= set(units[-1])
@@ -844,9 +848,11 @@ def spots(room):
         return {"table": [cx - tw // 2, cy - 18, tw, 40], "chairs": [p for ab in zip(top, bot) for p in ab],
                 "presenter": [x + 40, cy + 8], "screen": [x + 12, cy - 40, 10, 80]}
     if room["type"] == "wc":
-        if room["id"].startswith("wc_m"):  # 남자 화장실: 소변기 둘과 칸막이 둘
-            return {"stand": [[x + 20, y + 146], [x + w - 20, y + 146]], "urinal": [[x + 18, y + 70], [x + w - 18, y + 70]]}
-        return {"stand": [[x + 20, y + 84], [x + w - 20, y + 84], [x + 20, y + 146], [x + w - 20, y + 146]]}  # 여자 화장실: 칸 넷
+        n_ = max(2, (w - 4) // 36)  # 칸 하나의 폭 36: 넓은 화장실일수록 여러 칸
+        cols = [x + 20 + k * (w - 40) // (n_ - 1) for k in range(n_)]
+        if room["id"].startswith("wc_m"):  # 남자 화장실: 위쪽에 소변기 한 줄, 그 아래로 칸막이
+            return {"stand": [[cx_, y + 146 + r_ * 62] for r_ in range(max(1, (h - 116) // 62)) for cx_ in cols], "urinal": [[cx_, y + 70] for cx_ in cols]}
+        return {"stand": [[cx_, y + 84 + r_ * 62] for r_ in range(max(1, (h - 54) // 62)) for cx_ in cols]}
     if room["type"] == "canteen":  # 4인 식탁을 두 줄로. 식사 약속은 한 식탁에 둘러앉는다
         cols, rows = max(1, (w - 40) // 112), max(1, (h - 30) // 80)
         tables = []

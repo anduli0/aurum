@@ -596,3 +596,4 @@ h1.title[lang="en"] { white-space: nowrap; } @media (max-width: 760px) { h1.titl
 @media (max-width: 760px) { .minimap { background: rgba(255,255,255,.55); opacity: .78; } .minimap canvas { opacity: .82; } }
 @media (max-width: 760px) { .floor-wrap.all .minimap { bottom: calc(6px + env(safe-area-inset-bottom)); right: 6px; } }
 .goback { display: none; } @media (max-width: 760px) { .goback:not([hidden]) { display: grid; place-items: center; width: 40px; height: 40px; flex: none; margin: 0 -6px 0 -8px; border-radius: 50%; background: #eef1f5; } .goback svg { width: 22px; height: 22px; fill: none; stroke: #14213d; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .top { gap: 10px; } }
+.clockbox { display: inline-flex; flex-direction: column; line-height: 1.15; } .mhint { font: 700 12px var(--num); white-space: nowrap; } .mhint.live { color: #12a150; } .mhint.rep { color: #c2410c; }
