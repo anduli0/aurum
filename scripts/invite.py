@@ -30,7 +30,7 @@ def export():
     write_json(API / "invites.json", {"enabled": bool([i for i in inv["invites"] if not i.get("revoked")]),
                                       "keys": [{"h": i["h"], "to": i["to"], "note": i.get("note", ""), "date": i["date"]} for i in inv["invites"] if not i.get("revoked")]})
     write_json(API / "letter.json", {"paragraphs": [p.strip().replace("\n", " ") for p in body.split("\n\n") if p.strip()],
-                                     "signer": "안민규", "role": "AURUM 오너", "signature": "img/signature.png"})
+                                     "signer": "Minkyu An", "role": "AURUM 오너", "signature": "img/signature.png"})
 
 
 def main():

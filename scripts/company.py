@@ -1,5 +1,6 @@
 """직원 명부(roster.json)와 층 구성(floors.json)을 만든다. 같은 입력이면 언제나 같은 결과."""
 import staffing
+import voice
 from common import COMPANY, read_json, rng, write_json
 
 W = 1300                  # 층 평면의 최대 너비
@@ -104,13 +105,18 @@ FLOORS = [
         ("top", "labs_b", "연구실 Ⅱ", "team", 860),
         ("bot", "a2_meeting", "토론실", "meeting", 360),
         ("bot", "a2_pantry", "탕비실", "pantry", 260)]),
-    ("A1", "연구소 본부 · 연구실 Ⅰ", "연구소장실, 부소장실, 세미나실, 통계·컴퓨터공학·경제학·경영학 연구실", [
+    ("A1", "연구소 로비", "안내 데스크, 연구 자료실, 방문객 라운지, 연구소 정문", [
+        ("top", "lab_lobby", "연구소 안내 데스크", "reception", 380),
+        ("top", "lab_lounge", "방문객 라운지", "lounge", 400),
+        ("bot", "lab_library", "연구 자료실", "library", 400),
+        ("bot", "a1_pantry", "탕비실", "pantry", 220)]),
+    ("A4", "연구소 본부 · 연구실 Ⅰ", "연구소장실, 부소장실, 세미나실, 통계·컴퓨터공학·경제학·경영학 연구실", [
         ("top", "lab_head", "연구소장실", "office", 280),
         ("top", "lab_deputy_office", "부소장실", "office", 240),
         ("top", "lab_sec", "비서실", "team", 220),
         ("top", "lab_meeting", "세미나실", "meeting", 320),
         ("bot", "labs", "연구실 Ⅰ", "team", 760),
-        ("bot", "a1_pantry", "탕비실", "pantry", 200)]),
+        ("bot", "a4_pantry", "탕비실", "pantry", 200)]),
 ]
 
 # 해외 지사: 각 나라 경제 중심지에 AURUM 지사 빌딩을 둔다. off = 현지 시각 - KST(시간)
@@ -251,7 +257,7 @@ def build():
     add("client_2", "편입·편출 매니저", "매니저", "클라이언트", "client_desk")
     # 2026-12-31 오너 지시: HR·행정 최고 책임자를 CPO(C-Level)로 격상. 조직·인사 이동은 CPO가 자율로 정한다
     for i, k in enumerate(["CPO (최고인사책임자)", "성과평가·보상 담당", "교육 담당", "조직·배치 담당", "조직문화 담당"]):
-        add(f"hr_{i}", k, "C-Level" if i == 0 else "매니저", "HR", "cpo_office" if i == 0 else "hr_desk", "Jessie" if i == 0 else None)  # CPO 이름은 오너 지시
+        add(f"hr_{i}", k, "C-Level" if i == 0 else "매니저", "HR", "cpo_office" if i == 0 else "hr_desk", "Jessie" if i == 0 else None, "f" if i == 0 else None)  # CPO 이름은 오너 지시
     add("hr_5", "HR 코디네이터 (신입)", "코디네이터", "HR", "hr_desk", "Miru", "f", new_hire=True)  # 오너 지시 채용(2026-12-31). 이력과 외모는 아래에서 정한다
     add("admin_0", "서무 매니저", "매니저", "행정/서무", "admin_desk")
     add("admin_1", "운영 매니저", "매니저", "행정/서무", "ops_desk")
@@ -389,22 +395,26 @@ def build():
     unique_faces(staff)
     # 오너 지시 채용: HR 막내 Miru (외모·이력·성격을 지정값으로. 얼굴 중복 정리 뒤에 둬서 바뀌지 않게)
     m = by["hr_5"]
-    m["look"].update({"g": "f", "skin": "#fbe3d3", "hair": "#1c1612", "style": "bob", "glasses": None, "eye": "round", "mouth": "small", "face": "soft", "hairpin": None, "h": 0.97, "fore": True, "bag": "eco"})
+    m["look"].update({"g": "f", "skin": "#fbe3d3", "hair": "#1c1612", "style": "bob", "glasses": None, "eye": "round", "mouth": "smile", "face": "soft", "hairpin": None, "h": 0.97, "fore": True, "bag": "eco", "brow": "soft", "smiley": True})  # smiley: 힘들어도 웃는 상
     m["edu"] = [{"school": "고려대학교", "degree": "학사", "major": "국제학", "year": 2019},
                 {"school": "런던정치경제대학교(LSE)", "degree": "석사", "major": "인사·조직", "year": 2021}]
     m["career_list"] = [{"org": "부쉐론 HR팀", "years": "2021~2026"}]
     m["career"] = "부쉐론 HR 출신"
     m["personality"], m["work_style"] = ["조용함", "꼼꼼함", "똑부러짐"], "말수는 적지만 맡은 일은 끝까지 정확하게 해낸다"
     m["strength"], m["weakness"] = "럭셔리 업계 인사 실무를 안다", "칭찬을 들으면 쑥스러워 말이 더 줄어든다"
-    m["quirk"], m["pride"] = '"넵!"', "작은 일도 끝까지 해내는 게 제 자랑입니다."
-    m["speech"] = "대답은 늘 '넵!'으로 한다. 질문이나 부탁은 '혹시..'로 조심스럽게 꺼낸다."
-    m["keywords"] = sorted(set(m["keywords"] + ["럭셔리", "부쉐론", "인사·조직", "유망주"]))
-    m["bio"] = ("고려대 국제학부를 졸업하고 LSE에서 인사·조직 석사를 마쳤다. 부쉐론 HR팀에서 일하다 AURUM으로 옮겼다. "
-                "HR 막내지만 회사가 가장 기대하는 유망주로, 조용히 일을 똑부러지게 해내 팀에서 귀여움을 받는다.")
+    m["quirk"], m["pride"] = '"넵!", "혹시..."', "작은 일도 끝까지 해내는 게 제 자랑입니다."
+    m["speech"] = "대답은 늘 '넵!'으로 한다. 질문이나 부탁은 '혹시...'로 조심스럽게 꺼낸다."
+    m["hobby"] = [{"새벽 러닝": "러닝"}.get(h, h) for h in m["hobby"]]
+    m["keywords"] = ["채용 일정 조율", "입사자 안내", "교육 운영 지원", "인사 서류 관리"]  # 맡은 업무만. 경력과 평판은 각자 제자리에
+    m["bio"] = "고려대 국제학부를 졸업하고 LSE에서 인사·조직 석사를 마쳤다. 부쉐론 HR팀에서 일하다 AURUM으로 옮겼다. 채용 일정과 입사자 안내, 교육 운영을 맡는다."
+    m["in_team"] = "HR 막내지만 회사가 가장 기대하는 유망주다. 조용히 일을 똑부러지게 해내 팀에서 귀여움을 받는다."
     m["power"] = max(m["power"], 44)
     for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
+        role = {"리서치 어시스턴트", "보조"} | {b[1] for b in BRANCHES}  # 직급·지역 이름은 업무가 아니다
+        x["duties"] = [k for k in x["keywords"] if k not in role]
         x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]  # 박사 학위 없는 사람에게 박사 논문상은 없다
         x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
+    voice.assign(staff)  # 사람마다 다른 말투와 말버릇
     floors = layout(by)
     roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "초기 배정값 (주간 채점 가동 전)",
               "staff": staff}
@@ -567,7 +577,7 @@ def seats(room, members, by):
             elif macro_room:
                 k = MACRO_TEAM.get(by[unit[0]]["title"].replace(" 담당", ""), 9)
                 grp, gname = f"macro_{k}", MACRO_NAMES[k]
-            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname})
+            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname, **({"box": True} if lab_room else {})})  # 연구실은 저마다 네모난 구획
     return out
 
 

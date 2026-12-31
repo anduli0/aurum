@@ -2,6 +2,7 @@
 
 말풍선은 40자 이내(voice-style.md C-1). 사람은 직책으로 부른다. 소식(시장 수치)은 실제 수집 자료에서 온 것만 말한다.
 """
+import threads
 
 def josa(w, a, b):
     """받침이 있으면 a, 없으면 b. '으로/로'는 ㄹ받침도 '로'."""
@@ -15,61 +16,37 @@ def josa(w, a, b):
 TONE = {"낙관": "회의는 조금 낙관 쪽으로 기울었다.", "신중": "회의는 신중론으로 기울었다.", "중립": "회의는 기존 판단을 유지하기로 했다."}
 
 
-HOBBY_TALK = {
-    "새벽 러닝": ["오늘도 새벽에 뛰셨어요?", "한강 10km요. 상쾌했어요."], "테니스": ["주말에 테니스 치셨어요?", "복식 졌어요. 서브가 문제예요."],
-    "클래식 LP 수집": ["요즘 듣는 판 있어요?", "브람스 교향곡 초판 구했어요."], "체스": ["체스 앱 레이팅 올랐어요?", "드디어 1800 넘었어요."],
-    "베이킹": ["주말에 뭐 구우셨어요?", "스콘이요. 내일 가져올게요."], "등산": ["이번 주말 산 가세요?", "북한산 갑니다. 같이 가요."],
-    "와인 테이스팅": ["요즘 마시는 와인 있어요?", "부르고뉴 하나 괜찮았어요."], "필름 카메라": ["필름 현상 나왔어요?", "세 롤 중에 두 장 건졌어요."],
-    "요트": ["요트 시즌 끝났죠?", "봄까지 육지 생활이에요."], "피아노": ["피아노 레슨 계속하세요?", "쇼팽 녹턴 들어갔어요."],
-    "바둑": ["어제 바둑 중계 보셨어요?", "끝내기에서 뒤집혔죠."], "드립 커피": ["이 원두 어때요?", "산미가 좋네요. 어디 거예요?"],
-    "프랑스 요리": ["주말에 요리하셨어요?", "라타투이 했는데 망했어요."], "미술관 순례": ["전시 다녀오셨어요?", "현대미술관 갔다 왔어요."],
-    "마라톤": ["대회 준비 잘돼요?", "하프 기록 줄이는 중이에요."], "보드게임": ["보드게임 모임 언제예요?", "금요일 저녁이요. 오세요."],
-    "첼로": ["첼로 소리 좋던데요.", "아직 활 쓰는 게 서툴러요."], "수영": ["수영 아침반 다니세요?", "접영 배우기 시작했어요."],
-    "고양이 집사": ["고양이 잘 지내요?", "새벽 네 시에 깨워요."], "퍼즐": ["퍼즐 다 맞추셨어요?", "천 피스 중에 하늘만 남았어요."],
-    "골프": ["주말에 라운딩 나가셨어요?", "바람 때문에 엉망이었어요."], "서예": ["요즘도 붓 잡으세요?", "주말마다 한 장씩 써요."],
-    "식물 키우기": ["화분 새싹 났어요?", "몬스테라 새잎 났어요."], "SF 소설": ["요즘 읽는 소설 있어요?", "우주 엘리베이터 얘기요."],
-}
-SMALL = [("주말 잘 보내셨어요?", "푹 잤어요. 그게 다예요."), ("요즘 잠은 좀 자요?", "여섯 시간이면 선방이죠."),
-         ("이 근처 새로 연 빵집 가 봤어요?", "어제 갔는데 줄이 길어요."), ("연말에 휴가 가세요?", "1월에 며칠 쉬려고요."),
-         ("구내식당 오늘 메뉴 괜찮네요.", "디저트까지 나오더라고요."), ("날이 많이 추워졌죠?", "코트 꺼냈어요.")]
-VENT = [("요즘 좀 지쳐 보여요.", "반려가 이어지니까 힘드네요.", "한 번에 다 고치려 하지 마요.", "고마워요. 좀 나아졌어요."),
-        ("괜찮아요? 표정이 안 좋아요.", "보고만 들어가면 막혀요.", "질문 목록 같이 뽑아 봐요.", "그래 주면 정말 고맙죠.")]
-MENTOR = [("보고 때 제일 중요한 게 뭐예요?", "첫 문장이요. 결론부터.", "질문은 어떻게 대비해요?", "반대 근거를 먼저 찾아 둬요.")]
-NEWBIE = [("회사 적응은 좀 됐어요?", "아직 층이 헷갈려요.", "12층 식당만 알면 돼요.", "그건 제일 먼저 외웠어요.")]
-
-
-def personal(r, S, A, g):
-    """사적인 이야기 한 토막. (말 목록 [(화자 번호, 말)], 주제, 위로받은 사람)."""
+def personal(r, S, A, g, used=None):
+    """사적인 이야기 한 편. 한 사람이 꺼내면 상대가 그 말을 받아 이어 간다 (threads.py).
+    돌려주는 것: 말 목록 [(화자 번호, 말)], 주제, 위로받은 사람. used 는 오늘 이미 나온 대화라 다시 쓰지 않는다."""
+    used = used if used is not None else set()
     a, b = g[0], g[1]
-    common = sorted(set(S[a]["hobby"]) & set(S[b]["hobby"]))
-    stressed = max(g, key=lambda i: A[i]["stress"])
+    flip = lambda th: [(1 - k if k < 2 else k, x) for k, x in th]
+    out = lambda th, topic, vent=None: {"lines": [(k, x) for k, x in th if k < len(g)], "topic": topic, "vent": vent}
+
+    def fresh(ths):
+        left = [t for t in ths if str(t) not in used] or ths
+        t = r.choice(left)
+        used.add(str(t))
+        return t
+    stressed = max((a, b), key=lambda i: A[i]["stress"])
     if A[stressed]["stress"] > .55 and r.random() < .6:
-        q = r.choice(VENT)
-        k = g.index(stressed)
-        o = 0 if k else 1
-        return {"lines": [(o, q[0]), (k, q[1]), (o, q[2]), (k, q[3])], "topic": "고민 상담", "vent": stressed}
+        th = fresh(threads.VENT)
+        return out(th if stressed == b else flip(th), "고민 상담", stressed)
     if S[b]["rel"]["mentor"] == a or S[a]["rel"]["mentor"] == b:
-        q = r.choice(MENTOR)
-        m = 0 if S[b]["rel"]["mentor"] == a else 1
-        return {"lines": [(1 - m, q[0]), (m, q[1]), (1 - m, q[2]), (m, q[3])], "topic": "일 배우기", "vent": None}
-    if S[b].get("new") and not S[a].get("new") and r.random() < .5:
-        q = NEWBIE[0]
-        return {"lines": [(0, q[0]), (1, q[1]), (0, q[2]), (1, q[3])], "topic": "신입 적응", "vent": None}
-    if S[a]["dept"] != S[b]["dept"] and r.random() < .55:  # 다른 팀 사정 묻기
-        q = r.choice([("요즘 그쪽 팀은 어때요?", "보고 일정이 빡빡해요. 그쪽은요?", "저희는 회의가 좀 늘었어요.", "서로 비슷하네요. 자주 얘기해요."),
-                      ("그 팀은 아침 보고 몇 시에 해요?", "여섯 시 반부터요. 질문이 많아요.", "저희 과장님도 그래요.", "다음에 노하우 공유해요."),
-                      ("그쪽 데스크 분위기 궁금했어요.", "조용한데 마감 때만 시끄러워요.", "저희는 반대예요.", "한번 놀러 오세요.")])
-        return {"lines": [(0, q[0]), (1, q[1]), (0, q[2]), (1, q[3])], "topic": "다른 팀 사정", "vent": None}
-    if common:
-        h = r.choice(common)
-        q = HOBBY_TALK.get(h, ("요즘 뭐 하세요?", "그냥 쉬어요."))
-        return {"lines": [(0, q[0]), (1, q[1]), (0, "다음에 같이 해요."), (1, "좋아요. 날 잡아요.")], "topic": f"같은 취미({h})", "vent": None}
-    h = r.choice(S[b]["hobby"])
-    q = HOBBY_TALK.get(h) if r.random() < .5 else None
-    if q:
-        return {"lines": [(0, q[0]), (1, q[1])], "topic": f"{h}", "vent": None}
-    q = r.choice(SMALL)
-    return {"lines": [(0, q[0]), (1, q[1])], "topic": "일상", "vent": None}
+        if r.random() < .5:
+            th = fresh(threads.MENTOR)
+            return out(th if S[a]["rel"]["mentor"] == b else flip(th), "일 배우기")
+    if S[b].get("new") and not S[a].get("new") and r.random() < .3:
+        return out(fresh(threads.NEWBIE), "신입 적응")
+    hob = [h for h in S[b]["hobby"] if h in threads.HOBBY and h not in used]
+    if hob and r.random() < .45:
+        h = r.choice(hob)
+        used.add(h)
+        return out([(k % 2, x) for k, x in enumerate(threads.HOBBY[h])], h)
+    pool = [t for t in threads.THREADS if t[0] != "다른 팀 사정" or S[a]["dept"] != S[b]["dept"]]
+    t = fresh(pool)
+    return out(t[1], t[0])
 
 
 def tone(A, tr, i, line):
@@ -85,13 +62,8 @@ def tone(A, tr, i, line):
 
 
 def info_lines(r, it):
-    """소식을 전하는 두 줄. 수치는 실제 수집 자료의 것."""
-    s = it["short"]
-    up = it["sent"] > 0
-    a = r.choice([f"들었어요? {s}래요.", f"아침에 봤는데 {s}요.", f"{s}, 알고 계셨어요?"])
-    b = r.choice(["우리 쪽에도 영향 있겠네요.", "오, 처음 들어요. 고마워요.", "그럼 오늘 보고에 넣어야겠다."] if up else
-                 ["그래서 다들 조용했구나.", "구간 안인지부터 봐야겠어요.", "처음 들어요. 확인해 볼게요."])
-    return [(0, a[:40]), (1, b)]
+    """소식을 주고받는 대화. 수치는 실제 수집 자료의 것."""
+    return [(k, x[:48]) for k, x in threads.info(r, it["short"], it["sent"] > 0)]
 
 
 def invite(r, kind, S, a, b, group=None):

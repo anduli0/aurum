@@ -19,17 +19,21 @@ PROMPT = """너는 AURUM이라는 주식 리서치 회사의 직원들이다. �
 규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.
 HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 붙여 부른다(예: "Miru님", "Jessie님"). 다른 부서와는 평소대로 직책으로 부른다.
 지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.
+대화는 이어져야 한다: chats 에는 나와 상대가 주고받는 대화 한 편을 통째로 쓴다. 상대의 말을 받아서 묻고, 그 답에 다시 반응한다. 각자 자기 말만 하는 것은 대화가 아니다.
+상대의 말투는 상대의 성격(같은 파일에 있으면 그 사람 정보)을 따른다. 6~10줄, 인사와 맞장구만으로 채우지 않는다.
 대화: 진짜 사람처럼 주제와 말투를 넓게 쓴다. 일 얘기만 하지 말고 취미, 주말, 음식, 날씨, 출퇴근길, 요즘 읽는 것, 사내 소문, 오늘 시장 소식 등을 섞는다.
-말투는 그 사람 성격대로(짧고 건조하게, 수다스럽게, 농담 섞어, 조심스럽게). 같은 문장 틀을 반복하지 않는다. 친한 동기끼리는 편한 존댓말도 된다.
+말투는 brief 의 speech 와 성격대로. 서로 다른 사람이 같은 문장을 쓰지 않는다(말끝, 어휘, 문장 길이, 농담의 결까지 다르게). 말투는 그 사람 성격대로(짧고 건조하게, 수다스럽게, 농담 섞어, 조심스럽게). 같은 문장 틀을 반복하지 않는다. 친한 동기끼리는 편한 존댓말도 된다.
 근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.
 다시 판단할 때: brief 의 now 는 지금 시각이다. 이미 지난 일(today_so_far)은 바꿀 수 없고, 그 일을 보고 남은 하루를 다시 정한다(오전에 반려됐으면 기분, 점심 상대가 달라질 수 있다).
 출력: decide 파일에 JSON 하나. {"team": 팀, "decided_by": "claude-code agent", "people": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.
 직원 결정 형식:
 {"id": "직원 id", "intent": "오늘의 생각과 계획 한 문장(60자 이내)",
  "coffee_with": ["같이 커피 마시고 싶은 직원 id", ...최대 2], "lunch_with": ["점심 같이 할 id", ...최대 3],
- "talk": ["커피·식사 때 내가 할 말 1(40자 이내)", "말 2", "말 3", "말 4"], "topic": "대화 주제 한 단어구",
+ "chats": [{"with": "coffee_with 또는 lunch_with 의 id", "topic": "주제 한 단어구", "lines": [["me", "내 말(40자 이내)"], ["you", "상대가 그 말을 받아 하는 말"], ["me", "그 답에 대한 반응"], ... 6~10줄]}, ...최대 2편],
+ "topic": "대화 주제 한 단어구",
  "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 할 한마디(40자 이내)",
- "dm": null 또는 {"to": "id", "text": "메신저(40자 이내)"},
+ "dm": null 또는 {"to": "id", "lines": [["me", "메신저 대화창에 보낼 말"], ["you", "상대 답"], ... 2~8줄]},
+ "memo": null 또는 {"to": "id", "title": "쪽지 제목(20자 이내)", "body": "쪽지 본문. 대화창보다 조금 격식 있게 한두 문장"},
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
  "rest": true 또는 false,
  "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치만)"}]}
@@ -98,7 +102,7 @@ def brief(day=None):
             cand = {c["id"]: c["title"] for c in close} | {x["id"]: x["title"] for x in same_floor + cross}
             people.append({"id": i, "title": s["title"], "rank": s["rank"], "dept": s["dept"], "gender": s["look"]["g"],
                            "personality": s["personality"], "work_style": s["work_style"], "hobby": s["hobby"], "quirk": s["quirk"],
-                           "tendency": s["tendency"], "speech": s.get("speech"), "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
+                           "tendency": s["tendency"], "speech": s.get("speech") or f"{s['voice']['reg']} 말투. 말을 꺼낼 때 " + ", ".join(s["voice"]["open"]) + " 같은 버릇이 있다", "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
                            "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
                            "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "forecast_task": {t: task[t] for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") else None, "branch": s.get("branch"),
                            "candidates": cand})
@@ -106,6 +110,12 @@ def brief(day=None):
                                        "culture": {"motto": culture.get("motto"), "credo": culture.get("credo")}, "people": people})
         n += 1
     return n
+
+
+def script(lines, least):
+    """[["me", 말], ["you", 말], ...] 형식만 남긴다. 두 사람이 모두 말하고 least 줄 이상이어야 대화로 친다."""
+    out = [[w, str(t)[:48]] for w, t in (x for x in lines or [] if isinstance(x, (list, tuple)) and len(x) == 2) if w in ("me", "you") and str(t).strip()][:12]
+    return out if len(out) >= least and (least < 2 or {w for w, _ in out} == {"me", "you"}) else []
 
 
 def check(day=None):
@@ -133,12 +143,16 @@ def check(day=None):
             clean = {"intent": str(p.get("intent", ""))[:80], "topic": str(p.get("topic", ""))[:20],
                      "coffee_with": [c for c in p.get("coffee_with", []) if c in ok and c in roster][:2],
                      "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
-                     "talk": [str(t)[:40] for t in p.get("talk", [])][:4],
-                     "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:40],
+                                          "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:40],
                      "rest": bool(p.get("rest"))}
             dm = p.get("dm")
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
-                clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40]}
+                clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 1)}
+            mm = p.get("memo")
+            if isinstance(mm, dict) and mm.get("to") in ok and mm.get("to") in roster and mm.get("body"):
+                clean["memo"] = {"to": mm["to"], "title": str(mm.get("title") or "쪽지")[:24], "body": str(mm["body"])[:160]}
+            clean["chats"] = [{"with": c["with"], "topic": str(c.get("topic", ""))[:20], "lines": script(c.get("lines"), 4)} for c in p.get("chats") or []
+                              if isinstance(c, dict) and c.get("with") in ok and c.get("with") in roster and script(c.get("lines"), 4)][:2]
             bd = p.get("board")
             if isinstance(bd, dict) and bd.get("cat") in ("칭찬", "불만", "제안", "질문", "잡담"):
                 clean["board"] = {"cat": bd["cat"], "title": str(bd.get("title", ""))[:40], "body": str(bd.get("body", ""))[:160]}
@@ -147,6 +161,11 @@ def check(day=None):
                               for v in p.get("views") or [] if isinstance(v, dict) and v.get("ticker") in mine and v.get("hz") in ("1m", "3m", "12m")
                               and isinstance(v.get("tilt"), (int, float)) and v.get("reason")][:6]
             merged[i] = clean
+    seen = {}  # 다른 사람이 똑같은 말을 쓰면 문제로 적는다 (다시 맡길 때 참고)
+    for i, p in merged.items():
+        for t in [p["meeting_line"], p["intent"], *(x for c in p.get("chats", []) for w, x in c["lines"] if w == "me")]:
+            if len(t) > 8 and seen.setdefault(t, i) != i:
+                bad.append(f"{i}: {seen[t]} 과 같은 문장 '{t[:20]}'")
     out = {"date": day.isoformat(), "decided_at": now_kst().strftime("%H:%M"), "by": "Claude Code agents", "people": merged, "problems": bad,
            "coverage": f"{len(merged)}/{len(roster)}"}
     write_json(d / "_merged.json", out)

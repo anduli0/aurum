@@ -39,7 +39,19 @@ export async function staff() {
   if (!W) { const r = await api('org/roster.json'); W = new Map(r.staff.map(s => [s.id, s])); W.note = r.power_note; }
   return W;
 }
-export const face = (s, cls = '') => s ? `<span class="face ${cls}" style="background-image:url(${portrait(s.look, s.id)})" aria-hidden="true"></span>` : '';
+// 관심 직원: 이 기기에 저장한다. 프로필의 별로 켜고 끄고, 직원 찾기 첫 화면과 활동 일지, 층 화면에 표시된다
+export const fav = { key: 'aurum_fav', set: null,
+  all() { if (!this.set) { try { this.set = new Set(JSON.parse(localStorage.getItem(this.key)) || []); } catch { this.set = new Set(); } } return this.set; },
+  has(id) { return this.all().has(id); },
+  toggle(id) { const s = this.all(); s.has(id) ? s.delete(id) : s.add(id); try { localStorage.setItem(this.key, JSON.stringify([...s])); } catch { } return s.has(id); } };
+// 표정: 층 화면에서 지금 짓고 있는 표정(liveMood)이 먼저, 없으면 성과로 바뀐 기분이 성격에 따라 드러난 평소 표정
+export const liveMood = new Map();
+const baseMood = new Map();
+export const temperOf = p => { if (!p) return null; const t = p.traits || {}, show = ((t.N ?? .5) + (t.E ?? .5)) / 2 + .15 - (t.C ?? .5) * .3;
+  if (show < .38) return null; if (p.stress > .58 || p.mood < .38) return 'sad'; return p.mood > .74 ? 'smile' : null; };
+export const moodNow = id => liveMood.has(id) ? liveMood.get(id) : baseMood.get(id) ?? null;
+fetch('api/society/people.json').then(r => r.json()).then(d => { for (const [i, p] of Object.entries(d.people)) baseMood.set(i, temperOf(p)); }).catch(() => { });
+export const face = (s, cls = '') => s ? `<span class="face ${cls}" style="background-image:url(${portrait(s.look, s.id, { mood: moodNow(s.id) })})" aria-hidden="true"></span>` : '';
 export const who = s => s ? `<button class="facebtn" data-staff="${s.id}">${face(s)}<span>${esc(s.title)}</span></button>` : '';
 
 // ---------- 팝업 ----------
@@ -152,7 +164,8 @@ export function openSearch(q0 = '') {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
     const run = async () => {
       const l = await searchStaff(i.value), v = i.value.trim();
-      out.innerHTML = !v ? ''
+      const S = await staff(), mine = [...fav.all()].map(i => S.get(i)).filter(Boolean);
+      out.innerHTML = !v ? `<h3 class="ph">관심 직원 ${mine.length}</h3>` + (mine.map(s => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span></span></button>`).join('') || '<p class="small muted">프로필에서 ☆을 누르면 여기에 모입니다.</p>')
         : l.length ? `<p class="small muted">${l.length}명</p>` + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('')
         : `<div class="empty"><b>"${esc(v)}" 담당 직원이 없습니다</b>다른 낱말로 찾아 보세요.</div>`;
     };
@@ -173,14 +186,14 @@ export async function openProfile(id) {
   const rel = s.rel, n = x => S.get(x);
   const line = (lab, ids) => ids.filter(Boolean).length ? `<dt>${lab}</dt><dd>${ids.filter(Boolean).map(x => who(n(x))).join(' ')}</dd>` : '';
   const tabs = {
-    intro: `<p class="prof-bio">${esc(s.bio)}</p><blockquote class="pride">${esc(s.pride)}</blockquote>
+    intro: `<p class="prof-bio">${esc(s.bio)}</p>
+      <h3 class="ph">맡은 업무</h3><p>${(s.duties || s.keywords).map(k => `<button class="tag" data-kw="${esc(k)}">${esc(k)}</button>`).join(' ')}</p>
+      ${s.cover.length ? `<h3 class="ph">담당 종목</h3><p>${s.cover.map(t => `<a class="tag gold" href="#/stock/${t}" data-close>${t}</a>`).join(' ')}</p>` : ''}
       <h3 class="ph">학력</h3><ul class="cv">${s.edu.map(e => `<li><span class="num">${e.year}</span><span><b>${esc(e.school)}</b><br>${esc([e.major, e.degree].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>
       <h3 class="ph">경력</h3><ul class="cv"><li><span class="num">${s.joined.slice(0, 7)}~</span><span><b>AURUM</b><br>${esc(s.title)}</span></li>${s.career_list.slice().reverse().map(c => `<li><span class="num">${c.years}</span><span>${esc(c.org)}</span></li>`).join('')}</ul>
-      ${s.awards.length ? `<h3 class="ph">자격·수상</h3><p>${s.awards.map(a => `<span class="tag gold">${esc(a)}</span>`).join(' ')}</p>` : ''}
-      <h3 class="ph">맡은 업무</h3><p>${s.keywords.map(k => `<button class="tag" data-kw="${esc(k)}">${esc(k)}</button>`).join(' ')}</p>
-      ${s.cover.length ? `<p>${s.cover.map(t => `<a class="tag gold" href="#/stock/${t}" data-close>${t}</a>`).join(' ')}</p>` : ''}`,
+      ${s.awards.length ? `<h3 class="ph">자격·수상</h3><p>${s.awards.map(a => `<span class="tag gold">${esc(a)}</span>`).join(' ')}</p>` : ''}`,
     person: `<dl class="kv2"><dt>성격</dt><dd>${s.personality.map(esc).join(' · ')}</dd><dt>일하는 방식</dt><dd>${esc(s.work_style)}</dd><dt>강점</dt><dd>${esc(s.strength)}</dd><dt>약점</dt><dd>${esc(s.weakness)}</dd>
-      <dt>취미</dt><dd>${s.hobby.map(esc).join(' · ')}</dd><dt>말버릇</dt><dd>${esc(s.quirk)}</dd>
+      <dt>취미</dt><dd>${s.hobby.map(esc).join(' · ')}</dd><dt>말버릇</dt><dd>${esc(s.quirk)}</dd>${s.in_team ? `<dt>팀에서는</dt><dd>${esc(s.in_team)}</dd>` : ''}<dt>자부심</dt><dd>${esc(s.pride)}</dd>
       <dt>분석 성향</dt><dd>${TEND(s.tendency.optimism, '낙관', '비관')} · ${TEND(s.tendency.trend, '추세', '역발상')}</dd></dl>
       ${[['위험 선호', s.tendency.risk], ['확신', s.tendency.conviction], ['낙관', (s.tendency.optimism + 1) / 2], ['추세 추종', (s.tendency.trend + 1) / 2]].map(([l, v]) => `<div class="tend"><span>${l}</span><div class="pbar"><i style="width:${Math.round(v * 100)}%"></i></div><span class="num">${Math.round(v * 100)}</span></div>`).join('')}`,
     score: (() => {
@@ -205,9 +218,9 @@ export async function openProfile(id) {
   };
   openModal(`
     <div class="prof-top">
-      <div class="prof-fig"><img alt="${esc(s.title)} 전신" src="${portrait(s.look, s.id, { full: true })}"></div>
+      <div class="prof-fig"><img alt="${esc(s.title)} 전신" id="prof-img" src="${portrait(s.look, s.id, { full: true, mood: moodNow(s.id) })}"></div>
       <div><div class="eyebrow">${esc(s.dept)} · ${esc(s.rank)}</div>
-        <h2 class="ttl">${esc(s.title)}</h2><div class="nm">${esc(s.name)}${s.new ? ' <span class="tag green">신규 채용</span>' : ''}</div>
+        <h2 class="ttl">${esc(s.title)} <button id="fav" class="fav ${fav.has(id) ? 'on' : ''}" aria-pressed="${fav.has(id)}" aria-label="관심 직원">${fav.has(id) ? '★' : '☆'}</button></h2><div class="nm">${esc(s.name)}${s.new ? ' <span class="tag green">신규 채용</span>' : ''}</div>
         <dl class="kv2">${s.age ? `<dt>나이</dt><dd>${s.age}세</dd>` : ''}<dt>자리</dt><dd>${fl ? `${fl.id} ${esc(room?.name || '')}` : '—'}</dd><dt>출신</dt><dd>${esc(s.edu[0].school)} · ${esc(s.career)}</dd></dl></div>
     </div>
     <div class="tabs" role="tablist">${[['intro', '이력'], ['person', '성격'], ['score', '성적'], ['rel', '관계·평판'], ['msg', '메신저'], ['log', '행적']].map(([k, l], i) => `<button data-t="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
@@ -215,6 +228,9 @@ export async function openProfile(id) {
     <div class="actions">${s.cover.length ? `<a class="btn" href="#/stock/${s.cover[0]}" data-close>담당 종목 보기</a>` : ''}${fl ? `<a class="btn ghost" href="#/floor/${fl.id}?hl=${s.id}" data-close>자리로 가기</a>` : ''}</div>
     <p class="fine">가상의 AI 직원입니다. 실존 인물과 무관합니다.</p>`, sheet => {
     sheet.addEventListener('click', e => { const k = e.target.closest('[data-kw]'); if (k) openSearch(k.dataset.kw); });
+    sheet.querySelector('#fav').onclick = e => { const on = fav.toggle(id), b = e.currentTarget; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; };
+    const img = sheet.querySelector('#prof-img'); let last = moodNow(id); // 열어 둔 사이 표정이 바뀌면 프로필도 따라 바뀐다
+    const sync = setInterval(() => { if (!img.isConnected) return clearInterval(sync); const m = moodNow(id); if (m !== last) { last = m; img.src = portrait(s.look, s.id, { full: true, mood: m }); } }, 500);
     sheet.querySelectorAll('[data-t]').forEach(b => b.onclick = async () => {
       sheet.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('on', x === b));
       const body = sheet.querySelector('#prof-body');
@@ -224,9 +240,8 @@ export async function openProfile(id) {
         const days = (await api('society/index.json').catch(() => [])).slice(-7).reverse(), out = [];
         for (const d of days) { const X = await api(`society/${d}.json`).catch(() => null); if (!X) continue;
           const cut = X.live ? `${d}T${X.as_of}` : '9999';
-          out.push(...X.messenger.filter(m => m.t.slice(0, 16) <= cut && (m.from === id || m.to === id || m.ch.slice(3).split('|').includes(id))).reverse()); }
-        const nm = m => m.ch.startsWith('grp:') ? '단체방' : m.ch.slice(3).split('|').filter(x => x !== id).map(x => S.get(x)?.title || x).join(', ');
-        body.innerHTML = out.length ? `<ul class="dlg">${out.slice(0, 80).map(m => `<li style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="small faint">${m.t.slice(5, 10)} ${kstTime(m.t)} · ${esc(nm(m))}</span><br><b>${esc(S.get(m.from)?.title || '')}</b> ${esc(m.text)}</li>`).join('')}</ul>` : '<p class="muted">최근 7일 동안 나눈 메신저가 없습니다.</p>';
+          out.push(...X.messenger.filter(m => m.t.slice(0, 16) <= cut && (m.from === id || m.to === id || m.ch.slice(3).split('|').includes(id)))); }
+        messenger(body, out, S, id);
       }
       if (b.dataset.t === 'log') {
         const ev = await history(id);
@@ -240,3 +255,52 @@ export async function openProfile(id) {
 // 화면 오른쪽 아래에 두는 현재 날짜·시각 (KST)
 export const nowLabel = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
   return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} (${'일월화수목금토'[d.getDay()]}) ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} KST`; };
+
+// 사내 메신저: 왼쪽은 대화방 목록, 오른쪽은 대화창. '쪽지'는 제목이 있는, 조금 더 격식 있는 글이다.
+// me 를 주면 그 사람의 메신저로 보인다 (자기 말이 오른쪽). 휴대폰에서는 목록 → 대화창으로 들어간다
+export function messenger(el, M, S, me = null) {
+  const st = { mode: 'dm', room: null }, ids = m => m.ch.startsWith('dm:') ? m.ch.slice(3).split('|') : [];
+  const call = (i, by) => { const s = S.get(i); return !s ? i : s.dept === 'HR' && (!by || S.get(by)?.dept === 'HR') ? s.name.split(' ')[0] + '님' : s.title; };
+  const day = t => `${+t.slice(5, 7)}월 ${+t.slice(8, 10)}일`;
+  const sorted = M.slice().sort((a, b) => a.t.localeCompare(b.t)), memos = sorted.filter(m => m.kind === 'memo').reverse();
+  const rooms = new Map(); for (const m of sorted) if (m.kind !== 'memo') { if (!rooms.has(m.ch)) rooms.set(m.ch, []); rooms.get(m.ch).push(m); }
+  const list = [...rooms.entries()].sort((a, b) => b[1].at(-1).t.localeCompare(a[1].at(-1).t));
+  const title = (ch, ms) => ch.startsWith('grp:') ? `${ch.slice(4).split('-')[0]} 약속방 ${new Set(ms.map(m => m.from)).size}명` : ch.slice(3).split('|').filter(i => i !== me).map(i => call(i, me)).join(', ');
+  const pics = (ch, ms) => (ch.startsWith('grp:') ? [...new Set(ms.map(m => m.from))] : ch.slice(3).split('|').filter(i => i !== me)).slice(0, 2).map(i => face(S.get(i))).join('');
+  const draw = () => {
+    const memo = st.mode === 'memo';
+    const left = memo ? memos.map((m, i) => `<li><button data-r="${i}" class="${st.room === String(i) ? 'on' : ''}"><span class="ms-pic">${face(S.get(m.from))}</span><span class="ms-row"><b>${esc(m.title)}</b><time>${day(m.t)}</time><em>${esc(call(m.from))} → ${esc(call(m.to))}</em></span></button></li>`)
+      : list.map(([ch, ms]) => `<li><button data-r="${esc(ch)}" class="${st.room === ch ? 'on' : ''}"><span class="ms-pic">${pics(ch, ms)}</span><span class="ms-row"><b>${esc(title(ch, ms))}</b><time>${day(ms.at(-1).t)}</time><em>${esc(ms.at(-1).text)}</em></span></button></li>`);
+    let right = `<p class="ms-none">${memo ? '쪽지를' : '대화방을'} 고르세요.</p>`;
+    if (memo && st.room != null) { const m = memos[+st.room];
+      right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>쪽지</b></header><article class="memo"><h4>${esc(m.title)}</h4><dl><dt>보낸 사람</dt><dd><button class="facebtn" data-staff="${m.from}">${face(S.get(m.from))}<span>${esc(call(m.from))}</span></button></dd><dt>받는 사람</dt><dd><button class="facebtn" data-staff="${m.to}">${face(S.get(m.to))}<span>${esc(call(m.to))}</span></button></dd><dt>보낸 때</dt><dd>${day(m.t)} ${kstTime(m.t)}</dd></dl><p>${esc(m.text)}</p></article>`; }
+    else if (!memo && rooms.has(st.room)) { const ms = rooms.get(st.room), right_ = me || (st.room.startsWith('dm:') ? st.room.slice(3).split('|')[1] : ms[0].from); let d = '', who_ = '';
+      right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>${esc(title(st.room, ms))}</b></header><div class="ms-log">${ms.map(m => { const nd = day(m.t), brk = nd !== d, same = !brk && who_ === m.from, mine = m.from === right_; d = nd; who_ = m.from;
+        return `${brk ? `<div class="ms-day"><span>${nd}</span></div>` : ''}<div class="ms-b ${mine ? 'r' : 'l'} ${same ? 'same' : ''}">${mine ? '' : same ? '<span class="ms-gap"></span>' : `<button class="facebtn" data-staff="${m.from}" aria-label="${esc(call(m.from))} 프로필">${face(S.get(m.from))}</button>`}<div>${same || (mine && me) ? '' : `<small>${esc(call(m.from, me))}</small>`}<p>${esc(m.text)}</p><time>${kstTime(m.t)}</time></div></div>`; }).join('')}</div>`; }
+    el.innerHTML = `<div class="ms ${st.room != null ? 'open' : ''}"><div class="ms-side"><div class="ms-tabs"><button data-m="dm" class="${memo ? '' : 'on'}">대화 ${list.length}</button><button data-m="memo" class="${memo ? 'on' : ''}">쪽지 ${memos.length}</button></div><ul>${left.join('') || `<li class="ms-none">${memo ? '오간 쪽지가 없습니다.' : '나눈 대화가 없습니다.'}</li>`}</ul></div><section class="ms-main">${right}</section></div>`;
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; st.room = null; draw(); });
+    el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const y = el.querySelector('.ms-side ul').scrollTop; st.room = b.dataset.r; draw(); el.querySelector('.ms-side ul').scrollTop = y; });
+    const back = el.querySelector('.ms-back'); if (back) back.onclick = () => { st.room = null; draw(); };
+    const lg = el.querySelector('.ms-log'); if (lg) lg.scrollTop = lg.scrollHeight;
+  };
+  if (list.length && window.innerWidth > 760) st.room = list[0][0];
+  draw();
+}
+
+// 보는 사람이 남기는 공감과 댓글. shortcut: 정적 사이트라 이 기기에만 저장된다. 모두가 함께 보게 하려면 저장 서버가 필요하다
+export function reactions(root) {
+  const read = k => { try { return JSON.parse(localStorage.getItem('aurum_r_' + k)) || {}; } catch { return {}; } }, write = (k, v) => { try { localStorage.setItem('aurum_r_' + k, JSON.stringify(v)); } catch { } };
+  root.querySelectorAll('[data-react]').forEach(el => {
+    const k = el.dataset.react, base = +el.dataset.likes || 0, given = +el.dataset.comments || 0; let open = false;
+    const draw = () => { const v = read(k), cs = v.c || [];
+      el.innerHTML = `<div class="rx"><button class="${v.like ? 'on' : ''}" data-a="like" aria-pressed="${!!v.like}">공감 ${base + (v.like ? 1 : 0)}</button><button data-a="open" aria-expanded="${open}">댓글 ${given + cs.length}</button></div>
+        ${cs.length ? `<ul class="cm mine">${cs.map((c, i) => `<li><b>나</b> ${esc(c.x)} <button data-del="${i}" aria-label="댓글 지우기">지우기</button></li>`).join('')}</ul>` : ''}
+        ${open ? '<form class="rx-f"><input maxlength="200" placeholder="댓글 쓰기" aria-label="댓글 쓰기"><button class="btn on">등록</button></form>' : ''}`;
+      el.querySelector('[data-a=like]').onclick = () => { write(k, { ...v, like: !v.like }); draw(); };
+      el.querySelector('[data-a=open]').onclick = () => { open = !open; draw(); el.querySelector('input')?.focus(); };
+      el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { write(k, { ...v, c: cs.filter((_, i) => i !== +b.dataset.del) }); draw(); });
+      const f = el.querySelector('form'); if (f) f.onsubmit = e => { e.preventDefault(); const x = f.querySelector('input').value.trim(); if (!x) return; write(k, { ...v, c: [...cs, { x, t: Date.now() }] }); draw(); };
+    };
+    draw();
+  });
+}

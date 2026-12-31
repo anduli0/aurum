@@ -98,7 +98,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   const pos = {};
   for (const id of [...ABOVE].reverse()) { const fh = FH(id); y -= fh; pos[id] = [TX, y, TW, fh]; }
   pos.B1 = [TX, GROUND + 4, TW, 50];
-  pos.A1 = [AX, GROUND - 70, AW, 70]; pos.A2 = [AX, GROUND - 70 - 54, AW, 54]; pos.A3 = [AX, GROUND - 70 - 108, AW, 54];
+  pos.A1 = [AX, GROUND - 70, AW, 70]; pos.A2 = [AX, GROUND - 70 - 54, AW, 54]; pos.A3 = [AX, GROUND - 70 - 108, AW, 54]; pos.A4 = [AX, GROUND - 70 - 162, AW, 54];
   const top = pos[ABOVE[0]][1]; // 맨 위층(12F) 지붕
 
   const win = (x, y, w, hh, lit, act, i, n) => {
@@ -122,13 +122,14 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
     let s = `<g class="floor-hit" data-floor="${id}" tabindex="0" role="link" aria-label="${id} ${esc(byId[id]?.name)}, 현재 ${f.present}명, 진행 업무 ${f.tasks.length}건">
       <rect class="fl-glass" x="${x}" y="${y}" width="${w}" height="${fh}" fill="${facade}" stroke="#3b342a" stroke-width="1"/>
       <rect x="${x}" y="${y + fh - 4}" width="${w}" height="4" fill="#4a3f2e"/>`;
-    if (id === '1F') {
+    if (id === '1F' || id === 'A1') { // 본사와 연구소 모두 1층은 유리 로비와 정문
+      const lab = id === 'A1', mx = lab ? x + w * .68 : x + w / 2, cw = lab ? 34 : 46, tint = lab ? '#8fb3a0' : '#c9a24b';
       s += `<rect x="${x + 14}" y="${y + 12}" width="${w - 28}" height="${fh - 16}" fill="${lit ? '#f0d08e' : night ? '#1b2438' : '#9dbcd2'}" opacity=".9"/>
         ${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${x + 14 + i * (w - 28) / 6}" y1="${y + 12}" x2="${x + 14 + i * (w - 28) / 6}" y2="${y + fh - 4}" stroke="#2b251d" stroke-width="2"/>`).join('')}
-        <path d="M${x + w / 2 - 46} ${y + 10} h92 l10 -8 h-112z" fill="#c9a24b"/>
-        <text x="${x + w / 2}" y="${y + 7}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="7" letter-spacing="3" fill="#17140f">AURUM</text>
-        <g transform="translate(${x + w / 2} ${y + fh - 4})"><rect x="-18" y="-34" width="36" height="34" fill="#2b251d"/><rect x="-15" y="-31" width="30" height="31" fill="${lit ? '#ffe7b0' : '#3c4a5c'}" opacity=".85"/>
-        <line x1="0" y1="-31" x2="0" y2="0" stroke="#c9a24b" stroke-width="1.5" class="door-spin"/><circle cx="0" cy="-36" r="2" fill="#c9a24b"/></g>`;
+        <path d="M${mx - cw} ${y + 10} h${cw * 2} l8 -8 h-${cw * 2 + 16}z" fill="${tint}"/>
+        <text x="${mx}" y="${y + 8}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="7" font-weight="700" letter-spacing="${lab ? 1 : 3}" fill="#17140f">${lab ? '연구소' : 'AURUM'}</text>
+        <g transform="translate(${mx} ${y + fh - 4})"><rect x="-18" y="-34" width="36" height="34" fill="#2b251d"/><rect x="-15" y="-31" width="30" height="31" fill="${lit ? '#ffe7b0' : '#3c4a5c'}" opacity=".85"/>
+        <line x1="0" y1="-31" x2="0" y2="0" stroke="${tint}" stroke-width="1.5" class="door-spin"/><circle cx="0" cy="-36" r="2" fill="#c9a24b"/></g>`;
     } else if (id === 'B1') {
       for (let i = 0; i < 9; i++) s += `<rect x="${x + 18 + i * 37}" y="${y + 10}" width="24" height="32" fill="#14181e" stroke="#2d3440"/>` +
         [0, 1, 2].map(j => `<circle class="led" style="animation-delay:${(i * 3 + j) * 0.23}s" cx="${x + 24 + i * 37 + j * 6}" cy="${y + 18 + (i + j) % 3 * 8}" r="1.4" fill="${(i + j) % 4 ? '#5fd39a' : '#e9b85a'}"/>`).join('');
@@ -139,9 +140,10 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
     // 층 이름표: 본관은 왼쪽, 별관은 건물 위에 어두운 띠를 깔고 층 번호와 이름을 크게 쓴다
     const nm = (byId[id]?.name || '').replace(/ · /g, '·'), short = nm.length > 9 ? nm.slice(0, 9) + '…' : nm; // 이름표가 화면 왼쪽 밖으로 나가지 않게
     if (kind === 'annex') {
-      s += `<rect x="${x + 4}" y="${y + fh / 2 - 10}" width="${w - 8}" height="20" rx="3" fill="rgba(12,11,9,.82)" stroke="#8a7440" stroke-width=".6"/>
+      const pw = id === 'A1' ? 84 : w - 8; // 1층은 정문이 보이게 이름표를 줄인다
+      s += `<rect x="${x + 4}" y="${y + fh / 2 - 10}" width="${pw}" height="20" rx="3" fill="rgba(12,11,9,.82)" stroke="#8a7440" stroke-width=".6"/>
         <text x="${x + 12}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="13" font-weight="600" fill="#e2c27a">${id}</text>
-        <text x="${x + 40}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="11.5" fill="#f4eee2">${esc(short)}</text>`;
+        <text x="${x + 40}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="11.5" fill="#f4eee2">${esc(id === 'A1' ? '로비' : short)}</text>`;
     } else {
       const lw = 46 + short.length * 12.6 + (f.present ? 30 : 0), lx = x - 10 - lw;
       s += `<rect x="${lx}" y="${y + fh / 2 - 11}" width="${lw}" height="22" rx="3" fill="rgba(12,11,9,.78)" stroke="#8a7440" stroke-width=".6"/>
@@ -149,7 +151,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
         <text x="${lx + 42}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="12.5" fill="#f4eee2">${esc(short)}${f.present ? ` <tspan fill="#a39a86" font-size="10.5">${f.present}명</tspan>` : ''}</text>`;
     }
     const t = f.tasks[0];
-    if (t && y < GROUND - 200 && kind !== 'annex') {
+    if (t && y < GROUND - 290 && kind !== 'annex') {
       const line = `${esc(byId[id].name)} · ${esc(t.iv.ev.text)}`;
       s += `<g opacity=".95"><line x1="${x + w}" y1="${y + fh / 2}" x2="${x + w + 16}" y2="${y + fh / 2}" stroke="#c9a24b" stroke-width=".8"/><circle cx="${x + w + 18}" cy="${y + fh / 2}" r="2" fill="${t.iv.demo ? '#b6a6e0' : '#5fd39a'}"/>
         <text x="${x + w + 26}" y="${y + fh / 2 + 4}" font-size="12" fill="#efe7d6" font-family="Pretendard Variable, sans-serif">${line.length > 30 ? line.slice(0, 30) + '…' : line}</text></g>`;
@@ -181,17 +183,11 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
 
   for (const id of ABOVE) out.push(floorG(id, pos[id]));
   // 별관과 구름다리
-  out.push(`<rect x="${AX - 4}" y="${pos.A3[1] - 8}" width="${AW + 8}" height="8" fill="url(#gold)"/>
-    <text x="${AX + AW / 2}" y="${pos.A3[1] - 14}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
+  out.push(`<rect x="${AX - 4}" y="${pos.A4[1] - 8}" width="${AW + 8}" height="8" fill="url(#gold)"/>
+    <text x="${AX + AW / 2}" y="${pos.A4[1] - 14}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
     ${skyBridge(TX + TW, AX, pos.A3[1] + 6, night)}`);
-  out.push(floorG('A3', pos.A3, 'annex'), floorG('A2', pos.A2, 'annex'), floorG('A1', pos.A1, 'annex'));
-  // 연구소 정문: 별관 옆에 따로 낸 출입구. 본사 로비를 거치지 않는다 (연구소의 독립성)
-  const ex = AX + AW;
-  out.push(`<a href="#/floor/A1" aria-label="연구소 정문, 연구소 본부로 들어가기"><g class="lab-gate" style="cursor:pointer">
-    <rect x="${ex}" y="${GROUND - 44}" width="40" height="44" fill="#2a2e2b" stroke="#8fb3a0" stroke-width="1.2"/>
-    <rect x="${ex - 4}" y="${GROUND - 50}" width="48" height="7" rx="1.5" fill="#8fb3a0"/>
-    <rect x="${ex + 8}" y="${GROUND - 34}" width="11" height="34" fill="${night ? '#f2cf86' : '#bcd6e6'}"/><rect x="${ex + 21}" y="${GROUND - 34}" width="11" height="34" fill="${night ? '#f2cf86' : '#bcd6e6'}"/>
-    <text x="${ex + 20}" y="${GROUND + 15}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="9.5" font-weight="700" fill="#cfe3d6">연구소 정문</text></g></a>`);
+  out.push(floorG('A4', pos.A4, 'annex'), floorG('A3', pos.A3, 'annex'), floorG('A2', pos.A2, 'annex'), floorG('A1', pos.A1, 'annex'));
+  out.push(`<text x="${AX + AW * .68}" y="${GROUND + 17}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" font-weight="700" fill="#cfe3d6">연구소 정문</text>`);
   // 해외 지사 지구본: 누르면 세계 지도로 간다
   const gx = 836, gy = 58; // 오른쪽 맨 위
   out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 13곳, 지구본 열기"><g class="globe-g">
@@ -255,7 +251,7 @@ function logoSign(cx, base, night) {
 }
 
 function renderDir(el, floors, sum) {
-  const order = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A3', 'A2', 'A1'];
+  const order = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   el.innerHTML = `<h3>층 안내</h3>` + order.map(id => {
     const f = sum.get(id), fl = by[id];

@@ -4,7 +4,7 @@
 
 ## 1. 기본 정보
 
-- 이름: 안민규
+- 이름: Minkyu An
 - 역할: AURUM의 설립자이자 오너. 조직도 밖에 있는 유일한 인간 결정권자다.
 - 주 작업 폴더: `C:\Users\andul\Desktop\AURUM`
 - 작업 도구: Claude Code 터미널(바이브코딩), GitHub 공개 저장소, GitHub Actions, GitHub Pages

@@ -1,7 +1,8 @@
 import { tower } from './local.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover } from './util.js';
+import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, messenger, reactions, fav } from './util.js';
+import { playMeeting } from './meeting.js';
 
 const SIM = '<span class="tag demo">시뮬레이션</span>';
 const CAT = { 회의: '#3b6fd8', 커피챗: '#a8742a', 점심: '#2f9e6e', 저녁: '#d0645a', 티타임: '#9b6bc4', 보고: '#c48a1a', 교육: '#2a9fc4', 게시판: '#7a68c9', 포상: '#d4a017', 지사: '#22a36b', 일정: '#8b95a1', 휴게: '#5f8f7a' };
@@ -40,6 +41,7 @@ async function replay(D, S, x, cx, cy) {
   const E = (await api(`events/${D.date}.json`).catch(() => ({ demo: [] }))).demo || [];
   const ev = E.find(e => e.t === x.t && e.dlg && (x.who || []).includes(e.actor)) || E.find(e => e.t === x.t && e.dlg);
   if (!ev) return popover(`<b>${esc(x.cat)}</b><p>${esc(x.text)}</p><p class="small muted">이 일은 대화 기록 없이 진행됐습니다.</p>`, cx, cy);
+  if (ev.type === 'meeting') return watch(ev, S, D.meetings.find(m => m.title === ev.title && m.chair === ev.actor));
   const W = ev.with || ev.with_ || [];
   const who = k => GATHER.includes(ev.type) ? [ev.actor, ...W][+k] : k === 'A' ? ev.actor : k === 'B' ? ev.target : W[+k];
   popover(`<div class="eyebrow">${esc(x.cat)} · ${kstTime(x.t)}</div>
@@ -64,8 +66,8 @@ function log(el, D, P, S, seen, live) {
   el.innerHTML = `
     <div class="co-grid">
       <div>
-        <div class="chips" id="lf"><button data-c="" class="on">전체 ${L.length}</button>${counts.map(([c, n]) => `<button data-c="${esc(c)}"><i class="dot" style="background:${CAT[c] || '#888'}"></i>${esc(c)} ${n}</button>`).join('')}</div>
-        <ol class="feed" id="feed">${L.slice().reverse().map(x => `<li data-c="${esc(x.cat)}" data-t="${esc(x.t)}" style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
+        <div class="chips" id="lf"><button data-c="" class="on">전체 ${L.length}</button><button data-c="★">★ 관심 직원 ${L.filter(x => (x.who || []).some(i => fav.has(i))).length}</button>${counts.map(([c, n]) => `<button data-c="${esc(c)}"><i class="dot" style="background:${CAT[c] || '#888'}"></i>${esc(c)} ${n}</button>`).join('')}</div>
+        <ol class="feed" id="feed">${L.slice().reverse().map(x => `<li data-c="${esc(x.cat)}" data-t="${esc(x.t)}" ${(x.who || []).some(i => fav.has(i)) ? 'data-fav="1"' : ''} style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
           <div><b class="small">${esc(x.cat)}</b>${x.kind === '수시' ? ' <span class="tag red">수시 소집</span>' : x.kind === '정기' ? ' <span class="tag">정기</span>' : ''}${x.info ? ' <span class="tag gold">정보 교류</span>' : ''}<br>${esc(x.text)}
           <div class="faces">${(x.who || []).slice(0, 4).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}</button>`).join('')}</div></div></li>`).join('') || '<li class="muted">아직 기록이 없습니다.</li>'}</ol>
         ${pending(D.log.length - L.length, live)}
@@ -82,39 +84,19 @@ function log(el, D, P, S, seen, live) {
   el.querySelector('#feed').onclick = e => { if (e.target.closest('.facebtn')) return; const li = e.target.closest('li[data-t]'); if (!li) return; const x = L.find(y => y.t === li.dataset.t && y.cat === li.dataset.c); if (x) replay(D, S, x, e.clientX, e.clientY); };
   el.querySelectorAll('#lf button').forEach(b => b.onclick = () => {
     el.querySelectorAll('#lf button').forEach(x => x.classList.toggle('on', x === b));
-    el.querySelectorAll('#feed li[data-c]').forEach(li => li.hidden = b.dataset.c && li.dataset.c !== b.dataset.c);
+    el.querySelectorAll('#feed li[data-c]').forEach(li => li.hidden = b.dataset.c === '★' ? !li.dataset.fav : !!b.dataset.c && li.dataset.c !== b.dataset.c);
   });
 }
 
-function msg(el, D, P, S, seen, live, days = []) {
-  const M = D.messenger.filter(seen), chs = new Map();
-  for (const m of M) { if (!chs.has(m.ch)) chs.set(m.ch, []); chs.get(m.ch).push(m); }
-  const name = ch => ch.startsWith('grp:') ? ch.slice(4).replace(/-[\w]+$/, ' 약속방') : ch.slice(3).split('|').map(i => S.get(i)?.title || i).join(' · ');
-  const list = [...chs.entries()].sort((a, b) => b[1][b[1].length - 1].t.localeCompare(a[1][a[1].length - 1].t));
-  const people = [...new Set(M.flatMap(m => [m.from, m.to, ...(m.ch.startsWith('dm:') ? m.ch.slice(3).split('|') : [])]).filter(i => i && S.get(i)))].sort((a, b) => S.get(a).title.localeCompare(S.get(b).title, 'ko'));
-  el.innerHTML = list.length ? `<div class="co-bar" style="margin-bottom:10px"><label class="small">사람별 대화 (최근 ${days.length}일) <select id="who"><option value="">사람 고르기</option>${people.map(i => `<option value="${i}">${esc(S.get(i).title)} · ${esc(S.get(i).name)}</option>`).join('')}</select></label></div><div class="msgr"><ul class="ch-list" id="chl">${list.map(([ch, ms], i) => `<li><button data-ch="${esc(ch)}" class="${i ? '' : 'on'}"><b>${esc(name(ch))}</b><span class="small faint">${kstTime(ms[ms.length - 1].t)} · ${esc(ms[ms.length - 1].text.slice(0, 22))}</span></button></li>`).join('')}</ul>
-    <div class="chat" id="chat"></div></div>${pending(D.messenger.length - M.length, live)}` : '<div class="empty"><b>아직 오간 메시지가 없습니다</b>출근 시간이 지나면 대화가 시작됩니다.</div>';
-  const show = ch => {
-    const ms = chs.get(ch);
-    el.querySelector('#chat').innerHTML = `<div class="chat-h">${esc(name(ch))}</div>` + ms.map((m, k) => {
-      const s = S.get(m.from), mine = k && ms[0].from === m.from;
-      return `<div class="bub ${ms[0].from === m.from ? 'l' : 'r'}"><button class="facebtn" data-staff="${m.from}">${face(s)}</button><div><span class="small faint">${t2(s)} · ${kstTime(m.t)}</span><p>${esc(m.text)}</p></div></div>`;
-    }).join('');
-  };
-  // 사람 한 명을 고르면 최근 며칠 동안 그 사람이 낀 대화를 날짜·대화방별로 모두 보여 준다 (지나간 시각만)
-  const byPerson = async id => {
-    const all = [];
-    for (const d of days) { const X = d === D.date ? D : await api(`society/${d}.json`).catch(() => null); if (X) all.push(...X.messenger.filter(m => X !== D || seen(m)).filter(m => m.from === id || m.to === id || m.ch.slice(3).split('|').includes(id)).map(m => ({ ...m, d }))); }
-    const g = new Map(); for (const m of all) { const k = m.d + ' · ' + name(m.ch); if (!g.has(k)) g.set(k, []); g.get(k).push(m); }
-    el.querySelector('#chat').innerHTML = `<div class="chat-h">${esc(S.get(id).title)}의 대화 ${all.length}건</div>` + ([...g.entries()].reverse().map(([k, ms]) => `<p class="small muted" style="margin:12px 0 4px">${esc(k)}</p>` + ms.map(m => { const s = S.get(m.from);
-      return `<div class="bub ${m.from === id ? 'r' : 'l'}"><button class="facebtn" data-staff="${m.from}">${face(s)}</button><div><span class="small faint">${t2(s)} · ${kstTime(m.t)}</span><p>${esc(m.text)}</p></div></div>`; }).join('')).join('') || '<p class="muted">대화가 없습니다.</p>');
-    el.querySelectorAll('[data-ch]').forEach(x => x.classList.remove('on'));
-  };
-  if (list.length) {
-    el.querySelector('#who').onchange = e => e.target.value && byPerson(e.target.value);
-    show(list[0][0]);
-    el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { el.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.ch); });
-  }
+async function msg(el, D, P, S, seen, live, days = []) {
+  const inv = m => [m.from, m.to, ...(m.ch.startsWith('dm:') ? m.ch.slice(3).split('|') : [])];
+  const all = [];
+  for (const d of days) { const X = d === D.date ? D : await api(`society/${d}.json`).catch(() => null); if (X) all.push(...X.messenger.filter(m => X !== D || seen(m))); }
+  const people = [...new Set(all.flatMap(inv))].filter(i => i && S.get(i)).sort((x, y) => S.get(x).title.localeCompare(S.get(y).title, 'ko'));
+  el.innerHTML = `<div class="ms-pick"><select id="who" aria-label="누구의 메신저를 볼지"><option value="">전체 (이날)</option>${people.map(i => `<option value="${i}">${esc(S.get(i).title)} ${esc(S.get(i).name)}</option>`).join('')}</select></div><div id="ms"></div>`;
+  const show = id => messenger(el.querySelector('#ms'), id ? all.filter(m => inv(m).includes(id)) : D.messenger.filter(seen), S, id || null); // 사람을 고르면 최근 7일
+  el.querySelector('#who').onchange = e => show(e.target.value);
+  show('');
 }
 
 function board(el, D, P, S, seen, live) {
@@ -122,19 +104,20 @@ function board(el, D, P, S, seen, live) {
   const tone = { 불만: 'red', 칭찬: 'green', 제안: 'gold', 질문: '', 잡담: '' };
   el.innerHTML = `
     <div class="posts">${B.slice().reverse().map(p => `<article class="panel post"><div><span class="tag ${tone[p.cat] || ''}">${esc(p.cat)}</span> <span class="small faint num">${kstTime(p.t)} · 익명</span></div>
-      <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><div class="small faint">공감 ${p.likes} · 댓글 ${p.comments.length}</div>
-      ${p.comments.length ? `<ul class="cm">${p.comments.map(c => `<li>익명 · ${esc(c)}</li>`).join('')}</ul>` : ''}</article>`).join('') || '<div class="empty"><b>아직 올라온 글이 없습니다</b></div>'}</div>${pending(D.board.length - B.length, live)}`;
+      <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.comments.length ? `<ul class="cm">${p.comments.map(c => `<li>익명 · ${esc(c)}</li>`).join('')}</ul>` : ''}<div data-react="b${esc(p.t + p.title)}" data-likes="${p.likes}" data-comments="${p.comments.length}"></div></article>`).join('') || '<div class="empty"><b>아직 올라온 글이 없습니다</b></div>'}</div>${pending(D.board.length - B.length, live)}`;
+  reactions(el);
 }
 
 function notice(el, D, P, S, seen, live) {
   const N = D.notices.filter(seen), T = D.trainings || [];
   el.innerHTML = `<div class="co-grid"><div><div class="eyebrow">사내 공지</div>
-    ${N.slice().reverse().map(n => `<div class="panel notice-row"><span class="tag gold">${esc(n.cat)}</span> <span class="num small faint">${kstTime(n.t)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}</div>`).join('') || '<div class="empty">공지 없음</div>'}
+    ${N.slice().reverse().map(n => `<div class="panel notice-row"><span class="tag gold">${esc(n.cat)}</span> <span class="num small faint">${kstTime(n.t)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}<div data-react="n${esc(n.t + n.title)}"></div></div>`).join('') || '<div class="empty">공지 없음</div>'}
     ${pending(D.notices.length - N.length, live)}</div>
     <aside><div class="eyebrow">교육훈련</div>
       
       ${T.map(t => `<div class="panel co-card"><span class="tag ${t.kind === '수시' ? 'red' : ''}">${esc(t.kind)}</span> <span class="num small faint">${kstTime(t.t)} · ${esc(t.room)}</span><h3 style="margin:6px 0">${esc(t.title)}</h3><p class="small">대상 ${esc(t.target)} · 강사 ${esc(t.lecturer)} · ${t.n}명 참석</p></div>`).join('') || '<p class="small muted">오늘은 교육 일정이 없습니다.</p>'}
     </aside></div>`;
+  reactions(el);
 }
 
 function brief(el, D) {
@@ -146,26 +129,37 @@ function brief(el, D) {
     ` : '<div class="empty">이날 브리핑 없음</div>';
 }
 
-function minutes(el, D, P, S, seen, live) {
-  const M = D.meetings.filter(seen);
-  el.innerHTML = M.length ? M.map(m => `<article class="panel mt-row"><div><span class="tag ${m.kind === '수시' ? 'red' : ''}">${esc(m.kind)}</span> <span class="num small faint">${kstTime(m.t)} · ${m.dur}분</span> ${SIM}</div>
+const roomName = async id => { const f = await api('org/floors.json').catch(() => null); for (const x of f?.floors || []) for (const r of x.rooms) if (r.id === id) return `${x.id} ${r.name}`; return ''; };
+const watch = async (ev, S, m) => playMeeting(ev, S, { title: m?.title, minutes: m?.minutes, room: await roomName(ev.target) });
+
+async function minutes(el, D, P, S, seen, live) {
+  const M = D.meetings.filter(seen), E = ((await api(`events/${D.date}.json`).catch(() => ({}))).demo || []).filter(e => e.type === 'meeting' && e.dlg?.length && seen(e));
+  const of = m => E.findIndex(e => e.title === m.title && e.actor === m.chair) , used = new Set(M.map(of));
+  const rec = i => i < 0 ? '' : `<button class="btn on" data-rec="${i}">▶ 회의 녹화 보기</button>`;
+  const rest = E.map((e, i) => [e, i]).filter(([, i]) => !used.has(i)).reverse();
+  el.innerHTML = (M.length ? M.slice().reverse().map(m => `<article class="panel mt-row"><div><span class="tag ${m.kind === '수시' ? 'red' : ''}">${esc(m.kind)}</span> <span class="num small faint">${kstTime(m.t)} · ${m.dur}분</span> ${SIM}</div>
     <h3>${esc(m.title)}</h3><p class="small">주재 <button class="facebtn" data-staff="${m.chair}">${face(S.get(m.chair))}<span>${t2(S.get(m.chair))}</span></button> · 참석 ${m.with.length}명</p>
-    <ol class="minutes">${m.minutes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    <div class="faces">${m.with.slice(0, 14).map(i => `<button class="facebtn" data-staff="${i}" title="${esc(S.get(i)?.title)}">${face(S.get(i))}</button>`).join('')}</div></article>`).join('')
-    + pending(D.meetings.length - M.length, live) : '<div class="empty"><b>열린 회의가 없습니다</b>정기 회의 일정: 월 09:00 간부회의 · 월 10:30 연구소 정례 · 화·목 10:30 과장급 · 수 13:30 실무자 · 수 15:30 연구소 공동 실무자 · 화 17:00 해외 지사 화상 · 금 15:00 연구소 공동 티타임 · 매월 첫 월요일과 넷째 주 목요일 연구소 공동 간부회의</div>';
+    <p>${rec(of(m))}</p><ol class="minutes">${m.minutes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <div class="faces">${m.with.slice(0, 14).map(i => `<button class="facebtn" data-staff="${i}" title="${esc(S.get(i)?.title)}">${face(S.get(i))}</button>`).join('')}</div>
+    <div data-react="m${esc(m.t + m.title)}"></div></article>`).join('') : '')
+    + (rest.length ? `<h2 class="sec" style="margin-top:22px">팀·지사 회의 녹화</h2><div class="panel"><table class="t rk"><thead><tr><th>시각</th><th>회의</th><th>주재</th><th class="n">참석</th><th></th></tr></thead><tbody>${rest.map(([e, i]) => `<tr><td class="num">${kstTime(e.t)}</td><td>${esc(e.title || '회의')}</td><td>${t2(S.get(e.actor))}</td><td class="n">${(e.with || []).length}명</td><td class="n"><button class="btn" data-rec="${i}">▶ 보기</button></td></tr>`).join('')}</tbody></table></div>` : '')
+    + (M.length || rest.length ? pending(D.meetings.length - M.length, live) : '<div class="empty"><b>열린 회의가 없습니다</b></div>');
+  el.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { const e = E[+b.dataset.rec]; watch(e, S, M.find(m => m.title === e.title && m.chair === e.actor)); });
+  reactions(el);
 }
 
 function people(el, D, P, S) {
   const ids = Object.keys(P.people);
   const top = k => ids.slice().sort((a, b) => P.people[b][k] - P.people[a][k]).slice(0, 8);
-  const row = (i, v) => `<li><button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${t2(S.get(i))}</span></button><span class="num">${v}</span></li>`;
+  const who = i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${t2(S.get(i))}</span></button>`;
+  const rank = (ttl, col, k, f) => `<div class="panel co-card"><div class="eyebrow">${ttl}</div><table class="t rk"><thead><tr><th>순위</th><th>직원</th><th class="n">${col}</th></tr></thead><tbody>${top(k).map((i, n) => `<tr><td class="num">${n + 1}</td><td>${who(i)}</td><td class="n">${f(P.people[i][k])}</td></tr>`).join('')}</tbody></table></div>`;
   el.innerHTML = `<div class="co-grid"><div>
-    <div class="eyebrow">포상 이력 (월간 금·은·동상)</div>
-    ${P.awards.length ? P.awards.slice().reverse().map(a => `<div class="panel gilt co-card"><b>${esc(a.month)}</b>${a.winners.map(w => `<p><b class="medal m-${w.medal}">${w.medal}</b> <button class="facebtn" data-staff="${w.id}">${face(S.get(w.id))}<span>${t2(S.get(w.id))}</span></button> <span class="small faint">${esc(w.reason)} · 파워 +${w.bonus}</span></p>`).join('')}</div>`).join('') : '<div class="empty">아직 포상이 없습니다. 매달 마지막 영업일에 시상합니다.</div>'}
+    <div class="eyebrow" style="margin-bottom:8px">월간 포상 이력</div>
+    ${P.awards.length ? `<div class="panel co-card scroll-x"><table class="t rk"><thead><tr><th>달</th><th>상</th><th>직원</th><th>받은 이유</th><th class="n">파워 가점</th></tr></thead><tbody>${P.awards.slice().reverse().flatMap(a => a.winners.map((w, n) => `<tr><td class="num">${n ? '' : esc(a.month)}</td><td><b class="medal m-${w.medal}">${w.medal}</b></td><td>${who(w.id)}</td><td>${esc(w.reason)}</td><td class="n">+${w.bonus}점</td></tr>`)).join('')}</tbody></table></div>` : '<div class="empty">아직 포상이 없습니다. 매달 마지막 영업일에 시상합니다.</div>'}
     </div>
-    <aside><div class="panel co-card"><div class="eyebrow">평판 상위</div><ol class="rank">${top('rep').map(i => row(i, P.people[i].rep.toFixed(0))).join('')}</ol></div>
-      <div class="panel co-card"><div class="eyebrow">사내 정보통 (소식 전달 횟수)</div><ol class="rank">${top('shared').map(i => row(i, P.people[i].shared)).join('')}</ol></div>
-      <div class="panel co-card"><div class="eyebrow">요즘 지친 사람 (스트레스)</div><ol class="rank">${top('stress').map(i => row(i, Math.round(P.people[i].stress * 100))).join('')}</ol></div></aside></div>`;
+    <aside>${rank('평판 상위', '평판 (100점 만점)', 'rep', v => v.toFixed(0) + '점')}
+      ${rank('사내 정보통', '소식 전달 횟수', 'shared', v => v + '회')}
+      ${rank('요즘 지친 사람', '스트레스 (100점 만점)', 'stress', v => Math.round(v * 100) + '점')}</aside></div>`;
 }
 
 // ---------- 해외 지사 지구본 ----------

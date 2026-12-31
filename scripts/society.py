@@ -15,6 +15,7 @@ import events as evmod
 import feeds
 import market
 import quant
+import voice
 import chatter as talk
 from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
@@ -205,6 +206,10 @@ class Day:
 
     def say(self, m, cat, text, who=(), ref=None, **kw):
         self.log.append({"t": at(self.day, m), "cat": cat, "text": text, "who": [w for w in who if w], "ref": ref, **kw})
+
+    def memo(self, m, a, b, title, body):
+        """쪽지: 메신저의 대화창보다 조금 격식 있는 글. 제목과 본문이 있다."""
+        self.msgs.append({"t": at(self.day, m), "ch": "dm:" + key(a, b), "from": a, "to": b, "text": body, "title": title, "kind": "memo"})
 
     def dm(self, m, a, b, lines, ch=None):
         """사내 메신저. lines 는 [(보낸 사람, 말)]. ch 가 있으면 단체방."""
@@ -470,18 +475,25 @@ def socials(D):
             return None
         ks = [it for it in (D.items[x] for x in D.know.get(a, set())) if any(it["id"] not in D.know.get(j, set()) for j in g[1:])]
         it = max(ks, key=lambda x: abs(x["sent"]) + r.random() * .3) if ks else None
-        personal = talk.personal(r, S, A, g)
-        lines = [(w, talk.tone(A, D.tr, g[w], x)) for w, x in (talk.info_lines(r, it) if it else []) + personal["lines"]]
-        said = [(k, r.sample(D.ai[x]["talk"], min(2, len(D.ai[x]["talk"])))) for k, x in enumerate(g) if D.ai.get(x, {}).get("talk")]  # 하루 여러 번 만나도 같은 말을 되풀이하지 않게 골라 쓴다
-        if said:  # 에이전트가 스스로 고른 말로 대화한다
-            lines = [(k, t[0]) for k, t in said] + [(k, t[1]) for k, t in said if len(t) > 1]
-            personal = {**personal, "topic": D.ai[g[said[0][0]]].get("topic") or personal["topic"]}
+        D.threads = getattr(D, "threads", set())
+        personal = talk.personal(r, S, A, g, D.threads)
+        mine = next(((x, c) for x in g for c in D.ai.get(x, {}).get("chats", []) if c["with"] in g and (x, c["with"], c["topic"]) not in D.threads), None)
+        if mine:  # 에이전트가 두 사람의 대화를 통째로 쓴 만남
+            x, c = mine
+            D.threads.add((x, c["with"], c["topic"]))
+            lines = [(g.index(x if w == "me" else c["with"]), t) for w, t in c["lines"]]
+            personal = {"topic": c["topic"] or "일상", "vent": None}
             D.ai_used += 1
+        else:  # 소식이 있으면 소식 이야기로, 없으면 사적인 이야기로. 둘을 억지로 잇지 않는다
+            lines = talk.info_lines(r, it) if it and r.random() < .5 else personal["lines"]
+            first = {}
+            lines = [(w, talk.tone(A, D.tr, g[w], x) if first.setdefault(w, k) == k else x) for k, (w, x) in enumerate(lines)]  # 기분은 첫마디에만 묻어난다
         if kind == "lunch" and place == "canteen" and getattr(D, "menu", None):  # 구내식당: 세 가지 중 하나씩 고르며 이야기한다
             pick = lambda x: D.menu[(hash_id(x + D.day.isoformat()) + (1 if A[x]["stress"] > .55 else 0)) % 3]
             ch = [(k, pick(x)) for k, x in enumerate(g[:3])]
             ml = [(ch[0][0], f"저는 {josa(ch[0][1], '으로', '로')} 할게요.")] + ([(ch[1][0], f"{ch[1][1]}도 괜찮아 보여요. 저는 그걸로요." if ch[1][1] != ch[0][1] else "저도 같은 걸로요. 오늘 그게 제일 나아 보이네요.")] if len(ch) > 1 else [])
-            lines = ml + lines
+            k0, x0 = lines[0]
+            lines = ml + [(k0, ('그나저나 ' + x0)[:48])] + lines[1:]
         lines = [(k, habit(S.get(g[k]) if isinstance(k, int) and k < len(g) else None, x)) for k, x in lines]
         for j in g[1:]:
             if it:
@@ -504,6 +516,16 @@ def socials(D):
         D.say(m, what, f"{', '.join(S[x]['title'] for x in g)}의 {what}. " + ("서로 다른 팀의 사정을 묻고 들었다. " if cross else "") + (f"'{it['short']}' 소식이 오갔고, " if it else "") + f"{personal['topic']} 이야기로 가까워졌다.", g, info=bool(it), cross=cross)
         return ev
 
+    # 에이전트가 대화까지 써 둔 만남부터 잡는다. 두 사람이 모두 비는 첫 시간에 탕비실이나 1층 카페에서 만난다
+    for x in sorted(D.ai):
+        for c in D.ai[x].get("chats", []):
+            y = c["with"]
+            if x not in S or y not in S or S[x].get("branch") or S[y].get("branch") or (x, y, c["topic"]) in getattr(D, "threads", set()):
+                continue
+            place = pantry.get(floor_of.get(x)) if floor_of.get(x) == floor_of.get(y) else "lobby_cafe"
+            m = next((m for m in (t + r.randint(0, 20) for t in (10 * 60 + 5, 13 * 60 + 30, 14 * 60 + 25, 15 * 60 + 15, 16 * 60 + 10)) if D.free(x, m, m + 12) and D.free(y, m, m + 12)), None)
+            if place and m is not None:
+                chat([x, y], m, 10, place, "coffee")
     # 커피챗: 층마다 오전·오후 두 번
     by_floor = {}
     for i in hq:
@@ -817,7 +839,11 @@ def gossip(D):
     for i in sorted(D.ai):  # 에이전트가 보내기로 한 메신저
         dm = D.ai[i].get("dm")
         if dm:
-            D.dm(r.randint(9 * 60, 18 * 60), i, dm["to"], [(i, dm["text"])])
+            D.dm(r.randint(9 * 60, 18 * 60), i, dm["to"], [(i if w == "me" else dm["to"], x) for w, x in dm["lines"]] if dm.get("lines") else
+                 [(i, dm["text"]), (dm["to"], r.choice(["좋아요. 언제가 편하세요?", "지금 자료 보던 중이라, 끝나고 바로 답할게요."] if dm["text"].rstrip().endswith("?") else ["고마워요. 잘 받았어요.", "네, 확인했어요. 이따 얘기해요."]))])
+        mm = D.ai[i].get("memo")
+        if mm and mm["to"] in S:
+            D.memo(r.randint(9 * 60, 18 * 60), i, mm["to"], mm["title"], mm["body"])
     # 부서 단체방 공지
     for ch, who, txt in (("grp:연구소 전체", "lab_sec1", "내일 세미나실 예약 현황 공유드립니다."), ("grp:반도체 데스크", "head_semi", "내일 아침 보고 순서는 어제와 같습니다."),
                          ("grp:신규 입사자 동기방", "brief_3", "인트라넷 교육 일정 올라왔어요. 확인해 주세요!")):
@@ -965,7 +991,8 @@ def exec_people(D):
         if not (D.free(b, m, m + 10) and D.free(x, m - 2, m + 10)):
             continue
         Tb, Tx = S[b]["title"], S[x]["title"]
-        D.dm(m - 2, b, x, [(b, "잠깐 제 방으로 와 주시겠어요?"), (x, "네, 바로 가겠습니다.")])
+        D.memo(m - 20, b, x, "면담 요청", f"{Tx}님, {m // 60}시 {m % 60:02d}분에 제 방에서 잠깐 뵙겠습니다. " + ("최근 반려 건을 같이 보려고 합니다. 자료는 따로 준비하지 않으셔도 됩니다." if talk else "지난 분석 이야기를 나누고 싶습니다. 편하게 오세요."))
+        D.memo(m - 14, x, b, "Re: 면담 요청", habit(S[x], "네, 시간 맞춰 가겠습니다."))
         dlg = ([["B", "요즘 반려가 잦네요. 어디서 막히는지 같이 봅시다."], ["A", "근거 등급에서 자주 걸립니다."], ["B", "출처부터 먼저 확인하고 올리세요."]] if talk else
                [["B", "지난번 분석 좋았어요. 그 방식대로 계속 갑시다."], ["A", "감사합니다. 다음 건도 그렇게 하겠습니다."]])
         D.add(m, "consult", x, b, dlg[0][1], dur=10, dlg=dlg, tag="호출")
@@ -1007,6 +1034,7 @@ def report_line(D):
             dlg = [["B", q], ["A", "확인해서 말씀드리겠습니다."], ["B", "금지 표현이 있어요. 사규대로 고쳐서 다시 올리세요." if harsh else "이 표현은 빼고 다시 써 볼까요?"], ["A", "네, 고치겠습니다."]]
             if D.free(a, t1, t1 + 6) and D.free(rv, t1, t1 + 6):
                 D.add(t1, "consult", a, rv, dlg[0][1], dur=6, dlg=dlg, tag="검토")
+                D.memo(t1 + 6, rv, a, "초안 수정 요청", f"'{title}' 초안 검토 의견입니다. {note}. 고친 뒤 다시 올려 주세요.")
                 D.add(t1 + 8, "work_start", a, None, f"검토 의견 반영해 수정 중: {title}", dur=10, tag="수정 중")
                 A[a]["stress"] = min(1, A[a]["stress"] + (.04 if harsh else .02))
                 D.soc.bump(D.st, a, rv, aff=-1.5 if harsh else 0, riv=1 if harsh else 0, why="리포트 검토 지적", day=D.day)
@@ -1029,6 +1057,7 @@ def report_line(D):
             m = next((m for m in (due - 8, due - 15, due - 30, due - 45) if D.free(a, m, m + 6) and D.free(ap, m, m + 6)), None)
             if m is not None:
                 D.add(m, "report", a, ap, f"결재 올립니다: {title}", dur=6, dlg=[["A", "최종본 결재 올립니다."], ["B", "수고했어요. 결재합니다."]])
+                D.memo(m + 7, ap, a, "결재 완료", f"'{title}' 최종본을 결재했습니다. 예정된 시각에 발행하세요. 수고했습니다.")
                 D.say(m + 6, "보고", f"{josa(S[ap]['title'], '이', '가')} '{title}' 최종본을 결재했다. 발행.", [ap, a])
     for (ap, due), items in batch.items():
         heads = sorted({rv for _, rv, _ in items if rv in S})
@@ -1073,11 +1102,11 @@ def canteen_menu(D):
 
 
 def habit(s, x):
-    """말버릇: speech 가 있는 사람은 그 버릇대로 말한다 (예: Miru는 대답을 '넵!', 질문·부탁은 '혹시..'로)."""
+    """말버릇: speech 가 있는 사람은 그 버릇대로 말한다 (예: Miru는 대답을 '넵!', 질문·부탁은 '혹시...'로)."""
     if not s or not s.get("speech") or "넵" not in s["speech"]:
         return x
     if x.rstrip().endswith("?") and not x.startswith("혹시"):
-        return "혹시.. " + x
+        return "혹시... " + x
     for a in ("네, ", "네. ", "네 ", "알겠습니다"):
         if x.startswith(a):
             return "넵! " + x[len(a):].lstrip() if a != "알겠습니다" else "넵! " + x
@@ -1108,7 +1137,8 @@ def secretaries(D):
             D.add(ask, "consult", a, sec, f"{S[boss]['title']}님 보고 일정 여쭤보러 왔습니다.", dur=3,
                   dlg=[["A", f"{S[boss]['title']}님께 보고드릴 게 있는데요."], ["B", f"{slot}에 비어 있습니다. 그때 오세요."], ["A", "감사합니다."]])
         elif how == "messenger":
-            D.dm(ask, a, sec, [(a, f"{S[boss]['title']}님 보고 일정 가능할까요?"), (sec, f"{slot}에 잡아 두었습니다. 5분 전에 와 주세요.")])
+            D.memo(ask, a, sec, f"{S[boss]['title']}님 보고 일정 문의", f"{S[boss]['title']}님께 보고드릴 건이 있습니다. 가능한 시간을 알려 주시면 맞추겠습니다.")
+            D.memo(ask + 4, sec, a, f"Re: {S[boss]['title']}님 보고 일정 문의", f"{slot}에 잡아 두었습니다. 5분 전에 비서실로 와 주세요.")
         elif D.free(a, ask, ask + 2):
             D.add(ask, "work_start", a, None, f"(전화) 비서실에 {S[boss]['title']}님 보고 일정 문의", dur=2, tag="통화 중")
             D.add(ask, "work_start", sec, None, f"(전화) {S[a]['title']} 보고 {slot}로 잡았습니다.", dur=2, tag="통화 중")
@@ -1273,6 +1303,8 @@ def simulate(day, roster, stocks, cut=None):
     past = (lambda x: x["t"][11:16] <= f"{cut // 60:02d}:{cut % 60:02d}") if cut is not None else (lambda x: True)
     events = sorted((e for e in work + D.E if past(e)), key=lambda e: e["t"])
     pick = lambda xs: sorted((x for x in xs if past(x)), key=lambda x: x["t"])
+    own = {t for d in D.ai.values() for t in [d.get("meeting_line"), (d.get("dm") or {}).get("text"), *(x for _, x in (d.get("dm") or {}).get("lines") or []), *(x for c in d.get("chats", []) for _, x in c["lines"])] if t}
+    events, D.msgs = voice.dress(events, D.msgs, soc.S, own, iso)  # 대본에서 나온 말에 사람마다 다른 말투를 입힌다
     rec = {"date": iso, "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료", "live": cut is not None,
            "as_of": f"{cut // 60:02d}:{cut % 60:02d}" if cut is not None else "24:00",
            "log": pick(D.log), "messenger": pick(D.msgs), "board": pick(D.board), "meetings": pick(D.meetings),

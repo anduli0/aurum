@@ -15,6 +15,7 @@ function ink(c, fill, k = -0.5, w = 0.9) { c.fillStyle = fill; c.fill(); c.strok
 
 // opts: {dir:'front'|'back'|'side', flip, walk:phase|null, sit, type, mood, hold(서류), cup, cheer, t(초)}
 export function drawChar(c, look, opts = {}) {
+  if (look.smiley && (opts.mood === 'sad' || opts.mood === 'stern')) opts = { ...opts, mood: null }; // 웃상: 힘들어도 찡그리지 않는다
   if (opts.hot && !look.dress) look = { ...look, suit: '#f1ede4', vest: false, pattern: 'plain' }; // 더운 날 출퇴근: 재킷을 벗고 셔츠 차림
   const dir = opts.dir || 'front', walking = opts.walk != null, ph = opts.walk || 0, t = opts.t || 0;
   const side = dir === 'side', back = dir === 'back';
@@ -291,7 +292,30 @@ const BANGS = {
 };
 const LONG = ['long', 'wave', 'hime', 'half', 'curl'];
 
+// 중단발(fore): 가르마에서 양쪽으로 부드럽게 넘긴 앞머리로 이마가 보이고, 옆머리가 귀를 덮고 턱 아래에서 안으로 살짝 말린다
+function lobBack(c, L, side) {
+  const r = side ? 7 : 15.6;
+  c.beginPath(); c.moveTo(-15.2, HY - 2); c.bezierCurveTo(-18.2, HY + 6, -17.2, HY + 13, -11.5, HY + 14.6);
+  c.quadraticCurveTo((r - 11.5) / 2, HY + 16, side ? 3 : 11.5, HY + 14.6); c.bezierCurveTo(side ? 7 : 17.2, HY + 13, side ? 8 : 18.2, HY + 6, side ? 8 : 15.2, HY - 2); c.closePath(); ink(c, L.hair, -0.5, 1);
+}
+function lobFront(c, L, dir) {
+  const H = L.hair, top = HY - 21;
+  c.beginPath();
+  if (dir === 'back') { c.moveTo(-15.4, HY + 9); c.bezierCurveTo(-18, HY - 4, -16.6, top, 0, top + .4); c.bezierCurveTo(16.6, top, 18, HY - 4, 15.4, HY + 9); c.quadraticCurveTo(13, HY + 14.4, 0, HY + 14.6); c.quadraticCurveTo(-13, HY + 14.4, -15.4, HY + 9); }
+  else if (dir === 'side') { c.moveTo(-12.6, HY + 13.4); c.bezierCurveTo(-18.4, HY + 8, -18, top, 0, top + .4); c.bezierCurveTo(11, top + .4, 16.4, HY - 10, 14.6, HY - 1.4); c.quadraticCurveTo(12.6, HY - 7.4, 7.4, HY - 9);
+    c.quadraticCurveTo(3, HY - 5, 1.6, HY + 1); c.bezierCurveTo(.6, HY + 5, 1.8, HY + 9.4, -1.4, HY + 13); c.quadraticCurveTo(-7, HY + 14.8, -12.6, HY + 13.4); }
+  else { c.moveTo(-13.2, HY + 13.2); c.bezierCurveTo(-18.8, HY + 8, -18.4, top, 0, top + .4); c.bezierCurveTo(18.4, top, 18.8, HY + 8, 13.2, HY + 13.2);
+    c.bezierCurveTo(11, HY + 11, 12.8, HY + 5, 12.2, HY + .4); c.bezierCurveTo(11.2, HY - 4.6, 7.6, HY - 7.6, 3.4, HY - 10.6);
+    c.bezierCurveTo(-.6, HY - 6.2, -8.6, HY - 5.4, -12, HY + 1); c.bezierCurveTo(-12.8, HY + 5, -11, HY + 11, -13.2, HY + 13.2); }
+  c.closePath(); ink(c, H, -0.45, 1);
+  c.strokeStyle = shade(H, 0.28); c.lineWidth = .55; c.lineCap = 'round'; c.beginPath(); // 머릿결
+  if (dir === 'front') { c.moveTo(3.2, HY - 11.6); c.quadraticCurveTo(5, HY - 14.6, 4.4, HY - 17); c.moveTo(1.4, HY - 11); c.quadraticCurveTo(-7, HY - 9.4, -13.4, HY - 1); c.moveTo(5.4, HY - 11); c.quadraticCurveTo(11.6, HY - 7.4, 14, HY - .4); c.moveTo(-14.4, HY + 2); c.quadraticCurveTo(-14.8, HY + 8, -13.6, HY + 11); c.moveTo(14.4, HY + 2); c.quadraticCurveTo(14.8, HY + 8, 13.6, HY + 11); }
+  else if (dir === 'side') { c.moveTo(6, HY - 10); c.quadraticCurveTo(-2, HY - 6, -3, HY + 9); c.moveTo(3, HY - 13); c.quadraticCurveTo(-8, HY - 9, -8.6, HY + 9); }
+  else { c.moveTo(-6, HY - 13); c.quadraticCurveTo(-9, HY, -7, HY + 11); c.moveTo(6, HY - 13); c.quadraticCurveTo(9, HY, 7, HY + 11); }
+  c.stroke(); c.lineCap = 'butt'; gloss(c);
+}
 function hairFront(c, L, dir) {
+  if (L.fore) return lobFront(c, L, dir);
   const s = L.style, side = dir === 'side', back = dir === 'back', H = L.hair, R = 15.2, top = HY - 15.6;
   if (s === 'bald') {
     c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.8; c.lineCap = 'round'; c.beginPath(); c.arc(-1, HY - 1, 10.4, Math.PI * 1.25, Math.PI * 1.42); c.stroke(); c.lineCap = 'butt';
@@ -303,8 +327,7 @@ function hairFront(c, L, dir) {
     c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4, R + 1.4, top - 5.4, R, HY + 4); c.quadraticCurveTo(8, HY + 12, 0, HY + 11); c.quadraticCurveTo(-8, HY + 12, -R, HY + 4); c.closePath(); ink(c, H, -0.45, 1);
     if (s === 'pony') tail(c, H, 0, HY + 4, 0); gloss(c); return;
   }
-  const b = ((L.fore ? BANGS.side : BANGS[s]) || BANGS.short).map( // fore: 옆으로 넘긴 가벼운 앞머리로 이마를 살짝 드러낸다
-    ([x, y]) => [x + (side ? 2.5 : 0), y]);
+  const b = (BANGS[s] || BANGS.short).map(([x, y]) => [x + (side ? 2.5 : 0), y]);
   const vol = s === 'quiff' ? 4 : ['curly', 'mop', 'curl'].includes(s) ? 2 : 0;
   c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4 - vol, R + 1.4, top - 5.4 - vol, R, HY + (side ? -1 : 4));
   c.quadraticCurveTo(R - 1.4, HY + 0.5, b[0][0] + 1.6, HY - 5);
@@ -324,6 +347,7 @@ function hairFront(c, L, dir) {
 function tail(c, H, x, y, rot) { c.save(); c.translate(x, y); c.rotate(rot); c.beginPath(); c.moveTo(-2, -2); c.bezierCurveTo(-7, 4, -5, 12, 0, 15); c.bezierCurveTo(5, 12, 7, 4, 2, -2); c.closePath(); ink(c, H, -0.45, 0.9); c.fillStyle = GOLD; rr(c, -2.6, -2.4, 5.2, 2, 1); c.fill(); c.restore(); }
 function hairBack(c, L, dir, ph, walking) {
   const s = L.style, side = dir === 'side', sw = walking ? Math.sin(ph * 2) * 0.1 : 0;
+  if (L.fore) return lobBack(c, L, side);
   if (LONG.includes(s)) {
     const len = s === 'half' ? 15 : 18;
     c.beginPath(); c.moveTo(-14.6, HY - 2); c.bezierCurveTo(-18.4, HY + 6, s === 'wave' || s === 'curl' ? -19 : -15.6, HY + len - 4, -12 + sw * 10, HY + len);
@@ -346,7 +370,7 @@ function extras(c, L, o, side) {
     }
     c.beginPath(); c.moveTo(o - 1.5, y - 0.4); c.quadraticCurveTo(o, y - 1.2, o + 1.5, y - 0.4); c.stroke();
   }
-  if (a.includes('earrings')) { c.fillStyle = GOLD; for (const x of side ? [-9] : [-14, 14]) { ell(c, x, HY + 7, 1.1, 1.1); c.fill(); } }
+  if (a.includes('earrings') && !L.fore) { c.fillStyle = GOLD; for (const x of side ? [-9] : [-14, 14]) { ell(c, x, HY + 7, 1.1, 1.1); c.fill(); } }
 }
 
 // ---------- 감정·도장 표시 ----------

@@ -59,6 +59,9 @@ export async function viewStocks(main) {
 const avgPower = (S, desk) => { const l = [...S.values()].filter(s => s.dept === 'RA 미시' && s.room === `${desk}_desk`); return l.reduce((a, s) => a + s.power, 0) / Math.max(1, l.length); };
 
 // ---------------- 종목 상세 ----------------
+// 결재 도장에 새길 글자: 각자 맡은 역할. 개인 리포트는 과장이 전결한다. 예전 리포트의 단계 이름도 같은 역할로 읽는다
+const roleOf = (step, kind) => /전결/.test(step) ? '전결' : /퇴고/.test(step) ? '퇴고' : /협조|컴플라이언스/.test(step) ? '협조' : /과장/.test(step) && kind === 'personal' ? '전결'
+  : /결재|최종|총괄 확정|상급자 확정/.test(step) ? '결재' : /검토/.test(step) ? '검토' : '기안';
 // 회사 판단: 퀀트 기준 위에 종목팀 의견을 파워로 가중해 얹은 수치와, 누가 어떤 근거로 어느 쪽에 걸었는지
 function houseView(f, S) {
   const H = Object.values(f.house || {}); if (!H.length) return '';
@@ -245,7 +248,7 @@ export async function viewReport(main, id) {
   main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.date)} · ${kstTime(r.published_at)} 발행</div>
     <h1 class="title" style="max-width:860px">${esc(r.title)}</h1>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}</div>
-    <div class="stamps" id="stamps">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : '작성'}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
+    <div class="stamps" id="stamps">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : a.result === '반려' ? '반려' : roleOf(a.step, r.kind)}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
     <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div class="chart-box">${fanChart(fc, '12m')}</div><p class="small faint">차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p></article>
     <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월', '3m': '3개월', '12m': '12개월' })[x.hz] : ''}</span><span class="num">${x.p_up ? x.p_up + '%' : '→'}</span></a>`).join('')}</div>
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol></div></aside></div>`;

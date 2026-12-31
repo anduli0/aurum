@@ -66,7 +66,7 @@ export const THEME = {
     team: W2('#e3cfa6', '#d6c196'), office: W2('#c9ae7c', '#bba06f'), meeting: W2('#ece6da', '#ddd5c6'), lounge: W2('#e3cfa6', '#d6c196'), pantry: W2('#f4efe6', '#e0d6c4'), wc: W2('#f4efe6', '#e0d6c4'),
     runner: '#1f5f5a', motif: 'mashrabiya', props: ['persian', 'dallah', 'palm'] },
   MOW: { note: '호두나무 책상, 파케이 마루, 붉은 러너, 사모바르와 라디에이터(추운 날씨)', wall: '#efe5d2', desk: '#4a2a1e', table: ['#3a2016', '#52301f'], sofa: ['#7e1a24', '#962634'], rug: '#8f1f2a',
-    team: W2('#9b6b4a', '#8e6143'), office: W2('#6e3a2a', '#633425'), meeting: W2('#9b6b4a', '#8e6143'), lounge: W2('#6e3a2a', '#633425'), pantry: W2('#f0ebe2', '#d8cfbf'), wc: W2('#ece7de', '#d6cdbd'),
+    team: W2('#9b6b4a', '#8e6143'), office: W2('#6e3a2a', '#633425'), meeting: W2('#9b6b4a', '#8e6143'), lounge: W2('#6e3a2a', '#633425'), pantry: W2('#c79a6b', '#7c5233'), wc: W2('#ece7de', '#d6cdbd'),
     runner: '#8f1f2a', motif: 'ornament', props: ['samovar', 'radiator', 'fireplace'] },
   SFO: { note: '스탠딩 책상과 밝은 오크, 화이트보드 벽, 빈백과 자전거', wall: '#f6f6f4', desk: '#e3ddd0', table: ['#cfc6b4', '#e0d8c8'], sofa: ['#4a5a6a', '#5e7084'], rug: '#6a8a7a',
     team: W2('#c9b48e', '#bba680'), office: W2('#a08a68', '#937e5e'), meeting: W2('#c9b48e', '#bba680'), lounge: W2('#d8cfbf', '#ccc2b0'), pantry: W2('#f4f4f1', '#e1e3e0'), wc: W2('#f1f2f0', '#dcdfdc'),
@@ -159,4 +159,37 @@ export function tower(id, night) {
     solar: `${[-26, -10, 6, 22].map(x => `<rect x="${x - 6}" y="${top - 5}" width="12" height="4" fill="#2f4a6a" transform="skewX(-20)"/>`).join('')}<path d="M${-W / 2 - 14} 0 v-18 h14" stroke="#c0432f" stroke-width="2" fill="none"/>`,
   }[roof] || '';
   return s + `<text y="${top - (roof === 'needle' ? 56 : roof === 'stalin' ? 56 : roof === 'spire' || roof === 'clock' ? 42 : 22)}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="11" letter-spacing="3" fill="#e2c27a">AURUM</text>`;
+}
+
+// 지사별 바닥 무늬: 탕비실·라운지·화장실·회의실까지 나라마다 다른 바닥재 (pal = [바탕, 무늬])
+export const FLOORPAT = {
+  LON: { pantry: 'checker', lounge: 'herring', wc: 'hex', meeting: 'plankDark' }, PAR: { pantry: 'encaustic', lounge: 'herring', wc: 'hex', meeting: 'herring' },
+  NYC: { pantry: 'subway', lounge: 'concrete', wc: 'subway', meeting: 'concrete' }, FRA: { pantry: 'grid', lounge: 'plank', wc: 'grid', meeting: 'grid' },
+  SIN: { pantry: 'terrazzo', lounge: 'rattan', wc: 'terrazzo', meeting: 'plank' }, HCM: { pantry: 'encaustic', lounge: 'plankDark', wc: 'encaustic', meeting: 'encaustic' },
+  SHA: { pantry: 'hex', lounge: 'parquet', wc: 'hex', meeting: 'lattice' }, TYO: { pantry: 'grid', lounge: 'tatami', wc: 'grid', meeting: 'tatami' },
+  HKG: { pantry: 'terrazzo', lounge: 'concrete', wc: 'hex', meeting: 'concrete' }, MUM: { pantry: 'encaustic', lounge: 'rattan', wc: 'terrazzo', meeting: 'plank' },
+  DXB: { pantry: 'marble', lounge: 'marble', wc: 'marble', meeting: 'marble' }, MOW: { pantry: 'parquet', lounge: 'parquet', wc: 'grid', meeting: 'parquet' },
+  SFO: { pantry: 'concrete', lounge: 'plank', wc: 'subway', meeting: 'concrete' },
+};
+const rnd = (i, j, k = 0) => ((i * 73856093) ^ (j * 19349663) ^ (k * 83492791)) >>> 0;
+const deeper = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return v[0] + v[1] + v[2] > 520 ? `rgb(${v.map(n => Math.round(n * .8)).join(',')})` : h; }; // 밝은 바닥은 무늬가 묻히지 않게 진하게
+export function floorPattern(c, kind, x, y, w, h, [a, b]) {
+  if (kind !== 'checker') b = deeper(b);
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.fillStyle = a; c.fillRect(x, y, w, h); c.fillStyle = b; c.strokeStyle = b;
+  if (kind === 'checker') { for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < h; j++) if ((i + j) % 2) c.fillRect(x + i * 20, y + j * 20, 20, 20); }
+  else if (kind === 'hex') { c.lineWidth = .8; for (let j = 0; j * 13 < h + 13; j++) for (let i = 0; i * 22 < w + 22; i++) { const cx = x + i * 22 + (j % 2) * 11, cy = y + j * 13, R = 7.5; c.beginPath(); for (let k = 0; k < 6; k++) { const t = Math.PI / 3 * k + Math.PI / 6; c.lineTo(cx + R * Math.cos(t), cy + R * Math.sin(t)); } c.closePath(); c.stroke(); } }
+  else if (kind === 'terrazzo') { for (let i = 0; i < w * h / 90; i++) { const r = rnd(i, 7); c.globalAlpha = .5 + (r % 50) / 100; c.fillRect(x + r % w, y + (r >> 8) % h, 1.5 + r % 3, 1.2 + (r >> 4) % 2); } c.globalAlpha = 1; }
+  else if (kind === 'subway') { c.lineWidth = .7; for (let j = 0; j * 10 < h; j++) { c.beginPath(); c.moveTo(x, y + j * 10); c.lineTo(x + w, y + j * 10); c.stroke(); for (let i = -1; i * 24 < w; i++) { const xx = x + i * 24 + (j % 2) * 12; c.beginPath(); c.moveTo(xx, y + j * 10); c.lineTo(xx, y + j * 10 + 10); c.stroke(); } } }
+  else if (kind === 'grid') { c.lineWidth = .8; for (let i = 0; i < w; i += 32) { c.beginPath(); c.moveTo(x + i, y); c.lineTo(x + i, y + h); c.stroke(); } for (let j = 0; j < h; j += 32) { c.beginPath(); c.moveTo(x, y + j); c.lineTo(x + w, y + j); c.stroke(); } }
+  else if (kind === 'encaustic') { for (let i = 0; i * 24 < w; i++) for (let j = 0; j * 24 < h; j++) { const cx = x + i * 24 + 12, cy = y + j * 24 + 12; c.beginPath(); c.moveTo(cx, cy - 9); c.lineTo(cx + 9, cy); c.lineTo(cx, cy + 9); c.lineTo(cx - 9, cy); c.closePath(); c.fill(); c.fillStyle = a; c.beginPath(); c.arc(cx, cy, 3.2, 0, 7); c.fill(); c.fillStyle = b; c.strokeRect(x + i * 24, y + j * 24, 24, 24); } }
+  else if (kind === 'tatami') { c.lineWidth = 1.4; for (let j = 0; j * 30 < h; j++) for (let i = -1; i * 60 < w; i++) { const xx = x + i * 60 + (j % 2) * 30; c.strokeRect(xx, y + j * 30, 60, 30); } c.globalAlpha = .25; for (let j = 0; j < h; j += 3) c.fillRect(x, y + j, w, .6); c.globalAlpha = 1; }
+  else if (kind === 'marble') { c.lineWidth = .7; c.globalAlpha = .55; for (let k = 0; k < w * h / 3000; k++) { const r = rnd(k, 3), sx = x + r % w, sy = y + (r >> 9) % h; c.beginPath(); c.moveTo(sx, sy); c.bezierCurveTo(sx + 20, sy + 6, sx + 30, sy - 10, sx + 60, sy + 4); c.stroke(); } c.globalAlpha = 1; c.lineWidth = .5; for (let i = 0; i < w; i += 48) { c.beginPath(); c.moveTo(x + i, y); c.lineTo(x + i, y + h); c.stroke(); } }
+  else if (kind === 'parquet') { for (let i = 0; i * 24 < w; i++) for (let j = 0; j * 24 < h; j++) { const X = x + i * 24, Y = y + j * 24; c.globalAlpha = (i + j) % 2 ? .55 : .2; for (let k = 0; k < 4; k++) (i + j) % 2 ? c.fillRect(X, Y + k * 6, 24, 1) : c.fillRect(X + k * 6, Y, 1, 24); } c.globalAlpha = 1; }
+  else if (kind === 'herring') { c.lineWidth = .8; for (let j = -1; j * 16 < h + 16; j++) for (let i = 0; i * 16 < w + 16; i++) { const X = x + i * 16, Y = y + j * 16; c.beginPath(); c.moveTo(X, Y + 8); c.lineTo(X + 8, Y); c.lineTo(X + 16, Y + 8); c.stroke(); } }
+  else if (kind === 'concrete') { for (let i = 0; i < w * h / 60; i++) { const r = rnd(i, 11); c.globalAlpha = .12 + (r % 20) / 100; c.fillRect(x + r % w, y + (r >> 8) % h, 1, 1); } c.globalAlpha = .35; c.fillRect(x + w / 2, y, 1, h); c.fillRect(x, y + h / 2, w, 1); c.globalAlpha = 1; }
+  else if (kind === 'rattan') { c.lineWidth = .7; for (let i = 0; i < w + h; i += 6) { c.beginPath(); c.moveTo(x + i, y); c.lineTo(x + i - h, y + h); c.stroke(); c.beginPath(); c.moveTo(x + i - h, y); c.lineTo(x + i, y + h); c.stroke(); } }
+  else if (kind === 'lattice') { c.lineWidth = 1; for (let i = 0; i < w; i += 18) for (let j = 0; j < h; j += 18) { c.strokeRect(x + i + 3, y + j + 3, 12, 12); } }
+  else if (kind === 'plankDark' || kind === 'plank') { for (let j = 0, k = 0; j < h; j += 12, k++) { c.fillRect(x, y + j, w, 1); for (let i = (k % 2) * 34; i < w; i += 68) c.fillRect(x + i, y + j, 1, 12); } }
+  c.restore();
 }

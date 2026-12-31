@@ -1,7 +1,7 @@
 // 이벤트 기록 → 직원별 시간 구간 → 임의의 시각 T에서 각 직원이 어디서 무엇을 하는지.
 // 빌딩 화면(층별 인원·활동·출퇴근)과 층 내부(캐릭터 연출)가 같은 결과를 쓴다.
 // 쉬는 행동(커피, 잡담, 화장실, 점심)은 직원 id와 날짜로 정해지는 고정 난수라 모든 방문자가 같은 장면을 본다.
-import { COFFEE, SMALL, NIGHT, REPLY, SOLO } from './talk.js';
+import { COFFEE, SMALL, NIGHT, REPLY, SOLO, tint } from './talk.js';
 
 export function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 export function rand(...k) { let a = hash(k.join('|')); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -131,7 +131,7 @@ function buildBreaks(W, TL) {
       for (const base of [470, 640, 830, 980, 1390, 60, 240]) {
         const s = base + r() * 90, d2 = 3 + r() * 2, k = r();
         if (k < 0.55 && wc && free(id, s, s + d2)) { const p = wc.spots.stand[Math.floor(r() * wc.spots.stand.length)]; put(id, { s, e: s + d2, kind: 'wc', x: p[0], y: p[1] }); }
-        else if (k < 0.85 && free(id, s, s + 2.5)) { const kind = r() < 0.5 ? 'window' : 'stretch', L = SOLO[kind]; put(id, { s, e: s + 2.5, kind, me: 'A', dlg: [['A', L[Math.floor(r() * L.length)]]] }); }
+        else if (k < 0.85 && free(id, s, s + 2.5)) { const kind = r() < 0.5 ? 'window' : 'stretch', L = SOLO[kind]; put(id, { s, e: s + 2.5, kind, me: 'A', dlg: [['A', tint(W.staff.get(id), L[Math.floor(r() * L.length)])]] }); }
       }
     }
     const pick = (r, list, s, e, n) => { const c = list.filter(id => free(id, s, e)), out = []; while (c.length && out.length < n) out.push(c.splice(Math.floor(r() * c.length), 1)[0]); return out; };
@@ -139,7 +139,7 @@ function buildBreaks(W, TL) {
       const r = rand('social', f.id, TL.day, slot), base = slot * 10, night = base < 340 || base > 1260, busy = base > 510 && base < 1150;
       if (pantry?.spots && !TL.soc && r() < (night ? 0.3 : busy ? 0.85 : 0.25)) { // 시뮬레이션 날에는 커피타임을 에이전트가 정한다
         const s = base + r() * 6, d = 6 + r() * 4, g = pick(r, ids, s, s + d, r() < 0.35 ? 3 : 2), T = night ? NIGHT : COFFEE, L = T[Math.floor(r() * T.length)], at = Math.floor(r() * 4);
-        if (g.length > 1) g.forEach((id, i) => { const p = pantry.spots.stand[at]; put(id, { s, e: s + d, kind: 'coffee', me: String(i), dlg: L.map((t, k) => [String(k % 2), t]), x: p[0] + [-19, 19, 0][i], y: p[1] + (i > 1 ? 34 : 0), face: i % 2 ? 'left' : 'right' }); });
+        if (g.length > 1) g.forEach((id, i) => { const p = pantry.spots.stand[at]; put(id, { s, e: s + d, kind: 'coffee', me: String(i), dlg: L.map((t, k) => [String(k % 2), tint(W.staff.get(g[k % 2]), t, !k)]), x: p[0] + [-19, 19, 0][i], y: p[1] + (i > 1 ? 34 : 0), face: i % 2 ? 'left' : 'right' }); });
       }
       for (const rm of f.rooms) {
         if (rm.type !== 'team' && rm.type !== 'board') continue;
@@ -150,7 +150,7 @@ function buildBreaks(W, TL) {
           if (!i || !j || !free(i.id, s, s + d) || !free(j.id, s, s + d)) continue;
           const own = v.lines.length && r() < 0.6;
           const L = own ? [v.lines[Math.floor(r() * v.lines.length)], REPLY[Math.floor(r() * REPLY.length)]] : (night ? NIGHT : SMALL)[Math.floor(r() * (night ? NIGHT : SMALL).length)];
-          const dlg = L.map((t, k) => [String(k % 2), t]);
+          const dlg = L.map((t, k) => [String(k % 2), tint(W.staff.get((k % 2 ? j : i).id), t, !k)]);
           put(i.id, { s, e: s + d, kind: 'chat', me: '0', dlg, x: j.x + (j.x > i.x ? -26 : 26), y: j.y + 9, face: j.x > i.x ? 'right' : 'left' });
           put(j.id, { s, e: s + d, kind: 'chatted', me: '1', dlg });
         }

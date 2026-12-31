@@ -1,11 +1,11 @@
-import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel } from './util.js';
+import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel, temperOf, liveMood, fav } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
-import { THEME, localize } from './local.js';
+import { THEME, localize, FLOORPAT, floorPattern } from './local.js';
 
-const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A3', 'A2', 'A1'];
+const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 
 // ---------- 정적 배경 ----------
@@ -76,7 +76,9 @@ function plank(c, x, y, w, hh, [a, b], vertical) {
 
 function paintRoom(c, r, fl, books) {
   const [x, y, w, hh] = r.rect, pal = THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
-  if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc' || r.type === 'canteen' || r.type === 'cafe') {
+  const fp = FLOORPAT[fl.id]?.[r.type];
+  if (fp) floorPattern(c, fp, x, y, w, hh, pal); // 지사: 나라마다 다른 바닥재
+  else if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc' || r.type === 'canteen' || r.type === 'cafe') {
     for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < hh; j++) { c.fillStyle = (i + j) % 2 ? pal[0] : pal[1]; c.fillRect(x + i * 20, y + j * 20, Math.min(20, w - i * 20), Math.min(20, hh - j * 20)); }
   } else if (r.type === 'meeting' || r.type === 'lounge') {
     c.fillStyle = pal[0]; c.fillRect(x, y, w, hh);
@@ -118,7 +120,7 @@ function paintRoom(c, r, fl, books) {
       break;
     }
     case 'pantry': {
-      c.fillStyle = '#5a4636'; c.fillRect(x + 10, y + 10, w - 20, 22); c.fillStyle = '#efe8da'; c.fillRect(x + 10, y + 10, w - 20, 4);
+      c.fillStyle = LOOK?.table[0] || '#5a4636'; c.fillRect(x + 10, y + 10, w - 20, 22); // 조리대: 지사 목재색 c.fillStyle = '#efe8da'; c.fillRect(x + 10, y + 10, w - 20, 4);
       c.fillStyle = '#2b2b2b'; rr(c, x + 24, y + 2, 20, 24, 3); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(x + 30, y + 16, 8, 2); // 커피 머신
       c.fillStyle = '#d6d6d6'; rr(c, x + w - 40, y + 2, 24, 30, 2); c.fill();
       cafe(c, r.rect);
@@ -151,7 +153,7 @@ function paintRoom(c, r, fl, books) {
     }
     case 'reception': {
       c.fillStyle = '#17140f'; rr(c, cx - 80, cyy - 10, 160, 34, 16); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
-      c.fillStyle = '#e2c27a'; c.font = '500 11px "Pretendard Variable"'; c.fillText('A U R U M', cx, cyy + 11);
+      c.fillStyle = '#e2c27a'; c.font = '500 11px "Pretendard Variable"'; c.fillText(r.id === 'lab_lobby' ? 'AURUM 연구소' : 'A U R U M', cx, cyy + 11);
       c.fillStyle = '#f3c3c8'; c.beginPath(); c.arc(cx + 60, cyy - 18, 7, 0, 7); c.fill();
       plant(x + 18, y + 30); plant(x + w - 18, y + 30);
       break;
@@ -302,6 +304,23 @@ function label(c, x, y, s, full) {
 }
 
 // ---------- 경로 ----------
+// 한 방에 팀이 여럿이면 팀 구획도 방처럼 들어갈 수 있다. 출입구는 아래 가운데
+function teamsOf(r) {
+  const g = new Map(); for (const s of r.seats || []) if (s.grp) (g.get(s.grp) || g.set(s.grp, []).get(s.grp)).push(s);
+  if (g.size < 2) return [];
+  return [...g.values()].map(ss => { const x0 = Math.min(...ss.map(s => s.x)) - 34, x1 = Math.max(...ss.map(s => s.x)) + 34, y0 = Math.min(...ss.map(s => s.y)) - 42, y1 = Math.max(...ss.map(s => s.y)) + 26;
+    return { id: r.id, name: ss[0].gname, type: r.type, row: 'top', rect: [x0, y0, x1 - x0, y1 - y0], door: [(x0 + x1) / 2, y1], seats: ss, parent: r }; });
+}
+// 방에 들어가 있을 때의 방문: 층에서 문이 있던 바로 그 자리에 그린다
+function drawExit(c, r) {
+  const [dx, dy] = r.door, top = r.row === 'top', y = top ? dy - 4 : dy - 32, h = 36;
+  c.fillStyle = '#cdbb98'; rr(c, dx - 21, y - 2, 42, h + 3, 2.5); c.fill();
+  c.fillStyle = '#6e4a30'; rr(c, dx - 18, y, 36, h, 1.5); c.fill(); c.strokeStyle = '#4a2f1d'; c.lineWidth = .8; c.stroke();
+  c.fillStyle = 'rgba(190,220,235,.75)'; rr(c, dx - 12, y + 4, 24, 11, 1.5); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.22)'; c.strokeRect(dx - 12, y + 19, 24, 12);
+  c.fillStyle = '#e2c27a'; c.beginPath(); c.arc(dx + 13.6, y + h / 2 + 1, 1.7, 0, 7); c.fill();
+  c.font = '700 7px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('나가기', dx, y + 28);
+}
 function roomAt(fl, x, y) { return fl.rooms.find(r => x >= r.rect[0] - 2 && x <= r.rect[0] + r.rect[2] + 2 && y >= r.rect[1] - 2 && y <= r.rect[1] + r.rect[3] + 2); }
 function route(fl, a, b) {
   const ra = roomAt(fl, a[0], a[1]), rb = roomAt(fl, b[0], b[1]);
@@ -327,14 +346,15 @@ export async function viewFloor(main, fid, q) {
   await loadWeather();
   const soc = await api('society/people.json').catch(() => null);
   // 평소 표정: 성과로 바뀐 기분·스트레스가 얼굴에 드러나는 정도는 성격마다 다르다 (예민하고 외향적이면 드러나고, 차분하고 성실하면 참는다)
-  const temper = id => { const p = soc?.people?.[id]; if (!p) return null; const t = p.traits || {}, show = ((t.N ?? .5) + (t.E ?? .5)) / 2 + .15 - (t.C ?? .5) * .3;
-    if (show < .38) return null; if (p.stress > .58 || p.mood < .38) return 'sad'; if (p.mood > .74) return 'smile'; return null; };
+  const temper = id => temperOf(soc?.people?.[id]);
+  liveMood.clear();
   // 보이는 표정: 상황이 정한 표정을 성격이 걸러 낸다. 드러내는 사람은 기분·스트레스가 얼굴에 나오고, 참는 사람은 무표정에 가깝다
   const shown = (id, m) => { const p = soc?.people?.[id]; if (!p) return m; const t = p.traits || {}, show = ((t.N ?? .5) + (t.E ?? .5)) / 2 + .15 - (t.C ?? .5) * .3, low = p.stress > .58 || p.mood < .4;
     if (m === 'smile') return low ? (show >= .38 ? 'sad' : null) : (p.mood > .7 || (t.E ?? .5) > .6 || hash(id + 'sm') % 3 === 0) ? 'smile' : null;
     if (m === 'sad' || m === 'stern') return show >= .38 ? m : null;
     return m || temper(id); };
   const idx = ORDER.indexOf(fid), br = fl.branch;
+  const near = k => ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
   const st = { day: days.includes(today) ? today : days[days.length - 1], demo: true, mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
@@ -342,12 +362,12 @@ export async function viewFloor(main, fid, q) {
     <div class="floor-head">
       ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${THEME[fid] ? ` · 인테리어: ${THEME[fid].note}` : ''}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
       <div class="nav">${br ? '' : '<a class="btn ghost" href="#/">빌딩으로</a>'}
-        ${idx > 0 ? `<a class="btn ghost" href="#/floor/${ORDER[idx - 1]}" aria-label="위층">▲ ${ORDER[idx - 1]}</a>` : ''}
-        ${idx >= 0 && idx < ORDER.length - 1 ? `<a class="btn ghost" href="#/floor/${ORDER[idx + 1]}" aria-label="아래층">▼ ${ORDER[idx + 1]}</a>` : ''}</div>
+        ${idx > 0 ? `<a class="btn ghost" href="#/floor/${near(idx - 1)}" aria-label="위층">▲ ${near(idx - 1)}</a>` : ''}
+        ${idx >= 0 && idx < ORDER.length - 1 ? `<a class="btn ghost" href="#/floor/${near(idx + 1)}" aria-label="아래층">▼ ${near(idx + 1)}</a>` : ''}</div>
     </div>
     <div class="office-wrap">
       <div>
-        <button class="back-tl" id="unfocus" hidden></button><div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="stage-date" id="sdate"></div></div>
+        <button class="skip" id="unfocus" hidden></button><div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="stage-date" id="sdate"></div></div>
 
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
@@ -370,7 +390,7 @@ export async function viewFloor(main, fid, q) {
   const books = 0;
 
   const fit = () => {
-    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - 8, focus.rect[2] + 16, focus.rect[3] + 16] : [0, 0, fl.w, fl.h];
+    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 38), focus.rect[2] + 16, focus.rect[3] + 46] : [0, 0, fl.w, fl.h];
     ox = rx; oy = ry; scale = focus ? Math.min(2.6, w / rw) : Math.max(0.28, Math.min(1.35, (w / fl.w) * (window.innerWidth <= 760 ? 1.3 : 1))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
@@ -379,6 +399,7 @@ export async function viewFloor(main, fid, q) {
     const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
   };
   fit(); window.addEventListener('resize', fit);
+  let sw = 0; new ResizeObserver(() => { if (stage.clientWidth !== sw) { sw = stage.clientWidth; fit(); } }).observe(stage); // 스크롤바가 생기거나 없어져도 다시 맞춘다
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 
   async function loadDay() {
@@ -521,6 +542,7 @@ export async function viewFloor(main, fid, q) {
     }
     for (const a of actors.values()) {
       if (!a.vis || (a.state?.inside && !a.path.length)) continue;
+      liveMood.set(a.id, shown(a.id, a.state?.mood || (a.state?.filler || a.state?.cheer ? 'smile' : null))); // 프로필과 같은 표정을 쓴다
       const s = W.staff.get(a.id), S0 = a.state || {};
       const seated = !a.moving && S0.sit && Math.hypot(a.x - S0.x, a.y - S0.y) < 2;
       draws.push({
@@ -531,7 +553,7 @@ export async function viewFloor(main, fid, q) {
           const still = !a.moving;
           drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, bag: !!S0.commute, ...(S0.commute ? outfit(wx(br ? fid : 'SEL', st.day, T)) : {}), t: t + (hash(a.id) % 50) / 7, sit: seated,
             type: seated && S0.type, hold: still ? S0.hold : S0.iv?.role === 'office' || S0.iv?.role === 'queue', cup: still && S0.cup, cheer: still && S0.cheer, talk: still && S0.talk, point: still && S0.point && !S0.say,
-            mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : shown(a.id, S0.mood || (S0.filler || S0.cheer ? 'smile' : null)) });
+            mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : liveMood.get(a.id) });
           if (still && !S0.fx && temper(a.id) === 'sad' && soc.people[a.id].stress > .62 && Math.sin(t * 0.7 + hash(a.id)) > 0.6) drawEmote(c, 'sweat', t); // 많이 지친 사람은 가끔 진땀
           if (still && S0.fx) drawEmote(c, S0.fx.fx, t);
           else if (still && S0.iv?.role === 'listen' && S0.iv.ev.type === 'consult' && !S0.say) drawEmote(c, 'dots', t);
@@ -556,6 +578,7 @@ export async function viewFloor(main, fid, q) {
       const hov = st.hover === a.id || st.hl === a.id, busy = S0.iv && ['meet', 'cheer'].includes(S0.iv.role);
       const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && S0.iv.role !== 'work');
       if (named) label(c, a.x, topY - 2, s, hov);
+      if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
       if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#c9524a'; rr(c, a.x - 20, topY - 15, 40, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, topY - 5.4); }
       if (a.moving) continue;
       const y = topY - (named ? (hov ? 24 : 15) : 0) - (S0.tag ? 15 : 0);
@@ -606,8 +629,9 @@ export async function viewFloor(main, fid, q) {
   }
 
   // 클릭 · 호버
+  const atDoor = (x, y) => focus && Math.abs(x - focus.door[0]) < 30 && (focus.row === 'top' ? y > focus.door[1] - 14 : y < focus.door[1] + 14);
   const pick = e => {
-    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale + ox, y = (e.clientY - r.top) / scale + oy;
+    const r = cv.getBoundingClientRect(), k = parseFloat(cv.style.width) / r.width || 1, x = (e.clientX - r.left) * k / scale + ox, y = (e.clientY - r.top) * k / scale + oy; // k: 화면에 실제로 그려진 크기와의 비
     let best = null;
     for (const a of actors.values()) { const m = a.path.length ? 10 : 0; if (a.vis && x > a.x - 13 - m && x < a.x + 13 + m && y > a.y - 48 - m && y < a.y + 4 + m) if (!best || a.y > best.y) best = a; } // 걷는 사람(출퇴근)은 움직이니 누르는 범위를 넓힌다
     return { a: best, x, y };
@@ -616,13 +640,14 @@ export async function viewFloor(main, fid, q) {
     const { a, x, y } = pick(e); st.hover = a?.id || null; cv.style.cursor = a ? 'pointer' : 'default';
     if (a) {
       const s = W.staff.get(a.id), S0 = a.state || {}, p = soc?.people?.[a.id], r = cv.getBoundingClientRect();
-      const now = S0.iv?.ev?.text || S0.why || ({ coffee: '커피 마시는 중', window: '창밖 보는 중', chat: '잠깐 잡담', wc: '화장실 가는 길', stretch: '기지개' })[S0.filler] || '자리에서 업무 중';
+      const now = S0.iv?.ev?.text || S0.why || ({ coffee: '커피 마시는 중', window: '창밖 보는 중', chat: '잠깐 잡담', wc: '화장실 가는 길', stretch: '기지개' })[S0.filler] || ''; // 자리에 앉아 있으면 일하는 중이라 따로 적지 않는다
       const mood = p ? (p.stress > .6 ? '지쳐 보임' : p.mood > .72 ? '기분 좋음' : p.mood < .4 ? '가라앉음' : '평소와 같음') : '';
       tip(`<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}${s.age ? ` · ${s.age}세` : ''}</span></div></div>
-        <p class="pc-now">${esc(now)}</p>${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
+        ${now ? `<p class="pc-now">${esc(now)}</p>` : ''}${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
         <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>`, r.left + (a.x - ox) * scale, r.top + (a.y - 50 - oy) * scale, true);
     }
     else {
+      if (atDoor(x, y)) { cv.style.cursor = 'pointer'; tip('<b>방문</b><br><span class="small muted">누르면 밖으로 나갑니다</span>', e.clientX, e.clientY); return; }
       const r = roomAt(fl, x, y);
       if ((r && r.type === 'meeting') || (x < 80 && Math.abs(y - CORR_MID) < 80) || ((fid === '3F' || fid === 'A3') && x > fl.w - 40 && Math.abs(y - CORR_MID) < 50)) cv.style.cursor = 'pointer';
       tip(null);
@@ -638,9 +663,12 @@ export async function viewFloor(main, fid, q) {
         ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);
       return;
     }
-    if (a) { import('./util.js').then(m => m.openProfile(a.id)); return; }
+    if (focus && atDoor(x, y)) { focus = focus.parent || null; fit(); tip(null); return; } // 방문을 누르면 층 전체로 나간다
+    if (a) { tip(null); import('./util.js').then(m => m.openProfile(a.id)); return; }
     const r = roomAt(fl, x, y); if (!r) return;
-    if (!focus) { focus = r; fit(); stage.scrollIntoView({ block: 'nearest' }); return; } // 처음 누르면 그 방으로 들어간다
+    const enter = f => { focus = f; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'nearest' }); };
+    if (!focus) return enter(r); // 처음 누르면 그 방으로 들어간다
+    if (!focus.parent) { const tm = teamsOf(focus).find(k => x >= k.rect[0] && x <= k.rect[0] + k.rect[2] && y >= k.rect[1] && y <= k.rect[1] + k.rect[3]); if (tm) return enter(tm); } // 팀이 여럿인 방에서는 팀 구획으로 한 번 더
     if (r.type === 'meeting' || r.type === 'board') {
       const T = st.T; const live = [...TL.by.values()].flat().find(iv => iv.role === 'present' && iv.at === r.id && T >= iv.s && T < iv.e);
       openModal(`<div class="sheet-body"><div class="eyebrow">${fid} · ${esc(r.name)}</div>
@@ -662,6 +690,7 @@ export async function viewFloor(main, fid, q) {
     else if (st.mode === 'replay') { st.T = Math.min(1439, st.T + dt * st.speed / 60); if (st.day === today && st.T >= realT()) setMode('live'); } // 지금을 따라잡으면 실시간으로
     update(st.T, dt); lastT = st.T;
     render(st.T, now);
+    if (focus) drawExit(c, focus);
     main.querySelector('#clk').textContent = hm(st.T) + (br ? ' KST' : '');
     { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
     if (br) main.querySelector('#lclk').textContent = hm(local(st.T));
