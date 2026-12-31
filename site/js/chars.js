@@ -303,7 +303,7 @@ function hairFront(c, L, dir) {
     c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4, R + 1.4, top - 5.4, R, HY + 4); c.quadraticCurveTo(8, HY + 12, 0, HY + 11); c.quadraticCurveTo(-8, HY + 12, -R, HY + 4); c.closePath(); ink(c, H, -0.45, 1);
     if (s === 'pony') tail(c, H, 0, HY + 4, 0); gloss(c); return;
   }
-  const b = ((L.fore ? BANGS.slick : BANGS[s]) || BANGS.short).map( // fore: 앞머리 없이 이마를 드러낸다
+  const b = ((L.fore ? BANGS.side : BANGS[s]) || BANGS.short).map( // fore: 옆으로 넘긴 가벼운 앞머리로 이마를 살짝 드러낸다
     ([x, y]) => [x + (side ? 2.5 : 0), y]);
   const vol = s === 'quiff' ? 4 : ['curly', 'mop', 'curl'].includes(s) ? 2 : 0;
   c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4 - vol, R + 1.4, top - 5.4 - vol, R, HY + (side ? -1 : 4));

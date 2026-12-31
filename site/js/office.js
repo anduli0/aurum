@@ -347,7 +347,7 @@ export async function viewFloor(main, fid, q) {
     </div>
     <div class="office-wrap">
       <div>
-        <div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="stage-date" id="sdate"></div></div>
+        <button class="back-tl" id="unfocus" hidden></button><div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="stage-date" id="sdate"></div></div>
 
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
@@ -365,17 +365,21 @@ export async function viewFloor(main, fid, q) {
       <aside class="panel info-panel" id="info"></aside>
     </div>`;
   const cv = main.querySelector('#cv'), c = cv.getContext('2d'), stage = main.querySelector('#stage');
+  let focus = fl.rooms.find(r => r.id === q?.get?.('room')) || null, ox = 0, oy = 0; // 방 확대: 누른 방 하나만 크게 (ox, oy는 그 방의 왼쪽 위)
   let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
   const books = 0;
 
   const fit = () => {
-    const w = stage.clientWidth; scale = Math.max(0.28, Math.min(1.35, (w / fl.w) * (window.innerWidth <= 760 ? 1.3 : 1))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - 8, focus.rect[2] + 16, focus.rect[3] + 16] : [0, 0, fl.w, fl.h];
+    ox = rx; oy = ry; scale = focus ? Math.min(2.6, w / rw) : Math.max(0.28, Math.min(1.35, (w / fl.w) * (window.innerWidth <= 760 ? 1.3 : 1))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
-    cv.width = fl.w * scale * dpr; cv.height = fl.h * scale * dpr;
-    cv.style.width = fl.w * scale + 'px'; cv.style.height = fl.h * scale + 'px';
-    c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+    cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
+    cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px';
+    c.setTransform(scale * dpr, 0, 0, scale * dpr, -ox * scale * dpr, -oy * scale * dpr);
+    const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
   };
   fit(); window.addEventListener('resize', fit);
+  main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 
   async function loadDay() {
     const f = await api(`events/${st.day}.json`).catch(() => ({ real: [], demo: [] }));
@@ -603,7 +607,7 @@ export async function viewFloor(main, fid, q) {
 
   // 클릭 · 호버
   const pick = e => {
-    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale, y = (e.clientY - r.top) / scale;
+    const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / scale + ox, y = (e.clientY - r.top) / scale + oy;
     let best = null;
     for (const a of actors.values()) { const m = a.path.length ? 10 : 0; if (a.vis && x > a.x - 13 - m && x < a.x + 13 + m && y > a.y - 48 - m && y < a.y + 4 + m) if (!best || a.y > best.y) best = a; } // 걷는 사람(출퇴근)은 움직이니 누르는 범위를 넓힌다
     return { a: best, x, y };
@@ -616,7 +620,7 @@ export async function viewFloor(main, fid, q) {
       const mood = p ? (p.stress > .6 ? '지쳐 보임' : p.mood > .72 ? '기분 좋음' : p.mood < .4 ? '가라앉음' : '평소와 같음') : '';
       tip(`<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}${s.age ? ` · ${s.age}세` : ''}</span></div></div>
         <p class="pc-now">${esc(now)}</p>${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
-        <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>`, r.left + a.x * scale, r.top + (a.y - 50) * scale, true);
+        <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>`, r.left + (a.x - ox) * scale, r.top + (a.y - 50 - oy) * scale, true);
     }
     else {
       const r = roomAt(fl, x, y);
@@ -636,6 +640,7 @@ export async function viewFloor(main, fid, q) {
     }
     if (a) { import('./util.js').then(m => m.openProfile(a.id)); return; }
     const r = roomAt(fl, x, y); if (!r) return;
+    if (!focus) { focus = r; fit(); stage.scrollIntoView({ block: 'nearest' }); return; } // 처음 누르면 그 방으로 들어간다
     if (r.type === 'meeting' || r.type === 'board') {
       const T = st.T; const live = [...TL.by.values()].flat().find(iv => iv.role === 'present' && iv.at === r.id && T >= iv.s && T < iv.e);
       openModal(`<div class="sheet-body"><div class="eyebrow">${fid} · ${esc(r.name)}</div>

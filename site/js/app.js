@@ -46,7 +46,6 @@ async function route() {
     const m = path.match(re);
     if (!m) continue;
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
-    document.body.dataset.view = nav; // 전체화면 단추는 빌딩·층 화면에서만
     main.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중</p>';
     window.scrollTo(0, 0);
     try { await fn(m, q); } catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
@@ -85,9 +84,3 @@ document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|
 window.addEventListener('hashchange', route);
 chrome();
 route();
-
-// 전체화면: 빌딩과 층을 화면 가득 보여 준다. 층 이동·엘리베이터·구름다리·사람 누르기는 그대로 된다 (아이폰도 되게 페이지 모드로)
-const fsBtn = document.getElementById('fs');
-const setFs = on => { document.body.classList.toggle('fs', on); fsBtn.setAttribute('aria-pressed', on); fsBtn.textContent = on ? '✕ 나가기' : '⛶ 전체화면'; window.dispatchEvent(new Event('resize')); };
-fsBtn.onclick = () => setFs(!document.body.classList.contains('fs'));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('fs')) setFs(false); });

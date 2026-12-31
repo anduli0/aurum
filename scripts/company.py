@@ -402,6 +402,7 @@ def build():
                 "HR 막내지만 회사가 가장 기대하는 유망주로, 조용히 일을 똑부러지게 해내 팀에서 귀여움을 받는다.")
     m["power"] = max(m["power"], 44)
     for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
+        x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]  # 박사 학위 없는 사람에게 박사 논문상은 없다
         x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
     floors = layout(by)
     roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "초기 배정값 (주간 채점 가동 전)",
