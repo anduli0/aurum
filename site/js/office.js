@@ -337,7 +337,7 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이�
     const i = plate.lastIndexOf(' '), a = i > 0 ? plate.slice(0, i) : '', n = plate.slice(i + 1); c.textAlign = 'center';
     c.font = '700 10px "Pretendard Variable"'; const m = big ? 92 : two === 2 ? (s.lead ? 56 : 52) : s.lead ? 68 : 59, nw = c.measureText(n).width, fs = Math.max(7.4, Math.min(10, 10 * (m - 7) / nw)), tw = Math.min(m, Math.max(w, nw * fs / 10 + 7)), th = a ? 21.5 : 13;
     c.fillStyle = '#17140f'; rr(c, s.x - tw / 2, y + 12.2, tw, th, 1.5); c.fill(); c.strokeStyle = 'rgba(201,162,75,.7)'; c.lineWidth = .6; c.stroke();
-    c.font = `700 ${fs}px "Pretendard Variable"`; c.fillStyle = '#f6e7bd'; c.fillText(n, s.x, y + 12.2 + th - 3.4); if (a) { c.font = '600 7.8px "Pretendard Variable"'; c.fillStyle = '#c9a24b'; c.fillText(a, s.x, y + 20.2, tw - 4); }
+    c.font = `700 ${fs}px "Pretendard Variable"`; c.fillStyle = '#f6e7bd'; c.fillText(n, s.x, y + 12.2 + th - 3.4); if (a) { c.font = '600 7.8px "Pretendard Variable"'; c.fillStyle = '#c9a24b'; const aw = c.measureText(a).width; if (aw > tw - 4) c.font = `600 ${Math.max(5.6, 7.8 * (tw - 4) / aw)}px "Pretendard Variable"`; c.fillText(a, s.x, y + 20.2); }
   } else if (plate) { // 책상 앞 명패: 직급과 이름. 방이 작게 보이면 이름만 크게 적는다
     const k = Math.max(1.22, ZS < .85 ? Math.min(2.1, .85 / ZS) : 1), txt = k > 1.15 ? plate.split(' ').pop() : plate, fp = 7.4 * k;
     c.font = `600 ${fp}px "Pretendard Variable"`; const tw = Math.min(k > 1.15 ? 54 : w + 18, c.measureText(txt).width + 6), th = fp + 2.2;
@@ -731,7 +731,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const why = atSeat || !st0 ? null : st0.why || '자리 비움';
       let where = null; // 자리를 비운 사람이 지금 있는 곳
       if (why && !st0.away && st0.floor) { const f2 = st0.floor === fid ? fl : floors.floors.find(f => f.id === st0.floor), r2 = f2 && roomAt(f2, st0.x, st0.y); if (st0.floor !== fid || (r2 && r2.id !== r.id)) where = `${st0.floor !== fid ? st0.floor + ' ' : ''}${r2 ? r2.name : '복도'}`; }
-      const p = W.staff.get(s.id), plate = p && (p.dept === 'HR' ? `${p.id === 'hr_5' ? 'Miru' : p.name.split(' ')[0]}님` : `${RANK[p.rank] ?? ''}${RANK[p.rank] ? ' ' : ''}${p.rank === 'C-Level' ? p.title + ' ' : ''}${p.name.split(' ').pop()}`); // HR은 직급 없이 이름에 '님'
+      const p = W.staff.get(s.id), plate = p && (p.dept === 'HR' ? `${p.id === 'hr_5' ? 'Miru' : p.name.split(' ')[0]}님` : `${p.role || RANK[p.rank] || ''}${p.role || RANK[p.rank] ? ' ' : ''}${p.rank === 'C-Level' ? p.title + ' ' : ''}${p.name.split(' ').pop()}`); // HR은 직급 없이 이름에 '님'
       const doll = (r.vibe?.chat ?? 0) >= 0.3 && hash(s.id + 'doll') % 4 === 0 ? DOLLS[hash(s.id) % DOLLS.length] : null; // 분위기가 밝은 방일수록 책상에 인형이 있다
       draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big, why, plate, doll, where, fl.spine ? 1 : tight.get(r.id) ? 0 : 2) });
     }

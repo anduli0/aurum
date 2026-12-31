@@ -48,7 +48,29 @@ def beta(px, k, n=250):
     return (sxy / sxx, sxy / math.sqrt(sxx * syy), len(x)) if sxx and syy else None
 
 
+NL = chr(10)
 COMMON = [["하루의 움직임을 추세로 읽을 위험을 적었습니까?", "하루의 움직임이다. 같은 방향이 이어지는지는 다음 거래일 자료로 다시 확인한다.", "하루의 움직임이다"]]
+
+
+def one_day(name, c):
+    """검토자가 물을 것을 그 리포트의 실제 숫자로 만든다: 오늘 움직임이 평소의 몇 배인지, 다음 날도 같은 쪽으로 간 날이 얼마나 됐는지."""
+    c = [x for x in c if x]
+    if len(c) < 60:
+        return COMMON
+    r = [c[i] / c[i - 1] - 1 for i in range(1, len(c))]
+    last, avg = r[-1] * 100, sum(abs(x) for x in r[-21:-1]) / 20 * 100
+    w = r[-251:]
+    same = round(sum((w[i] > 0) == (w[i + 1] > 0) for i in range(len(w) - 1)) / (len(w) - 1) * 100)
+    return [[f"{name}의 하루 움직임 {last:+.1f}%를 추세로 읽을 위험을 적었습니까?",
+             f"{name}의 이날 움직임 {last:+.1f}%는 최근 20거래일 하루 평균 변동폭 {avg:.1f}%의 {abs(last) / avg if avg else 0:.1f}배다. 최근 {len(w) - 1}거래일 동안 다음 날도 같은 방향으로 움직인 비율은 {same}%였다. 하루의 움직임만으로 추세를 말하지 않는다.", "다음 날도 같은 방향으로 움직인 비율"]]
+
+
+def said():
+    """담당자가 원문을 읽고 자기 말로 옮긴 발언 (data/voices/decide/said.json: {이름: [{at, said, url}]}). 사흘 안의 것, 공개 주소가 있는 것만 쓴다."""
+    from common import DATA
+    since = (now_kst() - dt.timedelta(days=3)).date().isoformat()
+    d = read_json(DATA / "voices" / "decide" / "said.json") or {}
+    return {k: [x for x in v if isinstance(x, dict) and str(x.get("url", "")).startswith("https://") and str(x.get("at", ""))[:10] >= since and len(str(x.get("said", ""))) >= 12][:3] for k, v in d.items() if isinstance(v, list)}
 
 
 def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), related=(), approver="qh", extra=None, reviewer=None, facts=COMMON):
@@ -237,7 +259,7 @@ def oil(stocks, day):
 ## 출처
 """
     return publish(f"oil-{w['d'][-1]}-{STYLE}", "trends", "유가 리포트", title, "oil_0", body, [{"n": 1, "name": "Yahoo Finance", "what": "WTI·브렌트유·휘발유 선물 일봉", "url": w["source"]}],
-                   [s["ticker"] for s, _ in B[:3]], [], "ce", reviewer="head_macro")
+                   [s["ticker"] for s, _ in B[:3]], [], "ce", reviewer="head_macro", facts=one_day("WTI", c))
 
 
 def macro_rep(stocks):
@@ -282,7 +304,7 @@ def macro_rep(stocks):
 ## 출처
 """
     return publish(f"macro-{m['SPX']['d'][-1]}-{STYLE}", "trends", "거시 리포트", title, "head_macro", body, [{"n": 1, "name": "Yahoo Finance", "what": "지수·금리·환율·원자재 일봉", "url": "https://finance.yahoo.com/markets/"}],
-                   [s["ticker"] for s, _ in B[:3]], [], "cio", reviewer="ce")
+                   [s["ticker"] for s, _ in B[:3]], [], "cio", reviewer="ce", facts=one_day("S&P 500", m["SPX"]["c"]))
 
 
 READ = {  # 주제별로 '무엇을 노린 말인가'를 볼 때 던지는 질문과 확인 신호. 해석은 모두 가설(등급 C)
@@ -318,39 +340,59 @@ def voices_rep(stocks):
         for t in p["topics"]:
             tot[t["topic"]] = tot.get(t["topic"], 0) + t["n"]
     hot = sorted(tot, key=lambda t: -tot[t])[:3]
-    sec, src = [], [{"n": 1, "name": "Google 뉴스 검색", "what": "인물별 최근 이틀 보도", "url": "https://news.google.com/"}]
+    sec, low, src = [], [], [{"n": 1, "name": "Google 뉴스 검색", "what": "인물별 최근 이틀 보도", "url": "https://news.google.com/"}]
+    import sources
+    SAID, FS = said(), sources.fedspeech()
     for p in ppl:
         a = p["topics"][0]
+        ln = []
+        for x in p["links"][:3]:
+            n = len(src) + 1
+            src.append({"n": n, "name": x["source"], "what": f"{p['name']} · {', '.join(x['topics'])} · {x['at'][5:16].replace('T', ' ')}", "url": x["url"]})
+            ln.append(f"[{n}]")
+        mix = ", ".join(f"{t['topic']} {t['share']}%" for t in p["topics"])
+        cov = f"{NL}- 연결 종목: {', '.join(f'{nm[t]}({t})' for t in p['tickers'] if t in nm)}" if any(t in nm for t in p["tickers"]) else ""
+        what = []  # 무슨 말을 했는지: 담당자가 원문을 읽고 옮긴 것, 연준은 누리집의 연설 목록
+        for x in SAID.get(p["name"], []):
+            n = len(src) + 1
+            src.append({"n": n, "name": "발언 원문", "what": f"{p['name']} · {str(x['at'])[:10]}", "url": x["url"]})
+            what.append(f"- 확인한 발언 ({str(x['at'])[5:10].replace('-', '.')}): {str(x['said'])[:220]} [{n}]")
+        if p["name"].startswith("연준"):
+            for x in FS[:4]:
+                n = len(src) + 1
+                src.append({"n": n, "name": "미국 연방준비제도", "what": f"{x['who']} 연설 · {x['date']}", "url": x["url"]})
+                what.append(f"- 연준 누리집에 실린 연설 ({x['date'][5:].replace('-', '.')}): {x['who']}, \"{x['title']}\" [{n}]. 제목과 일시까지 확인했고 연설문의 문장은 옮기지 않았다.")
+        if not what:  # 말한 내용을 모르면 해석하지 않는다
+            low.append(f"- {p['name']}: 보도 {p['n']}건, {mix}. 원문 보도 {' '.join(ln)}")
+            continue
         r = FED if p["name"].startswith("연준") and a["topic"] == "금리·연준" else READ[a["topic"]]
         chg = ""
         if p["name"] in old:
             was = old[p["name"]].get(a["topic"], 0)
             chg = f" 직전 수집 때 이 주제의 비중은 {was}%였다." if abs(a["share"] - was) >= 8 else " 직전 수집과 주제 비중이 비슷하다."
         tone = "부정적 낱말이 더 많았다" if p["tone"] < -0.1 else "긍정적 낱말이 더 많았다" if p["tone"] > 0.1 else "어느 한쪽으로 기울지 않았다"
-        ln = []
-        for x in p["links"][:3]:
-            n = len(src) + 1
-            src.append({"n": n, "name": x["source"], "what": f"{p['name']} · {', '.join(x['topics'])} · {x['at'][5:16].replace('T', ' ')}", "url": x["url"]})
-            ln.append(f"[{n}]")
-        cov = f" 연결 종목: {', '.join(f'{nm[t]}({t})' for t in p['tickers'] if t in nm)}." if any(t in nm for t in p["tickers"]) else ""
-        sec.append(f"""## {p['name']}: {a['topic']} 비중 {a['share']}%
-최근 이틀 보도 {p['n']}건을 제목으로 분류했다. 많은 순서로 {', '.join(f"{t['topic']} {t['share']}%" for t in p['topics'])}다 [1]. 보도 제목의 어조는 {tone}.{chg}{cov}
-- 행간 (가설, 등급 C): {r[0]}.
-- 확인할 신호: {r[1]}.
-- 원문 보도: {' '.join(ln)}""")
-    body = f"""핵심 요약: 추적 인물 {len(ppl)}명의 최근 이틀 보도 {sum(p['n'] for p in ppl)}건에서 가장 많이 나온 주제는 {', '.join(hot)}다 [1]. 이 리포트는 보도 제목을 스크립트로 분류한 것이며, 발언 원문을 읽고 해석한 것이 아니다. 행간 해석은 주제별로 미리 정한 가설이고 근거 등급은 모두 C다. 예측 수치에는 넣지 않는다.
+        hyp = f"- 행간 (가설, 등급 C): {r[0]}.{NL}- 확인할 신호: {r[1]}.{NL}" if SAID.get(p["name"]) else f"- 해석: 연설 제목만으로는 무슨 말을 했는지 알 수 없어 해석을 달지 않는다.{NL}"  # 읽은 말에만 해석을 단다
+        sec.append(f"""## {p['name']}
+{NL.join(what)}
+- 보도: 최근 이틀 {p['n']}건, {mix} [1]. 제목의 어조는 {tone}.{chg}
+{hyp}- 원문 보도: {' '.join(ln)}{cov}""")
+    known = len(sec)
+    if low:
+        sec.append("## 보도량만 센 인물 (발언 내용은 확인하지 못함)" + NL + "아래 인물은 무슨 말을 했는지 원문으로 확인하지 못했다. 그래서 건수와 주제만 적고 해석은 달지 않는다." + NL + NL.join(low))
+    body = f"""핵심 요약: 추적 인물 {len(ppl)}명 가운데 무슨 말을 했는지 원문이나 공식 목록으로 확인한 사람은 {known}명이다. 나머지 {len(ppl) - known}명은 최근 이틀 보도의 건수와 주제만 셌다 [1]. 보도 {sum(p['n'] for p in ppl)}건에서 가장 많이 나온 주제는 {josa(', '.join(hot), '이다', '다')}. 행간 해석은 담당자가 발언 원문을 읽은 사람에게만 달았고 근거 등급은 모두 C다. 예측 수치에는 넣지 않는다.
 
-{chr(10).join(sec)}
+{(NL + NL).join(sec)}
 
 ## 한계
-- X와 Threads의 원문은 직접 수집하지 못한다. 두 서비스 모두 공식 수집 통로에 계정 인증이나 비용이 필요하다. 지금은 그 게시물을 다룬 보도로 대신한다.
+- X와 Threads의 원문은 직접 수집하지 못한다. 두 서비스 모두 공식 수집 통로에 계정 인증이나 비용이 필요하다. 발언 내용은 담당자가 공개 원문을 찾아 읽은 것만 싣는다.
 - 같은 사건을 여러 매체가 다루면 건수가 부풀려진다. 건수는 관심의 크기이지 중요도가 아니다.
 
 ## 출처
 """
     day = v["at"][:10]
-    return publish(f"voices-{day}-{STYLE}", "trends", "주요 인사 발언 보도", f"주요 인사 보도의 중심은 {hot[0]}. {ppl[0]['name']} 등 {len(ppl)}명 추적", "sns_0", body, src,
-                   sorted({t for p in ppl for t in p["tickers"] if t in nm}), [], "cio", reviewer="reg_0")
+    return publish(f"voices-{day}-{STYLE}", "trends", "주요 인사 발언 보도", f"주요 인사 보도의 중심은 {hot[0]}. {len(ppl)}명 가운데 발언을 확인한 사람은 {known}명", "sns_0", body, src,
+                   sorted({t for p in ppl for t in p["tickers"] if t in nm}), [], "cio", reviewer="reg_0",
+                   facts=[["건수만으로는 그 사람이 무슨 말을 했는지 알 수 없습니다. 보도량이 많다는 것을 중요하다는 뜻으로 읽지 않게 적었습니까?", f"보도가 가장 많았던 인물은 {max(ppl, key=lambda p: p['n'])['name']}({max(p['n'] for p in ppl)}건)이지만, 건수는 같은 일을 여러 매체가 받아 쓴 횟수이기도 하다. 발언을 확인하지 못한 {len(ppl) - known}명에 대해서는 이 리포트로 어떤 판단도 하지 않는다.", "어떤 판단도 하지 않는다"]])
 
 
 def daily(stocks, desks, bt, vo, day, prev_rows):
@@ -403,7 +445,7 @@ def daily(stocks, desks, bt, vo, day, prev_rows):
     mover = f"{m0[0]['name']} {P(c0)}"
     return publish(f"daily-{day.isoformat()}-{STYLE}", "daily", "AURUM 데일리", f"{up}종목 오르고 {len(R) - up}종목 내린 하루, 가장 크게 움직인 종목은 {mover}", "cio", body,
                    [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/"}, {"n": 2, "name": "Yahoo Finance", "what": "금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}],
-                   [x[0]["ticker"] for x in R], [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["12m"]["median"], "p_up": x[1]["12m"]["p_up"]} for x in R[:5]], "vc", reviewer="ce")
+                   [x[0]["ticker"] for x in R], [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["12m"]["median"], "p_up": x[1]["12m"]["p_up"]} for x in R[:5]], "vc", reviewer="ce", facts=one_day(m0[0]["name"], m0[2]["c"]))
 
 
 BANNED = ["사야 한다", "팔아야 한다", "매수하라", "반드시 오른다", "확실하다", "무조건", "보장", "강력 추천", "급등 임박", "놓치면", "귀추가 주목", "지켜볼 필요가 있다",

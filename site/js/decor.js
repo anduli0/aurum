@@ -160,7 +160,7 @@ export function props(c, r) {
 
 // 현수막: 과마다 하나씩, 방 안 벽에 건다
 const SLOGAN = { semi_desk: '공급망 끝까지 본다', bigtech_desk: '결론 먼저, 근거는 표로', growth_desk: '반증부터 찾는다', consumer_desk: '숫자 뒤의 소비자를 본다',
-  health_desk: '임상 일정이 우리의 달력', macro_desk: '수정치까지 확인한다', oil_desk: '재고와 지정학을 함께 본다', alt_desk: '값이 아니라 돈의 방향을 본다', sns_desk: '말한 것보다 뺀 것을 본다',
+  health_desk: '임상 일정이 우리의 달력', macro_desk: '수정치까지 확인한다', oil_desk: '재고와 지정학을 함께 본다', alt_desk: '값이 아니라 돈의 방향을 본다', industry_desk: '숫자보다 먼저 움직이는 것을 본다', sector_desk: '종목의 몫과 섹터의 몫을 가른다', sns_desk: '말한 것보다 뺀 것을 본다',
   reg_desk: '원문부터 확인한다', compliance: '출처 없는 문장은 나가지 않는다', labs: '가정을 의심한다', labs_b: '다른 관점이 판단을 지킨다',
   hr_desk: '함께라서 AURUM', client_desk: '고객의 말을 끝까지 듣는다', quant_room: '표본이 먼저다', situation_room: '세계는 늘 열려 있다',
   canteen: '오늘도 든든하게', brief_desk: '분야 밖도 따라잡는다', ta_desk: '거래량이 먼저 말한다', scout_desk: '다음 후보는 근거로 고른다' };

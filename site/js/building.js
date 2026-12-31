@@ -266,10 +266,10 @@ function renderDir(el, floors, sum) {
   const order = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   el.innerHTML = `<h3>층 안내</h3>` + order.map(id => {
-    const f = sum.get(id), fl = by[id];
-    return `<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id.replace(/^A(\d)$/, '별관 A$1')}</span><span>${esc(fl.name)}</span>
+    const f = sum.get(id), fl = by[id], head = id === '12F' ? '<div class="dir-h">본부</div>' : id === 'A4' ? '<div class="dir-h">별관 · 연구소</div>' : '';
+    return `${head}<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id}</span><span>${esc(fl.name)}</span>
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;
-  }).join('') + `<div class="dir-row" data-world="1" role="link" tabindex="0"><span class="fl">해외</span><span>해외 지사 13곳 (지구본)</span><span class="cnt">${floors.floors.filter(f => f.branch).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0)}명</span></div>`;
+  }).join('') + `<div class="dir-h">해외</div><div class="dir-row" data-world="1" role="link" tabindex="0"><span class="fl">해외</span><span>해외 지사 13곳 (지구본)</span><span class="cnt">${floors.floors.filter(f => f.branch).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0)}명</span></div>`;
   el.querySelectorAll('.dir-row').forEach(r => {
     if (r.dataset.world) { r.onclick = () => location.hash = '#/world'; return; }
     const go = () => location.hash = `#/floor/${r.dataset.floor}`;

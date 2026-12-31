@@ -102,6 +102,23 @@ def bls(s):
             "https://www.bls.gov/cpi/")
 
 
+def fedspeech(days=14):
+    """연준 누리집에 실린 최근 연설. [{date, who, title, url}] 누가 어떤 제목으로 말했는지까지만 안다."""
+    def make():
+        import xml.etree.ElementTree as ET
+        import email.utils
+        out = []
+        for x in ET.fromstring(get("https://www.federalreserve.gov/feeds/speeches.xml").lstrip("\ufeff")).iter("item"):
+            who, _, title = (x.findtext("title") or "").partition(", ")
+            out.append({"date": email.utils.parsedate_to_datetime(x.findtext("pubDate").strip()).date().isoformat(), "who": who, "title": title.strip(), "url": (x.findtext("link") or "").strip()})
+        return sorted(out, key=lambda x: x["date"], reverse=True)
+    try:
+        since = (now_kst().date() - dt.timedelta(days=days)).isoformat()
+        return [x for x in _daily("fedspeech", make) if x["date"] >= since and x["url"].startswith("https://www.federalreserve.gov/")]
+    except Exception:
+        return []
+
+
 def fedpress(s):
     def make():
         import xml.etree.ElementTree as ET

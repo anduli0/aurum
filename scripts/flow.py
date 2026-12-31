@@ -73,12 +73,46 @@ def _gap(f):
     return [{"kind": "근거", "target": "", "text": "재무제표와 실적을 확인하지 않은 채 결론을 냈다. 매출, 이익, 현금흐름을 확인해 본문에 넣고, 확인하지 못한 것은 못 했다고 적을 것.", "answer": e[0]}] +         ([{"kind": "표현", "target": m.group(0), "text": "재무 자료를 확인했으니 '반영하지 못한다'는 문장은 사실이 아니다. 뺄 것."}] if m else [])
 
 
-def _draft(f, banned):
-    """작성자는 같은 상사가 예전에 물은 것을 떠올려 미리 넣는다."""
+def _team(f):
+    """종목 노트는 수석 혼자 쓰지 않는다. 재무 담당과 사업 담당이 맡은 쪽에서 한 가지씩 찾아 자기 읽기를 붙여 넘긴다. [(직함, 문단)]"""
     import coach
+    import evidence
+    if f["kind"] != "notes" or not f.get("ask") or not f["tickers"]:
+        return []
+    s = next((x for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] == f["tickers"][0]), None)
+    P, out, used = coach.people(), [], set()
+    for m, want in ((s["team"][1], "cash"), (s["team"][2], "growth")) if s else ():
+        x = m in P and evidence.pick([y for y in f["ask"] if y["key"] not in used and y["lens"] == want], P[m], want=want)
+        if x:
+            used.add(x["key"])
+            out.append((P[m]["title"], f"{x['fact']} {x['up'] if evidence.lean(P[m]) else x['down']} {x['flip']}"))
+    return out
+
+
+def _qa_in(body, para):
+    """물음과 답을 본문의 '결재 과정에서 나온 질문과 답' 아래에 넣는다."""
+    head = "## 결재 과정에서 나온 질문과 답"
+    i = body.find(head)
+    if i >= 0:
+        j = body.find(NL + "## ", i + 5)
+        j = len(body) if j < 0 else j
+        return body[:j].rstrip() + NL + NL + para + NL + body[j:]
+    cut = re.search(r"\n## (주석|출처|면책)", body)
+    k = cut.start() if cut else len(body)
+    return body[:k].rstrip() + NL + NL + head + NL + para + NL + body[k:]
+
+
+def _draft(f, banned):
+    """작성자는 팀원이 넘긴 것을 넣고, 같은 상사가 예전에 물은 것을 떠올려 미리 넣는다."""
+    import coach
+    team = [(t, x) for t, x in _team(f) if x[:30] not in f["body"]]
+    if team:
+        cut = re.search(r"\n## (주석|출처|면책)", f["body"])
+        sec = NL + NL + "## 팀에서 나눠 본 것" + NL + (NL + NL).join(f"{t}: {x}" for t, x in team) + NL
+        f["body"] = f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec
     add = [a for q, a, has in f["facts"] if has not in f["body"] and coach.learned(f["reviewer"], f["author"], q, f["id"])]
     if not add:
-        return {"result": "기안", "note": "자료를 정리한 자료를 초안으로 올렸다", "talk": []}
+        return {"result": "기안", "body": f["body"], "note": f"{'와 '.join(t for t, _ in team)}에게서 받은 {len(team)}건을 넣어 초안을 올렸다" if team else "자료를 정리해 초안으로 올렸다", "talk": []}
     cut = re.search(r"\n## (주석|출처|면책)", f["body"])
     sec = NL + NL + "## 미리 확인한 것" + NL + (NL + NL).join(add) + NL
     return {"result": "기안", "body": f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec, "talk": [], "note": f"전에 같은 상사에게 지적받은 {len(add)}가지를 미리 넣어 초안을 올렸다"}
@@ -144,7 +178,7 @@ def _sign(f, banned):
     x = _question(f, boss)
     talk = [["author", coach.STYLES[coach.style(boss)][4] + " " + f["title"].split(", ", 1)[-1] + "."]]
     talk += [["approver", x["q"]], ["author", x["a"]]] if x else [["approver", f"검토에서 {n}건을 고쳤군요. 남은 걱정은 없습니까?" if n else "고친 곳이 없네요. 검토자는 뭐라던가요?"], ["author", "확인하지 못한 것은 본문에 못 했다고 적었습니다." if n else "막히는 곳이 없다고 했습니다."]]
-    return {"result": "결재", "note": f"고친 곳 {n}건과 답변을 확인하고 결재했다" if n else "고친 곳 없이 결재했다", "talk": talk + [["approver", coach.line(boss, 6, f["id"])]], **({"qa": x} if x else {})}
+    return {"result": "결재", "note": (f"고친 곳 {n}건을 확인하고" if n else "고친 곳 없이 올라온 것을 읽고") + (", 물음에 한 답을 본문에 적게 한 뒤 결재했다" if x else " 결재했다"), "talk": talk + [["approver", coach.line(boss, 6, f["id"])]], **({"qa": x} if x else {})}
 
 
 AUTO = {"기안": _draft, "검토": _review, "수정": _revise, "협조": _comply, "결재": _sign}
@@ -199,8 +233,13 @@ def act(f, decision=None, now=None):
     d = (_clean(f, stage, decision, lint) if decision else None) or AUTO[stage](f, lint)
     at = now.isoformat(timespec="minutes")
     s = {"who": f[WHO[stage]], "step": stage, "at": at, **{k: v for k, v in d.items() if k not in ("title", "body", "qa")}}
-    if d.get("qa"):
-        f.setdefault("qa", []).append(d["qa"])
+    if d.get("qa"):  # 물음에 한 답은 말로 끝나지 않는다. 그 자리에서 본문에 적고, 고친 곳으로 남긴다
+        import coach
+        q, T = d["qa"], lambda i: coach.people()[i]["title"]
+        f.setdefault("qa", []).append(q)
+        f["body"] = _qa_in(f["body"], f"{T(q['by'])}: {q['q']}{NL}{NL}{T(f['author'])}: {q['a']}")
+        s["changes"] = s.get("changes", []) + [{"before": "", "after": q["a"], "why": f"{T(q['by'])}의 물음에 한 답을 본문에 적는다."}]
+        f["versions"].append({"v": len(f["versions"]) + 1, "by": f["author"], "at": at, "body": f["body"]})
     if stage == "기안":
         f["title"], f["body"], f["drafted_at"] = d.get("title", f["title"]), d.get("body", f["body"]), at
         f["versions"].append({"v": 1, "by": f["author"], "at": at, "body": f["body"]})
@@ -223,7 +262,7 @@ def act(f, decision=None, now=None):
         f["body"] = re.sub(r"\n{3,}", NL + NL, body)
         f["versions"].append({"v": len(f["versions"]) + 1, "by": f["author"], "at": at, "body": f["body"]})
     elif stage == "검토":
-        s["note"] = s.get("note") or (f"의견 {len(d['opinions'])}건을 달아 돌려보냈다" if d["opinions"] else "의견 없이 넘겼다")
+        s["note"] = s.get("note") or ("의견 없이 넘겼다" if not d["opinions"] else f"의견 {len(d['opinions'])}건을 달아 돌려보냈다" if s["result"] == "수정 요청" else "물음에 답을 듣고, 그 답을 본문에 적게 한 뒤 넘겼다")
     f["steps"].append(s)
     p = FLOW / f"{f['id']}.json"
     if s["result"] == "반려":
@@ -236,12 +275,10 @@ def act(f, decision=None, now=None):
         for k, x in enumerate(("수정", "협조", "결재")):
             f["plan"][x] = (now + dt.timedelta(minutes=5 * (k + 1))).isoformat(timespec="minutes")
     if f["stage"] == "발행":
-        if f.get("qa"):  # 검토와 결재에서 나온 질문과 답. 독자가 물을 만한 것이라 본문에 싣는다
-            import coach
-            T = lambda i: coach.people()[i]["title"]
-            sec = NL + NL + "## 결재 과정에서 나온 질문과 답" + NL + (NL + NL).join(f"{T(q['by'])}: {q['q']}{NL}{NL}{T(f['author'])}: {q['a']}" for q in f["qa"]) + NL
-            cut = re.search(r"\n## (주석|출처|면책)", f["body"])
-            f["body"] = f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec
+        import coach
+        for q in f.get("qa", []):  # 예전 방식으로 진행되던 문서: 아직 본문에 없는 물음과 답을 싣는다
+            if q["q"] not in f["body"]:
+                f["body"] = _qa_in(f["body"], f"{coach.people()[q['by']]['title']}: {q['q']}{NL}{NL}{coach.people()[f['author']]['title']}: {q['a']}")
         write_json(ROOT / f["kind"] / f"{f['id']}.json", {
             **{k: f[k] for k in ("id", "kind", "kind_name", "title", "date", "drafted_at", "author", "tickers", "sources", "related", "body")},
             "published_at": at, "disclaimer": DISCLAIMER, "approval": f["steps"], "coach": f.get("coach"), "draft": f["versions"][0]["body"] if len(f["versions"]) > 1 else None, **f["extra"]})

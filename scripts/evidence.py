@@ -148,11 +148,24 @@ def build(s):
             row("오너 활동", "일부 확인", (f"한 해 자사주 매입 {won(m['buyback'], c)}. " if "buyback" in m else "") + rep("오너 활동") + " 내부자 거래 신고 원문은 보지 못했다.", "오너 활동"),
             row("신기술·산업", "확인" if "rd" in m else "일부 확인", (f"연구개발비 {won(m['rd'], c)}, 매출의 {m['rd_r']:.1f}%. " if "rd" in m else "연구개발비를 따로 밝히지 않는다. ") + rep("신기술·산업"), "신기술·산업"),
             row("가이던스와 실적", "일부 확인", q + " " + rep("실적·가이던스") + " 회사가 낸 전망 원문은 보지 못했다.", "실적·가이던스"),
-            next((row("공시·트렌드", "확인", x["fact"]) | {"links": [link(x)]} for x in sources.load(t) if x["id"] == "sec"), row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다."))] + more(t)
+            next((row("공시·트렌드", "확인", x["fact"]) | {"links": [link(x)]} for x in sources.load(t) if x["id"] == "sec"), row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다."))] + beyond(s) + more(t)
 
 
 def link(x):
     return {"at": "", "source": f"{x['name']} · {x['publisher']}", "url": x["url"]}
+
+
+def beyond(s):
+    """재무제표 밖의 것: 산업 보도의 흐름과 섹터의 위치 (industry.py). [{item, state, note, links}]"""
+    import industry
+    from common import COMPANY
+    out, tr = [], industry.trend(s["desk"])
+    if tr:
+        out.append({"item": "산업 동향", "state": "확인", "note": tr["fact"], "links": []})
+    pl = industry.place(s, read_json(COMPANY / "universe.json")["stocks"])
+    if pl:
+        out.append({"item": "섹터 위치", "state": "확인", "note": pl["fact"], "links": []})
+    return out
 
 
 def more(t):
@@ -181,6 +194,11 @@ def insights(s):
     """이 종목에서 물어볼 만한 것들. q: 질문, fact: 계산된 사실, up/down: 같은 사실의 두 가지 읽기, flip: 생각을 바꿀 조건, lens: 누가 잘 묻고 답하는지"""
     m, px, nm = metrics(s["ticker"]) or {}, market.load(s["ticker"]), s["name"]
     out = []
+    import industry
+    from common import COMPANY
+    for x in (industry.trend(s["desk"]), industry.place(s, read_json(COMPANY / "universe.json")["stocks"])):  # 숫자 밖의 것부터: 산업의 분위기와 섹터의 자리
+        if x:
+            out.append({k: x[k] for k in ("key", "lens", "q", "fact", "up", "down", "flip")})
     add = lambda key, lens, q, fact, up, down, flip: out.append({"key": key, "lens": lens, "q": q, "fact": fact, "up": up, "down": down, "flip": flip})
     c = px["c"] if px else []
     r = (c[-1] / c[-64] - 1) * 100 if len(c) > 64 else None

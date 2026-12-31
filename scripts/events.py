@@ -189,7 +189,7 @@ def demo_day(day, D=None):
         add(at(day, "23:12"), "forecast_publish", next(x["id"] for x in roster.values() if x["dept"] == "Quant" and wd in x.get("nights", [])),
         "quant_room", "미국 20종목 장전 확정 게시.")
     # 야간조는 그날 낮과 다음 날 낮에 쉰다. 낮 이벤트에서 뺀다
-    off = lambda i, t: t[11:13] < "20" and {wd, wd - 1} & set(roster.get(i, {}).get("nights", []))
+    off = lambda i, t: roster.get(i, {}).get("away") or (t[11:13] < "20" and {wd, wd - 1} & set(roster.get(i, {}).get("nights", [])))  # 해외에 나가 있는 사람은 본사 일정에서 뺀다
     out = []
     for e in E:
         if off(e["actor"], e["t"]) or off(e["target"], e["t"]):

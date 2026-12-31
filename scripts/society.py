@@ -1259,6 +1259,36 @@ def teamwork(D):
             D.say(9 * 60 + 56, "보고", f"[업무 분담] {st['name']} 팀: " + " / ".join(f"{S[m]['title'].replace(st['name'] + ' ', '')}: {l[:46]}" for m, l in got), [sr] + [m for m, _ in got], ref=f"#/stock/{st['ticker']}")
 
 
+def industry_work(D):
+    """산업 동향 분석팀과 섹터 분석팀의 하루: 맡은 섹터를 실제 보도와 시세로 점검하고, 해당 데스크 과장에게 쪽지로 넘기고, 팀장이 CIO에게 보고한다."""
+    import industry
+    S = D.S
+    if D.wd >= 5:
+        return
+    for room, tag in (("industry_desk", "산업 동향"), ("sector_desk", "섹터 분석")):
+        team = [i for i in S if S[i]["room"] == room]
+        if not team:
+            continue
+        lead = next((i for i in team if S[i]["rank"] == "팀장"), team[0])
+        for k, i in enumerate(x for x in team if x != lead):
+            j = council.judge(D, i, set())
+            m = S[i]["hours"][0] + 25 + k * 5
+            if not j or not D.free(i, m, m + 30):
+                continue
+            D.add(m, "work_start", i, None, j["why"], dur=30, tag=tag)
+            desk = next((d for d, n in (("bigtech", "빅테크"), ("semi", "반도체"), ("growth", "신성장"), ("consumer", "소비재"), ("health", "헬스케어")) if n in S[i]["title"]), None)
+            if desk and f"head_{desk}" in S:  # 그 섹터를 보는 과장에게 넘긴다. 수석들이 참조로 받는다
+                D.memo(m + 35, i, f"head_{desk}", f"{tag}: {industry.QUERY[desk][1]}", f"{j['why']} {j['pos'] if isinstance(j['pos'], str) else j['pos'][0]}", cc=[s["senior"] for s in D.soc.stocks if s["desk"] == desk][:3], att=[("섹터와 산업 동향 표", "#/stocks")])
+        j = council.judge(D, lead, set())
+        m = 11 * 60 + 5 + (20 if room == "sector_desk" else 0)
+        if j and "cio" in S and D.free(lead, m, m + 6) and D.free("cio", m, m + 6):
+            ok = D.ok(lead, "cio", f"{tag} 보고")
+            D.add(m, "report", lead, "cio", f"{tag} 보고", dur=6, dlg=habits.receive(S["cio"], [["A", j["why"]], ["A", j["pos"] if isinstance(j["pos"], str) else j["pos"][0]], ["B", "종목팀에는 넘겼습니까?"], ["A", "해당 과장과 수석들에게 쪽지로 넘겼습니다. " + j["flip"]], ["B", "좋습니다. 데일리에 넣읍시다." if ok else "한 줄이 모자랍니다. 근거를 더 붙여 다시 오세요."]]))
+    R = industry.sector(D.soc.stocks)
+    if len(R) >= 2 and any(S[i]["room"] == "sector_desk" for i in S):
+        D.notices.append({"t": at(D.day, 11 * 60 + 40), "cat": "섹터", "title": f"[섹터] 20일 기준 가장 앞선 섹터는 {R[0]['name']}, 가장 뒤진 섹터는 {R[-1]['name']}", "body": " / ".join(f"{x['rank']}. {x['name']} {x['ex20']:+.1f}%p" for x in R) + " (S&P 500 대비 초과 수익)"})
+
+
 def altdesk(D):
     """금·가상자산 분석팀의 하루: 맡은 자산을 실제 시세로 점검하고 팀장이 거시과장에게 보고한다."""
     S = D.S
@@ -1575,6 +1605,24 @@ def hr_review(D):
         m = S[i]["rel"]["mentor"]
         D.soc.bump(st, i, m, aff=3, why="HR 사수 면담 배정", day=D.day)
         acts.append(("사수 면담", f"{josa(S[i]['title'], '은', '는')} 반려가 잦아 {S[m]['title']}와 주 1회 면담을 잡았다.", [i, m]))
+    # 해외 순환 근무: 고생한 사람을 지사로 보내 쉬어 가며 일하게 하고, 그 자리는 지사 직원이 와서 본사를 겪는다. 누구를 어디로 보낼지는 CPO가 정한다
+    rot = st.setdefault("rotations", [])
+    nxt = D.day + dt.timedelta(days=3)  # 다음 월요일부터 2주
+    busy = {t["who"] for t in rot if t["to"] >= D.day.isoformat()} | {t["with"] for t in rot if t["to"] >= D.day.isoformat()}
+    if not any(t["to"] >= nxt.isoformat() for t in rot):
+        pool = sorted((i for i in A if not S[i].get("branch") and i not in busy and S[i]["rank"] in ("애널리스트", "리서치 어시스턴트", "매니저", "연구원", "선임연구원") and not S[i].get("nights")
+                       and A[i]["rep"] >= 55 and S[i]["joined"] < "2026-12"), key=lambda i: -(A[i]["stress"] * 60 + A[i]["ok"] * 1.5 + A[i]["rep"] * .2))
+        hosts = [j for j in S if S[j].get("branch") and S[j]["rank"] == "현지 애널리스트" and j not in busy]
+        if pool and hosts:
+            i = pool[0]
+            j = hosts[sum(map(ord, i + D.day.isoformat())) % len(hosts)]
+            city = S[j]["title"].split(" ")[0]
+            rot.append({"who": i, "with": j, "branch": S[j]["branch"], "city": city, "from": nxt.isoformat(), "to": (nxt + dt.timedelta(days=11)).isoformat(), "decided": D.day.isoformat()})
+            A[i]["stress"] = round(max(0, A[i]["stress"] - .2), 3)
+            A[i]["mood"] = min(1, A[i]["mood"] + .12)
+            D.memo(14 * 60 + 34, "hr_0", i, f"{city} 지사 순환 근무", f"그동안 애쓴 것을 압니다. {nxt.month}월 {nxt.day}일부터 2주 동안 {city} 지사에서 일해 주세요. 그쪽 {S[j]['title']}가 그 기간 본사로 옵니다. 쉬어 가며 일하고, 현지에서 본 것을 돌아와 나눠 주세요.", cc=[S[i]["rel"]["mentor"]] if S[i]["rel"]["mentor"] else [])
+            D.memo(14 * 60 + 41, i, "hr_0", f"Re: {city} 지사 순환 근무", habit(S[i], "감사합니다. 인수인계는 이번 주 안에 마치겠습니다."))
+            acts.append(("해외 순환 근무", f"{josa(S[i]['title'], '을', '를')} {nxt.month}월 {nxt.day}일부터 2주 동안 {city} 지사로 보내고, {S[j]['title']}가 그 기간 본사에서 일한다.", [i, j]))
     if not acts:
         return
     big = any(k == "자리 재배치" for k, *_ in acts)
@@ -1681,6 +1729,7 @@ def simulate(day, roster, stocks, cut=None):
         inquiries(D)
         facility(D)
         altdesk(D)
+        industry_work(D)
         teamwork(D)
         material(D)
         requests(D)

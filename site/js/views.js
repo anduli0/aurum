@@ -112,7 +112,7 @@ export async function viewStock(main, tk) {
     body.innerHTML = `<div class="grid2"><div class="panel"><h2 class="sec"><span class="rn">VII</span>종목 자료철 일곱 항목</h2>
       <table class="t">${f.dossier.map(d => `<tr><td>${esc(d.item)}</td><td><span class="tag ${d.state === '확인' ? 'green' : d.state === '일부 확인' ? 'gold' : 'red'}">${esc(d.state)}</span></td><td class="small">${esc(d.note)}${(d.links || []).length ? `<div class="faint">${d.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(l.source || '보도')}</a>`).join(' · ')}</div>` : ''}</td></tr>`).join('')}</table>
       <p class="small muted" style="margin-top:10px">'일부 확인'은 수치나 보도 분류까지만 보고 원문은 보지 못했다는 뜻입니다.</p></div>
-      <div class="panel"><h2 class="sec"><span class="rn">#</span>출처</h2><ol class="sources">${[...f.sources, { n: 2, name: 'Yahoo Finance 재무제표', url: `https://finance.yahoo.com/quote/${f.ticker}/financials` }, { n: 3, name: 'Google 뉴스 검색 (보도 분류)', url: 'https://news.google.com/' }].map(s => `<li id="src-${s.n}">[${s.n}] ${esc(s.name)} · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol>
+      <div class="panel"><h2 class="sec"><span class="rn">#</span>출처</h2><ol class="sources">${[...f.sources, { n: 2, name: 'Yahoo Finance 재무제표', url: `https://finance.yahoo.com/quote/${f.ticker}/financials` }, { n: 3, name: 'Google 뉴스 검색 (보도 분류)', url: 'https://news.google.com/' }].map(s => `<li id="src-${s.n}">[${s.n}] ${esc(s.name)} · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">링크</a></li>`).join('')}</ol>
       </div></div>`;
   };
   const drawScore = () => {
@@ -252,7 +252,7 @@ export async function viewReport(main, id) {
         return fin ? `<div class="signoff" id="stamps" role="button" tabindex="0" aria-label="보고 과정을 녹화로 다시 보기"><div class="so-who"><span>${no ? '반려' : '최종 책임'}</span><b>${esc(fs?.title || '')}</b><em>${esc(fs?.name || '')}</em></div><div class="so-seal ${no ? 'no' : ''}">${no ? '반려' : esc(roleOf(fin.step, r.kind))}</div></div>
         <p class="route">보고 경로 · ${ap.map(a => `${esc(roleOf(a.step, r.kind))} ${esc(S.get(a.who)?.title || '')}`).join(' → ')}</p>` : ''; })()}</article>
     <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월 후', '3m': '3개월 후', '12m': '12개월 후' })[x.hz] : ''}</span><span class="num">${x.p_up ? prob(x.p_up) : '→'}</span></a>`).join('')}</div>
-    <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol></div></aside></div>`;
+    <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)} <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">링크</a></li>`).join('')}</ol></div></aside></div>`;
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   const rec = main.querySelector('#rec'); if (rec) rec.onclick = () => import('./report.js').then(m => m.playReport(r, S));
   { const sg = main.querySelector('#stamps'); if (sg) sg.onclick = () => import('./report.js').then(m => m.playReport(r, S)); } // 도장을 누르면 보고 과정을 녹화로 다시 본다 (결재 기록은 그 아래에 함께 나온다)
@@ -332,6 +332,7 @@ export async function viewOrg(main) {
             ${group('여론 분석팀', by(s => s.dept === '여론 분석'), 'sns_desk')}
             ${group('감독·규제·정치·법률·뉴스 데스크', by(s => s.dept === '규제·뉴스'), 'reg_desk')}
             ${group('신종목발굴', by(s => s.dept === '신종목발굴'), 'scout_desk')}
+            ${by(s => s.dept === '산업 동향 분석').length ? group('산업 동향 분석팀', by(s => s.dept === '산업 동향 분석'), 'industry_desk') : ''}${by(s => s.dept === '섹터 분석').length ? group('섹터 분석팀', by(s => s.dept === '섹터 분석'), 'sector_desk') : ''}
           </ul></li>
           <li>${node(S.get('ce'))}<ul><li>${node(S.get('head_macro'))}<ul>${group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk')}${group('유가 분석팀', by(s => s.dept === '유가 분석'), 'oil_desk')}${by(s => s.dept === '금·가상자산 분석').length ? group('금·가상자산 분석팀', by(s => s.dept === '금·가상자산 분석'), 'alt_desk') : ''}</ul></li></ul></li>
           <li>${node(S.get('qh'))}<ul>${group('Quant', by(s => s.dept === 'Quant'), 'quant_room')}${group('기술적분석', by(s => s.dept === '기술적분석'), 'ta_desk')}</ul></li>

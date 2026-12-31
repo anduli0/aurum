@@ -9,7 +9,7 @@ new=$(git show FETCH_HEAD:site/api/summary.json | at); old=$(at < site/api/summa
 [[ "$new" > "$old" ]] || exit 0
 rm -rf data site/api
 git checkout -q FETCH_HEAD -- data site/api
-for p in data/agents data/reports/_flow/decide data/inquiries/decide data/sources/decide; do  # 직원 에이전트가 main 에 올리는 결정
+for p in data/agents data/reports/_flow/decide data/inquiries/decide data/sources/decide data/voices/decide; do  # 직원 에이전트가 main 에 올리는 결정
   if git cat-file -e "HEAD:$p" 2>/dev/null; then rm -rf "$p"; git checkout -q HEAD -- "$p"; fi
 done
 git reset -q

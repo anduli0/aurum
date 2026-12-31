@@ -144,7 +144,7 @@ def insight(D, i, t, key=None):
     if not x:
         return None
     up = evidence.lean(D.S[i])
-    name = {"price": "실적과 주가의 차이", "cash": "이익의 질", "margin": "이익률", "invest": "투자", "debt": "빚과 현금", "tail": "최악의 경우"}[x["key"]]
+    name = {"ind": "산업 동향", "sec": "섹터 위치", "price": "실적과 주가의 차이", "cash": "이익의 질", "margin": "이익률", "invest": "투자", "debt": "빚과 현금", "tail": "최악의 경우"}[x["key"]]
     return {"key": t + ":" + x["key"], "mat": True, "ticker": t, "stance": 0 if x["key"] == "tail" else 1 if up else -1, "subj": f"{s['name']}의 {name}", "pos": x["up"] if up else x["down"], "why": f"{s['name']}, {x['fact']}", "flip": x["flip"],
             "dec": f"{s['name']} {name}에 관한 판단 기록", "do": f"{s['name']} {name} 다시 계산"}
 
@@ -175,6 +175,16 @@ def judge(D, i, used, focus=None, want=None):
         cand = [insight(D, i, t) for t in ts[:3]] + [stock(D, t, k) for t in ts] + [stock(D, t) for t in ts]
     elif i.startswith("macro_"):
         cand = [macro(MACRO.get(s["title"].split(" 담당")[0].split(" 리서치")[0], "SPX")), *(macro(k) for k in ("GOLD", "KRW", "SOX", "VIX"))]
+    elif i.startswith(("industry_desk", "sector_desk")):  # 산업 동향·섹터 분석팀: 맡은 섹터의 실제 흐름
+        import industry
+        desks = ["bigtech", "semi", "growth", "consumer", "health"]
+        k0 = next((k for k, n in enumerate(("빅테크", "반도체", "신성장", "소비재", "헬스케어")) if n in s["title"]), sum(map(ord, i + D.day.isoformat())) % 5)
+        order = desks[k0:] + desks[:k0]
+        if i.startswith("industry_desk"):
+            cand = [x and {"key": "ind" + d, "mat": abs(x["net"]) > 8, "subj": f"{industry.QUERY[d][1]} 산업 동향", "pos": x["up"], "why": x["fact"], "flip": x["flip"]} for d in order for x in [industry.trend(d)]]
+        else:
+            cand = [x and {"key": "sec" + st_["desk"], "mat": True, "subj": f"{st_['desk_name'] if 'desk_name' in st_ else st_['desk']} 섹터 위치", "pos": x["up"], "why": x["fact"], "flip": x["flip"]}
+                    for d in order for st_ in [next((y for y in D.soc.stocks if y["desk"] == d), None)] if st_ for x in [industry.place(st_, D.soc.stocks)]]
     elif i.startswith("alt_desk"):  # 금·가상자산 분석팀: 맡은 자산부터
         first = "GOLD" if "금" in s["title"] and "가상" not in s["title"] else "BTC" if "비트코인" in s["title"] else "ETH" if "알트" in s["title"] else "SOL" if "온체인" in s["title"] else ("GOLD", "BTC")[sum(map(ord, D.day.isoformat())) % 2]
         cand = [macro(k) for k in dict.fromkeys([first, "BTC", "GOLD", "ETH", "SILVER", "SOL"])]

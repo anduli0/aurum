@@ -54,18 +54,50 @@ export async function sendInvite(ny = true) {
       <label>받는 분 메일 주소 <small>(메일로 보낼 때만)</small><input name="mail" type="email" maxlength="120" placeholder="name@example.com" autocomplete="off" inputmode="email"></label>
       <label>보내는 글<textarea name="msg" rows="8" maxlength="600"></textarea></label>
       <label class="chk"><input type="checkbox" name="ny" ${ny ? 'checked' : ''}> 서한 첫머리에 새해 인사를 넣는다</label>
-      <div class="send-act"><button class="btn on" type="button" id="smail">메일로 보내기</button><button class="btn">공유 창으로 보내기</button><button class="btn" type="button" id="scopy">글과 주소 복사</button></div><p class="small muted" id="smsg">메일로 보내기를 누르면 이 기기의 메일 앱(Gmail)에 받는 분, 제목, 글이 채워진 새 편지가 열립니다. 확인하고 보내기만 누르시면 됩니다. 주소는 이 사이트에 저장되지 않습니다.</p></form></div>`, sh => {
+      <div class="send-act"><button class="btn on" type="button" id="scard">편지지로 보내기</button><button class="btn" type="button" id="smail">메일로 보내기</button><button class="btn">공유 창으로 보내기</button><button class="btn" type="button" id="scopy">글과 주소 복사</button></div><p class="small muted" id="smsg">편지지로 보내기를 누르면 이 글과 서한이 편지지 한 장의 그림이 되어 메일이나 메신저에 붙습니다. 메일로 보내기를 누르면 이 기기의 메일 앱(Gmail)에 받는 분, 제목, 글이 채워진 새 편지가 열립니다. 확인하고 보내기만 누르시면 됩니다. 주소는 이 사이트에 저장되지 않습니다.</p></form></div>`, sh => {
     const f = sh.querySelector('#sf'), link = () => location.origin + location.pathname + '#/invite' + (f.ny.checked ? '?ny=1' : '');
     const fill = () => { f.msg.value = [`${f.to.value.trim() || '○○'} 님께,`, f.ny.checked ? `새해 복 많이 받으십시오. ${y}년에도 건강과 평안이 함께하시기를 바랍니다.` : '', '제가 만든 AI 리서치 회사 AURUM에 초대합니다. 고른 종목의 주가를 예측하고, 맞힌 것과 틀린 것을 모두 적어 두는 곳입니다. 서한을 함께 보냅니다. 천천히 둘러봐 주십시오.', 'Minkyu An 드림'].filter(Boolean).join(String.fromCharCode(10, 10)); };
     let touched = false; f.msg.oninput = () => { touched = true; }; f.to.oninput = f.ny.onchange = () => { if (!touched) fill(); }; fill();
     const text = () => f.msg.value + String.fromCharCode(10, 10) + link(), say = t => { sh.querySelector('#smsg').textContent = t; };
     const copy = async () => { try { await navigator.clipboard.writeText(text()); say('글과 주소를 복사했습니다. 메신저나 메일에 붙여 넣어 보내시면 됩니다.'); } catch { say('복사하지 못했습니다. 아래 글을 길게 눌러 복사해 주십시오.'); f.msg.value = text(); f.msg.select(); } };
     sh.querySelector('#scopy').onclick = copy;
+    sh.querySelector('#scard').onclick = async () => { say('편지지를 만드는 중입니다.'); const L = await api('letter.json'), file = new File([await sheet(f.to.value.trim(), f.msg.value, L)], 'AURUM-초대서한.png', { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file], title: 'AURUM 초대 서한', text: link() }); say('편지지를 공유 창으로 넘겼습니다.'); } catch (er) { if (er.name !== 'AbortError') say('보내지 못했습니다. 다시 눌러 주십시오.'); else say(''); } }
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); say('편지지 그림을 저장했습니다. 메일이나 메신저에 붙여 보내 주십시오.'); } };
     // 메일 앱에 새 편지를 채워서 연다 (보내는 것은 쓰는 사람의 메일 계정이다. 이 사이트는 주소를 받아 두지 않는다)
     sh.querySelector('#smail').onclick = () => { if (!f.mail.value.trim() || !f.mail.checkValidity()) { say('받는 분의 메일 주소를 적어 주십시오.'); f.mail.focus(); return; }
       location.href = 'mailto:' + encodeURIComponent(f.mail.value.trim()) + '?subject=' + encodeURIComponent('AURUM 초대 서한') + '&body=' + encodeURIComponent(text()); say('메일 앱을 열었습니다. 내용을 확인하고 보내 주십시오.'); };
     f.onsubmit = async e => { e.preventDefault(); if (navigator.share) { try { await navigator.share({ title: 'AURUM 초대 서한', text: f.msg.value, url: link() }); say('공유 창으로 넘겼습니다.'); } catch (er) { if (er.name !== 'AbortError') copy(); } } else copy(); };
   });
+}
+
+// 편지지 그림: 받는 분 이름과 보내는 글, 서한 본문, 서명을 편지지 한 장에 그려 PNG 로 만든다. 메일이나 메신저에 그림으로 붙어 간다
+async function sheet(to, msg, L) {
+  await document.fonts?.ready;
+  const W = 1080, P = 110, c = document.createElement('canvas'), x = c.getContext('2d'), serif = '"Noto Serif KR", "Nanum Myeongjo", Georgia, serif';
+  const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = L.signature; });
+  const wrap = (t, font) => { x.font = font; const out = []; for (const para of t.split(String.fromCharCode(10))) { let l = ''; for (const ch of para) { if (x.measureText(l + ch).width > W - P * 2) { out.push(l); l = ch.trim() ? ch : ''; } else l += ch; } out.push(l); } return out; };
+  const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })), body = '400 31px ' + serif;
+  const blocks = [...msg.split(/\n{2,}/).filter(s => s.trim() && !/드림$/.test(s.trim())), ...L.paragraphs].map(p => wrap(p.trim(), body));
+  const H = 430 + blocks.reduce((n, b) => n + b.length * 52 + 26, 0) + 330;
+  c.width = W; c.height = H;
+  x.fillStyle = '#f7f2e7'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(156,122,52,.75)'; x.lineWidth = 2; x.strokeRect(34, 34, W - 68, H - 68); x.lineWidth = 1; x.strokeRect(46, 46, W - 92, H - 92);
+  // 머리: 로고와 회사 이름
+  x.save(); x.translate(W / 2, 150); x.strokeStyle = '#9c7a34'; x.lineWidth = 2; x.beginPath(); x.arc(0, 0, 50, 0, 7); x.stroke(); x.lineWidth = 1; x.beginPath(); x.arc(0, 0, 44, 0, 7); x.stroke();
+  x.lineWidth = 3.4; x.beginPath(); x.moveTo(-24, 30); x.lineTo(0, -34); x.lineTo(24, 30); x.moveTo(-16, 9); x.lineTo(16, 9); x.stroke(); x.restore();
+  x.textAlign = 'center'; x.fillStyle = '#7a5f26'; x.font = '500 50px "Cormorant Garamond", Georgia, serif'; x.fillText('A U R U M', W / 2, 262);
+  x.fillStyle = '#8d8170'; x.font = '400 19px Jost, sans-serif'; x.fillText('E Q U I T Y   R E S E A R C H   H O U S E  ·  S E O U L', W / 2, 298);
+  x.strokeStyle = 'rgba(156,122,52,.5)'; x.beginPath(); x.moveTo(W / 2 - 60, 326); x.lineTo(W / 2 + 60, 326); x.stroke();
+  x.textAlign = 'right'; x.fillStyle = '#6d6253'; x.font = '400 25px ' + serif; x.fillText(`${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`, W - P, 376);
+  x.textAlign = 'left'; let y = 430; x.fillStyle = '#241d16';
+  for (const b of blocks) { x.font = body; for (const l of b) { x.fillText(l, P, y); y += 52; } y += 26; }
+  // 서명
+  y += 20; if (img) { const w = 300, h = w * img.height / img.width; x.drawImage(img, P - 20, y - 30, w, h); }
+  x.textAlign = 'right'; x.fillStyle = '#14213d'; x.font = '400 46px "Pinyon Script", cursive'; x.fillText(L.signer, W - P, y + 50);
+  x.fillStyle = '#6d6253'; x.font = '400 24px ' + serif; x.fillText(L.role + ' 드림', W - P, y + 92);
+  x.textAlign = 'center'; x.fillStyle = '#8d8170'; x.font = '400 20px ' + serif; x.fillText('AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다.', W / 2, H - 84);
+  return new Promise(r => c.toBlob(r, 'image/png'));
 }
 
 export function viewGate(main, msg = '') {

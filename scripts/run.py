@@ -73,6 +73,8 @@ def main(offline=False):
         voi = step("주요 인사 보도 수집", "sns_3", "sns_desk", feeds.collect_voices)
         import evidence
         step("재무제표·종목 보도 수집", "nvda_fin", "semi_desk", lambda: evidence.collect(stocks))
+        import industry
+        step("산업 보도 흐름 집계", "nvda_biz", "semi_desk", industry.collect)
         import sources
         step("담당자별 자료 조사", "nvda_biz", "semi_desk", lambda: sources.collect(stocks))
         step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
@@ -337,6 +339,8 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     inquiry.export()
     import plan
     plan.export(t0)
+    import industry
+    industry.export(read_json(COMPANY / "universe.json")["stocks"])
     write_json(API / "org" / "rules.json", read_json(COMPANY / "rules.json"))
     import invite
     invite.export()  # 초대장 목록(해시)과 서한 본문

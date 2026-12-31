@@ -1,7 +1,7 @@
 """직원 명부(roster.json)와 층 구성(floors.json)을 만든다. 같은 입력이면 언제나 같은 결과."""
 import staffing
 import voice
-from common import COMPANY, now_kst, read_json, rng, write_json
+from common import DATA, COMPANY, now_kst, read_json, rng, write_json
 
 W = 1300                  # 층 평면의 최대 너비
 CORR_H = 70               # 복도
@@ -34,12 +34,14 @@ FLOORS = [
         ("bot", "event_hall", "AURUM 홀", "hall", 480),  # 시상식과 사내 행사를 여는 곳. 사람이 많이 모이는 방을 앞에 둔다 (세로 배치에서 맨 위)
         ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 720),
         ("top", "board_pantry", "탕비실", "pantry", 260)]),  # 시상식과 사내 행사를 여는 곳
-    ("9F", "컴플라이언스", "감사본부장실, Risk 관리, 내부규칙 심의, 고충, 감사", [
+    ("9F", "컴플라이언스 · 산업·섹터", "감사본부장실, Risk 관리, 내부규칙 심의, 고충, 감사, 산업 동향 분석팀, 섹터 분석팀", [
         ("top", "audit_office", "감사본부장실", "office", 320),
         ("top", "audit_sec", "비서실", "team", 260),
         ("top", "gate_room", "팩트체크 관문실", "meeting", 300),
-        ("bot", "compliance", "컴플라이언스 부문", "team", 520),
-        ("bot", "c9_pantry", "탕비실", "pantry", 240)]),
+        ("top", "industry_desk", "산업 동향 분석팀", "team", 280),  # 숫자에 안 잡히는 산업의 흐름을 종목팀에 넘긴다 (오너의 첫 기획)
+        ("bot", "compliance", "컴플라이언스 부문", "team", 500),
+        ("bot", "c9_pantry", "탕비실", "pantry", 240),
+        ("bot", "sector_desk", "섹터 분석팀", "team", 250)]),
     ("8F", "퀀트 · 기술적분석", "예측 집계실, 기술적분석 데스크, 채점실", [
         ("top", "quant_room", "예측 집계실", "board", 500),
         ("top", "ta_desk", "기술적분석 데스크", "team", 300),
@@ -47,7 +49,7 @@ FLOORS = [
         ("bot", "score_room", "채점실", "meeting", 320),
         ("bot", "valid_desk", "모델 검증팀", "team", 280),
         ("bot", "q8_pantry", "탕비실", "pantry", 200)]),
-    ("7F", "RA 거시 · 유가 · 금·가상자산", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀, 금·가상자산 분석팀", [
+    ("7F", "RA 거시", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀, 금·가상자산 분석팀", [
         ("top", "macro_desk", "거시 데스크", "team", 760),
         ("top", "macro_head", "거시과장실", "office", 260),
         ("bot", "oil_desk", "유가 분석팀", "team", 270),
@@ -423,6 +425,8 @@ def build():
             for key, major, c1, c2, cert in (("바리스타", "바리스타·커피", "스페셜티 카페 바리스타", "특급 호텔 라운지 바리스타", "SCA 바리스타 스킬 프로페셔널"), ("주방장", "조리", "특급 호텔 한식당 조리사", "대기업 구내식당 조리장", "조리기능장"),
                                               ("조리사", "조리", "호텔 주방 조리사", "단체급식 조리사", "한식조리기능사"), ("건물관리", "건축공학", "건설사 공무팀", "대기업 총무·시설팀장", "건축기사"),
                                               ("공간 계획", "실내건축", "인테리어 설계사무소", "대기업 공간기획 담당", "실내건축기사"),
+                                              ("산업 동향 분석팀장", "산업공학", "전략 컨설팅 회사 산업 분석", "증권사 리서치센터 산업 분석 팀장", "CFA"), ("산업 동향 담당", "경영학", "산업 전문지 기자", "시장조사 회사 산업 애널리스트", "CFA"),
+                                              ("섹터 분석팀장", "금융공학", "자산운용사 섹터 전략", "증권사 리서치센터 섹터 전략 팀장", "CFA"), ("섹터", "통계학", "지수 회사 섹터 분류", "자산운용사 섹터 로테이션 담당", "FRM"),
                                               ("금·가상자산 분석팀장", "경제학", "원자재 헤지펀드 귀금속 트레이더", "디지털자산 운용사 리서치 헤드", "CFA"), ("금·귀금속", "경제학", "귀금속 거래소 시장분석", "투자은행 원자재 리서치 귀금속 담당", "CFA"),
                                               ("비트코인", "금융공학", "가상자산 거래소 리서치", "디지털자산 운용사 비트코인 전략 담당", "FRM"), ("알트코인", "컴퓨터공학", "블록체인 개발사 프로토콜 엔지니어", "가상자산 리서치 회사 토큰 분석", "CFA"),
                                               ("온체인", "통계학", "블록체인 데이터 분석 회사", "가상자산 거래소 온체인 분석", "ADsP"), ("시설", "기계설비", "빌딩 시설관리 회사", "대형 오피스 시설 담당", "공조냉동기계기사")):
@@ -457,6 +461,22 @@ def build():
     for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
         x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]  # 박사 학위 없는 사람에게 박사 논문상은 없다
         x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
+    for t in rotations(now_kst().date()):  # HR이 정한 해외 순환 근무 (society.hr_review). 기간이 끝나면 저절로 돌아온다
+        a, b = by.get(t["who"]), by.get(t["with"])
+        if a and b and b.get("branch"):
+            a["room"], b["room"] = b["room"], a["room"]
+            a["branch"], a["tz_off"], a["away"] = b["branch"], b["tz_off"], {"city": t["city"], "until": t["to"]}
+            b["guest"] = {"from": t["city"], "until": t["to"]}
+            del b["branch"], b["tz_off"]
+    for x in staff:  # 자리 이름표에 적는 일: '분석', 'RA' 가 아니라 무엇을 분석하는지
+        t, nm = x["title"], next((s_["name"] for s_ in stocks if s_["ticker"] in (x.get("cover") or []) and x["id"].split("_")[0] == s_["ticker"].lower()), "")
+        core = t.replace(nm, "").replace("리서치 어시스턴트", "").replace("담당 애널리스트", "").replace("애널리스트", "").replace("담당 퀀트", "").replace("담당", "").replace("매니저", "").strip(" ·")
+        if x["rank"] in ("애널리스트", "현지 애널리스트", "선임연구원", "연구원"):
+            x["role"] = (core if core.endswith(("분석", "연구")) else core + (" 연구" if "연구" in x["rank"] else " 분석")).strip() if core else None
+        elif x["rank"] == "리서치 어시스턴트":
+            x["role"] = (core + " 자료").strip() if core else None
+        elif x["rank"] == "매니저" and core:
+            x["role"] = core
     import habits
     for x in staff:
         x["hours"] = habits.hours(x)  # 일하는 방식에 따른 출퇴근 시각 차이(분)
@@ -719,6 +739,12 @@ def layout_portrait(by):
     return {"generated_from": "scripts/company.py layout_portrait (좁은 화면용 세로 배치)", "floors": out}
 
 
+def rotations(day):
+    """오늘 진행 중인 해외 순환 근무. 기록은 사내 상태(data/society/state.json)에 있다."""
+    st = read_json(DATA / "society" / "state.json") or {}
+    return [t for t in st.get("rotations", []) if t["from"] <= day.isoformat() <= t["to"]]
+
+
 LEAD = ("수석 애널리스트", "팀장", "연구실장")
 
 
@@ -818,7 +844,8 @@ def seats(room, members, by):
     for i, unit in enumerate(units):
         r, c = divmod(i, per_row)
         n_in_row = min(per_row, len(units) - r * per_row)
-        ux = x + (w - n_in_row * unit_w) // 2 + c * unit_w
+        pitch = (w - 24) // n_in_row  # 한가운데로 몰지 않고 방 폭에 고르게
+        ux = x + 12 + c * pitch + (pitch - unit_w) // 2
         uy = y + 74 + r * gap_y
         for j, sid in enumerate(unit):
             k, line = (j, 0) if j < 3 else (j - 2, 1)
