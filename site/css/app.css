@@ -621,3 +621,7 @@ canvas, .office-stage, .bld-stage, .bld-stage *, .minimap, .floor-wrap, .tabbar,
 .inb-t b { display: block; font-size: 16px; } .inb-t em { font-style: normal; color: var(--dim); font-size: 13.5px; }
 .allf { position: fixed; left: 8px; z-index: 34; padding: 8px 13px; border-radius: 99px; background: rgba(201,162,75,.72); border: 1px solid rgba(140,105,30,.8); color: #14213d; font: 700 14.5px var(--sans); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); box-shadow: 0 3px 10px rgba(17,24,39,.25); } .allf[hidden] { display: none; }
 li.none { display: block !important; grid-column: 1 / -1; text-align: center; white-space: nowrap; padding: 22px 8px; }
+/* 스크롤바: 가늘고, 남색 바탕에 금색 손잡이 (날짜 고르는 목록도 같은 모양) */
+html { scrollbar-color: #c9a24b #eef1f5; } * { scrollbar-width: thin; scrollbar-color: #c9a24b transparent; }
+select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin; } select { accent-color: #14213d; } select option { background: #fffdf8; color: #14213d; } select option:checked { background: #14213d; color: #e2c27a; }
+@supports not (scrollbar-color: auto) { ::-webkit-scrollbar { width: 9px; height: 9px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #c9a24b; border-radius: 9px; border: 2px solid #fff; } ::-webkit-scrollbar-thumb:hover { background: #9c7a34; } }
