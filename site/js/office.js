@@ -491,16 +491,16 @@ export async function viewFloor(main, fid, q) {
   const mbox = main.querySelector('#mbox'); let miniBox = null;
   const drawMini = () => {
     if (innerWidth > 760 || !bg) return;
-    { const s0 = stage.getBoundingClientRect(), b0 = mbox.getBoundingClientRect(), on = s0.bottom > b0.top + 40 && s0.top < b0.bottom - 40; mbox.style.opacity = on ? 1 : 0; mbox.style.pointerEvents = on ? '' : 'none';
+    { const s0 = stage.getBoundingClientRect(), b0 = mbox.getBoundingClientRect(), on = s0.bottom > b0.top + 40 && s0.top < b0.bottom - 40; mbox.style.opacity = on ? '' : 0; mbox.style.pointerEvents = on ? '' : 'none';
       const c0 = cv.getBoundingClientRect(); miniBox = on ? [ox + (b0.left - c0.left) / scale - 4, oy + (b0.top - c0.top) / scale - 4, b0.width / scale + 8, b0.height / scale + 8] : null; }
     const r = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    const m = Math.min(64 / fl.w, innerHeight * .3 / fl.h), d = devicePixelRatio || 1, W2 = Math.round(fl.w * m), H2 = Math.round(fl.h * m), on = focus?.parent || focus;
+    const m = Math.min(50 / fl.w, innerHeight * .24 / fl.h), d = devicePixelRatio || 1, W2 = Math.round(fl.w * m), H2 = Math.round(fl.h * m), on = focus?.parent || focus;
     if (mini.width !== W2 * d) { mini.width = W2 * d; mini.height = H2 * d; mini.style.width = W2 + 'px'; mini.style.height = H2 + 'px'; }
     mc.setTransform(m * d, 0, 0, m * d, 0, 0); mc.drawImage(bg, 0, 0, fl.w, fl.h);
     if (on) { mc.fillStyle = 'rgba(226,194,122,.55)'; mc.fillRect(...on.rect); }
 for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillStyle = '#ffd21f'; mc.strokeStyle = '#7a5a00'; mc.lineWidth = 3; mc.beginPath(); mc.arc(a.x, a.y, 17, 0, 7); mc.fill(); mc.stroke(); } // 복도를 다니는 사람. 방에 들어가면 사라진다
     const x0 = ox + Math.max(0, sr.left - r.left) / scale, x1 = ox + Math.min(r.width, sr.right - r.left) / scale, y0 = oy + Math.max(0, 110 - r.top) / scale, y1 = oy + Math.min(r.height, innerHeight - 64 - r.top) / scale;
-    mc.strokeStyle = '#1b4f9c'; mc.lineWidth = 2 / m; mc.strokeRect(x0, y0, x1 - x0, y1 - y0);
+    { const k = .6, w0 = (x1 - x0) * k, h0 = (y1 - y0) * k, X = (x0 + x1 - w0) / 2, Y = (y0 + y1 - h0) / 2; mc.fillStyle = 'rgba(27,79,156,.22)'; mc.fillRect(X, Y, w0, h0); mc.strokeStyle = '#1b4f9c'; mc.lineWidth = 2 / m; mc.strokeRect(X, Y, w0, h0); } // 보는 곳의 가운데를 작은 네모로: 끌어서 옮기는 손잡이
   };
   const goMini = e => { const b = mini.getBoundingClientRect(), wx = (e.clientX - b.left) / b.width * fl.w, wy = (e.clientY - b.top) / b.height * fl.h;
     if (focus) { focus = null; fit(); }
@@ -576,7 +576,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const bindRows = () => {
     main.querySelectorAll('#cats [data-flow]').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.flow); setMode('replay'); st.T = T; lastT = null; stage.scrollIntoView({ block: 'nearest' }); });
     main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
-      setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); // 그 장면은 천천히 본다
+      setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; playLabel(); st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); // 그 장면은 천천히 본다
       const S0 = stateAt(W, TL, e.actor, T + 1); st.hl = e.actor;
       if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); location.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
       const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollIntoView({ block: 'center' }); setTab(st.ct); });
@@ -586,7 +586,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   }
   if (days.includes(q.get('d'))) st.day = q.get('d');
   await loadDay();
-  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
+  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 10; setTimeout(playLabel); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
