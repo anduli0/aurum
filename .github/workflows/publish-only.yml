@@ -1,6 +1,8 @@
 # 저장소의 현재 자료로 사이트만 다시 배포
 name: publish-only
-on: { workflow_dispatch: }
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ["site/**"] }   # 화면을 고치면 예약 실행을 기다리지 않고 바로 배포
 concurrency: { group: pages, cancel-in-progress: false }
 permissions: { contents: read, pages: write, id-token: write }
 jobs:

@@ -564,7 +564,7 @@ export async function viewFloor(main, fid, q) {
     if (key === infoKey) return; infoKey = key;
     const members = r => r.seats.length;
     info.innerHTML = `
-      <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}${r.vibe?.mood ? `<br><span class="small faint">${esc(r.vibe.mood)}</span>` : ''}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
+      <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
       <div class="eyebrow">진행 중 업무 · ${hm(T)}</div>
       ${act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : '<p class="small muted">지금 진행 중인 업무가 없습니다.</p>'}
       <div class="eyebrow" style="margin-top:18px">오늘 산출물·결재</div>

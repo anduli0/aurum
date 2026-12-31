@@ -19,7 +19,7 @@ export async function viewCompany(main, q) {
   const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['minutes', '회의록'], ['people', '포상·평판']];
   main.innerHTML = `
     <div class="eyebrow">사내망 · ${esc(day)}${live ? ' · 실시간' : ''}</div>
-    <h1 class="title">사내</h1>${D.ai?.decided ? `<p class="small faint">오늘 직원 ${D.ai.decided}명이 Claude 에이전트로서 각자 하루를 정했습니다${D.ai.from ? ` (${D.ai.from}부터 반영${D.ai.last && D.ai.last !== D.ai.from ? `, ${D.ai.last}에 다시 판단` : ''})` : ''}.</p>` : ''}
+    <h1 class="title">사내</h1>
     
     <div class="co-bar"><div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button data-t="${k}" class="${k === tab || (k === 'notice' && tab === 'brief') ? 'on' : ''}">${l}</button>`).join('')}</div>
       <select id="co-day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
@@ -33,7 +33,7 @@ export async function viewCompany(main, q) {
   R(body, D, P, S, seen, live);
 }
 
-function pending(n, live) { return live && n ? `<p class="small faint">오늘 남은 일정 ${n}건은 그 시각이 되면 나타납니다.</p>` : ''; }
+function pending() { return ''; }
 
 function log(el, D, P, S, seen, live) {
   const L = D.log.filter(seen), cats = [...new Set(D.log.map(x => x.cat))];

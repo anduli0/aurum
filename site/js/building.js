@@ -36,7 +36,6 @@ export async function viewBuilding(main) {
   main.innerHTML = h`
     <div class="eyebrow">본사 · 서울</div>
     <h1 class="title">최고의 인재가, 최고의 기준으로</h1>
-    <p class="lede">층을 누르면 들어갑니다. <a href="#/guide" style="color:var(--acc)">이용 가이드</a></p>
     <div class="bld-wrap">
       <div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
         <div class="scene-bar"><span class="num" id="bt"></span><div class="chips" id="bs"><button data-t="" class="on">실시간</button><button data-t="350">출근길</button><button data-t="640">한낮</button><button data-t="1112">퇴근길</button><button data-t="1312">야간조 교대</button></div><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
@@ -271,7 +270,7 @@ function renderHeadline(el, sm, S) {
   const li = x => `<li><a href="#/stock/${x.ticker}">${esc(x.name)}</a><span class="num">${x.p_up}%</span></li>`;
   el.innerHTML = `<div class="eyebrow">오늘의 헤드라인 · ${esc(sm.date)} (${esc(sm.weekday)})</div>
     ${hl ? `<a class="ttl" href="#/report/${hl.id}">${esc(hl.title)}</a><div class="small muted" style="margin:-8px 0 14px">${esc(hl.kind_name)} · ${kstTime(hl.published_at)} 발행 · ${esc(S.get(hl.author)?.title || '')}</div>` : '<p class="muted">오늘 발행된 리포트 없음</p>'}
-    <p class="small faint" style="margin:0 0 14px">${esc(sm.daily_note)}</p>
+    
     <div class="mini-rank"><div><div class="eyebrow" style="color:var(--up)">12개월 상승 확률 상위</div><ol>${sm.top.map(li).join('')}</ol></div>
     <div><div class="eyebrow" style="color:var(--down)">12개월 상승 확률 하위</div><ol>${sm.bottom.map(li).join('')}</ol></div></div>
     <hr class="rule" style="margin:18px 0 12px"><div class="eyebrow">새로 나온 리포트</div>

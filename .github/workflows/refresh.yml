@@ -6,6 +6,7 @@ on:
     - cron: "0,30 7-8 * * 1-5"     # KST 16:00~17:30 파리 장전
     - cron: "15,45 0-13 * * *"     # KST 09:15~22:45 30분마다: 사무실이 실시간으로 이어지게 지나간 일을 공개한다
   workflow_dispatch:
+  push: { branches: [main], paths: ["data/agents/decide/**"] }   # 에이전트 판단이 올라오면 바로 반영 (봇 커밋은 다시 부르지 않는다)
 concurrency: { group: refresh, cancel-in-progress: false }
 permissions: { contents: write, pages: write, id-token: write }
 jobs:

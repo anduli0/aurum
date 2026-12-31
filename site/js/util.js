@@ -108,7 +108,7 @@ function process(e, all, S) {
     ${x.dlg?.length ? `<ul class="dlg">${x.dlg.slice(0, 8).map(([w, t]) => `<li><span class="faint">${esc(speaker(x, w)?.title || '')}</span> “${esc(t)}”</li>`).join('')}</ul>` : ''}</li>`;
   const who = [e.actor, ...(e.with || []), ...(S.get(e.target) ? [e.target] : [])].filter((v, i, a) => S.get(v) && a.indexOf(v) === i);
   return `<div class="eyebrow">${esc(e.t.slice(0, 10))} · ${KIND[e.type] || e.type}${e.title ? ' · ' + esc(e.title) : ''}</div>
-    <p class="small" style="margin:6px 0">${e.demo ? '<span class="tag demo">시뮬레이션</span> 직원 에이전트가 상태(성격·관계·평판·기분)로 정한 일입니다.' : '<span class="tag green">실제</span> 파이프라인이 실제로 한 일입니다.'}
+    <p class="small" style="margin:6px 0">${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span> 파이프라인이 실제로 한 일입니다.'}
     ${e.info ? `<br>오간 소식: <b>${esc(e.info)}</b> (실제 수집 자료)` : ''}${e.topic ? `<br>사적 대화 주제: ${esc(e.topic)}` : ''}</p>
     <div class="small faint">함께한 사람: ${who.slice(0, 8).map(i => esc(S.get(i).title)).join(', ')}${who.length > 8 ? ` 외 ${who.length - 8}명` : ''}</div>
     <ol class="proc">${chain.map(step).join('')}</ol>`;
@@ -152,7 +152,7 @@ export function openSearch(q0 = '') {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
     const run = async () => {
       const l = await searchStaff(i.value), v = i.value.trim();
-      out.innerHTML = !v ? '<p class="small muted">맡은 업무로도 찾을 수 있습니다. 예: 유가, 채점, 임상, 발언 분석</p>'
+      out.innerHTML = !v ? ''
         : l.length ? `<p class="small muted">${l.length}명</p>` + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('')
         : `<div class="empty"><b>"${esc(v)}" 담당 직원이 없습니다</b>다른 낱말로 찾아 보세요.</div>`;
     };
@@ -185,10 +185,10 @@ export async function openProfile(id) {
       ${[['위험 선호', s.tendency.risk], ['확신', s.tendency.conviction], ['낙관', (s.tendency.optimism + 1) / 2], ['추세 추종', (s.tendency.trend + 1) / 2]].map(([l, v]) => `<div class="tend"><span>${l}</span><div class="pbar"><i style="width:${Math.round(v * 100)}%"></i></div><span class="num">${Math.round(v * 100)}</span></div>`).join('')}`,
     score: (() => {
       const rows = (track?.backtest.by_ticker || []).filter(r => s.cover.includes(r.ticker));
-      return `<p class="small muted">개인 조정은 2단계 가동 전입니다. 아래는 담당 종목의 <b>퀀트 기준 예측</b> 소급 성적(1주·1개월·3개월)입니다.</p>
+      return `
       ${rows.length ? `<table class="t"><tr><th>종목</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">구간 포함</th><th class="n">스킬</th></tr>
       ${rows.map(r => `<tr class="click" onclick="location.hash='#/track?ticker=${r.ticker}'"><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${r.cover}%</td><td class="n">${r.skill?.toFixed(3)}</td></tr>`).join('')}</table>` : '<div class="empty">담당 종목 성적 없음</div>'}
-      <p class="small" style="margin-top:14px">파워 점수 <b class="num" style="font-size:18px;color:var(--acc2)">${s.power}</b> <span class="faint">${esc(S.note)}</span></p>`;
+      <p class="small" style="margin-top:14px">파워 점수 <b class="num" style="font-size:18px;color:var(--acc2)">${s.power}</b></p>`;
     })(),
     rel: (() => {
       const P = soc?.people?.[id];
