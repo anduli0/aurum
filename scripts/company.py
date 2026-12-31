@@ -809,7 +809,7 @@ def seats(room, members, by):
     rows = (len(units) + per_row - 1) // per_row
     wide = stock_room and room.get("narrow")
     y += 26 if room.get("art") else 0  # 벽에 액자가 걸린 방은 자리를 그 아래로 내린다
-    gap_y = min(158 if wide else 136 if stock_room else 150 if lab_room else 112 if room.get("narrow") else 100, (h - 60 - (26 if room.get("art") else 0)) // max(rows, 1))
+    gap_y = min(158 if wide else 146 if stock_room else 150 if lab_room else 112 if room.get("narrow") else 100, (h - 60 - (26 if room.get("art") else 0)) // max(rows, 1))
     out = []
     for i, unit in enumerate(units):
         r, c = divmod(i, per_row)

@@ -3478,7 +3478,7 @@
       {
        "id": "nvda_sr",
        "x": 174,
-       "y": 230,
+       "y": 240,
        "pod": "NVDA",
        "grp": "nvda_sr",
        "gname": "엔비디아 팀",
@@ -3488,7 +3488,7 @@
       {
        "id": "nvda_fin",
        "x": 230,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "nvda_sr",
        "gname": "엔비디아 팀",
@@ -3497,7 +3497,7 @@
       {
        "id": "nvda_biz",
        "x": 286,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "nvda_sr",
        "gname": "엔비디아 팀",
@@ -3506,7 +3506,7 @@
       {
        "id": "nvda_fin_ra",
        "x": 230,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "nvda_sr",
        "gname": "엔비디아 팀",
@@ -3515,7 +3515,7 @@
       {
        "id": "nvda_biz_ra",
        "x": 286,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "nvda_sr",
        "gname": "엔비디아 팀",
@@ -3524,7 +3524,7 @@
       {
        "id": "amd_sr",
        "x": 366,
-       "y": 230,
+       "y": 240,
        "pod": "AMD",
        "grp": "amd_sr",
        "gname": "AMD 팀",
@@ -3534,7 +3534,7 @@
       {
        "id": "amd_fin",
        "x": 422,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "amd_sr",
        "gname": "AMD 팀",
@@ -3543,7 +3543,7 @@
       {
        "id": "amd_biz",
        "x": 478,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "amd_sr",
        "gname": "AMD 팀",
@@ -3552,7 +3552,7 @@
       {
        "id": "amd_fin_ra",
        "x": 422,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "amd_sr",
        "gname": "AMD 팀",
@@ -3561,7 +3561,7 @@
       {
        "id": "amd_biz_ra",
        "x": 478,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "amd_sr",
        "gname": "AMD 팀",
@@ -3570,7 +3570,7 @@
       {
        "id": "alab_sr",
        "x": 558,
-       "y": 230,
+       "y": 240,
        "pod": "ALAB",
        "grp": "alab_sr",
        "gname": "아스테라랩스 팀",
@@ -3580,7 +3580,7 @@
       {
        "id": "alab_fin",
        "x": 614,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "alab_sr",
        "gname": "아스테라랩스 팀",
@@ -3589,7 +3589,7 @@
       {
        "id": "alab_biz",
        "x": 670,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "alab_sr",
        "gname": "아스테라랩스 팀",
@@ -3598,7 +3598,7 @@
       {
        "id": "alab_fin_ra",
        "x": 614,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "alab_sr",
        "gname": "아스테라랩스 팀",
@@ -3607,7 +3607,7 @@
       {
        "id": "alab_biz_ra",
        "x": 670,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "alab_sr",
        "gname": "아스테라랩스 팀",
@@ -4091,7 +4091,7 @@
       {
        "id": "msft_sr",
        "x": 270,
-       "y": 230,
+       "y": 240,
        "pod": "MSFT",
        "grp": "msft_sr",
        "gname": "마이크로소프트 팀",
@@ -4101,7 +4101,7 @@
       {
        "id": "msft_fin",
        "x": 326,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "msft_sr",
        "gname": "마이크로소프트 팀",
@@ -4110,7 +4110,7 @@
       {
        "id": "msft_biz",
        "x": 382,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "msft_sr",
        "gname": "마이크로소프트 팀",
@@ -4119,7 +4119,7 @@
       {
        "id": "msft_fin_ra",
        "x": 326,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "msft_sr",
        "gname": "마이크로소프트 팀",
@@ -4128,7 +4128,7 @@
       {
        "id": "msft_biz_ra",
        "x": 382,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "msft_sr",
        "gname": "마이크로소프트 팀",
@@ -4137,7 +4137,7 @@
       {
        "id": "amzn_sr",
        "x": 462,
-       "y": 230,
+       "y": 240,
        "pod": "AMZN",
        "grp": "amzn_sr",
        "gname": "아마존 팀",
@@ -4147,7 +4147,7 @@
       {
        "id": "amzn_fin",
        "x": 518,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "amzn_sr",
        "gname": "아마존 팀",
@@ -4156,7 +4156,7 @@
       {
        "id": "amzn_biz",
        "x": 574,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "amzn_sr",
        "gname": "아마존 팀",
@@ -4165,7 +4165,7 @@
       {
        "id": "amzn_fin_ra",
        "x": 518,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "amzn_sr",
        "gname": "아마존 팀",
@@ -4174,7 +4174,7 @@
       {
        "id": "amzn_biz_ra",
        "x": 574,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "amzn_sr",
        "gname": "아마존 팀",
@@ -4394,7 +4394,7 @@
       {
        "id": "spcx_sr",
        "x": 170,
-       "y": 652,
+       "y": 662,
        "pod": "SPCX",
        "grp": "spcx_sr",
        "gname": "스페이스X 팀",
@@ -4404,7 +4404,7 @@
       {
        "id": "spcx_fin",
        "x": 226,
-       "y": 652,
+       "y": 662,
        "pod": null,
        "grp": "spcx_sr",
        "gname": "스페이스X 팀",
@@ -4413,7 +4413,7 @@
       {
        "id": "spcx_biz",
        "x": 282,
-       "y": 652,
+       "y": 662,
        "pod": null,
        "grp": "spcx_sr",
        "gname": "스페이스X 팀",
@@ -4422,7 +4422,7 @@
       {
        "id": "spcx_fin_ra",
        "x": 226,
-       "y": 718,
+       "y": 728,
        "pod": null,
        "grp": "spcx_sr",
        "gname": "스페이스X 팀",
@@ -4431,7 +4431,7 @@
       {
        "id": "spcx_biz_ra",
        "x": 282,
-       "y": 718,
+       "y": 728,
        "pod": null,
        "grp": "spcx_sr",
        "gname": "스페이스X 팀",
@@ -4440,7 +4440,7 @@
       {
        "id": "ant_sr",
        "x": 362,
-       "y": 652,
+       "y": 662,
        "pod": "ANT",
        "grp": "ant_sr",
        "gname": "앤트로픽 팀",
@@ -4450,7 +4450,7 @@
       {
        "id": "ant_fin",
        "x": 418,
-       "y": 652,
+       "y": 662,
        "pod": null,
        "grp": "ant_sr",
        "gname": "앤트로픽 팀",
@@ -4459,7 +4459,7 @@
       {
        "id": "ant_biz",
        "x": 474,
-       "y": 652,
+       "y": 662,
        "pod": null,
        "grp": "ant_sr",
        "gname": "앤트로픽 팀",
@@ -4468,7 +4468,7 @@
       {
        "id": "ant_fin_ra",
        "x": 418,
-       "y": 718,
+       "y": 728,
        "pod": null,
        "grp": "ant_sr",
        "gname": "앤트로픽 팀",
@@ -4477,7 +4477,7 @@
       {
        "id": "ant_biz_ra",
        "x": 474,
-       "y": 718,
+       "y": 728,
        "pod": null,
        "grp": "ant_sr",
        "gname": "앤트로픽 팀",
@@ -4866,7 +4866,7 @@
       {
        "id": "kr_sr",
        "x": 270,
-       "y": 230,
+       "y": 240,
        "pod": "KR",
        "grp": "kr_sr",
        "gname": "크로거 팀",
@@ -4876,7 +4876,7 @@
       {
        "id": "kr_fin",
        "x": 326,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "kr_sr",
        "gname": "크로거 팀",
@@ -4885,7 +4885,7 @@
       {
        "id": "kr_biz",
        "x": 382,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "kr_sr",
        "gname": "크로거 팀",
@@ -4894,7 +4894,7 @@
       {
        "id": "kr_fin_ra",
        "x": 326,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "kr_sr",
        "gname": "크로거 팀",
@@ -4903,7 +4903,7 @@
       {
        "id": "kr_biz_ra",
        "x": 382,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "kr_sr",
        "gname": "크로거 팀",
@@ -4912,7 +4912,7 @@
       {
        "id": "cost_sr",
        "x": 462,
-       "y": 230,
+       "y": 240,
        "pod": "COST",
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -4922,7 +4922,7 @@
       {
        "id": "cost_fin",
        "x": 518,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -4931,7 +4931,7 @@
       {
        "id": "cost_biz",
        "x": 574,
-       "y": 230,
+       "y": 240,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -4940,7 +4940,7 @@
       {
        "id": "cost_fin_ra",
        "x": 518,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -4949,7 +4949,7 @@
       {
        "id": "cost_biz_ra",
        "x": 574,
-       "y": 296,
+       "y": 306,
        "pod": null,
        "grp": "cost_sr",
        "gname": "코스트코 팀",
@@ -5169,7 +5169,7 @@
       {
        "id": "pfe_sr",
        "x": 256,
-       "y": 652,
+       "y": 662,
        "pod": "PFE",
        "grp": "pfe_sr",
        "gname": "화이자 팀",
@@ -5179,7 +5179,7 @@
       {
        "id": "pfe_fin",
        "x": 312,
-       "y": 652,
+       "y": 662,
        "pod": null,
        "grp": "pfe_sr",
        "gname": "화이자 팀",
@@ -5188,7 +5188,7 @@
       {
        "id": "pfe_biz",
        "x": 368,
-       "y": 652,
+       "y": 662,
        "pod": null,
        "grp": "pfe_sr",
        "gname": "화이자 팀",
@@ -5197,7 +5197,7 @@
       {
        "id": "pfe_fin_ra",
        "x": 312,
-       "y": 718,
+       "y": 728,
        "pod": null,
        "grp": "pfe_sr",
        "gname": "화이자 팀",
@@ -5206,7 +5206,7 @@
       {
        "id": "pfe_biz_ra",
        "x": 368,
-       "y": 718,
+       "y": 728,
        "pod": null,
        "grp": "pfe_sr",
        "gname": "화이자 팀",
