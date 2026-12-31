@@ -1,10 +1,10 @@
 {
  "date": "2027-01-01",
  "weekday": "금",
- "generated_at": "2027-01-01T06:10+09:00",
+ "generated_at": "2027-01-01T07:10+09:00",
  "publish": {
   "state": "green",
-  "label": "1.1 06:11 기준 예측 게시",
+  "label": "1.1 07:11 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -54,7 +54,7 @@
    "ticker": "LLY",
    "name": "일라이릴리",
    "p_up": 73,
-   "chg": 6.2
+   "chg": 6.1
   },
   {
    "ticker": "AAPL",
@@ -80,7 +80,7 @@
    "ticker": "PFE",
    "name": "화이자",
    "p_up": 55,
-   "chg": 7.3
+   "chg": 7.2
   }
  ],
  "notes": [
@@ -97,18 +97,6 @@
    ]
   },
   {
-   "id": "note-ker-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "케링 예측 노트",
-   "title": "케링, 1년 저점 부근이지만 12개월 상승 확률은 55%로 유지된다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T18:26+09:00",
-   "author": "ker_sr",
-   "tickers": [
-    "KER"
-   ]
-  },
-  {
    "id": "note-or-2026-12-30-b50-s4",
    "kind": "notes",
    "kind_name": "로레알 예측 노트",
@@ -121,27 +109,39 @@
    ]
   },
   {
-   "id": "note-meta-2026-12-30-b50-s4",
+   "id": "note-ker-2026-12-30-b50-s4",
    "kind": "notes",
-   "kind_name": "메타 예측 노트",
-   "title": "메타, 12개월 상승 확률은 62%이나 한 달 안의 방향은 반반에 가깝다",
+   "kind_name": "케링 예측 노트",
+   "title": "케링, 1년 저점 부근이지만 12개월 상승 확률은 55%로 유지된다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "meta_sr",
+   "published_at": "2026-12-31T18:26+09:00",
+   "author": "ker_sr",
    "tickers": [
-    "META"
+    "KER"
    ]
   },
   {
-   "id": "note-amzn-2026-12-30-b50-s4",
+   "id": "note-goog-2026-12-30-b50-s4",
    "kind": "notes",
-   "kind_name": "아마존 예측 노트",
-   "title": "아마존, 석 달 동안 지수보다 14%p 앞섰지만 한 달 방향은 반반에 가깝다",
+   "kind_name": "알파벳 C 예측 노트",
+   "title": "알파벳 C, 1년 저점 부근이지만 12개월 상승 확률은 68%로 유지된다",
    "date": "2026-12-31",
    "published_at": "2026-12-31T16:41+09:00",
-   "author": "amzn_sr",
+   "author": "goog_sr",
    "tickers": [
-    "AMZN"
+    "GOOG"
+   ]
+  },
+  {
+   "id": "note-kr-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "크로거 예측 노트",
+   "title": "크로거, 석 달 동안 지수보다 22%p 앞섰지만 한 달 방향은 반반에 가깝다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "kr_sr",
+   "tickers": [
+    "KR"
    ]
   },
   {
@@ -705,8 +705,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "tsm_sr",
-   "price": 339.305,
-   "chg": -0.61,
+   "price": 339.09,
+   "chg": -0.67,
    "tags": [
     "휴장"
    ],
@@ -732,7 +732,7 @@
     "prev_median": 363.77,
     "band": 50,
     "conf_hit": 78.9,
-    "chg": 7.2,
+    "chg": 7.3,
     "status": "진행 중",
     "actual": null
    },
@@ -1067,8 +1067,8 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "kr_sr",
-   "price": 68.11,
-   "chg": 0.03,
+   "price": 68.1,
+   "chg": 0.01,
    "tags": [
     "휴장"
    ],
@@ -1415,8 +1415,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "pfe_sr",
-   "price": 26.405,
-   "chg": -0.55,
+   "price": 26.41,
+   "chg": -0.53,
    "tags": [
     "휴장"
    ],
@@ -1442,7 +1442,7 @@
     "prev_median": 28.32,
     "band": 50,
     "conf_hit": 77.6,
-    "chg": 7.3,
+    "chg": 7.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1475,8 +1475,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "jnj_sr",
-   "price": 257.1,
-   "chg": -0.32,
+   "price": 257.09,
+   "chg": -0.33,
    "tags": [
     "휴장"
    ],
@@ -1535,8 +1535,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "lly_sr",
-   "price": 1326.08,
-   "chg": -0.98,
+   "price": 1326.73,
+   "chg": -0.93,
    "tags": [
     "휴장"
    ],
@@ -1562,7 +1562,7 @@
     "prev_median": 1433.89,
     "band": 50,
     "conf_hit": 78.8,
-    "chg": 6.2,
+    "chg": 6.1,
     "status": "진행 중",
     "actual": null
    },

@@ -3503,7 +3503,7 @@
   2137700,
   2882900,
   2258100,
-  2582637
+  2689842
  ],
  "quote": {
   "price": 193.04,
@@ -3512,5 +3512,5 @@
   "name": "Astera Labs, Inc."
  },
  "source": "https://finance.yahoo.com/quote/ALAB/history",
- "fetched_at": "2027-01-01T06:10:22+09:00"
+ "fetched_at": "2027-01-01T07:10:44+09:00"
 }

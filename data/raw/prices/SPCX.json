@@ -708,7 +708,7 @@
   62772400,
   85077500,
   94503100,
-  54560563
+  55290149
  ],
  "quote": {
   "price": 152.34,
@@ -717,5 +717,5 @@
   "name": "Space Exploration Technologies Corp."
  },
  "source": "https://finance.yahoo.com/quote/SPCX/history",
- "fetched_at": "2027-01-01T06:10:22+09:00"
+ "fetched_at": "2027-01-01T07:10:44+09:00"
 }
