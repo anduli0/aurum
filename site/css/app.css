@@ -502,3 +502,7 @@ body.stage-view main { max-width: 1720px; }
 .cat-l button:hover { background: var(--panel2); } .cat-l .num { grid-row: span 2; color: var(--acc); font-weight: 600; } .cat-l span:last-child { color: var(--dim); font-size: 15.5px; }
 /* 버튼을 여러 번 빨리 눌러도 화면이 확대되지 않게 (두 번 탭 확대만 끈다. 두 손가락 확대는 그대로) */
 button, .btn, a, summary, input, select, label, canvas, .sheet, .mt-play, .tabs, .chips { touch-action: manipulation; }
+.snow { animation: snowfall linear infinite; will-change: transform; }
+@keyframes snowfall { 0% { transform: translate(var(--x), -30px); } 25% { transform: translate(calc(var(--x) + var(--sw)), calc(var(--h) * .25)); } 50% { transform: translate(var(--x), calc(var(--h) * .5)); } 75% { transform: translate(calc(var(--x) - var(--sw)), calc(var(--h) * .75)); } 100% { transform: translate(var(--x), var(--h)); } }
+.snow-spin { animation: snowspin linear infinite; transform-box: fill-box; transform-origin: center; } @keyframes snowspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .snow { animation: none; transform: translate(var(--x), calc(var(--h) * .4)); } .snow-spin { animation: none; } }
