@@ -787,7 +787,7 @@
    "name": "회장실",
    "desc": "회장 집무실, 비서실, 접견실",
    "w": 506,
-   "h": 1260,
+   "h": 1206,
    "corridor": [
     76,
     46
@@ -802,9 +802,9 @@
    ],
    "aisles": [
     99,
-    447,
-    723,
-    999
+    393,
+    669,
+    945
    ],
    "rooms": [
     {
@@ -816,7 +816,7 @@
       66,
       122,
       180,
-      294
+      240
      ],
      "door": [
       156,
@@ -852,7 +852,7 @@
       {
        "id": "chair_sec3",
        "x": 156,
-       "y": 296,
+       "y": 286,
        "pod": null,
        "grp": null,
        "gname": null
@@ -869,11 +869,11 @@
       256,
       122,
       240,
-      294
+      240
      ],
      "door": [
       256,
-      370
+      316
      ],
      "cy": 99,
      "narrow": true,
@@ -881,30 +881,30 @@
       {
        "id": "chairman",
        "x": 376,
-       "y": 257,
+       "y": 230,
        "big": true
       }
      ],
      "visit": [
       376,
-      347
+      320
      ],
      "wait": [
       [
        226,
-       398
+       344
       ],
       [
        202,
-       398
+       344
       ],
       [
        178,
-       398
+       344
       ],
       [
        154,
-       398
+       344
       ]
      ],
      "via": "chair_sec",
@@ -917,97 +917,97 @@
      "row": "bot",
      "rect": [
       66,
-      470,
+      416,
       430,
       222
      ],
      "door": [
       281,
-      470
+      416
      ],
-     "cy": 447,
+     "cy": 393,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       563,
+       509,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        549
+        495
        ],
        [
         174,
-        619
+        565
        ],
        [
         208,
-        549
+        495
        ],
        [
         208,
-        619
+        565
        ],
        [
         242,
-        549
+        495
        ],
        [
         242,
-        619
+        565
        ],
        [
         276,
-        549
+        495
        ],
        [
         276,
-        619
+        565
        ],
        [
         310,
-        549
+        495
        ],
        [
         310,
-        619
+        565
        ],
        [
         344,
-        549
+        495
        ],
        [
         344,
-        619
+        565
        ],
        [
         378,
-        549
+        495
        ],
        [
         378,
-        619
+        565
        ],
        [
         412,
-        549
+        495
        ],
        [
         412,
-        619
+        565
        ]
       ],
       "presenter": [
        106,
-       589
+       535
       ],
       "screen": [
        78,
-       541,
+       487,
        10,
        80
       ]
@@ -1020,38 +1020,38 @@
      "row": "bot",
      "rect": [
       66,
-      746,
+      692,
       430,
       222
      ],
      "door": [
       281,
-      746
+      692
      ],
-     "cy": 723,
+     "cy": 669,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        845
+        791
        ],
        [
         193,
-        869
+        815
        ],
        [
         280,
-        845
+        791
        ],
        [
         367,
-        869
+        815
        ],
        [
         454,
-        845
+        791
        ]
       ]
      }
@@ -1063,15 +1063,15 @@
      "row": "bot",
      "rect": [
       66,
-      1022,
+      968,
       210,
       222
      ],
      "door": [
       171,
-      1022
+      968
      ],
-     "cy": 999,
+     "cy": 945,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -1079,19 +1079,19 @@
       "stand": [
        [
         88,
-        1106
+        1052
        ],
        [
         254,
-        1106
+        1052
        ],
        [
         88,
-        1180
+        1126
        ],
        [
         254,
-        1180
+        1126
        ]
       ]
      }
@@ -1103,15 +1103,15 @@
      "row": "bot",
      "rect": [
       286,
-      1022,
+      968,
       210,
       222
      ],
      "door": [
       391,
-      1022
+      968
      ],
-     "cy": 999,
+     "cy": 945,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -1119,19 +1119,19 @@
       "stand": [
        [
         308,
-        1106
+        1052
        ],
        [
         474,
-        1106
+        1052
        ],
        [
         308,
-        1180
+        1126
        ],
        [
         474,
-        1180
+        1126
        ]
       ]
      }
@@ -1888,7 +1888,7 @@
    "name": "컴플라이언스",
    "desc": "감사본부장실, Risk 관리, 내부규칙 심의, 고충, 감사",
    "w": 506,
-   "h": 1260,
+   "h": 1276,
    "corridor": [
     76,
     46
@@ -1905,7 +1905,7 @@
     99,
     447,
     723,
-    999
+    1015
    ],
    "rooms": [
     {
@@ -2114,7 +2114,7 @@
       66,
       746,
       430,
-      222
+      238
      ],
      "door": [
       281,
@@ -2134,14 +2134,6 @@
      "seats": [
       {
        "id": "comp_0",
-       "x": 133,
-       "y": 820,
-       "pod": null,
-       "grp": null,
-       "gname": null
-      },
-      {
-       "id": "comp_2",
        "x": 207,
        "y": 820,
        "pod": null,
@@ -2149,7 +2141,7 @@
        "gname": null
       },
       {
-       "id": "comp_3",
+       "id": "comp_2",
        "x": 281,
        "y": 820,
        "pod": null,
@@ -2157,7 +2149,7 @@
        "gname": null
       },
       {
-       "id": "comp_4",
+       "id": "comp_3",
        "x": 355,
        "y": 820,
        "pod": null,
@@ -2165,9 +2157,17 @@
        "gname": null
       },
       {
+       "id": "comp_4",
+       "x": 244,
+       "y": 909,
+       "pod": null,
+       "grp": null,
+       "gname": null
+      },
+      {
        "id": "comp_1",
-       "x": 429,
-       "y": 820,
+       "x": 318,
+       "y": 909,
        "pod": null,
        "grp": null,
        "gname": null
@@ -2181,38 +2181,38 @@
      "row": "bot",
      "rect": [
       66,
-      1022,
+      1038,
       242,
       222
      ],
      "door": [
       187,
-      1022
+      1038
      ],
-     "cy": 999,
+     "cy": 1015,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1121
+        1137
        ],
        [
         146,
-        1145
+        1161
        ],
        [
         186,
-        1121
+        1137
        ],
        [
         226,
-        1145
+        1161
        ],
        [
         266,
-        1121
+        1137
        ]
       ]
      }
@@ -2224,15 +2224,15 @@
      "row": "bot",
      "rect": [
       318,
-      1022,
+      1038,
       84,
       222
      ],
      "door": [
       360,
-      1022
+      1038
      ],
-     "cy": 999,
+     "cy": 1015,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -2240,19 +2240,19 @@
       "stand": [
        [
         340,
-        1106
+        1122
        ],
        [
         380,
-        1106
+        1122
        ],
        [
         340,
-        1180
+        1196
        ],
        [
         380,
-        1180
+        1196
        ]
       ]
      }
@@ -2264,15 +2264,15 @@
      "row": "bot",
      "rect": [
       412,
-      1022,
+      1038,
       84,
       222
      ],
      "door": [
       454,
-      1022
+      1038
      ],
-     "cy": 999,
+     "cy": 1015,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -2280,19 +2280,19 @@
       "stand": [
        [
         434,
-        1106
+        1122
        ],
        [
         474,
-        1106
+        1122
        ],
        [
         434,
-        1180
+        1196
        ],
        [
         474,
-        1180
+        1196
        ]
       ]
      }
@@ -2304,7 +2304,7 @@
    "name": "퀀트 · 기술적분석",
    "desc": "예측 집계실, 기술적분석 데스크, 채점실",
    "w": 506,
-   "h": 2122,
+   "h": 1702,
    "corridor": [
     76,
     46
@@ -2321,9 +2321,8 @@
     99,
     413,
     689,
-    1137,
-    1413,
-    1861
+    1065,
+    1341
    ],
    "rooms": [
     {
@@ -2356,7 +2355,7 @@
      "seats": [
       {
        "id": "quant_1",
-       "x": 126,
+       "x": 190,
        "y": 196,
        "pod": null,
        "grp": null,
@@ -2364,7 +2363,7 @@
       },
       {
        "id": "quant_1_ra",
-       "x": 180,
+       "x": 244,
        "y": 196,
        "pod": null,
        "grp": null,
@@ -2372,7 +2371,7 @@
       },
       {
        "id": "quant_0",
-       "x": 254,
+       "x": 318,
        "y": 196,
        "pod": null,
        "grp": null,
@@ -2380,7 +2379,7 @@
       },
       {
        "id": "quant_0_ra",
-       "x": 308,
+       "x": 372,
        "y": 196,
        "pod": null,
        "grp": null,
@@ -2388,16 +2387,16 @@
       },
       {
        "id": "quant_2",
-       "x": 382,
-       "y": 196,
+       "x": 254,
+       "y": 296,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "quant_2_ra",
-       "x": 436,
-       "y": 196,
+       "x": 308,
+       "y": 296,
        "pod": null,
        "grp": null,
        "gname": null
@@ -2542,18 +2541,61 @@
      ]
     },
     {
+     "id": "q8_pantry",
+     "name": "탕비실",
+     "type": "pantry",
+     "row": "bot",
+     "rect": [
+      66,
+      712,
+      221,
+      322
+     ],
+     "door": [
+      176,
+      712
+     ],
+     "cy": 689,
+     "narrow": true,
+     "seats": [],
+     "spots": {
+      "stand": [
+       [
+        106,
+        861
+       ],
+       [
+        141,
+        885
+       ],
+       [
+        176,
+        861
+       ],
+       [
+        211,
+        885
+       ],
+       [
+        246,
+        861
+       ]
+      ]
+     }
+    },
+    {
      "id": "stress_desk",
      "name": "스트레스테스트 시나리오팀",
      "type": "team",
      "row": "bot",
      "rect": [
-      66,
+      297,
       712,
-      430,
-      394
+      199,
+      322
      ],
      "door": [
-      281,
+      396,
       712
      ],
      "cy": 689,
@@ -2561,7 +2603,7 @@
      "seats": [
       {
        "id": "stress_0",
-       "x": 153,
+       "x": 396,
        "y": 786,
        "pod": null,
        "grp": null,
@@ -2569,32 +2611,32 @@
       },
       {
        "id": "stress_1",
-       "x": 254,
-       "y": 786,
+       "x": 369,
+       "y": 873,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "stress_1_ra",
-       "x": 308,
-       "y": 786,
+       "x": 423,
+       "y": 873,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "stress_2",
-       "x": 382,
-       "y": 786,
+       "x": 369,
+       "y": 960,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "stress_2_ra",
-       "x": 436,
-       "y": 786,
+       "x": 423,
+       "y": 960,
        "pod": null,
        "grp": null,
        "gname": null
@@ -2608,97 +2650,97 @@
      "row": "bot",
      "rect": [
       66,
-      1160,
+      1088,
       430,
       222
      ],
      "door": [
       281,
-      1160
+      1088
      ],
-     "cy": 1137,
+     "cy": 1065,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       1253,
+       1181,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        1239
+        1167
        ],
        [
         174,
-        1309
+        1237
        ],
        [
         208,
-        1239
+        1167
        ],
        [
         208,
-        1309
+        1237
        ],
        [
         242,
-        1239
+        1167
        ],
        [
         242,
-        1309
+        1237
        ],
        [
         276,
-        1239
+        1167
        ],
        [
         276,
-        1309
+        1237
        ],
        [
         310,
-        1239
+        1167
        ],
        [
         310,
-        1309
+        1237
        ],
        [
         344,
-        1239
+        1167
        ],
        [
         344,
-        1309
+        1237
        ],
        [
         378,
-        1239
+        1167
        ],
        [
         378,
-        1309
+        1237
        ],
        [
         412,
-        1239
+        1167
        ],
        [
         412,
-        1309
+        1237
        ]
       ],
       "presenter": [
        106,
-       1279
+       1207
       ],
       "screen": [
        78,
-       1231,
+       1159,
        10,
        80
       ]
@@ -2711,101 +2753,58 @@
      "row": "bot",
      "rect": [
       66,
-      1436,
-      430,
-      394
+      1364,
+      242,
+      322
      ],
      "door": [
-      281,
-      1436
+      187,
+      1364
      ],
-     "cy": 1413,
+     "cy": 1341,
      "narrow": true,
      "seats": [
       {
        "id": "valid_0",
-       "x": 153,
-       "y": 1510,
+       "x": 187,
+       "y": 1438,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "valid_2",
-       "x": 254,
-       "y": 1510,
+       "x": 160,
+       "y": 1525,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "valid_2_ra",
-       "x": 308,
-       "y": 1510,
+       "x": 214,
+       "y": 1525,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "valid_1",
-       "x": 382,
-       "y": 1510,
+       "x": 160,
+       "y": 1612,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "valid_1_ra",
-       "x": 436,
-       "y": 1510,
+       "x": 214,
+       "y": 1612,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
-    },
-    {
-     "id": "q8_pantry",
-     "name": "탕비실",
-     "type": "pantry",
-     "row": "bot",
-     "rect": [
-      66,
-      1884,
-      242,
-      222
-     ],
-     "door": [
-      187,
-      1884
-     ],
-     "cy": 1861,
-     "narrow": true,
-     "seats": [],
-     "spots": {
-      "stand": [
-       [
-        106,
-        1983
-       ],
-       [
-        146,
-        2007
-       ],
-       [
-        186,
-        1983
-       ],
-       [
-        226,
-        2007
-       ],
-       [
-        266,
-        1983
-       ]
-      ]
-     }
     },
     {
      "id": "wc_m_8F",
@@ -2814,15 +2813,15 @@
      "row": "bot",
      "rect": [
       318,
-      1884,
+      1364,
       84,
-      222
+      322
      ],
      "door": [
       360,
-      1884
+      1364
      ],
-     "cy": 1861,
+     "cy": 1341,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -2830,19 +2829,19 @@
       "stand": [
        [
         340,
-        1968
+        1448
        ],
        [
         380,
-        1968
+        1448
        ],
        [
         340,
-        2042
+        1522
        ],
        [
         380,
-        2042
+        1522
        ]
       ]
      }
@@ -2854,15 +2853,15 @@
      "row": "bot",
      "rect": [
       412,
-      1884,
+      1364,
       84,
-      222
+      322
      ],
      "door": [
       454,
-      1884
+      1364
      ],
-     "cy": 1861,
+     "cy": 1341,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -2870,19 +2869,19 @@
       "stand": [
        [
         434,
-        1968
+        1448
        ],
        [
         474,
-        1968
+        1448
        ],
        [
         434,
-        2042
+        1522
        ],
        [
         474,
-        2042
+        1522
        ]
       ]
      }
@@ -2894,7 +2893,7 @@
    "name": "RA 거시 · 유가",
    "desc": "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀",
    "w": 506,
-   "h": 1808,
+   "h": 1752,
    "corridor": [
     76,
     46
@@ -2911,8 +2910,8 @@
     99,
     647,
     923,
-    1271,
-    1547
+    1215,
+    1491
    ],
    "rooms": [
     {
@@ -2948,7 +2947,8 @@
        "y": 196,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_10_ra",
@@ -2956,7 +2956,8 @@
        "y": 196,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_2",
@@ -2964,7 +2965,8 @@
        "y": 196,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_2_ra",
@@ -2972,7 +2974,8 @@
        "y": 196,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_8",
@@ -2980,7 +2983,8 @@
        "y": 196,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_8_ra",
@@ -2988,151 +2992,170 @@
        "y": 196,
        "pod": null,
        "grp": "macro_0",
-       "gname": "통화·금리팀"
+       "gname": "통화·금리팀",
+       "box": true
       },
       {
        "id": "macro_3",
        "x": 126,
-       "y": 296,
+       "y": 287,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_3_ra",
        "x": 180,
-       "y": 296,
+       "y": 287,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_4",
        "x": 254,
-       "y": 296,
+       "y": 287,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_4_ra",
        "x": 308,
-       "y": 296,
+       "y": 287,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_5",
        "x": 382,
-       "y": 296,
+       "y": 287,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_5_ra",
        "x": 436,
-       "y": 296,
+       "y": 287,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_6",
        "x": 126,
-       "y": 396,
+       "y": 363,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_6_ra",
        "x": 180,
-       "y": 396,
+       "y": 363,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_7",
        "x": 254,
-       "y": 396,
+       "y": 363,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_7_ra",
        "x": 308,
-       "y": 396,
+       "y": 363,
        "pod": null,
        "grp": "macro_1",
-       "gname": "자본시장팀"
+       "gname": "자본시장팀",
+       "box": true
       },
       {
        "id": "macro_1",
-       "x": 382,
-       "y": 396,
+       "x": 126,
+       "y": 454,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_1_ra",
-       "x": 436,
-       "y": 396,
+       "x": 180,
+       "y": 454,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_11",
-       "x": 126,
-       "y": 496,
+       "x": 254,
+       "y": 454,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_11_ra",
-       "x": 180,
-       "y": 496,
+       "x": 308,
+       "y": 454,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_12",
-       "x": 254,
-       "y": 496,
+       "x": 382,
+       "y": 454,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_12_ra",
-       "x": 308,
-       "y": 496,
+       "x": 436,
+       "y": 454,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_9",
-       "x": 382,
-       "y": 496,
+       "x": 126,
+       "y": 530,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       },
       {
        "id": "macro_9_ra",
-       "x": 436,
-       "y": 496,
+       "x": 180,
+       "y": 530,
        "pod": null,
        "grp": "macro_2",
-       "gname": "리스크·실물팀"
+       "gname": "리스크·실물팀",
+       "box": true
       }
      ]
     },
@@ -3193,7 +3216,7 @@
       66,
       946,
       430,
-      294
+      238
      ],
      "door": [
       281,
@@ -3213,7 +3236,7 @@
      "seats": [
       {
        "id": "oil_0",
-       "x": 153,
+       "x": 217,
        "y": 1020,
        "pod": null,
        "grp": null,
@@ -3221,7 +3244,7 @@
       },
       {
        "id": "oil_1",
-       "x": 254,
+       "x": 318,
        "y": 1020,
        "pod": null,
        "grp": null,
@@ -3229,7 +3252,7 @@
       },
       {
        "id": "oil_1_ra",
-       "x": 308,
+       "x": 372,
        "y": 1020,
        "pod": null,
        "grp": null,
@@ -3237,16 +3260,16 @@
       },
       {
        "id": "oil_2",
-       "x": 382,
-       "y": 1020,
+       "x": 254,
+       "y": 1109,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "oil_2_ra",
-       "x": 436,
-       "y": 1020,
+       "x": 308,
+       "y": 1109,
        "pod": null,
        "grp": null,
        "gname": null
@@ -3260,97 +3283,97 @@
      "row": "bot",
      "rect": [
       66,
-      1294,
+      1238,
       430,
       222
      ],
      "door": [
       281,
-      1294
+      1238
      ],
-     "cy": 1271,
+     "cy": 1215,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       1387,
+       1331,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        1373
+        1317
        ],
        [
         174,
-        1443
+        1387
        ],
        [
         208,
-        1373
+        1317
        ],
        [
         208,
-        1443
+        1387
        ],
        [
         242,
-        1373
+        1317
        ],
        [
         242,
-        1443
+        1387
        ],
        [
         276,
-        1373
+        1317
        ],
        [
         276,
-        1443
+        1387
        ],
        [
         310,
-        1373
+        1317
        ],
        [
         310,
-        1443
+        1387
        ],
        [
         344,
-        1373
+        1317
        ],
        [
         344,
-        1443
+        1387
        ],
        [
         378,
-        1373
+        1317
        ],
        [
         378,
-        1443
+        1387
        ],
        [
         412,
-        1373
+        1317
        ],
        [
         412,
-        1443
+        1387
        ]
       ],
       "presenter": [
        106,
-       1413
+       1357
       ],
       "screen": [
        78,
-       1365,
+       1309,
        10,
        80
       ]
@@ -3363,38 +3386,38 @@
      "row": "bot",
      "rect": [
       66,
-      1570,
+      1514,
       242,
       222
      ],
      "door": [
       187,
-      1570
+      1514
      ],
-     "cy": 1547,
+     "cy": 1491,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1669
+        1613
        ],
        [
         146,
-        1693
+        1637
        ],
        [
         186,
-        1669
+        1613
        ],
        [
         226,
-        1693
+        1637
        ],
        [
         266,
-        1669
+        1613
        ]
       ]
      }
@@ -3406,15 +3429,15 @@
      "row": "bot",
      "rect": [
       318,
-      1570,
+      1514,
       84,
       222
      ],
      "door": [
       360,
-      1570
+      1514
      ],
-     "cy": 1547,
+     "cy": 1491,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -3422,19 +3445,19 @@
       "stand": [
        [
         340,
-        1654
+        1598
        ],
        [
         380,
-        1654
+        1598
        ],
        [
         340,
-        1728
+        1672
        ],
        [
         380,
-        1728
+        1672
        ]
       ]
      }
@@ -3446,15 +3469,15 @@
      "row": "bot",
      "rect": [
       412,
-      1570,
+      1514,
       84,
       222
      ],
      "door": [
       454,
-      1570
+      1514
      ],
-     "cy": 1547,
+     "cy": 1491,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -3462,19 +3485,19 @@
       "stand": [
        [
         434,
-        1654
+        1598
        ],
        [
         474,
-        1654
+        1598
        ],
        [
         434,
-        1728
+        1672
        ],
        [
         474,
-        1728
+        1672
        ]
       ]
      }
@@ -3540,7 +3563,8 @@
        "y": 196,
        "pod": "TSM",
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_fin",
@@ -3548,7 +3572,8 @@
        "y": 196,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_biz",
@@ -3556,7 +3581,8 @@
        "y": 196,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_fin_ra",
@@ -3564,7 +3590,8 @@
        "y": 262,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_biz_ra",
@@ -3572,7 +3599,8 @@
        "y": 262,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "intc_sr",
@@ -3580,7 +3608,8 @@
        "y": 196,
        "pod": "INTC",
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_fin",
@@ -3588,7 +3617,8 @@
        "y": 196,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_biz",
@@ -3596,7 +3626,8 @@
        "y": 196,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_fin_ra",
@@ -3604,7 +3635,8 @@
        "y": 262,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_biz_ra",
@@ -3612,7 +3644,8 @@
        "y": 262,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "mu_sr",
@@ -3620,7 +3653,8 @@
        "y": 330,
        "pod": "MU",
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_fin",
@@ -3628,7 +3662,8 @@
        "y": 330,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_biz",
@@ -3636,7 +3671,8 @@
        "y": 330,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_fin_ra",
@@ -3644,7 +3680,8 @@
        "y": 396,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_biz_ra",
@@ -3652,7 +3689,8 @@
        "y": 396,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "nvda_sr",
@@ -3660,7 +3698,8 @@
        "y": 330,
        "pod": "NVDA",
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_fin",
@@ -3668,7 +3707,8 @@
        "y": 330,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_biz",
@@ -3676,7 +3716,8 @@
        "y": 330,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_fin_ra",
@@ -3684,7 +3725,8 @@
        "y": 396,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_biz_ra",
@@ -3692,7 +3734,8 @@
        "y": 396,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "amd_sr",
@@ -3700,7 +3743,8 @@
        "y": 464,
        "pod": "AMD",
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_fin",
@@ -3708,7 +3752,8 @@
        "y": 464,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_biz",
@@ -3716,7 +3761,8 @@
        "y": 464,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_fin_ra",
@@ -3724,7 +3770,8 @@
        "y": 530,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_biz_ra",
@@ -3732,7 +3779,8 @@
        "y": 530,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "alab_sr",
@@ -3740,7 +3788,8 @@
        "y": 464,
        "pod": "ALAB",
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_fin",
@@ -3748,7 +3797,8 @@
        "y": 464,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_biz",
@@ -3756,7 +3806,8 @@
        "y": 464,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_fin_ra",
@@ -3764,7 +3815,8 @@
        "y": 530,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_biz_ra",
@@ -3772,7 +3824,8 @@
        "y": 530,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       }
      ]
     },
@@ -4154,7 +4207,8 @@
        "y": 196,
        "pod": "META",
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_fin",
@@ -4162,7 +4216,8 @@
        "y": 196,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_biz",
@@ -4170,7 +4225,8 @@
        "y": 196,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_fin_ra",
@@ -4178,7 +4234,8 @@
        "y": 262,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_biz_ra",
@@ -4186,7 +4243,8 @@
        "y": 262,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "goog_sr",
@@ -4194,7 +4252,8 @@
        "y": 196,
        "pod": "GOOG",
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_fin",
@@ -4202,7 +4261,8 @@
        "y": 196,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_biz",
@@ -4210,7 +4270,8 @@
        "y": 196,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_fin_ra",
@@ -4218,7 +4279,8 @@
        "y": 262,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_biz_ra",
@@ -4226,7 +4288,8 @@
        "y": 262,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "aapl_sr",
@@ -4234,7 +4297,8 @@
        "y": 330,
        "pod": "AAPL",
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_fin",
@@ -4242,7 +4306,8 @@
        "y": 330,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_biz",
@@ -4250,7 +4315,8 @@
        "y": 330,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_fin_ra",
@@ -4258,7 +4324,8 @@
        "y": 396,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_biz_ra",
@@ -4266,7 +4333,8 @@
        "y": 396,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "msft_sr",
@@ -4274,7 +4342,8 @@
        "y": 330,
        "pod": "MSFT",
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_fin",
@@ -4282,7 +4351,8 @@
        "y": 330,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_biz",
@@ -4290,7 +4360,8 @@
        "y": 330,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_fin_ra",
@@ -4298,7 +4369,8 @@
        "y": 396,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_biz_ra",
@@ -4306,7 +4378,8 @@
        "y": 396,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "amzn_sr",
@@ -4314,7 +4387,8 @@
        "y": 464,
        "pod": "AMZN",
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_fin",
@@ -4322,7 +4396,8 @@
        "y": 464,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_biz",
@@ -4330,7 +4405,8 @@
        "y": 464,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_fin_ra",
@@ -4338,7 +4414,8 @@
        "y": 530,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_biz_ra",
@@ -4346,7 +4423,8 @@
        "y": 530,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       }
      ]
     },
@@ -4479,7 +4557,8 @@
        "y": 988,
        "pod": "PLTR",
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_fin",
@@ -4487,7 +4566,8 @@
        "y": 988,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_biz",
@@ -4495,7 +4575,8 @@
        "y": 988,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_fin_ra",
@@ -4503,7 +4584,8 @@
        "y": 1054,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_biz_ra",
@@ -4511,7 +4593,8 @@
        "y": 1054,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "tsla_sr",
@@ -4519,7 +4602,8 @@
        "y": 988,
        "pod": "TSLA",
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_fin",
@@ -4527,7 +4611,8 @@
        "y": 988,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_biz",
@@ -4535,7 +4620,8 @@
        "y": 988,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_fin_ra",
@@ -4543,7 +4629,8 @@
        "y": 1054,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_biz_ra",
@@ -4551,7 +4638,8 @@
        "y": 1054,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "spcx_sr",
@@ -4559,7 +4647,8 @@
        "y": 1121,
        "pod": "SPCX",
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_fin",
@@ -4567,7 +4656,8 @@
        "y": 1121,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_biz",
@@ -4575,7 +4665,8 @@
        "y": 1121,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_fin_ra",
@@ -4583,7 +4674,8 @@
        "y": 1187,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_biz_ra",
@@ -4591,7 +4683,8 @@
        "y": 1187,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "ant_sr",
@@ -4599,7 +4692,8 @@
        "y": 1121,
        "pod": "ANT",
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_fin",
@@ -4607,7 +4701,8 @@
        "y": 1121,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_biz",
@@ -4615,7 +4710,8 @@
        "y": 1121,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_fin_ra",
@@ -4623,7 +4719,8 @@
        "y": 1187,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_biz_ra",
@@ -4631,7 +4728,8 @@
        "y": 1187,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       }
      ]
     },
@@ -4922,7 +5020,8 @@
        "y": 196,
        "pod": "OR",
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_fin",
@@ -4930,7 +5029,8 @@
        "y": 196,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_biz",
@@ -4938,7 +5038,8 @@
        "y": 196,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_fin_ra",
@@ -4946,7 +5047,8 @@
        "y": 262,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_biz_ra",
@@ -4954,7 +5056,8 @@
        "y": 262,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "mc_sr",
@@ -4962,7 +5065,8 @@
        "y": 196,
        "pod": "MC",
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_fin",
@@ -4970,7 +5074,8 @@
        "y": 196,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_biz",
@@ -4978,7 +5083,8 @@
        "y": 196,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_fin_ra",
@@ -4986,7 +5092,8 @@
        "y": 262,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_biz_ra",
@@ -4994,7 +5101,8 @@
        "y": 262,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "ker_sr",
@@ -5002,7 +5110,8 @@
        "y": 330,
        "pod": "KER",
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_fin",
@@ -5010,7 +5119,8 @@
        "y": 330,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_biz",
@@ -5018,7 +5128,8 @@
        "y": 330,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_fin_ra",
@@ -5026,7 +5137,8 @@
        "y": 396,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_biz_ra",
@@ -5034,7 +5146,8 @@
        "y": 396,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "kr_sr",
@@ -5042,7 +5155,8 @@
        "y": 330,
        "pod": "KR",
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_fin",
@@ -5050,7 +5164,8 @@
        "y": 330,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_biz",
@@ -5058,7 +5173,8 @@
        "y": 330,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_fin_ra",
@@ -5066,7 +5182,8 @@
        "y": 396,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_biz_ra",
@@ -5074,7 +5191,8 @@
        "y": 396,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "cost_sr",
@@ -5082,7 +5200,8 @@
        "y": 464,
        "pod": "COST",
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_fin",
@@ -5090,7 +5209,8 @@
        "y": 464,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_biz",
@@ -5098,7 +5218,8 @@
        "y": 464,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_fin_ra",
@@ -5106,7 +5227,8 @@
        "y": 530,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_biz_ra",
@@ -5114,7 +5236,8 @@
        "y": 530,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       }
      ]
     },
@@ -5247,7 +5370,8 @@
        "y": 988,
        "pod": "LLY",
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_fin",
@@ -5255,7 +5379,8 @@
        "y": 988,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_biz",
@@ -5263,7 +5388,8 @@
        "y": 988,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_fin_ra",
@@ -5271,7 +5397,8 @@
        "y": 1054,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_biz_ra",
@@ -5279,7 +5406,8 @@
        "y": 1054,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "jnj_sr",
@@ -5287,7 +5415,8 @@
        "y": 988,
        "pod": "JNJ",
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_fin",
@@ -5295,7 +5424,8 @@
        "y": 988,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_biz",
@@ -5303,7 +5433,8 @@
        "y": 988,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_fin_ra",
@@ -5311,7 +5442,8 @@
        "y": 1054,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_biz_ra",
@@ -5319,7 +5451,8 @@
        "y": 1054,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "pfe_sr",
@@ -5327,7 +5460,8 @@
        "y": 1121,
        "pod": "PFE",
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_fin",
@@ -5335,7 +5469,8 @@
        "y": 1121,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_biz",
@@ -5343,7 +5478,8 @@
        "y": 1121,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_fin_ra",
@@ -5351,7 +5487,8 @@
        "y": 1187,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_biz_ra",
@@ -5359,7 +5496,8 @@
        "y": 1187,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       }
      ]
     },
@@ -5596,7 +5734,7 @@
    "name": "규제·뉴스 · 여론 · 신종목발굴",
    "desc": "감독·규제·정치·법률·뉴스 데스크, 여론 분석팀(주요 인사 발언 추적), 신종목발굴팀",
    "w": 506,
-   "h": 1670,
+   "h": 1558,
    "corridor": [
     76,
     46
@@ -5611,10 +5749,10 @@
    ],
    "aisles": [
     99,
-    447,
-    795,
-    1071,
-    1347
+    391,
+    683,
+    959,
+    1235
    ],
    "rooms": [
     {
@@ -5626,7 +5764,7 @@
       66,
       122,
       430,
-      294
+      238
      ],
      "door": [
       281,
@@ -5646,7 +5784,7 @@
      "seats": [
       {
        "id": "reg_0",
-       "x": 153,
+       "x": 217,
        "y": 196,
        "pod": null,
        "grp": null,
@@ -5654,7 +5792,7 @@
       },
       {
        "id": "reg_2",
-       "x": 254,
+       "x": 318,
        "y": 196,
        "pod": null,
        "grp": null,
@@ -5662,7 +5800,7 @@
       },
       {
        "id": "reg_2_ra",
-       "x": 308,
+       "x": 372,
        "y": 196,
        "pod": null,
        "grp": null,
@@ -5670,16 +5808,16 @@
       },
       {
        "id": "reg_1",
-       "x": 382,
-       "y": 196,
+       "x": 254,
+       "y": 285,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "reg_1_ra",
-       "x": 436,
-       "y": 196,
+       "x": 308,
+       "y": 285,
        "pod": null,
        "grp": null,
        "gname": null
@@ -5693,15 +5831,15 @@
      "row": "bot",
      "rect": [
       66,
-      470,
+      414,
       430,
-      294
+      238
      ],
      "door": [
       281,
-      470
+      414
      ],
-     "cy": 447,
+     "cy": 391,
      "narrow": true,
      "vibe": {
       "chat": 0.55,
@@ -5716,56 +5854,56 @@
      "seats": [
       {
        "id": "sns_0",
-       "x": 153,
-       "y": 544,
+       "x": 217,
+       "y": 488,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "sns_2",
-       "x": 254,
-       "y": 544,
+       "x": 318,
+       "y": 488,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "sns_2_ra",
-       "x": 308,
-       "y": 544,
+       "x": 372,
+       "y": 488,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "sns_3",
-       "x": 382,
-       "y": 544,
+       "x": 190,
+       "y": 577,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "sns_3_ra",
-       "x": 436,
-       "y": 544,
+       "x": 244,
+       "y": 577,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "sns_1",
-       "x": 254,
-       "y": 644,
+       "x": 318,
+       "y": 577,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "sns_1_ra",
-       "x": 308,
-       "y": 644,
+       "x": 372,
+       "y": 577,
        "pod": null,
        "grp": null,
        "gname": null
@@ -5779,15 +5917,15 @@
      "row": "bot",
      "rect": [
       66,
-      818,
+      706,
       430,
       222
      ],
      "door": [
       281,
-      818
+      706
      ],
-     "cy": 795,
+     "cy": 683,
      "narrow": true,
      "vibe": {
       "chat": 0.45,
@@ -5802,7 +5940,7 @@
       {
        "id": "scout_0",
        "x": 244,
-       "y": 892,
+       "y": 780,
        "pod": null,
        "grp": null,
        "gname": null
@@ -5810,7 +5948,7 @@
       {
        "id": "scout_1",
        "x": 318,
-       "y": 892,
+       "y": 780,
        "pod": null,
        "grp": null,
        "gname": null
@@ -5824,97 +5962,97 @@
      "row": "bot",
      "rect": [
       66,
-      1094,
+      982,
       430,
       222
      ],
      "door": [
       281,
-      1094
+      982
      ],
-     "cy": 1071,
+     "cy": 959,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       1187,
+       1075,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        1173
+        1061
        ],
        [
         174,
-        1243
+        1131
        ],
        [
         208,
-        1173
+        1061
        ],
        [
         208,
-        1243
+        1131
        ],
        [
         242,
-        1173
+        1061
        ],
        [
         242,
-        1243
+        1131
        ],
        [
         276,
-        1173
+        1061
        ],
        [
         276,
-        1243
+        1131
        ],
        [
         310,
-        1173
+        1061
        ],
        [
         310,
-        1243
+        1131
        ],
        [
         344,
-        1173
+        1061
        ],
        [
         344,
-        1243
+        1131
        ],
        [
         378,
-        1173
+        1061
        ],
        [
         378,
-        1243
+        1131
        ],
        [
         412,
-        1173
+        1061
        ],
        [
         412,
-        1243
+        1131
        ]
       ],
       "presenter": [
        106,
-       1213
+       1101
       ],
       "screen": [
        78,
-       1165,
+       1053,
        10,
        80
       ]
@@ -5927,38 +6065,38 @@
      "row": "bot",
      "rect": [
       66,
-      1370,
+      1258,
       242,
       222
      ],
      "door": [
       187,
-      1370
+      1258
      ],
-     "cy": 1347,
+     "cy": 1235,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1469
+        1357
        ],
        [
         146,
-        1493
+        1381
        ],
        [
         186,
-        1469
+        1357
        ],
        [
         226,
-        1493
+        1381
        ],
        [
         266,
-        1469
+        1357
        ]
       ]
      }
@@ -5970,15 +6108,15 @@
      "row": "bot",
      "rect": [
       318,
-      1370,
+      1258,
       84,
       222
      ],
      "door": [
       360,
-      1370
+      1258
      ],
-     "cy": 1347,
+     "cy": 1235,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -5986,19 +6124,19 @@
       "stand": [
        [
         340,
-        1454
+        1342
        ],
        [
         380,
-        1454
+        1342
        ],
        [
         340,
-        1528
+        1416
        ],
        [
         380,
-        1528
+        1416
        ]
       ]
      }
@@ -6010,15 +6148,15 @@
      "row": "bot",
      "rect": [
       412,
-      1370,
+      1258,
       84,
       222
      ],
      "door": [
       454,
-      1370
+      1258
      ],
-     "cy": 1347,
+     "cy": 1235,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -6026,19 +6164,19 @@
       "stand": [
        [
         434,
-        1454
+        1342
        ],
        [
         474,
-        1454
+        1342
        ],
        [
         434,
-        1528
+        1416
        ],
        [
         474,
-        1528
+        1416
        ]
       ]
      }
@@ -6046,7 +6184,7 @@
    ],
    "bridge": [
     33,
-    1640
+    1528
    ]
   },
   {
@@ -6054,7 +6192,7 @@
    "name": "HR · 행정/서무",
    "desc": "성과평가·보상, 교육, 조직·승진·배치, 채용·구조조정, 조직문화, 행정/서무",
    "w": 506,
-   "h": 1812,
+   "h": 1772,
    "corridor": [
     76,
     46
@@ -6069,11 +6207,11 @@
    ],
    "aisles": [
     99,
-    375,
-    651,
-    999,
-    1275,
-    1551
+    391,
+    667,
+    959,
+    1235,
+    1511
    ],
    "rooms": [
     {
@@ -6085,7 +6223,7 @@
       66,
       122,
       430,
-      222
+      238
      ],
      "door": [
       281,
@@ -6105,14 +6243,6 @@
      "seats": [
       {
        "id": "hr_5",
-       "x": 133,
-       "y": 196,
-       "pod": null,
-       "grp": null,
-       "gname": null
-      },
-      {
-       "id": "hr_1",
        "x": 207,
        "y": 196,
        "pod": null,
@@ -6120,7 +6250,7 @@
        "gname": null
       },
       {
-       "id": "hr_3",
+       "id": "hr_1",
        "x": 281,
        "y": 196,
        "pod": null,
@@ -6128,7 +6258,7 @@
        "gname": null
       },
       {
-       "id": "hr_4",
+       "id": "hr_3",
        "x": 355,
        "y": 196,
        "pod": null,
@@ -6136,9 +6266,17 @@
        "gname": null
       },
       {
+       "id": "hr_4",
+       "x": 244,
+       "y": 285,
+       "pod": null,
+       "grp": null,
+       "gname": null
+      },
+      {
        "id": "hr_2",
-       "x": 429,
-       "y": 196,
+       "x": 318,
+       "y": 285,
        "pod": null,
        "grp": null,
        "gname": null
@@ -6152,15 +6290,15 @@
      "row": "bot",
      "rect": [
       66,
-      398,
+      414,
       430,
       222
      ],
      "door": [
       281,
-      398
+      414
      ],
-     "cy": 375,
+     "cy": 391,
      "narrow": true,
      "vibe": {
       "chat": 0.4,
@@ -6174,7 +6312,7 @@
       {
        "id": "admin_0",
        "x": 281,
-       "y": 472,
+       "y": 488,
        "pod": null,
        "grp": null,
        "gname": null
@@ -6188,45 +6326,45 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
-      294
+      238
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [
       {
        "id": "brief_0",
-       "x": 170,
-       "y": 748,
+       "x": 244,
+       "y": 764,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "brief_1",
-       "x": 244,
-       "y": 748,
+       "x": 318,
+       "y": 764,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "brief_2",
-       "x": 318,
-       "y": 748,
+       "x": 244,
+       "y": 853,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "brief_3",
-       "x": 392,
-       "y": 748,
+       "x": 318,
+       "y": 853,
        "pod": null,
        "grp": null,
        "gname": null
@@ -6240,44 +6378,44 @@
      "row": "bot",
      "rect": [
       66,
-      1022,
+      982,
       242,
       222
      ],
      "door": [
       187,
-      1022
+      982
      ],
-     "cy": 999,
+     "cy": 959,
      "narrow": true,
      "seats": [
       {
        "id": "hr_0",
        "x": 187,
-       "y": 1121,
+       "y": 1081,
        "big": true
       }
      ],
      "visit": [
       187,
-      1211
+      1171
      ],
      "wait": [
       [
        235,
-       1008
+       968
       ],
       [
        261,
-       1008
+       968
       ],
       [
        287,
-       1008
+       968
       ],
       [
        313,
-       1008
+       968
       ]
      ]
     },
@@ -6288,15 +6426,15 @@
      "row": "bot",
      "rect": [
       318,
-      1022,
+      982,
       84,
       222
      ],
      "door": [
       360,
-      1022
+      982
      ],
-     "cy": 999,
+     "cy": 959,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -6304,19 +6442,19 @@
       "stand": [
        [
         340,
-        1106
+        1066
        ],
        [
         380,
-        1106
+        1066
        ],
        [
         340,
-        1180
+        1140
        ],
        [
         380,
-        1180
+        1140
        ]
       ]
      }
@@ -6328,15 +6466,15 @@
      "row": "bot",
      "rect": [
       412,
-      1022,
+      982,
       84,
       222
      ],
      "door": [
       454,
-      1022
+      982
      ],
-     "cy": 999,
+     "cy": 959,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -6344,19 +6482,19 @@
       "stand": [
        [
         434,
-        1106
+        1066
        ],
        [
         474,
-        1106
+        1066
        ],
        [
         434,
-        1180
+        1140
        ],
        [
         474,
-        1180
+        1140
        ]
       ]
      }
@@ -6368,97 +6506,97 @@
      "row": "bot",
      "rect": [
       66,
-      1298,
+      1258,
       430,
       222
      ],
      "door": [
       281,
-      1298
+      1258
      ],
-     "cy": 1275,
+     "cy": 1235,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       1391,
+       1351,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        1377
+        1337
        ],
        [
         174,
-        1447
+        1407
        ],
        [
         208,
-        1377
+        1337
        ],
        [
         208,
-        1447
+        1407
        ],
        [
         242,
-        1377
+        1337
        ],
        [
         242,
-        1447
+        1407
        ],
        [
         276,
-        1377
+        1337
        ],
        [
         276,
-        1447
+        1407
        ],
        [
         310,
-        1377
+        1337
        ],
        [
         310,
-        1447
+        1407
        ],
        [
         344,
-        1377
+        1337
        ],
        [
         344,
-        1447
+        1407
        ],
        [
         378,
-        1377
+        1337
        ],
        [
         378,
-        1447
+        1407
        ],
        [
         412,
-        1377
+        1337
        ],
        [
         412,
-        1447
+        1407
        ]
       ],
       "presenter": [
        106,
-       1417
+       1377
       ],
       "screen": [
        78,
-       1369,
+       1329,
        10,
        80
       ]
@@ -6471,38 +6609,38 @@
      "row": "bot",
      "rect": [
       66,
-      1574,
+      1534,
       430,
       222
      ],
      "door": [
       281,
-      1574
+      1534
      ],
-     "cy": 1551,
+     "cy": 1511,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1673
+        1633
        ],
        [
         193,
-        1697
+        1657
        ],
        [
         280,
-        1673
+        1633
        ],
        [
         367,
-        1697
+        1657
        ],
        [
         454,
-        1673
+        1633
        ]
       ]
      }
@@ -6514,7 +6652,7 @@
    "name": "로비 · 클라이언트",
    "desc": "안내 데스크, 클라이언트팀 창구, 리포트 라이브러리, 고객 라운지",
    "w": 506,
-   "h": 1802,
+   "h": 1818,
    "corridor": [
     76,
     46
@@ -6530,10 +6668,10 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219,
+    1495
    ],
    "rooms": [
     {
@@ -6588,7 +6726,7 @@
       66,
       398,
       430,
-      222
+      238
      ],
      "door": [
       281,
@@ -6608,7 +6746,7 @@
      "seats": [
       {
        "id": "client_head",
-       "x": 207,
+       "x": 244,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -6616,7 +6754,7 @@
       },
       {
        "id": "client_1",
-       "x": 281,
+       "x": 318,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -6624,8 +6762,8 @@
       },
       {
        "id": "client_2",
-       "x": 355,
-       "y": 472,
+       "x": 281,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
@@ -6639,15 +6777,15 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "vibe": {
       "chat": 0.55,
@@ -6662,7 +6800,7 @@
       {
        "id": "cafe_0",
        "x": 281,
-       "y": 748,
+       "y": 764,
        "pod": null,
        "grp": null,
        "gname": null
@@ -6672,23 +6810,23 @@
       "stand": [
        [
         106,
-        773
+        789
        ],
        [
         193,
-        797
+        813
        ],
        [
         280,
-        773
+        789
        ],
        [
         367,
-        797
+        813
        ],
        [
         454,
-        773
+        789
        ]
       ]
      }
@@ -6700,38 +6838,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -6743,38 +6881,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
+        1341
        ]
       ]
      }
@@ -6786,15 +6924,15 @@
      "row": "bot",
      "rect": [
       66,
-      1502,
+      1518,
       242,
       222
      ],
      "door": [
       187,
-      1502
+      1518
      ],
-     "cy": 1479,
+     "cy": 1495,
      "narrow": true,
      "seats": []
     },
@@ -6805,15 +6943,15 @@
      "row": "bot",
      "rect": [
       318,
-      1502,
+      1518,
       84,
       222
      ],
      "door": [
       360,
-      1502
+      1518
      ],
-     "cy": 1479,
+     "cy": 1495,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -6821,19 +6959,19 @@
       "stand": [
        [
         340,
-        1586
+        1602
        ],
        [
         380,
-        1586
+        1602
        ],
        [
         340,
-        1660
+        1676
        ],
        [
         380,
-        1660
+        1676
        ]
       ]
      }
@@ -6845,15 +6983,15 @@
      "row": "bot",
      "rect": [
       412,
-      1502,
+      1518,
       84,
       222
      ],
      "door": [
       454,
-      1502
+      1518
      ],
-     "cy": 1479,
+     "cy": 1495,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -6861,19 +6999,19 @@
       "stand": [
        [
         434,
-        1586
+        1602
        ],
        [
         474,
-        1586
+        1602
        ],
        [
         434,
-        1660
+        1676
        ],
        [
         474,
-        1660
+        1676
        ]
       ]
      }
@@ -6881,7 +7019,7 @@
    ],
    "gate": [
     33,
-    1772
+    1788
    ]
   },
   {
@@ -6889,7 +7027,7 @@
    "name": "데이터센터 · 기록보관소",
    "desc": "수집 서버실, 운영 상황판, 기록연구팀, 기록보관소",
    "w": 506,
-   "h": 1820,
+   "h": 1764,
    "corridor": [
     76,
     46
@@ -6906,9 +7044,9 @@
     99,
     383,
     659,
-    1007,
-    1283,
-    1559
+    951,
+    1227,
+    1503
    ],
    "rooms": [
     {
@@ -7000,18 +7138,61 @@
      ]
     },
     {
+     "id": "b1_store",
+     "name": "자재실",
+     "type": "pantry",
+     "row": "bot",
+     "rect": [
+      66,
+      682,
+      211,
+      238
+     ],
+     "door": [
+      171,
+      682
+     ],
+     "cy": 659,
+     "narrow": true,
+     "seats": [],
+     "spots": {
+      "stand": [
+       [
+        106,
+        789
+       ],
+       [
+        138,
+        813
+       ],
+       [
+        170,
+        789
+       ],
+       [
+        202,
+        813
+       ],
+       [
+        234,
+        789
+       ]
+      ]
+     }
+    },
+    {
      "id": "records_desk",
      "name": "기록연구팀",
      "type": "team",
      "row": "bot",
      "rect": [
-      66,
+      287,
       682,
-      430,
-      294
+      209,
+      238
      ],
      "door": [
-      281,
+      391,
       682
      ],
      "cy": 659,
@@ -7028,7 +7209,7 @@
      "seats": [
       {
        "id": "records_0",
-       "x": 170,
+       "x": 354,
        "y": 756,
        "pod": null,
        "grp": null,
@@ -7036,7 +7217,7 @@
       },
       {
        "id": "records_1",
-       "x": 244,
+       "x": 428,
        "y": 756,
        "pod": null,
        "grp": null,
@@ -7044,16 +7225,16 @@
       },
       {
        "id": "records_3",
-       "x": 318,
-       "y": 756,
+       "x": 354,
+       "y": 845,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "records_2",
-       "x": 392,
-       "y": 756,
+       "x": 428,
+       "y": 845,
        "pod": null,
        "grp": null,
        "gname": null
@@ -7067,161 +7248,38 @@
      "row": "bot",
      "rect": [
       66,
-      1030,
+      974,
       430,
       222
      ],
      "door": [
       281,
-      1030
+      974
      ],
-     "cy": 1007,
+     "cy": 951,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1129
+        1073
        ],
        [
         193,
-        1153
+        1097
        ],
        [
         280,
-        1129
+        1073
        ],
        [
         367,
-        1153
+        1097
        ],
        [
         454,
-        1129
-       ]
-      ]
-     }
-    },
-    {
-     "id": "b1_store",
-     "name": "자재실",
-     "type": "pantry",
-     "row": "bot",
-     "rect": [
-      66,
-      1306,
-      242,
-      222
-     ],
-     "door": [
-      187,
-      1306
-     ],
-     "cy": 1283,
-     "narrow": true,
-     "seats": [],
-     "spots": {
-      "stand": [
-       [
-        106,
-        1405
-       ],
-       [
-        146,
-        1429
-       ],
-       [
-        186,
-        1405
-       ],
-       [
-        226,
-        1429
-       ],
-       [
-        266,
-        1405
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_B1",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      318,
-      1306,
-      84,
-      222
-     ],
-     "door": [
-      360,
-      1306
-     ],
-     "cy": 1283,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        340,
-        1390
-       ],
-       [
-        380,
-        1390
-       ],
-       [
-        340,
-        1464
-       ],
-       [
-        380,
-        1464
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_B1",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      412,
-      1306,
-      84,
-      222
-     ],
-     "door": [
-      454,
-      1306
-     ],
-     "cy": 1283,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        434,
-        1390
-       ],
-       [
-        474,
-        1390
-       ],
-       [
-        434,
-        1464
-       ],
-       [
-        474,
-        1464
+        1073
        ]
       ]
      }
@@ -7233,38 +7291,118 @@
      "row": "bot",
      "rect": [
       66,
-      1582,
+      1250,
       430,
       222
      ],
      "door": [
       281,
-      1582
+      1250
      ],
-     "cy": 1559,
+     "cy": 1227,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1681
+        1349
        ],
        [
         193,
-        1705
+        1373
        ],
        [
         280,
-        1681
+        1349
        ],
        [
         367,
-        1705
+        1373
        ],
        [
         454,
-        1681
+        1349
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_m_B1",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      66,
+      1526,
+      210,
+      222
+     ],
+     "door": [
+      171,
+      1526
+     ],
+     "cy": 1503,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        88,
+        1610
+       ],
+       [
+        254,
+        1610
+       ],
+       [
+        88,
+        1684
+       ],
+       [
+        254,
+        1684
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_B1",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      286,
+      1526,
+      210,
+      222
+     ],
+     "door": [
+      391,
+      1526
+     ],
+     "cy": 1503,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        308,
+        1610
+       ],
+       [
+        474,
+        1610
+       ],
+       [
+        308,
+        1684
+       ],
+       [
+        474,
+        1684
        ]
       ]
      }
@@ -7276,7 +7414,7 @@
    "name": "연구소 해외협력",
    "desc": "해외협력실, 지사 화상 회의실 (해외 지사 13곳과 연결)",
    "w": 506,
-   "h": 1250,
+   "h": 1266,
    "corridor": [
     76,
     46
@@ -7291,9 +7429,9 @@
    ],
    "aisles": [
     99,
-    375,
-    651,
-    927
+    391,
+    667,
+    943
    ],
    "rooms": [
     {
@@ -7305,7 +7443,7 @@
       66,
       122,
       430,
-      222
+      238
      ],
      "door": [
       281,
@@ -7316,14 +7454,6 @@
      "seats": [
       {
        "id": "lab_intl_0",
-       "x": 133,
-       "y": 196,
-       "pod": null,
-       "grp": null,
-       "gname": null
-      },
-      {
-       "id": "lab_intl_2",
        "x": 207,
        "y": 196,
        "pod": null,
@@ -7331,7 +7461,7 @@
        "gname": null
       },
       {
-       "id": "lab_intl_3",
+       "id": "lab_intl_2",
        "x": 281,
        "y": 196,
        "pod": null,
@@ -7339,7 +7469,7 @@
        "gname": null
       },
       {
-       "id": "lab_intl_1",
+       "id": "lab_intl_3",
        "x": 355,
        "y": 196,
        "pod": null,
@@ -7347,9 +7477,17 @@
        "gname": null
       },
       {
+       "id": "lab_intl_1",
+       "x": 244,
+       "y": 285,
+       "pod": null,
+       "grp": null,
+       "gname": null
+      },
+      {
        "id": "lab_intl_4",
-       "x": 429,
-       "y": 196,
+       "x": 318,
+       "y": 285,
        "pod": null,
        "grp": null,
        "gname": null
@@ -7363,97 +7501,97 @@
      "row": "bot",
      "rect": [
       66,
-      398,
+      414,
       430,
       222
      ],
      "door": [
       281,
-      398
+      414
      ],
-     "cy": 375,
+     "cy": 391,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       491,
+       507,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        477
+        493
        ],
        [
         174,
-        547
+        563
        ],
        [
         208,
-        477
+        493
        ],
        [
         208,
-        547
+        563
        ],
        [
         242,
-        477
+        493
        ],
        [
         242,
-        547
+        563
        ],
        [
         276,
-        477
+        493
        ],
        [
         276,
-        547
+        563
        ],
        [
         310,
-        477
+        493
        ],
        [
         310,
-        547
+        563
        ],
        [
         344,
-        477
+        493
        ],
        [
         344,
-        547
+        563
        ],
        [
         378,
-        477
+        493
        ],
        [
         378,
-        547
+        563
        ],
        [
         412,
-        477
+        493
        ],
        [
         412,
-        547
+        563
        ]
       ],
       "presenter": [
        106,
-       517
+       533
       ],
       "screen": [
        78,
-       469,
+       485,
        10,
        80
       ]
@@ -7466,38 +7604,38 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        773
+        789
        ],
        [
         193,
-        797
+        813
        ],
        [
         280,
-        773
+        789
        ],
        [
         367,
-        797
+        813
        ],
        [
         454,
-        773
+        789
        ]
       ]
      }
@@ -7509,15 +7647,15 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       210,
       222
      ],
      "door": [
       171,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "gender": "m",
@@ -7525,19 +7663,19 @@
       "stand": [
        [
         88,
-        1034
+        1050
        ],
        [
         254,
-        1034
+        1050
        ],
        [
         88,
-        1108
+        1124
        ],
        [
         254,
-        1108
+        1124
        ]
       ]
      }
@@ -7549,15 +7687,15 @@
      "row": "bot",
      "rect": [
       286,
-      950,
+      966,
       210,
       222
      ],
      "door": [
       391,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "gender": "f",
@@ -7565,19 +7703,19 @@
       "stand": [
        [
         308,
-        1034
+        1050
        ],
        [
         474,
-        1034
+        1050
        ],
        [
         308,
-        1108
+        1124
        ],
        [
         474,
-        1108
+        1124
        ]
       ]
      }
@@ -7585,7 +7723,7 @@
    ],
    "bridge": [
     33,
-    1220
+    1236
    ]
   },
   {
@@ -8872,7 +9010,7 @@
    "name": "런던 지사",
    "desc": "AURUM 런던 지사 (영국)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -8888,10 +9026,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -8950,11 +9087,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -8962,7 +9099,7 @@
      "seats": [
       {
        "id": "office_0_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -8970,7 +9107,7 @@
       },
       {
        "id": "office_0_ops",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -8978,21 +9115,101 @@
       },
       {
        "id": "office_0_l1",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_0_l2",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_LON",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_LON",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "lon_meeting",
@@ -9001,97 +9218,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -9104,38 +9321,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -9147,118 +9364,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_LON",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_LON",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -9278,7 +9415,7 @@
    "name": "싱가포르 지사",
    "desc": "AURUM 싱가포르 지사 (싱가포르)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -9294,10 +9431,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -9356,11 +9492,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -9368,7 +9504,7 @@
      "seats": [
       {
        "id": "office_1_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -9376,7 +9512,7 @@
       },
       {
        "id": "office_1_l1",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -9384,21 +9520,101 @@
       },
       {
        "id": "office_1_l2",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_1_ops",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_SIN",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_SIN",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "sin_meeting",
@@ -9407,97 +9623,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -9510,38 +9726,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -9553,118 +9769,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_SIN",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_SIN",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -9684,7 +9820,7 @@
    "name": "파리 지사",
    "desc": "AURUM 파리 지사 (프랑스)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -9700,10 +9836,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -9762,11 +9897,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -9774,7 +9909,7 @@
      "seats": [
       {
        "id": "office_2_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -9782,7 +9917,7 @@
       },
       {
        "id": "office_2_l2",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -9790,21 +9925,101 @@
       },
       {
        "id": "office_2_l1",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_2_ops",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_PAR",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_PAR",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "par_meeting",
@@ -9813,97 +10028,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -9916,38 +10131,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -9959,118 +10174,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_PAR",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_PAR",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -10090,7 +10225,7 @@
    "name": "뉴욕 지사",
    "desc": "AURUM 뉴욕 지사 (미국)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -10106,10 +10241,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -10168,11 +10302,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -10180,7 +10314,7 @@
      "seats": [
       {
        "id": "office_3_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -10188,7 +10322,7 @@
       },
       {
        "id": "office_3_l2",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -10196,21 +10330,101 @@
       },
       {
        "id": "office_3_ops",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_3_l1",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_NYC",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_NYC",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "nyc_meeting",
@@ -10219,97 +10433,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -10322,38 +10536,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -10365,118 +10579,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_NYC",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_NYC",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -10496,7 +10630,7 @@
    "name": "프랑크푸르트 지사",
    "desc": "AURUM 프랑크푸르트 지사 (독일)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -10512,10 +10646,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -10574,11 +10707,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -10586,7 +10719,7 @@
      "seats": [
       {
        "id": "office_4_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -10594,7 +10727,7 @@
       },
       {
        "id": "office_4_ops",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -10602,21 +10735,101 @@
       },
       {
        "id": "office_4_l1",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_4_l2",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_FRA",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_FRA",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "fra_meeting",
@@ -10625,97 +10838,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -10728,38 +10941,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -10771,118 +10984,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_FRA",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_FRA",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -10902,7 +11035,7 @@
    "name": "호찌민 지사",
    "desc": "AURUM 호찌민 지사 (베트남)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -10918,10 +11051,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -10980,11 +11112,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -10992,7 +11124,7 @@
      "seats": [
       {
        "id": "office_5_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -11000,7 +11132,7 @@
       },
       {
        "id": "office_5_ops",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -11008,21 +11140,101 @@
       },
       {
        "id": "office_5_l2",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_5_l1",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_HCM",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_HCM",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "hcm_meeting",
@@ -11031,97 +11243,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -11134,38 +11346,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -11177,118 +11389,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_HCM",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_HCM",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -11308,7 +11440,7 @@
    "name": "상하이 지사",
    "desc": "AURUM 상하이 지사 (중국)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -11324,10 +11456,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -11386,11 +11517,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -11398,7 +11529,7 @@
      "seats": [
       {
        "id": "office_6_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -11406,7 +11537,7 @@
       },
       {
        "id": "office_6_l1",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -11414,21 +11545,101 @@
       },
       {
        "id": "office_6_l2",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_6_ops",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_SHA",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_SHA",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "sha_meeting",
@@ -11437,97 +11648,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -11540,38 +11751,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -11583,118 +11794,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_SHA",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_SHA",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -11714,7 +11845,7 @@
    "name": "도쿄 지사",
    "desc": "AURUM 도쿄 지사 (일본)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -11730,10 +11861,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -11792,11 +11922,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -11804,7 +11934,7 @@
      "seats": [
       {
        "id": "office_7_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -11812,7 +11942,7 @@
       },
       {
        "id": "office_7_ops",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -11820,21 +11950,101 @@
       },
       {
        "id": "office_7_l1",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_7_l2",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_TYO",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_TYO",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "tyo_meeting",
@@ -11843,97 +12053,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -11946,38 +12156,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -11989,118 +12199,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_TYO",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_TYO",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -12120,7 +12250,7 @@
    "name": "홍콩 지사",
    "desc": "AURUM 홍콩 지사 (홍콩)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -12136,10 +12266,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -12198,11 +12327,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -12210,7 +12339,7 @@
      "seats": [
       {
        "id": "office_8_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -12218,7 +12347,7 @@
       },
       {
        "id": "office_8_l1",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -12226,21 +12355,101 @@
       },
       {
        "id": "office_8_ops",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_8_l2",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_HKG",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_HKG",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "hkg_meeting",
@@ -12249,97 +12458,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -12352,38 +12561,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -12395,118 +12604,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_HKG",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_HKG",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -12526,7 +12655,7 @@
    "name": "뭄바이 지사",
    "desc": "AURUM 뭄바이 지사 (인도)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -12542,10 +12671,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -12604,11 +12732,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -12616,7 +12744,7 @@
      "seats": [
       {
        "id": "office_9_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -12624,7 +12752,7 @@
       },
       {
        "id": "office_9_l1",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -12632,21 +12760,101 @@
       },
       {
        "id": "office_9_l2",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_9_ops",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_MUM",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_MUM",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "mum_meeting",
@@ -12655,97 +12863,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -12758,38 +12966,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -12801,118 +13009,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_MUM",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_MUM",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -12932,7 +13060,7 @@
    "name": "두바이 지사",
    "desc": "AURUM 두바이 지사 (아랍에미리트)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -12948,10 +13076,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -13010,11 +13137,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -13022,7 +13149,7 @@
      "seats": [
       {
        "id": "office_10_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -13030,7 +13157,7 @@
       },
       {
        "id": "office_10_ops",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -13038,21 +13165,101 @@
       },
       {
        "id": "office_10_l1",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_10_l2",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_DXB",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_DXB",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "dxb_meeting",
@@ -13061,97 +13268,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -13164,38 +13371,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -13207,118 +13414,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_DXB",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_DXB",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -13338,7 +13465,7 @@
    "name": "모스크바 지사",
    "desc": "AURUM 모스크바 지사 (러시아)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -13354,10 +13481,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -13416,11 +13542,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -13428,7 +13554,7 @@
      "seats": [
       {
        "id": "office_11_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -13436,7 +13562,7 @@
       },
       {
        "id": "office_11_ops",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -13444,21 +13570,101 @@
       },
       {
        "id": "office_11_l1",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_11_l2",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_MOW",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_MOW",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "mow_meeting",
@@ -13467,97 +13673,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -13570,38 +13776,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -13613,118 +13819,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_MOW",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_MOW",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }
@@ -13744,7 +13870,7 @@
    "name": "샌프란시스코 지사",
    "desc": "AURUM 샌프란시스코 지사 (미국)",
    "w": 506,
-   "h": 1740,
+   "h": 1480,
    "corridor": [
     76,
     46
@@ -13760,10 +13886,9 @@
    "aisles": [
     99,
     375,
-    651,
-    927,
-    1203,
-    1479
+    667,
+    943,
+    1219
    ],
    "rooms": [
     {
@@ -13822,11 +13947,11 @@
      "rect": [
       66,
       398,
-      430,
-      222
+      242,
+      238
      ],
      "door": [
-      281,
+      187,
       398
      ],
      "cy": 375,
@@ -13834,7 +13959,7 @@
      "seats": [
       {
        "id": "office_12_d",
-       "x": 170,
+       "x": 150,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -13842,7 +13967,7 @@
       },
       {
        "id": "office_12_l1",
-       "x": 244,
+       "x": 224,
        "y": 472,
        "pod": null,
        "grp": null,
@@ -13850,21 +13975,101 @@
       },
       {
        "id": "office_12_l2",
-       "x": 318,
-       "y": 472,
+       "x": 150,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       },
       {
        "id": "office_12_ops",
-       "x": 392,
-       "y": 472,
+       "x": 224,
+       "y": 561,
        "pod": null,
        "grp": null,
        "gname": null
       }
      ]
+    },
+    {
+     "id": "wc_m_SFO",
+     "name": "남자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      318,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      360,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "m",
+     "spots": {
+      "stand": [
+       [
+        340,
+        482
+       ],
+       [
+        380,
+        482
+       ],
+       [
+        340,
+        556
+       ],
+       [
+        380,
+        556
+       ]
+      ]
+     }
+    },
+    {
+     "id": "wc_f_SFO",
+     "name": "여자 화장실",
+     "type": "wc",
+     "row": "bot",
+     "rect": [
+      412,
+      398,
+      84,
+      238
+     ],
+     "door": [
+      454,
+      398
+     ],
+     "cy": 375,
+     "narrow": true,
+     "seats": [],
+     "gender": "f",
+     "spots": {
+      "stand": [
+       [
+        434,
+        482
+       ],
+       [
+        474,
+        482
+       ],
+       [
+        434,
+        556
+       ],
+       [
+        474,
+        556
+       ]
+      ]
+     }
     },
     {
      "id": "sfo_meeting",
@@ -13873,97 +14078,97 @@
      "row": "bot",
      "rect": [
       66,
-      674,
+      690,
       430,
       222
      ],
      "door": [
       281,
-      674
+      690
      ],
-     "cy": 651,
+     "cy": 667,
      "narrow": true,
      "seats": [],
      "spots": {
       "table": [
        157,
-       767,
+       783,
        300,
        40
       ],
       "chairs": [
        [
         174,
-        753
+        769
        ],
        [
         174,
-        823
+        839
        ],
        [
         208,
-        753
+        769
        ],
        [
         208,
-        823
+        839
        ],
        [
         242,
-        753
+        769
        ],
        [
         242,
-        823
+        839
        ],
        [
         276,
-        753
+        769
        ],
        [
         276,
-        823
+        839
        ],
        [
         310,
-        753
+        769
        ],
        [
         310,
-        823
+        839
        ],
        [
         344,
-        753
+        769
        ],
        [
         344,
-        823
+        839
        ],
        [
         378,
-        753
+        769
        ],
        [
         378,
-        823
+        839
        ],
        [
         412,
-        753
+        769
        ],
        [
         412,
-        823
+        839
        ]
       ],
       "presenter": [
        106,
-       793
+       809
       ],
       "screen": [
        78,
-       745,
+       761,
        10,
        80
       ]
@@ -13976,38 +14181,38 @@
      "row": "bot",
      "rect": [
       66,
-      950,
+      966,
       430,
       222
      ],
      "door": [
       281,
-      950
+      966
      ],
-     "cy": 927,
+     "cy": 943,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1049
+        1065
        ],
        [
         193,
-        1073
+        1089
        ],
        [
         280,
-        1049
+        1065
        ],
        [
         367,
-        1073
+        1089
        ],
        [
         454,
-        1049
+        1065
        ]
       ]
      }
@@ -14019,118 +14224,38 @@
      "row": "bot",
      "rect": [
       66,
-      1226,
+      1242,
       430,
       222
      ],
      "door": [
       281,
-      1226
+      1242
      ],
-     "cy": 1203,
+     "cy": 1219,
      "narrow": true,
      "seats": [],
      "spots": {
       "stand": [
        [
         106,
-        1325
+        1341
        ],
        [
         193,
-        1349
+        1365
        ],
        [
         280,
-        1325
+        1341
        ],
        [
         367,
-        1349
+        1365
        ],
        [
         454,
-        1325
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_m_SFO",
-     "name": "남자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      66,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      171,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "m",
-     "spots": {
-      "stand": [
-       [
-        88,
-        1586
-       ],
-       [
-        254,
-        1586
-       ],
-       [
-        88,
-        1660
-       ],
-       [
-        254,
-        1660
-       ]
-      ]
-     }
-    },
-    {
-     "id": "wc_f_SFO",
-     "name": "여자 화장실",
-     "type": "wc",
-     "row": "bot",
-     "rect": [
-      286,
-      1502,
-      210,
-      222
-     ],
-     "door": [
-      391,
-      1502
-     ],
-     "cy": 1479,
-     "narrow": true,
-     "seats": [],
-     "gender": "f",
-     "spots": {
-      "stand": [
-       [
-        308,
-        1586
-       ],
-       [
-        474,
-        1586
-       ],
-       [
-        308,
-        1660
-       ],
-       [
-        474,
-        1660
+        1341
        ]
       ]
      }

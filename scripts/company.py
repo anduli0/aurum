@@ -585,6 +585,9 @@ def room_size(rtype, w, h0, members):
         per = max(1, (w2 - 30) // unit_w)
         if lab:
             per = max(3, per - per % 3)
+        if not (stock or lab) and 2 < n <= 8:  # 작은 팀: 네모나게 두 줄, 방도 그만큼만
+            per = min(per, -(-n // 2))
+            return min(w2, 50 + per * unit_w), max(LOW, 70 + -(-n // per) * 84)
         rows = -(-n // per)
         return w2, max(LOW, 54 + rows * (136 if stock else 100) + (0 if stock else 40))
     if w > PW:
@@ -736,6 +739,25 @@ def seats(room, members, by):
                     out.append({"id": sid, "x": ux + (unit_w - step * (len(unit) - 1)) // 2 + j * step, "y": uy, "pod": None, "grp": f"macro_{k}", "gname": MACRO_NAMES[k], "box": True})
             cx += cols[k] * unit_w + gx
         return out
+    if macro_room:  # 좁은 방: 팀 구획을 위아래로 쌓는다
+        team = lambda u: MACRO_TEAM.get(by[u[0]]["title"].replace(" 담당", ""), 9)
+        T = {}
+        for u in units:
+            T.setdefault(team(u), []).append(u)
+        nrow = sum(-(-len(v) // per_row) for v in T.values())
+        gy = min(76, (h - 74 - 24 - 46 * (len(T) - 1)) // max(nrow - len(T) + 1, 1) if nrow > len(T) else 76)
+        out, uy = [], y + 74
+        for k in sorted(T):
+            for n, unit in enumerate(T[k]):
+                r_, c_ = divmod(n, per_row)
+                ux = x + (w - min(per_row, len(T[k])) * unit_w) // 2 + c_ * unit_w
+                for j, sid in enumerate(unit):
+                    by[sid]["seat"] = [room["id"], len(out)]
+                    out.append({"id": sid, "x": ux + (unit_w - step * (len(unit) - 1)) // 2 + j * step, "y": uy + r_ * gy, "pod": None, "grp": f"macro_{k}", "gname": MACRO_NAMES[k], "box": True})
+            uy += (-(-len(T[k]) // per_row) - 1) * gy + 46 + 45
+        return out
+    if room.get("narrow") and not (stock_room or lab_room) and 2 < len(units) <= 8:  # 작은 팀은 한 줄이 아니라 네모나게 앉는다
+        per_row = min(per_row, -(-len(units) // 2))
     rows = (len(units) + per_row - 1) // per_row
     gap_y = min(136 if stock_room else 100, (h - 60) // max(rows, 1))
     out = []
@@ -757,7 +779,7 @@ def seats(room, members, by):
             elif macro_room:
                 k = MACRO_TEAM.get(by[unit[0]]["title"].replace(" 담당", ""), 9)
                 grp, gname = f"macro_{k}", MACRO_NAMES[k]
-            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname, **({"box": True} if lab_room else {})})  # 연구실은 저마다 네모난 구획
+            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname, **({"box": True} if grp else {})})  # 연구실은 저마다 네모난 구획
     return out
 
 

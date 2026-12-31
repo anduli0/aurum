@@ -27,11 +27,10 @@ function spineBg(c, fl, sky) {
   const [sx, sw] = fl.spine, mx = sx + sw / 2, run = THEME[fl.id]?.runner || '#7a2a2f';
   c.fillStyle = '#ddd5c6'; c.fillRect(sx, 0, sw, fl.h); for (const y of fl.aisles) c.fillRect(sx, y - 23, fl.w - sx - 6, 46);
   c.strokeStyle = 'rgba(120,105,85,.18)'; c.lineWidth = 1; for (let y = 20; y < fl.h; y += 40) { c.beginPath(); c.moveTo(sx, y); c.lineTo(sx + sw, y); c.stroke(); }
-  c.fillStyle = run; c.fillRect(mx - 8, 70, 16, fl.h - 70); for (const y of fl.aisles) c.fillRect(mx, y - 7, fl.w - mx - 16, 14);
-  c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.strokeRect(mx - 7.5, 70.5, 15, fl.h - 71); for (const y of fl.aisles) c.strokeRect(mx + .5, y - 6.5, fl.w - mx - 17, 13);
+  for (const [col, d] of [['#c9a24b', 1], [run, 0]]) { c.fillStyle = col; c.fillRect(mx - 8 - d, 70, 16 + d * 2, fl.h - 70); for (const y of fl.aisles) c.fillRect(mx, y - 8 - d, fl.w - mx - 16 + d, 16 + d * 2); }
   c.fillStyle = '#3a3128'; c.fillRect(0, 0, fl.w, 70); // 엘리베이터 홀
-  c.fillStyle = '#6e5527'; rr(c, mx - 27, 22, 54, 48, 3); c.fill(); c.fillStyle = '#d2ad5c'; rr(c, mx - 24, 25, 23, 45, 2); c.fill(); rr(c, mx + 1, 25, 23, 45, 2); c.fill(); c.fillStyle = '#8e6f33'; c.fillRect(mx - 1, 25, 2, 45);
-  c.fillStyle = '#17140f'; rr(c, mx - 25, 3, 50, 17, 3); c.fill(); c.fillStyle = '#ffb35c'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, mx, 16);
+  c.fillStyle = '#6e5527'; rr(c, mx - 31, 3, 62, 67, 4); c.fill(); c.fillStyle = '#d2ad5c'; rr(c, mx - 28, 25, 27, 45, 2); c.fill(); rr(c, mx + 1, 25, 27, 45, 2); c.fill(); c.fillStyle = '#8e6f33'; c.fillRect(mx - 1, 25, 2, 45);
+  c.fillStyle = '#17140f'; rr(c, mx - 28, 5, 56, 18, 3); c.fill(); c.fillStyle = '#ffb35c'; c.font = '700 14px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, mx, 19);
   c.fillStyle = '#e2c27a'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'left'; c.fillText(fl.name, sx + sw + 14, 30); c.font = '500 9.4px "Pretendard Variable"'; c.fillStyle = '#b9ad97'; c.fillText('◀ 엘리베이터: 누르면 다른 층으로', sx + sw + 14, 49);
   const p = fl.gate || fl.bridge; if (!p) return;
   c.fillStyle = '#17140f'; rr(c, sx - 2, p[1] - 22, sw + 4, 50, 4); c.fill(); c.strokeStyle = fl.id[0] === 'A' ? '#8fb3a0' : '#c9a24b'; c.lineWidth = 2; c.stroke();
@@ -64,12 +63,12 @@ function paintBackground(fl, hour, books, w) {
   c.fillStyle = THEME[fl.id]?.runner || '#7a2a2f'; c.fillRect(80, cy + ch / 2 - 9, fl.w - 80, 18);
   c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(80.5, cy + ch / 2 - 8.5, fl.w - 81, 17);
   // 엘리베이터
-  c.fillStyle = '#3a3128'; c.fillRect(0, cy - 30, 80, ch + 60);
-  c.fillStyle = '#b8954d'; rr(c, 14, cy - 8, 24, ch + 16, 2); c.fill(); rr(c, 40, cy - 8, 24, ch + 16, 2); c.fill();
-  c.fillStyle = '#8e6f33'; c.fillRect(38, cy - 8, 2, ch + 16);
-  c.fillStyle = '#17140f'; rr(c, 12, cy - 30, 56, 18, 3); c.fill();
-  c.fillStyle = '#ffb35c'; c.font = '700 13.5px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, 40, cy - 16.5);
-  c.fillStyle = '#e2c27a'; c.font = '700 9.4px "Pretendard Variable"'; c.fillText('엘리베이터', 40, cy + ch + 22);
+  c.fillStyle = '#3a3128'; c.fillRect(0, cy - 44, 80, ch + 84);
+  c.fillStyle = '#6e5527'; rr(c, 3, cy - 18, 74, ch + 36, 3); c.fill(); c.fillStyle = '#d2ad5c'; rr(c, 6, cy - 15, 33, ch + 30, 2); c.fill(); rr(c, 41, cy - 15, 33, ch + 30, 2); c.fill();
+  c.fillStyle = '#8e6f33'; c.fillRect(39, cy - 15, 2, ch + 30);
+  c.fillStyle = '#17140f'; rr(c, 6, cy - 42, 68, 21, 3); c.fill();
+  c.fillStyle = '#ffb35c'; c.font = '700 15px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, 40, cy - 26.5);
+  c.fillStyle = '#e2c27a'; c.font = '700 10.5px "Pretendard Variable"'; c.fillText('엘리베이터', 40, cy + ch + 32);
   if (fl.id === '1F') { // 정문과 사훈
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
     c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16); c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 44, cy + 24, 2, 18); c.fillRect(fl.w - 37, cy + 24, 2, 18);
@@ -371,19 +370,19 @@ function label(c, x, y, s, full, used = []) {
 function teamsOf(r) {
   const g = new Map(); for (const s of r.seats || []) if (s.grp) (g.get(s.grp) || g.set(s.grp, []).get(s.grp)).push(s);
   if (g.size < 2) return [];
-  return [...g.values()].map(ss => { const x0 = Math.min(...ss.map(s => s.x)) - 34, x1 = Math.max(...ss.map(s => s.x)) + 34, y0 = Math.min(...ss.map(s => s.y)) - 42, y1 = Math.max(...ss.map(s => s.y)) + 44;
+  return [...g.values()].map(ss => { const x0 = Math.min(...ss.map(s => s.x)) - 30, x1 = Math.max(...ss.map(s => s.x)) + 30, y0 = Math.min(...ss.map(s => s.y)) - 40, y1 = Math.max(...ss.map(s => s.y)) + 44;
     return { id: r.id, name: ss[0].gname, type: r.type, row: 'top', rect: [x0, y0, x1 - x0, y1 - y0], door: [(x0 + x1) / 2, y1], seats: ss, parent: r }; });
 }
 // 방에 들어가 있을 때의 방문: 층에서 문이 있던 바로 그 자리에 그린다
 function drawExit(c, r) {
   if (r.parent && VIEW) { const y0 = r.door[1] - 22; c.fillStyle = 'rgba(244,239,228,.96)'; c.fillRect(VIEW[0], y0, VIEW[2] - VIEW[0], VIEW[3] - y0); c.fillStyle = '#b9ad97'; c.fillRect(VIEW[0], y0, VIEW[2] - VIEW[0], 2); } // 팀 구획: 문 뒤를 비워 문이 잘 보이게
-  const top = r.row === 'top', dx = r.side ? r.door[0] - r.side * 26 : r.door[0], dy = r.door[1], y = r.side ? dy - 14 : top ? dy - 4 : dy - 32, h = 36; // 옆문 방은 비서실 쪽 벽 앞에
-  c.fillStyle = '#cdbb98'; rr(c, dx - 21, y - 2, 42, h + 3, 2.5); c.fill();
-  c.fillStyle = '#6e4a30'; rr(c, dx - 18, y, 36, h, 1.5); c.fill(); c.strokeStyle = '#4a2f1d'; c.lineWidth = .8; c.stroke();
-  c.fillStyle = 'rgba(190,220,235,.75)'; rr(c, dx - 12, y + 4, 24, 11, 1.5); c.fill();
-  c.strokeStyle = 'rgba(255,255,255,.22)'; c.strokeRect(dx - 12, y + 19, 24, 12);
-  c.fillStyle = '#e2c27a'; c.beginPath(); c.arc(dx + 13.6, y + h / 2 + 1, 1.7, 0, 7); c.fill();
-  c.font = '700 7px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('나가기', dx, y + 28);
+  const top = r.row === 'top', dx = r.side ? r.door[0] - r.side * 32 : r.door[0], dy = r.door[1], h = 50, y = r.side ? dy - h / 2 + 4 : top ? dy - 4 : dy - h + 4; // 옆문 방은 비서실 쪽 벽 앞에
+  c.fillStyle = '#cdbb98'; rr(c, dx - 29, y - 3, 58, h + 5, 3); c.fill();
+  c.fillStyle = '#6e4a30'; rr(c, dx - 25, y, 50, h, 2); c.fill(); c.strokeStyle = '#4a2f1d'; c.lineWidth = 1; c.stroke();
+  c.fillStyle = 'rgba(190,220,235,.75)'; rr(c, dx - 17, y + 5, 34, 15, 2); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.22)'; c.strokeRect(dx - 17, y + 25, 34, 19);
+  c.fillStyle = '#e2c27a'; c.beginPath(); c.arc(dx + 20, y + h / 2 + 1, 2.3, 0, 7); c.fill();
+  c.font = '700 10px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('나가기', dx, y + 38);
   c.font = '700 8.5px "Pretendard Variable"'; const tw = c.measureText(r.name).width + 12; // 문 위 명판: 방 이름
   c.fillStyle = '#17140f'; rr(c, dx - tw / 2, y - 14, tw, 12, 2); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .7; c.stroke(); c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, y - 5.2);
 }
@@ -466,7 +465,7 @@ export async function viewFloor(main, fid, q) {
     const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 4, focus.rect[1] - (focus.row === 'top' ? 4 : 47), focus.rect[2] + 8, focus.rect[3] + (focus.row === 'top' ? 42 : 51)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
     VIEW = [rx, ry, rx + rw, ry + rh];
-    ox = rx; oy = ry; scale = focus ? Math.min(4.6, w / rw, Math.max(340, window.innerHeight * .76) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    ox = rx; oy = ry; scale = focus ? Math.min(focus.parent ? 6 : 4.6, w / rw, Math.max(340, window.innerHeight * .76) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     panes = null;
     const stack = (src, cap) => { scale = Math.min(cap, w / Math.max(...src.map(s => s[2]))); let y = 0; panes = src.map(([sx, sy, sw, sh, cover]) => { const p = [sx, sy, sw, sh, (w - sw * scale) / 2, y, cover || []]; y += sh * scale + GAP; return p; });

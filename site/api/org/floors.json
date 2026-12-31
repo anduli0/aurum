@@ -3311,7 +3311,8 @@
        "y": 94,
        "pod": "TSM",
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_fin",
@@ -3319,7 +3320,8 @@
        "y": 94,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_biz",
@@ -3327,7 +3329,8 @@
        "y": 94,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_fin_ra",
@@ -3335,7 +3338,8 @@
        "y": 160,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "tsm_biz_ra",
@@ -3343,7 +3347,8 @@
        "y": 160,
        "pod": null,
        "grp": "tsm_sr",
-       "gname": "TSMC 팀"
+       "gname": "TSMC 팀",
+       "box": true
       },
       {
        "id": "intc_sr",
@@ -3351,7 +3356,8 @@
        "y": 94,
        "pod": "INTC",
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_fin",
@@ -3359,7 +3365,8 @@
        "y": 94,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_biz",
@@ -3367,7 +3374,8 @@
        "y": 94,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_fin_ra",
@@ -3375,7 +3383,8 @@
        "y": 160,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "intc_biz_ra",
@@ -3383,7 +3392,8 @@
        "y": 160,
        "pod": null,
        "grp": "intc_sr",
-       "gname": "인텔 팀"
+       "gname": "인텔 팀",
+       "box": true
       },
       {
        "id": "mu_sr",
@@ -3391,7 +3401,8 @@
        "y": 94,
        "pod": "MU",
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_fin",
@@ -3399,7 +3410,8 @@
        "y": 94,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_biz",
@@ -3407,7 +3419,8 @@
        "y": 94,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_fin_ra",
@@ -3415,7 +3428,8 @@
        "y": 160,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "mu_biz_ra",
@@ -3423,7 +3437,8 @@
        "y": 160,
        "pod": null,
        "grp": "mu_sr",
-       "gname": "마이크론 팀"
+       "gname": "마이크론 팀",
+       "box": true
       },
       {
        "id": "nvda_sr",
@@ -3431,7 +3446,8 @@
        "y": 230,
        "pod": "NVDA",
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_fin",
@@ -3439,7 +3455,8 @@
        "y": 230,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_biz",
@@ -3447,7 +3464,8 @@
        "y": 230,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_fin_ra",
@@ -3455,7 +3473,8 @@
        "y": 296,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "nvda_biz_ra",
@@ -3463,7 +3482,8 @@
        "y": 296,
        "pod": null,
        "grp": "nvda_sr",
-       "gname": "엔비디아 팀"
+       "gname": "엔비디아 팀",
+       "box": true
       },
       {
        "id": "amd_sr",
@@ -3471,7 +3491,8 @@
        "y": 230,
        "pod": "AMD",
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_fin",
@@ -3479,7 +3500,8 @@
        "y": 230,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_biz",
@@ -3487,7 +3509,8 @@
        "y": 230,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_fin_ra",
@@ -3495,7 +3518,8 @@
        "y": 296,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "amd_biz_ra",
@@ -3503,7 +3527,8 @@
        "y": 296,
        "pod": null,
        "grp": "amd_sr",
-       "gname": "AMD 팀"
+       "gname": "AMD 팀",
+       "box": true
       },
       {
        "id": "alab_sr",
@@ -3511,7 +3536,8 @@
        "y": 230,
        "pod": "ALAB",
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_fin",
@@ -3519,7 +3545,8 @@
        "y": 230,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_biz",
@@ -3527,7 +3554,8 @@
        "y": 230,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_fin_ra",
@@ -3535,7 +3563,8 @@
        "y": 296,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       },
       {
        "id": "alab_biz_ra",
@@ -3543,7 +3572,8 @@
        "y": 296,
        "pod": null,
        "grp": "alab_sr",
-       "gname": "아스테라랩스 팀"
+       "gname": "아스테라랩스 팀",
+       "box": true
       }
      ]
     },
@@ -3884,7 +3914,8 @@
        "y": 94,
        "pod": "META",
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_fin",
@@ -3892,7 +3923,8 @@
        "y": 94,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_biz",
@@ -3900,7 +3932,8 @@
        "y": 94,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_fin_ra",
@@ -3908,7 +3941,8 @@
        "y": 160,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "meta_biz_ra",
@@ -3916,7 +3950,8 @@
        "y": 160,
        "pod": null,
        "grp": "meta_sr",
-       "gname": "메타 팀"
+       "gname": "메타 팀",
+       "box": true
       },
       {
        "id": "goog_sr",
@@ -3924,7 +3959,8 @@
        "y": 94,
        "pod": "GOOG",
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_fin",
@@ -3932,7 +3968,8 @@
        "y": 94,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_biz",
@@ -3940,7 +3977,8 @@
        "y": 94,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_fin_ra",
@@ -3948,7 +3986,8 @@
        "y": 160,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "goog_biz_ra",
@@ -3956,7 +3995,8 @@
        "y": 160,
        "pod": null,
        "grp": "goog_sr",
-       "gname": "알파벳 C 팀"
+       "gname": "알파벳 C 팀",
+       "box": true
       },
       {
        "id": "aapl_sr",
@@ -3964,7 +4004,8 @@
        "y": 94,
        "pod": "AAPL",
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_fin",
@@ -3972,7 +4013,8 @@
        "y": 94,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_biz",
@@ -3980,7 +4022,8 @@
        "y": 94,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_fin_ra",
@@ -3988,7 +4031,8 @@
        "y": 160,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "aapl_biz_ra",
@@ -3996,7 +4040,8 @@
        "y": 160,
        "pod": null,
        "grp": "aapl_sr",
-       "gname": "애플 팀"
+       "gname": "애플 팀",
+       "box": true
       },
       {
        "id": "msft_sr",
@@ -4004,7 +4049,8 @@
        "y": 230,
        "pod": "MSFT",
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_fin",
@@ -4012,7 +4058,8 @@
        "y": 230,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_biz",
@@ -4020,7 +4067,8 @@
        "y": 230,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_fin_ra",
@@ -4028,7 +4076,8 @@
        "y": 296,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "msft_biz_ra",
@@ -4036,7 +4085,8 @@
        "y": 296,
        "pod": null,
        "grp": "msft_sr",
-       "gname": "마이크로소프트 팀"
+       "gname": "마이크로소프트 팀",
+       "box": true
       },
       {
        "id": "amzn_sr",
@@ -4044,7 +4094,8 @@
        "y": 230,
        "pod": "AMZN",
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_fin",
@@ -4052,7 +4103,8 @@
        "y": 230,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_biz",
@@ -4060,7 +4112,8 @@
        "y": 230,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_fin_ra",
@@ -4068,7 +4121,8 @@
        "y": 296,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       },
       {
        "id": "amzn_biz_ra",
@@ -4076,7 +4130,8 @@
        "y": 296,
        "pod": null,
        "grp": "amzn_sr",
-       "gname": "아마존 팀"
+       "gname": "아마존 팀",
+       "box": true
       }
      ]
     },
@@ -4203,7 +4258,8 @@
        "y": 516,
        "pod": "PLTR",
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_fin",
@@ -4211,7 +4267,8 @@
        "y": 516,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_biz",
@@ -4219,7 +4276,8 @@
        "y": 516,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_fin_ra",
@@ -4227,7 +4285,8 @@
        "y": 582,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "pltr_biz_ra",
@@ -4235,7 +4294,8 @@
        "y": 582,
        "pod": null,
        "grp": "pltr_sr",
-       "gname": "팔란티어 팀"
+       "gname": "팔란티어 팀",
+       "box": true
       },
       {
        "id": "tsla_sr",
@@ -4243,7 +4303,8 @@
        "y": 516,
        "pod": "TSLA",
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_fin",
@@ -4251,7 +4312,8 @@
        "y": 516,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_biz",
@@ -4259,7 +4321,8 @@
        "y": 516,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_fin_ra",
@@ -4267,7 +4330,8 @@
        "y": 582,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "tsla_biz_ra",
@@ -4275,7 +4339,8 @@
        "y": 582,
        "pod": null,
        "grp": "tsla_sr",
-       "gname": "테슬라 팀"
+       "gname": "테슬라 팀",
+       "box": true
       },
       {
        "id": "spcx_sr",
@@ -4283,7 +4348,8 @@
        "y": 652,
        "pod": "SPCX",
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_fin",
@@ -4291,7 +4357,8 @@
        "y": 652,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_biz",
@@ -4299,7 +4366,8 @@
        "y": 652,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_fin_ra",
@@ -4307,7 +4375,8 @@
        "y": 718,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "spcx_biz_ra",
@@ -4315,7 +4384,8 @@
        "y": 718,
        "pod": null,
        "grp": "spcx_sr",
-       "gname": "스페이스X 팀"
+       "gname": "스페이스X 팀",
+       "box": true
       },
       {
        "id": "ant_sr",
@@ -4323,7 +4393,8 @@
        "y": 652,
        "pod": "ANT",
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_fin",
@@ -4331,7 +4402,8 @@
        "y": 652,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_biz",
@@ -4339,7 +4411,8 @@
        "y": 652,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_fin_ra",
@@ -4347,7 +4420,8 @@
        "y": 718,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       },
       {
        "id": "ant_biz_ra",
@@ -4355,7 +4429,8 @@
        "y": 718,
        "pod": null,
        "grp": "ant_sr",
-       "gname": "앤트로픽 팀"
+       "gname": "앤트로픽 팀",
+       "box": true
       }
      ]
     },
@@ -4601,7 +4676,8 @@
        "y": 94,
        "pod": "OR",
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_fin",
@@ -4609,7 +4685,8 @@
        "y": 94,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_biz",
@@ -4617,7 +4694,8 @@
        "y": 94,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_fin_ra",
@@ -4625,7 +4703,8 @@
        "y": 160,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "or_biz_ra",
@@ -4633,7 +4712,8 @@
        "y": 160,
        "pod": null,
        "grp": "or_sr",
-       "gname": "로레알 팀"
+       "gname": "로레알 팀",
+       "box": true
       },
       {
        "id": "mc_sr",
@@ -4641,7 +4721,8 @@
        "y": 94,
        "pod": "MC",
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_fin",
@@ -4649,7 +4730,8 @@
        "y": 94,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_biz",
@@ -4657,7 +4739,8 @@
        "y": 94,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_fin_ra",
@@ -4665,7 +4748,8 @@
        "y": 160,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "mc_biz_ra",
@@ -4673,7 +4757,8 @@
        "y": 160,
        "pod": null,
        "grp": "mc_sr",
-       "gname": "LVMH 팀"
+       "gname": "LVMH 팀",
+       "box": true
       },
       {
        "id": "ker_sr",
@@ -4681,7 +4766,8 @@
        "y": 94,
        "pod": "KER",
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_fin",
@@ -4689,7 +4775,8 @@
        "y": 94,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_biz",
@@ -4697,7 +4784,8 @@
        "y": 94,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_fin_ra",
@@ -4705,7 +4793,8 @@
        "y": 160,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "ker_biz_ra",
@@ -4713,7 +4802,8 @@
        "y": 160,
        "pod": null,
        "grp": "ker_sr",
-       "gname": "케링 팀"
+       "gname": "케링 팀",
+       "box": true
       },
       {
        "id": "kr_sr",
@@ -4721,7 +4811,8 @@
        "y": 230,
        "pod": "KR",
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_fin",
@@ -4729,7 +4820,8 @@
        "y": 230,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_biz",
@@ -4737,7 +4829,8 @@
        "y": 230,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_fin_ra",
@@ -4745,7 +4838,8 @@
        "y": 296,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "kr_biz_ra",
@@ -4753,7 +4847,8 @@
        "y": 296,
        "pod": null,
        "grp": "kr_sr",
-       "gname": "크로거 팀"
+       "gname": "크로거 팀",
+       "box": true
       },
       {
        "id": "cost_sr",
@@ -4761,7 +4856,8 @@
        "y": 230,
        "pod": "COST",
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_fin",
@@ -4769,7 +4865,8 @@
        "y": 230,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_biz",
@@ -4777,7 +4874,8 @@
        "y": 230,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_fin_ra",
@@ -4785,7 +4883,8 @@
        "y": 296,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       },
       {
        "id": "cost_biz_ra",
@@ -4793,7 +4892,8 @@
        "y": 296,
        "pod": null,
        "grp": "cost_sr",
-       "gname": "코스트코 팀"
+       "gname": "코스트코 팀",
+       "box": true
       }
      ]
     },
@@ -4920,7 +5020,8 @@
        "y": 516,
        "pod": "LLY",
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_fin",
@@ -4928,7 +5029,8 @@
        "y": 516,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_biz",
@@ -4936,7 +5038,8 @@
        "y": 516,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_fin_ra",
@@ -4944,7 +5047,8 @@
        "y": 582,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "lly_biz_ra",
@@ -4952,7 +5056,8 @@
        "y": 582,
        "pod": null,
        "grp": "lly_sr",
-       "gname": "일라이릴리 팀"
+       "gname": "일라이릴리 팀",
+       "box": true
       },
       {
        "id": "jnj_sr",
@@ -4960,7 +5065,8 @@
        "y": 516,
        "pod": "JNJ",
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_fin",
@@ -4968,7 +5074,8 @@
        "y": 516,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_biz",
@@ -4976,7 +5083,8 @@
        "y": 516,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_fin_ra",
@@ -4984,7 +5092,8 @@
        "y": 582,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "jnj_biz_ra",
@@ -4992,7 +5101,8 @@
        "y": 582,
        "pod": null,
        "grp": "jnj_sr",
-       "gname": "존슨앤존슨 팀"
+       "gname": "존슨앤존슨 팀",
+       "box": true
       },
       {
        "id": "pfe_sr",
@@ -5000,7 +5110,8 @@
        "y": 652,
        "pod": "PFE",
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_fin",
@@ -5008,7 +5119,8 @@
        "y": 652,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_biz",
@@ -5016,7 +5128,8 @@
        "y": 652,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_fin_ra",
@@ -5024,7 +5137,8 @@
        "y": 718,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       },
       {
        "id": "pfe_biz_ra",
@@ -5032,7 +5146,8 @@
        "y": 718,
        "pod": null,
        "grp": "pfe_sr",
-       "gname": "화이자 팀"
+       "gname": "화이자 팀",
+       "box": true
       }
      ]
     },

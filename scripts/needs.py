@@ -15,6 +15,9 @@ ROLES = {"reception": ([("{room} 매니저", "매니저"), ("{room} 방문객 �
          "cafe": ([("{room} 바리스타", "매니저")], "행정/서무", None, "카페 자리를 만들었지만 커피를 내릴 사람이 없습니다. 바리스타가 필요합니다."),
          "kitchen": ([("주방장", "팀장"), ("조리사", "매니저"), ("조리사", "매니저")], "행정/서무", "admin_0", "구내식당에 주방을 들였습니다. 식단을 짜고 조리할 주방장과 조리사가 필요합니다.")}
 ROOMS = {"facility_desk": ([("건물관리본부장", "팀장"), ("공간 계획 담당", "매니저"), ("시설·공사 담당", "매니저")], "건물관리", "hr_0", "부서가 커질 때 방을 늘리고 자리를 바꾸는 일을 맡을 조직이 없습니다. 건물관리본부를 신설합니다.")}
+# 사람이 있어도 더 뽑아 키우는 팀 (오너 지시)
+GROW = {"scout_desk": ([("신종목발굴 산업 조사 담당", "매니저"), ("신종목발굴 재무 심사 담당", "매니저"), ("신종목발굴 해외 상장 조사 담당", "매니저"), ("신종목발굴 리서치 어시스턴트", "매니저")], "신종목발굴", "scout_0",
+                       "둘이서 후보를 찾고 심사 자료까지 만들기에는 손이 모자랍니다. 산업 조사, 재무 심사, 해외 상장 조사를 나눠 맡을 사람이 필요합니다.")}
 OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0"}
 
 
@@ -50,8 +53,8 @@ def detect(now=None):
     day, at = slot(now)
     for fl in floors:
         for r in fl["rooms"]:
-            spec = ROOMS.get(r["id"]) or ROLES.get(r["type"])
-            if not spec or r["seats"] or r["id"] in asked:
+            spec = GROW.get(r["id"]) or (None if r["seats"] else ROOMS.get(r["id"]) or ROLES.get(r["type"]))
+            if not spec or r["id"] in asked:
                 continue
             roles, dept, boss, why = spec
             boss = boss or ("lab_head" if fl["id"].startswith("A") else "admin_0")
