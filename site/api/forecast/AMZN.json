@@ -13,11 +13,11 @@
   "amzn_biz"
  ],
  "head": "head_bigtech",
- "price": 268.09,
+ "price": 268.035,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T01:40+09:00",
+ "quote_time": "2027-01-01T02:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -93,7 +93,7 @@
    "prev_median": 278.13,
    "band": 50,
    "conf_hit": 60.3,
-   "chg": 3.7,
+   "chg": 3.8,
    "status": "진행 중",
    "actual": null
   },

@@ -706,11 +706,11 @@
   94225400
  ],
  "quote": {
-  "price": 149.185,
-  "time": "2027-01-01T01:40+09:00",
+  "price": 150.23,
+  "time": "2027-01-01T02:30+09:00",
   "currency": "USD",
   "name": "Space Exploration Technologies Corp."
  },
  "source": "https://finance.yahoo.com/quote/SPCX/history",
- "fetched_at": "2027-01-01T01:40:23+09:00"
+ "fetched_at": "2027-01-01T02:30:22+09:00"
 }

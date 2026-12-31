@@ -12571,11 +12571,11 @@
   25236700
  ],
  "quote": {
-  "price": 268.09,
-  "time": "2027-01-01T01:40+09:00",
+  "price": 268.035,
+  "time": "2027-01-01T02:30+09:00",
   "currency": "USD",
   "name": "Amazon.com, Inc."
  },
  "source": "https://finance.yahoo.com/quote/AMZN/history",
- "fetched_at": "2027-01-01T01:40:20+09:00"
+ "fetched_at": "2027-01-01T02:30:20+09:00"
 }

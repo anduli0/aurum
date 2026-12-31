@@ -13,11 +13,11 @@
   "jnj_biz"
  ],
  "head": "head_health",
- "price": 256.61,
+ "price": 256.71,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T01:40+09:00",
+ "quote_time": "2027-01-01T02:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -93,7 +93,7 @@
    "prev_median": 263.73,
    "band": 50,
    "conf_hit": 66.9,
-   "chg": 2.8,
+   "chg": 2.7,
    "status": "진행 중",
    "actual": null
   },
@@ -198,7 +198,7 @@
    "prev_median": 353.54,
    "band": 50,
    "conf_hit": 79.1,
-   "chg": 37.8,
+   "chg": 37.7,
    "status": "미성숙",
    "actual": null
   }

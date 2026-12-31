@@ -13,11 +13,11 @@
   "mu_biz"
  ],
  "head": "head_semi",
- "price": 683.76,
+ "price": 681.36,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T01:40+09:00",
+ "quote_time": "2027-01-01T02:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -51,7 +51,7 @@
    "prev_median": 713.2,
    "band": 50,
    "conf_hit": 60.0,
-   "chg": 2.2,
+   "chg": 2.6,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 715.92,
    "band": 50,
    "conf_hit": 62.3,
-   "chg": 2.6,
+   "chg": 3.0,
    "status": "진행 중",
    "actual": null
   },
@@ -93,7 +93,7 @@
    "prev_median": 723.12,
    "band": 50,
    "conf_hit": 67.4,
-   "chg": 3.7,
+   "chg": 4.0,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 734.04,
    "band": 50,
    "conf_hit": 73.9,
-   "chg": 5.2,
+   "chg": 5.6,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 756.4,
    "band": 50,
    "conf_hit": 79.1,
-   "chg": 8.4,
+   "chg": 8.8,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 804.9,
    "band": 50,
    "conf_hit": 79.1,
-   "chg": 15.4,
+   "chg": 15.8,
    "status": "미성숙",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 856.3,
    "band": 50,
    "conf_hit": 79.1,
-   "chg": 22.7,
+   "chg": 23.2,
    "status": "미성숙",
    "actual": null
   },
@@ -198,7 +198,7 @@
    "prev_median": 969.39,
    "band": 50,
    "conf_hit": 79.1,
-   "chg": 39.0,
+   "chg": 39.5,
    "status": "미성숙",
    "actual": null
   }

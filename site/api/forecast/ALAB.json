@@ -13,11 +13,11 @@
   "alab_biz"
  ],
  "head": "head_semi",
- "price": 191.35,
+ "price": 191.47,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T01:40+09:00",
+ "quote_time": "2027-01-01T02:30+09:00",
  "early": false,
  "obs": 698,
  "tags": [
@@ -93,7 +93,7 @@
    "prev_median": 200.74,
    "band": 50,
    "conf_hit": 54.2,
-   "chg": 3.5,
+   "chg": 3.4,
    "status": "진행 중",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 237.71,
    "band": 50,
    "conf_hit": 78.3,
-   "chg": 22.5,
+   "chg": 22.4,
    "status": "미성숙",
    "actual": null
   },
@@ -198,7 +198,7 @@
    "prev_median": 269.1,
    "band": 50,
    "conf_hit": 78.3,
-   "chg": 38.7,
+   "chg": 38.6,
    "status": "미성숙",
    "actual": null
   }
