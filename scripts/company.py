@@ -585,6 +585,8 @@ def room_size(rtype, w, h0, members):
         per = max(1, (w2 - 30) // unit_w)
         if lab:
             per = max(3, per - per % 3)
+        if n > 8 and all(m.startswith("macro_") for m in members):  # 거시 데스크: 세 팀을 두 칸 폭 네모로 쌓는다 (seats 와 같은 셈)
+            return w2, 290 + (-(-n // 2) - 2) * 70
         if not (stock or lab) and 2 < n <= 8:  # 작은 팀: 네모나게 두 줄, 방도 그만큼만
             per = min(per, -(-n // 2))
             return min(w2, 50 + per * unit_w), max(LOW, 70 + -(-n // per) * 84)
@@ -744,8 +746,9 @@ def seats(room, members, by):
         T = {}
         for u in units:
             T.setdefault(team(u), []).append(u)
+        per_row = min(per_row, 2)
         nrow = sum(-(-len(v) // per_row) for v in T.values())
-        gy = min(76, (h - 74 - 24 - 46 * (len(T) - 1)) // max(nrow - len(T) + 1, 1) if nrow > len(T) else 76)
+        gy = min(76, (h - 104 - 91 * (len(T) - 1)) // max(nrow - len(T), 1))
         out, uy = [], y + 74
         for k in sorted(T):
             for n, unit in enumerate(T[k]):

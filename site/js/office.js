@@ -437,7 +437,7 @@ export async function viewFloor(main, fid, q) {
     </div>
     <div class="office-wrap">
       <div>
-        <button class="skip" id="unfocus" hidden></button><div class="stage-date" id="sdate"></div><div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div></div>
+        <button class="skip" id="unfocus" hidden></button><div class="stage-date" id="sdate"></div><div style="position:relative"><canvas id="mini" class="minimap" hidden aria-label="층 미니맵"></canvas><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div></div>
 
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
@@ -460,12 +460,26 @@ export async function viewFloor(main, fid, q) {
   const books = 0;
 
   let setTab = () => {};
+  // 미니맵: 층 전체에서 지금 보는 곳 (휴대폰). 누르면 그곳으로 간다
+  const mini = main.querySelector('#mini'), mc = mini.getContext('2d');
+  const drawMini = () => {
+    const r = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect(), show = innerWidth <= 760 && !panes && r.bottom > 220 && r.top < innerHeight - 220;
+    mini.hidden = !show; if (!show) return;
+    const m = Math.min(64 / fl.w, 190 / fl.h), d = devicePixelRatio || 1, W2 = Math.round(fl.w * m), H2 = Math.round(fl.h * m), on = focus?.parent || focus;
+    if (mini.width !== W2 * d) { mini.width = W2 * d; mini.height = H2 * d; mini.style.width = W2 + 'px'; mini.style.height = H2 + 'px'; }
+    mc.setTransform(m * d, 0, 0, m * d, 0, 0); mc.clearRect(0, 0, fl.w, fl.h); mc.fillStyle = 'rgba(23,20,15,.84)'; mc.fillRect(0, 0, fl.w, fl.h);
+    for (const q of fl.rooms) { mc.fillStyle = q === on ? '#e2c27a' : q.type === 'team' ? '#8fa3c7' : q.type === 'office' ? '#b98c6a' : '#77736b'; mc.fillRect(...q.rect); }
+    const x0 = ox + Math.max(0, sr.left - r.left) / scale, x1 = ox + Math.min(r.width, sr.right - r.left) / scale, y0 = oy + Math.max(0, 110 - r.top) / scale, y1 = oy + Math.min(r.height, innerHeight - 64 - r.top) / scale;
+    mc.strokeStyle = '#fff'; mc.lineWidth = 2 / m; mc.strokeRect(x0, y0, x1 - x0, y1 - y0);
+  };
+  mini.onclick = e => { if (focus) return; const b = mini.getBoundingClientRect(), wx = (e.clientX - b.left) / b.width * fl.w, wy = (e.clientY - b.top) / b.height * fl.h;
+    stage.scrollLeft = wx * scale - stage.clientWidth / 2; scrollTo({ top: scrollY + cv.getBoundingClientRect().top + wy * scale - innerHeight / 2, behavior: 'smooth' }); };
   let panes = null; const GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위
   const fit = () => {
     const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 4, focus.rect[1] - (focus.row === 'top' ? 4 : 47), focus.rect[2] + 8, focus.rect[3] + (focus.row === 'top' ? 42 : 51)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
     VIEW = [rx, ry, rx + rw, ry + rh];
-    ox = rx; oy = ry; scale = focus ? Math.min(focus.parent ? 6 : 4.6, w / rw, Math.max(340, window.innerHeight * .76) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    ox = rx; oy = ry; scale = focus ? Math.min(focus.parent ? 6 : 4.6, Math.max(w / rw, w < 760 ? 1.5 : 0), Math.max(340, window.innerHeight * .76) / rh) : Math.min(1.9, w / fl.w * (fl.spine && w < 760 ? 1.45 : 1)); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     panes = null;
     const stack = (src, cap) => { scale = Math.min(cap, w / Math.max(...src.map(s => s[2]))); let y = 0; panes = src.map(([sx, sy, sw, sh, cover]) => { const p = [sx, sy, sw, sh, (w - sw * scale) / 2, y, cover || []]; y += sh * scale + GAP; return p; });
@@ -481,6 +495,7 @@ export async function viewFloor(main, fid, q) {
     else { cv.width = rw * scale * dpr; cv.height = rh * scale * dpr; cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px'; cv.style.margin = '0 auto'; }
     c.setTransform(scale * dpr, 0, 0, scale * dpr, -ox * scale * dpr, -oy * scale * dpr);
     ZS = focus ? scale : 1;
+    stage.scrollLeft = focus && !panes ? Math.max(0, (rw * scale - w) / 2) : 0; // 넓은 방은 가운데부터
     { const pk = focus ? 1 : Math.max(1, Math.min(2.4, 13 / (10.5 * scale))); if (Math.abs(pk - PK) > .02) { PK = pk; bg = null; } }
     const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
   };
@@ -518,7 +533,7 @@ export async function viewFloor(main, fid, q) {
       setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); // 그 장면은 천천히 본다
       const S0 = stateAt(W, TL, e.actor, T + 1); st.hl = e.actor;
       if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); location.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
-      const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'center' }); setTab(st.ct); });
+      const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollIntoView({ block: 'center' }); setTab(st.ct); });
     };
     { const k = st.ct; st.ct = null; if (k) setTab(k); }
     main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
@@ -783,7 +798,7 @@ export async function viewFloor(main, fid, q) {
     }
     if (focus && atDoor(x, y)) { focus = focus.parent || null; fit(); tip(null); return; } // 방문을 누르면 층 전체로 나간다
     const r = roomAt(fl, x, y);
-    const enter = f => { focus = f; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'nearest' }); };
+    const enter = f => { focus = f; fit(); stage.scrollIntoView({ block: 'nearest' }); };
     if (!focus && panes && panes[pi] && panes[pi][6].some(([cx, cy2, cw, ch2]) => x >= cx && x <= cx + cw && y >= cy2 && y <= cy2 + ch2)) return; // 복도로 채운 자리
     if (!focus && r) { tip(null); return enter(r); } // 층 전체를 볼 때는 무엇을 눌러도 먼저 그 방으로 들어간다 (사람은 방 안에서 누른다)
     if (a) { tip(null); import('./util.js').then(m => m.openProfile(a.id)); return; }
@@ -851,6 +866,7 @@ export async function viewFloor(main, fid, q) {
     const drawAll = () => {
     render(st.T, now);
       if (focus) drawExit(c, focus);
+      drawMini();
       else for (const r of fl.rooms) { // 방 아래쪽에 작은 글씨로: 정원과 지금 근무 중인 사람
         const n = r.seats.filter(s => !s.screen).length; if (!n || r.rect[2] * scale < 60) continue;
         const on = r.seats.filter(s => { if (s.screen) return false; const z = stateAt(W, TL, s.id, st.T); return z && !z.away; }).length, px = Math.min(11 / scale, 14), t2 = `정원 ${n} · 근무 중 ${on}`;

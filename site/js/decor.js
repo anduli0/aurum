@@ -158,7 +158,7 @@ export function props(c, r) {
   if (r.type === 'canteen' || r.type === 'lounge') { pottedPlant(c, x + w - 18, y + 46, k + 2); purifier(c, x + 22, y + 40); }
 }
 
-// 현수막: 과마다 하나씩, 방 앞 복도 벽에 건다
+// 현수막: 과마다 하나씩, 방 안 벽에 건다
 const SLOGAN = { semi_desk: '공급망 끝까지 본다', bigtech_desk: '결론 먼저, 근거는 표로', growth_desk: '반증부터 찾는다', consumer_desk: '숫자 뒤의 소비자를 본다',
   health_desk: '임상 일정이 우리의 달력', macro_desk: '수정치까지 확인한다', oil_desk: '재고와 지정학을 함께 본다', sns_desk: '말한 것보다 뺀 것을 본다',
   reg_desk: '원문부터 확인한다', compliance: '출처 없는 문장은 나가지 않는다', labs: '가정을 의심한다', labs_b: '다른 관점이 판단을 지킨다',
@@ -167,9 +167,8 @@ const SLOGAN = { semi_desk: '공급망 끝까지 본다', bigtech_desk: '결론 
 export function banner(c, r, fl) {
   const t = SLOGAN[r.id] || (r.id.endsWith('_desk') && fl.branch ? `AURUM ${fl.branch.city}` : null);
   if (!t || r.rect[2] < 240) return;
-  const [cy, ch] = r.cy != null ? [r.cy - 23, 46] : fl.corridor, top = r.row === 'top';
   c.font = '700 9.4px "Pretendard Variable"';
-  const w = c.measureText(t).width + 22, x = r.rect[0] + 14, y = top ? cy + 3 : cy + ch - 16;
+  const w = c.measureText(t).width + 22, x = r.rect[0] + 12, y = r.rect[1] + 9; // 방 안 위쪽 벽에 건다
   c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x + 2, y + 2, w, 13);
   c.fillStyle = r.id.includes('lab') ? '#244a3c' : '#6b1f2a'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.lineTo(x + w - 5, y + 6.5); c.lineTo(x + w, y + 13); c.lineTo(x, y + 13); c.lineTo(x + 5, y + 6.5); c.closePath(); c.fill();
   c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.stroke();

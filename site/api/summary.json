@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T20:12+09:00",
+ "generated_at": "2026-12-31T20:17+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 20:12 기준 예측 게시",
+  "label": "12.31 20:17 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
