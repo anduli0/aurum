@@ -16,7 +16,21 @@ def josa(w, a, b):
 TONE = {"낙관": "회의는 조금 낙관 쪽으로 기울었다.", "신중": "회의는 신중론으로 기울었다.", "중립": "회의는 기존 판단을 유지하기로 했다."}
 
 
-def personal(r, S, A, g, used=None):
+def personal(r, S, A, g, used=None, m=None, wd=None):
+    """때에 맞는 이야기를 고른다: 그 시각·요일에 할 수 없는 말이 든 대화는 바꿔 말하거나 다른 대화를 고른다 (timely.py)."""
+    import timely
+    res = None
+    for _ in range(10):
+        res = _personal(r, S, A, g, used)
+        if m is None:
+            return res
+        lines = [(k, timely.adapt(x, m, wd)) for k, x in res["lines"]]
+        if all(x for _, x in lines):
+            return {**res, "lines": lines}
+    return {**res, "lines": [(k, x) for k, x in res["lines"] if timely.fits(x, m, wd)] or res["lines"]}
+
+
+def _personal(r, S, A, g, used=None):
     """사적인 이야기 한 편. 한 사람이 꺼내면 상대가 그 말을 받아 이어 간다 (threads.py).
     돌려주는 것: 말 목록 [(화자 번호, 말)], 주제, 위로받은 사람. used 는 오늘 이미 나온 대화라 다시 쓰지 않는다."""
     used = used if used is not None else set()

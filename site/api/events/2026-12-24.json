@@ -6164,7 +6164,7 @@
     ],
     [
      "0",
-     "주말 잘 보내셨어요?"
+     "요즘 어떻게 지내세요?"
     ],
     [
      "1",
@@ -6183,14 +6183,14 @@
    "type": "coffee",
    "actor": "macro_10",
    "target": "m7_pantry",
-   "text": "주말 잘 보내셨어요?",
+   "text": "요즘 어떻게 지내세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말 잘 보내셨어요?"
+     "요즘 어떻게 지내세요?"
     ],
     [
      "1",
@@ -7128,14 +7128,14 @@
    "type": "lunch",
    "actor": "admin_1",
    "target": "canteen",
-   "text": "주말에 요리하셨어요?",
+   "text": "요즘도 요리하세요?",
    "demo": true,
    "sim": true,
    "dur": 40,
    "dlg": [
     [
      "0",
-     "주말에 요리하셨어요?"
+     "요즘도 요리하세요?"
     ],
     [
      "1",
@@ -7516,14 +7516,14 @@
    "type": "lunch",
    "actor": "reg_2_ra",
    "target": "canteen",
-   "text": "주말에 테니스 치셨어요?",
+   "text": "요즘도 테니스 치세요?",
    "demo": true,
    "sim": true,
    "dur": 40,
    "dlg": [
     [
      "0",
-     "주말에 테니스 치셨어요?"
+     "요즘도 테니스 치세요?"
     ],
     [
      "1",
@@ -7987,14 +7987,14 @@
    "type": "coffee",
    "actor": "amd_fin_ra",
    "target": "s6_pantry",
-   "text": "주말에 뭐 구우셨어요?",
+   "text": "요즘은 뭐 구우세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 뭐 구우셨어요?"
+     "요즘은 뭐 구우세요?"
     ],
     [
      "1",
@@ -8087,14 +8087,14 @@
    "type": "coffee",
    "actor": "lab_4_r",
    "target": "a2_pantry",
-   "text": "주말에 요리하셨어요?",
+   "text": "요즘도 요리하세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 요리하셨어요?"
+     "요즘도 요리하세요?"
     ],
     [
      "1",
@@ -8120,14 +8120,14 @@
    "type": "coffee",
    "actor": "macro_9",
    "target": "m7_pantry",
-   "text": "주말에 요리하셨어요?",
+   "text": "요즘도 요리하세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 요리하셨어요?"
+     "요즘도 요리하세요?"
     ],
     [
      "1",
@@ -8373,14 +8373,14 @@
    "type": "coffee",
    "actor": "macro_1",
    "target": "m7_pantry",
-   "text": "주말에 뭐 구우셨어요?",
+   "text": "요즘은 뭐 구우세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 뭐 구우셨어요?"
+     "요즘은 뭐 구우세요?"
     ],
     [
      "1",
@@ -8568,14 +8568,14 @@
    "type": "coffee",
    "actor": "hr_1",
    "target": "f2_pantry",
-   "text": "주말에 라운딩 나가셨어요?",
+   "text": "요즘도 라운딩 나가세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 라운딩 나가셨어요?"
+     "요즘도 라운딩 나가세요?"
     ],
     [
      "1",
@@ -8868,7 +8868,7 @@
     ],
     [
      "0",
-     "주말에 요리하셨어요?"
+     "요즘도 요리하세요?"
     ],
     [
      "1",
@@ -9720,14 +9720,14 @@
    "type": "coffee",
    "actor": "intc_biz_ra",
    "target": "lobby_cafe",
-   "text": "주말에 뭐 구우셨어요?",
+   "text": "요즘은 뭐 구우세요?",
    "demo": true,
    "sim": true,
    "dur": 10,
    "dlg": [
     [
      "0",
-     "주말에 뭐 구우셨어요?"
+     "요즘은 뭐 구우세요?"
     ],
     [
      "1",
@@ -9960,7 +9960,7 @@
     ],
     [
      "0",
-     "주말에 뭐 구우셨어요?"
+     "요즘은 뭐 구우세요?"
     ],
     [
      "1",
@@ -10070,14 +10070,14 @@
    "type": "coffee",
    "actor": "lly_biz_ra",
    "target": "f4_pantry",
-   "text": "주말에 라운딩 나가셨어요?",
+   "text": "요즘도 라운딩 나가세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 라운딩 나가셨어요?"
+     "요즘도 라운딩 나가세요?"
     ],
     [
      "1",
@@ -10104,14 +10104,14 @@
    "type": "coffee",
    "actor": "mu_sr",
    "target": "s6_pantry",
-   "text": "주말에 요리하셨어요?",
+   "text": "요즘도 요리하세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 요리하셨어요?"
+     "요즘도 요리하세요?"
     ],
     [
      "1",
@@ -10137,14 +10137,14 @@
    "type": "coffee",
    "actor": "spcx_biz_ra",
    "target": "f5_pantry",
-   "text": "주말에 뭐 구우셨어요?",
+   "text": "요즘은 뭐 구우세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "주말에 뭐 구우셨어요?"
+     "요즘은 뭐 구우세요?"
     ],
     [
      "1",

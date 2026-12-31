@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T19:25+09:00",
+ "generated_at": "2026-12-31T19:36+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 19:25 기준 예측 게시",
+  "label": "12.31 19:36 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -121,30 +121,6 @@
    ]
   },
   {
-   "id": "note-nvda-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "엔비디아 예측 노트",
-   "title": "엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "nvda_sr",
-   "tickers": [
-    "NVDA"
-   ]
-  },
-  {
-   "id": "note-tsm-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "TSMC 예측 노트",
-   "title": "TSMC, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "tsm_sr",
-   "tickers": [
-    "TSM"
-   ]
-  },
-  {
    "id": "note-aapl-2026-12-30-b50-s4",
    "kind": "notes",
    "kind_name": "애플 예측 노트",
@@ -154,6 +130,30 @@
    "author": "aapl_sr",
    "tickers": [
     "AAPL"
+   ]
+  },
+  {
+   "id": "note-alab-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "아스테라랩스 예측 노트",
+   "title": "아스테라랩스, 석 달 동안 지수보다 40%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "alab_sr",
+   "tickers": [
+    "ALAB"
+   ]
+  },
+  {
+   "id": "note-amd-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "AMD 예측 노트",
+   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "amd_sr",
+   "tickers": [
+    "AMD"
    ]
   }
  ],
@@ -1427,8 +1427,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 365.6,
-   "chg": -1.39,
+   "price": 365.2,
+   "chg": -1.5,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1447,7 +1447,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 2.1,
+    "chg": 2.2,
     "status": "채점 완료",
     "actual": 370.75
    },
@@ -1468,7 +1468,7 @@
     "prev_median": 395.32,
     "band": 50,
     "conf_hit": 71.7,
-    "chg": 8.1,
+    "chg": 8.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1489,7 +1489,7 @@
     "prev_median": 374.17,
     "band": 50,
     "conf_hit": 44.5,
-    "chg": 2.3,
+    "chg": 2.5,
     "status": "진행 중",
     "actual": null
    }
@@ -1501,8 +1501,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 144.78,
-   "chg": -1.55,
+   "price": 144.9,
+   "chg": -1.47,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1521,7 +1521,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 3.7,
+    "chg": 3.6,
     "status": "채점 완료",
     "actual": 147.06
    },
@@ -1542,7 +1542,7 @@
     "prev_median": 159.47,
     "band": 50,
     "conf_hit": 75.9,
-    "chg": 7.9,
+    "chg": 7.8,
     "status": "진행 중",
     "actual": null
    },
@@ -1563,7 +1563,7 @@
     "prev_median": 150.93,
     "band": 50,
     "conf_hit": 50.6,
-    "chg": 2.1,
+    "chg": 2.0,
     "status": "진행 중",
     "actual": null
    }
@@ -1575,8 +1575,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 450.95,
-   "chg": -0.56,
+   "price": 451.15,
+   "chg": -0.52,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1595,7 +1595,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": -0.0,
+    "chg": -0.1,
     "status": "채점 완료",
     "actual": 453.5
    },

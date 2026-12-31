@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T19:25+09:00",
+ "at": "2026-12-31T19:30+09:00",
  "people": [
   {
    "name": "도널드 트럼프",
@@ -81,17 +81,17 @@
    "name": "연준 의장·위원",
    "group": "정책·정치",
    "tickers": [],
-   "n": 48,
+   "n": 47,
    "topics": [
     {
      "topic": "금리·연준",
-     "n": 42,
-     "share": 88
+     "n": 41,
+     "share": 87
     },
     {
      "topic": "자금·상장·지분",
-     "n": 8,
-     "share": 17
+     "n": 7,
+     "share": 15
     },
     {
      "topic": "안보·전쟁",
@@ -104,7 +104,7 @@
      "share": 2
     }
    ],
-   "tone": -0.17,
+   "tone": -0.15,
    "links": [
     {
      "at": "2026-12-31T19:00+09:00",
@@ -166,8 +166,8 @@
    "topics": [
     {
      "topic": "우주·위성",
-     "n": 56,
-     "share": 56
+     "n": 55,
+     "share": 55
     },
     {
      "topic": "제품·기술",
@@ -176,8 +176,8 @@
     },
     {
      "topic": "자금·상장·지분",
-     "n": 17,
-     "share": 17
+     "n": 18,
+     "share": 18
     },
     {
      "topic": "반도체·수출통제",
@@ -185,7 +185,7 @@
      "share": 11
     }
    ],
-   "tone": -0.19,
+   "tone": -0.18,
    "links": [
     {
      "at": "2026-12-31T18:44+09:00",
@@ -247,8 +247,8 @@
    "topics": [
     {
      "topic": "규제·소송·청문회",
-     "n": 33,
-     "share": 33
+     "n": 34,
+     "share": 34
     },
     {
      "topic": "제품·기술",
@@ -256,12 +256,12 @@
      "share": 13
     },
     {
-     "topic": "자금·상장·지분",
-     "n": 7,
-     "share": 7
+     "topic": "AI 안전",
+     "n": 8,
+     "share": 8
     },
     {
-     "topic": "AI 안전",
+     "topic": "자금·상장·지분",
      "n": 7,
      "share": 7
     }
@@ -388,7 +388,7 @@
     "MSFT",
     "ANT"
    ],
-   "n": 50,
+   "n": 49,
    "topics": [
     {
      "topic": "규제·소송·청문회",
@@ -396,14 +396,14 @@
      "share": 16
     },
     {
-     "topic": "AI 안전",
+     "topic": "자금·상장·지분",
      "n": 5,
      "share": 10
     },
     {
-     "topic": "자금·상장·지분",
-     "n": 5,
-     "share": 10
+     "topic": "AI 안전",
+     "n": 4,
+     "share": 8
     },
     {
      "topic": "제품·기술",
@@ -411,7 +411,7 @@
      "share": 6
     }
    ],
-   "tone": -0.16,
+   "tone": -0.14,
    "links": [
     {
      "at": "2026-12-31T15:50+09:00",
@@ -419,15 +419,6 @@
      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQeXJpMlFqV1VqVWFVQTJldDJtWklHaDJzS0lDWTBJQVBqSldXTU5JTjEwMkNmUHV4Rlo0QWV2ZndvOUs3WTRDMWdGeFZiQ3JxbU9RYldSUVplUEpKQ3lRa1B6dVU0ZmVhRXQzc1RWM2xGOFhGX2VXVHl2MUx3YlhmdUVNRXRWZi1MTUp3Rk1KLW82RXh4aFp0M0FXeDBfeFA1YjJRYnZzbjh5N3BaZms3QUdGTUpnZGVYeDZzbnZhaUVXRm9mU21VckRSeC1XZlV6b0NsMFFNdy1rWFVBb0FaMXE1Z05qQlRCcXJnRlVVekRwb1J4NFd5OEY2NXItdw?oc=5",
      "topics": [
       "우주·위성"
-     ],
-     "tone": -1
-    },
-    {
-     "at": "2026-12-31T11:30+09:00",
-     "source": "The Guardian",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQTkJkTzVOWVBRTG85MjlKTlhMQXFpM0JhYldvYlJGQUJJUFVjUVNUX1dNdnUxYVM5UlhtTmx3Z19aUkhheENQVTVDTVc1dGd3VUlpS1I2Y3l0Y05WazFtSnY5ZUdzRmtmZXdXVjdpcW05U1V4aHFMYzlmWk55MVg1WHRCU2lMWnZtb2xvOVVOVV9aaWlJekhwSmg4djk5RFRGdG5rSWQ3djF0aDloUThSa2pJZlppaDFPMlVyTV8xVFM0QlB2S3hXalNSc0ZDZVlaa041aFBRNDlUV1RXRmN3OXNR?oc=5",
-     "topics": [
-      "AI 안전"
      ],
      "tone": -1
     },
@@ -459,6 +450,15 @@
       "자금·상장·지분"
      ],
      "tone": 0
+    },
+    {
+     "at": "2026-12-30T16:30+09:00",
+     "source": "LADbible",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNU0lITzNvbDNTU0o0TGRXQzlVRUY1Q0paNXhCdjZZcHNiOU9YWTlIVktTZlJ4WXlGZzBOclAxYTVmMkVZOXVPdkcwaGtmbE81ZGRkQld3TlFLQ3JxUzBiWDVUX21EZV9lX20yOFg4TmZ5ZnpXRGplcWxZX3REUUNvY2pSQ3M2amVTU196LUtmYVpCR3UwNjhPb2twU2RJSzJZZXc?oc=5",
+     "topics": [
+      "고용·일자리"
+     ],
+     "tone": 0
     }
    ]
   },
@@ -468,17 +468,17 @@
    "tickers": [
     "NVDA"
    ],
-   "n": 41,
+   "n": 40,
    "topics": [
     {
      "topic": "반도체·수출통제",
-     "n": 31,
-     "share": 76
+     "n": 30,
+     "share": 75
     },
     {
      "topic": "중국",
      "n": 10,
-     "share": 24
+     "share": 25
     },
     {
      "topic": "자금·상장·지분",

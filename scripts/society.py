@@ -491,7 +491,7 @@ def socials(D):
         ks = [it for it in (D.items[x] for x in D.know.get(a, set())) if any(it["id"] not in D.know.get(j, set()) for j in g[1:])]
         it = max(ks, key=lambda x: abs(x["sent"]) + r.random() * .3) if ks else None
         D.threads = getattr(D, "threads", set())
-        personal = talk.personal(r, S, A, g, D.threads)
+        personal = talk.personal(r, S, A, g, D.threads, m, D.wd)
         mine = next(((x, c) for x in g for c in D.ai.get(x, {}).get("chats", []) if c["with"] in g and (x, c["with"], c["topic"]) not in D.threads), None)
         if mine:  # 에이전트가 두 사람의 대화를 통째로 쓴 만남
             x, c = mine
@@ -674,7 +674,7 @@ def branches(D):
                         D.add(m + 28, "approve", head, a, "보완 확인. 통과.", dur=1)
                 else:
                     a, b = r.sample(staff_, 2)
-                    pers = talk.personal(r, S, D.A, [a, b])
+                    pers = talk.personal(r, S, D.A, [a, b], None, lm, ld.weekday())  # 지사는 현지 시각과 요일로
                     D.add(m, "coffee", a, f"{k}_pantry", pers["lines"][0][1], dur=8, with_=[b], dlg=[[str(w), x] for w, x in pers["lines"]], topic=pers["topic"])
                     D.soc.bump(D.st, a, b, aff=1.5, why="커피챗", day=D.day)
         if D.wd < 5:
