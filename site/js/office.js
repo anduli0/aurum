@@ -443,7 +443,7 @@ export async function viewFloor(main, fid, q) {
       const L = onFloor.filter(e => types.includes(e.type)); if (types.length && !L.length) return '';
       const rows = types.length ? L.map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span><i class="tag">${KIND[e.type]}</i> ${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('')
         : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span></span></button></li>`).join('');
-      return `<details class="acc" name="cat"><summary><span><b>${name}</b></span><span class="tag">${types.length ? L.length + '건' : '하루 흐름'}</span></summary><ul class="cat-l">${rows}</ul></details>`; }).join('');
+      return `<details class="acc" name="cat"><summary><span><b>${name}</b></span>${types.length ? `<span class="tag">${L.length}건</span>` : ''}</summary><ul class="cat-l">${rows}</ul></details>`; }).join('');
     main.querySelectorAll('#cats [data-flow]').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.flow); setMode('replay'); st.T = T; lastT = null; stage.scrollIntoView({ block: 'nearest' }); });
     main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
       setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); // 그 장면은 천천히 본다
