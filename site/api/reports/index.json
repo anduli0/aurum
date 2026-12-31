@@ -1,5 +1,71 @@
 [
  {
+  "id": "macro-2026-12-30-s2",
+  "kind": "trends",
+  "kind_name": "거시 리포트",
+  "title": "금리 5.06%, 변동성 지수 16.8. 커버리지 23종목 가운데 14종목이 200일선 위",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:39+09:00",
+  "author": "head_macro",
+  "tickers": [
+   "MC",
+   "KER",
+   "OR"
+  ],
+  "approval": [
+   {
+    "who": "head_macro",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "ce",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "oil-2026-12-30-s2",
+  "kind": "trends",
+  "kind_name": "유가 리포트",
+  "title": "WTI는 20거래일 동안 -10.0% 움직여 $77.74, 한 달 50% 구간은 $72~$84",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:39+09:00",
+  "author": "oil_0",
+  "tickers": [
+   "MC",
+   "KER",
+   "META"
+  ],
+  "approval": [
+   {
+    "who": "oil_0",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_macro",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
   "id": "personal-cost-2026-12-31-cost_sr",
   "kind": "personal",
   "kind_name": "개인 리포트 · 코스트코 수석",
@@ -867,72 +933,6 @@
    },
    {
     "who": "head_semi",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "macro-2026-12-29-s2",
-  "kind": "trends",
-  "kind_name": "거시 리포트",
-  "title": "금리 5.06%, 변동성 지수 15.6. 커버리지 23종목 가운데 14종목이 200일선 위",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T10:19+09:00",
-  "author": "head_macro",
-  "tickers": [
-   "MC",
-   "KER",
-   "OR"
-  ],
-  "approval": [
-   {
-    "who": "head_macro",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "ce",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "oil-2026-12-29-s2",
-  "kind": "trends",
-  "kind_name": "유가 리포트",
-  "title": "WTI는 20거래일 동안 -4.2% 움직여 $78.93, 한 달 50% 구간은 $73~$85",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T10:19+09:00",
-  "author": "oil_0",
-  "tickers": [
-   "MC",
-   "KER",
-   "META"
-  ],
-  "approval": [
-   {
-    "who": "oil_0",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_macro",
     "step": "상급자 확정",
     "result": "미가동",
     "note": "3단계 결재선 가동 전"

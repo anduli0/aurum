@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T11:38+09:00",
+ "generated_at": "2026-12-31T11:39+09:00",
  "publish": {
   "state": "green",
-  "label": "11:38 기준 예측 게시",
+  "label": "11:39 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,6 +85,34 @@
  ],
  "notes": [
   {
+   "id": "macro-2026-12-30-s2",
+   "kind": "trends",
+   "kind_name": "거시 리포트",
+   "title": "금리 5.06%, 변동성 지수 16.8. 커버리지 23종목 가운데 14종목이 200일선 위",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T11:39+09:00",
+   "author": "head_macro",
+   "tickers": [
+    "MC",
+    "KER",
+    "OR"
+   ]
+  },
+  {
+   "id": "oil-2026-12-30-s2",
+   "kind": "trends",
+   "kind_name": "유가 리포트",
+   "title": "WTI는 20거래일 동안 -10.0% 움직여 $77.74, 한 달 50% 구간은 $72~$84",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T11:39+09:00",
+   "author": "oil_0",
+   "tickers": [
+    "MC",
+    "KER",
+    "META"
+   ]
+  },
+  {
    "id": "note-aapl-2026-12-29-b50-s2",
    "kind": "notes",
    "kind_name": "애플 예측 노트",
@@ -130,30 +158,6 @@
    "author": "amzn_sr",
    "tickers": [
     "AMZN"
-   ]
-  },
-  {
-   "id": "note-ant-2026-12-29-b50-s2",
-   "kind": "notes",
-   "kind_name": "앤트로픽 예측 노트",
-   "title": "앤트로픽, 12개월 상승 확률은 52%이나 한 달 안의 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T10:19+09:00",
-   "author": "ant_sr",
-   "tickers": [
-    "ANT"
-   ]
-  },
-  {
-   "id": "note-cost-2026-12-29-b50-s2",
-   "kind": "notes",
-   "kind_name": "코스트코 예측 노트",
-   "title": "코스트코, 석 달 동안 지수보다 19%p 앞섰지만 한 달 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T10:19+09:00",
-   "author": "cost_sr",
-   "tickers": [
-    "COST"
    ]
   }
  ],

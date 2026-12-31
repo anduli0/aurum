@@ -45,6 +45,13 @@ class QuantTest(unittest.TestCase):
         self.assertTrue(f["early"])
         self.assertEqual(f["conf"], "낮음")
 
+    def test_zero_open_does_not_crash(self):
+        px = synth(300)
+        px["o"][-1] = 0.0  # 제공처의 덜 끝난 봉
+        s = Series(px)
+        self.assertEqual(s.o[-1], px["c"][-2])
+        self.assertIsNotNone(baseline_at(s, len(px["d"]) - 1, "1m", 21))
+
     def test_missing_input_is_not_filled(self):
         s = Series(synth(n=1))
         self.assertIsNone(baseline_at(s, 0, "1m", 21))

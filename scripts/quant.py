@@ -26,8 +26,10 @@ class Series:
     """한 종목의 가격 이력. 변동성 추정치를 미리 계산해 두고 어느 날짜 기준으로든 O(1)로 꺼낸다."""
 
     def __init__(self, px):
-        self.d, self.o, self.c, self.a = px["d"], px["o"], px["c"], px["a"]
+        self.d, self.c, self.a = px["d"], px["c"], px["a"]
         n = len(self.d)
+        # 제공처가 덜 끝난 봉의 시가를 0이나 빈 값으로 줄 때가 있다(2026-12-30 원자재 선물). 그날은 갭이 없는 것으로 본다
+        self.o = [o if o and o > 0 else (self.c[i - 1] if i else self.c[0]) for i, o in enumerate(px["o"])]
         r = [0.0] + [math.log(self.a[i] / self.a[i - 1]) for i in range(1, n)]
         g = [0.0] + [math.log(self.o[i] / self.c[i - 1]) for i in range(1, n)]
         self.r = r
