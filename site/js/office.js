@@ -21,6 +21,22 @@ let VIEW = null; // 지금 화면에 보이는 범위 [x0, y0, x1, y1]
 let NOTEAM = null; // 들어가 있는 팀 구획: 팀 이름도 문 위에 적는다
 let NOPLATE = null; // 들어가 있는 방: 방 이름은 문 위에 따로 적는다
 let LOOK = null; // 지사 인테리어 (없으면 본사 기본)
+// 세로 배치의 바탕: 왼쪽 세로 복도, 방 줄마다 가로 통로, 복도 위 끝에 엘리베이터, 아래 끝에 정문이나 건너가는 문
+function spineBg(c, fl, sky) {
+  const [sx, sw] = fl.spine, mx = sx + sw / 2, run = THEME[fl.id]?.runner || '#7a2a2f';
+  c.fillStyle = '#ddd5c6'; c.fillRect(sx, 0, sw, fl.h); for (const y of fl.aisles) c.fillRect(sx, y - 23, fl.w - sx - 6, 46);
+  c.strokeStyle = 'rgba(120,105,85,.18)'; c.lineWidth = 1; for (let y = 20; y < fl.h; y += 40) { c.beginPath(); c.moveTo(sx, y); c.lineTo(sx + sw, y); c.stroke(); }
+  c.fillStyle = run; c.fillRect(mx - 8, 70, 16, fl.h - 70); for (const y of fl.aisles) c.fillRect(mx, y - 7, fl.w - mx - 16, 14);
+  c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.strokeRect(mx - 7.5, 70.5, 15, fl.h - 71); for (const y of fl.aisles) c.strokeRect(mx + .5, y - 6.5, fl.w - mx - 17, 13);
+  c.fillStyle = '#3a3128'; c.fillRect(0, 0, fl.w, 70); // 엘리베이터 홀
+  c.fillStyle = '#b8954d'; rr(c, mx - 22, 24, 21, 42, 2); c.fill(); rr(c, mx + 1, 24, 21, 42, 2); c.fill(); c.fillStyle = '#8e6f33'; c.fillRect(mx - 1, 24, 2, 42);
+  c.fillStyle = '#17140f'; rr(c, mx - 20, 6, 40, 14, 2); c.fill(); c.fillStyle = '#ffb35c'; c.font = '500 9.9px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, mx, 16.5);
+  c.fillStyle = '#e2c27a'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'left'; c.fillText(fl.name, sx + sw + 14, 30); c.font = '500 9.4px "Pretendard Variable"'; c.fillStyle = '#b9ad97'; c.fillText('엘리베이터를 누르면 다른 층으로', sx + sw + 14, 47);
+  const p = fl.gate || fl.bridge; if (!p) return;
+  c.fillStyle = '#17140f'; rr(c, sx - 2, p[1] - 22, sw + 4, 50, 4); c.fill(); c.strokeStyle = fl.id[0] === 'A' ? '#8fb3a0' : '#c9a24b'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = sky; c.fillRect(sx + 4, p[1] - 4, sw / 2 - 6, 26); c.fillRect(mx + 2, p[1] - 4, sw / 2 - 6, 26);
+  c.font = '700 8.6px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#e2c27a'; c.fillText(fl.gate ? (fl.id === 'A1' ? '연구소 정문' : '정문') : fl.id === '3F' ? '연구소로' : '본사로', mx, p[1] - 10);
+}
 function paintBackground(fl, hour, books, w) {
   LOOK = THEME[fl.id] || null;
   const cv = document.createElement('canvas'), dpr = 2;
@@ -28,6 +44,7 @@ function paintBackground(fl, hour, books, w) {
   const c = cv.getContext('2d'); c.scale(dpr, dpr);
   const night = hour < 6 || hour >= 19;
   c.fillStyle = '#2a241d'; c.fillRect(0, 0, fl.w, fl.h);
+  if (fl.spine) spineBg(c, fl, night ? '#1d2840' : hour < 8 ? '#e7b48e' : hour < 17 ? '#a9cbe2' : '#e59a6e'); else {
   // 바깥 창 (위쪽 외벽)
   c.fillStyle = '#e9e1d2'; c.fillRect(0, 0, fl.w, 20);
   const skyc = night ? '#1d2840' : hour < 8 ? '#e7b48e' : hour < 17 ? '#a9cbe2' : '#e59a6e';
@@ -64,6 +81,7 @@ function paintBackground(fl, hour, books, w) {
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#8fb3a0'; c.lineWidth = 2; c.stroke();
     c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16);
     c.font = '700 9.4px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#cfe3d6'; c.fillText('연구소 정문', fl.w - 39, cy - 24);
+  }
   }
 
   for (const r of fl.rooms) paintRoom(c, r, fl, books);
@@ -359,10 +377,11 @@ function roomAt(fl, x, y) { return fl.rooms.find(r => x >= r.rect[0] - 2 && x <=
 function route(fl, a, b) {
   const ra = roomAt(fl, a[0], a[1]), rb = roomAt(fl, b[0], b[1]);
   if (ra && ra === rb) return [b];
-  const pts = [];
-  const inside = r => r.row === 'top' ? r.door[1] - 16 : r.door[1] + 16;
-  if (ra) pts.push([a[0], inside(ra)], [ra.door[0], inside(ra)], [ra.door[0], CORR_MID]); else pts.push([a[0], CORR_MID]);
-  if (rb) pts.push([rb.door[0], CORR_MID], [rb.door[0], inside(rb)], [b[0], inside(rb)]); else pts.push([b[0], CORR_MID]);
+  const pts = [], inside = r => r.row === 'top' ? r.door[1] - 16 : r.door[1] + 16;
+  const lane = (r, p) => r ? (r.cy ?? CORR_MID) : fl.spine ? p[1] : CORR_MID, ya = lane(ra, a), yb = lane(rb, b); // 방 앞 통로의 높이
+  if (ra) pts.push([a[0], inside(ra)], [ra.door[0], inside(ra)], [ra.door[0], ya]); else if (!fl.spine) pts.push([a[0], CORR_MID]);
+  if (fl.spine && Math.abs(ya - yb) > 2) { const sx = fl.spine[0] + fl.spine[1] / 2; pts.push([sx, ya], [sx, yb]); } // 세로 배치: 세로 복도를 타고 다른 줄로
+  if (rb) pts.push([rb.door[0], yb], [rb.door[0], inside(rb)], [b[0], inside(rb)]); else if (!fl.spine) pts.push([b[0], CORR_MID]);
   pts.push(b);
   return pts;
 }
@@ -370,7 +389,7 @@ function route(fl, a, b) {
 // ---------- 화면 ----------
 export async function viewFloor(main, fid, q) {
   let floors, roster, days;
-  try { [floors, roster, days] = await Promise.all([api('org/floors.json'), api('org/roster.json'), api('events/index.json')]); }
+  try { [floors, roster, days] = await Promise.all([api(window.innerWidth <= 760 ? 'org/floors_m.json' : 'org/floors.json').catch(() => api('org/floors.json')), api('org/roster.json'), api('events/index.json')]); } // 좁은 화면은 세로 배치
   catch (e) { return loadErr(main, e.message); }
   const fl = floors.floors.find(f => f.id === fid);
   if (!fl) { main.innerHTML = `<div class="err">없는 층입니다: ${esc(fid)}</div>`; return; }
@@ -493,9 +512,11 @@ export async function viewFloor(main, fid, q) {
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
   const prevDay = () => days.filter(d => d < today).pop();
+  let scrubbed = false;
   const setMode = m => {
     st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.classList.toggle('ghost', b.dataset.m !== m); });
-    if (m === 'replay') { st.T = 5 * 60 + 50; lastT = null; }
+    if (m === 'replay' && !scrubbed) { st.T = 5 * 60 + 50; lastT = null; } // 게이지를 옮겨 둔 자리에서는 거기서부터 이어 본다
+    scrubbed = m === 'scrub'; main.querySelector('[data-m=replay]').textContent = scrubbed ? '▶ 여기서부터 재생' : '오늘 처음부터';
     main.querySelector('#spd').hidden = m === 'live'; // 실시간에는 재생 속도가 없다
   };
   // 지나간 시각만 보여 준다. 오늘 아직 오지 않은 시각을 고르면 어제의 같은 시각으로 간다
@@ -524,7 +545,7 @@ export async function viewFloor(main, fid, q) {
       const homeHere = home.floor === fid;
       let a = actors.get(id);
       if (!here && !homeHere && (!a || jump || (a.leave && !a.path.length))) { actors.delete(id); continue; }
-      const elev = [40 + (hash(id) % 20) - 10, CORR_MID + (hash(id + 'e') % 16) - 8];
+      const elev = fl.spine ? [fl.elevator[0] + (hash(id) % 14) - 7, fl.elevator[1] + 30 + (hash(id + 'e') % 10)] : [40 + (hash(id) % 20) - 10, CORR_MID + (hash(id + 'e') % 16) - 8];
       if (!a) {
         if (!here) continue;
         const src = S0.from || (fid === '1F' && a0(id, T) ? W.gate : elev);
@@ -706,6 +727,8 @@ export async function viewFloor(main, fid, q) {
   }
 
   // 클릭 · 호버
+  const atLift = (x, y) => fl.spine ? Math.abs(x - fl.elevator[0]) < 40 && y < 72 : x < 80 && Math.abs(y - CORR_MID) < 80;
+  const atBridge = (x, y) => (fid === '3F' || fid === 'A3') && (fl.bridge ? Math.abs(x - fl.bridge[0]) < 34 && Math.abs(y - fl.bridge[1]) < 34 : x > fl.w - 40 && Math.abs(y - CORR_MID) < 50);
   const atDoor = (x, y) => focus && Math.abs(x - focus.door[0]) < 30 && (focus.row === 'top' ? y > focus.door[1] - 14 : y < focus.door[1] + 14);
   const pick = e => {
     const r = cv.getBoundingClientRect(), k = parseFloat(cv.style.width) / r.width || 1, cx = (e.clientX - r.left) * k, cy = (e.clientY - r.top) * k, pi = panes ? panes.findIndex(p => cy >= p[5] && cy <= p[5] + p[3] * scale && cx >= p[4] && cx <= p[4] + p[2] * scale) : 0, P = panes && panes[pi], x = panes ? (P ? (cx - P[4]) / scale + P[0] : -1e4) : cx / scale + ox, y = panes ? (P ? (cy - P[5]) / scale + P[1] : -1e4) : cy / scale + oy; // k: 화면에 실제로 그려진 크기와의 비. 두 줄로 나눠 그릴 때는 어느 줄인지 본다
@@ -726,15 +749,15 @@ export async function viewFloor(main, fid, q) {
     else {
       if (atDoor(x, y)) { cv.style.cursor = 'pointer'; tip('<b>방문</b><br><span class="small muted">누르면 밖으로 나갑니다</span>', e.clientX, e.clientY); return; }
       const r = roomAt(fl, x, y);
-      if ((r && r.type === 'meeting') || (x < 80 && Math.abs(y - CORR_MID) < 80) || ((fid === '3F' || fid === 'A3') && x > fl.w - 40 && Math.abs(y - CORR_MID) < 50)) cv.style.cursor = 'pointer';
+      if ((r && r.type === 'meeting') || atLift(x, y) || (atBridge(x, y))) cv.style.cursor = 'pointer';
       tip(null);
     }
   };
   cv.onmouseleave = () => { st.hover = null; tip(null); };
   cv.onclick = e => {
     const { a, x, y, pi } = pick(e);
-    if (!a && (fid === '3F' || fid === 'A3') && x > fl.w - 40 && Math.abs(y - CORR_MID) < 50) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
-    if (!a && x < 80 && Math.abs(y - CORR_MID) < 80) { // 엘리베이터: 층 버튼 창
+    if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
+    if (!a && atLift(x, y)) { // 엘리베이터: 층 버튼 창
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
       popover(`<div class="eyebrow">${br ? '해외 지사 이동' : fid[0] === 'A' ? '연구소 엘리베이터' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
         ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : fid[0] === 'A' ? '<p class="small muted" style="margin:8px 0 0">본사는 A3 복도 끝 문으로 건너갑니다.</p>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);
@@ -811,7 +834,7 @@ export async function viewFloor(main, fid, q) {
     const drawAll = () => {
     render(st.T, now);
       if (focus) drawExit(c, focus);
-      else if (scale < .7) for (const r of fl.rooms) { // 작게 보일 때는 방 이름을 화면 글씨 크기로
+      else if (scale < (fl.spine ? .9 : .7)) for (const r of fl.rooms) { // 작게 보일 때는 방 이름을 화면 글씨 크기로
         const px = 15 / scale, [x, y, w, hh] = r.rect; if (r.type === 'wc' || w * scale < 34) continue;
         c.font = `700 ${px}px "Pretendard Variable"`; c.textAlign = 'center';
         const words = r.name.replace(/·/g, '· ').split(' '), L = []; let cur = '';

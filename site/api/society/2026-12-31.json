@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "19:36",
+ "as_of": "19:42",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -12069,7 +12069,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 54
+   "reach": 56
   }
  ],
  "relations": [],
@@ -12081,7 +12081,7 @@
     "medal": "금상",
     "id": "pfe_sr",
     "bonus": 6,
-    "reason": "결재 통과 19회, 칭찬 10회"
+    "reason": "결재 통과 19회, 칭찬 10회, 사내 정보 공유 2회"
    },
    {
     "medal": "은상",
@@ -12100,7 +12100,7 @@
  "dissent": null,
  "ai": {
   "decided": 325,
-  "used": 330,
+  "used": 328,
   "by": "Claude Code agents",
   "from": "17:46",
   "last": "17:46"

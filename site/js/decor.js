@@ -166,7 +166,7 @@ const SLOGAN = { semi_desk: '공급망 끝까지 본다', bigtech_desk: '결론 
 export function banner(c, r, fl) {
   const t = SLOGAN[r.id] || (r.id.endsWith('_desk') && fl.branch ? `AURUM ${fl.branch.city}` : null);
   if (!t || r.rect[2] < 240) return;
-  const [cy, ch] = fl.corridor, top = r.row === 'top';
+  const [cy, ch] = r.cy != null ? [r.cy - 23, 46] : fl.corridor, top = r.row === 'top';
   c.font = '700 9.4px "Pretendard Variable"';
   const w = c.measureText(t).width + 22, x = r.rect[0] + 14, y = top ? cy + 3 : cy + ch - 16;
   c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x + 2, y + 2, w, 13);

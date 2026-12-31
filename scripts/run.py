@@ -342,6 +342,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         ro["power_note"] = "초기 배정값 + 월간 포상 가산점 (주간 채점 가동 전)"
     write_json(API / "org" / "roster.json", ro)
     shutil.copy(COMPANY / "floors.json", API / "org" / "floors.json")
+    shutil.copy(COMPANY / "floors_m.json", API / "org" / "floors_m.json")
     events.write_day(t0.date(), real)
     for k in range(1, 6):  # 시연 시나리오가 있는 지난 날짜도 다시 볼 수 있게
         d = t0.date() - dt.timedelta(days=k)

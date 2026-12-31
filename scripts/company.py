@@ -450,6 +450,7 @@ def build():
               "staff": staff}
     write_json(COMPANY / "roster.json", roster)
     write_json(COMPANY / "floors.json", floors)
+    write_json(COMPANY / "floors_m.json", layout_portrait(by))  # 자리 번호는 같고 좌표만 다르다
     uni["stocks"] = stocks
     write_json(COMPANY / "universe.json", uni)
     write_json(COMPANY / "culture.json", {
@@ -539,6 +540,73 @@ def layout(by):
     return {"generated_from": "화면기획서.md 층 안내도 / scripts/company.py", "floors": out}
 
 
+PW, SPX, SPW, AISLE = 430, 8, 50, 46  # 세로 배치: 방 줄의 폭, 세로 복도의 위치와 폭, 방 줄 앞 통로의 높이
+
+
+def room_size(rtype, w, h0, members):
+    """세로 배치에서 방의 크기. 넓은 방은 폭을 줄이고 그만큼 길게 해 같은 사람과 가구가 들어가게 한다."""
+    if rtype == "team" and members:
+        stock, lab = any(m.endswith("_sr") for m in members), any(m.startswith("lab_") and m[4:5].isdigit() for m in members)
+        leads = [m for m in members if not m.endswith("_ra")]
+        unit_w = 192 if stock else 128 if any(m.endswith("_ra") for m in members) else 74
+        n = sum(m.endswith("_sr") for m in members) if stock else len(leads)
+        w2 = min(w, PW)
+        per = max(1, (w2 - 30) // unit_w)
+        if lab:
+            per = max(3, per - per % 3)
+        rows = -(-n // per)
+        return w2, max(LOW, 54 + rows * (136 if stock else 100) + (0 if stock else 40))
+    if w > PW:
+        return PW, min(560, max(LOW, round(w * h0 / PW / 10) * 10))
+    return w, LOW
+
+
+def layout_portrait(by):
+    """세로 복도 하나에 방 줄을 위아래로 단다. 줄마다 앞에 통로가 있고 방문은 그 통로로 난다. 방 번호, 자리 번호는 가로 배치와 같다."""
+    members_of = {}
+    for s in sorted(by.values(), key=lambda s: -s["power"]):
+        members_of.setdefault(s["room"], []).append(s["id"])
+    extra = read_json(COMPANY / "rooms.json") or {}
+    X0p, out = SPX + SPW + 8, []
+    for fid, name, desc, rooms in FLOORS:
+        rooms = rooms + [tuple(r) for r in extra.get(fid, [])] + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", 84), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", 84)]
+        rs, x, row_y, row_h = [], X0p, 76, 0
+        for row, rid, rname, rtype, w in rooms:
+            mem = members_of.get(rid, [])
+            w2, h2 = room_size(rtype, w, TALL if fid in (TALL_TOP if row == "top" else TALL_BOT) else LOW, mem)
+            if x + w2 > X0p + PW and x > X0p:  # 이 줄에 안 들어가면 다음 줄로
+                row_y, x, row_h = row_y + AISLE + row_h + 8, X0p, 0
+            rect = [x, row_y + AISLE, w2, h2]
+            room = {"id": rid, "name": rname, "type": rtype, "row": "bot", "rect": rect, "door": [x + w2 // 2, rect[1]], "cy": row_y + AISLE // 2, "narrow": True}
+            if rid in staffing.VIBE:
+                v = staffing.VIBE[rid]
+                room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}
+            room["seats"] = seats(room, mem, by)
+            if rtype == "office":
+                d = -1 if room["door"][0] > X0p + PW // 2 else 1
+                room["visit"] = [x + w2 // 2, min(rect[1] + h2 // 2 + 78, rect[1] + h2 - 16)]
+                room["wait"] = [[room["door"][0] + d * (48 + i * 26), room["door"][1] - 14] for i in range(4)]
+            if rid.startswith("wc_"):
+                room["gender"] = rid[3]
+            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe"):
+                room["spots"] = spots(room)
+            rs.append(room)
+            x, row_h = x + w2 + 10, max(row_h, h2)
+        tail = fid in ("1F", "A1", "3F", "A3")  # 복도 끝에 정문이나 건너가는 문이 있는 층
+        H = row_y + AISLE + row_h + (78 if tail else 16)
+        fl = {"id": fid, "name": name, "desc": desc, "w": X0p + PW + 10, "h": H, "corridor": [76, AISLE], "elevator": [SPX + SPW // 2, 40], "spine": [SPX, SPW],
+              "aisles": sorted({r["cy"] for r in rs}), "rooms": rs}
+        if fid in ("1F", "A1"):
+            fl["gate"] = [SPX + SPW // 2, H - 30]
+        if fid in ("3F", "A3"):
+            fl["bridge"] = [SPX + SPW // 2, H - 30]
+        b = next((b for b in BRANCHES if b[0] == fid), None)
+        if b:
+            fl["branch"] = {"city": b[1], "country": b[2], "iso": b[3], "lat": b[4], "lon": b[5], "off": b[6]}
+        out.append(fl)
+    return {"generated_from": "scripts/company.py layout_portrait (좁은 화면용 세로 배치)", "floors": out}
+
+
 def seats(room, members, by):
     x, y, w, h = room["rect"]
     if not members:
@@ -578,7 +646,7 @@ def seats(room, members, by):
     per_row = max(1, (w - 30) // unit_w)
     if lab_room:  # 한 연구실(3명)이 줄을 넘지 않게
         per_row = max(3, per_row - per_row % 3)
-    if macro_room:  # 팀마다 네모난 구획: 팀을 나란히 세우고 팀 안에서는 세로 3줄로 앉힌다 (칸막이로 사방을 두른다)
+    if macro_room and not room.get("narrow"):  # 팀마다 네모난 구획: 팀을 나란히 세우고 팀 안에서는 세로 3줄로 앉힌다 (칸막이로 사방을 두른다)
         team = lambda u: MACRO_TEAM.get(by[u[0]]["title"].replace(" 담당", ""), 9)
         T = {}
         for u in units:

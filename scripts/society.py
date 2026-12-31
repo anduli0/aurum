@@ -1133,7 +1133,8 @@ def report_line(D):
                 signed.setdefault((who, m), []).append((au, people["reviewer"], title))
                 D.memo(m, who, au, "결재 완료", f"'{title}' 노트를 결재했습니다. {st.get('note', '')}.")
                 continue
-            a, b = (au, who) if who != au else (au, people["reviewer"])
+            back = n and steps[n - 1].get("result") == "보완 요청"  # 컴플라이언스가 돌려보낸 것을 고쳤으면 컴플라이언스로 들고 간다
+            a, b = (au, who) if who != au else (au, people["partner"] if back else people["reviewer"])
             dlg = [["A" if people.get(w) == a else "B", y] for w, y in st.get("talk", []) if people.get(w) in (a, b)]
             tag = {"검토": "검토", "수정": "수정 중", "협조": "협조", "결재": "결재"}[st["step"]]
             if a in S and b in S and a != b and dlg and D.free(a, t, t + 5) and D.free(b, t, t + 5):

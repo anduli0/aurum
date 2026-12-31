@@ -6953,14 +6953,14 @@
    "type": "coffee",
    "actor": "tsla_biz_ra",
    "target": "lobby_cafe",
-   "text": "이번 주말 산 가세요?",
+   "text": "요즘도 산 가세요?",
    "demo": true,
    "sim": true,
    "dur": 10,
    "dlg": [
     [
      "0",
-     "이번 주말 산 가세요?"
+     "요즘도 산 가세요?"
     ],
     [
      "1",
@@ -7593,14 +7593,14 @@
    "type": "lunch",
    "actor": "intc_biz_ra",
    "target": "canteen",
-   "text": "이번 주말 산 가세요?",
+   "text": "요즘도 산 가세요?",
    "demo": true,
    "sim": true,
    "dur": 40,
    "dlg": [
     [
      "0",
-     "이번 주말 산 가세요?"
+     "요즘도 산 가세요?"
     ],
     [
      "1",
@@ -9109,14 +9109,14 @@
    "type": "coffee",
    "actor": "cost_biz_ra",
    "target": "f4_pantry",
-   "text": "이번 주말 산 가세요?",
+   "text": "요즘도 산 가세요?",
    "demo": true,
    "sim": true,
    "dur": 8,
    "dlg": [
     [
      "0",
-     "이번 주말 산 가세요?"
+     "요즘도 산 가세요?"
     ],
     [
      "1",

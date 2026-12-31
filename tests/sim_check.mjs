@@ -6,14 +6,16 @@ import { seatGroups } from '../site/js/local.js';
 const J = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const W = world(J('company/roster.json'), J('company/floors.json'));
 // 탕비실·라운지의 모든 자리: 방 안에 있고, 같은 방에서 두 사람이 겹치지 않는다
-for (const f of W.floors) for (const r of f.rooms) {
+const WM = world(J('company/roster.json'), J('company/floors_m.json')); // 세로 배치도 같은 검사를 통과해야 한다
+for (const X of [W, WM]) for (const f of X.floors) for (const r of f.rooms) {
+  for (const s of r.seats) assert(s.screen || (s.x > r.rect[0] + 8 && s.x < r.rect[0] + r.rect[2] - 8 && s.y > r.rect[1] + 30 && s.y < r.rect[1] + r.rect[3] - 4), `${f.id} ${r.id}: 방 밖 자리 ${s.id} (${X === WM ? '세로' : '가로'})`);
   const G = seatGroups(r, f.id); if (!G || r.id === 'rest_12') continue; // rest_12 는 좁아 소파가 이어져 있다
   const P = G.flat(), [x, y, w, h] = r.rect;
   for (const p of P) assert(p.x > x + 10 && p.x < x + w - 10 && p.y > y + 40 && p.y < y + h - 14, `${r.id} 방 밖 자리 ${JSON.stringify(p)}`);
   P.forEach((p, i) => P.slice(i + 1).forEach(q => assert(Math.hypot(p.x - q.x, p.y - q.y) >= 22, `${r.id} 겹치는 자리 ${JSON.stringify([p, q])}`)));
 }
 for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-5)) {
-  const d = J(`data/events/${f}`), evs = [...d.real, ...d.demo].sort((a, b) => a.t.localeCompare(b.t)), TL = timeline(W, evs, d.date);
+  const d = J(`data/events/${f}`), evs = [...d.real, ...d.demo].sort((a, b) => a.t.localeCompare(b.t)), TL = timeline(W, evs, d.date), TLM = timeline(WM, evs, d.date);
   const seen = new Set(); let talk = 0;
   { // 한 탁자에는 한 무리만 (탁자가 모자랄 때만 함께 쓴다)
     const use = new Map();
@@ -24,6 +26,7 @@ for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-5
   for (let T = 0; T < 1440; T += 1) {
     for (const id of W.staff.keys()) {
       const s = stateAt(W, TL, id, T);
+      if (T % 7 === 0) { const m = stateAt(WM, TLM, id, T); assert(m && Number.isFinite(m.x) && Number.isFinite(m.y), `${d.date} ${T} ${id} 세로`); }
       assert(s && Number.isFinite(s.x) && Number.isFinite(s.y), `${d.date} ${T} ${id}`);
       if (s.filler) seen.add(s.filler); if (s.why) seen.add(s.why); if (s.say) talk++;
     }

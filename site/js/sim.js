@@ -19,11 +19,11 @@ export function world(roster, floors) {
   const room = new Map(), roomFloor = new Map();
   for (const f of floors.floors) for (const r of f.rooms) { room.set(r.id, r); roomFloor.set(r.id, f.id); }
   const seatOf = id => { const s = staff.get(id); if (!s || !s.seat) return null; const r = room.get(s.seat[0]); return { room: r, seat: r.seats[s.seat[1]], floor: roomFloor.get(r.id) }; };
-  const lobby = floors.floors.find(f => f.id === '1F'), my = lobby.corridor[0] + lobby.corridor[1] / 2;
-  const lab = floors.floors.find(f => f.id === 'A1'), ly = lab ? lab.corridor[0] + lab.corridor[1] / 2 : my;
+  const lobby = floors.floors.find(f => f.id === '1F'), lab = floors.floors.find(f => f.id === 'A1');
+  const mid = f => f.corridor[0] + f.corridor[1] / 2, G = f => f.gate || [f.w - 34, mid(f)], L = f => f.spine ? [f.elevator[0], f.elevator[1] + 34] : [40, mid(f)]; // 세로 배치에서는 층 자료의 정문·엘리베이터 자리를 쓴다
   // 연구소는 독립성을 위해 별관 A1에 따로 정문을 둔다. 연구소 사람은 그 문으로 드나든다
-  const door = s => s.dept === '연구소' && !s.branch && lab ? { floor: 'A1', gate: [lab.w - 34, ly], lift: [40, ly] } : { floor: '1F', gate: [lobby.w - 34, my], lift: [40, my] };
-  return { staff, room, roomFloor, floors: floors.floors, seatOf, gate: [lobby.w - 34, my], lift: [40, my], door };
+  const door = s => s.dept === '연구소' && !s.branch && lab ? { floor: 'A1', gate: G(lab), lift: L(lab) } : { floor: '1F', gate: G(lobby), lift: L(lobby) };
+  return { staff, room, roomFloor, floors: floors.floors, seatOf, gate: G(lobby), lift: L(lobby), door };
 }
 
 // 이벤트 → 구간. role: 연출 종류, me: 대본에서 이 사람의 배역(A 보고자, B 상대, 숫자 참석자)
