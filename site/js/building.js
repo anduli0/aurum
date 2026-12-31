@@ -37,7 +37,16 @@ export async function viewBuilding(main) {
     <div class="eyebrow">본사 · 서울</div>
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1>
     <div class="bld-wrap">
-      <div><div class="stage-date" id="sdate"></div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
+      <div><div class="stage-date" id="sdate"></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
+        <a href="#/world" class="globe-fab" aria-label="해외 지사 ${floors.floors.filter(f => f.branch).length}곳, 지구본 열기"><span class="gf-ring"></span>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="gfo" cx="35%" cy="30%"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#0f2f4f"/></radialGradient><clipPath id="gfc"><circle r="44"/></clipPath></defs>
+            <circle r="46" fill="url(#gfo)" stroke="#e2c27a" stroke-width="3"/>
+            <g clip-path="url(#gfc)"><g fill="#4f9a6c"><path d="M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z M92 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z"/><animateTransform attributeName="transform" type="translate" from="0 0" to="-162 0" dur="16s" repeatCount="indefinite"/></g>
+              <g fill="#4f9a6c" transform="translate(162 0)"><path d="M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z"/><animateTransform attributeName="transform" type="translate" from="162 0" to="0 0" dur="16s" repeatCount="indefinite"/></g></g>
+            <ellipse rx="46" ry="16" fill="none" stroke="rgba(255,255,255,.28)"/><ellipse rx="18" ry="46" fill="none" stroke="rgba(255,255,255,.28)"/><line x1="-46" x2="46" stroke="rgba(255,255,255,.28)"/>
+            ${[[-20, -18], [4, -24], [20, -6], [28, 10], [-30, 4], [-6, 16]].map(([x, y], i) => `<circle class="beacon" style="animation-delay:${i * .4}s" cx="${x}" cy="${y}" r="3.2" fill="#ffd27a"/>`).join('')}
+            <ellipse cx="-16" cy="-22" rx="16" ry="9" fill="rgba(255,255,255,.18)"/></svg>
+          <b>해외 지사 ${floors.floors.filter(f => f.branch).length}곳</b><small>눌러서 세계로</small></a></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
         <details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l"><li><button data-t=""><span class="num">지금</span><b>실시간</b><span></span></button></li><li><button data-t="350"><span class="num">05:50</span><b>출근길</b><span></span></button></li><li><button data-t="640"><span class="num">10:40</span><b>한낮</b><span></span></button></li><li><button data-t="1112"><span class="num">18:32</span><b>퇴근길</b><span></span></button></li><li><button data-t="1312"><span class="num">21:52</span><b>야간조 교대</b><span></span></button></li></ul></details>
@@ -192,14 +201,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   out.push(`<text x="${AX + AW * .68}" y="${GROUND + 17}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" font-weight="700" fill="#cfe3d6">연구소 정문</text>`);
   // 해외 지사 지구본: 누르면 세계 지도로 간다
   const gx = 836, gy = 58; // 오른쪽 맨 위
-  out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 13곳, 지구본 열기"><g class="globe-g">
-    <clipPath id="globe-clip"><circle cx="${gx}" cy="${gy}" r="39"/></clipPath>
-    <circle cx="${gx}" cy="${gy}" r="40" fill="#123a5a" stroke="#c9a24b" stroke-width="2"/>
-    <path clip-path="url(#globe-clip)" d="M${gx - 30} ${gy - 18} q14 -10 26 -2 t18 8 q-6 12 -20 10 t-24 -16z M${gx + 4} ${gy + 6} q16 -4 24 6 q-2 16 -14 22 q-12 -8 -10 -28z M${gx - 36} ${gy + 8} q10 2 12 12 q-8 10 -16 4z" fill="#3e7a5a" opacity=".9"/>
-    <ellipse cx="${gx}" cy="${gy}" rx="40" ry="14" fill="none" stroke="rgba(226,194,122,.45)"/><ellipse cx="${gx}" cy="${gy}" rx="16" ry="40" fill="none" stroke="rgba(226,194,122,.45)"/>
-    ${[[-22, -20], [-4, -24], [10, -8], [24, 4], [-30, 0], [30, -16], [14, 18], [-12, 14]].map(([dx, dy]) => `<circle class="beacon" cx="${gx + dx}" cy="${gy + dy}" r="2.4" fill="#ffd27a"/>`).join('')}
-    <text x="${gx}" y="${gy + 56}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="2.5" fill="#e2c27a">GLOBAL OFFICES</text>
-    <text x="${gx}" y="${gy + 69}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" fill="#d8cdb5">해외 지사 13곳</text></g></a>`);
+// (지구본 단추는 화면 위에 따로 얹는다: viewBuilding 의 .globe-fab)
   out.push(`<text x="${AX + AW + 12}" y="${pos.A2[1] + 32}" font-family="Pretendard Variable, sans-serif" font-size="0"></text>`);
   // 지면
   out.push(`<rect x="0" y="${GROUND}" width="900" height="4" fill="#7b6a4f"/><rect x="0" y="${GROUND + 4}" width="900" height="120" fill="#16130f"/>

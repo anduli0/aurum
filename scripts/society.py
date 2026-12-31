@@ -909,10 +909,21 @@ def awards(D):
     rec = {"month": D.day.strftime("%Y-%m"), "date": D.day.isoformat(), "winners": [{"medal": m, "id": i, "bonus": b, "reason": reason(i)} for m, i, b in medals]}
     D.st["awards"].append(rec)
     att = [i for i in ["vc", "cio", "ce", "qh", "lab_head", "audit_head"] + top if D.free(i, 960, 990)]
-    D.add(960, "meeting", "chairman", "board_room", f"{D.day.month}월 우수 직원 시상을 시작하겠습니다.", dur=25, with_=att, title=f"{D.day.month}월 우수 직원 시상식", kind="정기",
-          dlg=[["A", f"{D.day.month}월 우수 직원 시상을 시작하겠습니다."]] + [["A", f"{m}, {S[i]['title']}. 축하합니다."] for m, i, _ in medals] + [["*", "축하합니다!"]])
-    for m, i, _ in medals:
-        D.add(985, "praise", "chairman", i, f"{m} 수상을 축하합니다.", dur=2)
+    D.add(960, "meeting", "chairman", "board_room", f"{D.day.month}월 우수 직원을 정하겠습니다.", dur=25, with_=att, title=f"{D.day.month}월 우수 직원 선정 회의", kind="정기",
+          dlg=[["A", f"{D.day.month}월 우수 직원을 정하겠습니다. 이달 기록부터 봅시다."]] + [["A", f"{m}은 {S[i]['title']}. {reason(i)}."] for m, i, _ in medals] + [["A", "저녁에 AURUM 홀에서 시상하겠습니다."]])
+    # 시상식: 일과를 마치고 10F AURUM 홀에 모인다. 동상부터 부르고, 수상자가 단상에 올라 한마디 한다
+    m0, hall = 18 * 60 + 20, "event_hall"
+    mates = [j for i in top for j in S if S[j]["room"] == S[i]["room"] and j not in top]
+    heads = [i for i in S if S[i]["rank"] in ("부회장", "C-Level", "연구소장", "감사본부장", "과장")]
+    crowd = [i for i in dict.fromkeys(heads + mates + sorted((i for i in S if not S[i].get("branch")), key=lambda i: -A[i]["mood"])) if i not in top and i != "chairman" and not S[i].get("branch") and D.free(i, m0, m0 + 22)][:36]
+    thanks = lambda i: "팀이 같이 한 일입니다. 감사합니다!" if D.tr[i]["E"] > .6 else "제 이름으로 낸 숫자에 책임지겠습니다. 감사합니다." if D.tr[i]["C"] > .6 else "감사합니다. 다음 달에는 더 정확하게 하겠습니다."
+    lines = [["A", f"{D.day.month}월 시상식을 시작하겠습니다. 이달도 수고 많았습니다."]]
+    for k, (m, i, _) in reversed(list(enumerate(medals))):
+        lines += [["A", f"{m}, {S[i]['title']}. {reason(i)}."], ["*", "축하합니다!"], [str(k), thanks(i)]]
+    lines.append(["A", "다음 달에도 숫자로 증명합시다. 이상입니다."])
+    if hall in {s["room"] for s in S.values()} or True:
+        D.add(m0, "ceremony", "chairman", hall, lines[0][1], dur=20, with_=[i for i in top if D.free(i, m0, m0 + 22)] + crowd, title=f"{D.day.month}월 우수 직원 시상식", dlg=lines, winners=len(top))
+        D.say(m0, "포상", f"{D.day.month}월 시상식이 10F AURUM 홀에서 열렸다. " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + f". {len(crowd)}명이 함께 축하했다.", top)
     for i in A:
         A[i]["month"] = 0
     D.notices.append({"t": at(D.day, 1000), "cat": "포상", "title": f"[포상] {D.day.month}월 우수 직원 금·은·동상", "body": " / ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ". 수상자에게 파워 가산점이 붙어 다음 달 회의 발언 순서와 리포트 게재 순서에 반영된다."})

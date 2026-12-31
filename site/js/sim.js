@@ -12,7 +12,7 @@ export const hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${St
 
 const DUR = { work_start: 15, work_done: 1, consult: 4, meeting: 20, report_queue: 3, report: 2, approve: 2, reject: 2,
   praise: 3, reprimand: 3, forecast_publish: 3, report_publish: 3, client_request: 5, alert: 3, promotion: 5, demotion: 5,
-  coverage_add: 5, coverage_drop: 5, rally: 2 };
+  coverage_add: 5, coverage_drop: 5, rally: 2, ceremony: 20 };
 
 export function world(roster, floors) {
   const staff = new Map(roster.staff.map(s => [s.id, s]));
@@ -57,6 +57,9 @@ export function timeline(W, ev, day) {
       case 'forecast_publish': case 'report_publish': case 'client_request':
         marks.push({ ...base, kind: e.type, room: e.target });
         put(e.actor, { ...base, role: away ? 'room' : 'work', at: tgtRoom }); break;
+      case 'ceremony': { const n = e.winners ?? 3; // 시상식: 주재자와 수상자는 단상, 나머지는 객석
+        put(e.actor, { ...base, role: 'stage', at: e.target, k: -1 });
+        (e.with || []).forEach((p, i) => put(p, { ...B, role: i < n ? 'stage' : 'crowd', at: e.target, me: String(i), k: i < n ? i : i - n, bubble: i < n })); break; }
       case 'coffee': case 'lunch': case 'dinner': case 'rest': // 사내 시뮬레이션의 모임: 탕비실·구내식당·다이닝룸에 둘러앉는다
         { const rm = W.room.get(e.target), G = rm && !rm.spots?.tables ? seatGroups(rm, W.roomFloor.get(rm.id)) : null; let g; // 비어 있는 탁자를 잡는다
           if (G) { const L = tables.get(rm.id) || tables.set(rm.id, []).get(rm.id), used = new Set(L.filter(x => x.s < base.e && x.e > base.s).map(x => x.g)); g = G.findIndex((_, i) => !used.has(i)); if (g < 0) g = L.length % G.length; L.push({ s: base.s, e: base.e, g }); }
@@ -201,6 +204,8 @@ export function stateAt(W, TL, id, T) {
       case 'hold': return at(seat.x, seat.y, true, null, { hold: true });
       case 'listen': return at(seat.x, seat.y, true);
       case 'cheer': return at(seat.x, seat.y, false, null, { cheer: !!(say && say.all) });
+      case 'stage': if (r) { const cx = r.rect[0] + r.rect[2] / 2; return at(cx + (iv.k < 0 ? 0 : [-70, 70, 118, -118][iv.k % 4]), r.rect[1] + 78, false, W.roomFloor.get(r.id), { face: 'front', talk: !!say && !say.all, cheer: !!(say && say.all) && iv.k >= 0, why: '시상식', mood: 'smile' }); } break;
+      case 'crowd': if (r) { const cols = Math.max(4, Math.floor((r.rect[2] - 56) / 30)), row = Math.floor(iv.k / cols); return at(r.rect[0] + 34 + (iv.k % cols) * 30 + (row % 2) * 12, r.rect[1] + 132 + row * 30, false, W.roomFloor.get(r.id), { face: 'back', cheer: !!(say && say.all), why: '시상식', mood: 'smile' }); } break;
       case 'podium': if (r) return at(r.rect[0] + r.rect[2] / 2, r.rect[1] + r.rect[3] - 8, false, W.roomFloor.get(r.id), { talk: true, cheer: !say }); break;
       case 'visit': {
         const t = W.seatOf(iv.at); if (!t) break;

@@ -12,10 +12,11 @@ let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 const FLOOR_FILL = {
   team: ['#b78d5f', '#a87f53'], office: ['#7a5236', '#6e4a30'], meeting: ['#36424f', '#323d49'], board: ['#2b2f36', '#272b31'],
   pantry: ['#e7e0d2', '#cfc6b5'], lounge: ['#6e4f44', '#654840'], server: ['#23272d', '#1f2328'], library: ['#9b7550', '#8f6b48'],
-  reception: ['#e9e3d8', '#dcd4c6'], video: ['#24282f', '#20242a'], wc: ['#dfe7ea', '#cddadf'], canteen: ['#d9c9a8', '#cbb991'], cafe: ['#c9a37a', '#b98f66'],
+  reception: ['#e9e3d8', '#dcd4c6'], hall: ['#2c3552', '#273049'], video: ['#24282f', '#20242a'], wc: ['#dfe7ea', '#cddadf'], canteen: ['#d9c9a8', '#cbb991'], cafe: ['#c9a37a', '#b98f66'],
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
+let ZS = 1; // 방 안을 볼 때의 배율. 1보다 작으면 글씨를 그만큼 키워 그린다
 let VIEW = null; // 지금 화면에 보이는 범위 [x0, y0, x1, y1]
 let NOTEAM = null; // 들어가 있는 팀 구획: 팀 이름도 문 위에 적는다
 let NOPLATE = null; // 들어가 있는 방: 방 이름은 문 위에 따로 적는다
@@ -141,6 +142,16 @@ function paintRoom(c, r, fl, books) {
       plant(x + 16, y + hh - 12); plant(x + w - 16, y + hh - 12);
       break;
     }
+    case 'hall': { // 행사장: 뒷벽의 현수막, 단상과 연단, 객석 쪽 조명
+      c.fillStyle = '#17223d'; rr(c, x + 24, y + 8, w - 48, 30, 3); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = '#e2c27a'; c.font = '700 15px "Cormorant Garamond", serif'; c.textAlign = 'center'; c.fillText('A U R U M   A W A R D S', cx, y + 28);
+      c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(x + 26, y + 92, w - 52, 5); c.fillStyle = '#7a2a2f'; rr(c, x + 26, y + 44, w - 52, 50, 3); c.fill(); c.fillStyle = '#93373d'; c.fillRect(x + 26, y + 44, w - 52, 5); // 단상
+      c.fillStyle = '#c9a24b'; for (let i = x + 40; i < x + w - 40; i += 26) c.fillRect(i, y + 92, 12, 1.6);
+      c.fillStyle = '#4b3424'; rr(c, cx - 11, y + 80, 22, 13, 2); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(cx - 8, y + 83, 16, 2); // 연단
+      for (const k of [-1, 1]) { const g = c.createRadialGradient(cx + k * 110, y + 60, 4, cx + k * 110, y + 60, 90); g.addColorStop(0, 'rgba(255,236,170,.22)'); g.addColorStop(1, 'rgba(255,236,170,0)'); c.fillStyle = g; c.fillRect(x + 6, y + 6, w - 12, 150); }
+      for (const k of [-1, 1]) { c.fillStyle = '#f4ecd6'; c.beginPath(); c.arc(cx + k * (w / 2 - 44), y + 62, 9, 0, 7); c.fill(); c.fillStyle = '#3d7448'; c.beginPath(); c.arc(cx + k * (w / 2 - 44), y + 56, 7, 0, 7); c.fill(); } // 꽃
+      break;
+    }
     case 'server': {
       for (let i = 0; i < Math.floor((w - 40) / 46); i++) for (let j = 0; j < 2; j++) {
         const rx = x + 24 + i * 46, ry = y + 34 + j * 100;
@@ -261,18 +272,20 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where) {
   if (big) { c.fillStyle = '#efe8da'; c.fillRect(s.x - 28, y + 2, 14, 9); c.fillStyle = '#c9a24b'; c.fillRect(s.x - 6, y + 4, 12, 3); }
   else { c.fillStyle = '#e9e2d3'; c.fillRect(s.x - 14, y + 3, 9, 6); }
   if (why) { // 자리 비움 팻말: 왜 비웠는지, 그리고 지금 어디 있는지
-    c.font = '700 9.4px "Pretendard Variable"'; const w1 = c.measureText(why).width; c.font = '700 8px "Pretendard Variable"'; const w2 = where ? c.measureText('▸ ' + where).width : 0;
-    const tw = Math.max(w1, w2) + 10, th = where ? 24 : 13.5, ty = y - 13 - (where ? 10.5 : 0);
+    const k = ZS < .85 ? Math.min(2.2, .85 / ZS) : 1, F1 = `700 ${9.4 * k}px "Pretendard Variable"`, F2 = `700 ${8 * k}px "Pretendard Variable"`;
+    c.font = F1; const w1 = c.measureText(why).width; c.font = F2; const w2 = where ? c.measureText('▸ ' + where).width : 0;
+    const tw = Math.max(w1, w2) + 10, th = (where ? 24 : 13.5) * k, ty = y - 13 - (where ? 10.5 : 0) * k - (k - 1) * 13;
     c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, s.x - tw / 2 + 1, ty + 1.5, tw, th, 2.5); c.fill();
     c.fillStyle = why === '퇴근' || why === '출근 전' || why.startsWith('야간') ? '#cfc4ae' : '#fff6dc'; rr(c, s.x - tw / 2, ty, tw, th, 2.5); c.fill();
     c.strokeStyle = where ? '#1b4f9c' : '#8a7440'; c.lineWidth = where ? 1.1 : 0.7; c.stroke(); c.textAlign = 'center';
-    c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#4a3420'; c.fillText(why, s.x, ty + 10);
-    if (where) { c.font = '700 8px "Pretendard Variable"'; c.fillStyle = '#1b4f9c'; c.fillText('▸ ' + where, s.x, ty + 20.5); }
+    c.font = F1; c.fillStyle = '#4a3420'; c.fillText(why, s.x, ty + 10 * k);
+    if (where) { c.font = F2; c.fillStyle = '#1b4f9c'; c.fillText('▸ ' + where, s.x, ty + 20.5 * k); }
   }
-  if (plate) { // 책상 앞 명패: 직급과 이름
-    c.font = '600 7.4px "Pretendard Variable"'; const tw = Math.min(w + 18, c.measureText(plate).width + 6);
-    c.fillStyle = '#17140f'; rr(c, s.x - tw / 2, y + 12.2, tw, 8.8, 1); c.fill(); c.strokeStyle = 'rgba(201,162,75,.6)'; c.lineWidth = .5; c.stroke();
-    c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.fillText(plate, s.x, y + 19, tw - 2);
+  if (plate) { // 책상 앞 명패: 직급과 이름. 방이 작게 보이면 이름만 크게 적는다
+    const k = ZS < .85 ? Math.min(2.1, .85 / ZS) : 1, txt = k > 1.15 ? plate.split(' ').pop() : plate, fp = 7.4 * k;
+    c.font = `600 ${fp}px "Pretendard Variable"`; const tw = Math.min(k > 1.15 ? 54 : w + 18, c.measureText(txt).width + 6), th = fp + 2.2;
+    c.fillStyle = '#17140f'; rr(c, s.x - tw / 2, y + 12.2, tw, th, 1); c.fill(); c.strokeStyle = 'rgba(201,162,75,.6)'; c.lineWidth = .5; c.stroke();
+    c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.fillText(txt, s.x, y + 12.2 + fp * .93, tw - 2);
   }
   if (s.id === 'hr_5') { teddy(c, s.x - 18, y + 0.5, '#d9a877'); bunny(c, s.x - 8.5, y + 0.5); } // Miru 자리: 곰돌이와 토끼
   else if (doll) teddy(c, s.x - (big ? 34 : 17), y + 0.5, doll); // 책상 위 곰 인형
@@ -378,7 +391,7 @@ export async function viewFloor(main, fid, q) {
   const near = k => ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
-  const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 30, T: 0, labels: false, hl: q.get('hl'), hover: null };
+  const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 60, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
       ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
@@ -393,7 +406,7 @@ export async function viewFloor(main, fid, q) {
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
           <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
-          <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 30 ? 'on' : ''}">${s}×</button>`).join('')}</div>
+          <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="300" max="1439" step="1" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
@@ -421,11 +434,7 @@ export async function viewFloor(main, fid, q) {
     panes = null;
     const stack = (src, cap) => { scale = Math.min(cap, w / Math.max(...src.map(s => s[2]))); let y = 0; panes = src.map(([sx, sy, sw, sh, cover]) => { const p = [sx, sy, sw, sh, (w - sw * scale) / 2, y, cover || []]; y += sh * scale + GAP; return p; });
       cv.width = w * dpr; cv.height = (y - GAP) * dpr; cv.style.width = w + 'px'; cv.style.height = y - GAP + 'px'; cv.style.margin = '0'; };
-    const teams = focus && !focus.parent && w < 760 && w / rw < 1 ? teamsOf(focus).sort((p, q) => p.rect[1] - q.rect[1] || p.rect[0] - q.rect[0]) : [];
-    if (teams.length > 1) { // 휴대폰에서 넓은 방: 팀 구획을 하나씩 위아래로 크게. 맨 아래는 나가는 문
-      const [dx, dy] = focus.door, top = focus.row === 'top';
-      stack([...teams.map(t => [t.rect[0] - 4, t.rect[1] - 4, t.rect[2] + 8, t.rect[3] - 6]), [dx - 90, top ? dy - 22 : dy - 50, 180, 60]], 2.3);
-    }
+    if (false) {}
     else if (!focus && w < 760 && w / fl.w < .5) { // 휴대폰: 층을 두 줄로 나눈다. 위쪽 방들과 아래쪽 방들을 각각 방 사이에서 끊고, 어긋나는 자리는 복도로 채워 방이 잘리거나 두 번 나오지 않게 한다
       const [cy, ch] = fl.corridor, cuts = L => L.length ? [...new Set(L.map(r => r.rect[0] + r.rect[2] + 5))].filter(x => x < fl.w - 60) : [fl.w / 2];
       let best = null; for (const xt of cuts(fl.rooms.filter(r => r.row === 'top'))) for (const xb of cuts(fl.rooms.filter(r => r.row !== 'top'))) { const m = Math.max(xt, xb, fl.w - Math.min(xt, xb)); if (!best || m < best[0]) best = [m, xt, xb]; }
@@ -435,6 +444,7 @@ export async function viewFloor(main, fid, q) {
     if (panes) {}
     else { cv.width = rw * scale * dpr; cv.height = rh * scale * dpr; cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px'; cv.style.margin = '0 auto'; }
     c.setTransform(scale * dpr, 0, 0, scale * dpr, -ox * scale * dpr, -oy * scale * dpr);
+    ZS = focus ? scale : 1;
     const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
   };
   fit(); window.addEventListener('resize', fit);
@@ -449,9 +459,9 @@ export async function viewFloor(main, fid, q) {
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
     // 이 층에서 있었던 일을 분류별로. 누르면 그 시각, 그 일이 벌어지는 자리로 간다
-    const CAT = [['하루 흐름', []], ['보고·회의', ['report', 'approve', 'reject', 'report_queue', 'meeting', 'consult', 'praise', 'reprimand', 'rally']], ['커피챗·식사', ['coffee', 'lunch', 'dinner', 'rest']],
+    const CAT = [['하루 흐름', []], ['보고·회의', ['report', 'approve', 'reject', 'report_queue', 'meeting', 'consult', 'praise', 'reprimand', 'rally', 'ceremony']], ['커피챗·식사', ['coffee', 'lunch', 'dinner', 'rest']],
       ['업무·발행', ['work_start', 'work_done', 'forecast_publish', 'report_publish', 'client_request']]];
-    const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
+    const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', ceremony: '시상식', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
     const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');
     const flow = [['출근', 351], ['아침 구호', 374.6], ['아침 보고', 392], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
     onFloor.forEach((e, i) => e._i = i);

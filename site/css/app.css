@@ -517,3 +517,11 @@ button, .btn, a, summary, input, select, label, canvas, .sheet, .mt-play, .tabs,
 .ctabs small { margin-left: 5px; font: 600 12.5px var(--num); opacity: .7; }
 .cpanel { margin-top: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); max-height: 340px; }
 .office-wrap .info-panel { display: block; margin-top: -10px; padding: 0; } .office-wrap .info-panel .info-b { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.bld-frame { position: relative; }
+.globe-fab { position: absolute; right: 12px; top: 14px; z-index: 3; display: grid; justify-items: center; gap: 2px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.globe-fab svg { width: 104px; height: 104px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); transition: transform .2s; } .globe-fab:hover svg, .globe-fab:active svg { transform: scale(1.08); }
+.globe-fab b { margin-top: 4px; background: #e2c27a; color: #17140f; font: 700 15px var(--sans); padding: 5px 12px; border-radius: 99px; box-shadow: 0 3px 8px rgba(0,0,0,.35); } .globe-fab small { color: #fff; font: 600 13.5px var(--sans); text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+.gf-ring { position: absolute; top: 0; left: 50%; width: 104px; height: 104px; margin-left: -52px; border-radius: 50%; border: 3px solid #e2c27a; animation: gfring 2.4s ease-out infinite; pointer-events: none; }
+@keyframes gfring { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.45); opacity: 0; } }
+@media (max-width: 760px) { .globe-fab { top: 78px; right: 8px; } .globe-fab svg, .gf-ring { width: 88px; height: 88px; } .gf-ring { margin-left: -44px; } }
+@media (prefers-reduced-motion: reduce) { .gf-ring { animation: none; opacity: 0; } }
