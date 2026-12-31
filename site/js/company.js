@@ -129,7 +129,7 @@ async function msg(el, D, P, S, seen, live, days = []) {
   const all = [];
   for (const d of days) { const X = d === D.date ? D : await api(`society/${d}.json`).catch(() => null); if (X) all.push(...X.messenger.filter(m => X !== D || seen(m))); }
   const people = [...new Set(all.flatMap(inv))].filter(i => i && S.get(i)).sort((x, y) => S.get(x).title.localeCompare(S.get(y).title, 'ko'));
-  el.innerHTML = `<div class="ms-pick"><select id="who" aria-label="누구의 메신저를 볼지"><option value="">전체 (이날)</option>${people.map(i => `<option value="${i}">${esc(S.get(i).title)} ${esc(S.get(i).name)}</option>`).join('')}</select></div><div id="ms"></div>`;
+  el.innerHTML = `<div class="ms-pick"><select id="who" aria-label="누구의 메신저를 볼지"><option value="">전체</option>${people.map(i => `<option value="${i}">${esc(S.get(i).title)} ${esc(S.get(i).name)}</option>`).join('')}</select></div><div id="ms"></div>`;
   const show = id => messenger(el.querySelector('#ms'), id ? roomsOf(all, id) : D.messenger.filter(seen), S, id || null); // 사람을 고르면 최근 7일
   el.querySelector('#who').onchange = e => show(e.target.value);
   show('');

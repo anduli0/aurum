@@ -805,7 +805,8 @@ def board(D):
                "제안": .3 + D.tr[i]["O"] * .3, "잡담": .25 + D.tr[i]["E"] * .3, "질문": .2}
         cat = r.choices(list(wts), weights=list(wts.values()))[0]
         mates = sorted((j for j in S if j != i and key(i, j) in D.st["rel"]), key=lambda j: -D.st["rel"][key(i, j)]["aff"])
-        post = talk.board_post(r, cat, S, i, mates[:3], D.meetings, D.outcome)
+        seen_t = {p["title"] for p in D.board} | {p["title"] for p in D.st.get("board_tail", [])[-30:]}
+        post = next((p for p in (talk.board_post(r, cat, S, i, mates[:3], D.meetings, D.outcome) for _ in range(6)) if p and p["title"] not in seen_t), None)  # 이미 올라온 글은 다시 쓰지 않는다
         if not post:
             continue
         m = r.randint(9 * 60, 22 * 60)
