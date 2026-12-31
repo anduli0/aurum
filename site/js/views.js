@@ -388,7 +388,7 @@ export async function viewStatus(main) {
 export async function viewAbout(main) {
   const S = await staff(), cul = await api('org/culture.json');
   main.innerHTML = `<div class="eyebrow">소개</div><h1 class="title">정보와 논리로, 확률을 정직하게</h1>
-    <p class="lede">AURUM은 라틴어로 금입니다. 지정한 개별 종목의 주가를 10개 시간 기간으로 예측하고, 그 근거와 과거 성적을 함께 공개하는 AI 리서치 회사입니다.</p>
+    <p class="lede">AURUM은 라틴어로 금입니다. 지정한 개별 종목의 주가를 10개 기간으로 예측하고, 그 근거와 과거 성적을 함께 공개하는 AI 리서치 회사입니다.</p>
     <section class="about-sec"><div class="lab">A<b>AURUM 정신</b></div><div><p style="font-size:20px;color:var(--acc2);margin-top:0">${esc(cul.motto)}</p>
       <ul class="credo">${cul.credo.map(c => `<li>${esc(c)}</li>`).join('')}</ul><p class="muted">${cul.ritual.map(esc).join(' · ')}</p></div></section>
     <section class="about-sec"><div class="lab">B<b>일하는 방식</b></div><div><p>리서치 하우스, 전략 컨설팅, 사모펀드의 운영 관행을 정리해 부서마다 맞는 것을 가져왔습니다.</p>
