@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T11:39+09:00",
+ "generated_at": "2026-12-31T11:40+09:00",
  "publish": {
   "state": "green",
-  "label": "11:39 기준 예측 게시",
+  "label": "11:41 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -48,19 +48,19 @@
    "ticker": "COST",
    "name": "코스트코",
    "p_up": 73,
-   "chg": 6.2
+   "chg": 6.5
   },
   {
    "ticker": "LLY",
    "name": "일라이릴리",
    "p_up": 73,
-   "chg": 6.2
+   "chg": 7.1
   },
   {
    "ticker": "AAPL",
    "name": "애플",
    "p_up": 72,
-   "chg": 6.2
+   "chg": 7.3
   }
  ],
  "bottom": [
@@ -68,96 +68,92 @@
    "ticker": "SPCX",
    "name": "스페이스X",
    "p_up": 52,
-   "chg": 3.8
+   "chg": 6.2
   },
   {
    "ticker": "ANT",
    "name": "앤트로픽",
    "p_up": 52,
-   "chg": 8.3
+   "chg": 6.2
   },
   {
    "ticker": "PFE",
    "name": "화이자",
    "p_up": 55,
-   "chg": 6.2
+   "chg": 6.7
   }
  ],
  "notes": [
   {
-   "id": "macro-2026-12-30-s2",
-   "kind": "trends",
-   "kind_name": "거시 리포트",
-   "title": "금리 5.06%, 변동성 지수 16.8. 커버리지 23종목 가운데 14종목이 200일선 위",
+   "id": "note-meta-2026-12-30-b50-s2",
+   "kind": "notes",
+   "kind_name": "메타 예측 노트",
+   "title": "메타, 12개월 상승 확률은 62%이나 한 달 안의 방향은 반반에 가깝다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T11:39+09:00",
-   "author": "head_macro",
+   "published_at": "2026-12-31T11:41+09:00",
+   "author": "meta_sr",
    "tickers": [
-    "MC",
-    "KER",
-    "OR"
-   ]
-  },
-  {
-   "id": "oil-2026-12-30-s2",
-   "kind": "trends",
-   "kind_name": "유가 리포트",
-   "title": "WTI는 20거래일 동안 -10.0% 움직여 $77.74, 한 달 50% 구간은 $72~$84",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T11:39+09:00",
-   "author": "oil_0",
-   "tickers": [
-    "MC",
-    "KER",
     "META"
    ]
   },
   {
-   "id": "note-aapl-2026-12-29-b50-s2",
+   "id": "note-lly-2026-12-30-b50-s2",
    "kind": "notes",
-   "kind_name": "애플 예측 노트",
-   "title": "애플, 평소보다 조용한 흐름 속에 한 달 구간이 10% 폭으로 좁아졌다",
+   "kind_name": "일라이릴리 예측 노트",
+   "title": "일라이릴리, 석 달 동안 지수보다 23%p 앞섰지만 한 달 방향은 반반에 가깝다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T10:19+09:00",
-   "author": "aapl_sr",
+   "published_at": "2026-12-31T11:41+09:00",
+   "author": "lly_sr",
    "tickers": [
-    "AAPL"
+    "LLY"
    ]
   },
   {
-   "id": "note-alab-2026-12-29-b50-s2",
+   "id": "note-tsm-2026-12-30-b50-s2",
    "kind": "notes",
-   "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스, 석 달 동안 지수보다 39%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "kind_name": "TSMC 예측 노트",
+   "title": "TSMC, 흔들림이 평소의 1.4배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T10:19+09:00",
-   "author": "alab_sr",
+   "published_at": "2026-12-31T11:41+09:00",
+   "author": "tsm_sr",
    "tickers": [
-    "ALAB"
+    "TSM"
    ]
   },
   {
-   "id": "note-amd-2026-12-29-b50-s2",
+   "id": "note-kr-2026-12-30-b50-s2",
    "kind": "notes",
-   "kind_name": "AMD 예측 노트",
-   "title": "AMD, 흔들림이 평소의 1.5배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
+   "kind_name": "크로거 예측 노트",
+   "title": "크로거, 석 달 동안 지수보다 22%p 앞섰지만 한 달 방향은 반반에 가깝다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T10:19+09:00",
-   "author": "amd_sr",
+   "published_at": "2026-12-31T11:41+09:00",
+   "author": "kr_sr",
    "tickers": [
-    "AMD"
+    "KR"
    ]
   },
   {
-   "id": "note-amzn-2026-12-29-b50-s2",
+   "id": "note-jnj-2026-12-30-b50-s2",
    "kind": "notes",
-   "kind_name": "아마존 예측 노트",
-   "title": "아마존, 1년 고점까지 3.5% 남겨 둔 채 12개월 상승 확률은 68%",
+   "kind_name": "존슨앤존슨 예측 노트",
+   "title": "존슨앤존슨, 12개월 상승 확률은 66%이나 한 달 안의 방향은 반반에 가깝다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T10:19+09:00",
-   "author": "amzn_sr",
+   "published_at": "2026-12-31T11:41+09:00",
+   "author": "jnj_sr",
    "tickers": [
-    "AMZN"
+    "JNJ"
+   ]
+  },
+  {
+   "id": "note-tsla-2026-12-30-b50-s2",
+   "kind": "notes",
+   "kind_name": "테슬라 예측 노트",
+   "title": "테슬라, 12개월 상승 확률은 58%이나 한 달 안의 방향은 반반에 가깝다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T11:41+09:00",
+   "author": "tsla_sr",
+   "tickers": [
+    "TSLA"
    ]
   }
  ],
@@ -169,8 +165,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "aapl_sr",
-   "price": 343.4,
-   "chg": -0.1,
+   "price": 339.98,
+   "chg": -1.0,
    "tags": [],
    "close": {
     "hz": "close",
@@ -189,7 +185,7 @@
     "prev_median": 343.54,
     "band": 50,
     "conf_hit": 51.6,
-    "chg": -1.0,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -210,7 +206,7 @@
     "prev_median": 364.63,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.2,
+    "chg": 7.3,
     "status": "진행 중",
     "actual": null
    },
@@ -231,7 +227,7 @@
     "prev_median": 345.12,
     "band": 50,
     "conf_hit": 60.2,
-    "chg": 0.5,
+    "chg": 1.5,
     "status": "진행 중",
     "actual": null
    }
@@ -243,8 +239,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "amzn_sr",
-   "price": 273.99,
-   "chg": -0.02,
+   "price": 271.84,
+   "chg": -0.78,
    "tags": [],
    "close": {
     "hz": "close",
@@ -263,7 +259,7 @@
     "prev_median": 273.24,
     "band": 50,
     "conf_hit": 51.0,
-    "chg": -0.8,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -284,7 +280,7 @@
     "prev_median": 290.93,
     "band": 50,
     "conf_hit": 78.2,
-    "chg": 6.2,
+    "chg": 7.0,
     "status": "진행 중",
     "actual": null
    },
@@ -305,7 +301,7 @@
     "prev_median": 275.36,
     "band": 50,
     "conf_hit": 55.5,
-    "chg": 0.5,
+    "chg": 1.3,
     "status": "진행 중",
     "actual": null
    }
@@ -317,8 +313,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "meta_sr",
-   "price": 722.07,
-   "chg": -0.97,
+   "price": 705.19,
+   "chg": -2.34,
    "tags": [],
    "close": {
     "hz": "close",
@@ -337,7 +333,7 @@
     "prev_median": 727.89,
     "band": 50,
     "conf_hit": 51.0,
-    "chg": -2.3,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -358,7 +354,7 @@
     "prev_median": 766.72,
     "band": 50,
     "conf_hit": 73.4,
-    "chg": 3.7,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -379,7 +375,7 @@
     "prev_median": 725.69,
     "band": 50,
     "conf_hit": 51.5,
-    "chg": -1.8,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -391,8 +387,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "goog_sr",
-   "price": 281.75,
-   "chg": -1.4,
+   "price": 278.39,
+   "chg": -1.19,
    "tags": [],
    "close": {
     "hz": "close",
@@ -411,7 +407,7 @@
     "prev_median": 283.71,
     "band": 50,
     "conf_hit": 50.2,
-    "chg": -1.2,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -432,7 +428,7 @@
     "prev_median": 299.17,
     "band": 50,
     "conf_hit": 77.9,
-    "chg": 4.9,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -453,7 +449,7 @@
     "prev_median": 283.16,
     "band": 50,
     "conf_hit": 55.5,
-    "chg": -0.7,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -465,8 +461,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "msft_sr",
-   "price": 461.84,
-   "chg": -0.41,
+   "price": 462.17,
+   "chg": 0.07,
    "tags": [],
    "close": {
     "hz": "close",
@@ -485,7 +481,7 @@
     "prev_median": 462.67,
     "band": 50,
     "conf_hit": 51.6,
-    "chg": 0.1,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -506,7 +502,7 @@
     "prev_median": 490.4,
     "band": 50,
     "conf_hit": 73.4,
-    "chg": 6.2,
+    "chg": 6.1,
     "status": "진행 중",
     "actual": null
    },
@@ -527,7 +523,7 @@
     "prev_median": 464.15,
     "band": 50,
     "conf_hit": 49.1,
-    "chg": 0.5,
+    "chg": 0.4,
     "status": "진행 중",
     "actual": null
    }
@@ -539,8 +535,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "nvda_sr",
-   "price": 140.11,
-   "chg": -1.23,
+   "price": 136.67,
+   "chg": -2.46,
    "tags": [],
    "close": {
     "hz": "close",
@@ -559,7 +555,7 @@
     "prev_median": 142.05,
     "band": 50,
     "conf_hit": 51.2,
-    "chg": -2.4,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -580,7 +576,7 @@
     "prev_median": 148.77,
     "band": 50,
     "conf_hit": 77.6,
-    "chg": 3.6,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -601,7 +597,7 @@
     "prev_median": 140.81,
     "band": 50,
     "conf_hit": 55.1,
-    "chg": -2.0,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -613,8 +609,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "amd_sr",
-   "price": 476.95,
-   "chg": -1.48,
+   "price": 473.05,
+   "chg": -0.82,
    "tags": [],
    "close": {
     "hz": "close",
@@ -633,7 +629,7 @@
     "prev_median": 481.44,
     "band": 50,
     "conf_hit": 53.7,
-    "chg": -0.8,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -654,7 +650,7 @@
     "prev_median": 506.44,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.2,
+    "chg": 7.1,
     "status": "진행 중",
     "actual": null
    },
@@ -675,7 +671,7 @@
     "prev_median": 479.34,
     "band": 50,
     "conf_hit": 54.8,
-    "chg": 0.5,
+    "chg": 1.3,
     "status": "진행 중",
     "actual": null
    }
@@ -687,8 +683,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "intc_sr",
-   "price": 57.5,
-   "chg": -1.61,
+   "price": 56.57,
+   "chg": -1.62,
    "tags": [],
    "close": {
     "hz": "close",
@@ -707,7 +703,7 @@
     "prev_median": 57.87,
     "band": 50,
     "conf_hit": 48.1,
-    "chg": -1.6,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -728,7 +724,7 @@
     "prev_median": 61.06,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 4.5,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -749,7 +745,7 @@
     "prev_median": 57.79,
     "band": 50,
     "conf_hit": 57.5,
-    "chg": -1.1,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -761,8 +757,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "mu_sr",
-   "price": 712.35,
-   "chg": -4.54,
+   "price": 698.22,
+   "chg": -1.98,
    "tags": [],
    "close": {
     "hz": "close",
@@ -781,7 +777,7 @@
     "prev_median": 728.49,
     "band": 50,
     "conf_hit": 53.2,
-    "chg": -2.0,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -802,7 +798,7 @@
     "prev_median": 756.4,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 4.1,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -823,7 +819,7 @@
     "prev_median": 715.92,
     "band": 50,
     "conf_hit": 62.3,
-    "chg": -1.5,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -835,8 +831,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "tsm_sr",
-   "price": 342.59,
-   "chg": -1.56,
+   "price": 341.38,
+   "chg": -0.35,
    "tags": [],
    "close": {
     "hz": "close",
@@ -855,7 +851,7 @@
     "prev_median": 346.05,
     "band": 50,
     "conf_hit": 52.8,
-    "chg": -0.3,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -876,7 +872,7 @@
     "prev_median": 363.77,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.2,
+    "chg": 6.6,
     "status": "진행 중",
     "actual": null
    },
@@ -897,7 +893,7 @@
     "prev_median": 344.31,
     "band": 50,
     "conf_hit": 59.6,
-    "chg": 0.5,
+    "chg": 0.9,
     "status": "진행 중",
     "actual": null
    }
@@ -909,8 +905,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "alab_sr",
-   "price": 197.75,
-   "chg": -5.31,
+   "price": 195.03,
+   "chg": -1.38,
    "tags": [],
    "close": {
     "hz": "close",
@@ -929,7 +925,7 @@
     "prev_median": 200.9,
     "band": 50,
     "conf_hit": 52.6,
-    "chg": -1.4,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -950,7 +946,7 @@
     "prev_median": 209.98,
     "band": 50,
     "conf_hit": 78.3,
-    "chg": 4.7,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -971,7 +967,7 @@
     "prev_median": 198.74,
     "band": 50,
     "conf_hit": 52.8,
-    "chg": -0.9,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -983,8 +979,8 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "ant_sr",
-   "price": 150.34,
-   "chg": -2.48,
+   "price": 153.37,
+   "chg": 2.02,
    "tags": [
     "상장 초기"
    ],
@@ -1005,7 +1001,7 @@
     "prev_median": 156.88,
     "band": 50,
     "conf_hit": null,
-    "chg": 2.0,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1026,7 +1022,7 @@
     "prev_median": 159.64,
     "band": 50,
     "conf_hit": null,
-    "chg": 8.3,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1047,7 +1043,7 @@
     "prev_median": 151.09,
     "band": 50,
     "conf_hit": null,
-    "chg": 2.5,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -1059,8 +1055,8 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "pltr_sr",
-   "price": 208.53,
-   "chg": 0.83,
+   "price": 212.92,
+   "chg": 2.11,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1079,7 +1075,7 @@
     "prev_median": 208.89,
     "band": 50,
     "conf_hit": 53.2,
-    "chg": 2.1,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1100,7 +1096,7 @@
     "prev_median": 221.42,
     "band": 50,
     "conf_hit": 76.6,
-    "chg": 8.4,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1121,7 +1117,7 @@
     "prev_median": 209.58,
     "band": 50,
     "conf_hit": 59.3,
-    "chg": 2.6,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -1133,8 +1129,8 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "spcx_sr",
-   "price": 154.5,
-   "chg": 0.02,
+   "price": 151.0,
+   "chg": -2.27,
    "tags": [
     "상장 초기"
    ],
@@ -1155,7 +1151,7 @@
     "prev_median": 156.78,
     "band": 50,
     "conf_hit": null,
-    "chg": -2.2,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1176,7 +1172,7 @@
     "prev_median": 164.05,
     "band": 50,
     "conf_hit": null,
-    "chg": 3.8,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1197,7 +1193,7 @@
     "prev_median": 155.27,
     "band": 50,
     "conf_hit": null,
-    "chg": -1.8,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -1209,8 +1205,8 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "tsla_sr",
-   "price": 384.24,
-   "chg": -0.41,
+   "price": 387.54,
+   "chg": 0.86,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1229,7 +1225,7 @@
     "prev_median": 386.1,
     "band": 50,
     "conf_hit": 50.2,
-    "chg": 0.9,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1250,7 +1246,7 @@
     "prev_median": 408.0,
     "band": 50,
     "conf_hit": 76.0,
-    "chg": 6.2,
+    "chg": 5.3,
     "status": "진행 중",
     "actual": null
    },
@@ -1271,7 +1267,7 @@
     "prev_median": 386.17,
     "band": 50,
     "conf_hit": 51.8,
-    "chg": 0.5,
+    "chg": -0.4,
     "status": "진행 중",
     "actual": null
    }
@@ -1283,8 +1279,8 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "kr_sr",
-   "price": 68.46,
-   "chg": -1.5,
+   "price": 68.09,
+   "chg": -0.54,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1303,7 +1299,7 @@
     "prev_median": 68.46,
     "band": 50,
     "conf_hit": 49.0,
-    "chg": -0.5,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1324,7 +1320,7 @@
     "prev_median": 72.69,
     "band": 50,
     "conf_hit": 74.0,
-    "chg": 6.2,
+    "chg": 6.8,
     "status": "진행 중",
     "actual": null
    },
@@ -1345,7 +1341,7 @@
     "prev_median": 68.8,
     "band": 50,
     "conf_hit": 51.0,
-    "chg": 0.5,
+    "chg": 1.0,
     "status": "진행 중",
     "actual": null
    }
@@ -1357,8 +1353,8 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "cost_sr",
-   "price": 1056.83,
-   "chg": 0.36,
+   "price": 1053.83,
+   "chg": -0.28,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1377,7 +1373,7 @@
     "prev_median": 1051.18,
     "band": 50,
     "conf_hit": 49.6,
-    "chg": -0.3,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1398,7 +1394,7 @@
     "prev_median": 1122.18,
     "band": 50,
     "conf_hit": 75.0,
-    "chg": 6.2,
+    "chg": 6.5,
     "status": "진행 중",
     "actual": null
    },
@@ -1419,7 +1415,7 @@
     "prev_median": 1062.13,
     "band": 50,
     "conf_hit": 50.6,
-    "chg": 0.5,
+    "chg": 0.8,
     "status": "진행 중",
     "actual": null
    }
@@ -1605,8 +1601,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "pfe_sr",
-   "price": 26.67,
-   "chg": -0.19,
+   "price": 26.55,
+   "chg": -0.45,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1625,7 +1621,7 @@
     "prev_median": 26.61,
     "band": 50,
     "conf_hit": 49.8,
-    "chg": -0.4,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1646,7 +1642,7 @@
     "prev_median": 28.32,
     "band": 50,
     "conf_hit": 77.8,
-    "chg": 6.2,
+    "chg": 6.7,
     "status": "진행 중",
     "actual": null
    },
@@ -1667,7 +1663,7 @@
     "prev_median": 26.8,
     "band": 50,
     "conf_hit": 54.5,
-    "chg": 0.5,
+    "chg": 0.9,
     "status": "진행 중",
     "actual": null
    }
@@ -1679,8 +1675,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "jnj_sr",
-   "price": 259.8,
-   "chg": 0.26,
+   "price": 257.93,
+   "chg": -0.72,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1699,7 +1695,7 @@
     "prev_median": 258.31,
     "band": 50,
     "conf_hit": 54.3,
-    "chg": -0.7,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1720,7 +1716,7 @@
     "prev_median": 275.87,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.2,
+    "chg": 7.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1741,7 +1737,7 @@
     "prev_median": 261.1,
     "band": 50,
     "conf_hit": 61.8,
-    "chg": 0.5,
+    "chg": 1.2,
     "status": "진행 중",
     "actual": null
    }
@@ -1753,8 +1749,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "lly_sr",
-   "price": 1350.39,
-   "chg": 0.31,
+   "price": 1339.25,
+   "chg": -0.82,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1773,7 +1769,7 @@
     "prev_median": 1342.2,
     "band": 50,
     "conf_hit": 53.2,
-    "chg": -0.8,
+    "chg": 0.0,
     "status": "진행 중",
     "actual": null
    },
@@ -1794,7 +1790,7 @@
     "prev_median": 1433.89,
     "band": 50,
     "conf_hit": 79.0,
-    "chg": 6.2,
+    "chg": 7.1,
     "status": "진행 중",
     "actual": null
    },
@@ -1815,7 +1811,7 @@
     "prev_median": 1357.16,
     "band": 50,
     "conf_hit": 57.1,
-    "chg": 0.5,
+    "chg": 1.3,
     "status": "진행 중",
     "actual": null
    }
