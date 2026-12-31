@@ -6,9 +6,12 @@ AURUM 직원 에이전트의 판단을 돌린다. API가 아니라 Claude Code �
 
 1. 저장소 루트(aurum)에서 `git pull --rebase origin main`. 날짜는 KST 기준(`TZ=Asia/Seoul date +%F`).
 2. `data/society/inputs/<오늘>.json` 이 없으면 `python scripts/run.py --offline` 을 먼저 돌린다(오늘 소식 고정본). 그 결과물은 커밋하지 않는다.
-3. `python scripts/agents.py brief` 로 팀별 brief 를 만든다(지금 시각과 사람별 오늘 이미 있었던 일 포함).
-4. `data/agents/brief/<오늘>/` 의 파일을 8묶음으로 나눠 general-purpose 에이전트 8개를 동시에 띄운다. 각 에이전트에게: 파일마다 brief 를 읽고, 그 안의 instructions 대로 직원 한 사람 한 사람이 되어 남은 하루를 스스로 정하고(chats 는 상대와 주고받는 대화 한 편을 통째로, 사람마다 말투가 다르게) `data/agents/decide/<오늘>/<같은 파일 이름>` 에 JSON으로 쓰게 한다. 시장 수치는 news_today 에 있는 것만, 말풍선 40자 이내, 직책으로 부르기.
-5. 모두 끝나면 `python scripts/agents.py check` 로 형식을 검사한다. 문제가 있는 파일만 다시 맡긴다.
+3. `python scripts/agents.py brief` 로 직원마다 brief 를 만든다(한 사람에 파일 하나. 지금 시각, 오늘 이미 있었던 일, 그 사람의 기억과 어제의 결과 포함).
+4. `python scripts/agents.py todo` 가 지금 판단이 필요한 사람만 `에이전트 종류|직원 id` 로 낸다(상황이 그대로인 사람은 나오지 않는다). **직원 한 명에 에이전트 하나**를 띄운다:
+   - 줄마다 Agent 도구를 그 `에이전트 종류`(`aurum-lead` 또는 `aurum-staff`)로 부르고, 프롬프트는 `data/agents/brief/<오늘>/<직원 id>.json 을 읽고 그 사람의 결정을 써라` 한 줄이면 된다. 지침은 에이전트 정의에 있다.
+   - 한 번에 20개씩 한 메시지에 묶어 동시에 띄우고, 끝나면 다음 20개를 띄운다. 에이전트의 답은 한 줄이니 읽고 넘긴다. 한 에이전트에 두 사람을 맡기지 않는다.
+   - 실패하거나 파일을 쓰지 못한 사람은 한 번만 다시 맡긴다. 그래도 안 되면 건너뛴다(그 사람은 규칙이 채운다).
+5. 모두 끝나면 `python scripts/agents.py check` 로 형식을 검사하고 합친다(이때 그 사람의 기억에 오늘의 생각과 배운 점이 쌓인다). 문제가 있는 사람만 다시 맡긴다.
 6. 보고 절차: `python scripts/flow.py todo` 에 일감이 있으면 문서를 사람처럼 단계대로 처리한다. 이 회사의 리포트는 직원이 쓴다. 단계는 기안 → 검토 → 수정 → 협조 → 결재이고 **한 단계가 모두 끝난 뒤에 다음 단계로** 간다(단계끼리 병렬 금지). 단계마다:
    - `todo` 는 `단계|담당자 파일들` 을 낸다. 담당자별로 묶어 에이전트를 띄운다(같은 단계 안에서는 동시에 가능, 최대 6개). 한 에이전트가 같은 문서의 두 단계를 맡지 않는다.
    - 에이전트는 그 담당자가 되어 파일의 `body`(지금 안), `steps`(앞 사람들이 남긴 의견과 고친 곳), `facts` 를 읽고 `data/reports/_flow/decide/<id>.<단계>.json` 을 쓴다. 말(`talk`)은 [["reviewer|author|partner|approver", "말"]...] 로 앞 단계의 내용을 받아 이어지는 대화여야 한다.
@@ -21,7 +24,7 @@ AURUM 직원 에이전트의 판단을 돌린다. API가 아니라 Claude Code �
      - 결재: {"result": "결재|반려", "note": "무엇을 보고 결재했는지", "talk": [...]}
    - `python scripts/flow.py apply` 로 그 단계를 넘기고 다시 `todo` 를 본다.
    결정 파일만 커밋하면 사이트의 갱신이 예정 시각(기안 08:30, 검토 09:00, 수정 09:30, 협조 10:00, 결재 10:30)마다 한 단계씩 처리한다.
-7. `git add data/agents data/reports/_flow/decide` 하고 커밋한다(메시지 `agents <오늘> <HH:MM KST>`). 나머지 부산물은 `git checkout -- . && git clean -fdq data site company` 로 버린다. `git pull --rebase origin main` 뒤 push, 실패하면 2·4·8·16초 간격으로 다시 시도한다.
+7. `git add data/agents/decide data/agents/memory data/agents/runs.jsonl data/reports/_flow/decide` 하고(brief 는 올리지 않는다) 커밋한다(메시지 `agents <오늘> <HH:MM KST>`). 나머지 부산물은 `git checkout -- . && git clean -fdq data site company` 로 버린다. `git pull --rebase origin main` 뒤 push, 실패하면 2·4·8·16초 간격으로 다시 시도한다.
 8. `gh workflow run refresh.yml -R anduli0/aurum` 으로 사이트 갱신을 바로 돌린다(실패해도 30분마다 도는 갱신이 반영한다).
 9. 결정한 직원 수, 문제 건수, 커밋 해시를 한두 줄로 보고한다. 질문으로 멈추지 말고 끝까지 한다.
 

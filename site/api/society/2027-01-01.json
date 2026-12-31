@@ -2,7 +2,7 @@
  "date": "2027-01-01",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "00:42",
+ "as_of": "00:47",
  "log": [],
  "messenger": [],
  "board": [],
@@ -48,7 +48,7 @@
     "NVDA"
    ],
    "real": true,
-   "reach": 8
+   "reach": 2
   },
   {
    "id": 2,
@@ -59,7 +59,7 @@
     "ANT"
    ],
    "real": true,
-   "reach": 2
+   "reach": 6
   },
   {
    "id": 3,
@@ -70,7 +70,7 @@
     "PLTR"
    ],
    "real": true,
-   "reach": 0
+   "reach": 1
   },
   {
    "id": 4,
@@ -81,7 +81,7 @@
     "SPCX"
    ],
    "real": true,
-   "reach": 4
+   "reach": 1
   },
   {
    "id": 5,
@@ -92,7 +92,7 @@
     "KER"
    ],
    "real": true,
-   "reach": 1
+   "reach": 0
   },
   {
    "id": 6,
@@ -101,16 +101,23 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 5
+   "reach": 2
   }
  ],
  "relations": [],
  "awards": null,
  "dissent": null,
  "ai": {
-  "decided": 0,
-  "used": 0,
-  "by": null
+  "decided": 4,
+  "used": 6,
+  "by": "Claude Code agents",
+  "from": "00:46",
+  "last": "00:46"
  },
- "intents": {}
+ "intents": {
+  "cafe_0": "오늘은 원두 재고를 검산하고 점심에 아스테라 자료 마감을 함께 챙긴다.",
+  "chairman": "새해 첫날, 새 소식이 없으니 기존 뷰를 점검하며 차분히 시작한다.",
+  "hr_5": "입사자 안내 서류와 교육 자료를 정리하며 오늘 소식을 기다린다.",
+  "nvda_sr": "새해 첫날, 단기는 중립으로 두고 12개월 관점만 한 장에 정리합니다."
+ }
 }

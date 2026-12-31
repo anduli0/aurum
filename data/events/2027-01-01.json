@@ -520,6 +520,16 @@
      "그 설명 그대로 첫 문단에 쓰세요. 통과예요."
     ]
    ]
+  },
+  {
+   "t": "2027-01-01T00:45+09:00",
+   "type": "approve",
+   "actor": "office_3",
+   "target": "office_3_l2",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
   }
  ]
 }

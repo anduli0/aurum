@@ -1,7 +1,25 @@
 {
  "date": "2027-01-01",
  "since": "00:00",
- "products": [],
+ "products": [
+  {
+   "by": "office_3_l2",
+   "key": "SPX",
+   "subj": "S&P 500",
+   "claim": "S&P 500보다 종목 자체의 이유를 앞세워야 합니다.",
+   "why": "S&P 500은 20거래일 동안 -1.0% 움직여 지금 7,331입니다. 종목별 차이가 그대로 종목의 이유입니다.",
+   "flip": "S&P 500이 7,431을 넘거나 6,893 아래로 내려가면 제가 이 안건을 회의에 다시 올리겠습니다.",
+   "ticker": null,
+   "stance": 0,
+   "mat": false,
+   "order": null,
+   "ai": false,
+   "to": "office_3",
+   "ok": true,
+   "word": "그 설명 그대로 첫 문단에 쓰세요. 통과예요.",
+   "t": "00:40"
+  }
+ ],
  "orders": [
   {
    "who": "cio",

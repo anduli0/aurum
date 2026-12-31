@@ -5,7 +5,7 @@ import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './deco
 import { loadWeather, wx, outfit } from './weather.js';
 import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART, PANTRYLOOK, drawPantry } from './local.js';
 
-const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 
 // ---------- 정적 배경 ----------
@@ -335,7 +335,7 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이�
   }
   if (plate && two) {
     const i = plate.lastIndexOf(' '), a = i > 0 ? plate.slice(0, i) : '', n = plate.slice(i + 1); c.textAlign = 'center';
-    c.font = '700 10px "Pretendard Variable"'; const m = big ? 92 : s.lead ? 68 : 59, nw = c.measureText(n).width, fs = Math.max(7.4, Math.min(10, 10 * (m - 7) / nw)), tw = Math.min(m, Math.max(w, nw * fs / 10 + 7)), th = a ? 21.5 : 13;
+    c.font = '700 10px "Pretendard Variable"'; const m = big ? 92 : two === 2 ? (s.lead ? 56 : 52) : s.lead ? 68 : 59, nw = c.measureText(n).width, fs = Math.max(7.4, Math.min(10, 10 * (m - 7) / nw)), tw = Math.min(m, Math.max(w, nw * fs / 10 + 7)), th = a ? 21.5 : 13;
     c.fillStyle = '#17140f'; rr(c, s.x - tw / 2, y + 12.2, tw, th, 1.5); c.fill(); c.strokeStyle = 'rgba(201,162,75,.7)'; c.lineWidth = .6; c.stroke();
     c.font = `700 ${fs}px "Pretendard Variable"`; c.fillStyle = '#f6e7bd'; c.fillText(n, s.x, y + 12.2 + th - 3.4); if (a) { c.font = '600 7.8px "Pretendard Variable"'; c.fillStyle = '#c9a24b'; c.fillText(a, s.x, y + 20.2, tw - 4); }
   } else if (plate) { // 책상 앞 명패: 직급과 이름. 방이 작게 보이면 이름만 크게 적는다
@@ -370,7 +370,7 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
     if (!hitAt(L, bx, by)) return true; } return false; };
   const wide = L => { let best = 1e9, X, Y; for (let yy = V[1] + 4; yy < V[3] - hh - 4; yy += 9) for (let xx = V[0] + 4; xx <= V[2] - w - 4; xx += 14) { const d = Math.hypot(xx + w / 2 - x, yy + hh / 2 - y); if (d < best && !hitAt(L, xx, yy)) { best = d; X = xx; Y = yy; } } if (X == null) return false; bx = X; by = Y; return true; };
   const all = [...taken, ...soft];
-  found = near(all) || (!!ROOMBOX && wide(all)) || near(taken) || (!!ROOMBOX && wide(taken));
+  found = near(all) || (!!ROOMBOX && wide(all) && Math.hypot(bx + w / 2 - x, by + hh / 2 - y) <= 84) || near(taken) || (!!ROOMBOX && wide(taken));
   if (!found) return; taken.push([bx, by, w, hh]);
   const [bg, line] = { stern: ['#fff0ec', '#c9524a'], sad: ['#eef4fb', '#7f9fc4'], cheer: ['#fff3cf', '#c9a24b'] }[tone] || ['#fffdf8', '#b59a62'];
   c.fillStyle = 'rgba(20,12,6,.18)'; rr(c, bx + 1.5, by + 2, w, hh, 8); c.fill();
@@ -435,6 +435,7 @@ function route(fl, a, b) {
 
 // ---------- 화면 ----------
 export async function viewFloor(main, fid, q) {
+  if (fid === '4F') fid = 'F'; // 예전 주소
   let floors, roster, days;
   try { [floors, roster, days] = await Promise.all([api(window.innerWidth <= 760 ? 'org/floors_m.json' : 'org/floors.json').catch(() => api('org/floors.json')), api('org/roster.json'), api('events/index.json')]); } // 좁은 화면은 세로 배치
   catch (e) { return loadErr(main, e.message); }
@@ -730,7 +731,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       if (why && !st0.away && st0.floor) { const f2 = st0.floor === fid ? fl : floors.floors.find(f => f.id === st0.floor), r2 = f2 && roomAt(f2, st0.x, st0.y); if (st0.floor !== fid || (r2 && r2.id !== r.id)) where = `${st0.floor !== fid ? st0.floor + ' ' : ''}${r2 ? r2.name : '복도'}`; }
       const p = W.staff.get(s.id), plate = p && (p.dept === 'HR' ? `${p.id === 'hr_5' ? 'Miru' : p.name.split(' ')[0]}님` : `${RANK[p.rank] ?? ''}${RANK[p.rank] ? ' ' : ''}${p.rank === 'C-Level' ? p.title + ' ' : ''}${p.name.split(' ').pop()}`); // HR은 직급 없이 이름에 '님'
       const doll = (r.vibe?.chat ?? 0) >= 0.3 && hash(s.id + 'doll') % 4 === 0 ? DOLLS[hash(s.id) % DOLLS.length] : null; // 분위기가 밝은 방일수록 책상에 인형이 있다
-      draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big, why, plate, doll, where, !!fl.spine) });
+      draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big, why, plate, doll, where, fl.spine ? 1 : 2) });
     }
     for (const a of actors.values()) {
       if (!a.vis || (a.state?.inside && !a.path.length)) continue;

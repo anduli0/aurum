@@ -3,3 +3,4 @@ __pycache__/
 .env
 .fablize/
 .claude/settings.local.json
+data/agents/brief/

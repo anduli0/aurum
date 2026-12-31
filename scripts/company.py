@@ -6,7 +6,7 @@ from common import COMPANY, now_kst, read_json, rng, write_json
 W = 1300                  # 층 평면의 최대 너비
 CORR_H = 70               # 복도
 TALL, LOW = 352, 222      # 방 높이: 자리가 여러 줄인 층과 아닌 층
-TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "4F"}, {"5F", "4F"}
+TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "F"}, {"5F", "F"}
 X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
@@ -66,7 +66,7 @@ FLOORS = [
         ("bot", "growth_desk", "신성장 데스크", "team", 460),
         ("bot", "f5_meeting", "회의실", "meeting", 300),
         ("bot", "f5_pantry", "탕비실", "pantry", 200)]),
-    ("4F", "RA 미시 Ⅰ", "소비재·럭셔리 데스크 (5종목), 헬스케어 데스크 (3종목)", [
+    ("F", "RA 미시 Ⅰ", "소비재·럭셔리 데스크 (5종목), 헬스케어 데스크 (3종목)", [
         ("top", "consumer_desk", "소비재·럭셔리 데스크", "team", 660),
         ("top", "consumer_head", "소비재과장실", "office", 210),
         ("top", "health_head", "헬스케어과장실", "office", 210),

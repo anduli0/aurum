@@ -3,7 +3,7 @@ import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
 
-const ABOVE = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F'];
+const ABOVE = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F'];
 const GROUND = 880, TX = 200, TW = 360, AX = 650, AW = 190;
 const FH = id => id === 'PH' ? 64 : id === '1F' ? 70 : 52;
 
@@ -263,7 +263,7 @@ function logoSign(cx, base, night, lab = false) { // lab: 연구소 간판. 같�
 }
 
 function renderDir(el, floors, sum) {
-  const order = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+  const order = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   el.innerHTML = `<h3>층 안내</h3>` + order.map(id => {
     const f = sum.get(id), fl = by[id];
