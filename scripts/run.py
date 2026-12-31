@@ -179,7 +179,8 @@ def quant_report(t0, stocks, bt):
     body_, steps_, _ = reports.review("quant_2", body, [{"n": 1}], "quant_1", "qh")  # 결재선: 작성 → 퀀트 검토 → 컴플라이언스 → 퀀트 총괄 확정
     rep = {
         "id": rid, "kind": "quant", "kind_name": "퀀트 일보", "title": title, "date": day.isoformat(),
-        "published_at": now_kst().isoformat(timespec="minutes"), "author": "quant_2",
+        "drafted_at": now_kst().isoformat(timespec="minutes"), "published_at": max(now_kst().replace(hour=9, minute=50, second=0, microsecond=0),
+                                                                                   now_kst() + dt.timedelta(minutes=40)).isoformat(timespec="minutes"), "author": "quant_2",
         "tickers": [top[0]["ticker"], bot[0]["ticker"], vol[0][0]["ticker"]],
         "approval": steps_,
         "body": body_, "disclaimer": DISCLAIMER,
@@ -339,7 +340,9 @@ def export(t0, uni, scores, bt, notes, log, col, real):
 
 def export_reports():
     """리포트 목록. 같은 날 같은 종류·작성자의 리포트가 여럿이면(문체 개편 전후) 가장 늦게 낸 것만 목록에 싣는다. 옛 판도 주소로는 열린다."""
-    reps = sorted((read_json(p) for p in (DATA / "reports").rglob("*.json")), key=lambda r: r["published_at"], reverse=True)
+    now = now_kst().isoformat(timespec="minutes")  # 결재가 끝난 시각(published_at)이 지난 최종본만 싣는다. 반려·보류(_held)는 싣지 않는다
+    reps = sorted((r for r in (read_json(p) for p in (DATA / "reports").rglob("*.json") if "_held" not in p.parts) if r["published_at"] <= now),
+                  key=lambda r: r["published_at"], reverse=True)
     seen, idx = set(), []
     for r in reps:
         k = (r["kind"], r["kind_name"], r["date"], r["author"])

@@ -1,4 +1,4 @@
-import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face } from './util.js';
+import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy } from './decor.js';
@@ -51,7 +51,12 @@ function paintBackground(fl, hour, books, w) {
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
     c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16); c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 44, cy + 24, 2, 18); c.fillRect(fl.w - 37, cy + 24, 2, 18);
     c.font = '500 12.1px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#e2c27a'; c.fillText('A U R U M', fl.w - 39, cy - 28); c.font = '700 8.2px "Pretendard Variable"'; c.fillText('시험을 거친 금만', fl.w - 39, cy - 16);
-  }  if (fl.id === 'A1') { // 연구소 정문: 본사 로비를 거치지 않고 드나든다
+  }  if (fl.id === '3F' || fl.id === 'A3') { // 구름다리 문: 본관 3F와 연구소 A3를 잇는다. 누르면 건너간다
+    c.fillStyle = '#bcd6e6'; rr(c, fl.w - 34, cy - 4, 28, ch + 8, 3); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 21, cy - 4, 2, ch + 8);
+    c.font = '700 8.8px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#5a4a2a'; c.fillText(fl.id === '3F' ? '구름다리 →' : '← 구름다리', fl.w - 20, cy - 8);
+  }
+  if (fl.id === 'A1') { // 연구소 정문: 본사 로비를 거치지 않고 드나든다
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#8fb3a0'; c.lineWidth = 2; c.stroke();
     c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16);
     c.font = '700 9.4px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#cfe3d6'; c.fillText('연구소 정문', fl.w - 39, cy - 24);
@@ -324,21 +329,26 @@ export async function viewFloor(main, fid, q) {
   // 평소 표정: 성과로 바뀐 기분·스트레스가 얼굴에 드러나는 정도는 성격마다 다르다 (예민하고 외향적이면 드러나고, 차분하고 성실하면 참는다)
   const temper = id => { const p = soc?.people?.[id]; if (!p) return null; const t = p.traits || {}, show = ((t.N ?? .5) + (t.E ?? .5)) / 2 + .15 - (t.C ?? .5) * .3;
     if (show < .38) return null; if (p.stress > .58 || p.mood < .38) return 'sad'; if (p.mood > .74) return 'smile'; return null; };
+  // 보이는 표정: 상황이 정한 표정을 성격이 걸러 낸다. 드러내는 사람은 기분·스트레스가 얼굴에 나오고, 참는 사람은 무표정에 가깝다
+  const shown = (id, m) => { const p = soc?.people?.[id]; if (!p) return m; const t = p.traits || {}, show = ((t.N ?? .5) + (t.E ?? .5)) / 2 + .15 - (t.C ?? .5) * .3, low = p.stress > .58 || p.mood < .4;
+    if (m === 'smile') return low ? (show >= .38 ? 'sad' : null) : (p.mood > .7 || (t.E ?? .5) > .6 || hash(id + 'sm') % 3 === 0) ? 'smile' : null;
+    if (m === 'sad' || m === 'stern') return show >= .38 ? m : null;
+    return m || temper(id); };
   const idx = ORDER.indexOf(fid), br = fl.branch;
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
   const st = { day: days.includes(today) ? today : days[days.length - 1], demo: true, mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
-      <span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${THEME[fid] ? ` · 인테리어: ${THEME[fid].note}` : ''}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
-      <div class="nav">${br ? `<a class="btn ghost" href="#/world?c=${fid}">${esc(br.country)} 지도로</a><a class="btn ghost" href="#/world">지구본으로</a>` : '<a class="btn ghost" href="#/">빌딩으로</a>'}
+      ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${THEME[fid] ? ` · 인테리어: ${THEME[fid].note}` : ''}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
+      <div class="nav">${br ? '' : '<a class="btn ghost" href="#/">빌딩으로</a>'}
         ${idx > 0 ? `<a class="btn ghost" href="#/floor/${ORDER[idx - 1]}" aria-label="위층">▲ ${ORDER[idx - 1]}</a>` : ''}
         ${idx >= 0 && idx < ORDER.length - 1 ? `<a class="btn ghost" href="#/floor/${ORDER[idx + 1]}" aria-label="아래층">▼ ${ORDER[idx + 1]}</a>` : ''}</div>
     </div>
     <div class="office-wrap">
       <div>
-        <div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div>
-        <div class="zoom" style="margin-top:8px"><button class="btn on" data-z="fit">한눈에 보기</button><button class="btn ghost" data-z="in">크게 보기 (옆으로 밀기)</button></div>
+        <div style="position:relative"><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="stage-date" id="sdate"></div></div>
+
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
           <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
@@ -359,16 +369,13 @@ export async function viewFloor(main, fid, q) {
   const books = 0;
 
   const fit = () => {
-    const w = stage.clientWidth; scale = zoomIn ? Math.max(0.95, Math.min(1.35, w / fl.w)) : Math.max(0.28, Math.min(1.35, w / fl.w)); // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    const w = stage.clientWidth; scale = Math.max(0.28, Math.min(1.35, w / fl.w)); // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = fl.w * scale * dpr; cv.height = fl.h * scale * dpr;
     cv.style.width = fl.w * scale + 'px'; cv.style.height = fl.h * scale + 'px';
     c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   };
-  let zoomIn = window.innerWidth <= 760; // 휴대폰은 크게 시작한다
-  main.querySelectorAll('[data-z]').forEach(x => { const on = (x.dataset.z === 'in') === zoomIn; x.classList.toggle('on', on); x.classList.toggle('ghost', !on); });
   fit(); window.addEventListener('resize', fit);
-  main.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { zoomIn = b.dataset.z === 'in'; main.querySelectorAll('[data-z]').forEach(x => { x.classList.toggle('on', x === b); x.classList.toggle('ghost', x !== b); }); bg = null; fit(); });
 
   async function loadDay() {
     const f = await api(`events/${st.day}.json`).catch(() => ({ real: [], demo: [] }));
@@ -468,7 +475,8 @@ export async function viewFloor(main, fid, q) {
       }
       if (r.type === 'library') {
         const pub = TL.marks.filter(m => m.kind === 'report_publish' && m.s <= T);
-        pub.forEach((m, i) => { c.fillStyle = T - m.s < 10 ? `rgba(255,220,140,${0.6 + Math.sin(t * 5) * 0.3})` : '#c9a24b'; c.fillRect(x + 28 + i * 8, y + 22, 6, 32); });
+        const cap = Math.max(1, Math.floor((w - 56) / 8)); // 책장 폭만큼만 꽂고 넘치면 아래 칸으로, 세 칸이 차면 최근 것만
+        pub.slice(-cap * 3).forEach((m, i) => { c.fillStyle = T - m.s < 10 ? `rgba(255,220,140,${0.6 + Math.sin(t * 5) * 0.3})` : '#c9a24b'; c.fillRect(x + 28 + (i % cap) * 8, y + 22 + Math.floor(i / cap) * 52, 6, 32); });
       }
       if (r.type === 'video') {
         r.seats.forEach(s => {
@@ -503,7 +511,7 @@ export async function viewFloor(main, fid, q) {
       const a = actors.get(s.id), on = a?.vis && a.state?.type && !a.moving && Math.hypot(a.x - s.x, a.y - s.y) < 2;
       const atSeat = a?.vis && Math.hypot(a.x - s.x, a.y - s.y) < 12, st0 = stateAt(W, TL, s.id, T);
       const why = atSeat || !st0 ? null : st0.why || '자리 비움';
-      const p = W.staff.get(s.id), plate = p && `${RANK[p.rank] ?? ''}${RANK[p.rank] ? ' ' : ''}${p.rank === 'C-Level' ? p.title + ' ' : ''}${p.name.split(' ').pop()}`;
+      const p = W.staff.get(s.id), plate = p && (p.dept === 'HR' ? `${p.id === 'hr_5' ? 'Miru' : p.name.split(' ')[0]}님` : `${RANK[p.rank] ?? ''}${RANK[p.rank] ? ' ' : ''}${p.rank === 'C-Level' ? p.title + ' ' : ''}${p.name.split(' ').pop()}`); // HR은 직급 없이 이름에 '님'
       const doll = (r.vibe?.chat ?? 0) >= 0.3 && hash(s.id + 'doll') % 4 === 0 ? DOLLS[hash(s.id) % DOLLS.length] : null; // 분위기가 밝은 방일수록 책상에 인형이 있다
       draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big, why, plate, doll) });
     }
@@ -519,7 +527,7 @@ export async function viewFloor(main, fid, q) {
           const still = !a.moving;
           drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, bag: !!S0.commute, ...(S0.commute ? outfit(wx(br ? fid : 'SEL', st.day, T)) : {}), t: t + (hash(a.id) % 50) / 7, sit: seated,
             type: seated && S0.type, hold: still ? S0.hold : S0.iv?.role === 'office' || S0.iv?.role === 'queue', cup: still && S0.cup, cheer: still && S0.cheer, talk: still && S0.talk, point: still && S0.point && !S0.say,
-            mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : S0.mood || (S0.filler || S0.cheer ? 'smile' : temper(a.id)) });
+            mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : shown(a.id, S0.mood || (S0.filler || S0.cheer ? 'smile' : null)) });
           if (still && !S0.fx && temper(a.id) === 'sad' && soc.people[a.id].stress > .62 && Math.sin(t * 0.7 + hash(a.id)) > 0.6) drawEmote(c, 'sweat', t); // 많이 지친 사람은 가끔 진땀
           if (still && S0.fx) drawEmote(c, S0.fx.fx, t);
           else if (still && S0.iv?.role === 'listen' && S0.iv.ev.type === 'consult' && !S0.say) drawEmote(c, 'dots', t);
@@ -575,10 +583,15 @@ export async function viewFloor(main, fid, q) {
     const key = act.map(a => a.id + a.state.iv.s).join() + '|' + done.length + '|' + Math.floor(T / 5);
     if (key === infoKey) return; infoKey = key;
     const members = r => r.seats.length;
+    // 따로 잡힌 일정이 없어도 자리에 있는 사람은 늘 맡은 일을 하고 있다: 담당 업무(키워드)로 보여 준다
+    const desk = () => { const at = [...actors.values()].filter(a => a.vis && !a.path.length && !a.state?.iv).slice(0, 8);
+      return at.length ? at.map(a => { const s = W.staff.get(a.id), k = (s.keywords || []).find(x => !['보조', '자료 수집', '데이터 정리', '리서치 어시스턴트'].includes(x)) || '담당 업무';
+        return `<div class="task" data-id="${a.id}"><span class="tm">상시</span><span><span class="who">${esc(s.title)}</span> · ${esc(k)} 자료 검토 중 <span class="tag demo">시뮬레이션</span></span></div>`; }).join('')
+        : '<p class="small muted">지금은 이 층에 사람이 없습니다. 업무는 다른 층과 해외 지사에서 이어집니다.</p>'; };
     info.innerHTML = `
       <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
       <div class="eyebrow">진행 중 업무 · ${hm(T)}</div>
-      ${act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : '<p class="small muted">지금 진행 중인 업무가 없습니다.</p>'}
+      ${act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : desk()}
       <div class="eyebrow" style="margin-top:18px">오늘 산출물·결재</div>
       ${done.length ? done.map(e => `<div class="task" data-id="${e.actor}"><span class="tm">${kstTime(e.t)}</span><span>${esc(S.get(e.actor)?.title)} · ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${e.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(e.ref)}">보기 →</a>` : ''}</span></div>`).join('') : '<p class="small muted">아직 없습니다.</p>'}`;
     info.querySelectorAll('.task').forEach(el => el.onclick = e => {
@@ -601,19 +614,20 @@ export async function viewFloor(main, fid, q) {
       const s = W.staff.get(a.id), S0 = a.state || {}, p = soc?.people?.[a.id], r = cv.getBoundingClientRect();
       const now = S0.iv?.ev?.text || S0.why || ({ coffee: '커피 마시는 중', window: '창밖 보는 중', chat: '잠깐 잡담', wc: '화장실 가는 길', stretch: '기지개' })[S0.filler] || '자리에서 업무 중';
       const mood = p ? (p.stress > .6 ? '지쳐 보임' : p.mood > .72 ? '기분 좋음' : p.mood < .4 ? '가라앉음' : '평소와 같음') : '';
-      tip(`<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}</span></div></div>
+      tip(`<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}${s.age ? ` · ${s.age}세` : ''}</span></div></div>
         <p class="pc-now">${esc(now)}</p>${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
         <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>`, r.left + a.x * scale, r.top + (a.y - 50) * scale, true);
     }
     else {
       const r = roomAt(fl, x, y);
-      if ((r && r.type === 'meeting') || (x < 80 && Math.abs(y - CORR_MID) < 80)) cv.style.cursor = 'pointer';
+      if ((r && r.type === 'meeting') || (x < 80 && Math.abs(y - CORR_MID) < 80) || ((fid === '3F' || fid === 'A3') && x > fl.w - 40 && Math.abs(y - CORR_MID) < 50)) cv.style.cursor = 'pointer';
       tip(null);
     }
   };
   cv.onmouseleave = () => { st.hover = null; tip(null); };
   cv.onclick = e => {
     const { a, x, y } = pick(e);
+    if (!a && (fid === '3F' || fid === 'A3') && x > fl.w - 40 && Math.abs(y - CORR_MID) < 50) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if (!a && x < 80 && Math.abs(y - CORR_MID) < 80) { // 엘리베이터: 층 버튼 창
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id)).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
       popover(`<div class="eyebrow">${br ? '해외 지사 이동' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
@@ -644,6 +658,7 @@ export async function viewFloor(main, fid, q) {
     update(st.T, dt); lastT = st.T;
     render(st.T, now);
     main.querySelector('#clk').textContent = hm(st.T) + (br ? ' KST' : '');
+    { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
     if (br) main.querySelector('#lclk').textContent = hm(local(st.T));
     if (document.activeElement !== rng) rng.value = Math.floor(st.T);
     renderInfo(st.T);

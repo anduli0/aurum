@@ -106,6 +106,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 60,
    "seat": [
     "chair_office",
     0
@@ -202,6 +203,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "chair_sec",
     0
@@ -302,6 +304,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 31,
    "seat": [
     "chair_sec",
     1
@@ -408,6 +411,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 38,
    "seat": [
     "chair_sec",
     2
@@ -522,6 +526,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 57,
    "seat": [
     "vc_office",
     0
@@ -618,6 +623,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 37,
    "seat": [
     "vc_sec",
     1
@@ -725,6 +731,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 29,
    "seat": [
     "vc_sec",
     0
@@ -839,6 +846,7 @@
     "rival": "ce",
     "collab": []
    },
+   "age": 44,
    "seat": [
     "cio_office",
     0
@@ -946,6 +954,7 @@
     "rival": "cio",
     "collab": []
    },
+   "age": 40,
    "seat": [
     "ce_office",
     0
@@ -1057,6 +1066,7 @@
     "rival": "lab_0",
     "collab": []
    },
+   "age": 50,
    "seat": [
     "qh_office",
     0
@@ -1180,6 +1190,7 @@
     "rival": "head_semi",
     "collab": []
    },
+   "age": 49,
    "seat": [
     "bigtech_head",
     0
@@ -1307,6 +1318,7 @@
     "rival": "head_bigtech",
     "collab": []
    },
+   "age": 44,
    "seat": [
     "semi_head",
     0
@@ -1430,6 +1442,7 @@
     "rival": "head_consumer",
     "collab": []
    },
+   "age": 46,
    "seat": [
     "growth_head",
     0
@@ -1554,6 +1567,7 @@
     "rival": "head_growth",
     "collab": []
    },
+   "age": 48,
    "seat": [
     "consumer_head",
     0
@@ -1675,6 +1689,7 @@
     "rival": "head_macro",
     "collab": []
    },
+   "age": 48,
    "seat": [
     "health_head",
     0
@@ -1794,6 +1809,7 @@
      "macro_1"
     ]
    },
+   "age": 43,
    "seat": [
     "bigtech_desk",
     10
@@ -1905,6 +1921,7 @@
    "nights": [
     0
    ],
+   "age": 32,
    "seat": [
     "bigtech_desk",
     11
@@ -2026,6 +2043,7 @@
    "nights": [
     4
    ],
+   "age": 34,
    "seat": [
     "bigtech_desk",
     12
@@ -2144,6 +2162,7 @@
      "macro_2"
     ]
    },
+   "age": 50,
    "seat": [
     "bigtech_desk",
     20
@@ -2261,6 +2280,7 @@
    "nights": [
     1
    ],
+   "age": 33,
    "seat": [
     "bigtech_desk",
     21
@@ -2372,6 +2392,7 @@
      "amzn_fin"
     ]
    },
+   "age": 30,
    "seat": [
     "bigtech_desk",
     22
@@ -2492,6 +2513,7 @@
      "macro_3"
     ]
    },
+   "age": 51,
    "seat": [
     "bigtech_desk",
     0
@@ -2605,6 +2627,7 @@
      "meta_biz"
     ]
    },
+   "age": 36,
    "seat": [
     "bigtech_desk",
     1
@@ -2718,6 +2741,7 @@
    "nights": [
     2
    ],
+   "age": 35,
    "seat": [
     "bigtech_desk",
     2
@@ -2838,6 +2862,7 @@
      "macro_4"
     ]
    },
+   "age": 46,
    "seat": [
     "bigtech_desk",
     5
@@ -2953,6 +2978,7 @@
      "goog_biz"
     ]
    },
+   "age": 30,
    "seat": [
     "bigtech_desk",
     6
@@ -3067,6 +3093,7 @@
    "nights": [
     3
    ],
+   "age": 28,
    "seat": [
     "bigtech_desk",
     7
@@ -3186,6 +3213,7 @@
      "macro_5"
     ]
    },
+   "age": 43,
    "seat": [
     "bigtech_desk",
     15
@@ -3297,6 +3325,7 @@
    "nights": [
     4
    ],
+   "age": 39,
    "seat": [
     "bigtech_desk",
     16
@@ -3418,6 +3447,7 @@
    "nights": [
     0
    ],
+   "age": 35,
    "seat": [
     "bigtech_desk",
     17
@@ -3539,6 +3569,7 @@
      "macro_6"
     ]
    },
+   "age": 50,
    "seat": [
     "semi_desk",
     15
@@ -3649,6 +3680,7 @@
      "nvda_biz"
     ]
    },
+   "age": 38,
    "seat": [
     "semi_desk",
     16
@@ -3766,6 +3798,7 @@
    "nights": [
     1
    ],
+   "age": 36,
    "seat": [
     "semi_desk",
     17
@@ -3887,6 +3920,7 @@
      "macro_7"
     ]
    },
+   "age": 50,
    "seat": [
     "semi_desk",
     20
@@ -4004,6 +4038,7 @@
    "nights": [
     2
    ],
+   "age": 34,
    "seat": [
     "semi_desk",
     21
@@ -4116,6 +4151,7 @@
      "amd_fin"
     ]
    },
+   "age": 32,
    "seat": [
     "semi_desk",
     22
@@ -4235,6 +4271,7 @@
      "macro_8"
     ]
    },
+   "age": 53,
    "seat": [
     "semi_desk",
     5
@@ -4342,6 +4379,7 @@
    "nights": [
     3
    ],
+   "age": 36,
    "seat": [
     "semi_desk",
     6
@@ -4460,6 +4498,7 @@
      "intc_fin"
     ]
    },
+   "age": 34,
    "seat": [
     "semi_desk",
     7
@@ -4581,6 +4620,7 @@
      "macro_9"
     ]
    },
+   "age": 46,
    "seat": [
     "semi_desk",
     10
@@ -4692,6 +4732,7 @@
    "nights": [
     0
    ],
+   "age": 31,
    "seat": [
     "semi_desk",
     11
@@ -4803,6 +4844,7 @@
    "nights": [
     4
    ],
+   "age": 39,
    "seat": [
     "semi_desk",
     12
@@ -4923,6 +4965,7 @@
      "macro_10"
     ]
    },
+   "age": 45,
    "seat": [
     "semi_desk",
     0
@@ -5036,6 +5079,7 @@
    "nights": [
     1
    ],
+   "age": 34,
    "seat": [
     "semi_desk",
     1
@@ -5144,6 +5188,7 @@
      "tsm_fin"
     ]
    },
+   "age": 36,
    "seat": [
     "semi_desk",
     2
@@ -5265,6 +5310,7 @@
      "macro_11"
     ]
    },
+   "age": 45,
    "seat": [
     "semi_desk",
     25
@@ -5379,6 +5425,7 @@
      "alab_biz"
     ]
    },
+   "age": 33,
    "seat": [
     "semi_desk",
     26
@@ -5495,6 +5542,7 @@
    "nights": [
     2
    ],
+   "age": 28,
    "seat": [
     "semi_desk",
     27
@@ -5616,6 +5664,7 @@
      "macro_12"
     ]
    },
+   "age": 42,
    "seat": [
     "growth_desk",
     15
@@ -5726,6 +5775,7 @@
      "ant_biz"
     ]
    },
+   "age": 37,
    "seat": [
     "growth_desk",
     16
@@ -5848,6 +5898,7 @@
    "nights": [
     3
    ],
+   "age": 30,
    "seat": [
     "growth_desk",
     17
@@ -5968,6 +6019,7 @@
      "macro_1"
     ]
    },
+   "age": 50,
    "seat": [
     "growth_desk",
     0
@@ -6078,6 +6130,7 @@
    "nights": [
     4
    ],
+   "age": 30,
    "seat": [
     "growth_desk",
     1
@@ -6196,6 +6249,7 @@
    "nights": [
     0
    ],
+   "age": 37,
    "seat": [
     "growth_desk",
     2
@@ -6317,6 +6371,7 @@
      "macro_2"
     ]
    },
+   "age": 39,
    "seat": [
     "growth_desk",
     10
@@ -6420,6 +6475,7 @@
      "spcx_biz"
     ]
    },
+   "age": 38,
    "seat": [
     "growth_desk",
     11
@@ -6541,6 +6597,7 @@
    "nights": [
     1
    ],
+   "age": 35,
    "seat": [
     "growth_desk",
     12
@@ -6661,6 +6718,7 @@
      "macro_3"
     ]
    },
+   "age": 42,
    "seat": [
     "growth_desk",
     5
@@ -6779,6 +6837,7 @@
    "nights": [
     2
    ],
+   "age": 34,
    "seat": [
     "growth_desk",
     6
@@ -6894,6 +6953,7 @@
      "tsla_fin"
     ]
    },
+   "age": 37,
    "seat": [
     "growth_desk",
     7
@@ -7014,6 +7074,7 @@
      "macro_4"
     ]
    },
+   "age": 54,
    "seat": [
     "consumer_desk",
     15
@@ -7127,6 +7188,7 @@
    "nights": [
     3
    ],
+   "age": 32,
    "seat": [
     "consumer_desk",
     16
@@ -7246,6 +7308,7 @@
      "kr_fin"
     ]
    },
+   "age": 34,
    "seat": [
     "consumer_desk",
     17
@@ -7366,6 +7429,7 @@
      "macro_5"
     ]
    },
+   "age": 54,
    "seat": [
     "consumer_desk",
     20
@@ -7474,6 +7538,7 @@
    "nights": [
     0
    ],
+   "age": 33,
    "seat": [
     "consumer_desk",
     21
@@ -7595,6 +7660,7 @@
    "nights": [
     4
    ],
+   "age": 39,
    "seat": [
     "consumer_desk",
     22
@@ -7714,6 +7780,7 @@
      "macro_6"
     ]
    },
+   "age": 46,
    "seat": [
     "consumer_desk",
     5
@@ -7828,6 +7895,7 @@
      "mc_biz"
     ]
    },
+   "age": 30,
    "seat": [
     "consumer_desk",
     6
@@ -7943,6 +8011,7 @@
      "mc_fin"
     ]
    },
+   "age": 36,
    "seat": [
     "consumer_desk",
     7
@@ -8064,6 +8133,7 @@
      "macro_7"
     ]
    },
+   "age": 51,
    "seat": [
     "consumer_desk",
     10
@@ -8174,6 +8244,7 @@
      "ker_biz"
     ]
    },
+   "age": 29,
    "seat": [
     "consumer_desk",
     11
@@ -8282,6 +8353,7 @@
      "ker_fin"
     ]
    },
+   "age": 29,
    "seat": [
     "consumer_desk",
     12
@@ -8403,6 +8475,7 @@
      "macro_8"
     ]
    },
+   "age": 46,
    "seat": [
     "consumer_desk",
     0
@@ -8511,6 +8584,7 @@
      "or_biz"
     ]
    },
+   "age": 40,
    "seat": [
     "consumer_desk",
     1
@@ -8630,6 +8704,7 @@
      "or_fin"
     ]
    },
+   "age": 34,
    "seat": [
     "consumer_desk",
     2
@@ -8751,6 +8826,7 @@
      "macro_9"
     ]
    },
+   "age": 54,
    "seat": [
     "health_desk",
     10
@@ -8865,6 +8941,7 @@
    "nights": [
     1
    ],
+   "age": 35,
    "seat": [
     "health_desk",
     11
@@ -8978,6 +9055,7 @@
      "pfe_fin"
     ]
    },
+   "age": 36,
    "seat": [
     "health_desk",
     12
@@ -9099,6 +9177,7 @@
      "macro_10"
     ]
    },
+   "age": 53,
    "seat": [
     "health_desk",
     5
@@ -9214,6 +9293,7 @@
      "jnj_biz"
     ]
    },
+   "age": 31,
    "seat": [
     "health_desk",
     6
@@ -9335,6 +9415,7 @@
    "nights": [
     2
    ],
+   "age": 35,
    "seat": [
     "health_desk",
     7
@@ -9455,6 +9536,7 @@
      "macro_11"
     ]
    },
+   "age": 41,
    "seat": [
     "health_desk",
     0
@@ -9565,6 +9647,7 @@
      "lly_biz"
     ]
    },
+   "age": 31,
    "seat": [
     "health_desk",
     1
@@ -9680,6 +9763,7 @@
    "nights": [
     3
    ],
+   "age": 31,
    "seat": [
     "health_desk",
     2
@@ -9790,6 +9874,7 @@
     "rival": "head_health",
     "collab": []
    },
+   "age": 44,
    "seat": [
     "macro_head",
     0
@@ -9897,6 +9982,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "macro_desk",
     16
@@ -10003,6 +10089,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "macro_desk",
     2
@@ -10109,6 +10196,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "macro_desk",
     6
@@ -10210,6 +10298,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 36,
    "seat": [
     "macro_desk",
     8
@@ -10314,6 +10403,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "macro_desk",
     10
@@ -10424,6 +10514,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 36,
    "seat": [
     "macro_desk",
     12
@@ -10529,6 +10620,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "macro_desk",
     14
@@ -10640,6 +10732,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "macro_desk",
     4
@@ -10750,6 +10843,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 36,
    "seat": [
     "macro_desk",
     22
@@ -10854,6 +10948,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 37,
    "seat": [
     "macro_desk",
     0
@@ -10957,6 +11052,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 37,
    "seat": [
     "macro_desk",
     18
@@ -11068,6 +11164,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 34,
    "seat": [
     "macro_desk",
     20
@@ -11181,6 +11278,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 50,
    "seat": [
     "reg_desk",
     0
@@ -11287,6 +11385,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 34,
    "seat": [
     "reg_desk",
     3
@@ -11400,6 +11499,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 34,
    "seat": [
     "reg_desk",
     1
@@ -11510,6 +11610,7 @@
     "rival": "nvda_sr",
     "collab": []
    },
+   "age": 53,
    "seat": [
     "ta_desk",
     0
@@ -11614,6 +11715,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 32,
    "seat": [
     "ta_desk",
     1
@@ -11716,6 +11818,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "quant_room",
     2
@@ -11815,6 +11918,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "quant_room",
     0
@@ -11926,6 +12030,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 38,
    "seat": [
     "quant_room",
     4
@@ -12042,6 +12147,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 51,
    "seat": [
     "oil_desk",
     0
@@ -12154,6 +12260,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 34,
    "seat": [
     "oil_desk",
     1
@@ -12261,6 +12368,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 33,
    "seat": [
     "oil_desk",
     3
@@ -12380,6 +12488,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 44,
    "seat": [
     "sns_desk",
     0
@@ -12485,6 +12594,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "sns_desk",
     5
@@ -12591,6 +12701,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 36,
    "seat": [
     "sns_desk",
     1
@@ -12703,6 +12814,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 33,
    "seat": [
     "sns_desk",
     3
@@ -12812,6 +12924,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 53,
    "seat": [
     "scout_desk",
     0
@@ -12916,6 +13029,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "scout_desk",
     1
@@ -13026,6 +13140,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 48,
    "seat": [
     "client_desk",
     0
@@ -13129,6 +13244,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "client_desk",
     1
@@ -13239,6 +13355,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 33,
    "seat": [
     "client_desk",
     2
@@ -13246,7 +13363,7 @@
   },
   {
    "id": "hr_0",
-   "name": "Silas Ainsworth",
+   "name": "Jessie",
    "title": "CPO (최고인사책임자)",
    "rank": "C-Level",
    "dept": "HR",
@@ -13317,10 +13434,10 @@
    "look": {
     "g": "m",
     "skin": "#cf976c",
-    "hair": "#c9a46a",
-    "style": "mop",
+    "hair": "#9c7346",
+    "style": "short",
     "eyes": "#1f1a18",
-    "eye": "sharp",
+    "eye": "sparkle",
     "brow": "soft",
     "mouth": "smile",
     "face": "round",
@@ -13352,6 +13469,7 @@
      "hr_2",
      "hr_3",
      "hr_4",
+     "hr_5",
      "admin_0",
      "admin_1",
      "admin_2",
@@ -13361,6 +13479,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 50,
    "seat": [
     "cpo_office",
     0
@@ -13472,9 +13591,10 @@
     "rival": null,
     "collab": []
    },
+   "age": 31,
    "seat": [
     "hr_desk",
-    0
+    1
    ]
   },
   {
@@ -13570,9 +13690,10 @@
     "rival": null,
     "collab": []
    },
+   "age": 38,
    "seat": [
     "hr_desk",
-    3
+    4
    ]
   },
   {
@@ -13676,9 +13797,10 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "hr_desk",
-    1
+    2
    ]
   },
   {
@@ -13786,9 +13908,123 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "hr_desk",
-    2
+    3
+   ]
+  },
+  {
+   "id": "hr_5",
+   "name": "Miru",
+   "title": "HR 코디네이터 (신입)",
+   "rank": "코디네이터",
+   "dept": "HR",
+   "room": "hr_desk",
+   "new": true,
+   "edu": [
+    {
+     "school": "고려대학교",
+     "degree": "학사",
+     "major": "국제학",
+     "year": 2019
+    },
+    {
+     "school": "런던정치경제대학교(LSE)",
+     "degree": "석사",
+     "major": "인사·조직",
+     "year": 2021
+    }
+   ],
+   "career_list": [
+    {
+     "org": "부쉐론 HR팀",
+     "years": "2021~2026"
+    }
+   ],
+   "career": "부쉐론 HR 출신",
+   "awards": [
+    "박사학위 논문 최우수상"
+   ],
+   "keywords": [
+    "교육",
+    "럭셔리",
+    "배치",
+    "보상",
+    "부쉐론",
+    "승진",
+    "유망주",
+    "인사",
+    "인사·조직",
+    "조직문화",
+    "채용",
+    "평가"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "조용함",
+    "꼼꼼함",
+    "똑부러짐"
+   ],
+   "work_style": "말수는 적지만 맡은 일은 끝까지 정확하게 해낸다",
+   "hobby": [
+    "새벽 러닝",
+    "베이킹"
+   ],
+   "strength": "럭셔리 업계 인사 실무를 안다",
+   "weakness": "칭찬을 들으면 쑥스러워 말이 더 줄어든다",
+   "quirk": "\"제가 정리해 두겠습니다\"",
+   "pride": "작은 일도 끝까지 해내는 게 제 자랑입니다.",
+   "bio": "고려대 국제학부를 졸업하고 LSE에서 인사·조직 석사를 마쳤다. 부쉐론 HR팀에서 일하다 AURUM으로 옮겼다. HR 막내지만 회사가 가장 기대하는 유망주로, 조용히 일을 똑부러지게 해내 팀에서 귀여움을 받는다.",
+   "tendency": {
+    "optimism": 0.77,
+    "trend": -0.57,
+    "risk": 0.14,
+    "conviction": 0.61
+   },
+   "look": {
+    "g": "f",
+    "skin": "#fbe3d3",
+    "hair": "#1c1612",
+    "style": "bob",
+    "eyes": "#1f1a18",
+    "eye": "round",
+    "brow": "arched",
+    "mouth": "small",
+    "face": "soft",
+    "h": 0.97,
+    "suit": "#22304a",
+    "pattern": "check",
+    "vest": false,
+    "tie": "#7a1f2b",
+    "tie_kind": "ribbon",
+    "shoes": "#ece4d4",
+    "bottom": "skirt",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f4a39a",
+    "hairpin": null,
+    "glasses": null,
+    "acc": [
+     "earrings",
+     "square"
+    ],
+    "fore": true,
+    "bag": "eco"
+   },
+   "cover": [],
+   "power": 44,
+   "rel": {
+    "mentor": "hr_0",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "age": 30,
+   "seat": [
+    "hr_desk",
+    0
    ]
   },
   {
@@ -13894,6 +14130,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "admin_desk",
     0
@@ -13999,6 +14236,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "ops_desk",
     1
@@ -14102,6 +14340,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "ops_desk",
     0
@@ -14199,6 +14438,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 33,
    "seat": [
     "lobby_cafe",
     0
@@ -14307,6 +14547,7 @@
     "rival": "cio",
     "collab": []
    },
+   "age": 49,
    "seat": [
     "lab_head",
     0
@@ -14442,6 +14683,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 40,
    "seat": [
     "lab_deputy_office",
     0
@@ -14551,6 +14793,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "lab_sec",
     0
@@ -14654,6 +14897,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 36,
    "seat": [
     "lab_sec",
     1
@@ -14766,6 +15010,7 @@
     "rival": "qh",
     "collab": []
    },
+   "age": 39,
    "seat": [
     "labs",
     0
@@ -14878,6 +15123,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 50,
    "seat": [
     "labs",
     1
@@ -14976,6 +15222,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 34,
    "seat": [
     "labs",
     2
@@ -15088,6 +15335,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 45,
    "seat": [
     "labs",
     3
@@ -15199,6 +15447,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 46,
    "seat": [
     "labs",
     4
@@ -15302,6 +15551,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 37,
    "seat": [
     "labs",
     5
@@ -15413,6 +15663,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 40,
    "seat": [
     "labs",
     6
@@ -15525,6 +15776,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 48,
    "seat": [
     "labs",
     7
@@ -15634,6 +15886,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 29,
    "seat": [
     "labs",
     8
@@ -15745,6 +15998,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 45,
    "seat": [
     "labs",
     9
@@ -15857,6 +16111,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 53,
    "seat": [
     "labs",
     10
@@ -15959,6 +16214,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 29,
    "seat": [
     "labs",
     11
@@ -16071,6 +16327,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 53,
    "seat": [
     "labs_b",
     0
@@ -16183,6 +16440,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 47,
    "seat": [
     "labs_b",
     1
@@ -16291,6 +16549,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "labs_b",
     2
@@ -16403,6 +16662,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 44,
    "seat": [
     "labs_b",
     3
@@ -16514,6 +16774,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 40,
    "seat": [
     "labs_b",
     4
@@ -16618,6 +16879,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 38,
    "seat": [
     "labs_b",
     5
@@ -16730,6 +16992,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 49,
    "seat": [
     "labs_b",
     6
@@ -16841,6 +17104,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "labs_b",
     7
@@ -16939,6 +17203,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 38,
    "seat": [
     "labs_b",
     8
@@ -17051,6 +17316,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 49,
    "seat": [
     "labs_b",
     9
@@ -17163,6 +17429,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 50,
    "seat": [
     "labs_b",
     10
@@ -17272,6 +17539,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "labs_b",
     11
@@ -17383,6 +17651,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 49,
    "seat": [
     "labs_b",
     12
@@ -17494,6 +17763,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 53,
    "seat": [
     "labs_b",
     13
@@ -17602,6 +17872,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 40,
    "seat": [
     "labs_b",
     14
@@ -17704,6 +17975,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 33,
    "seat": [
     "situation_room",
     0
@@ -17810,6 +18082,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 37,
    "seat": [
     "situation_room",
     3
@@ -17920,6 +18193,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "situation_room",
     1
@@ -18029,6 +18303,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "situation_room",
     2
@@ -18137,6 +18412,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 34,
    "seat": [
     "situation_room",
     4
@@ -18220,9 +18496,9 @@
     "mouth": "smile",
     "face": "long",
     "h": 0.93,
-    "suit": "#3f3329",
+    "suit": "#1f2a44",
     "pattern": "check",
-    "vest": false,
+    "vest": true,
     "tie": "#7a1f2b",
     "tie_kind": "none",
     "shoes": "#5b3a24",
@@ -18235,7 +18511,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "watch"
+     "scarf"
     ],
     "dress": "suit"
    },
@@ -18254,6 +18530,7 @@
    },
    "branch": "LON",
    "tz_off": -9,
+   "age": 47,
    "seat": [
     "lon_head",
     0
@@ -18337,9 +18614,9 @@
     "mouth": "smile",
     "face": "long",
     "h": 1.01,
-    "suit": "#4d515a",
+    "suit": "#1f2a44",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#1f3a68",
     "tie_kind": "none",
     "shoes": "#5b3a24",
@@ -18351,8 +18628,8 @@
     "hairpin": null,
     "glasses": null,
     "acc": [
-     "square",
-     "watch"
+     "scarf",
+     "square"
     ],
     "dress": "suit",
     "pants": "#2f3440",
@@ -18370,6 +18647,7 @@
    },
    "branch": "LON",
    "tz_off": -9,
+   "age": 52,
    "seat": [
     "lon_desk",
     0
@@ -18447,7 +18725,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.05,
-    "suit": "#e8e2d4",
+    "suit": "#1f2a44",
     "pattern": "plain",
     "vest": false,
     "tie": "#5a2a5e",
@@ -18478,6 +18756,7 @@
    },
    "branch": "LON",
    "tz_off": -9,
+   "age": 30,
    "seat": [
     "lon_desk",
     2
@@ -18558,7 +18837,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.06,
-    "suit": "#b8895a",
+    "suit": "#1f2a44",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -18573,7 +18852,7 @@
     "glasses": "half",
     "acc": [
      "brooch",
-     "square"
+     "scarf"
     ],
     "dress": "shirt",
     "pants": "#4a5260",
@@ -18589,6 +18868,7 @@
    },
    "branch": "LON",
    "tz_off": -9,
+   "age": 29,
    "seat": [
     "lon_desk",
     3
@@ -18665,9 +18945,9 @@
     "mouth": "open",
     "face": "round",
     "h": 0.94,
-    "suit": "#2f3b55",
+    "suit": "#1f2a44",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#1f3a68",
     "tie_kind": "none",
     "shoes": "#f2efe8",
@@ -18680,7 +18960,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "watch"
+     "scarf"
     ],
     "dress": "knit",
     "pants": "#9a8f7c",
@@ -18696,6 +18976,7 @@
    },
    "branch": "LON",
    "tz_off": -9,
+   "age": 36,
    "seat": [
     "lon_desk",
     1
@@ -18779,7 +19060,7 @@
     "mouth": "small",
     "face": "long",
     "h": 0.95,
-    "suit": "#3f3329",
+    "suit": "#d9cbb0",
     "pattern": "plain",
     "vest": false,
     "tie": "#d06a4a",
@@ -18813,6 +19094,7 @@
    },
    "branch": "SIN",
    "tz_off": -1,
+   "age": 42,
    "seat": [
     "sin_head",
     0
@@ -18895,7 +19177,7 @@
     "mouth": "smile",
     "face": "soft",
     "h": 1.06,
-    "suit": "#e8d5a0",
+    "suit": "#d9cbb0",
     "pattern": "plain",
     "vest": false,
     "tie": "#5a2a5e",
@@ -18928,6 +19210,7 @@
    },
    "branch": "SIN",
    "tz_off": -1,
+   "age": 46,
    "seat": [
     "sin_desk",
     0
@@ -19000,7 +19283,7 @@
     "mouth": "small",
     "face": "long",
     "h": 0.96,
-    "suit": "#2f3b55",
+    "suit": "#d9cbb0",
     "pattern": "plain",
     "vest": false,
     "tie": "#d06a4a",
@@ -19031,6 +19314,7 @@
    },
    "branch": "SIN",
    "tz_off": -1,
+   "age": 32,
    "seat": [
     "sin_desk",
     1
@@ -19101,7 +19385,7 @@
     "mouth": "cat",
     "face": "long",
     "h": 0.97,
-    "suit": "#7a2e38",
+    "suit": "#d9cbb0",
     "pattern": "plain",
     "vest": false,
     "tie": "#2f5a3f",
@@ -19132,6 +19416,7 @@
    },
    "branch": "SIN",
    "tz_off": -1,
+   "age": 36,
    "seat": [
     "sin_desk",
     2
@@ -19204,7 +19489,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.03,
-    "suit": "#8a8d93",
+    "suit": "#d9cbb0",
     "pattern": "plain",
     "vest": false,
     "tie": "#2f5a3f",
@@ -19235,6 +19520,7 @@
    },
    "branch": "SIN",
    "tz_off": -1,
+   "age": 32,
    "seat": [
     "sin_desk",
     3
@@ -19318,7 +19604,7 @@
     "mouth": "cat",
     "face": "long",
     "h": 0.98,
-    "suit": "#2f5a4f",
+    "suit": "#2d3038",
     "pattern": "check",
     "vest": false,
     "tie": "#8b8f99",
@@ -19333,7 +19619,7 @@
     "glasses": "square",
     "acc": [
      "earrings",
-     "square"
+     "scarf"
     ],
     "dress": "suit"
    },
@@ -19352,6 +19638,7 @@
    },
    "branch": "PAR",
    "tz_off": -8,
+   "age": 48,
    "seat": [
     "par_head",
     0
@@ -19435,7 +19722,7 @@
     "mouth": "open",
     "face": "round",
     "h": 1.06,
-    "suit": "#d9cbb0",
+    "suit": "#2d3038",
     "pattern": "plain",
     "vest": false,
     "tie": "#2f5a3f",
@@ -19450,7 +19737,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "watch"
+     "scarf"
     ],
     "dress": "knit",
     "pants": "#7b6a52",
@@ -19468,6 +19755,7 @@
    },
    "branch": "PAR",
    "tz_off": -8,
+   "age": 45,
    "seat": [
     "par_desk",
     0
@@ -19544,7 +19832,7 @@
     "mouth": "open",
     "face": "long",
     "h": 0.98,
-    "suit": "#6b2e35",
+    "suit": "#2d3038",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -19559,7 +19847,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "earrings"
+     "scarf"
     ],
     "dress": "suit",
     "pants": "#2f3440",
@@ -19575,6 +19863,7 @@
    },
    "branch": "PAR",
    "tz_off": -8,
+   "age": 37,
    "seat": [
     "par_desk",
     2
@@ -19656,7 +19945,7 @@
     "mouth": "cat",
     "face": "round",
     "h": 1.05,
-    "suit": "#7a2e38",
+    "suit": "#2d3038",
     "pattern": "plain",
     "vest": false,
     "tie": "#1f3a68",
@@ -19671,7 +19960,7 @@
     "glasses": "half",
     "acc": [
      "pearls",
-     "watch"
+     "scarf"
     ],
     "dress": "knit",
     "pants": "#2f3440",
@@ -19687,6 +19976,7 @@
    },
    "branch": "PAR",
    "tz_off": -8,
+   "age": 36,
    "seat": [
     "par_desk",
     1
@@ -19764,7 +20054,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.05,
-    "suit": "#2f3b55",
+    "suit": "#2d3038",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -19795,6 +20085,7 @@
    },
    "branch": "PAR",
    "tz_off": -8,
+   "age": 35,
    "seat": [
     "par_desk",
     3
@@ -19878,7 +20169,7 @@
     "mouth": "small",
     "face": "soft",
     "h": 0.94,
-    "suit": "#3a2f3f",
+    "suit": "#17181c",
     "pattern": "pinstripe",
     "vest": false,
     "tie": "#d06a4a",
@@ -19912,6 +20203,7 @@
    },
    "branch": "NYC",
    "tz_off": -14,
+   "age": 43,
    "seat": [
     "nyc_head",
     0
@@ -19993,7 +20285,7 @@
     "mouth": "small",
     "face": "round",
     "h": 0.99,
-    "suit": "#e8e2d4",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -20026,6 +20318,7 @@
    },
    "branch": "NYC",
    "tz_off": -14,
+   "age": 45,
    "seat": [
     "nyc_desk",
     0
@@ -20098,7 +20391,7 @@
     "mouth": "smile",
     "face": "long",
     "h": 1.01,
-    "suit": "#7a2e38",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#3a7a8a",
@@ -20129,6 +20422,7 @@
    },
    "branch": "NYC",
    "tz_off": -14,
+   "age": 28,
    "seat": [
     "nyc_desk",
     3
@@ -20201,7 +20495,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 0.94,
-    "suit": "#7a2e38",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#3a7a8a",
@@ -20232,6 +20526,7 @@
    },
    "branch": "NYC",
    "tz_off": -14,
+   "age": 36,
    "seat": [
     "nyc_desk",
     1
@@ -20307,7 +20602,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.01,
-    "suit": "#b8895a",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -20338,6 +20633,7 @@
    },
    "branch": "NYC",
    "tz_off": -14,
+   "age": 34,
    "seat": [
     "nyc_desk",
     2
@@ -20421,7 +20717,7 @@
     "mouth": "open",
     "face": "round",
     "h": 0.97,
-    "suit": "#c99a94",
+    "suit": "#4d515a",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -20455,6 +20751,7 @@
    },
    "branch": "FRA",
    "tz_off": -8,
+   "age": 41,
    "seat": [
     "fra_head",
     0
@@ -20538,7 +20835,7 @@
     "mouth": "small",
     "face": "round",
     "h": 0.95,
-    "suit": "#8a8d93",
+    "suit": "#4d515a",
     "pattern": "plain",
     "vest": false,
     "tie": "#c9a24b",
@@ -20571,6 +20868,7 @@
    },
    "branch": "FRA",
    "tz_off": -8,
+   "age": 50,
    "seat": [
     "fra_desk",
     0
@@ -20642,9 +20940,9 @@
     "mouth": "smile",
     "face": "long",
     "h": 0.99,
-    "suit": "#2f4038",
+    "suit": "#4d515a",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#2f5a3f",
     "tie_kind": "none",
     "shoes": "#f2efe8",
@@ -20673,6 +20971,7 @@
    },
    "branch": "FRA",
    "tz_off": -8,
+   "age": 32,
    "seat": [
     "fra_desk",
     2
@@ -20750,9 +21049,9 @@
     "mouth": "open",
     "face": "round",
     "h": 1.0,
-    "suit": "#2f4038",
+    "suit": "#4d515a",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#3a7a8a",
     "tie_kind": "none",
     "shoes": "#f2efe8",
@@ -20781,6 +21080,7 @@
    },
    "branch": "FRA",
    "tz_off": -8,
+   "age": 31,
    "seat": [
     "fra_desk",
     3
@@ -20857,7 +21157,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.06,
-    "suit": "#17181c",
+    "suit": "#4d515a",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -20888,6 +21188,7 @@
    },
    "branch": "FRA",
    "tz_off": -8,
+   "age": 36,
    "seat": [
     "fra_desk",
     1
@@ -20971,7 +21272,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.04,
-    "suit": "#17181c",
+    "suit": "#e8e2d4",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -21005,6 +21306,7 @@
    },
    "branch": "HCM",
    "tz_off": -2,
+   "age": 50,
    "seat": [
     "hcm_head",
     0
@@ -21088,7 +21390,7 @@
     "mouth": "open",
     "face": "soft",
     "h": 1.03,
-    "suit": "#8a8d93",
+    "suit": "#e8e2d4",
     "pattern": "plain",
     "vest": false,
     "tie": "#2f5a3f",
@@ -21121,6 +21423,7 @@
    },
    "branch": "HCM",
    "tz_off": -2,
+   "age": 50,
    "seat": [
     "hcm_desk",
     0
@@ -21223,6 +21526,7 @@
    },
    "branch": "HCM",
    "tz_off": -2,
+   "age": 33,
    "seat": [
     "hcm_desk",
     3
@@ -21295,7 +21599,7 @@
     "mouth": "cat",
     "face": "soft",
     "h": 1.03,
-    "suit": "#2f3b55",
+    "suit": "#e8e2d4",
     "pattern": "plain",
     "vest": false,
     "tie": "#5a2a5e",
@@ -21326,6 +21630,7 @@
    },
    "branch": "HCM",
    "tz_off": -2,
+   "age": 39,
    "seat": [
     "hcm_desk",
     2
@@ -21437,6 +21742,7 @@
    },
    "branch": "HCM",
    "tz_off": -2,
+   "age": 30,
    "seat": [
     "hcm_desk",
     1
@@ -21520,7 +21826,7 @@
     "mouth": "cat",
     "face": "long",
     "h": 1.01,
-    "suit": "#2f4038",
+    "suit": "#22303f",
     "pattern": "check",
     "vest": false,
     "tie": "#7a1f2b",
@@ -21554,6 +21860,7 @@
    },
    "branch": "SHA",
    "tz_off": -1,
+   "age": 40,
    "seat": [
     "sha_head",
     0
@@ -21636,7 +21943,7 @@
     "mouth": "open",
     "face": "soft",
     "h": 1.02,
-    "suit": "#b8895a",
+    "suit": "#22303f",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -21669,6 +21976,7 @@
    },
    "branch": "SHA",
    "tz_off": -1,
+   "age": 44,
    "seat": [
     "sha_desk",
     0
@@ -21747,7 +22055,7 @@
     "mouth": "smile",
     "face": "soft",
     "h": 0.93,
-    "suit": "#7a2e38",
+    "suit": "#22303f",
     "pattern": "plain",
     "vest": false,
     "tie": "#d06a4a",
@@ -21778,6 +22086,7 @@
    },
    "branch": "SHA",
    "tz_off": -1,
+   "age": 39,
    "seat": [
     "sha_desk",
     1
@@ -21855,7 +22164,7 @@
     "mouth": "open",
     "face": "soft",
     "h": 0.97,
-    "suit": "#d9cbb0",
+    "suit": "#22303f",
     "pattern": "plain",
     "vest": false,
     "tie": "#d06a4a",
@@ -21886,6 +22195,7 @@
    },
    "branch": "SHA",
    "tz_off": -1,
+   "age": 34,
    "seat": [
     "sha_desk",
     2
@@ -21966,7 +22276,7 @@
     "mouth": "small",
     "face": "round",
     "h": 1.01,
-    "suit": "#d9cbb0",
+    "suit": "#22303f",
     "pattern": "plain",
     "vest": false,
     "tie": "#5a2a5e",
@@ -21997,6 +22307,7 @@
    },
    "branch": "SHA",
    "tz_off": -1,
+   "age": 36,
    "seat": [
     "sha_desk",
     3
@@ -22080,7 +22391,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 0.98,
-    "suit": "#d9c7e0",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -22114,6 +22425,7 @@
    },
    "branch": "TYO",
    "tz_off": 0,
+   "age": 50,
    "seat": [
     "tyo_head",
     0
@@ -22197,7 +22509,7 @@
     "mouth": "smile",
     "face": "long",
     "h": 0.98,
-    "suit": "#e8d5a0",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#2f5a3f",
@@ -22230,6 +22542,7 @@
    },
    "branch": "TYO",
    "tz_off": 0,
+   "age": 51,
    "seat": [
     "tyo_desk",
     0
@@ -22307,7 +22620,7 @@
     "mouth": "open",
     "face": "soft",
     "h": 0.97,
-    "suit": "#7a2e38",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#1f3a68",
@@ -22338,6 +22651,7 @@
    },
    "branch": "TYO",
    "tz_off": 0,
+   "age": 38,
    "seat": [
     "tyo_desk",
     2
@@ -22420,7 +22734,7 @@
     "mouth": "smile",
     "face": "soft",
     "h": 0.97,
-    "suit": "#5a4a6a",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -22451,6 +22765,7 @@
    },
    "branch": "TYO",
    "tz_off": 0,
+   "age": 33,
    "seat": [
     "tyo_desk",
     3
@@ -22529,7 +22844,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 0.96,
-    "suit": "#e8e2d4",
+    "suit": "#17181c",
     "pattern": "plain",
     "vest": false,
     "tie": "#c9a24b",
@@ -22560,6 +22875,7 @@
    },
    "branch": "TYO",
    "tz_off": 0,
+   "age": 30,
    "seat": [
     "tyo_desk",
     1
@@ -22643,7 +22959,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 0.95,
-    "suit": "#2f5a4f",
+    "suit": "#2a2f55",
     "pattern": "pinstripe",
     "vest": false,
     "tie": "#2f5a3f",
@@ -22677,6 +22993,7 @@
    },
    "branch": "HKG",
    "tz_off": -1,
+   "age": 51,
    "seat": [
     "hkg_head",
     0
@@ -22760,7 +23077,7 @@
     "mouth": "small",
     "face": "round",
     "h": 1.04,
-    "suit": "#8a8d93",
+    "suit": "#2a2f55",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -22793,6 +23110,7 @@
    },
    "branch": "HKG",
    "tz_off": -1,
+   "age": 47,
    "seat": [
     "hkg_desk",
     0
@@ -22870,7 +23188,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.04,
-    "suit": "#5a4a6a",
+    "suit": "#2a2f55",
     "pattern": "plain",
     "vest": false,
     "tie": "#3a7a8a",
@@ -22901,6 +23219,7 @@
    },
    "branch": "HKG",
    "tz_off": -1,
+   "age": 38,
    "seat": [
     "hkg_desk",
     1
@@ -22981,7 +23300,7 @@
     "mouth": "cat",
     "face": "long",
     "h": 0.96,
-    "suit": "#4d515a",
+    "suit": "#2a2f55",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -23012,6 +23331,7 @@
    },
    "branch": "HKG",
    "tz_off": -1,
+   "age": 32,
    "seat": [
     "hkg_desk",
     3
@@ -23093,7 +23413,7 @@
     "mouth": "cat",
     "face": "round",
     "h": 0.99,
-    "suit": "#d9cbb0",
+    "suit": "#2a2f55",
     "pattern": "plain",
     "vest": false,
     "tie": "#1f3a68",
@@ -23124,6 +23444,7 @@
    },
    "branch": "HKG",
    "tz_off": -1,
+   "age": 35,
    "seat": [
     "hkg_desk",
     2
@@ -23207,7 +23528,7 @@
     "mouth": "small",
     "face": "long",
     "h": 0.97,
-    "suit": "#d9c7e0",
+    "suit": "#e3cfa0",
     "pattern": "pinstripe",
     "vest": false,
     "tie": "#d06a4a",
@@ -23241,6 +23562,7 @@
    },
    "branch": "MUM",
    "tz_off": -3.5,
+   "age": 52,
    "seat": [
     "mum_head",
     0
@@ -23323,7 +23645,7 @@
     "mouth": "cat",
     "face": "long",
     "h": 0.93,
-    "suit": "#8a8d93",
+    "suit": "#e3cfa0",
     "pattern": "plain",
     "vest": false,
     "tie": "#c9a24b",
@@ -23356,6 +23678,7 @@
    },
    "branch": "MUM",
    "tz_off": -3.5,
+   "age": 52,
    "seat": [
     "mum_desk",
     0
@@ -23438,7 +23761,7 @@
     "mouth": "smile",
     "face": "long",
     "h": 1.03,
-    "suit": "#3f5a46",
+    "suit": "#e3cfa0",
     "pattern": "plain",
     "vest": false,
     "tie": "#d06a4a",
@@ -23469,6 +23792,7 @@
    },
    "branch": "MUM",
    "tz_off": -3.5,
+   "age": 33,
    "seat": [
     "mum_desk",
     1
@@ -23550,7 +23874,7 @@
     "mouth": "small",
     "face": "soft",
     "h": 0.94,
-    "suit": "#7a2e38",
+    "suit": "#e3cfa0",
     "pattern": "plain",
     "vest": false,
     "tie": "#c9a24b",
@@ -23581,6 +23905,7 @@
    },
    "branch": "MUM",
    "tz_off": -3.5,
+   "age": 31,
    "seat": [
     "mum_desk",
     2
@@ -23651,7 +23976,7 @@
     "mouth": "small",
     "face": "round",
     "h": 1.06,
-    "suit": "#3f5a46",
+    "suit": "#e3cfa0",
     "pattern": "plain",
     "vest": false,
     "tie": "#c9a24b",
@@ -23682,6 +24007,7 @@
    },
    "branch": "MUM",
    "tz_off": -3.5,
+   "age": 32,
    "seat": [
     "mum_desk",
     3
@@ -23765,7 +24091,7 @@
     "mouth": "smile",
     "face": "soft",
     "h": 0.99,
-    "suit": "#e8d5a0",
+    "suit": "#ece4d4",
     "pattern": "pinstripe",
     "vest": false,
     "tie": "#5a2a5e",
@@ -23799,6 +24125,7 @@
    },
    "branch": "DXB",
    "tz_off": -5,
+   "age": 41,
    "seat": [
     "dxb_head",
     0
@@ -23881,7 +24208,7 @@
     "mouth": "cat",
     "face": "soft",
     "h": 0.96,
-    "suit": "#7a2e38",
+    "suit": "#ece4d4",
     "pattern": "plain",
     "vest": false,
     "tie": "#8b8f99",
@@ -23914,6 +24241,7 @@
    },
    "branch": "DXB",
    "tz_off": -5,
+   "age": 54,
    "seat": [
     "dxb_desk",
     0
@@ -23994,7 +24322,7 @@
     "mouth": "small",
     "face": "soft",
     "h": 0.99,
-    "suit": "#d9cbb0",
+    "suit": "#ece4d4",
     "pattern": "plain",
     "vest": false,
     "tie": "#d06a4a",
@@ -24025,6 +24353,7 @@
    },
    "branch": "DXB",
    "tz_off": -5,
+   "age": 34,
    "seat": [
     "dxb_desk",
     2
@@ -24099,7 +24428,7 @@
     "mouth": "small",
     "face": "long",
     "h": 0.95,
-    "suit": "#2f3b55",
+    "suit": "#ece4d4",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -24130,6 +24459,7 @@
    },
    "branch": "DXB",
    "tz_off": -5,
+   "age": 37,
    "seat": [
     "dxb_desk",
     3
@@ -24205,7 +24535,7 @@
     "mouth": "cat",
     "face": "round",
     "h": 1.05,
-    "suit": "#7a2e38",
+    "suit": "#ece4d4",
     "pattern": "plain",
     "vest": false,
     "tie": "#7a1f2b",
@@ -24236,6 +24566,7 @@
    },
    "branch": "DXB",
    "tz_off": -5,
+   "age": 36,
    "seat": [
     "dxb_desk",
     1
@@ -24318,7 +24649,7 @@
     "mouth": "smile",
     "face": "round",
     "h": 1.0,
-    "suit": "#c99a94",
+    "suit": "#2d3038",
     "pattern": "check",
     "vest": false,
     "tie": "#2f5a3f",
@@ -24333,7 +24664,7 @@
     "glasses": "round",
     "acc": [
      "earrings",
-     "square"
+     "scarf"
     ],
     "dress": "suit"
    },
@@ -24352,6 +24683,7 @@
    },
    "branch": "MOW",
    "tz_off": -6,
+   "age": 52,
    "seat": [
     "mow_head",
     0
@@ -24435,9 +24767,9 @@
     "mouth": "open",
     "face": "round",
     "h": 1.0,
-    "suit": "#2f3b55",
+    "suit": "#2d3038",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#7a1f2b",
     "tie_kind": "none",
     "shoes": "#3a2418",
@@ -24450,7 +24782,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "watch"
+     "scarf"
     ],
     "dress": "cardigan",
     "pants": "#c2ab84",
@@ -24468,6 +24800,7 @@
    },
    "branch": "MOW",
    "tz_off": -6,
+   "age": 40,
    "seat": [
     "mow_desk",
     0
@@ -24540,9 +24873,9 @@
     "mouth": "cat",
     "face": "soft",
     "h": 0.98,
-    "suit": "#d9cbb0",
+    "suit": "#2d3038",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#8b8f99",
     "tie_kind": "none",
     "shoes": "#f2efe8",
@@ -24555,7 +24888,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "watch"
+     "scarf"
     ],
     "dress": "shirt",
     "pants": "#c2ab84",
@@ -24571,6 +24904,7 @@
    },
    "branch": "MOW",
    "tz_off": -6,
+   "age": 32,
    "seat": [
     "mow_desk",
     2
@@ -24645,9 +24979,9 @@
     "mouth": "smile",
     "face": "round",
     "h": 0.97,
-    "suit": "#8a8d93",
+    "suit": "#2d3038",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#1f3a68",
     "tie_kind": "none",
     "shoes": "#17181c",
@@ -24660,7 +24994,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "square"
+     "scarf"
     ],
     "dress": "cardigan",
     "pants": "#c2ab84",
@@ -24676,6 +25010,7 @@
    },
    "branch": "MOW",
    "tz_off": -6,
+   "age": 32,
    "seat": [
     "mow_desk",
     3
@@ -24751,9 +25086,9 @@
     "mouth": "smile",
     "face": "round",
     "h": 0.99,
-    "suit": "#b8895a",
+    "suit": "#2d3038",
     "pattern": "plain",
-    "vest": false,
+    "vest": true,
     "tie": "#7a1f2b",
     "tie_kind": "none",
     "shoes": "#5b3a24",
@@ -24766,7 +25101,7 @@
     "glasses": null,
     "acc": [
      "cuff",
-     "watch"
+     "scarf"
     ],
     "dress": "knit",
     "pants": "#7b6a52",
@@ -24782,6 +25117,7 @@
    },
    "branch": "MOW",
    "tz_off": -6,
+   "age": 30,
    "seat": [
     "mow_desk",
     1
@@ -24899,6 +25235,7 @@
    },
    "branch": "SFO",
    "tz_off": -17,
+   "age": 49,
    "seat": [
     "sfo_head",
     0
@@ -25015,6 +25352,7 @@
    },
    "branch": "SFO",
    "tz_off": -17,
+   "age": 41,
    "seat": [
     "sfo_desk",
     0
@@ -25121,6 +25459,7 @@
    },
    "branch": "SFO",
    "tz_off": -17,
+   "age": 33,
    "seat": [
     "sfo_desk",
     1
@@ -25234,6 +25573,7 @@
    },
    "branch": "SFO",
    "tz_off": -17,
+   "age": 30,
    "seat": [
     "sfo_desk",
     2
@@ -25342,6 +25682,7 @@
    },
    "branch": "SFO",
    "tz_off": -17,
+   "age": 37,
    "seat": [
     "sfo_desk",
     3
@@ -25454,6 +25795,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 52,
    "seat": [
     "records_desk",
     0
@@ -25556,6 +25898,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 34,
    "seat": [
     "records_desk",
     1
@@ -25664,6 +26007,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "records_desk",
     3
@@ -25769,6 +26113,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 37,
    "seat": [
     "records_desk",
     2
@@ -25883,6 +26228,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 40,
    "seat": [
     "brief_desk",
     0
@@ -25986,6 +26332,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 32,
    "seat": [
     "brief_desk",
     1
@@ -26096,6 +26443,7 @@
      "hr_2"
     ]
    },
+   "age": 29,
    "seat": [
     "brief_desk",
     2
@@ -26200,6 +26548,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "brief_desk",
     3
@@ -26314,6 +26663,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 41,
    "seat": [
     "audit_office",
     0
@@ -26411,6 +26761,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "audit_sec",
     1
@@ -26517,6 +26868,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "audit_sec",
     0
@@ -26627,6 +26979,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "compliance",
     0
@@ -26734,6 +27087,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 35,
    "seat": [
     "compliance",
     4
@@ -26844,6 +27198,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 30,
    "seat": [
     "compliance",
     1
@@ -26949,6 +27304,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 39,
    "seat": [
     "compliance",
     2
@@ -27058,6 +27414,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 37,
    "seat": [
     "compliance",
     3
@@ -27161,6 +27518,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "bigtech_desk",
     13
@@ -27270,6 +27628,7 @@
    "nights": [
     2
    ],
+   "age": 28,
    "seat": [
     "bigtech_desk",
     14
@@ -27373,6 +27732,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "bigtech_desk",
     23
@@ -27482,6 +27842,7 @@
    "nights": [
     3
    ],
+   "age": 28,
    "seat": [
     "bigtech_desk",
     24
@@ -27588,6 +27949,7 @@
    "nights": [
     4
    ],
+   "age": 25,
    "seat": [
     "bigtech_desk",
     3
@@ -27697,6 +28059,7 @@
    "nights": [
     0
    ],
+   "age": 26,
    "seat": [
     "bigtech_desk",
     4
@@ -27800,6 +28163,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "bigtech_desk",
     8
@@ -27909,6 +28273,7 @@
    "nights": [
     1
    ],
+   "age": 28,
    "seat": [
     "bigtech_desk",
     9
@@ -28015,6 +28380,7 @@
    "nights": [
     2
    ],
+   "age": 25,
    "seat": [
     "bigtech_desk",
     18
@@ -28121,6 +28487,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "bigtech_desk",
     19
@@ -28227,6 +28594,7 @@
    "nights": [
     3
    ],
+   "age": 26,
    "seat": [
     "semi_desk",
     18
@@ -28334,6 +28702,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "semi_desk",
     19
@@ -28440,6 +28809,7 @@
    "nights": [
     0
    ],
+   "age": 28,
    "seat": [
     "semi_desk",
     23
@@ -28550,6 +28920,7 @@
    "nights": [
     4
    ],
+   "age": 27,
    "seat": [
     "semi_desk",
     24
@@ -28656,6 +29027,7 @@
    "nights": [
     1
    ],
+   "age": 27,
    "seat": [
     "semi_desk",
     8
@@ -28763,6 +29135,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 27,
    "seat": [
     "semi_desk",
     9
@@ -28866,6 +29239,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 27,
    "seat": [
     "semi_desk",
     13
@@ -28976,6 +29350,7 @@
    "nights": [
     2
    ],
+   "age": 25,
    "seat": [
     "semi_desk",
     14
@@ -29079,6 +29454,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "semi_desk",
     3
@@ -29189,6 +29565,7 @@
    "nights": [
     3
    ],
+   "age": 27,
    "seat": [
     "semi_desk",
     4
@@ -29295,6 +29672,7 @@
    "nights": [
     4
    ],
+   "age": 24,
    "seat": [
     "semi_desk",
     28
@@ -29405,6 +29783,7 @@
    "nights": [
     0
    ],
+   "age": 28,
    "seat": [
     "semi_desk",
     29
@@ -29508,6 +29887,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 27,
    "seat": [
     "growth_desk",
     18
@@ -29618,6 +29998,7 @@
    "nights": [
     1
    ],
+   "age": 29,
    "seat": [
     "growth_desk",
     19
@@ -29724,6 +30105,7 @@
    "nights": [
     2
    ],
+   "age": 28,
    "seat": [
     "growth_desk",
     3
@@ -29831,6 +30213,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "growth_desk",
     4
@@ -29937,6 +30320,7 @@
    "nights": [
     3
    ],
+   "age": 25,
    "seat": [
     "growth_desk",
     13
@@ -30044,6 +30428,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "growth_desk",
     14
@@ -30150,6 +30535,7 @@
    "nights": [
     0
    ],
+   "age": 27,
    "seat": [
     "growth_desk",
     8
@@ -30260,6 +30646,7 @@
    "nights": [
     4
    ],
+   "age": 25,
    "seat": [
     "growth_desk",
     9
@@ -30366,6 +30753,7 @@
    "nights": [
     1
    ],
+   "age": 27,
    "seat": [
     "consumer_desk",
     18
@@ -30473,6 +30861,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 27,
    "seat": [
     "consumer_desk",
     19
@@ -30576,6 +30965,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 29,
    "seat": [
     "consumer_desk",
     23
@@ -30686,6 +31076,7 @@
    "nights": [
     2
    ],
+   "age": 27,
    "seat": [
     "consumer_desk",
     24
@@ -30789,6 +31180,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "consumer_desk",
     8
@@ -30896,6 +31288,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 26,
    "seat": [
     "consumer_desk",
     9
@@ -30999,6 +31392,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 26,
    "seat": [
     "consumer_desk",
     13
@@ -31106,6 +31500,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "consumer_desk",
     14
@@ -31209,6 +31604,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 29,
    "seat": [
     "consumer_desk",
     3
@@ -31316,6 +31712,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "consumer_desk",
     4
@@ -31419,6 +31816,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 29,
    "seat": [
     "health_desk",
     13
@@ -31529,6 +31927,7 @@
    "nights": [
     3
    ],
+   "age": 28,
    "seat": [
     "health_desk",
     14
@@ -31635,6 +32034,7 @@
    "nights": [
     4
    ],
+   "age": 28,
    "seat": [
     "health_desk",
     8
@@ -31745,6 +32145,7 @@
    "nights": [
     0
    ],
+   "age": 24,
    "seat": [
     "health_desk",
     9
@@ -31848,6 +32249,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "health_desk",
     3
@@ -31958,6 +32360,7 @@
    "nights": [
     1
    ],
+   "age": 27,
    "seat": [
     "health_desk",
     4
@@ -32058,6 +32461,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "macro_desk",
     17
@@ -32158,6 +32562,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 26,
    "seat": [
     "macro_desk",
     3
@@ -32258,6 +32663,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "macro_desk",
     7
@@ -32358,6 +32764,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 26,
    "seat": [
     "macro_desk",
     9
@@ -32458,6 +32865,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "macro_desk",
     11
@@ -32558,6 +32966,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "macro_desk",
     13
@@ -32658,6 +33067,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "macro_desk",
     15
@@ -32758,6 +33168,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 26,
    "seat": [
     "macro_desk",
     5
@@ -32858,6 +33269,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "macro_desk",
     23
@@ -32958,6 +33370,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "macro_desk",
     1
@@ -33058,6 +33471,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 27,
    "seat": [
     "macro_desk",
     19
@@ -33158,6 +33572,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "macro_desk",
     21
@@ -33262,6 +33677,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "reg_desk",
     4
@@ -33366,6 +33782,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "reg_desk",
     2
@@ -33468,6 +33885,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 25,
    "seat": [
     "ta_desk",
     2
@@ -33575,6 +33993,7 @@
     0,
     3
    ],
+   "age": 27,
    "seat": [
     "quant_room",
     3
@@ -33682,6 +34101,7 @@
     1,
     4
    ],
+   "age": 26,
    "seat": [
     "quant_room",
     1
@@ -33788,6 +34208,7 @@
    "nights": [
     2
    ],
+   "age": 25,
    "seat": [
     "quant_room",
     5
@@ -33892,6 +34313,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 24,
    "seat": [
     "oil_desk",
     2
@@ -33996,6 +34418,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "oil_desk",
     4
@@ -34103,6 +34526,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 26,
    "seat": [
     "sns_desk",
     6
@@ -34210,6 +34634,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 26,
    "seat": [
     "sns_desk",
     2
@@ -34317,6 +34742,7 @@
     "rival": null,
     "collab": []
    },
+   "age": 28,
    "seat": [
     "sns_desk",
     4

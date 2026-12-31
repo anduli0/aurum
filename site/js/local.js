@@ -73,6 +73,8 @@ export const THEME = {
     runner: '#4a5a6a', motif: 'circuit', props: ['beanbag', 'bike', 'whiteboard'] },
 };
 
+const PANTRY = { LON: 'teaset', PAR: 'espresso', NYC: 'espresso', FRA: 'espresso', SIN: 'teaset', HCM: 'teaset', SHA: 'teaset', TYO: 'teaset', HKG: 'teaset', MUM: 'teaset', DXB: 'dallah', MOW: 'samovar', SFO: 'espresso' };
+
 // 기후와 전통 소품 (x, y는 바닥 기준점)
 const P = {
   fireplace(c, x, y) { c.fillStyle = '#6e5a4a'; c.fillRect(x - 18, y - 26, 36, 26); c.fillStyle = '#efe8da'; c.fillRect(x - 21, y - 29, 42, 4); c.fillStyle = '#1e1612'; c.fillRect(x - 11, y - 18, 22, 18); c.fillStyle = '#ff9a3c'; c.beginPath(); c.moveTo(x - 6, y); c.quadraticCurveTo(x, y - 16, x + 6, y); c.fill(); c.fillStyle = '#ffd36a'; c.beginPath(); c.moveTo(x - 3, y); c.quadraticCurveTo(x, y - 9, x + 3, y); c.fill(); },
@@ -129,5 +131,32 @@ export function localize(c, fl) {
     if (r.type === 'team') { if (P[pr[0]]) P[pr[0]](c, x + w - 30, y + h - 14); if (P[pr[1]]) P[pr[1]](c, x + w / 2, y + h - 10); }
     if (r.type === 'lounge') { if (P[pr[2]]) P[pr[2]](c, x + w - 34, y + h - 14); if (P[pr[0]]) P[pr[0]](c, x + 40, y + h - 14); }
     if (r.type === 'office' && P[pr[1]]) P[pr[1]](c, x + w - 30, y + h - 14);
+    if (r.type === 'pantry' && P[PANTRY[fl.id]]) P[PANTRY[fl.id]](c, x + w - 70, y + 34); // 탕비실: 그 나라에서 마시는 것
   }
+}
+
+// 지사 건물 외관 (나라 지도 위). 원점은 건물 바닥 가운데
+const TOWER = {
+  LON: ['stone', '#b9a58a', 70, 'clock'], PAR: ['haussmann', '#e9dcc0', 56, 'mansard'], NYC: ['glass', '#5a7090', 120, 'spire'], FRA: ['glass', '#7a9ab0', 104, 'flat'],
+  SIN: ['glass', '#9ac0c8', 96, 'garden'], HCM: ['colonial', '#e8c86a', 52, 'tile'], SHA: ['glass', '#6b7a96', 112, 'pagoda'], TYO: ['glass', '#8aa0b4', 100, 'flat'],
+  HKG: ['glass', '#4a5a7a', 128, 'spire'], MUM: ['colonial', '#d9b58a', 58, 'dome'], DXB: ['glass', '#a8bfd0', 136, 'needle'], MOW: ['stone', '#c9a98a', 108, 'stalin'], SFO: ['campus', '#d8d2c4', 40, 'solar'],
+};
+export function tower(id, night) {
+  const [kind, col, H, roof] = TOWER[id] || ['glass', '#5a7090', 96, 'flat'], W = kind === 'campus' ? 70 : kind === 'haussmann' || kind === 'colonial' ? 48 : 30, lit = night ? '#f2cf86' : '#d6e6f0';
+  let s = `<ellipse cx="0" cy="2" rx="${W + 10}" ry="8" fill="rgba(0,0,0,.35)"/><rect x="${-W / 2}" y="${-H}" width="${W}" height="${H}" fill="${col}" stroke="#2a2a2e" stroke-width="1"/>`;
+  const rows = Math.floor((H - 10) / 11), cols = Math.max(2, Math.floor((W - 6) / 9));
+  for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) s += `<rect x="${-W / 2 + 4 + j * ((W - 8) / cols)}" y="${-H + 6 + i * 11}" width="${(W - 8) / cols - 2.5}" height="${kind === 'glass' ? 8 : 6}" fill="${kind === 'glass' ? (night ? '#f2cf86' : 'rgba(220,235,245,.75)') : lit}" opacity="${kind === 'glass' ? .9 : 1}"/>`;
+  const top = -H;
+  s += { clock: `<rect x="-6" y="${top - 26}" width="12" height="26" fill="${col}" stroke="#2a2a2e"/><circle cx="0" cy="${top - 18}" r="4" fill="#f4e9c8" stroke="#2a2a2e"/><path d="M-7 ${top - 26} L0 ${top - 36} L7 ${top - 26}z" fill="#5a4a36"/>`,
+    mansard: `<path d="M${-W / 2 - 3} ${top} L${-W / 2 + 6} ${top - 14} L${W / 2 - 6} ${top - 14} L${W / 2 + 3} ${top}z" fill="#5a6b80"/>${[-12, 0, 12].map(x => `<rect x="${x - 3}" y="${top - 11}" width="6" height="7" fill="${lit}"/>`).join('')}`,
+    spire: `<path d="M-6 ${top} L0 ${top - 34} L6 ${top}z" fill="#c9ccd2"/>`, flat: `<rect x="${-W / 2 + 4}" y="${top - 5}" width="${W - 8}" height="5" fill="#3a4250"/>`,
+    garden: `<rect x="${-W / 2 - 6}" y="${top - 6}" width="${W + 12}" height="6" fill="#6b7a80"/>${[-16, -6, 4, 14].map(x => `<circle cx="${x}" cy="${top - 10}" r="5" fill="#3f8a4e"/>`).join('')}`,
+    tile: `<path d="M${-W / 2 - 4} ${top} L0 ${top - 14} L${W / 2 + 4} ${top}z" fill="#a8432f"/>`,
+    pagoda: `${[0, 1, 2].map(k => `<path d="M${-14 + k * 3} ${top - k * 9} L0 ${top - 8 - k * 9} L${14 - k * 3} ${top - k * 9}z" fill="#9e2a2a"/>`).join('')}`,
+    dome: `<path d="M-14 ${top} Q0 ${top - 26} 14 ${top}z" fill="#c9a24b"/><rect x="-1" y="${top - 30}" width="2" height="8" fill="#c9a24b"/>`,
+    needle: `<path d="M-15 ${top + 20} L0 ${top - 48} L15 ${top + 20}z" fill="#b8c9d6" opacity=".9"/>`,
+    stalin: `<rect x="-9" y="${top - 22}" width="18" height="22" fill="${col}" stroke="#2a2a2e"/><path d="M-4 ${top - 22} L0 ${top - 46} L4 ${top - 22}z" fill="#c9a24b"/><circle cx="0" cy="${top - 48}" r="2.4" fill="#d7322b"/>`,
+    solar: `${[-26, -10, 6, 22].map(x => `<rect x="${x - 6}" y="${top - 5}" width="12" height="4" fill="#2f4a6a" transform="skewX(-20)"/>`).join('')}<path d="M${-W / 2 - 14} 0 v-18 h14" stroke="#c0432f" stroke-width="2" fill="none"/>`,
+  }[roof] || '';
+  return s + `<text y="${top - (roof === 'needle' ? 56 : roof === 'stalin' ? 56 : roof === 'spire' || roof === 'clock' ? 42 : 22)}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="11" letter-spacing="3" fill="#e2c27a">AURUM</text>`;
 }

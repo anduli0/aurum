@@ -17,17 +17,16 @@ FLOORS = [
         ("bot", "sky_lounge", "스카이 라운지", "lounge", 420),
         ("bot", "rest_12", "직원 휴게실", "lounge", 150)]),
     ("PH", "회장실", "회장 집무실, 비서실, 접견실", [
+        ("top", "chair_sec", "비서실", "team", 220),  # 회장 집무실 앞 대기실 겸 비서실
         ("top", "chair_office", "회장 집무실", "office", 470),
         ("top", "reception_room", "접견실", "meeting", 330),
-        ("bot", "chair_sec", "비서실", "team", 380),
         ("bot", "ph_lounge", "라운지", "pantry", 300)]),
-    ("11F", "임원층", "부회장실, C-Level 3실", [
+    ("11F", "임원층", "부회장실, C-Level 2실", [
+        ("top", "vc_sec", "부회장 비서실", "team", 200),  # 부회장실 바로 앞 작은 방: 비서실을 거쳐 들어간다
         ("top", "vc_office", "부회장실", "office", 320),
         ("top", "cio_office", "CIO실", "office", 240),
         ("top", "ce_office", "수석 이코노미스트실", "office", 240),
-        ("top", "cpo_office", "CPO실", "office", 240),
         ("bot", "qh_office", "퀀트 총괄실", "office", 260),
-        ("bot", "vc_sec", "부회장 비서실", "team", 280),
         ("bot", "exec_meeting", "임원 회의실", "meeting", 320)]),
     ("10F", "대회의실", "통합 리포트 보고 회의실, 보고 대기 라운지", [
         ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 720),
@@ -79,6 +78,7 @@ FLOORS = [
         ("top", "hr_desk", "HR", "team", 460),
         ("top", "admin_desk", "행정/서무", "team", 260),
         ("top", "brief_desk", "정보공유팀", "team", 300),
+        ("bot", "cpo_office", "CPO실", "office", 240),  # CPO는 HR 층에 있는다 (오너 지시)
         ("bot", "edu_room", "교육실", "meeting", 340),
         ("bot", "f2_pantry", "탕비실", "pantry", 240)]),
     ("1F", "로비 · 클라이언트", "안내 데스크, 클라이언트팀 창구, 리포트 라이브러리, 고객 라운지", [
@@ -87,12 +87,13 @@ FLOORS = [
         ("top", "lobby_cafe", "AURUM 카페", "cafe", 300),
         ("bot", "library", "리포트 라이브러리", "library", 400),
         ("bot", "client_lounge", "고객 라운지", "lounge", 360)]),
-    ("B1", "데이터센터", "수집 서버실, 운영 상황판", [
-        ("top", "server_room", "수집 서버실", "server", 520),
+    ("B1", "데이터센터 · 기록보관소", "수집 서버실, 운영 상황판, 기록연구팀, 기록보관소", [
+        ("top", "server_room", "수집 서버실", "server", 440),
         ("top", "ops_desk", "운영 상황판", "team", 400),
-        ("top", "records_desk", "기록연구팀", "team", 240),
-        ("bot", "b1_store", "자재실", "pantry", 260),
-        ("bot", "rest_b1", "휴게실·수면실", "lounge", 300)]),
+        ("top", "records_desk", "기록연구팀", "team", 320),
+        ("bot", "archive", "기록보관소", "library", 400),  # 원장·리포트·이벤트 기록을 보관한다 (기록연구팀 관리)
+        ("bot", "b1_store", "자재실", "pantry", 200),
+        ("bot", "rest_b1", "휴게실·수면실", "lounge", 260)]),
     ("A3", "연구소 해외협력", "해외협력실, 지사 화상 회의실 (해외 지사 13곳과 연결)", [
         ("top", "situation_room", "해외협력실", "team", 560),
         ("top", "a3_video", "지사 화상 회의실", "meeting", 400),
@@ -162,7 +163,7 @@ LAST = ["Ainsworth", "Blackwood", "Carrow", "Davenport", "Ellery", "Fairfax", "G
 def build():
     uni = read_json(COMPANY / "universe.json")
     stocks, desks = uni["stocks"], {d["id"]: d for d in uni["desks"]}
-    staff, used = [], set()
+    staff, used = [], {"Silas Ainsworth"}  # CPO가 Jessie로 바뀌기 전 이름. 다른 직원 이름·이력이 연쇄로 바뀌지 않게 비워 둔다
 
     def name(gender, r):
         while True:
@@ -243,7 +244,8 @@ def build():
     add("client_2", "편입·편출 매니저", "매니저", "클라이언트", "client_desk")
     # 2026-12-31 오너 지시: HR·행정 최고 책임자를 CPO(C-Level)로 격상. 조직·인사 이동은 CPO가 자율로 정한다
     for i, k in enumerate(["CPO (최고인사책임자)", "성과평가·보상 담당", "교육 담당", "조직·배치 담당", "조직문화 담당"]):
-        add(f"hr_{i}", k, "C-Level" if i == 0 else "매니저", "HR", "cpo_office" if i == 0 else "hr_desk")
+        add(f"hr_{i}", k, "C-Level" if i == 0 else "매니저", "HR", "cpo_office" if i == 0 else "hr_desk", "Jessie" if i == 0 else None)  # CPO 이름은 오너 지시
+    add("hr_5", "HR 코디네이터 (신입)", "코디네이터", "HR", "hr_desk", "Miru", "f", new_hire=True)  # 오너 지시 채용(2026-12-31). 이력과 외모는 아래에서 정한다
     add("admin_0", "서무 매니저", "매니저", "행정/서무", "admin_desk")
     add("admin_1", "운영 매니저", "매니저", "행정/서무", "ops_desk")
     add("admin_2", "배포 매니저", "매니저", "행정/서무", "ops_desk")
@@ -337,6 +339,22 @@ def build():
     TOP_UNI = {"LON": "옥스퍼드 대학교", "SIN": "싱가포르 국립대학교(NUS)", "PAR": "에콜 폴리테크니크", "NYC": "하버드 대학교", "FRA": "뮌헨 대학교(LMU)",
                "HCM": "베트남 국립대학교 하노이", "SHA": "칭화대학교", "TYO": "도쿄대학교", "HKG": "홍콩대학교(HKU)", "MUM": "인도공과대학교 봄베이(IIT Bombay)",
                "DXB": "칼리파 대학교", "MOW": "모스크바 국립대학교", "SFO": "스탠퍼드 대학교"}
+    # 지사 복장: 그 도시의 업무 관행과 기후를 따른다 (난수를 더 뽑지 않고 정해진 값으로)
+    DRESS = {"LON": ("#1f2a44", True, "scarf"), "PAR": ("#2d3038", False, "scarf"), "NYC": ("#17181c", False, None), "FRA": ("#4d515a", True, None),
+             "SIN": ("#d9cbb0", False, None), "HCM": ("#e8e2d4", False, None), "SHA": ("#22303f", False, None), "TYO": ("#17181c", False, None),
+             "HKG": ("#2a2f55", False, None), "MUM": ("#e3cfa0", False, None), "DXB": ("#ece4d4", False, None), "MOW": ("#2d3038", True, "scarf"), "SFO": (None, False, None)}
+    for i, b in enumerate(BRANCHES):
+        col, vest, acc = DRESS[b[0]]
+        for x in ("", "_d", "_l1", "_l2", "_ops"):
+            L = by[f"office_{i}{x}"]["look"]
+            if col is None:  # 샌프란시스코: 테크 업계처럼 캐주얼
+                staffing.casual(L, f"office_{i}{x}", by[f"office_{i}{x}"]["rank"])
+                continue
+            L["suit"], L["vest"] = col, vest and L["g"] == "m"
+            if col in ("#d9cbb0", "#e8e2d4", "#e3cfa0", "#ece4d4"):  # 더운 도시: 밝은 리넨, 넥타이 없이
+                L["tie_kind"] = "none" if L["g"] == "m" else L["tie_kind"]
+            if acc and acc not in L["acc"]:
+                L["acc"] = sorted(L["acc"][:1] + [acc])
     for i, b in enumerate(BRANCHES):  # 지사마다 현지 사정을 잘 아는 그 나라 최고 대학 출신을 한 명 이상 둔다
         by[f"office_{i}_l1"]["edu"][0]["school"] = TOP_UNI[b[0]]
     for i, b in enumerate(BRANCHES):
@@ -347,7 +365,7 @@ def build():
         by[f"office_{i}"]["branch"], by[f"office_{i}"]["tz_off"] = b[0], b[6]
         by[f"office_{i}_d"]["rel"]["collab"].append(f"lab_{[5, 1, 3, 2, 2, 7, 7, 1, 2, 2, 7, 7, 1][i]}")  # 파견자는 본사 연구실과 짝을 이룬다
     link("vc", "hr_0")
-    for x in ("hr_1", "hr_2", "hr_3", "hr_4", "admin_0", "admin_1", "admin_2", "cafe_0"):
+    for x in ("hr_1", "hr_2", "hr_3", "hr_4", "hr_5", "admin_0", "admin_1", "admin_2", "cafe_0"):
         link("hr_0", x)
     link("hr_0", "records_0")
     for i in (1, 2, 3):
@@ -360,6 +378,22 @@ def build():
     for sid, tone in (("chairman", "#f9d9c2"), ("vc", "#fde6d6")):  # 오너 지시: 회장·부회장은 백인
         by[sid]["look"]["skin"] = tone
     unique_faces(staff)
+    # 오너 지시 채용: HR 막내 Miru (외모·이력·성격을 지정값으로. 얼굴 중복 정리 뒤에 둬서 바뀌지 않게)
+    m = by["hr_5"]
+    m["look"].update({"g": "f", "skin": "#fbe3d3", "hair": "#1c1612", "style": "bob", "glasses": None, "eye": "round", "mouth": "small", "face": "soft", "hairpin": None, "h": 0.97, "fore": True, "bag": "eco"})
+    m["edu"] = [{"school": "고려대학교", "degree": "학사", "major": "국제학", "year": 2019},
+                {"school": "런던정치경제대학교(LSE)", "degree": "석사", "major": "인사·조직", "year": 2021}]
+    m["career_list"] = [{"org": "부쉐론 HR팀", "years": "2021~2026"}]
+    m["career"] = "부쉐론 HR 출신"
+    m["personality"], m["work_style"] = ["조용함", "꼼꼼함", "똑부러짐"], "말수는 적지만 맡은 일은 끝까지 정확하게 해낸다"
+    m["strength"], m["weakness"] = "럭셔리 업계 인사 실무를 안다", "칭찬을 들으면 쑥스러워 말이 더 줄어든다"
+    m["quirk"], m["pride"] = '"제가 정리해 두겠습니다"', "작은 일도 끝까지 해내는 게 제 자랑입니다."
+    m["keywords"] = sorted(set(m["keywords"] + ["럭셔리", "부쉐론", "인사·조직", "유망주"]))
+    m["bio"] = ("고려대 국제학부를 졸업하고 LSE에서 인사·조직 석사를 마쳤다. 부쉐론 HR팀에서 일하다 AURUM으로 옮겼다. "
+                "HR 막내지만 회사가 가장 기대하는 유망주로, 조용히 일을 똑부러지게 해내 팀에서 귀여움을 받는다.")
+    m["power"] = max(m["power"], 44)
+    for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
+        x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
     floors = layout(by)
     roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "초기 배정값 (주간 채점 가동 전)",
               "staff": staff}
@@ -375,6 +409,7 @@ def build():
             {"date": staffing.HIRED, "title": "여론 분석팀 신설", "text": "3F에 여론 분석팀 4명을 새로 뽑았다. 주요 인사의 공개 발언을 매일 모아 방향과 의도를 읽는다."},
             {"date": staffing.HIRED, "title": "연구소 확대 개편", "text": "부소장직을 새로 두고, 연구실 9곳에 선임연구원과 연구원을 한 명씩 더 배치했다. 해외협력실을 신설해 연구소 별관을 3개 층으로 늘렸다."},
             {"date": staffing.HIRED, "title": "해외 지사 12곳 개소", "text": "런던, 싱가포르, 파리, 뉴욕, 프랑크푸르트, 호찌민, 상하이, 도쿄, 홍콩, 뭄바이, 두바이, 모스크바 지사에 지사장과 파견 선임연구원, 현지 채용 인력을 배치했다."},
+            {"date": "2026-12-31", "title": "HR 신입 채용: Miru", "text": "HR팀에 막내 코디네이터 Miru를 뽑았다. 고려대 국제학부, LSE 인사·조직 석사, 부쉐론 HR 경력. 회사가 가장 기대하는 유망주다."},
             {"date": "2026-12-31", "title": "샌프란시스코 지사 개소", "text": "AI 산업과 연구 동향을 가장 먼저 파악하려고 미국 서부 샌프란시스코에 지사를 열었다. 지사장, 파견 선임연구원, AI 산업 애널리스트, AI 연구·모델 동향 담당, 운영 매니저 5명을 배치했다."},
             {"date": staffing.HIRED, "title": "HR 조직개편: 거시 데스크 3개 팀", "text": "HR이 업무 묶음을 검토해 거시 데스크를 통화·금리팀(FED·지표통계·외환), 자본시장팀(M&A·밸류에이션·배당·지수·펀드), 리스크·실물팀(거시 Risk·선물·섹터·부동산)으로 나누고 낮은 칸막이로 구획했다. 연구소 경제학 연구실의 의견을 받았다."},
             {"date": staffing.HIRED, "title": "기록연구팀 신설", "text": "B1에 기록연구팀 4명을 뽑았다. 기록을 보존하고, 그날만 필요한 임시 자료와 겹쳐 저장된 자료를 정리하며, 정리 결과를 매일 실제 수치로 보고한다. 예측 원장, 리포트, 이벤트 기록은 지우지 않는다."},

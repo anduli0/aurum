@@ -6095,6 +6095,1196 @@
    "target": "records_desk",
    "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
    "run_t": "2026-12-31T14:13:50+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2026-12-31T14:15:37+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2026-12-31T14:15:37+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2026-12-31T14:15:37+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2026-12-31T14:15:37+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2026-12-31T14:15:37+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2026-12-31T14:15:38+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2026-12-31T14:15:38+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:15:38+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "퀀트 일보를 라이브러리에 꽂았습니다.",
+   "run_t": "2026-12-31T14:15:38+09:00",
+   "ref": "#/report/quant-2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:15:38+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:15:38+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 시작합니다.",
+   "run_t": "2026-12-31T14:15:38+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 끝났습니다.",
+   "run_t": "2026-12-31T14:15:39+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2026-12-31T14:15:39+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2026-12-31T14:15:39+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:15:39+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:15:39+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2026-12-31T14:15:40+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2026-12-31T14:15:40+09:00"
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2026-12-31T14:15:40+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2026-12-31T14:25:14+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2026-12-31T14:25:15+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2026-12-31T14:25:15+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2026-12-31T14:25:15+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2026-12-31T14:25:15+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2026-12-31T14:25:15+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2026-12-31T14:25:15+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:25:15+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "퀀트 일보를 라이브러리에 꽂았습니다.",
+   "run_t": "2026-12-31T14:25:15+09:00",
+   "ref": "#/report/quant-2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:25:15+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:25:16+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 시작합니다.",
+   "run_t": "2026-12-31T14:25:16+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 끝났습니다.",
+   "run_t": "2026-12-31T14:25:16+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2026-12-31T14:25:16+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2026-12-31T14:25:17+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:25:17+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:25:17+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2026-12-31T14:25:17+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2026-12-31T14:25:17+09:00"
+  },
+  {
+   "t": "2026-12-31T14:25+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2026-12-31T14:25:17+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2026-12-31T14:36:42+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2026-12-31T14:36:42+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2026-12-31T14:36:42+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2026-12-31T14:36:43+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2026-12-31T14:36:43+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2026-12-31T14:36:43+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2026-12-31T14:36:43+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:36:43+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "퀀트 일보를 라이브러리에 꽂았습니다.",
+   "run_t": "2026-12-31T14:36:43+09:00",
+   "ref": "#/report/quant-2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:36:43+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:36:43+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 시작합니다.",
+   "run_t": "2026-12-31T14:36:43+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 끝났습니다.",
+   "run_t": "2026-12-31T14:36:44+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2026-12-31T14:36:44+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2026-12-31T14:36:45+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:36:45+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:36:45+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2026-12-31T14:36:45+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2026-12-31T14:36:45+09:00"
+  },
+  {
+   "t": "2026-12-31T14:36+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2026-12-31T14:36:45+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2026-12-31T14:40:06+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2026-12-31T14:40:07+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2026-12-31T14:40:07+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2026-12-31T14:40:07+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2026-12-31T14:40:07+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2026-12-31T14:40:07+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2026-12-31T14:40:07+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:40:07+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "퀀트 일보를 라이브러리에 꽂았습니다.",
+   "run_t": "2026-12-31T14:40:07+09:00",
+   "ref": "#/report/quant-2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:40:07+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:40:08+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 시작합니다.",
+   "run_t": "2026-12-31T14:40:08+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 끝났습니다.",
+   "run_t": "2026-12-31T14:40:08+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2026-12-31T14:40:08+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2026-12-31T14:40:09+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:40:09+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:40:09+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2026-12-31T14:40:09+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2026-12-31T14:40:09+09:00"
+  },
+  {
+   "t": "2026-12-31T14:40+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2026-12-31T14:40:09+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2026-12-31T14:44:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2026-12-31T14:44:26+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2026-12-31T14:44:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2026-12-31T14:44:26+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2026-12-31T14:44:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2026-12-31T14:44:26+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2026-12-31T14:44:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:44:26+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "퀀트 일보를 라이브러리에 꽂았습니다.",
+   "run_t": "2026-12-31T14:44:26+09:00",
+   "ref": "#/report/quant-2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:44:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:44:27+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 시작합니다.",
+   "run_t": "2026-12-31T14:44:27+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 끝났습니다.",
+   "run_t": "2026-12-31T14:44:27+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2026-12-31T14:44:27+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2026-12-31T14:44:28+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:44:28+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:44:28+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2026-12-31T14:44:28+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2026-12-31T14:44:28+09:00"
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2026-12-31T14:44:28+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2026-12-31T14:48:48+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2026-12-31T14:48:49+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2026-12-31T14:48:49+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2026-12-31T14:48:49+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2026-12-31T14:48:49+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2026-12-31T14:48:49+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2026-12-31T14:48:49+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:48:49+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "퀀트 일보를 라이브러리에 꽂았습니다.",
+   "run_t": "2026-12-31T14:48:49+09:00",
+   "ref": "#/report/quant-2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:48:49+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:48:49+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 시작합니다.",
+   "run_t": "2026-12-31T14:48:49+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 끝났습니다.",
+   "run_t": "2026-12-31T14:48:50+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2026-12-31T14:48:50+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2026-12-31T14:48:51+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:48:51+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:48:51+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2026-12-31T14:48:51+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2026-12-31T14:48:51+09:00"
+  },
+  {
+   "t": "2026-12-31T14:48+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2026-12-31T14:48:51+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2026-12-31T14:54:29+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2026-12-31T14:54:29+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2026-12-31T14:54:29+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2026-12-31T14:54:29+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2026-12-31T14:54:29+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2026-12-31T14:54:29+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2026-12-31T14:54:29+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:54:29+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "퀀트 일보를 라이브러리에 꽂았습니다.",
+   "run_t": "2026-12-31T14:54:29+09:00",
+   "ref": "#/report/quant-2026-12-31"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:54:29+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:54:30+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 시작합니다.",
+   "run_t": "2026-12-31T14:54:30+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "score_room",
+   "text": "예측 오차 진단 끝났습니다.",
+   "run_t": "2026-12-31T14:54:30+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2026-12-31T14:54:30+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2026-12-31T14:54:31+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2026-12-31T14:54:31+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2026-12-31T14:54:31+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2026-12-31T14:54:31+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2026-12-31T14:54:31+09:00"
+  },
+  {
+   "t": "2026-12-31T14:54+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2026-12-31T14:54:31+09:00"
   }
  ],
  "demo": [
@@ -15227,6 +16417,356 @@
      "맞는 지적입니다. 보완하겠습니다."
     ]
    ]
+  },
+  {
+   "t": "2026-12-31T14:15+09:00",
+   "type": "reject",
+   "actor": "office_9",
+   "target": "office_9_ops",
+   "text": "보완 지시",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T14:17+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "tsla_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:18+09:00",
+   "type": "report",
+   "actor": "or_sr",
+   "target": "head_consumer",
+   "text": "로레알 오후 점검 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "환율 효과를 걷어내면 남는 게 있어요?"
+    ],
+    [
+     "A",
+     "고정환율 기준 표가 따로 있습니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "질문할 게 없네요. 올립시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:19+09:00",
+   "type": "report",
+   "actor": "msft_sr",
+   "target": "head_bigtech",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "잉여현금흐름 표를 앞으로 옮겼습니다. 이제 투자 부담이 바로 보입니다."
+    ],
+    [
+     "B",
+     "이 버전이 훨씬 강합니다. 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:20+09:00",
+   "type": "meeting",
+   "actor": "office_10",
+   "target": "dxb_meeting",
+   "text": "두바이 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "두바이 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "두바이 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_10_d",
+    "office_10_l1",
+    "office_10_l2",
+    "office_10_ops"
+   ]
+  },
+  {
+   "t": "2026-12-31T14:22+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "msft_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:23+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "or_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:24+09:00",
+   "type": "report",
+   "actor": "jnj_sr",
+   "target": "head_health",
+   "text": "존슨앤존슨 오후 점검 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "특허 끝난 뒤는요? 그 다음 해가 비어 있는데."
+    ],
+    [
+     "A",
+     "만료 연도별 매출 절벽 표를 붙였습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "질문할 게 없네요. 올립시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:26+09:00",
+   "type": "rest",
+   "actor": "audit_sec2",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "눈 좀 붙이자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:27+09:00",
+   "type": "rest",
+   "actor": "lab_intl_4",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 14,
+   "dlg": [
+    [
+     "0",
+     "눈 좀 붙이자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:29+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "jnj_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:32+09:00",
+   "type": "rest",
+   "actor": "head_consumer",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 14,
+   "dlg": [
+    [
+     "0",
+     "눈 좀 붙이자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:35+09:00",
+   "type": "report",
+   "actor": "office_9_ops",
+   "target": "office_9",
+   "text": "보완해서 다시 올립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T14:35+09:00",
+   "type": "rest",
+   "actor": "amzn_fin",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 6,
+   "dlg": [
+    [
+     "0",
+     "10분만 쉬자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:38+09:00",
+   "type": "approve",
+   "actor": "office_9",
+   "target": "office_9_ops",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T14:42+09:00",
+   "type": "rest",
+   "actor": "macro_5",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "눈 좀 붙이자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:44+09:00",
+   "type": "rest",
+   "actor": "lab_intl_4",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 15,
+   "dlg": [
+    [
+     "0",
+     "10분만 쉬자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T14:46+09:00",
+   "type": "work_start",
+   "actor": "records_0",
+   "target": "archive",
+   "text": "이번 주 정리 결과 검토",
+   "demo": true,
+   "sim": true,
+   "dur": 25,
+   "tag": "자료 관리"
   }
  ]
 }

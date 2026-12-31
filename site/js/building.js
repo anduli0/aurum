@@ -1,4 +1,4 @@
-import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr } from './util.js';
+import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, nowLabel } from './util.js';
 import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
@@ -35,7 +35,7 @@ export async function viewBuilding(main) {
 
   main.innerHTML = h`
     <div class="eyebrow">본사 · 서울</div>
-    <h1 class="title">최고의 인재가, 최고의 기준으로</h1>
+    <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1>
     <div class="bld-wrap">
       <div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
         <div class="scene-bar"><span class="num" id="bt"></span><div class="chips" id="bs"><button data-t="" class="on">실시간</button><button data-t="350">출근길</button><button data-t="640">한낮</button><button data-t="1112">퇴근길</button><button data-t="1312">야간조 교대</button></div><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
@@ -86,8 +86,8 @@ export async function viewBuilding(main) {
     main.querySelector('#bw').textContent = l.length ? `지금 ${l.filter(p => p.dir === 'in').length}명 출근, ${l.filter(p => p.dir === 'out').length}명 퇴근 중` : '지금 거리를 오가는 직원은 없습니다';
     requestAnimationFrame(street);
   }
-  draw(); requestAnimationFrame(street);
-  { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = (sg.scrollWidth - sg.clientWidth) * 0.3; } // 휴대폰: 본관이 가운데 오게
+  const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
+  draw(); requestAnimationFrame(street); tick();
 }
 
 function renderTower(el, floors, sum, hour, roster, T, w) {
@@ -210,7 +210,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   for (const x of [TX + 36, TX + TW - 36]) out.push(`<rect x="${x - 10}" y="${GROUND - 18}" width="20" height="12" fill="#3a2f24"/><circle cx="${x}" cy="${GROUND - 24}" r="10" fill="#3e6b4a"/>`);
 
   el.innerHTML = `<svg viewBox="0 0 900 950" role="img" aria-label="AURUM 빌딩 측면도">${out.join('')}
-    </svg><div class="bld-clocks" id="clocks"></div>`;
+    </svg><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div>`;
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
   el.querySelector('#clocks').innerHTML = `<div><b>${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;

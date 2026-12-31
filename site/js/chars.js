@@ -48,20 +48,29 @@ export function drawChar(c, look, opts = {}) {
 // 가방: 남성은 주로 가죽 백팩, 여성은 주로 핸드백. 사규에 따라 상표 로고·모노그램은 그리지 않는다
 const LEATHER = ['#5a3420', '#1c1a1a', '#8a5a2b', '#c9a27a', '#6b1f2a', '#e8dcc8', '#2f3b33'];
 function bagKind(L) {
+  if (L.bag === 'eco') return 'tote'; // 에코백 (천 가방)
   const k = Math.round((L.h || 1) * 1000 + L.suit.charCodeAt(3) + L.hair.charCodeAt(2)) % 10;
   return L.g === 'm' ? (k < 7 ? 'backpack' : 'brief') : (k < 5 ? 'top' : k < 8 ? 'chain' : 'tote');
 }
+// AURUM 하우스 모노그램: 브라운 캔버스에 금색 A 무늬 (회사 자체 패턴. 다른 브랜드 로고는 쓰지 않는다)
+const MONO = '#6b4a2a';
+function monogram(c, x, y, w, h) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.strokeStyle = 'rgba(226,194,122,.85)'; c.lineWidth = .45;
+  for (let j = 0; j < h + 2; j += 2.6) for (let i = (j / 2.6) % 2 ? 1.3 : 0; i < w + 2; i += 2.6) { c.beginPath(); c.moveTo(x + i - .7, y + j + .8); c.lineTo(x + i, y + j - .6); c.lineTo(x + i + .7, y + j + .8); c.stroke(); }
+  c.restore();
+}
 function bag(c, L, side, back) {
-  const kind = bagKind(L), col = LEATHER[Math.round((L.h || 1) * 77 + L.skin.charCodeAt(4)) % LEATHER.length], dk = shade(col, -0.4);
+  const mono = L.bag !== 'eco' && Math.round((L.h || 1) * 500 + L.hair.charCodeAt(3)) % 3 === 0; // 셋 중 하나는 하우스 모노그램 캔버스
+  const kind = bagKind(L), col = L.bag === 'eco' ? '#e6dcc6' : mono ? MONO : LEATHER[Math.round((L.h || 1) * 77 + L.skin.charCodeAt(4)) % LEATHER.length], dk = shade(col, -0.4);
   if (kind === 'backpack') { // 등에 멘 가죽 백팩
     if (!back && !side) { c.strokeStyle = dk; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-5.4, -19); c.lineTo(-5.8, -10); c.moveTo(5.4, -19); c.lineTo(5.8, -10); c.stroke(); return; }
-    const x = side ? -8.5 : -6.5; rr(c, x, -19.5, side ? 6 : 13, 13, 2.6); ink(c, col, -0.45, .8);
+    const x = side ? -8.5 : -6.5; rr(c, x, -19.5, side ? 6 : 13, 13, 2.6); ink(c, col, -0.45, .8); if (mono) monogram(c, x, -19.5, side ? 6 : 13, 13);
     c.fillStyle = shade(col, -0.2); rr(c, x + 1, -13, side ? 4 : 11, 5, 1.6); c.fill(); c.fillStyle = '#d6b86f'; c.fillRect(x + (side ? 2 : 5.4), -15.2, 2, 1.2); return;
   }
   const hx = side ? 6.5 : 9.5, hy = -9.5; // 손에 든 가방
   if (kind === 'brief') { rr(c, hx - 4, hy, 10, 7, 1.2); ink(c, col, -0.45, .8); c.strokeStyle = dk; c.lineWidth = .9; c.beginPath(); c.arc(hx + 1, hy, 2, Math.PI, 0); c.stroke(); c.fillStyle = '#d6b86f'; c.fillRect(hx, hy + 2.6, 2, 1); return; }
   if (kind === 'top') { // 탑핸들 백: 사다리꼴 몸판, 덮개, 작은 금속 잠금
-    c.beginPath(); c.moveTo(hx - 3.6, hy + 1); c.lineTo(hx + 4.6, hy + 1); c.lineTo(hx + 5.6, hy + 7.6); c.lineTo(hx - 4.6, hy + 7.6); c.closePath(); ink(c, col, -0.45, .8);
+    c.beginPath(); c.moveTo(hx - 3.6, hy + 1); c.lineTo(hx + 4.6, hy + 1); c.lineTo(hx + 5.6, hy + 7.6); c.lineTo(hx - 4.6, hy + 7.6); c.closePath(); ink(c, col, -0.45, .8); if (mono) monogram(c, hx - 4.6, hy + 1, 10.2, 6.6);
     c.strokeStyle = dk; c.lineWidth = 1; c.beginPath(); c.arc(hx + .5, hy + 1, 2.6, Math.PI, 0); c.stroke();
     c.fillStyle = shade(col, -0.15); c.beginPath(); c.moveTo(hx - 3.6, hy + 1); c.lineTo(hx + 4.6, hy + 1); c.lineTo(hx + 3.6, hy + 3.6); c.lineTo(hx - 2.6, hy + 3.6); c.closePath(); c.fill();
     c.fillStyle = '#d6b86f'; c.fillRect(hx, hy + 3.2, 1.4, 1.4); return;
@@ -72,7 +81,7 @@ function bag(c, L, side, back) {
     c.save(); c.clip(); c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = .4; c.beginPath(); for (let k = -8; k < 10; k += 2.4) { c.moveTo(hx - 4 + k, hy + 2); c.lineTo(hx + 1.6 + k, hy + 8); c.moveTo(hx + 1.6 + k, hy + 2); c.lineTo(hx - 4 + k, hy + 8); } c.stroke(); c.restore();
     c.fillStyle = '#d6b86f'; c.fillRect(hx + .2, hy + 3.8, 1.6, 1.2); return;
   }
-  rr(c, hx - 4, hy + 1, 10, 8, 1.4); ink(c, col, -0.45, .8); c.strokeStyle = dk; c.lineWidth = .8; c.beginPath(); c.moveTo(hx - 2, hy + 1); c.lineTo(hx - 1, hy - 3); c.lineTo(hx + 3, hy - 3); c.lineTo(hx + 4, hy + 1); c.stroke(); // 토트
+  rr(c, hx - 4, hy + 1, 10, 8, 1.4); ink(c, col, -0.45, .8); if (mono) { monogram(c, hx - 4, hy + 1, 10, 8); c.fillStyle = '#d6b86f'; c.fillRect(hx - 4, hy + 4.4, 10, .8); } c.strokeStyle = dk; c.lineWidth = .8; c.beginPath(); c.moveTo(hx - 2, hy + 1); c.lineTo(hx - 1, hy - 3); c.lineTo(hx + 3, hy - 3); c.lineTo(hx + 4, hy + 1); c.stroke(); // 토트
 }
 
 const COATS = ['#2b2f36', '#5a4636', '#b8895a', '#3a3f4a', '#6b2e35'];
@@ -134,7 +143,7 @@ function torso(c, L, side, back) {
   if (L.tie_kind === 'bow' || L.tie_kind === 'ribbon') {
     c.fillStyle = L.tie; c.beginPath(); c.moveTo(o, -17.6); c.lineTo(o - 3.4, -19.3); c.lineTo(o - 3.2, -15.9); c.closePath(); c.moveTo(o, -17.6); c.lineTo(o + 3.4, -19.3); c.lineTo(o + 3.2, -15.9); c.closePath(); c.fill();
     c.fillStyle = shade(L.tie, -0.25); ell(c, o, -17.6, 0.9, 0.9); c.fill();
-  } else if (m) {
+  } else if (m && L.tie_kind !== 'none') { // 더운 도시 지사는 넥타이 없이
     c.fillStyle = L.tie; c.beginPath(); c.moveTo(o - 1.1, -18.4); c.lineTo(o + 1.1, -18.4); c.lineTo(o + 1.6, -13.2); c.lineTo(o, -11.6); c.lineTo(o - 1.6, -13.2); c.closePath(); c.fill();
     c.fillStyle = shade(L.tie, -0.25); rr(c, o - 1.2, -18.8, 2.4, 1.6, 0.6); c.fill();
   }
@@ -294,7 +303,8 @@ function hairFront(c, L, dir) {
     c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4, R + 1.4, top - 5.4, R, HY + 4); c.quadraticCurveTo(8, HY + 12, 0, HY + 11); c.quadraticCurveTo(-8, HY + 12, -R, HY + 4); c.closePath(); ink(c, H, -0.45, 1);
     if (s === 'pony') tail(c, H, 0, HY + 4, 0); gloss(c); return;
   }
-  const b = (BANGS[s] || BANGS.short).map(([x, y]) => [x + (side ? 2.5 : 0), y]);
+  const b = ((L.fore ? BANGS.slick : BANGS[s]) || BANGS.short).map( // fore: 앞머리 없이 이마를 드러낸다
+    ([x, y]) => [x + (side ? 2.5 : 0), y]);
   const vol = s === 'quiff' ? 4 : ['curly', 'mop', 'curl'].includes(s) ? 2 : 0;
   c.beginPath(); c.moveTo(-R, HY + 4); c.bezierCurveTo(-R - 1.4, top - 5.4 - vol, R + 1.4, top - 5.4 - vol, R, HY + (side ? -1 : 4));
   c.quadraticCurveTo(R - 1.4, HY + 0.5, b[0][0] + 1.6, HY - 5);

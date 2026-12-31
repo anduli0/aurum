@@ -471,11 +471,16 @@ def socials(D):
         it = max(ks, key=lambda x: abs(x["sent"]) + r.random() * .3) if ks else None
         personal = talk.personal(r, S, A, g)
         lines = [(w, talk.tone(A, D.tr, g[w], x)) for w, x in (talk.info_lines(r, it) if it else []) + personal["lines"]]
-        said = [(k, D.ai[x]["talk"]) for k, x in enumerate(g) if D.ai.get(x, {}).get("talk")]
+        said = [(k, r.sample(D.ai[x]["talk"], min(2, len(D.ai[x]["talk"])))) for k, x in enumerate(g) if D.ai.get(x, {}).get("talk")]  # 하루 여러 번 만나도 같은 말을 되풀이하지 않게 골라 쓴다
         if said:  # 에이전트가 스스로 고른 말로 대화한다
             lines = [(k, t[0]) for k, t in said] + [(k, t[1]) for k, t in said if len(t) > 1]
             personal = {**personal, "topic": D.ai[g[said[0][0]]].get("topic") or personal["topic"]}
             D.ai_used += 1
+        if kind == "lunch" and place == "canteen" and getattr(D, "menu", None):  # 구내식당: 세 가지 중 하나씩 고르며 이야기한다
+            pick = lambda x: D.menu[(hash_id(x + D.day.isoformat()) + (1 if A[x]["stress"] > .55 else 0)) % 3]
+            ch = [(k, pick(x)) for k, x in enumerate(g[:3])]
+            ml = [(ch[0][0], f"저는 {josa(ch[0][1], '으로', '로')} 할게요.")] + ([(ch[1][0], f"{ch[1][1]}도 괜찮아 보여요. 저는 그걸로요." if ch[1][1] != ch[0][1] else "저도 같은 걸로요. 오늘 그게 제일 나아 보이네요.")] if len(ch) > 1 else [])
+            lines = ml + lines
         for j in g[1:]:
             if it:
                 D.learn(j, it, a)
@@ -965,6 +970,105 @@ def exec_people(D):
         A[x]["stress" if talk else "mood"] = round(min(1, A[x]["stress" if talk else "mood"] + (.03 if talk else .04)), 3)
         D.say(m, "보고", f"{josa(Tb, '이', '가')} {josa(Tx, '을', '를')} 방으로 불러 {'반려가 잦은 이유를 함께 짚었다' if talk else '최근 분석을 격려했다'}.", [b, x])
 
+
+QUESTIONS = ["근거 수치 출처가 어디죠?", "50% 구간이 왜 이 폭이에요?", "반증 조건 한 줄 더 넣읍시다.", "전일 대비 변화부터 앞에 두죠.", "이 문장은 원장 수치랑 맞습니까?"]
+
+
+def report_line(D):
+    """회사 리포트의 보고 라인: 기안(스크립트가 새벽에 씀) → 검토 → 협조(컴플라이언스) → 결재.
+    실제 결재 기록(reports.review 의 검사 결과)을 따라 사람들이 근무 시간에 묻고 답하고, 고치라 하거나 칭찬하고, 결재한다.
+    수정 여부는 실제 검사 결과에서 나온다. 결재가 끝나는 시각이 최종본 발행 시각이다."""
+    S, A, r = D.S, D.A, D.r
+    iso = D.day.isoformat()
+    reps = []
+    for kind in ("daily", "quant", "trends", "notes"):
+        for p in sorted((DATA / "reports" / kind).glob("*.json")):
+            x = read_json(p)
+            if x and x.get("date") == iso and x.get("drafted_at") and len(x.get("approval", [])) >= 4:
+                reps.append(x)
+    batch = {}
+    for k, x in enumerate(reps):
+        due = int(x["published_at"][11:13]) * 60 + int(x["published_at"][14:16])
+        a, rv, cp, ap = (st["who"] for st in x["approval"][:4])
+        res = x["approval"][1]["result"]
+        if a not in S or rv not in S:
+            continue
+        t0 = max(8 * 60 + 35, due - 70) + (k % 6) * 2
+        title = x["title"][:24]
+        if D.free(a, t0, t0 + 4) and D.free(rv, t0, t0 + 4):
+            D.add(t0, "report", a, rv, f"초안 올립니다: {title}", dur=4, dlg=[["A", "초안 올립니다. 검토 부탁드립니다."], ["B", "보고 갈게요."]])
+        q = QUESTIONS[(k + D.day.day) % len(QUESTIONS)]
+        t1 = t0 + 10
+        if res == "수정 후 승인":
+            note = x["approval"][1].get("note", "")
+            harsh = D.tr[rv]["A"] < 0.5
+            dlg = [["B", q], ["A", "확인해서 말씀드리겠습니다."], ["B", "금지 표현이 있어요. 사규대로 고쳐서 다시 올리세요." if harsh else "이 표현은 빼고 다시 써 볼까요?"], ["A", "네, 고치겠습니다."]]
+            if D.free(a, t1, t1 + 6) and D.free(rv, t1, t1 + 6):
+                D.add(t1, "consult", a, rv, dlg[0][1], dur=6, dlg=dlg, tag="검토")
+                D.add(t1 + 8, "work_start", a, None, f"검토 의견 반영해 수정 중: {title}", dur=10, tag="수정 중")
+                A[a]["stress"] = min(1, A[a]["stress"] + (.04 if harsh else .02))
+                D.soc.bump(D.st, a, rv, aff=-1.5 if harsh else 0, riv=1 if harsh else 0, why="리포트 검토 지적", day=D.day)
+                D.say(t1, "보고", f"{josa(S[rv]['title'], '이', '가')} {josa(S[a]['title'], '의', '의')} '{title}' 초안을 검토하며 {'혼을 내고 ' if harsh else ''}수정을 요청했다 ({note}).", [rv, a])
+        else:
+            praise = D.tr[rv]["A"] > 0.55 or r.random() < 0.3
+            dlg = [["B", q], ["A", "원장 수치 그대로입니다."], ["B", "좋네요. 이대로 올립시다." if praise else "알겠습니다. 넘기세요."]]
+            if D.free(a, t1, t1 + 5) and D.free(rv, t1, t1 + 5):
+                D.add(t1, "consult", a, rv, dlg[0][1], dur=5, dlg=dlg, tag="검토")
+                if praise:
+                    A[a]["mood"] = min(1, A[a]["mood"] + .03)
+                    D.soc.bump(D.st, a, rv, aff=2, why="리포트 검토 칭찬", day=D.day)
+                D.say(t1, "보고", f"{josa(S[rv]['title'], '이', '가')} '{title}' 초안을 검토했다{' — 칭찬' if praise else ''}.", [rv, a])
+        t2 = due - 22 + (k % 6)
+        if cp in S and D.free(a, t2, t2 + 4) and D.free(cp, t2, t2 + 4):
+            D.add(t2, "consult", a, cp, "출처 확인 부탁드립니다.", dur=4, dlg=[["A", "출처 확인 부탁드립니다."], ["B", x["approval"][2].get("note", "확인했습니다.")]], tag="협조")
+        if x["kind"] == "notes":  # 종목 노트는 CIO가 데스크 과장들과 한자리에서 결재한다
+            batch.setdefault((ap, due), []).append((a, rv, title))
+        elif ap in S:
+            m = next((m for m in (due - 8, due - 15, due - 30, due - 45) if D.free(a, m, m + 6) and D.free(ap, m, m + 6)), None)
+            if m is not None:
+                D.add(m, "report", a, ap, f"결재 올립니다: {title}", dur=6, dlg=[["A", "최종본 결재 올립니다."], ["B", "수고했어요. 결재합니다."]])
+                D.say(m + 6, "보고", f"{josa(S[ap]['title'], '이', '가')} '{title}' 최종본을 결재했다. 발행.", [ap, a])
+    for (ap, due), items in batch.items():
+        heads = sorted({rv for _, rv, _ in items if rv in S})
+        m = due - 18
+        if ap in S and D.free(ap, m, m + 15):
+            att = [h for h in heads if D.free(h, m, m + 15)]
+            D.add(m, "meeting", ap, "exec_meeting", f"종목 노트 {len(items)}건 결재합니다.", dur=15, with_=att, title="종목 노트 결재 회의", kind="정기",
+                  dlg=[["A", f"오늘 종목 노트 {len(items)}건 결재합니다."], ["0", "검토 의견은 모두 반영했습니다."], ["A", "좋습니다. 결재하겠습니다."]])
+            D.say(m + 15, "보고", f"{josa(S[ap]['title'], '이', '가')} 종목 노트 결재 회의를 열어 {len(items)}건을 결재했다. 최종본 발행.", [ap] + att)
+
+
+RECORD_WORK = {"records_0": ["보존 기준 점검과 보관 목록 결재", "이번 주 정리 결과 검토"], "records_1": ["원장·리포트 보관본 대조", "보관 상자 색인 다시 붙이기"],
+               "records_2": ["그날만 쓰는 임시 자료 정리 목록 작성", "겹쳐 저장된 자료 찾아 표시"], "records_3": ["정기 간행물 자료 철하기", "지난 호 교정본 보관"]}
+
+
+def records_routine(D):
+    """기록연구팀은 하루 내내 기록보관소에서 자료를 관리한다 (실제 정리는 scripts/records.py 가 실행마다 한다)."""
+    for x, works in RECORD_WORK.items():
+        if x not in D.S:
+            continue
+        for k, m in enumerate((10 * 60 + 30 + D.r.randint(0, 40), 14 * 60 + 40 + D.r.randint(0, 50))):
+            if D.free(x, m, m + 25):
+                D.add(m, "work_start", x, "archive", works[k % len(works)], dur=25, tag="자료 관리")
+
+
+MENUS = [  # 구내식당 세 코스 (한식 · 일품 · 샐러드). 날짜로 돌린다
+    ["된장찌개 정식", "제육볶음 정식", "갈비탕", "김치찌개 정식", "비빔밥", "불고기 정식", "순두부찌개"],
+    ["돈가스", "크림 파스타", "치킨 마요 덮밥", "카레라이스", "규동", "토마토 리조또", "짜장면"],
+    ["닭가슴살 샐러드", "포케 볼", "연어 샐러드", "두부 샐러드", "그릭 요거트 볼", "리코타 샐러드", "곡물 샐러드"],
+]
+
+
+def hash_id(x):
+    return sum(ord(ch) * (k + 1) for k, ch in enumerate(x))
+
+
+def canteen_menu(D):
+    """직원 복지: 구내식당은 매일 세 가지 코스를 낸다. 아침에 사내 공지로 알린다."""
+    n = D.day.toordinal()
+    D.menu = [MENUS[k][(n + k * 3) % len(MENUS[k])] for k in range(3)]
+    D.notices.append({"t": at(D.day, 10 * 60 + 30), "cat": "식당", "title": "[식당] 오늘의 점심 세 가지", "body": f"A 한식 {D.menu[0]} / B 일품 {D.menu[1]} / C 샐러드 {D.menu[2]}"})
+
 SECRETARY = {"chairman": "chair_sec1", "vc": "vc_sec1", "lab_head": "lab_sec1", "audit_head": "audit_sec1",
              "cio": "vc_sec2", "ce": "vc_sec2", "qh": "vc_sec2", "hr_0": "vc_sec2"}
 
@@ -1128,6 +1232,9 @@ def simulate(day, roster, stocks, cut=None):
         meetings(D)
         chains(D)
         branches(D)
+        canteen_menu(D)
+        report_line(D)
+        records_routine(D)
         exec_people(D)
         socials(D)
         rest(D)

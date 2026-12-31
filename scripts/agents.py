@@ -17,14 +17,17 @@ ROOT = DATA / "agents"
 
 PROMPT = """너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.
 규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.
+HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 붙여 부른다(예: "Miru님", "Jessie님"). 다른 부서와는 평소대로 직책으로 부른다.
 지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.
+대화: 진짜 사람처럼 주제와 말투를 넓게 쓴다. 일 얘기만 하지 말고 취미, 주말, 음식, 날씨, 출퇴근길, 요즘 읽는 것, 사내 소문, 오늘 시장 소식 등을 섞는다.
+말투는 그 사람 성격대로(짧고 건조하게, 수다스럽게, 농담 섞어, 조심스럽게). 같은 문장 틀을 반복하지 않는다. 친한 동기끼리는 편한 존댓말도 된다.
 근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.
 다시 판단할 때: brief 의 now 는 지금 시각이다. 이미 지난 일(today_so_far)은 바꿀 수 없고, 그 일을 보고 남은 하루를 다시 정한다(오전에 반려됐으면 기분, 점심 상대가 달라질 수 있다).
 출력: decide 파일에 JSON 하나. {"team": 팀, "decided_by": "claude-code agent", "people": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.
 직원 결정 형식:
 {"id": "직원 id", "intent": "오늘의 생각과 계획 한 문장(60자 이내)",
  "coffee_with": ["같이 커피 마시고 싶은 직원 id", ...최대 2], "lunch_with": ["점심 같이 할 id", ...최대 3],
- "talk": ["커피·식사 때 내가 할 말 1(40자 이내)", "말 2"], "topic": "대화 주제 한 단어구",
+ "talk": ["커피·식사 때 내가 할 말 1(40자 이내)", "말 2", "말 3", "말 4"], "topic": "대화 주제 한 단어구",
  "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 할 한마디(40자 이내)",
  "dm": null 또는 {"to": "id", "text": "메신저(40자 이내)"},
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
@@ -130,7 +133,7 @@ def check(day=None):
             clean = {"intent": str(p.get("intent", ""))[:80], "topic": str(p.get("topic", ""))[:20],
                      "coffee_with": [c for c in p.get("coffee_with", []) if c in ok and c in roster][:2],
                      "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
-                     "talk": [str(t)[:40] for t in p.get("talk", [])][:2],
+                     "talk": [str(t)[:40] for t in p.get("talk", [])][:4],
                      "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:40],
                      "rest": bool(p.get("rest"))}
             dm = p.get("dm")

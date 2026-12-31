@@ -3,6 +3,7 @@
 - note: 종목별 예측 노트 (23건, 새 종가가 나올 때마다)
 - daily: AURUM 데일리 (통합), oil: 유가 리포트, macro: 거시 리포트, voices: 주요 인사 발언 보도 리포트
 """
+import datetime as dt
 import math
 
 import feeds
@@ -45,31 +46,32 @@ def beta(px, k, n=250):
 
 
 NL = chr(10)
+DUE = {"daily": (9, 45), "quant": (9, 50), "trends": (10, 0), "notes": (10, 30)}  # 결재 끝나는 시각 (KST). 09:00 간부회의 뒤
 
 
 def review(author, body, sources, reviewer, approver):
-    """회사 입장 리포트의 결재선: 작성 → 데스크 검토 → 컴플라이언스 → 최종 확정. 단계마다 실제 검사를 하고,
+    """회사 입장 리포트의 결재선: 기안 → 검토 → 협조(컴플라이언스) → 결재. 단계마다 실제 검사를 하고,
     고칠 수 있는 것은 고쳐 최종본을 만든다(수정 후 승인). 고칠 수 없는 결함(출처 없는 각주)은 반려해 발행하지 않는다.
     돌려주는 것: (최종 본문, 결재 기록, 통과 여부)"""
-    steps = [{"who": author, "step": "작성", "result": "작성"}]
+    steps = [{"who": author, "step": "기안", "result": "기안"}]
     # 1) 데스크 검토: 금지 표현이 든 문장은 빼고 다시 쓴다
     bad = lint(body)
     if bad:
         keep = [ln for ln in body.split(NL) if not any(b in ln for b in bad)]
         body = NL.join(keep)
-        steps.append({"who": reviewer, "step": "데스크 검토", "result": "수정 후 승인", "note": f"금지 표현 {', '.join(bad)} 든 문장 {len(bad)}곳 삭제"})
+        steps.append({"who": reviewer, "step": "검토", "result": "수정 후 승인", "note": f"금지 표현 {', '.join(bad)} 든 문장 {len(bad)}곳 삭제"})
     else:
-        steps.append({"who": reviewer, "step": "데스크 검토", "result": "승인", "note": "금지 표현 0건"})
+        steps.append({"who": reviewer, "step": "검토", "result": "승인", "note": "금지 표현 0건"})
     # 2) 컴플라이언스: 본문의 각주 번호마다 출처가 있어야 한다
     import re
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", body)}
     have = {x["n"] for x in sources}
     missing = sorted(cited - have)
     if missing:
-        steps.append({"who": "comp_1", "step": "컴플라이언스", "result": "반려", "note": f"출처 없는 각주 {missing}"})
+        steps.append({"who": "comp_1", "step": "협조 (컴플라이언스)", "result": "반려", "note": f"출처 없는 각주 {missing}"})
         return body, steps, False
-    steps.append({"who": "comp_1", "step": "컴플라이언스", "result": "승인", "note": f"각주 {len(cited)}개 모두 출처 확인, 면책 문구 첨부"})
-    steps.append({"who": approver, "step": "최종 확정", "result": "승인", "note": "최종본 발행"})
+    steps.append({"who": "comp_1", "step": "협조 (컴플라이언스)", "result": "승인", "note": f"각주 {len(cited)}개 모두 출처 확인, 면책 문구 첨부"})
+    steps.append({"who": approver, "step": "결재", "result": "결재", "note": "최종본 발행"})
     return body, steps, True
 
 
@@ -79,7 +81,12 @@ def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), rela
         return None
     now = now_kst()
     body, steps, ok = review(author, body, sources, reviewer or approver, approver)
-    rec = {"id": rid, "kind": kind, "kind_name": kind_name, "title": title, "date": now.date().isoformat(), "published_at": now.isoformat(timespec="minutes"),
+    # 기안은 지금(스크립트), 검토·협조·결재는 근무 시간에 보고 라인에서 하고 결재가 끝난 시각에 최종본을 낸다
+    due = now.replace(hour=DUE[kind][0], minute=DUE[kind][1], second=0, microsecond=0)
+    if due < now + dt.timedelta(minutes=40):
+        due = now + dt.timedelta(minutes=40)
+    rec = {"id": rid, "kind": kind, "kind_name": kind_name, "title": title, "date": now.date().isoformat(), "drafted_at": now.isoformat(timespec="minutes"),
+           "published_at": due.isoformat(timespec="minutes"),
            "author": author, "tickers": list(tickers), "body": body, "disclaimer": DISCLAIMER, "sources": sources, "related": list(related),
            "approval": steps, **(extra or {})}
     if not ok:  # 반려: 발행하지 않고 보류함에 남긴다

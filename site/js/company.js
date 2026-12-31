@@ -1,6 +1,7 @@
+import { tower } from './local.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr } from './util.js';
+import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover } from './util.js';
 
 const SIM = '<span class="tag demo">시뮬레이션</span>';
 const CAT = { 회의: '#3b6fd8', 커피챗: '#a8742a', 점심: '#2f9e6e', 저녁: '#d0645a', 티타임: '#9b6bc4', 보고: '#c48a1a', 교육: '#2a9fc4', 게시판: '#7a68c9', 포상: '#d4a017', 지사: '#22a36b', 일정: '#8b95a1', 휴게: '#5f8f7a' };
@@ -30,7 +31,25 @@ export async function viewCompany(main, q) {
   const body = main.querySelector('#co-body');
   const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
   const R = { log, msg, board, notice: both, brief: both, minutes, people }[tab] || log;
-  R(body, D, P, S, seen, live);
+  R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
+}
+
+// 활동 로그 한 줄을 누르면 그 일의 실제 대화를 팝업에서 한 줄씩 다시 재생한다
+const GATHER = ['coffee', 'lunch', 'dinner'];
+async function replay(D, S, x, cx, cy) {
+  const E = (await api(`events/${D.date}.json`).catch(() => ({ demo: [] }))).demo || [];
+  const ev = E.find(e => e.t === x.t && e.dlg && (x.who || []).includes(e.actor)) || E.find(e => e.t === x.t && e.dlg);
+  if (!ev) return popover(`<b>${esc(x.cat)}</b><p>${esc(x.text)}</p><p class="small muted">이 일은 대화 기록 없이 진행됐습니다.</p>`, cx, cy);
+  const W = ev.with || ev.with_ || [];
+  const who = k => GATHER.includes(ev.type) ? [ev.actor, ...W][+k] : k === 'A' ? ev.actor : k === 'B' ? ev.target : W[+k];
+  popover(`<div class="eyebrow">${esc(x.cat)} · ${kstTime(x.t)}</div>
+    <div class="faces" style="margin:6px 0">${[ev.actor, ...(GATHER.includes(ev.type) ? W : [ev.target, ...W])].filter(i => S.get(i)).slice(0, 6).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span class="small">${esc(t2(S.get(i)))}</span></button>`).join('')}</div>
+    <ul class="dlg" id="rp"></ul><button class="btn ghost" id="rp-again" style="margin-top:8px">▶ 다시 보기</button>`, cx, cy);
+  let k = 0, timer = null;
+  const play = () => { clearInterval(timer); k = 0; const ul = document.getElementById('rp'); if (!ul) return; ul.innerHTML = '';
+    timer = setInterval(() => { const ul = document.getElementById('rp'); if (!ul || k >= ev.dlg.length) return clearInterval(timer);
+      const [sp, text] = ev.dlg[k++], s = S.get(who(sp)); ul.insertAdjacentHTML('beforeend', `<li><b>${esc(s ? t2(s) : '')}</b> ${esc(text)}</li>`); }, 1100); };
+  document.getElementById('rp-again').onclick = play; play();
 }
 
 function pending() { return ''; }
@@ -46,7 +65,7 @@ function log(el, D, P, S, seen, live) {
     <div class="co-grid">
       <div>
         <div class="chips" id="lf"><button data-c="" class="on">전체 ${L.length}</button>${counts.map(([c, n]) => `<button data-c="${esc(c)}"><i class="dot" style="background:${CAT[c] || '#888'}"></i>${esc(c)} ${n}</button>`).join('')}</div>
-        <ol class="feed" id="feed">${L.slice().reverse().map(x => `<li data-c="${esc(x.cat)}"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
+        <ol class="feed" id="feed">${L.slice().reverse().map(x => `<li data-c="${esc(x.cat)}" data-t="${esc(x.t)}" style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
           <div><b class="small">${esc(x.cat)}</b>${x.kind === '수시' ? ' <span class="tag red">수시 소집</span>' : x.kind === '정기' ? ' <span class="tag">정기</span>' : ''}${x.info ? ' <span class="tag gold">정보 교류</span>' : ''}<br>${esc(x.text)}
           <div class="faces">${(x.who || []).slice(0, 4).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}</button>`).join('')}</div></div></li>`).join('') || '<li class="muted">아직 기록이 없습니다.</li>'}</ol>
         ${pending(D.log.length - L.length, live)}
@@ -60,18 +79,20 @@ function log(el, D, P, S, seen, live) {
         ${D.dissent ? `<div class="panel co-card"><div class="eyebrow">연구소 이견</div><p class="small">본부(평균 관점 ${D.dissent[0].toFixed(2)})와 연구소(${D.dissent[1].toFixed(2)})의 시장 관점 차이가 커져 조율 회의가 수시로 소집됐다.</p></div>` : ''}
       </aside>
     </div>`;
+  el.querySelector('#feed').onclick = e => { if (e.target.closest('.facebtn')) return; const li = e.target.closest('li[data-t]'); if (!li) return; const x = L.find(y => y.t === li.dataset.t && y.cat === li.dataset.c); if (x) replay(D, S, x, e.clientX, e.clientY); };
   el.querySelectorAll('#lf button').forEach(b => b.onclick = () => {
     el.querySelectorAll('#lf button').forEach(x => x.classList.toggle('on', x === b));
     el.querySelectorAll('#feed li[data-c]').forEach(li => li.hidden = b.dataset.c && li.dataset.c !== b.dataset.c);
   });
 }
 
-function msg(el, D, P, S, seen, live) {
+function msg(el, D, P, S, seen, live, days = []) {
   const M = D.messenger.filter(seen), chs = new Map();
   for (const m of M) { if (!chs.has(m.ch)) chs.set(m.ch, []); chs.get(m.ch).push(m); }
   const name = ch => ch.startsWith('grp:') ? ch.slice(4).replace(/-[\w]+$/, ' 약속방') : ch.slice(3).split('|').map(i => S.get(i)?.title || i).join(' · ');
   const list = [...chs.entries()].sort((a, b) => b[1][b[1].length - 1].t.localeCompare(a[1][a[1].length - 1].t));
-  el.innerHTML = list.length ? `<div class="msgr"><ul class="ch-list" id="chl">${list.map(([ch, ms], i) => `<li><button data-ch="${esc(ch)}" class="${i ? '' : 'on'}"><b>${esc(name(ch))}</b><span class="small faint">${kstTime(ms[ms.length - 1].t)} · ${esc(ms[ms.length - 1].text.slice(0, 22))}</span></button></li>`).join('')}</ul>
+  const people = [...new Set(M.flatMap(m => [m.from, m.to, ...(m.ch.startsWith('dm:') ? m.ch.slice(3).split('|') : [])]).filter(i => i && S.get(i)))].sort((a, b) => S.get(a).title.localeCompare(S.get(b).title, 'ko'));
+  el.innerHTML = list.length ? `<div class="co-bar" style="margin-bottom:10px"><label class="small">사람별 대화 (최근 ${days.length}일) <select id="who"><option value="">사람 고르기</option>${people.map(i => `<option value="${i}">${esc(S.get(i).title)} · ${esc(S.get(i).name)}</option>`).join('')}</select></label></div><div class="msgr"><ul class="ch-list" id="chl">${list.map(([ch, ms], i) => `<li><button data-ch="${esc(ch)}" class="${i ? '' : 'on'}"><b>${esc(name(ch))}</b><span class="small faint">${kstTime(ms[ms.length - 1].t)} · ${esc(ms[ms.length - 1].text.slice(0, 22))}</span></button></li>`).join('')}</ul>
     <div class="chat" id="chat"></div></div>${pending(D.messenger.length - M.length, live)}` : '<div class="empty"><b>아직 오간 메시지가 없습니다</b>출근 시간이 지나면 대화가 시작됩니다.</div>';
   const show = ch => {
     const ms = chs.get(ch);
@@ -80,7 +101,17 @@ function msg(el, D, P, S, seen, live) {
       return `<div class="bub ${ms[0].from === m.from ? 'l' : 'r'}"><button class="facebtn" data-staff="${m.from}">${face(s)}</button><div><span class="small faint">${t2(s)} · ${kstTime(m.t)}</span><p>${esc(m.text)}</p></div></div>`;
     }).join('');
   };
+  // 사람 한 명을 고르면 최근 며칠 동안 그 사람이 낀 대화를 날짜·대화방별로 모두 보여 준다 (지나간 시각만)
+  const byPerson = async id => {
+    const all = [];
+    for (const d of days) { const X = d === D.date ? D : await api(`society/${d}.json`).catch(() => null); if (X) all.push(...X.messenger.filter(m => X !== D || seen(m)).filter(m => m.from === id || m.to === id || m.ch.slice(3).split('|').includes(id)).map(m => ({ ...m, d }))); }
+    const g = new Map(); for (const m of all) { const k = m.d + ' · ' + name(m.ch); if (!g.has(k)) g.set(k, []); g.get(k).push(m); }
+    el.querySelector('#chat').innerHTML = `<div class="chat-h">${esc(S.get(id).title)}의 대화 ${all.length}건</div>` + ([...g.entries()].reverse().map(([k, ms]) => `<p class="small muted" style="margin:12px 0 4px">${esc(k)}</p>` + ms.map(m => { const s = S.get(m.from);
+      return `<div class="bub ${m.from === id ? 'r' : 'l'}"><button class="facebtn" data-staff="${m.from}">${face(s)}</button><div><span class="small faint">${t2(s)} · ${kstTime(m.t)}</span><p>${esc(m.text)}</p></div></div>`; }).join('')).join('') || '<p class="muted">대화가 없습니다.</p>');
+    el.querySelectorAll('[data-ch]').forEach(x => x.classList.remove('on'));
+  };
   if (list.length) {
+    el.querySelector('#who').onchange = e => e.target.value && byPerson(e.target.value);
     show(list[0][0]);
     el.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { el.querySelectorAll('[data-ch]').forEach(x => x.classList.toggle('on', x === b)); show(b.dataset.ch); });
   }
@@ -153,9 +184,9 @@ export async function viewWorld(main, q) {
   const staffOf = fid => roster.staff.filter(s => s.branch === fid);
   const lt = off => { const n = nowKst(); const m = ((n.getHours() * 60 + n.getMinutes() + off * 60) % 1440 + 1440) % 1440; return [`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, m >= 520 && m < 1100]; };
   const sel = q.get('c') && (B.find(f => f.id === q.get('c')) || B.find(f => f.branch.iso === q.get('c'))); // 지사 id 우선, 나라 번호도 받는다
-  main.innerHTML = `<div class="eyebrow">해외 · 해외 지사 ${B.length}곳</div>
+  main.innerHTML = `<a class="back-tl" href="${sel ? '#/world' : '#/'}" aria-label="${sel ? '지구본으로 돌아가기' : '빌딩으로 돌아가기'}">BACK</a><div class="eyebrow">해외 · 해외 지사 ${B.length}곳</div>
     <h1 class="title">${sel ? `${esc(sel.branch.country)} · AURUM ${esc(sel.branch.city)} 지사` : '해외 지사'}</h1>
-    <p><a class="btn back" href="${sel ? '#/world' : '#/'}" aria-label="${sel ? '지구본으로 돌아가기' : '빌딩으로 돌아가기'}">← BACK <span class="small muted">${sel ? '지구본' : '빌딩'}</span></a></p>
+
     
     <div class="world-wrap"><div class="globe-stage" id="gs"><p class="muted small" style="padding:20px">지도를 불러오는 중</p></div>
       <aside class="panel"><div class="eyebrow">지사 목록 · 현지 시각</div><ul class="br-list">${B.map(f => { const [t, on] = lt(f.branch.off); return `<li><a href="#/world?c=${f.id}" class="${sel === f ? 'on' : ''}"><b>${esc(f.branch.city)}</b> <span class="small faint">${esc(f.branch.country)}</span><span class="num small">${t} ${on ? '<span class="tag green">근무 중</span>' : '<span class="tag">업무 외</span>'}</span></a>
@@ -176,12 +207,8 @@ export async function viewWorld(main, q) {
     svg.append('g').selectAll('path').data(land.features).join('path').attr('d', path).attr('fill', d => d === ft ? '#3e6b4a' : '#22313d').attr('stroke', '#0f2234').attr('stroke-width', .6);
     const [x, y] = pr([sel.branch.lon, sel.branch.lat]);
     const g = svg.append('a').attr('href', `#/floor/${sel.id}`).attr('aria-label', `${sel.branch.city} 지사 들어가기`).append('g').attr('class', 'bldg').attr('transform', `translate(${x},${y})`);
-    g.html(`<ellipse cx="0" cy="2" rx="40" ry="8" fill="rgba(0,0,0,.35)"/>
-      ${[[-34, -40, 16], [22, -52, 14], [-16, -30, 10], [36, -28, 10]].map(([bx, h, w]) => `<rect x="${bx}" y="${h}" width="${w}" height="${-h}" fill="#2b3440"/>`).join('')}
-      <rect x="-14" y="-96" width="28" height="96" fill="#1e1b17" stroke="#c9a24b" stroke-width="1.5"/>
-      ${Array.from({ length: 8 }, (_, i) => `<rect x="-9" y="${-88 + i * 11}" width="7" height="6" fill="#f2cf86"/><rect x="2" y="${-88 + i * 11}" width="7" height="6" fill="#f2cf86"/>`).join('')}
-      <path d="M-16 -96 L0 -112 L16 -96z" fill="#c9a24b"/><text y="-118" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="11" letter-spacing="3" fill="#e2c27a">AURUM</text>
-      <circle class="beacon" cx="0" cy="-112" r="2.5" fill="#ff6b5b"/>
+    const lh = (new Date().getUTCHours() + 9 + sel.branch.off + 48) % 24;
+    g.html(`${tower(sel.id, lh < 6 || lh >= 19)}
       <text y="22" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="13" fill="#fff">${esc(sel.branch.city)} 지사 · 누르면 들어갑니다</text>`);
     return;
   }

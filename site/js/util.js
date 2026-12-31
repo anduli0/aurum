@@ -208,7 +208,7 @@ export async function openProfile(id) {
       <div class="prof-fig"><img alt="${esc(s.title)} 전신" src="${portrait(s.look, s.id, { full: true })}"></div>
       <div><div class="eyebrow">${esc(s.dept)} · ${esc(s.rank)}</div>
         <h2 class="ttl">${esc(s.title)}</h2><div class="nm">${esc(s.name)}${s.new ? ' <span class="tag green">신규 채용</span>' : ''}</div>
-        <dl class="kv2"><dt>자리</dt><dd>${fl ? `${fl.id} ${esc(room?.name || '')}` : '—'}</dd><dt>출신</dt><dd>${esc(s.edu[0].school)} · ${esc(s.career)}</dd></dl></div>
+        <dl class="kv2">${s.age ? `<dt>나이</dt><dd>${s.age}세</dd>` : ''}<dt>자리</dt><dd>${fl ? `${fl.id} ${esc(room?.name || '')}` : '—'}</dd><dt>출신</dt><dd>${esc(s.edu[0].school)} · ${esc(s.career)}</dd></dl></div>
     </div>
     <div class="tabs" role="tablist">${[['intro', '이력'], ['person', '성격'], ['score', '성적'], ['rel', '관계·평판'], ['log', '행적']].map(([k, l], i) => `<button data-t="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
     <div class="sheet-body" id="prof-body">${tabs.intro}</div>
@@ -227,3 +227,7 @@ export async function openProfile(id) {
     });
   });
 }
+
+// 화면 오른쪽 아래에 두는 현재 날짜·시각 (KST)
+export const nowLabel = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+  return `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} (${'일월화수목금토'[d.getDay()]}) ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} KST`; };
