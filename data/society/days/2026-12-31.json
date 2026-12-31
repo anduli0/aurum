@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "22:03",
+ "as_of": "22:10",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -40279,6 +40279,54 @@
    "sim": true,
    "dur": 8,
    "ref": "#/stock/PFE",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:04+09:00",
+   "type": "work_start",
+   "actor": "ant_biz",
+   "target": null,
+   "text": "앤트로픽 개장 전 점검. 지난 종가 $153.37, $116.59 아래나 $203.78 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/ANT",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:04+09:00",
+   "type": "work_start",
+   "actor": "nvda_fin_ra",
+   "target": null,
+   "text": "엔비디아 개장 전 점검. 지난 종가 $136.67, $119.65 아래나 $157.68 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/NVDA",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:05+09:00",
+   "type": "work_start",
+   "actor": "kr_fin",
+   "target": null,
+   "text": "크로거 개장 전 점검. 지난 종가 $68.09, $65.25 아래나 $72.55 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/KR",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:05+09:00",
+   "type": "work_start",
+   "actor": "tsm_biz_ra",
+   "target": null,
+   "text": "TSMC 개장 전 점검. 지난 종가 $341.38, $312.04 아래나 $379.91 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/TSM",
    "tag": "개장 전 점검"
   }
  ],

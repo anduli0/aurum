@@ -595,8 +595,9 @@ def room_size(rtype, w, h0, members):
         n = sum(m.endswith("_sr") for m in members) if stock else len(leads)
         w2 = min(w, PW)
         per = max(1, (w2 - 30) // unit_w)
-        if lab:
-            per = max(3, per - per % 3)
+        if lab:  # seats 와 같은 셈: 연구실 하나가 세 사람 한 묶음
+            rows = -(-(len(leads) // 3) // max(1, (w2 - 30) // 164))
+            return w2, max(LOW, 70 + rows * 150)
         if n > 8 and all(m.startswith("macro_") for m in members):  # 거시 데스크: 세 팀을 두 칸 폭 네모로 쌓는다 (seats 와 같은 셈)
             return w2, 352 + (-(-n // 2) - 2) * 76
         if not (stock or lab) and 2 < n <= 8:  # 작은 팀: 네모나게 두 줄, 방도 그만큼만
@@ -761,9 +762,9 @@ def seats(room, members, by):
         units = [[m] + ([m + "_ra"] if m + "_ra" in members else []) for m in leads]
         step = 62 if room.get("narrow") else 54
         unit_w = 2 * step + 20 if paired else 92 if room.get("narrow") and not lab_room else 74
+        if lab_room:  # 연구실 하나가 한 묶음: 실장이 앞에, 선임과 연구원이 그 뒤에 나란히 (한 줄이 아니라 네모)
+            units, unit_w = [leads[i:i + 3] for i in range(0, len(leads), 3)], 2 * step + 40
     per_row = max(1, (w - 30) // unit_w)
-    if lab_room:  # 한 연구실(3명)이 줄을 넘지 않게
-        per_row = max(3, per_row - per_row % 3)
     if macro_room and not room.get("narrow"):  # 팀마다 네모난 구획: 팀을 나란히 세우고 팀 안에서는 세로 3줄로 앉힌다 (칸막이로 사방을 두른다)
         team = lambda u: MACRO_TEAM.get(by[u[0]]["title"].replace(" 담당", ""), 9)
         T = {}
@@ -804,7 +805,7 @@ def seats(room, members, by):
     rows = (len(units) + per_row - 1) // per_row
     wide = stock_room and room.get("narrow")
     y += 26 if room.get("art") else 0  # 벽에 액자가 걸린 방은 자리를 그 아래로 내린다
-    gap_y = min(158 if wide else 136 if stock_room else 112 if room.get("narrow") else 100, (h - 60 - (26 if room.get("art") else 0)) // max(rows, 1))
+    gap_y = min(158 if wide else 136 if stock_room else 150 if lab_room else 112 if room.get("narrow") else 100, (h - 60 - (26 if room.get("art") else 0)) // max(rows, 1))
     out = []
     for i, unit in enumerate(units):
         r, c = divmod(i, per_row)
@@ -814,6 +815,9 @@ def seats(room, members, by):
         for j, sid in enumerate(unit):
             k, line = (j, 0) if j < 3 else (j - 2, 1)
             sx = ux + (unit_w - step * (min(3, len(unit)) - 1)) // 2 + k * step
+            if lab_room:
+                k, line = [(.5, 0), (0, 1), (1, 1)][j]
+                sx = ux + (unit_w - step) // 2 + int(k * step)
             by[sid]["seat"] = [room["id"], len(out)]
             grp = gname = None
             if stock_room:
