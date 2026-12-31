@@ -19,6 +19,7 @@ PROMPT = """너는 AURUM이라는 주식 리서치 회사의 직원들이다. �
 규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.
 지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.
 근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.
+다시 판단할 때: brief 의 now 는 지금 시각이다. 이미 지난 일(today_so_far)은 바꿀 수 없고, 그 일을 보고 남은 하루를 다시 정한다(오전에 반려됐으면 기분, 점심 상대가 달라질 수 있다).
 출력: decide 파일에 JSON 하나. {"team": 팀, "decided_by": "claude-code agent", "people": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.
 직원 결정 형식:
 {"id": "직원 id", "intent": "오늘의 생각과 계획 한 문장(60자 이내)",
@@ -63,6 +64,11 @@ def brief(day=None):
         if e["type"] == "meeting" and e.get("title"):
             for i in [e["actor"], *e.get("with", [])]:
                 sched.setdefault(i, []).append(f"{e['t'][11:16]} {e['title']}")
+    done = {}  # 오늘 이미 공개된 일: 다시 판단할 때 반응하라고 사람별로 최근 몇 건을 준다
+    for e in (read_json(DATA / "society" / "days" / f"{day.isoformat()}.json") or {}).get("events", []):
+        for i in {e.get("actor"), e.get("target"), *(e.get("with_") or e.get("with") or [])}:
+            if i in S:
+                done.setdefault(i, []).append(f"{e['t'][11:16]} {e.get('text', '')}"[:70])
     out = ROOT / "brief" / day.isoformat()
     n = 0
     for g, ss in groups(roster).items():
@@ -81,9 +87,9 @@ def brief(day=None):
                            "personality": s["personality"], "work_style": s["work_style"], "hobby": s["hobby"], "quirk": s["quirk"],
                            "tendency": s["tendency"], "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
                            "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
-                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "branch": s.get("branch"),
+                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "branch": s.get("branch"),
                            "candidates": cand})
-        write_json(out / f"{g}.json", {"date": day.isoformat(), "team": g, "instructions": PROMPT, "news_today": news,
+        write_json(out / f"{g}.json", {"date": day.isoformat(), "now": now_kst().strftime("%H:%M") if day == now_kst().date() else "07:00", "team": g, "instructions": PROMPT, "news_today": news,
                                        "culture": {"motto": culture.get("motto"), "credo": culture.get("credo")}, "people": people})
         n += 1
     return n

@@ -57,7 +57,7 @@ export function viewGate(main, msg = '') {
 // 이용 가이드: 흩어져 있던 설명을 여기 한 곳에 모은다. 꼭 필요한 것만
 export function viewGuide(main) {
   const row = (t, d) => `<li><b>${t}</b><span>${d}</span></li>`;
-  main.innerHTML = `<div class="eyebrow">GUIDE</div><h1 class="title">이용 가이드</h1>
+  main.innerHTML = `<div class="eyebrow">안내</div><h1 class="title">이용 가이드</h1>
     <ul class="guide">
       ${row('표시 두 가지', '<span class="tag green">실제</span> 파이프라인이 실제로 한 일(시세 수집, 예측, 채점, 리포트 발행). <span class="tag demo">시뮬레이션</span> 직원 에이전트가 성격·관계·그날의 실제 시장 자료로 정한 행동(보고, 회의, 커피챗, 식사, 메신저, 게시판).')}
       ${row('직원의 판단', '직원은 Claude 에이전트입니다. 매일 아침 팀별 상황(성격, 기분, 성과, 관계, 일정, 회사 규율, 그날의 실제 소식)을 받고, 각자 커피·점심 상대, 회의 입장, 메신저, 게시글, 휴식을 스스로 정합니다. 시간과 장소 같은 물리 규칙만 코드가 맡습니다.')}

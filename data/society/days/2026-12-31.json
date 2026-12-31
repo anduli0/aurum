@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "11:41",
+ "as_of": "13:04",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -624,6 +624,118 @@
    "ref": null,
    "info": false,
    "cross": false
+  },
+  {
+   "t": "2026-12-31T12:12+09:00",
+   "cat": "점심",
+   "text": "국제기구 선임연구원, 심리·정치·지리학 연구실장의 점심. 연말 점심 이야기로 가까워졌다.",
+   "who": [
+    "lab_5_s",
+    "lab_7"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T12:13+09:00",
+   "cat": "점심",
+   "text": "정기 간행물 담당, 기록연구팀장, 자료 정리·폐기 담당의 점심. 연말 간행물 이야기로 가까워졌다.",
+   "who": [
+    "records_3",
+    "records_0",
+    "records_2"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "cat": "점심",
+   "text": "부동산 담당, 섹터·산업 담당의 점심. 연말 마무리 이야기로 가까워졌다.",
+   "who": [
+    "macro_12",
+    "macro_11"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "cat": "점심",
+   "text": "법학·정책학 연구원, 철학 연구실장, 심리·정치·지리학 연구원의 점심. 정책 리스크 이야기로 가까워졌다.",
+   "who": [
+    "lab_4_r",
+    "lab_8",
+    "lab_7_r"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "cat": "점심",
+   "text": "로레알 사업 담당 애널리스트, 로레알 사업 리서치 어시스턴트, 로레알 재무 리서치 어시스턴트의 점심. 로레알 분석 이야기로 가까워졌다.",
+   "who": [
+    "or_biz",
+    "or_biz_ra",
+    "or_fin_ra"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "cat": "점심",
+   "text": "주식·밸류에이션 담당, 주식·밸류에이션 리서치 어시스턴트, 알파벳 C 수석, 크로거 수석의 점심. 서로 다른 팀의 사정을 묻고 들었다. 밸류 가설 이야기로 가까워졌다.",
+   "who": [
+    "macro_4",
+    "macro_4_ra",
+    "goog_sr",
+    "kr_sr"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": true
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "cat": "점심",
+   "text": "아마존 수석, 빅테크·플랫폼 과장, 아마존 사업 담당 애널리스트의 점심. 근거 등급 이야기로 가까워졌다.",
+   "who": [
+    "amzn_sr",
+    "head_bigtech",
+    "amzn_biz"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T12:16+09:00",
+   "cat": "점심",
+   "text": "테슬라 사업 리서치 어시스턴트, 테슬라 사업 담당 애널리스트, 앤트로픽 재무 담당 애널리스트의 점심. 유가와 수요 이야기로 가까워졌다.",
+   "who": [
+    "tsla_biz_ra",
+    "tsla_biz",
+    "ant_fin"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T12:50+09:00",
+   "cat": "지사",
+   "text": "뭄바이 지사장이 현지 아침 회의를 열고 본사 해외협력실에 동향을 올렸다.",
+   "who": [
+    "office_9"
+   ],
+   "ref": null
   }
  ],
  "messenger": [
@@ -1024,6 +1136,139 @@
    "from": "lab_deputy",
    "text": "간부회의 자료 표로 먼저 보내드릴게요",
    "to": "lab_head"
+  },
+  {
+   "t": "2026-12-31T11:55+09:00",
+   "ch": "dm:macro_4|msft_fin_ra",
+   "from": "msft_fin_ra",
+   "text": "밸류에이션 자료 출처 여쭤봐도 될까요?",
+   "to": "macro_4"
+  },
+  {
+   "t": "2026-12-31T11:57+09:00",
+   "ch": "dm:hr_0|vc",
+   "from": "hr_0",
+   "text": "연말 인사 평가 요약 보고드리겠습니다",
+   "to": "vc"
+  },
+  {
+   "t": "2026-12-31T12:03+09:00",
+   "ch": "dm:head_health|pfe_sr",
+   "from": "head_health",
+   "text": "방금 과장급 회의 끝났어요.",
+   "to": "pfe_sr"
+  },
+  {
+   "t": "2026-12-31T12:04+09:00",
+   "ch": "dm:head_health|pfe_sr",
+   "from": "pfe_sr",
+   "text": "분위기 어땠어요?",
+   "to": "head_health"
+  },
+  {
+   "t": "2026-12-31T12:05+09:00",
+   "ch": "dm:head_health|pfe_sr",
+   "from": "head_health",
+   "text": "소비재·럭셔리 과장이 끝까지 버텼어요.",
+   "to": "pfe_sr"
+  },
+  {
+   "t": "2026-12-31T12:06+09:00",
+   "ch": "dm:head_health|pfe_sr",
+   "from": "head_health",
+   "text": "참, WTI 유가 -1.2%래요.",
+   "to": "pfe_sr"
+  },
+  {
+   "t": "2026-12-31T12:07+09:00",
+   "ch": "dm:lab_intl_0|lab_intl_4",
+   "from": "lab_intl_4",
+   "text": "유가 하락 권역 영향 같이 보실래요?",
+   "to": "lab_intl_0"
+  },
+  {
+   "t": "2026-12-31T12:08+09:00",
+   "ch": "dm:head_health|pfe_sr",
+   "from": "pfe_sr",
+   "text": "오, 몰랐어요. 고마워요.",
+   "to": "head_health"
+  },
+  {
+   "t": "2026-12-31T12:12+09:00",
+   "ch": "dm:chair_sec3|chairman",
+   "from": "chairman",
+   "text": "연간 보고 요약본 오전 중 부탁합니다",
+   "to": "chair_sec3"
+  },
+  {
+   "t": "2026-12-31T12:16+09:00",
+   "ch": "dm:head_health|jnj_sr",
+   "from": "jnj_sr",
+   "text": "연간 정리안 오늘 오후에 드리겠습니다",
+   "to": "head_health"
+  },
+  {
+   "t": "2026-12-31T12:17+09:00",
+   "ch": "dm:meta_biz|meta_biz_ra",
+   "from": "meta_biz_ra",
+   "text": "분석 자료 초안 공유드릴까요?",
+   "to": "meta_biz"
+  },
+  {
+   "t": "2026-12-31T12:26+09:00",
+   "ch": "dm:office_6|office_6_ops",
+   "from": "office_6_ops",
+   "text": "회의 자료 올려두었습니다",
+   "to": "office_6"
+  },
+  {
+   "t": "2026-12-31T12:30+09:00",
+   "ch": "dm:office_9|office_9_l1",
+   "from": "office_9",
+   "text": "회의 전 요약 한 장 부탁드립니다",
+   "to": "office_9_l1"
+  },
+  {
+   "t": "2026-12-31T12:33+09:00",
+   "ch": "dm:lab_deputy|office_6",
+   "from": "office_6",
+   "text": "연말 지사 결산 오후에 보고드리겠습니다",
+   "to": "lab_deputy"
+  },
+  {
+   "t": "2026-12-31T12:42+09:00",
+   "ch": "dm:meta_fin|meta_sr",
+   "from": "meta_sr",
+   "text": "오늘 분석 준비 고마워요. 기대돼요",
+   "to": "meta_fin"
+  },
+  {
+   "t": "2026-12-31T12:45+09:00",
+   "ch": "dm:meta_fin|meta_fin_ra",
+   "from": "meta_fin_ra",
+   "text": "보수 시나리오 따로 넣어두겠습니다",
+   "to": "meta_fin"
+  },
+  {
+   "t": "2026-12-31T12:49+09:00",
+   "ch": "dm:ce|head_macro",
+   "from": "ce",
+   "text": "유가 하락 영향 한 장 요약 부탁드려요",
+   "to": "head_macro"
+  },
+  {
+   "t": "2026-12-31T12:56+09:00",
+   "ch": "dm:macro_11|oil_1",
+   "from": "macro_11",
+   "text": "유가 하락 업종 영향 의견 듣고 싶어요",
+   "to": "oil_1"
+  },
+  {
+   "t": "2026-12-31T13:00+09:00",
+   "ch": "dm:ant_sr|head_growth",
+   "from": "head_growth",
+   "text": "긴급 점검 전 근거 자료 먼저 주세요",
+   "to": "ant_sr"
   }
  ],
  "board": [
@@ -8543,13 +8788,557 @@
      "보완해서 다시 오세요."
     ]
    ]
+  },
+  {
+   "t": "2026-12-31T11:45+09:00",
+   "type": "reject",
+   "actor": "office_8",
+   "target": "office_8_ops",
+   "text": "보완 지시",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T11:45+09:00",
+   "type": "approve",
+   "actor": "office_6",
+   "target": "office_6_ops",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T11:45+09:00",
+   "type": "reject",
+   "actor": "office_1",
+   "target": "office_1_l2",
+   "text": "보완 지시",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T12:00+09:00",
+   "type": "meeting",
+   "actor": "intc_sr",
+   "target": "semi_meeting",
+   "text": "인텔 심층 점검 회의 시작합시다.",
+   "demo": true,
+   "dur": 25,
+   "with_": [
+    "intc_biz",
+    "head_semi",
+    "intc_fin_ra",
+    "intc_biz_ra"
+   ],
+   "title": "인텔 심층 분석",
+   "dlg": [
+    [
+     "A",
+     "쟁점 나무부터 그립시다. 가지가 세 개예요."
+    ],
+    [
+     "1",
+     "가장 약한 가지는 어디죠?"
+    ],
+    [
+     "A",
+     "두 번째입니다. 근거가 얇습니다."
+    ],
+    [
+     "1",
+     "그럼 거기부터 깨 봅시다."
+    ],
+    [
+     "0",
+     "반대 자료를 먼저 찾겠습니다."
+    ],
+    [
+     "2",
+     "과거 사례는 제가 뽑을게요!"
+    ],
+    [
+     "A",
+     "좋아요. 오후에 다시 모입시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T12:05+09:00",
+   "type": "report",
+   "actor": "office_8_ops",
+   "target": "office_8",
+   "text": "보완해서 다시 올립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T12:05+09:00",
+   "type": "report",
+   "actor": "office_1_l2",
+   "target": "office_1",
+   "text": "보완해서 다시 올립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-31T12:08+09:00",
+   "type": "approve",
+   "actor": "office_8",
+   "target": "office_8_ops",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T12:08+09:00",
+   "type": "approve",
+   "actor": "office_1",
+   "target": "office_1_l2",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T12:12+09:00",
+   "type": "lunch",
+   "actor": "lab_5_s",
+   "target": "canteen",
+   "text": "근거 등급이 뭐죠? 출처 같이 봐요",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "lab_7"
+   ],
+   "dlg": [
+    [
+     "0",
+     "근거 등급이 뭐죠? 출처 같이 봐요"
+    ],
+    [
+     "1",
+     "숫자로 말씀드리면요, 준비는 다 됐어요"
+    ],
+    [
+     "0",
+     "올해 마지막 점심은 다 같이 해요"
+    ],
+    [
+     "1",
+     "올해 도와주셔서 감사했습니다"
+    ]
+   ],
+   "info": null,
+   "topic": "연말 점심",
+   "table": 6
+  },
+  {
+   "t": "2026-12-31T12:13+09:00",
+   "type": "lunch",
+   "actor": "records_3",
+   "target": "canteen",
+   "text": "출처부터 볼게요",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "records_0",
+    "records_2"
+   ],
+   "dlg": [
+    [
+     "0",
+     "출처부터 볼게요"
+    ],
+    [
+     "1",
+     "그래서 숫자가 뭐예요?"
+    ],
+    [
+     "2",
+     "이건 가설입니다만 폐기 예정이에요"
+    ],
+    [
+     "0",
+     "간행물 표지 어때요?"
+    ],
+    [
+     "1",
+     "올해 기록 결산 고생 많았어요"
+    ],
+    [
+     "2",
+     "체크리스트 반 넘었어요"
+    ]
+   ],
+   "info": null,
+   "topic": "연말 간행물",
+   "table": 11
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "type": "lunch",
+   "actor": "macro_12",
+   "target": "canteen",
+   "text": "숫자로 말씀드리면 올해도 끝이네요",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "macro_11"
+   ],
+   "dlg": [
+    [
+     "0",
+     "숫자로 말씀드리면 올해도 끝이네요"
+    ],
+    [
+     "1",
+     "유가 하락, 어느 섹터가 먼저죠?"
+    ],
+    [
+     "0",
+     "검산은 세 번, 퇴근은 정시로요"
+    ],
+    [
+     "1",
+     "반대로 생각해 보면요"
+    ]
+   ],
+   "info": null,
+   "topic": "연말 마무리",
+   "table": 1
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "type": "lunch",
+   "actor": "lab_4_r",
+   "target": "canteen",
+   "text": "리스크부터 봅시다, 한 장으로 줄였어요",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "lab_8",
+    "lab_7_r"
+   ],
+   "dlg": [
+    [
+     "0",
+     "리스크부터 봅시다, 한 장으로 줄였어요"
+    ],
+    [
+     "1",
+     "표본이 얼마예요? 그것부터 묻죠"
+    ],
+    [
+     "2",
+     "한 줄로 정리하면요, 이건 원칙 문제예요"
+    ],
+    [
+     "0",
+     "철학 연구실장님 의견도 듣고 싶어요"
+    ],
+    [
+     "1",
+     "내년엔 우리 연구실이 앞서야죠"
+    ],
+    [
+     "2",
+     "아, 또 회의실 예약을 깜빡했네요"
+    ]
+   ],
+   "info": null,
+   "topic": "정책 리스크",
+   "table": 5
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "type": "lunch",
+   "actor": "or_biz",
+   "target": "canteen",
+   "text": "반증 조건은요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "or_biz_ra",
+    "or_fin_ra"
+   ],
+   "dlg": [
+    [
+     "0",
+     "반증 조건은요?"
+    ],
+    [
+     "1",
+     "반대로 생각해 보면요"
+    ],
+    [
+     "2",
+     "한 장으로 정리해 봤어요"
+    ],
+    [
+     "0",
+     "심층 분석 전에 논점 맞춰 봐요"
+    ],
+    [
+     "1",
+     "분석 자료 같이 보실래요?"
+    ],
+    [
+     "2",
+     "그래서 숫자가 뭐예요?"
+    ]
+   ],
+   "info": null,
+   "topic": "로레알 분석",
+   "table": 7
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "type": "lunch",
+   "actor": "macro_4",
+   "target": "canteen",
+   "text": "이건 가설입니다, 검증해 보죠",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "macro_4_ra",
+    "goog_sr",
+    "kr_sr"
+   ],
+   "dlg": [
+    [
+     "0",
+     "이건 가설입니다, 검증해 보죠"
+    ],
+    [
+     "1",
+     "제 판단은 이렇습니다"
+    ],
+    [
+     "2",
+     "이건 가설입니다, 아직 확신은 이르죠"
+    ],
+    [
+     "3",
+     "숫자로 말씀드리면요, 우리가 앞서 있어요"
+    ],
+    [
+     "0",
+     "보드에 다시 그려볼게요"
+    ],
+    [
+     "1",
+     "반대 논리부터 세워봤어요"
+    ],
+    [
+     "2",
+     "연말이라고 체크리스트는 안 봐줍니다"
+    ],
+    [
+     "3",
+     "연말이라도 기준은 그대로 갑니다"
+    ]
+   ],
+   "info": null,
+   "topic": "밸류 가설",
+   "table": 8
+  },
+  {
+   "t": "2026-12-31T12:14+09:00",
+   "type": "lunch",
+   "actor": "amzn_sr",
+   "target": "canteen",
+   "text": "근거 등급이 뭐죠? 연말에도 확인해요",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "head_bigtech",
+    "amzn_biz"
+   ],
+   "dlg": [
+    [
+     "0",
+     "근거 등급이 뭐죠? 연말에도 확인해요"
+    ],
+    [
+     "1",
+     "이건 가설입니다만, 애플은 보수적으로 봅시다"
+    ],
+    [
+     "2",
+     "숫자로 말씀드리면요, 이번 메모 괜찮아요"
+    ],
+    [
+     "0",
+     "올해 우리 팀 다들 고생 많았어요"
+    ],
+    [
+     "1",
+     "연말인데 다들 마무리 잘하고 계시죠?"
+    ],
+    [
+     "2",
+     "딱히 챙겨드리는 건 아니고 커피 사왔어요"
+    ]
+   ],
+   "info": null,
+   "topic": "근거 등급",
+   "table": 9
+  },
+  {
+   "t": "2026-12-31T12:16+09:00",
+   "type": "lunch",
+   "actor": "tsla_biz_ra",
+   "target": "canteen",
+   "text": "유가 하락이 수요에 어떨까요",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "with_": [
+    "tsla_biz",
+    "ant_fin"
+   ],
+   "dlg": [
+    [
+     "0",
+     "유가 하락이 수요에 어떨까요"
+    ],
+    [
+     "1",
+     "반대로 생각해 보면요, 유가 하락도 변수죠"
+    ],
+    [
+     "2",
+     "출처부터 볼게요, 표는 제가 만들었어요"
+    ],
+    [
+     "0",
+     "리스크부터 봅시다"
+    ],
+    [
+     "1",
+     "앤트로픽 쪽 표 잘 봤습니다"
+    ],
+    [
+     "2",
+     "좋은 쪽으로 볼 여지도 있습니다"
+    ]
+   ],
+   "info": null,
+   "topic": "유가와 수요",
+   "table": 0
+  },
+  {
+   "t": "2026-12-31T12:28+09:00",
+   "type": "work_start",
+   "actor": "intc_sr",
+   "target": null,
+   "text": "인텔 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-31T12:35+09:00",
+   "type": "consult",
+   "actor": "intc_sr",
+   "target": "macro_8",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-31T12:40+09:00",
+   "type": "report",
+   "actor": "office_5_ops",
+   "target": "office_5",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-31T12:45+09:00",
+   "type": "approve",
+   "actor": "office_5",
+   "target": "office_5_ops",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-31T12:50+09:00",
+   "type": "meeting",
+   "actor": "office_9",
+   "target": "mum_meeting",
+   "text": "뭄바이 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "with_": [
+    "office_9_d",
+    "office_9_l1",
+    "office_9_l2",
+    "office_9_ops"
+   ],
+   "title": "뭄바이 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "뭄바이 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기"
   }
  ],
  "ai": {
   "decided": 307,
   "used": 225,
   "by": "Claude Code agents",
-  "from": "11:27"
+  "from": "11:27",
+  "last": "11:27"
  },
  "intents": {
   "admin_0": "연말 마지막 날, 비품 정리 끝내고 다들 덕담 나누며 마무리하겠다",

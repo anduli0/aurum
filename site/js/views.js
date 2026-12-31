@@ -1,7 +1,7 @@
 import { api, esc, h, price, pct, chg, kstTime, kstDate, staff, face, who, openSearch, openModal, loadErr, REPO_URL } from './util.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
-const roman = i => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][i];
+const roman = i => String(i + 1);
 const tabsHtml = (list, on) => `<div class="tabs" role="tablist">${list.map(([k, l]) => `<button role="tab" data-tab="${k}" class="${k === on ? 'on' : ''}">${l}</button>`).join('')}</div>`;
 function bindTabs(root, fn) { root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.tab); }); }
 const statTag = s => ({ '채점 완료': 'green', '지각': 'red', '미성숙': '', '진행 중': 'gold' }[s] ?? '');
@@ -11,7 +11,7 @@ export async function viewStocks(main) {
   let sm, uni, req; const S = await staff();
   try { [sm, uni, req] = await Promise.all([api('summary.json'), api('universe.json'), api('requests.json')]); } catch (e) { return loadErr(main, e.message); }
   const st = { desk: 'all', ex: 'all', sort: 'desk' };
-  main.innerHTML = h`<div class="eyebrow">COVERAGE · ${uni.stocks.length}종목 · 5개 데스크</div>
+  main.innerHTML = h`<div class="eyebrow">커버리지 · ${uni.stocks.length}종목 · 5개 데스크</div>
     <h1 class="title">종목 보드</h1>
     <p class="lede">오늘 예측은 퀀트 기준 예측입니다. 애널리스트 조정은 로드맵 2단계부터 얹힙니다. 카드를 누르면 지평 10개의 예측과 근거, 성적을 볼 수 있습니다.</p>
     <div class="board-ctrl">
@@ -100,12 +100,12 @@ export async function viewStock(main, tk) {
   const drawSrc = () => {
     body.innerHTML = `<div class="grid2"><div class="panel"><h2 class="sec"><span class="rn">VII</span>종목 자료철 일곱 항목</h2>
       <table class="t">${f.dossier.map(d => `<tr><td>${esc(d.item)}</td><td><span class="tag">${esc(d.state)}</span></td><td class="small faint">${esc(d.note)}</td></tr>`).join('')}</table></div>
-      <div class="panel"><h2 class="sec"><span class="rn">#</span>출처</h2><ol class="sources">${f.sources.map(s => `<li id="src-${s.n}">[${s.n}] ${esc(s.name)} · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--gold)">${esc(s.url)}</a></li>`).join('')}</ol>
+      <div class="panel"><h2 class="sec"><span class="rn">#</span>출처</h2><ol class="sources">${f.sources.map(s => `<li id="src-${s.n}">[${s.n}] ${esc(s.name)} · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol>
       <p class="small muted">원자료는 계산에 필요한 종가·시가만 저장하고, 기사 본문은 저장하지 않습니다.</p></div></div>`;
   };
   const drawScore = () => {
     const rows = ['open', 'close', '1w', '1m', '3m', '6m', '12m'].map(k => ({ hz: k, label: H[k]?.label || k, ...(f.track[k] || {}) }));
-    body.innerHTML = `<p class="small muted">아래는 <b>소급 산출</b>입니다. 과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다면 어땠는지를 채점한 값이며, 실제 예측 원장 성적과 섞지 않습니다. 원장 기준 성적은 만기가 오는 대로 <a href="#/track" style="color:var(--gold)">성적표</a>에 쌓입니다.</p>
+    body.innerHTML = `<p class="small muted">아래는 <b>소급 산출</b>입니다. 과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다면 어땠는지를 채점한 값이며, 실제 예측 원장 성적과 섞지 않습니다. 원장 기준 성적은 만기가 오는 대로 <a href="#/track" style="color:var(--acc)">성적표</a>에 쌓입니다.</p>
       ${trackTable(rows)}<div class="chart-box">${overlayChart(f)}</div>
       <a class="btn ghost" href="#/track?ticker=${f.ticker}">성적표에서 보기 →</a>`;
   };
@@ -145,14 +145,14 @@ function fanChart(f, sel) {
   const ticks = 5, yt = Array.from({ length: ticks }, (_, i) => y0 + (y1 - y0) * i / (ticks - 1));
   const years = []; for (let y = new Date(x0).getFullYear() + 1; Date.UTC(y, 0, 1) < x1; y++) years.push(Date.UTC(y, 0, 1));
   return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${esc(f.name)} 가격과 예측 구간">
-    ${yt.map(v => `<line x1="${P.l}" x2="${Wd - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e2a24"/><text x="${P.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#6f675a" font-family="Jost">${price(v, f.currency)}</text>`).join('')}
-    ${years.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${Hd - P.b}" stroke="#2e2a24" stroke-dasharray="2 4"/><text x="${X(t)}" y="${Hd - 10}" text-anchor="middle" font-size="11" fill="#6f675a" font-family="Jost">${new Date(t).getFullYear()}</text>`).join('')}
-    <polygon points="${area}" fill="rgba(201,162,75,.16)" stroke="rgba(201,162,75,.4)" stroke-width=".8"/>
-    <polyline points="${[[lp[0], lp[1]], ...pts.map(p => [Date.parse(p.target), p.median])].map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}" fill="none" stroke="#e2c27a" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <polyline points="${hist.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="#e8e2d5" stroke-width="1.4"/>
-    ${pts.map(p => `<g><line x1="${X(Date.parse(p.target))}" x2="${X(Date.parse(p.target))}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke="#c9a24b" stroke-width="${p.hz === sel ? 2.5 : 1}"/><circle cx="${X(Date.parse(p.target))}" cy="${Y(p.median)}" r="${p.hz === sel ? 4.5 : 2.6}" fill="${p.hz === sel ? '#e2c27a' : '#0f0e0c'}" stroke="#e2c27a"/>
-      ${p.hz === sel ? `<text x="${X(Date.parse(p.target)) - 8}" y="${Y(p.hi) - 8}" text-anchor="end" font-size="12" fill="#e2c27a" font-family="Jost">${esc(p.label)} ${price(p.median, f.currency)} · ${p.p_up}%</text>` : ''}</g>`).join('')}
-    <circle cx="${X(lp[0])}" cy="${Y(lp[1])}" r="3.5" fill="#e8e2d5"/>
+    ${yt.map(v => `<line x1="${P.l}" x2="${Wd - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9ee"/><text x="${P.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8b95a1">${price(v, f.currency)}</text>`).join('')}
+    ${years.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${Hd - P.b}" stroke="#e6e9ee" stroke-dasharray="2 4"/><text x="${X(t)}" y="${Hd - 10}" text-anchor="middle" font-size="11" fill="#8b95a1">${new Date(t).getFullYear()}</text>`).join('')}
+    <polygon points="${area}" fill="rgba(27,79,156,.16)" stroke="rgba(27,79,156,.4)" stroke-width=".8"/>
+    <polyline points="${[[lp[0], lp[1]], ...pts.map(p => [Date.parse(p.target), p.median])].map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}" fill="none" stroke="#1b4f9c" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <polyline points="${hist.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="#191f28" stroke-width="1.4"/>
+    ${pts.map(p => `<g><line x1="${X(Date.parse(p.target))}" x2="${X(Date.parse(p.target))}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke="#1b4f9c" stroke-width="${p.hz === sel ? 2.5 : 1}"/><circle cx="${X(Date.parse(p.target))}" cy="${Y(p.median)}" r="${p.hz === sel ? 4.5 : 2.6}" fill="${p.hz === sel ? '#1b4f9c' : '#0f0e0c'}" stroke="#1b4f9c"/>
+      ${p.hz === sel ? `<text x="${X(Date.parse(p.target)) - 8}" y="${Y(p.hi) - 8}" text-anchor="end" font-size="12" fill="#1b4f9c">${esc(p.label)} ${price(p.median, f.currency)} · ${p.p_up}%</text>` : ''}</g>`).join('')}
+    <circle cx="${X(lp[0])}" cy="${Y(lp[1])}" r="3.5" fill="#191f28"/>
   </svg>`;
 }
 
@@ -167,10 +167,10 @@ function overlayChart(f) {
     const r = c.slice(Math.max(1, i - 60), i + 1).map((v, k, a) => k ? Math.log(v / a[k - 1]) : 0).slice(1);
     const sd = Math.sqrt(r.reduce((a, x) => a + x * x, 0) / r.length) * Math.sqrt(21) * 0.6745;
     const lo = c[i] * Math.exp(-sd), hi = c[i] * Math.exp(sd), inn = c[i + 21] >= lo && c[i + 21] <= hi;
-    segs.push(`<line x1="${X(i + 21)}" x2="${X(i + 21)}" y1="${Y(lo)}" y2="${Y(hi)}" stroke="${inn ? '#3ba272' : '#d05555'}" stroke-width="3" opacity=".6"/><circle cx="${X(i + 21)}" cy="${Y(c[i + 21])}" r="2.2" fill="${inn ? '#3ba272' : '#d05555'}"/>`);
+    segs.push(`<line x1="${X(i + 21)}" x2="${X(i + 21)}" y1="${Y(lo)}" y2="${Y(hi)}" stroke="${inn ? '#12a150' : '#d64545'}" stroke-width="3" opacity=".6"/><circle cx="${X(i + 21)}" cy="${Y(c[i + 21])}" r="2.2" fill="${inn ? '#12a150' : '#d64545'}"/>`);
   }
-  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="과거 1개월 구간과 실제 가격 겹침"><text x="${P.l}" y="12" font-size="11" fill="#a39a86">1개월 50% 구간(막대)과 실제 종가(점) — 초록 포함, 빨강 이탈 (근사 재계산, 화면 표시용)</text>
-    <polyline points="${c.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#6f675a" stroke-width="1"/>${segs.join('')}</svg>`;
+  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="과거 1개월 구간과 실제 가격 겹침"><text x="${P.l}" y="12" font-size="11" fill="#6b7684">1개월 50% 구간(막대)과 실제 종가(점) — 초록 포함, 빨강 이탈 (근사 재계산, 화면 표시용)</text>
+    <polyline points="${c.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#8b95a1" stroke-width="1"/>${segs.join('')}</svg>`;
 }
 
 function trackTable(rows) {
@@ -197,7 +197,7 @@ export async function viewReports(main) {
     notes: ['애널리스트 노트 없음', '종목 담당 수석의 개인 리포트는 로드맵 2단계(파일럿 3종목)부터 나옵니다.'],
     trends: ['동향 보고 없음', '일일 종합(규제·뉴스, 거시), 해외 사무소 주간 동향, 주간 외신 동향은 3단계와 6단계에서 가동됩니다.'],
     research: ['연구 노트 없음', '연구소 9개 연구실과 해외 사무소는 로드맵 6단계에서 가동됩니다.'] };
-  main.innerHTML = `<div class="eyebrow">PUBLICATIONS</div><h1 class="title">리포트</h1>
+  main.innerHTML = `<div class="eyebrow">리포트</div><h1 class="title">리포트</h1>
     <p class="lede">발행된 리포트는 고치거나 지우지 않습니다. 종목 노트, 데일리, 유가·거시·발언 리포트는 새 자료가 들어올 때마다 스크립트가 실제 수치로 씁니다. 사람이나 AI의 의견은 들어 있지 않습니다.</p>
     ${tabsHtml(tabs, 'all')}<div id="list"></div>`;
   const draw = k => {
@@ -228,14 +228,14 @@ export async function viewReport(main, id) {
   const body = r.body.split('\n## 출처')[0];
   let html = md(body);
   const fc = r.chart ? await api(`forecast/${r.chart}.json`).catch(() => null) : null;
-  for (const s of uni.stocks) html = html.replace(new RegExp(`${s.name}\\(${s.ticker}\\)`, 'g'), `<a href="#/stock/${s.ticker}" style="color:var(--gold2)">${s.name}(${s.ticker})</a>`);
+  for (const s of uni.stocks) html = html.replace(new RegExp(`${s.name}\\(${s.ticker}\\)`, 'g'), `<a href="#/stock/${s.ticker}" style="color:var(--acc2)">${s.name}(${s.ticker})</a>`);
   main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.date)} · ${kstTime(r.published_at)} 발행</div>
     <h1 class="title" style="max-width:860px">${esc(r.title)}</h1>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}<span class="small faint">스크립트 산출 · AI 작성 아님</span></div>
     <div class="stamps" id="stamps">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : '작성'}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
     <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div class="chart-box">${fanChart(fc, '12m')}</div><p class="small faint">차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p></article>
     <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월', '3m': '3개월', '12m': '12개월' })[x.hz] : ''}</span><span class="num">${x.p_up ? x.p_up + '%' : '→'}</span></a>`).join('')}</div>
-    <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--gold)">${esc(s.url)}</a></li>`).join('')}</ol></div></aside></div>`;
+    <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol></div></aside></div>`;
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   main.querySelector('#stamps').onclick = () => openModal(`<div class="sheet-body"><div class="eyebrow">결재 이력</div><h2 class="title" style="font-size:20px">${esc(r.title)}</h2>
     <table class="t"><tr><th>단계</th><th>담당</th><th>결과</th><th>비고</th></tr>${r.approval.map(a => `<tr><td>${esc(a.step)}</td><td>${who(S.get(a.who))}</td><td><span class="st ${a.result}">${esc(a.result)}</span></td><td class="small muted">${esc(a.note || '')}</td></tr>`).join('')}</table>
@@ -248,7 +248,7 @@ export async function viewTrack(main, q) {
   try { [t, uni] = await Promise.all([api('track/summary.json'), api('universe.json')]); } catch (e) { return loadErr(main, e.message); }
   const bt = t.backtest, o = bt.overall, lv = t.live;
   const pre = q.get('ticker');
-  main.innerHTML = `<div class="eyebrow">TRACK RECORD · 기준 ${kstDate(t.as_of)} ${kstTime(t.as_of)}</div><h1 class="title">성적표</h1>
+  main.innerHTML = `<div class="eyebrow">성적표 · 기준 ${kstDate(t.as_of)} ${kstTime(t.as_of)}</div><h1 class="title">성적표</h1>
     <p class="lede">맞은 것과 틀린 것을 모두 공개합니다. 성적은 언제나 기준선(어제 종가 그대로)과 비교합니다. 예측 원장의 실제 성적은 만기가 오는 대로 쌓이며, 그 전까지는 같은 산식으로 과거를 다시 계산한 <b>소급 산출</b>을 따로 표시합니다.</p>
     <div class="stat-row"><div><div class="k">원장 기록</div><div class="v">${lv.ledger_rows.toLocaleString()}</div><div class="s">채점 완료 ${lv.overall.n || 0}건</div></div>
       <div><div class="k">방향 적중 · 소급</div><div class="v">${o.hit}%</div><div class="s">n=${o.n.toLocaleString()}</div></div>
@@ -266,7 +266,7 @@ export async function viewTrack(main, q) {
       <h2 class="sec" style="margin-top:28px"><span class="rn">B</span>소급 산출</h2>${trackTable(bt.by_hz)}`;
     if (k === 'tk') {
       tb.innerHTML = `<p class="small muted">1주·1개월·3개월 지평을 합친 소급 성적.</p><div class="scroll-x"><table class="t"><tr><th>종목</th><th>담당 수석</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">구간 포함</th><th class="n">스킬</th></tr>
-      ${bt.by_ticker.map(r => `<tr class="click ${r.ticker === pre ? 'on' : ''}" data-tk="${r.ticker}" style="${r.ticker === pre ? 'outline:1px solid var(--gold-d)' : ''}"><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${r.cover}%</td><td class="n ${r.enough ? (r.skill > 0 ? 'up' : 'down') : ''}">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}${r.enough ? '' : ' <span class="faint small">표본 부족</span>'}</td></tr>`).join('')}</table></div>`;
+      ${bt.by_ticker.map(r => `<tr class="click ${r.ticker === pre ? 'on' : ''}" data-tk="${r.ticker}" style="${r.ticker === pre ? 'outline:1px solid var(--acc-d)' : ''}"><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${r.cover}%</td><td class="n ${r.enough ? (r.skill > 0 ? 'up' : 'down') : ''}">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}${r.enough ? '' : ' <span class="faint small">표본 부족</span>'}</td></tr>`).join('')}</table></div>`;
       tb.querySelectorAll('[data-tk]').forEach(r => r.onclick = e => { if (!e.target.closest('[data-staff]')) location.hash = `#/stock/${r.dataset.tk}`; });
     }
     if (k === 'who') tb.innerHTML = `<p class="small muted">개인 예측(애널리스트 조정)이 가동되기 전이라 직원 성적은 담당 종목의 기준 예측 성적으로 대신 보입니다. 파워 점수는 ${esc(S.note)}.</p>
@@ -280,10 +280,10 @@ export async function viewTrack(main, q) {
 function calib(bins) {
   const Wd = 360, Hd = 260, P = 34, X = v => P + v / 100 * (Wd - P - 10), Y = v => Hd - P + -v / 100 * (Hd - P - 10);
   return `<svg viewBox="0 0 ${Wd} ${Hd}" style="width:100%;max-width:420px;display:block" role="img" aria-label="보정 곡선">
-    ${[0, 25, 50, 75, 100].map(v => `<line x1="${X(0)}" x2="${X(100)}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e2a24"/><text x="${P - 6}" y="${Y(v) + 4}" font-size="10" fill="#6f675a" text-anchor="end" font-family="Jost">${v}</text><text x="${X(v)}" y="${Hd - 14}" font-size="10" fill="#6f675a" text-anchor="middle" font-family="Jost">${v}</text>`).join('')}
-    <line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="#6f675a" stroke-dasharray="3 4"/>
-    ${bins.map(b => `<circle cx="${X(b.mid)}" cy="${Y(b.freq)}" r="${4 + Math.min(8, Math.log10(b.n) * 2)}" fill="rgba(201,162,75,.5)" stroke="#e2c27a"/><text x="${X(b.mid) + 12}" y="${Y(b.freq) + 4}" font-size="10" fill="#e2c27a" font-family="Jost">${b.bin} → ${b.freq}% (n=${b.n.toLocaleString()})</text>`).join('')}
-    <text x="${X(50)}" y="${Hd - 1}" font-size="10" fill="#a39a86" text-anchor="middle">말한 상승 확률 (%)</text></svg>`;
+    ${[0, 25, 50, 75, 100].map(v => `<line x1="${X(0)}" x2="${X(100)}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9ee"/><text x="${P - 6}" y="${Y(v) + 4}" font-size="10" fill="#8b95a1" text-anchor="end">${v}</text><text x="${X(v)}" y="${Hd - 14}" font-size="10" fill="#8b95a1" text-anchor="middle">${v}</text>`).join('')}
+    <line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="#8b95a1" stroke-dasharray="3 4"/>
+    ${bins.map(b => `<circle cx="${X(b.mid)}" cy="${Y(b.freq)}" r="${4 + Math.min(8, Math.log10(b.n) * 2)}" fill="rgba(27,79,156,.5)" stroke="#1b4f9c"/><text x="${X(b.mid) + 12}" y="${Y(b.freq) + 4}" font-size="10" fill="#1b4f9c">${b.bin} → ${b.freq}% (n=${b.n.toLocaleString()})</text>`).join('')}
+    <text x="${X(50)}" y="${Hd - 1}" font-size="10" fill="#6b7684" text-anchor="middle">말한 상승 확률 (%)</text></svg>`;
 }
 
 // ---------------- 조직 ----------------
@@ -291,7 +291,7 @@ export async function viewOrg(main) {
   const S = await staff(); let floors;
   let cul; try { [floors, cul] = await Promise.all([api('org/floors.json'), api('org/culture.json')]); } catch (e) { return loadErr(main, e.message); }
   const flOf = room => floors.floors.find(f => f.rooms.some(r => r.id === room))?.id;
-  main.innerHTML = `<div class="eyebrow">ORGANIZATION · ${S.size}명</div><h1 class="title">조직</h1>
+  main.innerHTML = `<div class="eyebrow">조직 · ${S.size}명</div><h1 class="title">조직</h1>
     <p class="lede">회장 아래 본부, 연구소, 컴플라이언스의 세 갈래입니다. 성격과 관계는 누구와 협의하고 다투는지, 그리고 화면 연출에만 쓰이고, 수치의 가중에는 성적만 들어갑니다.</p>
     <button class="btn" id="of" style="margin-bottom:18px">업무·경력으로 직원 찾기</button>
     ${tabsHtml([['tree', '조직도'], ['power', '파워 순위'], ['hr', '인사 소식'], ['rel', '관계도']], 'tree')}<div id="ob"></div>`;
@@ -300,7 +300,7 @@ export async function viewOrg(main) {
   const all = [...S.values()];
   const node = (s, extra = '') => `<span class="node" data-staff="${s.id}" role="button" tabindex="0">${face(s)}${esc(s.title)} <small>${esc(s.name)}</small>${extra}</span>`;
   const group = (name, list, room) => `<li><details><summary><span class="node" style="padding-left:12px">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
-    <ul>${list.map(s => `<li>${node(s)}</li>`).join('')}</ul>${room ? `<a class="small" style="color:var(--gold);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
+    <ul>${list.map(s => `<li>${node(s)}</li>`).join('')}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
   const by = f => all.filter(f);
   const draw = k => {
     if (k === 'tree') {
@@ -348,14 +348,14 @@ function relGraph(S) {
   const lines = [];
   for (const id of ids) {
     const s = S.get(id), p = pos[id];
-    if (s.rel.mentor && pos[s.rel.mentor]) lines.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${pos[s.rel.mentor][0]}" y2="${pos[s.rel.mentor][1]}" stroke="#c9a24b" stroke-width="1.2" opacity=".7"/>`);
-    if (s.rel.rival && pos[s.rel.rival] && id < s.rel.rival) lines.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${pos[s.rel.rival][0]}" y2="${pos[s.rel.rival][1]}" stroke="#d05555" stroke-width="1.2" stroke-dasharray="5 4"/>`);
-    for (const c of s.rel.collab) if (pos[c] && id < c) lines.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${pos[c][0]}" y2="${pos[c][1]}" stroke="#3ba272" stroke-width="1"/>`);
+    if (s.rel.mentor && pos[s.rel.mentor]) lines.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${pos[s.rel.mentor][0]}" y2="${pos[s.rel.mentor][1]}" stroke="#1b4f9c" stroke-width="1.2" opacity=".7"/>`);
+    if (s.rel.rival && pos[s.rel.rival] && id < s.rel.rival) lines.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${pos[s.rel.rival][0]}" y2="${pos[s.rel.rival][1]}" stroke="#d64545" stroke-width="1.2" stroke-dasharray="5 4"/>`);
+    for (const c of s.rel.collab) if (pos[c] && id < c) lines.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${pos[c][0]}" y2="${pos[c][1]}" stroke="#12a150" stroke-width="1"/>`);
   }
-  return `<div class="panel"><div style="display:flex;gap:18px;font-size:13px;flex-wrap:wrap" class="muted"><span><b style="color:var(--gold)">━</b> 사수·부사수</span><span><b style="color:var(--down)">╍</b> 경쟁</span><span><b style="color:var(--up)">━</b> 협력</span><span class="faint">주요 인물 ${ids.length}명 · 이름을 누르면 프로필</span></div>
+  return `<div class="panel"><div style="display:flex;gap:18px;font-size:13px;flex-wrap:wrap" class="muted"><span><b style="color:var(--acc)">━</b> 사수·부사수</span><span><b style="color:var(--down)">╍</b> 경쟁</span><span><b style="color:var(--up)">━</b> 협력</span><span class="faint">주요 인물 ${ids.length}명 · 이름을 누르면 프로필</span></div>
     <svg viewBox="0 0 ${Wd} ${Hd}" style="width:100%;display:block" role="img" aria-label="관계도">${lines.join('')}
-    ${ids.map(id => { const s = S.get(id), [x, y] = pos[id]; return `<g data-staff="${id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="24" fill="#e9e2d3" stroke="#c9a24b"/><clipPath id="c-${id}"><circle cx="${x}" cy="${y}" r="23"/></clipPath>
-      <image href="${facePng(s)}" x="${x - 28}" y="${y - 22}" width="56" height="50" clip-path="url(#c-${id})"/><text x="${x}" y="${y + 40}" text-anchor="middle" font-size="11.5" fill="#e8e2d5">${esc(s.title.replace('·플랫폼', ''))}</text></g>`; }).join('')}</svg></div>`;
+    ${ids.map(id => { const s = S.get(id), [x, y] = pos[id]; return `<g data-staff="${id}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="24" fill="#eef1f5" stroke="#1b4f9c"/><clipPath id="c-${id}"><circle cx="${x}" cy="${y}" r="23"/></clipPath>
+      <image href="${facePng(s)}" x="${x - 28}" y="${y - 22}" width="56" height="50" clip-path="url(#c-${id})"/><text x="${x}" y="${y + 40}" text-anchor="middle" font-size="11.5" fill="#191f28">${esc(s.title.replace('·플랫폼', ''))}</text></g>`; }).join('')}</svg></div>`;
 }
 import { portrait } from './chars.js';
 const facePng = s => portrait(s.look, s.id);
@@ -363,7 +363,7 @@ const facePng = s => portrait(s.look, s.id);
 // ---------------- 운영 ----------------
 export async function viewStatus(main) {
   let s; try { s = await api('status.json'); } catch (e) { return loadErr(main, e.message); }
-  main.innerHTML = `<div class="eyebrow">OPERATIONS · ${kstDate(s.date)}</div><h1 class="title">운영</h1>
+  main.innerHTML = `<div class="eyebrow">운영 · ${kstDate(s.date)}</div><h1 class="title">운영</h1>
     <p class="lede">오늘 자동 운영이 어디까지 진행됐고 어디서 막혔는지 그대로 보입니다. 미연동은 미연동으로, 미가동은 미가동으로 적습니다. 마지막 실행 ${kstTime(s.generated_at)} KST.</p>
     <div class="grid2"><div><h2 class="sec"><span class="rn">I</span>오늘 근무 블록</h2><table class="t"><tr><th>블록</th><th>예정</th><th>실제 시작</th><th>상태</th><th>AI</th></tr>
       ${s.blocks.map(b => `<tr><td>${esc(b.name)}${b.note ? `<div class="small faint">${esc(b.note)}</div>` : ''}</td><td class="num small">${esc(b.plan)}</td><td class="num small">${b.start || '—'}</td><td><span class="st ${b.status}">${esc(b.status)}</span></td><td class="small">${b.ai ? '사용' : '없음'}</td></tr>`).join('')}</table></div>
@@ -378,9 +378,9 @@ export async function viewStatus(main) {
 // ---------------- 소개 ----------------
 export async function viewAbout(main) {
   const S = await staff(), cul = await api('org/culture.json');
-  main.innerHTML = `<div class="eyebrow">ABOUT AURUM</div><h1 class="title">정보와 논리로, 확률을 정직하게</h1>
+  main.innerHTML = `<div class="eyebrow">소개</div><h1 class="title">정보와 논리로, 확률을 정직하게</h1>
     <p class="lede">AURUM은 라틴어로 금입니다. 지정한 개별 종목의 주가를 10개 시간 지평으로 예측하고, 그 근거와 과거 성적을 함께 공개하는 AI 리서치 회사입니다.</p>
-    <section class="about-sec"><div class="lab">A<b>AURUM 정신</b></div><div><p style="font-size:20px;color:var(--gold2);margin-top:0">${esc(cul.motto)}</p>
+    <section class="about-sec"><div class="lab">A<b>AURUM 정신</b></div><div><p style="font-size:20px;color:var(--acc2);margin-top:0">${esc(cul.motto)}</p>
       <ul class="credo">${cul.credo.map(c => `<li>${esc(c)}</li>`).join('')}</ul><p class="muted">${cul.ritual.map(esc).join(' · ')}</p></div></section>
     <section class="about-sec"><div class="lab">B<b>일하는 방식</b></div><div><p>리서치 하우스, 전략 컨설팅, 사모펀드의 운영 관행을 정리해 부서마다 맞는 것을 가져왔습니다.</p>
       ${cul.practice.map(p => `<h3 class="ph">${esc(p.from)} → ${esc(p.to)}</h3><ul class="muted">${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`).join('')}</div></section>
@@ -395,7 +395,7 @@ export async function viewAbout(main) {
     <section class="about-sec"><div class="lab">III<b>채점 방법</b></div><div><p>모든 예측은 발행 시각과 함께 추가 전용 원장에 기록하고 고치지 않습니다. 만기가 되면 절대 오차율, 방향 적중, 50% 구간 포함, 분위수 손실로 자동 채점합니다. 대표 성적은 기준선(어제 종가 그대로) 대비 스킬 점수입니다.</p>
       <p>긴 지평은 매일 낸 예측의 기간이 겹쳐 독립된 표본이 아닙니다. 그래서 겹침을 감안한 유효 표본 수를 함께 적고, 표본이 30 미만이면 색을 입히지 않습니다. 개장 15분 전 이후에 기록된 오늘 예측은 지각으로 표시하고 채점에서 뺍니다.</p></div></section>
     <section class="about-sec"><div class="lab">IV<b>한계와 면책</b></div><div><p>예측은 적중을 보장하지 않습니다. 단기 지평에서 기준선을 이기기는 매우 어렵고, 기준선을 못 이기는 지평은 성적표에 그대로 보입니다. 시세는 무료 제공처의 지연 시세이며, 모든 시각은 KST입니다. 빌딩 화면의 업무 연출은 이벤트 기록의 재연이고, AI 부서 가동 전의 장면은 시연으로 표시합니다.</p>
-      <p style="border-left:2px solid var(--gold);padding-left:14px">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></div></section>
+      <p style="border-left:2px solid var(--acc);padding-left:14px">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></div></section>
     <section class="about-sec"><div class="lab">V<b>알림 받는 법</b></div><div><p>텔레그램 채널과 이메일 알림은 <span class="tag">미연동</span> 상태입니다. 로드맵 3단계에서 연결되며, 그 전에는 이 사이트에서 확인해 주세요. 이메일 수신은 운영자에게 요청합니다.</p>
-      <p class="muted">저장소: ${REPO_URL ? `<a href="${REPO_URL}" target="_blank" rel="noopener" style="color:var(--gold)">${REPO_URL}</a>` : '공개 저장소 개설 전 (0단계)'}</p></div></section>`;
+      <p class="muted">저장소: ${REPO_URL ? `<a href="${REPO_URL}" target="_blank" rel="noopener" style="color:var(--acc)">${REPO_URL}</a>` : '공개 저장소 개설 전 (0단계)'}</p></div></section>`;
 }

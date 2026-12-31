@@ -61,10 +61,15 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal().hidden) closeModal(); });
 
 const tipEl = () => document.getElementById('tip');
-export function tip(html, x, y) {
-  const t = tipEl(); if (!html) { t.hidden = true; return; }
-  t.innerHTML = html; t.hidden = false;
+addEventListener('scroll', () => tip(null), { passive: true }); // 스크롤하면 떠 있던 카드가 사람과 어긋나므로 닫는다
+export function tip(html, x, y, above = false) {
+  const t = tipEl(); if (!html) { t.hidden = true; t.classList.remove('card'); return; }
+  t.innerHTML = html; t.hidden = false; t.classList.toggle('card', above);
   const w = t.offsetWidth, hh = t.offsetHeight;
+  if (above) { // 사람 위에 띄운다. 위가 모자라면 아래로
+    t.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2)) + 'px';
+    t.style.top = (y - hh - 10 > 8 ? y - hh - 10 : y + 60) + 'px'; return;
+  }
   t.style.left = Math.min(window.innerWidth - w - 8, x + 14) + 'px';
   t.style.top = Math.min(window.innerHeight - hh - 8, y + 14) + 'px';
 }
@@ -99,7 +104,7 @@ function process(e, all, S) {
     if (w === '*') return { title: '모두' };
     const k = +w; return ['coffee', 'lunch', 'dinner', 'rest'].includes(x.type) ? (k ? S.get(x.with?.[k - 1]) : S.get(x.actor)) : S.get(x.with?.[k]);
   };
-  const step = x => `<li class="${x === e ? 'cur' : ''}"><span class="num faint">${kstTime(x.t)}</span> <b>${KIND[x.type] || x.type}</b> · ${esc(S.get(x.actor)?.title || '')}${S.get(x.target) ? ` → ${esc(S.get(x.target).title)}` : ''}<br>${esc(x.text)}${x.reason ? `<br><span class="small" style="color:#e59a9a">지적: ${esc(Array.isArray(x.reason) ? x.reason[0] : x.reason)}</span>` : ''}
+  const step = x => `<li class="${x === e ? 'cur' : ''}"><span class="num faint">${kstTime(x.t)}</span> <b>${KIND[x.type] || x.type}</b> · ${esc(S.get(x.actor)?.title || '')}${S.get(x.target) ? ` → ${esc(S.get(x.target).title)}` : ''}<br>${esc(x.text)}${x.reason ? `<br><span class="small" style="color:var(--bad)">지적: ${esc(Array.isArray(x.reason) ? x.reason[0] : x.reason)}</span>` : ''}
     ${x.dlg?.length ? `<ul class="dlg">${x.dlg.slice(0, 8).map(([w, t]) => `<li><span class="faint">${esc(speaker(x, w)?.title || '')}</span> “${esc(t)}”</li>`).join('')}</ul>` : ''}</li>`;
   const who = [e.actor, ...(e.with || []), ...(S.get(e.target) ? [e.target] : [])].filter((v, i, a) => S.get(v) && a.indexOf(v) === i);
   return `<div class="eyebrow">${esc(e.t.slice(0, 10))} · ${KIND[e.type] || e.type}${e.title ? ' · ' + esc(e.title) : ''}</div>
@@ -141,7 +146,7 @@ export async function searchStaff(q) {
 }
 export function openSearch(q0 = '') {
   const HINT = ['유가', '트럼프', '반도체', '금리', '회계', '통계학 교수', '금융감독', '스타트업', '하버드', '신약'];
-  openModal(`<div class="sheet-body"><div class="eyebrow">PEOPLE</div><h2 class="title" style="font-size:22px;margin:4px 0 12px">직원 찾기</h2>
+  openModal(`<div class="sheet-body"><h2 class="title" style="font-size:22px;margin:4px 0 12px">직원 찾기</h2>
     <input class="search-in" id="sq" type="search" placeholder="이름, 업무, 종목, 학교, 경력으로 찾기" aria-label="직원 검색" value="${esc(q0)}">
     <div class="chips" style="margin:12px 0">${HINT.map(x => `<button data-hint="${x}">${x}</button>`).join('')}</div><div id="sr" aria-live="polite"></div></div>`, el => {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
@@ -183,7 +188,7 @@ export async function openProfile(id) {
       return `<p class="small muted">개인 조정은 2단계 가동 전입니다. 아래는 담당 종목의 <b>퀀트 기준 예측</b> 소급 성적(1주·1개월·3개월)입니다.</p>
       ${rows.length ? `<table class="t"><tr><th>종목</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">구간 포함</th><th class="n">스킬</th></tr>
       ${rows.map(r => `<tr class="click" onclick="location.hash='#/track?ticker=${r.ticker}'"><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${r.cover}%</td><td class="n">${r.skill?.toFixed(3)}</td></tr>`).join('')}</table>` : '<div class="empty">담당 종목 성적 없음</div>'}
-      <p class="small" style="margin-top:14px">파워 점수 <b class="num" style="font-size:18px;color:var(--gold2)">${s.power}</b> <span class="faint">${esc(S.note)}</span></p>`;
+      <p class="small" style="margin-top:14px">파워 점수 <b class="num" style="font-size:18px;color:var(--acc2)">${s.power}</b> <span class="faint">${esc(S.note)}</span></p>`;
     })(),
     rel: (() => {
       const P = soc?.people?.[id];

@@ -1094,22 +1094,18 @@ def simulate(day, roster, stocks, cut=None):
            "dissent": D.mk.get("dissent"), "events": events,
            "ai": {"decided": len(D.ai), "used": D.ai_used, "by": "Claude Code agents" if D.ai else None},
            "intents": {i: d["intent"] for i, d in D.ai.items() if d.get("intent")}}
-    # 오늘 중간에 에이전트 결정이 들어오면, 이미 공개한 과거는 그대로 두고 결정 시각 뒤부터 새 결정을 따른다
+    # 오늘 중간에 에이전트 결정이 (몇 번이든) 새로 들어와도, 이미 공개한 과거는 그대로 두고 그 뒤부터 새 결정을 따른다
     old = read_json(ROOT / "days" / f"{iso}.json")
     import agents
     dec = agents.load(day)
-    if cut is not None and old and dec and not (old.get("ai") or {}).get("decided"):
-        t0 = f"{iso}T{dec['decided_at']}"
-        for k in ("log", "messenger", "board", "meetings", "notices", "trainings", "events"):
-            rec[k] = sorted([x for x in old.get(k, []) if x["t"] <= t0] + [x for x in rec[k] if x["t"] > t0], key=lambda x: x["t"])
-        rec["ai"]["from"] = dec["decided_at"]
-        events = rec["events"]
-    elif old and (old.get("ai") or {}).get("from"):
-        rec["ai"]["from"] = old["ai"]["from"]
-        t0 = f"{iso}T{old['ai']['from']}"
+    if old and old.get("live"):
+        t0 = f"{iso}T{old['as_of']}"
         for k in ("log", "messenger", "board", "meetings", "notices", "trainings", "events"):
             rec[k] = sorted([x for x in old.get(k, []) if x["t"] <= t0] + [x for x in rec[k] if x["t"] > t0], key=lambda x: x["t"])
         events = rec["events"]
+    if dec:
+        rec["ai"]["from"] = (old or {}).get("ai", {}).get("from") or dec["decided_at"]
+        rec["ai"]["last"] = dec["decided_at"]
     write_json(ROOT / "days" / f"{iso}.json", rec)
     if cut is None:
         st["board_tail"] = (st.get("board_tail", []) + D.board)[-60:]

@@ -34,9 +34,9 @@ export async function viewBuilding(main) {
   let cur = live;
 
   main.innerHTML = h`
-    <div class="eyebrow">AURUM TOWER · 서울</div>
+    <div class="eyebrow">본사 · 서울</div>
     <h1 class="title">최고의 인재가, 최고의 기준으로</h1>
-    <p class="lede">층을 누르면 들어갑니다. <a href="#/guide" style="color:var(--gold)">이용 가이드</a></p>
+    <p class="lede">층을 누르면 들어갑니다. <a href="#/guide" style="color:var(--acc)">이용 가이드</a></p>
     <div class="bld-wrap">
       <div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
         <div class="scene-bar"><span class="num" id="bt"></span><div class="chips" id="bs"><button data-t="" class="on">실시간</button><button data-t="350">출근길</button><button data-t="640">한낮</button><button data-t="1112">퇴근길</button><button data-t="1312">야간조 교대</button></div><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
@@ -125,7 +125,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
       s += `<rect x="${x + 14}" y="${y + 12}" width="${w - 28}" height="${fh - 16}" fill="${lit ? '#f0d08e' : night ? '#1b2438' : '#9dbcd2'}" opacity=".9"/>
         ${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${x + 14 + i * (w - 28) / 6}" y1="${y + 12}" x2="${x + 14 + i * (w - 28) / 6}" y2="${y + fh - 4}" stroke="#2b251d" stroke-width="2"/>`).join('')}
         <path d="M${x + w / 2 - 46} ${y + 10} h92 l10 -8 h-112z" fill="#c9a24b"/>
-        <text x="${x + w / 2}" y="${y + 7}" text-anchor="middle" font-family="Jost" font-size="7" letter-spacing="3" fill="#17140f">AURUM</text>
+        <text x="${x + w / 2}" y="${y + 7}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="7" letter-spacing="3" fill="#17140f">AURUM</text>
         <g transform="translate(${x + w / 2} ${y + fh - 4})"><rect x="-18" y="-34" width="36" height="34" fill="#2b251d"/><rect x="-15" y="-31" width="30" height="31" fill="${lit ? '#ffe7b0' : '#3c4a5c'}" opacity=".85"/>
         <line x1="0" y1="-31" x2="0" y2="0" stroke="#c9a24b" stroke-width="1.5" class="door-spin"/><circle cx="0" cy="-36" r="2" fill="#c9a24b"/></g>`;
     } else if (id === 'B1') {
@@ -139,19 +139,19 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
     const nm = (byId[id]?.name || '').replace(/ · /g, '·'), short = nm.length > 9 ? nm.slice(0, 9) + '…' : nm; // 이름표가 화면 왼쪽 밖으로 나가지 않게
     if (kind === 'annex') {
       s += `<rect x="${x + 4}" y="${y + fh / 2 - 10}" width="${w - 8}" height="20" rx="3" fill="rgba(12,11,9,.82)" stroke="#8a7440" stroke-width=".6"/>
-        <text x="${x + 12}" y="${y + fh / 2 + 4.5}" font-family="Jost" font-size="13" font-weight="600" fill="#e2c27a">${id}</text>
-        <text x="${x + 40}" y="${y + fh / 2 + 4.5}" font-family="Noto Serif KR" font-size="11.5" fill="#f4eee2">${esc(short)}</text>`;
+        <text x="${x + 12}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="13" font-weight="600" fill="#e2c27a">${id}</text>
+        <text x="${x + 40}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="11.5" fill="#f4eee2">${esc(short)}</text>`;
     } else {
       const lw = 46 + short.length * 12.6 + (f.present ? 30 : 0), lx = x - 10 - lw;
       s += `<rect x="${lx}" y="${y + fh / 2 - 11}" width="${lw}" height="22" rx="3" fill="rgba(12,11,9,.78)" stroke="#8a7440" stroke-width=".6"/>
-        <text x="${lx + 8}" y="${y + fh / 2 + 5}" font-family="Jost" font-size="14" font-weight="600" fill="#e2c27a">${id}</text>
-        <text x="${lx + 42}" y="${y + fh / 2 + 4.5}" font-family="Noto Serif KR" font-size="12.5" fill="#f4eee2">${esc(short)}${f.present ? ` <tspan fill="#a39a86" font-size="10.5">${f.present}명</tspan>` : ''}</text>`;
+        <text x="${lx + 8}" y="${y + fh / 2 + 5}" font-family="Pretendard Variable, sans-serif" font-size="14" font-weight="600" fill="#e2c27a">${id}</text>
+        <text x="${lx + 42}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="12.5" fill="#f4eee2">${esc(short)}${f.present ? ` <tspan fill="#a39a86" font-size="10.5">${f.present}명</tspan>` : ''}</text>`;
     }
     const t = f.tasks[0];
     if (t && y < GROUND - 200 && kind !== 'annex') {
       const line = `${esc(byId[id].name)} · ${esc(t.iv.ev.text)}`;
       s += `<g opacity=".95"><line x1="${x + w}" y1="${y + fh / 2}" x2="${x + w + 16}" y2="${y + fh / 2}" stroke="#c9a24b" stroke-width=".8"/><circle cx="${x + w + 18}" cy="${y + fh / 2}" r="2" fill="${t.iv.demo ? '#b6a6e0' : '#5fd39a'}"/>
-        <text x="${x + w + 26}" y="${y + fh / 2 + 4}" font-size="12" fill="#efe7d6" font-family="Noto Serif KR">${line.length > 30 ? line.slice(0, 30) + '…' : line}</text></g>`;
+        <text x="${x + w + 26}" y="${y + fh / 2 + 4}" font-size="12" fill="#efe7d6" font-family="Pretendard Variable, sans-serif">${line.length > 30 ? line.slice(0, 30) + '…' : line}</text></g>`;
     }
     return s + '</g>';
   };
@@ -181,7 +181,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   for (const id of ABOVE) out.push(floorG(id, pos[id]));
   // 별관과 구름다리
   out.push(`<rect x="${AX - 4}" y="${pos.A3[1] - 8}" width="${AW + 8}" height="8" fill="url(#gold)"/>
-    <text x="${AX + AW / 2}" y="${pos.A3[1] - 14}" text-anchor="middle" font-family="Jost" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
+    <text x="${AX + AW / 2}" y="${pos.A3[1] - 14}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
     ${skyBridge(TX + TW, AX, pos.A3[1] + 6, night)}`);
   out.push(floorG('A3', pos.A3, 'annex'), floorG('A2', pos.A2, 'annex'), floorG('A1', pos.A1, 'annex'));
   // 해외 지사 지구본: 누르면 세계 지도로 간다
@@ -191,9 +191,9 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
     <path d="M${gx - 30} ${gy - 18} q14 -10 26 -2 t18 8 q-6 12 -20 10 t-24 -16z M${gx + 4} ${gy + 6} q16 -4 24 6 q-2 16 -14 22 q-12 -8 -10 -28z M${gx - 36} ${gy + 8} q10 2 12 12 q-8 10 -16 4z" fill="#3e7a5a" opacity=".9"/>
     <ellipse cx="${gx}" cy="${gy}" rx="40" ry="14" fill="none" stroke="rgba(226,194,122,.45)"/><ellipse cx="${gx}" cy="${gy}" rx="16" ry="40" fill="none" stroke="rgba(226,194,122,.45)"/>
     ${[[-22, -20], [-4, -24], [10, -8], [24, 4], [-30, 0], [30, -16], [14, 18], [-12, 14]].map(([dx, dy]) => `<circle class="beacon" cx="${gx + dx}" cy="${gy + dy}" r="2.4" fill="#ffd27a"/>`).join('')}
-    <text x="${gx}" y="${gy + 56}" text-anchor="middle" font-family="Jost" font-size="10" letter-spacing="2.5" fill="#e2c27a">GLOBAL OFFICES</text>
-    <text x="${gx}" y="${gy + 69}" text-anchor="middle" font-family="Noto Serif KR" font-size="10" fill="#d8cdb5">해외 지사 12곳</text></g></a>`);
-  out.push(`<text x="${AX + AW + 12}" y="${pos.A2[1] + 32}" font-family="Jost" font-size="0"></text>`);
+    <text x="${gx}" y="${gy + 56}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="2.5" fill="#e2c27a">GLOBAL OFFICES</text>
+    <text x="${gx}" y="${gy + 69}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" fill="#d8cdb5">해외 지사 12곳</text></g></a>`);
+  out.push(`<text x="${AX + AW + 12}" y="${pos.A2[1] + 32}" font-family="Pretendard Variable, sans-serif" font-size="0"></text>`);
   // 지면
   out.push(`<rect x="0" y="${GROUND}" width="900" height="4" fill="#7b6a4f"/><rect x="0" y="${GROUND + 4}" width="900" height="120" fill="#16130f"/>
     <rect x="0" y="${GROUND - 6}" width="900" height="6" fill="#3a332a"/>`);
@@ -206,6 +206,9 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
   el.querySelector('#clocks').innerHTML = `<div><b>${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
+  const bridge = el.querySelector('.bridge'); // 구름다리를 누르면 연구소(A1)로 건너간다
+  if (bridge) { bridge.onclick = () => location.hash = '#/floor/A1'; bridge.onkeydown = e => { if (e.key === 'Enter') location.hash = '#/floor/A1'; };
+    bridge.onmousemove = e => tip('<b>구름다리</b><br><span class="small muted">누르면 연구소로 건너갑니다</span>', e.clientX, e.clientY); bridge.onmouseleave = () => tip(null); }
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     g.onclick = () => location.hash = `#/floor/${id}`;
@@ -220,13 +223,13 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
 // 본관과 연구소 별관을 잇는 유리 구름다리: 금색 트러스, 아치 지붕, 밤에는 불이 켜진다
 function skyBridge(x0, x1, y, night) {
   const w = x1 - x0, h = 34, glass = night ? '#f2cf86' : '#bcd6e6';
-  return `<g class="bridge"><path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6} V${y + h} H${x0}z" fill="${glass}" opacity="${night ? .85 : .7}"/>
+  return `<g class="bridge" role="link" tabindex="0" aria-label="구름다리: 연구소로 건너가기" style="cursor:pointer"><path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6} V${y + h} H${x0}z" fill="${glass}" opacity="${night ? .85 : .7}"/>
     <path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6}" fill="none" stroke="#c9a24b" stroke-width="2"/>
     <rect x="${x0}" y="${y + h - 4}" width="${w}" height="5" fill="#3a3128"/><rect x="${x0}" y="${y + h + 1}" width="${w}" height="2" fill="#c9a24b"/>
     ${Array.from({ length: 5 }, (_, i) => { const xx = x0 + (i + 1) * w / 6; return `<line x1="${xx}" y1="${y + 3 - Math.sin((i + 1) / 6 * Math.PI) * 8}" x2="${xx}" y2="${y + h - 4}" stroke="#c9a24b" stroke-width=".9"/>`; }).join('')}
     ${Array.from({ length: 6 }, (_, i) => `<line x1="${x0 + i * w / 6}" y1="${y + h - 4}" x2="${x0 + (i + 1) * w / 6}" y2="${y + 10}" stroke="rgba(201,162,75,.55)" stroke-width=".6"/>`).join('')}
-    <text x="${x0 + w / 2}" y="${y - 12}" text-anchor="middle" font-family="Jost" font-size="7.5" letter-spacing="2.2" fill="#e2c27a">SKY BRIDGE</text>
-    <text x="${x0 + w / 2}" y="${y + h + 13}" text-anchor="middle" font-family="Noto Serif KR" font-size="9" fill="#f4eee2">구름다리</text></g>`;
+    <text x="${x0 + w / 2}" y="${y - 12}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="7.5" letter-spacing="2.2" fill="#e2c27a">SKY BRIDGE</text>
+    <text x="${x0 + w / 2}" y="${y + h + 13}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="9" fill="#f4eee2">구름다리</text></g>`;
 }
 
 // AURUM 로고: 가는 금선 이중 원 안의 세리프 A 모노그램과 넓은 자간의 세리프 워드마크. 옥상 간판은 밤에 은은하게 빛난다
@@ -240,15 +243,15 @@ function logoSign(cx, base, night) {
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="#0d0b09" stroke="${gold}" stroke-width=".8" ${night ? 'filter="url(#glow)"' : ''}/>
     <rect x="${x + 3.5}" y="${y + 3.5}" width="${w - 7}" height="${h - 7}" fill="none" stroke="${gold}" stroke-width=".35" opacity=".6"/>
     ${logoTile(x + 12, y + 6, 0.95, gold)}
-    <text x="${x + 146}" y="${y + 29}" text-anchor="middle" font-family="Cormorant Garamond, Noto Serif KR, serif" font-size="25" font-weight="500" letter-spacing="9" fill="${gold}">AURUM</text>
+    <text x="${x + 146}" y="${y + 29}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="25" font-weight="500" letter-spacing="9" fill="${gold}">AURUM</text>
     <path d="M${x + 76} ${y + 36} H${x + 120} M${x + 172} ${y + 36} H${x + 216}" stroke="${gold}" stroke-width=".4" opacity=".7"/>
-    <text x="${x + 146}" y="${y + 39}" text-anchor="middle" font-family="Jost" font-size="5.6" letter-spacing="2.6" fill="#a39a86">EST. MMXXVI</text></g>`;
+    <text x="${x + 146}" y="${y + 39}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="5.6" letter-spacing="2.6" fill="#a39a86">EST. MMXXVI</text></g>`;
 }
 
 function renderDir(el, floors, sum) {
   const order = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
-  el.innerHTML = `<h3>FLOOR DIRECTORY<small>층 안내</small></h3>` + order.map(id => {
+  el.innerHTML = `<h3>층 안내</h3>` + order.map(id => {
     const f = sum.get(id), fl = by[id];
     return `<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id.replace(/^A(\d)$/, '별관 A$1')}</span><span>${esc(fl.name)}</span>
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;

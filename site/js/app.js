@@ -44,7 +44,7 @@ async function route() {
     try { await fn(m, q); } catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
     return;
   }
-  main.innerHTML = '<div class="empty"><b>없는 화면입니다</b><a href="#/" style="color:var(--gold)">빌딩으로 돌아가기</a></div>';
+  main.innerHTML = '<div class="empty"><b>없는 화면입니다</b><a href="#/" style="color:var(--acc)">빌딩으로 돌아가기</a></div>';
 }
 
 async function chrome() {

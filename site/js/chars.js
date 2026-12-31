@@ -353,7 +353,7 @@ export function drawEmote(c, kind, t) {
   } else if (kind === 'approve' || kind === 'reject') {
     const col = kind === 'approve' ? '#3ba272' : '#d05555';
     c.rotate(-0.18); c.fillStyle = 'rgba(255,253,247,.94)'; ell(c, 0, 0, 10, 10); c.fill(); c.strokeStyle = col; c.lineWidth = 1.4; c.stroke(); c.lineWidth = 0.6; ell(c, 0, 0, 7.8, 7.8); c.stroke();
-    c.fillStyle = col; c.font = '700 6.5px "Noto Serif KR", serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(kind === 'approve' ? '승인' : '반려', 0, 0.4); c.textBaseline = 'alphabetic';
+    c.fillStyle = col; c.font = '700 6.5px "Pretendard Variable", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(kind === 'approve' ? '승인' : '반려', 0, 0.4); c.textBaseline = 'alphabetic';
   } else if (kind === 'dots') {
     c.fillStyle = 'rgba(255,255,255,.9)'; rr(c, -9, -5, 18, 10, 5); c.fill();
     c.fillStyle = '#6d6252'; for (let i = 0; i < 3; i++) { ell(c, -4 + i * 4, 0 - (Math.floor(t * 3) % 3 === i ? 1 : 0), 1.1, 1.1); c.fill(); }
