@@ -2,7 +2,7 @@
  "date": "2027-01-01",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "01:19",
+ "as_of": "01:35",
  "log": [],
  "messenger": [],
  "board": [],
@@ -37,7 +37,7 @@
     "META"
    ],
    "real": true,
-   "reach": 2
+   "reach": 3
   },
   {
    "id": 1,
@@ -48,7 +48,7 @@
     "NVDA"
    ],
    "real": true,
-   "reach": 2
+   "reach": 3
   },
   {
    "id": 2,
@@ -59,7 +59,7 @@
     "ANT"
    ],
    "real": true,
-   "reach": 6
+   "reach": 3
   },
   {
    "id": 3,
@@ -70,7 +70,7 @@
     "PLTR"
    ],
    "real": true,
-   "reach": 1
+   "reach": 3
   },
   {
    "id": 4,
@@ -81,7 +81,7 @@
     "SPCX"
    ],
    "real": true,
-   "reach": 1
+   "reach": 2
   },
   {
    "id": 5,
@@ -92,7 +92,7 @@
     "KER"
    ],
    "real": true,
-   "reach": 0
+   "reach": 9
   },
   {
    "id": 6,
@@ -101,7 +101,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 2
+   "reach": 3
   }
  ],
  "relations": [],

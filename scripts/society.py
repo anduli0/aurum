@@ -1260,16 +1260,16 @@ def teamwork(D):
 
 
 def industry_work(D):
-    """산업 동향 분석팀과 섹터 분석팀의 하루: 맡은 섹터를 실제 보도와 시세로 점검하고, 해당 데스크 과장에게 쪽지로 넘기고, 팀장이 CIO에게 보고한다."""
+    """산업 동향 분석팀, 섹터 분석팀, 기술적분석 데스크, 퀀트팀의 하루: 맡은 섹터를 실제 보도와 시세로 점검하고, 해당 데스크 과장에게 쪽지로 넘기고, 팀장이 CIO에게 보고한다."""
     import industry
     S = D.S
     if D.wd >= 5:
         return
-    for room, tag in (("industry_desk", "산업 동향"), ("sector_desk", "섹터 분석")):
+    for room, tag, boss in (("industry_desk", "산업 동향", "cio"), ("sector_desk", "섹터 분석", "cio"), ("ta_desk", "기술적 분석", "qh"), ("quant_room", "계량 분석", "qh")):
         team = [i for i in S if S[i]["room"] == room]
         if not team:
             continue
-        lead = next((i for i in team if S[i]["rank"] == "팀장"), team[0])
+        lead = next((i for i in team if S[i]["rank"] in ("팀장", "수석 애널리스트")), team[0])
         for k, i in enumerate(x for x in team if x != lead):
             j = council.judge(D, i, set())
             m = S[i]["hours"][0] + 25 + k * 5
@@ -1277,13 +1277,16 @@ def industry_work(D):
                 continue
             D.add(m, "work_start", i, None, j["why"], dur=30, tag=tag)
             desk = next((d for d, n in (("bigtech", "빅테크"), ("semi", "반도체"), ("growth", "신성장"), ("consumer", "소비재"), ("health", "헬스케어")) if n in S[i]["title"]), None)
+            st_ = next((x for x in D.soc.stocks if j.get("subj", "").startswith(x["name"] + " ")), None)
+            if st_ and room in ("ta_desk", "quant_room") and st_["senior"] in S:  # 차트와 계량으로 본 것은 그 종목의 수석에게 넘긴다
+                D.memo(m + 35, i, st_["senior"], f"{tag}: {j['subj']}", f"{j['why']} {j['pos'] if isinstance(j['pos'], str) else j['pos'][0]} {j['flip']}", cc=[x for x in st_["team"][1:] if x in S], att=[(f"{st_['name']} 자료철", f"#/stock/{st_['ticker']}")])
             if desk and f"head_{desk}" in S:  # 그 섹터를 보는 과장에게 넘긴다. 수석들이 참조로 받는다
                 D.memo(m + 35, i, f"head_{desk}", f"{tag}: {industry.QUERY[desk][1]}", f"{j['why']} {j['pos'] if isinstance(j['pos'], str) else j['pos'][0]}", cc=[s["senior"] for s in D.soc.stocks if s["desk"] == desk][:3], att=[("섹터와 산업 동향 표", "#/stocks")])
         j = council.judge(D, lead, set())
-        m = 11 * 60 + 5 + (20 if room == "sector_desk" else 0)
-        if j and "cio" in S and D.free(lead, m, m + 6) and D.free("cio", m, m + 6):
-            ok = D.ok(lead, "cio", f"{tag} 보고")
-            D.add(m, "report", lead, "cio", f"{tag} 보고", dur=6, dlg=habits.receive(S["cio"], [["A", j["why"]], ["A", j["pos"] if isinstance(j["pos"], str) else j["pos"][0]], ["B", "종목팀에는 넘겼습니까?"], ["A", "해당 과장과 수석들에게 쪽지로 넘겼습니다. " + j["flip"]], ["B", "좋습니다. 데일리에 넣읍시다." if ok else "한 줄이 모자랍니다. 근거를 더 붙여 다시 오세요."]]))
+        m = 11 * 60 + 5 + {"industry_desk": 0, "sector_desk": 20, "ta_desk": 0, "quant_room": 20}[room]
+        if j and boss in S and D.free(lead, m, m + 6) and D.free(boss, m, m + 6):
+            ok = D.ok(lead, boss, f"{tag} 보고")
+            D.add(m, "report", lead, boss, f"{tag} 보고", dur=6, dlg=habits.receive(S[boss], [["A", j["why"]], ["A", j["pos"] if isinstance(j["pos"], str) else j["pos"][0]], ["B", "종목팀에는 넘겼습니까?"], ["A", ("해당 종목 수석들에게 쪽지로 넘겼습니다. " if boss == "qh" else "해당 과장과 수석들에게 쪽지로 넘겼습니다. ") + j["flip"]], ["B", "좋습니다. 데일리에 넣읍시다." if ok else "한 줄이 모자랍니다. 근거를 더 붙여 다시 오세요."]]))
     R = industry.sector(D.soc.stocks)
     if len(R) >= 2 and any(S[i]["room"] == "sector_desk" for i in S):
         D.notices.append({"t": at(D.day, 11 * 60 + 40), "cat": "섹터", "title": f"[섹터] 20일 기준 가장 앞선 섹터는 {R[0]['name']}, 가장 뒤진 섹터는 {R[-1]['name']}", "body": " / ".join(f"{x['rank']}. {x['name']} {x['ex20']:+.1f}%p" for x in R) + " (S&P 500 대비 초과 수익)"})

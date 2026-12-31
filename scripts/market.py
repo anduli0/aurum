@@ -28,10 +28,11 @@ def parse(res, market):
     q = res["indicators"]["quote"][0]
     adj = res["indicators"].get("adjclose", [{}])[0].get("adjclose") or q["close"]
     rows = {}
-    for t, o, c, a in zip(res["timestamp"], q["open"], q["close"], adj):
+    vol = q.get("volume") or [None] * len(res["timestamp"])
+    for t, o, c, a, v in zip(res["timestamp"], q["open"], q["close"], adj, vol):
         if c is None or o is None or a is None:
             continue  # 빠진 봉은 메우지 않는다
-        rows[dt.datetime.fromtimestamp(t, tz).date().isoformat()] = (round(o, 4), round(c, 4), round(a, 6))
+        rows[dt.datetime.fromtimestamp(t, tz).date().isoformat()] = (round(o, 4), round(c, 4), round(a, 6), v)
     m = res["meta"]
     d = sorted(rows)
     today = dt.datetime.now(tz).date()
@@ -41,7 +42,7 @@ def parse(res, market):
         d = d[:-1]
     return {
         "partial": partial,
-        "d": d, "o": [rows[k][0] for k in d], "c": [rows[k][1] for k in d], "a": [rows[k][2] for k in d],
+        "d": d, "o": [rows[k][0] for k in d], "c": [rows[k][1] for k in d], "a": [rows[k][2] for k in d], "v": [rows[k][3] for k in d],  # 거래량 (기술적분석 데스크의 매물대·거래량 분석)
         "quote": {"price": m.get("regularMarketPrice"),  # 전일 대비는 일봉 끝 두 개로 계산한다
                   "time": dt.datetime.fromtimestamp(m["regularMarketTime"], KST).isoformat(timespec="minutes"),
                   "currency": m.get("currency"), "name": m.get("longName")},

@@ -165,6 +165,12 @@ def beyond(s):
     pl = industry.place(s, read_json(COMPANY / "universe.json")["stocks"])
     if pl:
         out.append({"item": "섹터 위치", "state": "확인", "note": pl["fact"], "links": []})
+    import technical
+    T, Q = technical.ta(s), technical.quantx(s, read_json(COMPANY / "universe.json")["stocks"])
+    if T:  # 기술적분석 데스크가 본 것
+        out.append({"item": "차트·거래량", "state": "확인" if any(x["key"] in ("ta_vol", "ta_shelf") for x in T) else "일부 확인", "note": " ".join(x["fact"] for x in T[:3]) + ("" if any(x["key"] in ("ta_vol", "ta_shelf") for x in T) else " 거래량은 아직 받지 못해 매물대는 보지 못했습니다."), "links": []})
+    if Q:  # 퀀트가 계산한 것
+        out.append({"item": "계량 신호", "state": "확인", "note": " ".join(x["fact"] for x in Q[:2]), "links": []})
     return out
 
 

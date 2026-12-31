@@ -195,9 +195,21 @@ def judge(D, i, used, focus=None, want=None):
         cand = [{"track": track, "voice": voice, "gate": gate}.get(k, lambda: macro(k))(), *(macro(x) for x in ("SPX", "US10Y", "GOLD", "KRW"))]
     elif i.startswith(("quant", "valid", "stress", "qh")):
         cand = [track(), gate()]
+        if i.startswith("quant"):  # 퀀트: 맡은 방법(닮은 국면, 규칙 매매, 순위)으로 그날 크게 움직인 종목을 실제로 계산한다
+            import technical
+            ts = sorted(D.soc.stocks, key=lambda x: -_day(x["ticker"]))[:4]
+            ts = ts[sum(map(ord, i)) % 4:] + ts[:sum(map(ord, i)) % 4]  # 사람마다 다른 종목부터 본다
+            want = "q_alike" if any(k in s["title"] for k in ("머신러닝", "인공지능")) else "q_rule" if "알고리즘" in s["title"] else "q_rank" if "계량" in s["title"] else None
+            tq = [{"key": x["key"] + st_["ticker"], "mat": x["mat"], "subj": x["subj"], "pos": x["up"] if sum(map(ord, i)) % 2 else x["down"], "why": x["fact"], "flip": x["flip"]}
+                  for st_ in ts for x in _once(("tq", st_["ticker"]), lambda: technical.quantx(st_, D.soc.stocks)) if want is None or x["key"] == want]
+            cand = tq + cand if want else cand + tq
     elif i.startswith("ta_"):
-        ts = sorted((x["ticker"] for x in D.soc.stocks), key=lambda t: -_day(t))[:3]
-        cand = [stock(D, t, "fin") for t in ts]
+        import technical
+        ts = sorted(D.soc.stocks, key=lambda x: -_day(x["ticker"]))[:4]
+        ts = ts[sum(map(ord, i)) % 4:] + ts[:sum(map(ord, i)) % 4]
+        want = "ta_shelf" if "매물대" in s["title"] else "ta_vol" if "거래량" in s["title"] else "ta_trend" if any(k in s["title"] for k in ("차트", "추세")) else "ta_rsi" if any(k in s["title"] for k in ("모멘텀", "지표")) else None
+        cand = [{"key": x["key"] + st_["ticker"], "mat": x["mat"], "subj": x["subj"], "pos": x["up"] if sum(map(ord, i)) % 2 else x["down"], "why": x["fact"], "flip": x["flip"]}
+                for st_ in ts for x in _once(("ta", st_["ticker"]), lambda: technical.ta(st_)) if want is None or x["key"] == want] + [stock(D, st_["ticker"], "fin") for st_ in ts[:3]]
     elif i.startswith("sns_"):
         cand = [voice(), macro("VIX")]
     elif i.startswith(("comp", "audit")):

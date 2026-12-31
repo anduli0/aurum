@@ -16,6 +16,7 @@ const FLOOR_FILL = {
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
+let KEEPALL = false; // 한눈에 보기 상태로 층을 옮겼는가
 let BLOCK = []; // 말풍선과 이름표가 가리면 안 되는 자리 [x, y, w, h]: 방 명판, 팀 팻말, 현수막
 let KEEP = null; // 다시 보기 중인 날짜와 시각. 실시간을 누르기 전까지 층을 옮겨도 이어진다
 let PK = 1; // 방 명판의 배율: 화면에서 13px쯤으로 읽히게 한다
@@ -189,6 +190,14 @@ function paintRoom(c, r, fl, books) {
       c.fillStyle = '#4b3424'; rr(c, cx - 11, y + 80, 22, 13, 2); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(cx - 8, y + 83, 16, 2); // 연단
       for (const k of [-1, 1]) { const g = c.createRadialGradient(cx + k * 110, y + 60, 4, cx + k * 110, y + 60, 90); g.addColorStop(0, 'rgba(255,236,170,.22)'); g.addColorStop(1, 'rgba(255,236,170,0)'); c.fillStyle = g; c.fillRect(x + 6, y + 6, w - 12, 150); }
       for (const k of [-1, 1]) { c.fillStyle = '#f4ecd6'; c.beginPath(); c.arc(cx + k * (w / 2 - 44), y + 62, 9, 0, 7); c.fill(); c.fillStyle = '#3d7448'; c.beginPath(); c.arc(cx + k * (w / 2 - 44), y + 56, 7, 0, 7); c.fill(); } // 꽃
+      break;
+    }
+    case 'store': { // 자재실: 철제 선반에 상자, 바닥에 팔레트와 손수레
+      for (let s = 0; s < 2; s++) { const sy = y + 16 + s * 62;
+        c.fillStyle = '#5b6472'; c.fillRect(x + 12, sy, w - 24, 3); c.fillRect(x + 12, sy + 44, w - 24, 3); c.fillRect(x + 12, sy, 3, 50); c.fillRect(x + w - 15, sy, 3, 50); c.fillRect(x + w / 2 - 1, sy, 3, 50);
+        for (let i = x + 18; i < x + w - 40; i += 30) { const bh = 22 + hash(i + 'b' + s) % 14, bw = 22 + hash(i + 'w' + s) % 5; c.fillStyle = ['#b98d5a', '#a67c4d', '#c79d68'][hash(i + 'c' + s) % 3]; c.fillRect(i, sy + 44 - bh, bw, bh); c.fillStyle = 'rgba(60,40,20,.35)'; c.fillRect(i + bw / 2 - 2, sy + 44 - bh, 4, bh); c.fillStyle = '#f1ead9'; c.fillRect(i + 3, sy + 44 - bh + 5, 8, 5); } }
+      c.fillStyle = '#8a6a43'; c.fillRect(x + 16, y + hh - 34, 54, 6); c.fillStyle = '#b98d5a'; c.fillRect(x + 20, y + hh - 58, 22, 24); c.fillRect(x + 44, y + hh - 52, 22, 18); c.fillStyle = '#c79d68'; c.fillRect(x + 30, y + hh - 76, 22, 18); // 팔레트에 쌓은 상자
+      c.strokeStyle = '#2f6fb3'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(x + w - 44, y + hh - 70); c.lineTo(x + w - 44, y + hh - 22); c.lineTo(x + w - 20, y + hh - 22); c.stroke(); c.fillStyle = '#22262d'; c.beginPath(); c.arc(x + w - 40, y + hh - 18, 4.5, 0, 7); c.fill(); // 손수레
       break;
     }
     case 'server': {
@@ -552,7 +561,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       st.z = z; fit(); stage.scrollLeft = sx; stage.scrollTop = sy; }, { passive: false });
     stage.addEventListener('touchend', () => { d0 = 0; }); }
   const showAll = on => { st.all = on; st.z = 1; if (on) focus = null; main.querySelector('#fwrap').classList.toggle('all', on); document.body.classList.toggle('noscroll', on); fit(); };
-  main.querySelector('#allv').onclick = main.querySelector('#allf').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll');
+  main.querySelector('#allv').onclick = main.querySelector('#allf').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll'); if (KEEPALL) { KEEPALL = false; showAll(true); }
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 
   async function loadDay() {
@@ -863,6 +872,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     if (a && !focus && (a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
     if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if (!a && atLift(x, y)) { // 엘리베이터: 층 버튼 창
+      KEEPALL = !!st.all;
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
       popover(`<div class="eyebrow">${br ? '해외 지사 이동' : fid[0] === 'A' ? '연구소 엘리베이터' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
         ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : fid[0] === 'A' ? '<p class="small muted" style="margin:8px 0 0">본사는 A3 복도 끝 문으로 건너갑니다.</p>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);

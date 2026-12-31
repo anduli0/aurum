@@ -2,7 +2,7 @@
  "date": "2027-01-01",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "01:19",
+ "as_of": "01:35",
  "log": [],
  "messenger": [],
  "board": [],
@@ -37,7 +37,7 @@
     "META"
    ],
    "real": true,
-   "reach": 2
+   "reach": 3
   },
   {
    "id": 1,
@@ -48,7 +48,7 @@
     "NVDA"
    ],
    "real": true,
-   "reach": 2
+   "reach": 3
   },
   {
    "id": 2,
@@ -59,7 +59,7 @@
     "ANT"
    ],
    "real": true,
-   "reach": 6
+   "reach": 3
   },
   {
    "id": 3,
@@ -70,7 +70,7 @@
     "PLTR"
    ],
    "real": true,
-   "reach": 1
+   "reach": 3
   },
   {
    "id": 4,
@@ -81,7 +81,7 @@
     "SPCX"
    ],
    "real": true,
-   "reach": 1
+   "reach": 2
   },
   {
    "id": 5,
@@ -92,7 +92,7 @@
     "KER"
    ],
    "real": true,
-   "reach": 0
+   "reach": 9
   },
   {
    "id": 6,
@@ -101,7 +101,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 2
+   "reach": 3
   }
  ],
  "relations": [],
@@ -276,6 +276,42 @@
    "sim": true,
    "dur": 30,
    "ref": "#/stock/NVDA",
+   "tag": "장중 점검"
+  },
+  {
+   "t": "2027-01-01T01:21+09:00",
+   "type": "work_start",
+   "actor": "tsm_biz_ra",
+   "target": null,
+   "text": "TSMC, 생각을 바꿀 조건을 장중 흐름에 대 봅니다. 하루에 6% 넘게 빠지면 이 답부터 폐기하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "ref": "#/stock/TSM",
+   "tag": "장중 점검"
+  },
+  {
+   "t": "2027-01-01T01:24+09:00",
+   "type": "work_start",
+   "actor": "spcx_fin_ra",
+   "target": null,
+   "text": "스페이스X, 생각을 바꿀 조건을 장중 흐름에 대 봅니다. 다음 분기 매출 증가율이 81% 아래로 내려오면 생각을 바꾸겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "ref": "#/stock/SPCX",
+   "tag": "장중 점검"
+  },
+  {
+   "t": "2027-01-01T01:27+09:00",
+   "type": "work_start",
+   "actor": "pfe_biz_ra",
+   "target": null,
+   "text": "화이자, 생각을 바꿀 조건을 장중 흐름에 대 봅니다. 헬스케어 섹터의 초과 수익이 0 위로 올라오면 이 읽기를 바꾸겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "ref": "#/stock/PFE",
    "tag": "장중 점검"
   }
  ],

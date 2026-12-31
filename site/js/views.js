@@ -14,9 +14,10 @@ export async function viewStocks(main) {
   main.innerHTML = h`<div class="eyebrow">분석 대상 종목 ${uni.stocks.length}개 · 데스크 5곳</div>
     <h1 class="title">종목 보드</h1>
     <div class="board-ctrl">
-      <div class="chips" id="f-desk"><button data-v="all" class="on">전체 데스크</button>${uni.desks.map(d => `<button data-v="${d.id}">${esc(d.name)}</button>`).join('')}</div>
-      <div class="chips" id="f-ex"><button data-v="all" class="on">전 거래소</button><button data-v="US">미국</button><button data-v="PA">파리</button></div>
-      <div class="chips" id="f-sort"><button data-v="desk" class="on">데스크순</button><button data-v="p">상승 확률순</button><button data-v="conf">신뢰도순</button></div>
+      <div class="chips tabrow" id="f-desk"><button data-v="all" class="on">전체 데스크</button>${uni.desks.map(d => `<button data-v="${d.id}">${esc(d.name)}</button>`).join('')}</div>
+      <details class="acc opt"><summary><span>거래소 · 정렬</span><span class="muted small" id="optv">전 거래소 · 데스크순</span></summary>
+        <div class="opt-b"><div class="chips" id="f-ex"><button data-v="all" class="on">전 거래소</button><button data-v="US">미국</button><button data-v="PA">파리</button></div>
+        <div class="chips" id="f-sort"><button data-v="desk" class="on">데스크순</button><button data-v="p">상승 확률순</button><button data-v="conf">신뢰도순</button></div></div></details>
       <span style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn" id="req" href="${REPO_URL ? REPO_URL + '/issues/new?template=stock-request.yml' : '#/about'}" ${REPO_URL ? 'target="_blank" rel="noopener"' : ''}>종목 요청</a>
       </span>
     </div>
@@ -47,12 +48,13 @@ export async function viewStocks(main) {
     if (st.sort !== 'desk') { el.innerHTML = `<div class="cards">${cs.map(card).join('')}</div>`; return; }
     el.innerHTML = uni.desks.filter(d => cs.some(c => c.desk === d.id)).map((d, i) => {
       const hd = S.get(`head_${d.id}`);
-      return `<section class="desk-block"><div class="desk-head"><span class="eyebrow">${roman(i)} · ${d.floor}</span><h3>${esc(d.name)} 데스크</h3>
-        <span class="who">${who(hd)} <span class="num faint">${esc(hd.name)}</span></span></div>
-        <div class="cards">${cs.filter(c => c.desk === d.id).map(card).join('')}</div></section>`;
+      const mine = cs.filter(c => c.desk === d.id), up = mine.filter(c => (c.m12.p_up || 0) >= 50).length;
+      return `<details class="acc desk-acc" ${i === 0 || st.desk !== 'all' ? 'open' : ''}><summary><span class="da-l"><span class="eyebrow">${roman(i)} · ${d.floor}</span><b>${esc(d.name)} 데스크</b><span class="who">${who(hd)}</span></span>
+        <span class="da-r"><b>${mine.length}종목</b><small><span class="up">▲ ${up}</span> <span class="down">▼ ${mine.length - up}</span></small></span></summary>
+        <div class="cards">${mine.map(card).join('')}</div></details>`;
     }).join('');
   };
-  for (const [id, k] of [['f-desk', 'desk'], ['f-ex', 'ex'], ['f-sort', 'sort']]) main.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { st[k] = b.dataset.v; main.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  for (const [id, k] of [['f-desk', 'desk'], ['f-ex', 'ex'], ['f-sort', 'sort']]) main.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => { st[k] = b.dataset.v; main.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle('on', x === b)); main.querySelector('#optv').textContent = [...main.querySelectorAll('#f-ex .on, #f-sort .on')].map(x => x.textContent).join(' · '); draw(); });
   draw();
   main.querySelector('#board').addEventListener('click', e => { if (e.target.closest('[data-staff]')) e.preventDefault(); });
 }
