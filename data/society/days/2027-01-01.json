@@ -2,7 +2,7 @@
  "date": "2027-01-01",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "08:11",
+ "as_of": "08:31",
  "log": [
   {
    "t": "2027-01-01T06:41+09:00",
@@ -20,6 +20,258 @@
    "text": "앤트로픽 긴급 점검 회의 (-5.7%)는 참석자 일정이 맞지 않아 이번에는 열리지 않았다.",
    "who": [
     "head_growth"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] CIO가 '5종목 오르고 18종목 내린 하루, 가장 크게 움직' 초안을 써서 수석 이코노미스트에게 올렸다.",
+   "who": [
+    "cio"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 거시과장이 '금리 5.20%, 변동성 지수 17.6. 분석 대상' 초안을 써서 수석 이코노미스트에게 올렸다.",
+   "who": [
+    "head_macro"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 애플 수석이 '애플, 평소보다 조용한 흐름 속에 한 달 구간이 9' 초안을 써서 빅테크·플랫폼과장에게 올렸다.",
+   "who": [
+    "aapl_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 아스테라랩스 수석이 '아스테라랩스, 석 달 동안 지수보다 43%p 뒤처졌' 초안을 써서 반도체과장에게 올렸다.",
+   "who": [
+    "alab_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] AMD 수석이 'AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간' 초안을 써서 반도체과장에게 올렸다.",
+   "who": [
+    "amd_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 아마존 수석이 '아마존, 석 달 동안 지수보다 12%p 앞섰지만 한' 초안을 써서 빅테크·플랫폼과장에게 올렸다.",
+   "who": [
+    "amzn_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 앤트로픽 수석이 '앤트로픽, 12개월 상승 확률은 52%이나 한 달 ' 초안을 써서 신성장과장에게 올렸다.",
+   "who": [
+    "ant_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 코스트코 수석이 '코스트코, 석 달 동안 지수보다 19%p 앞섰지만 ' 초안을 써서 소비재·럭셔리과장에게 올렸다.",
+   "who": [
+    "cost_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 알파벳 C 수석이 '알파벳 C, 1년 저점 부근이지만 12개월 상승 확' 초안을 써서 빅테크·플랫폼과장에게 올렸다.",
+   "who": [
+    "goog_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 인텔 수석이 '인텔, 석 달 동안 지수보다 44%p 뒤처졌지만 한' 초안을 써서 반도체과장에게 올렸다.",
+   "who": [
+    "intc_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 존슨앤존슨 수석이 '존슨앤존슨, 12개월 상승 확률은 66%이나 한 달' 초안을 써서 헬스케어과장에게 올렸다.",
+   "who": [
+    "jnj_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 케링 수석이 '케링, 1년 저점 부근이지만 12개월 상승 확률은 ' 초안을 써서 소비재·럭셔리과장에게 올렸다.",
+   "who": [
+    "ker_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 크로거 수석이 '크로거, 석 달 동안 지수보다 24%p 앞섰지만 한' 초안을 써서 소비재·럭셔리과장에게 올렸다.",
+   "who": [
+    "kr_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 일라이릴리 수석이 '일라이릴리, 석 달 동안 지수보다 22%p 앞섰지만' 초안을 써서 헬스케어과장에게 올렸다.",
+   "who": [
+    "lly_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] LVMH 수석이 'LVMH, 1년 저점 부근이지만 12개월 상승 확률' 초안을 써서 소비재·럭셔리과장에게 올렸다.",
+   "who": [
+    "mc_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 메타 수석이 '메타, 12개월 상승 확률은 62%이나 한 달 안의' 초안을 써서 빅테크·플랫폼과장에게 올렸다.",
+   "who": [
+    "meta_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 마이크로소프트 수석이 '마이크로소프트, 12개월 상승 확률은 69%이나 한' 초안을 써서 빅테크·플랫폼과장에게 올렸다.",
+   "who": [
+    "msft_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 마이크론 수석이 '마이크론, 흔들림이 평소의 1.5배로 커져 짧은 기' 초안을 써서 반도체과장에게 올렸다.",
+   "who": [
+    "mu_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 엔비디아 수석이 '엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 기' 초안을 써서 반도체과장에게 올렸다.",
+   "who": [
+    "nvda_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 로레알 수석이 '로레알, 1년 고점까지 2.7% 남겨 둔 채 12개' 초안을 써서 소비재·럭셔리과장에게 올렸다.",
+   "who": [
+    "or_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 화이자 수석이 '화이자, 12개월 상승 확률은 55%이나 한 달 안' 초안을 써서 헬스케어과장에게 올렸다.",
+   "who": [
+    "pfe_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 팔란티어 수석이 '팔란티어, 1년 고점까지 1.1% 남겨 둔 채 12' 초안을 써서 신성장과장에게 올렸다.",
+   "who": [
+    "pltr_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 스페이스X 수석이 '스페이스X, 평소보다 조용한 흐름 속에 한 달 구간' 초안을 써서 신성장과장에게 올렸다.",
+   "who": [
+    "spcx_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 테슬라 수석이 '테슬라, 12개월 상승 확률은 58%이나 한 달 안' 초안을 써서 신성장과장에게 올렸다.",
+   "who": [
+    "tsla_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] TSMC 수석이 'TSMC, 석 달 동안 지수보다 23%p 뒤처졌지만' 초안을 써서 반도체과장에게 올렸다.",
+   "who": [
+    "tsm_sr"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 유가 분석팀장이 'WTI는 20거래일 동안 -7.2% 움직여 $80.' 초안을 써서 거시과장에게 올렸다.",
+   "who": [
+    "oil_0"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 구간 보정 담당 퀀트가 '12개월 기준 예측 상단은 코스트코 73%·하단은 ' 초안을 써서 집계 담당 퀀트에게 올렸다.",
+   "who": [
+    "quant_2"
+   ],
+   "ref": null
+  },
+  {
+   "t": "2027-01-01T08:31+09:00",
+   "cat": "보고",
+   "text": "[기안] 여론 분석팀장이 '주요 인사 보도의 중심은 규제·소송·청문회. 도널드' 초안을 써서 규제·뉴스 데스크장에게 올렸다.",
+   "who": [
+    "sns_0"
    ],
    "ref": null
   }
@@ -1144,6 +1396,2128 @@
    ],
    "tag": "분담 보고",
    "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2027-01-01T08:12+09:00",
+   "type": "work_start",
+   "actor": "records_3",
+   "target": null,
+   "text": "커피부터 내리고 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "커피 먼저"
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "rally",
+   "actor": "head_bigtech",
+   "target": "bigtech_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "with_": [
+    "aapl_fin",
+    "aapl_fin_ra",
+    "amzn_fin",
+    "amzn_fin_ra",
+    "amzn_biz",
+    "meta_fin",
+    "meta_biz",
+    "meta_biz_ra",
+    "goog_sr",
+    "goog_fin",
+    "goog_fin_ra",
+    "msft_fin_ra",
+    "msft_biz"
+   ],
+   "dlg": [
+    [
+     "A",
+     "우리가 누구죠?"
+    ],
+    [
+     "*",
+     "AURUM!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "rally",
+   "actor": "head_semi",
+   "target": "semi_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "with_": [
+    "nvda_sr",
+    "amd_sr",
+    "amd_fin",
+    "amd_biz",
+    "intc_sr",
+    "intc_fin_ra",
+    "intc_biz",
+    "intc_biz_ra",
+    "mu_sr",
+    "mu_fin",
+    "mu_fin_ra",
+    "tsm_sr",
+    "tsm_fin",
+    "tsm_fin_ra",
+    "tsm_biz",
+    "alab_fin"
+   ],
+   "dlg": [
+    [
+     "A",
+     "우리가 누구죠?"
+    ],
+    [
+     "*",
+     "AURUM!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "rally",
+   "actor": "head_growth",
+   "target": "growth_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "with_": [
+    "pltr_fin_ra",
+    "pltr_biz",
+    "spcx_sr",
+    "spcx_fin",
+    "spcx_biz",
+    "spcx_biz_ra",
+    "tsla_sr",
+    "tsla_biz"
+   ],
+   "dlg": [
+    [
+     "A",
+     "최고의 인재가?"
+    ],
+    [
+     "*",
+     "최고의 기준으로!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "rally",
+   "actor": "or_sr",
+   "target": "consumer_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "with_": [
+    "kr_sr",
+    "kr_fin_ra",
+    "kr_biz_ra",
+    "cost_sr",
+    "cost_fin",
+    "cost_fin_ra",
+    "mc_sr",
+    "mc_fin",
+    "mc_fin_ra",
+    "mc_biz",
+    "ker_fin",
+    "ker_fin_ra",
+    "ker_biz_ra",
+    "or_fin_ra",
+    "or_biz",
+    "or_biz_ra"
+   ],
+   "dlg": [
+    [
+     "A",
+     "오늘도 AURUM답게!"
+    ],
+    [
+     "*",
+     "AURUM답게!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "rally",
+   "actor": "head_health",
+   "target": "health_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "with_": [
+    "pfe_sr",
+    "pfe_fin_ra",
+    "jnj_sr",
+    "jnj_fin",
+    "lly_sr",
+    "lly_fin"
+   ],
+   "dlg": [
+    [
+     "A",
+     "우리가 누구죠?"
+    ],
+    [
+     "*",
+     "AURUM!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "rally",
+   "actor": "oil_0",
+   "target": "oil_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "with_": [
+    "oil_1_ra",
+    "oil_2_ra"
+   ],
+   "dlg": [
+    [
+     "A",
+     "최고의 인재가?"
+    ],
+    [
+     "*",
+     "최고의 기준으로!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "rally",
+   "actor": "sns_0",
+   "target": "sns_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "with_": [
+    "sns_1",
+    "sns_2",
+    "sns_3",
+    "sns_1_ra"
+   ],
+   "dlg": [
+    [
+     "A",
+     "최고의 인재가?"
+    ],
+    [
+     "*",
+     "최고의 기준으로!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:15+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": null,
+   "text": "마이크론 -2.6%, 앤트로픽 -5.7%는 하루치이고 구간 이탈은 아직 대조하지 않았습니다",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "tag": "계량 분석"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "goog_biz_ra",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "msft_sr",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "head_semi",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "tsm_fin",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "tsm_biz",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "head_growth",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "pltr_fin_ra",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "spcx_fin",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "spcx_biz",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "tsla_biz",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "kr_sr",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "cost_fin",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "mc_fin_ra",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "ker_fin",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "or_biz",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "head_health",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "jnj_sr",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "macro_7",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "oil_2",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "sns_2",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:18+09:00",
+   "type": "work_start",
+   "actor": "sns_1_ra",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "amzn_fin",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "amzn_biz",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "meta_biz_ra",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "goog_fin_ra",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "msft_biz",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "nvda_sr",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "intc_biz",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "intc_biz_ra",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "mu_sr",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "mu_fin",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "alab_fin",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "kr_fin_ra",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "or_fin_ra",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "lly_sr",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2027-01-01T08:19+09:00",
+   "type": "work_start",
+   "actor": "oil_0",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "goog_fin",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "amd_sr",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "intc_sr",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "intc_fin_ra",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "alab_sr",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "pltr_biz",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "spcx_sr",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "spcx_biz_ra",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "tsla_fin_ra",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "mc_fin",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "ker_fin_ra",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "pfe_biz",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "pfe_fin_ra",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "jnj_fin",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "lly_fin",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "macro_3",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "macro_8",
+   "target": null,
+   "text": "맡은 지표부터 보겠습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "macro_11",
+   "target": null,
+   "text": "지표 확인 들어갑니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "oil_1_ra",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "oil_2_ra",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "sns_0",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:20+09:00",
+   "type": "work_start",
+   "actor": "lab_intl_1",
+   "target": null,
+   "text": "커피부터 내리고 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "커피 먼저"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "aapl_fin",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "aapl_fin_ra",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "amzn_fin_ra",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "meta_fin",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "meta_biz",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "goog_sr",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "msft_fin_ra",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "amd_fin",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "amd_biz",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "mu_fin_ra",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "tsm_sr",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "tsm_fin_ra",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "ant_biz_ra",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "tsla_sr",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "kr_biz_ra",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "cost_sr",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "cost_fin_ra",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "mc_sr",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "mc_biz",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "ker_biz_ra",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "or_sr",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "or_biz_ra",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "pfe_sr",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "macro_8_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:21+09:00",
+   "type": "work_start",
+   "actor": "macro_9_ra",
+   "target": null,
+   "text": "원자료 받는 중입니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "consult",
+   "actor": "aapl_fin_ra",
+   "target": "aapl_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 사례를 좀 뽑아 줄래요?"
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요…"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "consult",
+   "actor": "amzn_fin_ra",
+   "target": "amzn_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요…"
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "consult",
+   "actor": "tsla_fin_ra",
+   "target": "tsla_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "consult",
+   "actor": "pfe_fin_ra",
+   "target": "pfe_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요!"
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "work_start",
+   "actor": "macro_2",
+   "target": null,
+   "text": "제 담당 지표를 열었습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "work_start",
+   "actor": "macro_5_ra",
+   "target": null,
+   "text": "원자료 받는 중입니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "work_start",
+   "actor": "macro_10",
+   "target": null,
+   "text": "지표 확인 들어갑니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "work_start",
+   "actor": "sns_1",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:22+09:00",
+   "type": "work_start",
+   "actor": "sns_3",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "aapl_sr",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "consult",
+   "actor": "meta_biz_ra",
+   "target": "meta_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "nvda_biz",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "amd_fin_ra",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "consult",
+   "actor": "amd_fin_ra",
+   "target": "amd_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "consult",
+   "actor": "tsm_fin_ra",
+   "target": "tsm_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 초안은 먼저 써 볼래요?"
+    ],
+    [
+     "A",
+     "제가 해 볼게요. 점심 전에 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "alab_biz_ra",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "ant_sr",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "ant_fin",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "consult",
+   "actor": "spcx_biz_ra",
+   "target": "spcx_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 문단 초안을 부탁해도 돼요?"
+    ],
+    [
+     "A",
+     "네, 한 시간이면 돼요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "tsla_fin",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "consult",
+   "actor": "ker_fin_ra",
+   "target": "ker_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "consult",
+   "actor": "or_biz_ra",
+   "target": "or_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "macro_2_ra",
+   "target": null,
+   "text": "지표 원문부터 내려받겠습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "macro_4",
+   "target": null,
+   "text": "맡은 지표부터 보겠습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "macro_9",
+   "target": null,
+   "text": "지표 확인 들어갑니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "macro_11_ra",
+   "target": null,
+   "text": "지표 원문부터 내려받겠습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "macro_12",
+   "target": null,
+   "text": "지표 확인 들어갑니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:23+09:00",
+   "type": "work_start",
+   "actor": "macro_12_ra",
+   "target": null,
+   "text": "지표 원문부터 내려받겠습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:24+09:00",
+   "type": "consult",
+   "actor": "goog_fin_ra",
+   "target": "goog_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "제가 해 볼게요. 점심 전에 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:24+09:00",
+   "type": "consult",
+   "actor": "mu_fin_ra",
+   "target": "mu_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "예전에 비슷한 때가 있었는지 찾아 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:24+09:00",
+   "type": "consult",
+   "actor": "cost_fin_ra",
+   "target": "cost_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "제가 해 볼게요. 점심 전에 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:24+09:00",
+   "type": "consult",
+   "actor": "mc_fin_ra",
+   "target": "mc_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:24+09:00",
+   "type": "work_start",
+   "actor": "macro_10_ra",
+   "target": null,
+   "text": "지표 원문부터 내려받겠습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:25+09:00",
+   "type": "consult",
+   "actor": "intc_biz_ra",
+   "target": "intc_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:25+09:00",
+   "type": "consult",
+   "actor": "alab_biz_ra",
+   "target": "alab_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:25+09:00",
+   "type": "consult",
+   "actor": "ker_biz_ra",
+   "target": "ker_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:25+09:00",
+   "type": "work_start",
+   "actor": "macro_4_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:25+09:00",
+   "type": "work_start",
+   "actor": "macro_6_ra",
+   "target": null,
+   "text": "지표 원문부터 내려받겠습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2027-01-01T08:25+09:00",
+   "type": "work_start",
+   "actor": "ta_1",
+   "target": null,
+   "text": "마이크론 -2.6%, 앤트로픽 -5.7%는 직전 거래일 하루 움직임이라 추세로 볼 봉 수가 모자랍니다",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "tag": "기술적 분석"
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "meta_fin",
+   "target": "meta_sr",
+   "text": "숫자 점검 끝냈습니다. 재무는 이상 없습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "숫자 점검 끝냈습니다. 재무는 이상 없습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "goog_fin",
+   "target": "goog_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 군데는 각주까지 읽었습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "mu_fin",
+   "target": "mu_sr",
+   "text": "재무 쪽은 다 봤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 쪽은 다 봤습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "의심 가는 두 곳은 원문을 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "tsm_fin",
+   "target": "tsm_sr",
+   "text": "재무제표 항목 확인을 마쳤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무제표 항목 확인을 마쳤습니다."
+    ],
+    [
+     "B",
+     "튀는 숫자는 없었어요?"
+    ],
+    [
+     "A",
+     "두 군데는 각주까지 읽었습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "ant_fin",
+   "target": "ant_sr",
+   "text": "재무제표 항목 확인을 마쳤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무제표 항목 확인을 마쳤습니다."
+    ],
+    [
+     "B",
+     "튀는 숫자는 없었어요?"
+    ],
+    [
+     "A",
+     "두 군데는 각주까지 읽었습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "spcx_fin",
+   "target": "spcx_sr",
+   "text": "재무제표 항목 확인을 마쳤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무제표 항목 확인을 마쳤습니다."
+    ],
+    [
+     "B",
+     "눈에 걸리는 항목은요?"
+    ],
+    [
+     "A",
+     "두 항목은 원자료와 맞춰 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "tsla_fin",
+   "target": "tsla_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 군데는 각주까지 읽었습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "cost_fin",
+   "target": "cost_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 군데는 각주까지 읽었습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "jnj_fin",
+   "target": "jnj_sr",
+   "text": "숫자 점검 끝냈습니다. 재무는 이상 없습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "숫자 점검 끝냈습니다. 재무는 이상 없습니다."
+    ],
+    [
+     "B",
+     "눈에 걸리는 항목은요?"
+    ],
+    [
+     "A",
+     "의심 가는 두 곳은 원문을 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:27+09:00",
+   "type": "consult",
+   "actor": "lly_fin",
+   "target": "lly_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "두 항목은 원자료와 맞춰 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "aapl_fin",
+   "target": "aapl_sr",
+   "text": "숫자 점검 끝냈습니다. 재무는 이상 없습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "숫자 점검 끝냈습니다. 재무는 이상 없습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "work_start",
+   "actor": "amzn_sr",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "amzn_fin",
+   "target": "amzn_sr",
+   "text": "재무 쪽은 다 봤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 쪽은 다 봤습니다."
+    ],
+    [
+     "B",
+     "튀는 숫자는 없었어요?"
+    ],
+    [
+     "A",
+     "의심 가는 두 곳은 원문을 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "work_start",
+   "actor": "meta_sr",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "nvda_fin",
+   "target": "nvda_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 군데는 각주까지 읽었습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "amd_fin",
+   "target": "amd_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "두 항목은 원자료와 맞춰 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "work_start",
+   "actor": "alab_biz",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "alab_fin",
+   "target": "alab_sr",
+   "text": "재무제표 항목 확인을 마쳤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무제표 항목 확인을 마쳤습니다."
+    ],
+    [
+     "B",
+     "눈에 걸리는 항목은요?"
+    ],
+    [
+     "A",
+     "두 항목은 원자료와 맞춰 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "mc_fin",
+   "target": "mc_sr",
+   "text": "재무 쪽은 다 봤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 쪽은 다 봤습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "의심 가는 두 곳은 원문을 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "work_start",
+   "actor": "ker_biz",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "ker_fin",
+   "target": "ker_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "두 항목은 원자료와 맞춰 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "or_fin",
+   "target": "or_sr",
+   "text": "재무 쪽은 다 봤습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 쪽은 다 봤습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "의심 가는 두 곳은 원문을 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "work_start",
+   "actor": "pfe_fin",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2027-01-01T08:28+09:00",
+   "type": "consult",
+   "actor": "pfe_fin",
+   "target": "pfe_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "작년이랑 안 맞는 건 없었나요?"
+    ],
+    [
+     "A",
+     "두 항목은 원자료와 맞춰 봤습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T08:29+09:00",
+   "type": "work_start",
+   "actor": "chair_sec1",
+   "target": null,
+   "text": "커피부터 내리고 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "커피 먼저"
+  },
+  {
+   "t": "2027-01-01T08:30+09:00",
+   "type": "coffee",
+   "actor": "office_12_l2",
+   "target": "sfo_pantry",
+   "text": "책상이 언제 그렇게 깨끗해졌어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "with_": [
+    "office_12_ops"
+   ],
+   "dlg": [
+    [
+     "0",
+     "책상이 언제 그렇게 깨끗해졌어요?"
+    ],
+    [
+     "1",
+     "어제 서랍 하나 뒤엎었어요!"
+    ],
+    [
+     "0",
+     "뭐 나왔어요?"
+    ],
+    [
+     "1",
+     "작년에 잃어버린 이어폰이요. 새로 샀는데."
+    ],
+    [
+     "0",
+     "그럼 하나는 저 주시는 거죠?"
+    ]
+   ],
+   "topic": "자리 정리"
   }
  ],
  "ai": {
