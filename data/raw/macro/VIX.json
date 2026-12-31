@@ -3208,11 +3208,11 @@
   16.82
  ],
  "quote": {
-  "price": 16.82,
-  "time": "2026-12-31T06:15+09:00",
+  "price": 17.66,
+  "time": "2026-12-31T17:20+09:00",
   "currency": "USD",
   "name": "CBOE Volatility Index"
  },
- "partial": false,
+ "partial": true,
  "source": "https://finance.yahoo.com/quote/%5EVIX/history"
 }

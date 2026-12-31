@@ -115,9 +115,9 @@
    "name": "LVMH",
    "worst_1m": -29.6,
    "tail1_1m": -17.9,
-   "band_lo_1m": -4.4,
+   "band_lo_1m": -4.0,
    "obs": 2538,
-   "gap": 13.5
+   "gap": 13.9
   },
   {
    "ticker": "GOOG",
@@ -178,9 +178,9 @@
    "name": "로레알",
    "worst_1m": -22.6,
    "tail1_1m": -12.7,
-   "band_lo_1m": -3.2,
+   "band_lo_1m": -3.6,
    "obs": 2538,
-   "gap": 9.6
+   "gap": 9.1
   },
   {
    "ticker": "JNJ",
