@@ -30,6 +30,7 @@ export async function viewCompany(main, q) {
   const go = (t, d = day) => location.hash = `#/company?tab=${t}&d=${d}`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value);
+  { const on = main.querySelector('.tabs .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 40; } // 고른 탭이 줄 밖으로 밀려나지 않게
   const body = main.querySelector('#co-body');
   const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
   const R = { home, log, msg, board, notice: both, brief: both, sign, work, minutes, people }[tab] || log;
