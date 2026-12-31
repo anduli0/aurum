@@ -1,6 +1,6 @@
 {
  "generated_from": "my-company.md §2, §10 / scripts/company.py",
- "power_note": "초기 배정값 (주간 채점 가동 전)",
+ "power_note": "초기 배정값 + 월간 포상 가산점 (주간 채점 가동 전)",
  "staff": [
   {
    "id": "chairman",
@@ -4851,7 +4851,7 @@
    "cover": [
     "INTC"
    ],
-   "power": 59,
+   "power": 65,
    "rel": {
     "mentor": "head_semi",
     "mentees": [
@@ -11246,7 +11246,7 @@
     ]
    },
    "cover": [],
-   "power": 66,
+   "power": 68,
    "rel": {
     "mentor": null,
     "mentees": [
@@ -14965,7 +14965,7 @@
     ]
    },
    "cover": [],
-   "power": 54,
+   "power": 58,
    "rel": {
     "mentor": null,
     "mentees": [

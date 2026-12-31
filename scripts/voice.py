@@ -115,3 +115,39 @@ if __name__ == "__main__":
     assign(many)
     assert len({m["quirk"] for m in many}) == 400
     print("ok")
+
+
+# ---------- 말끝 맞추기 ----------
+# 이 회사 사람들은 서로 존댓말을 쓴다. 한 사람이 한 대화에서 '-습니다'와 '-다'를 섞지 않게, 글말로 끝난 문장을 존댓말로 바꾼다.
+_END = re.compile(r"([가-힣])다(?=[.!?…]*(?:\s|$))")
+
+
+def _polite(m):
+    ch = m.group(1)
+    code = ord(ch) - 0xAC00
+    jong = code % 28
+    if ch in "니시":  # 이미 '-니다', '-ㅂ시다'
+        return m.group(0)
+    if ch == "는":  # 먹는다 → 먹습니다
+        return "습니다"
+    if jong == 0:  # 이다 → 입니다, 크다 → 큽니다
+        return chr(ord(ch) + 17) + "니다"
+    if jong in (4, 8):  # 한다 → 합니다, 길다 → 깁니다
+        return chr(ord(ch) - jong + 17) + "니다"
+    return ch + "습니다"  # 했다 → 했습니다, 적다 → 적습니다
+
+
+def polite(text):
+    """글말('-다')로 끝난 문장을 존댓말로. 이미 존댓말이거나 명사로 끝난 말은 그대로 둔다."""
+    return _END.sub(_polite, text) if isinstance(text, str) else text
+
+
+def level(events, msgs):
+    """대화와 메신저의 말끝을 한 가지(존댓말)로 맞춘다. 고친 문장을 인용하는 쪽지(교체·추가)는 원문을 건드리지 않는다."""
+    for e in events:
+        if e.get("dlg"):
+            e["dlg"] = [[w, polite(x)] for w, x in e["dlg"]]
+    for m in msgs:
+        if not (m.get("kind") == "memo" and re.search(r"교체: |추가: |요지는 이렇습니다", m["text"])):
+            m["text"] = polite(m["text"])
+    return events, msgs

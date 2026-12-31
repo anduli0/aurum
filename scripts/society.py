@@ -1576,6 +1576,7 @@ def simulate(day, roster, stocks, cut=None):
     own = {t for d in D.ai.values() for t in [d.get("meeting_line"), (d.get("dm") or {}).get("text"), *(x for _, x in (d.get("dm") or {}).get("lines") or []), *(x for c in d.get("chats", []) for _, x in c["lines"]), d.get("meeting_why")] if t} | {x for e in events if e.get("v") == 2 for _, x in e["dlg"]}
     own |= {x for p in D.products for x in (p["claim"], p["why"], p["flip"], p["word"])}  # 산출물의 문장은 사실이라 말투를 입히지 않는다
     events, D.msgs = voice.dress(events, D.msgs, soc.S, own, iso)  # 대본에서 나온 말에 사람마다 다른 말투를 입힌다
+    events, D.msgs = voice.level(events, D.msgs)  # 한 사람이 존댓말과 글말을 섞지 않게 말끝을 맞춘다
     rec = {"date": iso, "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료", "live": cut is not None,
            "as_of": f"{cut // 60:02d}:{cut % 60:02d}" if cut is not None else "24:00",
            "log": pick(D.log), "messenger": pick(D.msgs), "board": pick(D.board), "meetings": pick(D.meetings),
