@@ -362,8 +362,8 @@ export async function viewFloor(main, fid, q) {
     <div class="floor-head">
       ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${THEME[fid] ? ` · 인테리어: ${THEME[fid].note}` : ''}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
       <div class="nav">${br ? '' : '<a class="btn ghost" href="#/">빌딩으로</a>'}
-        ${idx > 0 ? `<a class="btn ghost" href="#/floor/${near(idx - 1)}" aria-label="위층">▲ ${near(idx - 1)}</a>` : ''}
-        ${idx >= 0 && idx < ORDER.length - 1 ? `<a class="btn ghost" href="#/floor/${near(idx + 1)}" aria-label="아래층">▼ ${near(idx + 1)}</a>` : ''}</div>
+        ${near(idx - 1) ? `<a class="btn ghost" href="#/floor/${near(idx - 1)}" aria-label="위층">▲ ${near(idx - 1)}</a>` : ''}
+        ${idx >= 0 && near(idx + 1) ? `<a class="btn ghost" href="#/floor/${near(idx + 1)}" aria-label="아래층">▼ ${near(idx + 1)}</a>` : ''}</div>
     </div>
     <div class="office-wrap">
       <div>
