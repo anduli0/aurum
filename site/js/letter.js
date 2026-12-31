@@ -49,7 +49,7 @@ export async function viewInvite(main, q) {
 export async function sendInvite(ny = true) {
   const { openModal } = await import('./util.js');
   const y = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })).getFullYear();
-  openModal(`<div class="sheet-body"><div class="eyebrow">초대 서한</div><h2 class="title" style="font-size:22px">${ny ? '새해 인사와 함께 ' : ''}서한 보내기</h2>
+  openModal(`<div class="sheet-body"><div class="eyebrow">초대 서한</div><h2 class="title" style="font-size:22px">초대 서한 보내기</h2>
     <form id="sf" class="send-f"><label>받는 분<input name="to" required maxlength="30" placeholder="예: 김OO" autocomplete="off"></label>
       <label>받는 분 메일 주소 <small>(메일로 보낼 때만)</small><input name="mail" type="email" maxlength="120" placeholder="name@example.com" autocomplete="off" inputmode="email"></label>
       <label>보내는 글<textarea name="msg" rows="8" maxlength="600"></textarea></label>
@@ -63,7 +63,7 @@ export async function sendInvite(ny = true) {
     sh.querySelector('#scopy').onclick = copy;
     // 메일 앱에 새 편지를 채워서 연다 (보내는 것은 쓰는 사람의 메일 계정이다. 이 사이트는 주소를 받아 두지 않는다)
     sh.querySelector('#smail').onclick = () => { if (!f.mail.value.trim() || !f.mail.checkValidity()) { say('받는 분의 메일 주소를 적어 주십시오.'); f.mail.focus(); return; }
-      location.href = 'mailto:' + encodeURIComponent(f.mail.value.trim()) + '?subject=' + encodeURIComponent((f.ny.checked ? '새해 인사와 함께, ' : '') + 'AURUM 초대 서한') + '&body=' + encodeURIComponent(text()); say('메일 앱을 열었습니다. 내용을 확인하고 보내 주십시오.'); };
+      location.href = 'mailto:' + encodeURIComponent(f.mail.value.trim()) + '?subject=' + encodeURIComponent('AURUM 초대 서한') + '&body=' + encodeURIComponent(text()); say('메일 앱을 열었습니다. 내용을 확인하고 보내 주십시오.'); };
     f.onsubmit = async e => { e.preventDefault(); if (navigator.share) { try { await navigator.share({ title: 'AURUM 초대 서한', text: f.msg.value, url: link() }); say('공유 창으로 넘겼습니다.'); } catch (er) { if (er.name !== 'AbortError') copy(); } } else copy(); };
   });
 }
