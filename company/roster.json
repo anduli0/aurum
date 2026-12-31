@@ -1234,7 +1234,7 @@
   {
    "id": "head_bigtech",
    "name": "Ryan Calloway",
-   "title": "빅테크·플랫폼 과장",
+   "title": "빅테크·플랫폼과장",
    "rank": "과장",
    "dept": "RA 미시",
    "room": "bigtech_head",
@@ -1375,7 +1375,7 @@
   {
    "id": "head_semi",
    "name": "Hazel Brennan",
-   "title": "반도체 과장",
+   "title": "반도체과장",
    "rank": "과장",
    "dept": "RA 미시",
    "room": "semi_head",
@@ -1520,7 +1520,7 @@
   {
    "id": "head_growth",
    "name": "Chloe Ashford",
-   "title": "신성장 과장",
+   "title": "신성장과장",
    "rank": "과장",
    "dept": "RA 미시",
    "room": "growth_head",
@@ -1661,7 +1661,7 @@
   {
    "id": "head_consumer",
    "name": "Sophie Laurent",
-   "title": "소비재·럭셔리 과장",
+   "title": "소비재·럭셔리과장",
    "rank": "과장",
    "dept": "RA 미시",
    "room": "consumer_head",
@@ -1803,7 +1803,7 @@
   {
    "id": "head_health",
    "name": "Owen Pryce",
-   "title": "헬스케어 과장",
+   "title": "헬스케어과장",
    "rank": "과장",
    "dept": "RA 미시",
    "room": "health_head",
@@ -11153,7 +11153,7 @@
   {
    "id": "head_macro",
    "name": "Henry Caldwell",
-   "title": "거시 과장",
+   "title": "거시과장",
    "rank": "과장",
    "dept": "RA 거시",
    "room": "macro_head",

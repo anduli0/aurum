@@ -48,26 +48,26 @@ FLOORS = [
         ("bot", "q8_pantry", "탕비실", "pantry", 200)]),
     ("7F", "RA 거시 · 유가", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀", [
         ("top", "macro_desk", "거시 데스크", "team", 760),
-        ("top", "macro_head", "거시 과장실", "office", 260),
+        ("top", "macro_head", "거시과장실", "office", 260),
         ("bot", "oil_desk", "유가 분석팀", "team", 400),
         ("bot", "macro_meeting", "거시 회의실", "meeting", 340),
         ("bot", "m7_pantry", "탕비실", "pantry", 240)]),
     ("6F", "RA 미시 Ⅲ", "반도체 데스크 (6종목)", [
         ("top", "semi_desk", "반도체 데스크", "team", 660),
-        ("top", "semi_head", "반도체 과장실", "office", 260),
+        ("top", "semi_head", "반도체과장실", "office", 260),
         ("bot", "semi_meeting", "반도체 회의실", "meeting", 340),
         ("bot", "s6_pantry", "탕비실", "pantry", 240)]),
     ("5F", "RA 미시 Ⅱ", "빅테크·플랫폼 데스크 (5종목), 신성장 데스크 (4종목)", [
         ("top", "bigtech_desk", "빅테크·플랫폼 데스크", "team", 660),
-        ("top", "bigtech_head", "빅테크 과장실", "office", 210),
-        ("top", "growth_head", "신성장 과장실", "office", 210),
+        ("top", "bigtech_head", "빅테크과장실", "office", 210),
+        ("top", "growth_head", "신성장과장실", "office", 210),
         ("bot", "growth_desk", "신성장 데스크", "team", 460),
         ("bot", "f5_meeting", "회의실", "meeting", 300),
         ("bot", "f5_pantry", "탕비실", "pantry", 200)]),
     ("4F", "RA 미시 Ⅰ", "소비재·럭셔리 데스크 (5종목), 헬스케어 데스크 (3종목)", [
         ("top", "consumer_desk", "소비재·럭셔리 데스크", "team", 660),
-        ("top", "consumer_head", "소비재 과장실", "office", 210),
-        ("top", "health_head", "헬스케어 과장실", "office", 210),
+        ("top", "consumer_head", "소비재과장실", "office", 210),
+        ("top", "health_head", "헬스케어과장실", "office", 210),
         ("bot", "health_desk", "헬스케어 데스크", "team", 440),
         ("bot", "f4_meeting", "회의실", "meeting", 320),
         ("bot", "f4_pantry", "탕비실", "pantry", 220)]),
@@ -218,9 +218,9 @@ def build():
     add("qh", "퀀트 총괄", "C-Level", "본부", "qh_office", "Julian Hartley", "m", exec_=True)
 
     # 미시
-    heads = {"bigtech": ("빅테크·플랫폼 과장", "Ryan Calloway", "m"), "semi": ("반도체 과장", "Hazel Brennan", "f"),
-             "growth": ("신성장 과장", "Chloe Ashford", "f"), "consumer": ("소비재·럭셔리 과장", "Sophie Laurent", "f"),
-             "health": ("헬스케어 과장", "Owen Pryce", "m")}
+    heads = {"bigtech": ("빅테크·플랫폼과장", "Ryan Calloway", "m"), "semi": ("반도체과장", "Hazel Brennan", "f"),
+             "growth": ("신성장과장", "Chloe Ashford", "f"), "consumer": ("소비재·럭셔리과장", "Sophie Laurent", "f"),
+             "health": ("헬스케어과장", "Owen Pryce", "m")}
     for did, (t, nm, g) in heads.items():
         add(f"head_{did}", t, "과장", "RA 미시", f"{did}_head", nm, g, desk=did, cover=[s["ticker"] for s in stocks if s["desk"] == did])
     for s in core:
@@ -232,7 +232,7 @@ def build():
         s["senior"], s["team"] = sr, [sr, a1, a2]
 
     # 거시 · 규제 · 기술 · 퀀트 · 기타 본부
-    add("head_macro", "거시 과장", "과장", "RA 거시", "macro_head", "Henry Caldwell", "m")
+    add("head_macro", "거시과장", "과장", "RA 거시", "macro_head", "Henry Caldwell", "m")
     for k in ["거시 Risk", "FED", "인수·합병", "주식·밸류에이션", "배당", "지수", "펀드", "지표통계", "선물", "외환", "섹터·산업", "부동산"]:
         add(f"macro_{len([x for x in staff if x['dept'] == 'RA 거시'])}", f"{k} 담당", "애널리스트", "RA 거시", "macro_desk")
     for i, k in enumerate(["규제·뉴스 데스크장", "감독·법률 담당", "정치·뉴스 담당"]):

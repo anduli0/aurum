@@ -93,4 +93,4 @@ window.addEventListener('aurum:fresh', () => { chrome(); if (Date.now() - touche
 poll(); setInterval(poll, 60000);
 document.addEventListener('visibilitychange', poll);
 // 펼친 목록은 다른 곳을 누르면 닫힌다
-document.addEventListener('click', e => { for (const d of document.querySelectorAll('.cats details[open], details#bsa[open]')) if (!d.contains(e.target)) d.open = false; });
+document.addEventListener('click', e => { for (const d of document.querySelectorAll('details#bsa[open]')) if (!d.contains(e.target)) d.open = false; });

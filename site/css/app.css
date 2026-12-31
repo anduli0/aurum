@@ -512,3 +512,8 @@ button, .btn, a, summary, input, select, label, canvas, .sheet, .mt-play, .tabs,
 .office-wrap .info-panel { columns: auto; padding: 10px; border: 0; background: none; } .info-b { padding: 8px 12px 10px; max-height: 340px; overflow: auto; }
 .cat-l i.tag { font-style: normal; margin-right: 2px; }
 @media (min-width: 900px) { .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .office-wrap .info-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; align-items: start; } }
+.cats { display: block; } .ctabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ctabs button { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; font: 600 14.5px var(--sans); color: var(--ink); cursor: pointer; } .ctabs button.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+.ctabs small { margin-left: 5px; font: 600 12.5px var(--num); opacity: .7; }
+.cpanel { margin-top: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); max-height: 340px; }
+.office-wrap .info-panel { display: block; margin-top: -10px; padding: 0; } .office-wrap .info-panel .info-b { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }

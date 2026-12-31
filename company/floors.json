@@ -2960,7 +2960,7 @@
     },
     {
      "id": "macro_head",
-     "name": "거시 과장실",
+     "name": "거시과장실",
      "type": "office",
      "row": "top",
      "rect": [
@@ -3559,7 +3559,7 @@
     },
     {
      "id": "semi_head",
-     "name": "반도체 과장실",
+     "name": "반도체과장실",
      "type": "office",
      "row": "top",
      "rect": [
@@ -4051,7 +4051,7 @@
     },
     {
      "id": "bigtech_head",
-     "name": "빅테크 과장실",
+     "name": "빅테크과장실",
      "type": "office",
      "row": "top",
      "rect": [
@@ -4097,7 +4097,7 @@
     },
     {
      "id": "growth_head",
-     "name": "신성장 과장실",
+     "name": "신성장과장실",
      "type": "office",
      "row": "top",
      "rect": [
@@ -4768,7 +4768,7 @@
     },
     {
      "id": "consumer_head",
-     "name": "소비재 과장실",
+     "name": "소비재과장실",
      "type": "office",
      "row": "top",
      "rect": [
@@ -4814,7 +4814,7 @@
     },
     {
      "id": "health_head",
-     "name": "헬스케어 과장실",
+     "name": "헬스케어과장실",
      "type": "office",
      "row": "top",
      "rect": [

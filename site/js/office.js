@@ -410,15 +410,21 @@ export async function viewFloor(main, fid, q) {
   let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
   const books = 0;
 
-  let panes = null; const PW = .54, GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위
+  let setTab = () => {};
+  let panes = null; const GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위
   const fit = () => {
     const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 47), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 55)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
     VIEW = [rx, ry, rx + rw, ry + rh];
     ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw, Math.max(300, window.innerHeight * .64) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
-    panes = !focus && w < 760 && w / fl.w < .5 ? [0, fl.w * (1 - PW)] : null;
-    if (panes) { scale = w / (fl.w * PW); cv.width = w * dpr; cv.height = (2 * fl.h * scale + GAP) * dpr; cv.style.width = w + 'px'; cv.style.height = 2 * fl.h * scale + GAP + 'px'; cv.style.margin = '0'; }
+    panes = null;
+    if (!focus && w < 760 && w / fl.w < .5) { // 방이 잘리거나 두 번 나오지 않게, 가운데에서 가장 가까운 방 사이 틈에서 나눈다
+      const strad = x => fl.rooms.filter(r => r.rect[0] < x - 6 && r.rect[0] + r.rect[2] > x + 6).length;
+      const xs = [...new Set(fl.rooms.map(r => r.rect[0] + r.rect[2] + 5))].filter(x => x > fl.w * .34 && x < fl.w * .7).sort((a, b) => strad(a) - strad(b) || Math.abs(a - fl.w / 2) - Math.abs(b - fl.w / 2))[0] ?? fl.w / 2;
+      panes = [[0, xs], [xs, fl.w - xs]];
+    }
+    if (panes) { scale = w / Math.max(panes[0][1], panes[1][1]); cv.width = w * dpr; cv.height = (2 * fl.h * scale + GAP) * dpr; cv.style.width = w + 'px'; cv.style.height = 2 * fl.h * scale + GAP + 'px'; cv.style.margin = '0'; }
     else { cv.width = rw * scale * dpr; cv.height = rh * scale * dpr; cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px'; cv.style.margin = '0 auto'; }
     c.setTransform(scale * dpr, 0, 0, scale * dpr, -ox * scale * dpr, -oy * scale * dpr);
     const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
@@ -441,17 +447,25 @@ export async function viewFloor(main, fid, q) {
     const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');
     const flow = [['출근', 351], ['아침 구호', 374.6], ['아침 보고', 392], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
     onFloor.forEach((e, i) => e._i = i);
-    main.querySelector('#cats').innerHTML = CAT.map(([name, types]) => {
-      const L = onFloor.filter(e => types.includes(e.type)); if (types.length && !L.length) return '';
-      const rows = types.length ? L.map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span><i class="tag">${KIND[e.type]}</i> ${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('')
-        : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span></span></button></li>`).join('');
-      return `<details class="acc" name="cat"><summary><span><b>${name}</b></span>${types.length ? `<span class="tag">${L.length}건</span>` : ''}</summary><ul class="cat-l">${rows}</ul></details>`; }).join('');
+    const rowsOf = types => types.length ? onFloor.filter(e => types.includes(e.type)).map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span><i class="tag">${KIND[e.type]}</i> ${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('') || '<li class="small muted" style="padding:10px">이 층에서는 아직 없습니다.</li>'
+      : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span></span></button></li>`).join('');
+    const TABS = [...CAT.map(([name, types], i) => ['c' + i, name, types.length ? onFloor.filter(e => types.includes(e.type)).length : null]), ['rooms', '부서와 방', fl.rooms.length], ['now', '진행 중 업무', null], ['done', '산출물·결재', null]];
+    main.querySelector('#cats').innerHTML = `<div class="ctabs" role="tablist">${TABS.map(([k, name, n]) => `<button role="tab" data-ct="${k}">${name}${n != null ? `<small>${n}</small>` : ''}</button>`).join('')}</div><ul class="cat-l cpanel" id="cpanel" hidden></ul>`;
+    const panel = main.querySelector('#cpanel');
+    setTab = k => { st.ct = st.ct === k ? null : k; // 같은 탭을 다시 누르거나 다른 곳을 누르면 닫힌다
+      main.querySelectorAll('#cats [data-ct]').forEach(b => b.classList.toggle('on', b.dataset.ct === st.ct));
+      const ev = st.ct && st.ct[0] === 'c' && st.ct.length === 2; panel.hidden = !ev; if (ev) { panel.innerHTML = rowsOf(CAT[+st.ct[1]][1]); bindRows(); }
+      info.hidden = !['rooms', 'now', 'done'].includes(st.ct); info.querySelectorAll('[data-k]').forEach(d => d.hidden = d.dataset.k !== st.ct); };
+    main.querySelectorAll('#cats [data-ct]').forEach(b => b.onclick = () => setTab(b.dataset.ct));
+    const bindRows = () => {
     main.querySelectorAll('#cats [data-flow]').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.flow); setMode('replay'); st.T = T; lastT = null; stage.scrollIntoView({ block: 'nearest' }); });
     main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
       setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); // 그 장면은 천천히 본다
       const S0 = stateAt(W, TL, e.actor, T + 1); st.hl = e.actor;
       if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); location.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
-      const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'center' }); });
+      const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'center' }); setTab(st.ct); });
+    };
+    { const k = st.ct; st.ct = null; if (k) setTab(k); }
     main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
   }
   if (days.includes(q.get('d'))) st.day = q.get('d');
@@ -646,8 +660,9 @@ export async function viewFloor(main, fid, q) {
     }
   }
 
-  const info = main.querySelector('#info');
-  let infoKey = ''; const infoOpen = new Set(['now']);
+  const info = main.querySelector('#info'); info.hidden = true;
+  const away = e => { if (!cv.isConnected) return document.removeEventListener('click', away); if (st.ct && !e.target.closest('#cats, #info')) setTab(st.ct); }; document.addEventListener('click', away);
+  let infoKey = '';
   function renderInfo(T) {
     const act = [];
     for (const a of actors.values()) if (a.vis && a.state?.iv && a.state.iv.bubble !== false && a.state.iv.ev.text) act.push(a);
@@ -661,11 +676,10 @@ export async function viewFloor(main, fid, q) {
       return at.length ? at.map(a => { const s = W.staff.get(a.id), k = (s.duties || [])[0] || '담당 업무';
         return `<div class="task" data-id="${a.id}"><span class="tm">상시</span><span><span class="who">${esc(s.title)}</span> · ${esc(k)} 중 <span class="tag demo">시뮬레이션</span></span></div>`; }).join('')
         : '<p class="small muted">지금은 이 층에 사람이 없습니다. 업무는 다른 층과 해외 지사에서 이어집니다.</p>'; };
-    const sec = (k, t, n, html) => `<details class="acc cat-s" data-k="${k}" ${infoOpen.has(k) ? 'open' : ''}><summary><span><b>${t}</b></span><span class="tag">${n}</span></summary><div class="info-b">${html}</div></details>`;
+    const sec = (k, t, n, html) => `<div class="info-b" data-k="${k}" ${st.ct === k ? '' : 'hidden'}>${html}</div>`;
     info.innerHTML = sec('rooms', '부서와 방', fl.rooms.length + '곳', `<ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>`)
       + sec('now', '진행 중 업무', `${md(st.day)} ${hm(T)}`, act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : desk())
       + sec('done', '오늘 산출물·결재', done.length + '건', done.length ? done.map(e => `<div class="task" data-id="${e.actor}"><span class="tm">${kstTime(e.t)}</span><span>${esc(S.get(e.actor)?.title)} · ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${e.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(e.ref)}">보기 →</a>` : ''}</span></div>`).join('') : '<p class="small muted">아직 없습니다.</p>');
-    info.querySelectorAll('details').forEach(d => d.ontoggle = () => d.open ? infoOpen.add(d.dataset.k) : infoOpen.delete(d.dataset.k));
     info.querySelectorAll('.task').forEach(el => el.onclick = e => {
       if (e.target.closest('a')) return;
       st.hl = el.dataset.id; const a = actors.get(st.hl);
@@ -676,7 +690,7 @@ export async function viewFloor(main, fid, q) {
   // 클릭 · 호버
   const atDoor = (x, y) => focus && Math.abs(x - focus.door[0]) < 30 && (focus.row === 'top' ? y > focus.door[1] - 14 : y < focus.door[1] + 14);
   const pick = e => {
-    const r = cv.getBoundingClientRect(), k = parseFloat(cv.style.width) / r.width || 1, pi = panes && (e.clientY - r.top) * k > fl.h * scale + GAP / 2 ? 1 : 0, x = (e.clientX - r.left) * k / scale + (panes ? panes[pi] : ox), y = ((e.clientY - r.top) * k - (panes ? pi * (fl.h * scale + GAP) : 0)) / scale + oy; // k: 화면에 실제로 그려진 크기와의 비. 두 줄로 나눠 그릴 때는 어느 줄인지 본다
+    const r = cv.getBoundingClientRect(), k = parseFloat(cv.style.width) / r.width || 1, pi = panes && (e.clientY - r.top) * k > fl.h * scale + GAP / 2 ? 1 : 0, x = (e.clientX - r.left) * k / scale + (panes ? panes[pi][0] : ox), y = ((e.clientY - r.top) * k - (panes ? pi * (fl.h * scale + GAP) : 0)) / scale + oy; // k: 화면에 실제로 그려진 크기와의 비. 두 줄로 나눠 그릴 때는 어느 줄인지 본다
     let best = null;
     for (const a of actors.values()) { const m = a.path.length ? 10 : 0; if (a.vis && x > a.x - 13 - m && x < a.x + 13 + m && y > a.y - 48 - m && y < a.y + 4 + m) if (!best || a.y > best.y) best = a; } // 걷는 사람(출퇴근)은 움직이니 누르는 범위를 넓힌다
     return { a: best, x, y };
@@ -779,7 +793,7 @@ export async function viewFloor(main, fid, q) {
     render(st.T, now);
       if (focus) drawExit(c, focus);
       else if (scale < .7) for (const r of fl.rooms) { // 작게 보일 때는 방 이름을 화면 글씨 크기로
-        const px = 12.5 / scale, [x, y, w, hh] = r.rect; if (r.type === 'wc' || w * scale < 34) continue;
+        const px = 15 / scale, [x, y, w, hh] = r.rect; if (r.type === 'wc' || w * scale < 34) continue;
         c.font = `700 ${px}px "Pretendard Variable"`; c.textAlign = 'center';
         const words = r.name.replace(/·/g, '· ').split(' '), L = []; let cur = '';
         for (const wd of words) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > w - 8 / scale) { L.push(cur); cur = wd; } else cur = nx; } L.push(cur);
@@ -788,7 +802,7 @@ export async function viewFloor(main, fid, q) {
         lines.forEach((l, i) => { c.fillStyle = i === lines.length - 1 && n ? '#e2c27a' : '#fff'; c.fillText(l, x + w / 2, y + hh / 2 - bh / 2 + px * (1.05 + i * 1.25), bw - px * .5); });
       }
     };
-    if (panes) { const dpr = window.devicePixelRatio || 1; panes.forEach((px, i) => { c.save(); c.setTransform(scale * dpr, 0, 0, scale * dpr, -px * scale * dpr, i * (fl.h * scale + GAP) * dpr); c.beginPath(); c.rect(px, 0, fl.w * PW, fl.h); c.clip(); VIEW = [px, 0, px + fl.w * PW, fl.h]; drawAll(); c.restore(); }); }
+    if (panes) { const dpr = window.devicePixelRatio || 1; panes.forEach(([px, pw], i) => { c.save(); c.setTransform(scale * dpr, 0, 0, scale * dpr, -px * scale * dpr, i * (fl.h * scale + GAP) * dpr); c.beginPath(); c.rect(px, 0, pw, fl.h); c.clip(); VIEW = [px, 0, px + pw, fl.h]; drawAll(); c.restore(); }); }
     else drawAll();
     main.querySelector('#clk').textContent = `${md(st.day)} ${hm(st.T)}` + (br ? ' KST' : '');
     { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
