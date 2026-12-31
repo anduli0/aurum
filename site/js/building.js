@@ -47,12 +47,12 @@ export async function viewBuilding(main) {
 
   const S_ = { svg: main.querySelector('#stage') };
   renderHeadline(main.querySelector('#headline'), summary, S);
-  // 시각: 실시간이거나, 장면 단추를 누르면 그 시각부터 6배속
+  // 시각: 실시간이거나, 장면 단추를 누르면 그 시각부터 15배속
   let shift = null, last = 0;
   const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
   const now = () => {
     if (!shift) return real();
-    const T = Math.min(1439, shift.t + (performance.now() - shift.p) / 10000);
+    const T = Math.min(1439, shift.t + (performance.now() - shift.p) / 4000);
     if (cur.day === today && T >= real()) { shift = null; cur = live; main.querySelectorAll('#bs button').forEach(x => x.classList.toggle('on', !x.dataset.t)); return real(); } // 지금을 따라잡으면 실시간으로
     return T;
   };

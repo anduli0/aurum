@@ -368,7 +368,7 @@ export async function viewFloor(main, fid, q) {
   const near = k => ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
-  const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
+  const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 30, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
       ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
@@ -383,7 +383,7 @@ export async function viewFloor(main, fid, q) {
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
           <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
-          <div class="chips" id="spd">${[1, 10, 60].map(s => `<button data-s="${s}" class="${s === 10 ? 'on' : ''}">${s}×</button>`).join('')}</div>
+          <div class="chips" id="spd">${[1, 10, 30, 60].map(s => `<button data-s="${s}" class="${s === 30 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="300" max="1439" step="1" id="rng" aria-label="시각 선택">
           <div class="chips" id="scene">${[['출근', 351], ['아침 구호', 374.6], ['보고', 392], ['커피', 640], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]].map(([l, m]) => `<button data-t="${m}">${l}</button>`).join('')}</div>
           <select id="jump" aria-label="이벤트로 건너뛰기"></select>
@@ -444,8 +444,8 @@ export async function viewFloor(main, fid, q) {
   main.querySelectorAll('#spd button').forEach(b => b.onclick = () => { st.speed = +b.dataset.s; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); });
   const rng = main.querySelector('#rng');
   rng.oninput = () => { setMode('scrub'); st.T = st.day === today ? Math.min(+rng.value, realT()) : +rng.value; lastT = null; };
-  main.querySelector('#jump').onchange = e => { if (e.target.value) { setMode('scrub'); st.T = +e.target.value - 1; lastT = null; st.mode = 'replay'; st.speed = 10; } }; // 목록에는 이미 일어난 일만 있다
-  main.querySelectorAll('#scene button').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.t); setMode('replay'); st.T = T; lastT = null; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); st.speed = 10; });
+  main.querySelector('#jump').onchange = e => { if (e.target.value) { setMode('scrub'); st.T = +e.target.value - 1; lastT = null; st.mode = 'replay'; st.speed = 30; } }; // 목록에는 이미 일어난 일만 있다
+  main.querySelectorAll('#scene button').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.t); setMode('replay'); st.T = T; lastT = null; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '30')); st.speed = 30; });
   main.querySelector('#day').onchange = async e => { st.day = e.target.value; await loadDay(); if (st.day !== today) setMode('replay'); };
   main.querySelector('#lab').onchange = e => st.labels = e.target.checked;
 

@@ -19,15 +19,15 @@ export function player({ eyebrow, title, sub, P, W, H, name, scene, extra }) {
   openModal(`<div class="mt-play"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(title)}</h2>
     <p class="small muted">${sub} <span class="tag demo">시뮬레이션</span></p>
     <div class="mt-stage"><canvas id="mtc" aria-label="녹화 화면. 발언 내용은 아래 목록에 글로 있습니다."></canvas><button class="mt-big" aria-label="재생">▶</button></div>
-    <div class="mt-bar"><button class="btn on" id="mtp">일시정지</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span><button class="btn" id="mtx">1배</button></div>
+    <div class="mt-bar"><button class="btn on" id="mtp">일시정지</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span><button class="btn" id="mtx">1.5배</button></div>
     <ol class="mt-lines">${P.lines.map((l, i) => `<li data-i="${i}"><button><span class="num">${fmt(l.s)}</span><b>${esc(name(l))}</b><span>${esc(l.text)}</span></button></li>`).join('')}</ol>
     ${extra || ''}</div>`, sheet => {
     sheet.classList.add('wide');
     const cv = sheet.querySelector('#mtc'), c = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
-    const st = { t: 0, play: true, sp: 1, last: performance.now() }, bar = sheet.querySelector('#mts'), pb = sheet.querySelector('#mtp'), big = sheet.querySelector('.mt-big'), xs = sheet.querySelector('#mtx'), items = [...sheet.querySelectorAll('.mt-lines li')];
+    const st = { t: 0, play: true, sp: 1.5, last: performance.now() }, bar = sheet.querySelector('#mts'), pb = sheet.querySelector('#mtp'), big = sheet.querySelector('.mt-big'), xs = sheet.querySelector('#mtx'), items = [...sheet.querySelectorAll('.mt-lines li')];
     const set = p => { if (p && st.t >= P.end) st.t = 0; st.play = p; pb.textContent = p ? '일시정지' : st.t >= P.end ? '처음부터' : '재생'; big.hidden = p; };
     pb.onclick = big.onclick = cv.onclick = () => set(!st.play);
-    xs.onclick = () => { st.sp = st.sp === 1 ? 2 : st.sp === 2 ? .5 : 1; xs.textContent = st.sp + '배'; };
+    xs.onclick = () => { st.sp = { 1: 1.5, 1.5: 2, 2: 3, 3: 1 }[st.sp]; xs.textContent = st.sp + '배'; }; // 지난 장면은 조금 빠르게 본다
     bar.oninput = () => { st.t = +bar.value; };
     items.forEach(li => li.onclick = () => { st.t = P.lines[+li.dataset.i].s; set(true); });
     let cur = -2;

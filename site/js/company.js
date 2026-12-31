@@ -53,7 +53,7 @@ async function replay(D, S, x, cx, cy) {
   let k = 0, timer = null;
   const play = () => { clearInterval(timer); k = 0; const ul = document.getElementById('rp'); if (!ul) return; ul.innerHTML = '';
     timer = setInterval(() => { const ul = document.getElementById('rp'); if (!ul || k >= ev.dlg.length) return clearInterval(timer);
-      const [sp, text] = ev.dlg[k++], s = S.get(who(sp)); ul.insertAdjacentHTML('beforeend', `<li><b>${esc(s ? t2(s) : '')}</b> ${esc(text)}</li>`); }, 1100); };
+      const [sp, text] = ev.dlg[k++], s = S.get(who(sp)); ul.insertAdjacentHTML('beforeend', `<li><b>${esc(s ? t2(s) : '')}</b> ${esc(text)}</li>`); }, 700); };
   document.getElementById('rp-again').onclick = play; play();
 }
 
