@@ -122,10 +122,12 @@ export const SIT = {
 export function seatGroups(r, fid) {
   const [x, y, w, h] = r.rect, L = r.type === 'pantry' && PANTRYLOOK[fid], at = (X, Y, g) => g.map(([a, b, face, sit]) => ({ x: X + a, y: Y + b + (sit ? 8 : 0), face, sit: !!sit }));
   if (L) return SIT[L[7]].map(g => at(x + w / 2, y + h - 68, g));
-  if (r.type === 'pantry') return [.3, .72].map(k => at(x + w * k, y + h * .72, CAFE));
+  if (r.type === 'pantry') return pantryTables(r.rect).map(([X, Y]) => at(X, Y, CAFE));
   if (r.type === 'lounge') return [70, w / 2, w - 70].map(k => at(x + k, y + 54, [[-19, 0, 'front', 1], [19, 0, 'front', 1], [0, 36, 'back', 0]]));
   return null;
 }
+// 본사 탕비실의 원탁 자리: 방 폭에 맞춰 여러 개, 긴 방은 두 줄
+export const pantryTables = ([x, y, w, h]) => { const cols = Math.max(2, Math.floor((w - 30) / 82)), rows = h > 300 ? [.56, .8] : [.72]; return rows.flatMap(b => Array.from({ length: cols }, (_, i) => [x + w * (i + .5) / cols, y + h * b])); };
 export const CAFE = [[-29, 1, 'right', 1], [29, 1, 'left', 1], [0, -18, 'front', 0], [0, 20, 'back', 0]];
 const box = (c, x, y, w, h, col, r = 0) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };

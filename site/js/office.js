@@ -30,9 +30,9 @@ function spineBg(c, fl, sky) {
   c.fillStyle = run; c.fillRect(mx - 8, 70, 16, fl.h - 70); for (const y of fl.aisles) c.fillRect(mx, y - 7, fl.w - mx - 16, 14);
   c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.strokeRect(mx - 7.5, 70.5, 15, fl.h - 71); for (const y of fl.aisles) c.strokeRect(mx + .5, y - 6.5, fl.w - mx - 17, 13);
   c.fillStyle = '#3a3128'; c.fillRect(0, 0, fl.w, 70); // 엘리베이터 홀
-  c.fillStyle = '#b8954d'; rr(c, mx - 22, 24, 21, 42, 2); c.fill(); rr(c, mx + 1, 24, 21, 42, 2); c.fill(); c.fillStyle = '#8e6f33'; c.fillRect(mx - 1, 24, 2, 42);
-  c.fillStyle = '#17140f'; rr(c, mx - 20, 6, 40, 14, 2); c.fill(); c.fillStyle = '#ffb35c'; c.font = '500 9.9px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, mx, 16.5);
-  c.fillStyle = '#e2c27a'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'left'; c.fillText(fl.name, sx + sw + 14, 30); c.font = '500 9.4px "Pretendard Variable"'; c.fillStyle = '#b9ad97'; c.fillText('엘리베이터를 누르면 다른 층으로', sx + sw + 14, 47);
+  c.fillStyle = '#6e5527'; rr(c, mx - 27, 22, 54, 48, 3); c.fill(); c.fillStyle = '#d2ad5c'; rr(c, mx - 24, 25, 23, 45, 2); c.fill(); rr(c, mx + 1, 25, 23, 45, 2); c.fill(); c.fillStyle = '#8e6f33'; c.fillRect(mx - 1, 25, 2, 45);
+  c.fillStyle = '#17140f'; rr(c, mx - 25, 3, 50, 17, 3); c.fill(); c.fillStyle = '#ffb35c'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, mx, 16);
+  c.fillStyle = '#e2c27a'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'left'; c.fillText(fl.name, sx + sw + 14, 30); c.font = '500 9.4px "Pretendard Variable"'; c.fillStyle = '#b9ad97'; c.fillText('◀ 엘리베이터: 누르면 다른 층으로', sx + sw + 14, 49);
   const p = fl.gate || fl.bridge; if (!p) return;
   c.fillStyle = '#17140f'; rr(c, sx - 2, p[1] - 22, sw + 4, 50, 4); c.fill(); c.strokeStyle = fl.id[0] === 'A' ? '#8fb3a0' : '#c9a24b'; c.lineWidth = 2; c.stroke();
   c.fillStyle = sky; c.fillRect(sx + 4, p[1] - 4, sw / 2 - 6, 26); c.fillRect(mx + 2, p[1] - 4, sw / 2 - 6, 26);
@@ -67,8 +67,9 @@ function paintBackground(fl, hour, books, w) {
   c.fillStyle = '#3a3128'; c.fillRect(0, cy - 30, 80, ch + 60);
   c.fillStyle = '#b8954d'; rr(c, 14, cy - 8, 24, ch + 16, 2); c.fill(); rr(c, 40, cy - 8, 24, ch + 16, 2); c.fill();
   c.fillStyle = '#8e6f33'; c.fillRect(38, cy - 8, 2, ch + 16);
-  c.fillStyle = '#17140f'; rr(c, 20, cy - 24, 40, 12, 2); c.fill();
-  c.fillStyle = '#ffb35c'; c.font = '500 9.9px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, 40, cy - 15);
+  c.fillStyle = '#17140f'; rr(c, 12, cy - 30, 56, 18, 3); c.fill();
+  c.fillStyle = '#ffb35c'; c.font = '700 13.5px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, 40, cy - 16.5);
+  c.fillStyle = '#e2c27a'; c.font = '700 9.4px "Pretendard Variable"'; c.fillText('엘리베이터', 40, cy + ch + 22);
   if (fl.id === '1F') { // 정문과 사훈
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
     c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16); c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 44, cy + 24, 2, 18); c.fillRect(fl.w - 37, cy + 24, 2, 18);
@@ -113,9 +114,11 @@ function paintRoom(c, r, fl, books) {
   c.strokeStyle = '#b9ad97'; c.lineWidth = 1; c.strokeRect(x - 3, y - 3, w + 6, hh + 6);
   // 문
   const [dx, dy] = r.door, top = r.row === 'top';
-  if (r.side) { c.fillStyle = pal[0]; c.fillRect(dx + (r.side < 0 ? -14 : -4), dy - 18, 18, 36); c.fillStyle = '#8b2c32'; c.fillRect(dx + (r.side < 0 ? -9 : 3), dy - 14, 6, 28); } // 비서실과 통하는 옆문
-  else { c.fillStyle = pal[0]; c.fillRect(dx - 18, dy - 5, 36, 10);
-  c.fillStyle = '#8b2c32'; c.fillRect(dx - 14, dy + (top ? 4 : -10), 28, 6); }
+  if (r.side) { const k = Math.min(1.5, PK); c.fillStyle = pal[0]; c.fillRect(dx + (r.side < 0 ? -14 : -4), dy - 20 * k, 18, 40 * k); c.fillStyle = '#cdbb98'; c.fillRect(dx + (r.side < 0 ? -11 : 1), dy - 18 * k, 10, 36 * k); c.fillStyle = '#8b2c32'; c.fillRect(dx + (r.side < 0 ? -9.5 : 2.5), dy - 16 * k, 7, 32 * k); c.fillStyle = '#e2c27a'; c.beginPath(); c.arc(dx + (r.side < 0 ? -6 : 6), dy + 9 * k, 1.8 * k, 0, 7); c.fill(); } // 비서실과 통하는 옆문
+  else { const k = Math.min(1.7, PK), dw = 22 * k, dh = 9 * k, y0 = top ? dy + 1 : dy - 1 - dh; // 문틀, 문짝, 손잡이
+    c.fillStyle = pal[0]; c.fillRect(dx - dw - 3, dy - 5, dw * 2 + 6, 10);
+    c.fillStyle = '#cdbb98'; rr(c, dx - dw - 2, y0 - 1.5, dw * 2 + 4, dh + 3, 2); c.fill(); c.fillStyle = '#8b2c32'; rr(c, dx - dw, y0, dw * 2, dh, 1.5); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = .8; c.strokeRect(dx - dw + 3, y0 + 2, dw - 5, dh - 4); c.strokeRect(dx + 2, y0 + 2, dw - 5, dh - 4); c.fillStyle = '#e2c27a'; c.beginPath(); c.arc(dx + dw - 5, y0 + dh / 2, 1.6 * k, 0, 7); c.fill(); }
   // 명판
   c.font = `600 ${10.5 * PK}px "Pretendard Variable"`; c.textAlign = 'center';
   const tw = c.measureText(r.name).width + 14 * PK, ph = 14 * PK;

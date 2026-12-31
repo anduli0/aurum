@@ -826,6 +826,21 @@ def board(D):
             A[post["target"]]["mood"] = min(1, A[post["target"]]["mood"] + .05)
         A[i]["stress"] = max(0, A[i]["stress"] - .05)  # 털어놓으면 조금 가벼워진다
         n += 1
+    # HR은 익명 게시판을 날마다 지켜본다: 조직문화 담당이 그날 글을 모두 읽고 CPO에게 보고하며, 고충이 이어지면 업무를 조정한다
+    if D.wd < 5 and D.board and "hr_4" in S:
+        cnt = {c: sum(p["cat"] == c for p in D.board) for c in ("고충", "지원 요청", "불만")}
+        top = max(D.board, key=lambda p: p["likes"])
+        D.add(17 * 60 + 5, "work_start", "hr_4", None, "오늘 익명 게시판 글을 하나씩 읽습니다.", dur=15, tag="게시판 점검")
+        hard = cnt["고충"] + cnt["지원 요청"]
+        act = ""
+        if hard >= 2:
+            tired = sorted((i for i in A if not S[i].get("branch")), key=lambda i: -A[i]["stress"])[:3]
+            for i in tired:
+                A[i]["stress"] = round(max(0, A[i]["stress"] - .06), 3)
+            act = f" 고충과 지원 요청이 {hard}건이라, 스트레스가 가장 높은 세 사람({', '.join(S[i]['title'] for i in tired)})의 이번 주 배정을 줄이자고 건의드립니다."
+            D.say(17 * 60 + 40, "인사", f"[CPO 결정] 업무 조정: 익명 게시판에 고충과 지원 요청이 {hard}건 올라와 {', '.join(S[i]['title'] for i in tired)}의 이번 주 배정을 줄였다.", ["hr_0", "hr_4"] + tired)
+        D.memo(17 * 60 + 25, "hr_4", "hr_0", "익명 게시판 일일 점검", f"오늘 글 {len(D.board)}건입니다. 고충 {cnt['고충']}건, 지원 요청 {cnt['지원 요청']}건, 불만 {cnt['불만']}건. 공감이 가장 많은 글은 '{top['title']}'({top['likes']}개)입니다.{act}")
+        D.memo(17 * 60 + 33, "hr_0", "hr_4", "Re: 익명 게시판 일일 점검", "확인했습니다. 누가 썼는지는 찾지 마세요. 건의한 대로 하고, 같은 주제가 사흘 이어지면 간담회를 엽시다." if act else "확인했습니다. 누가 썼는지는 찾지 말고, 같은 주제가 이어지는지만 계속 봐 주세요.")
     # 어제 공감이 많았던 불만에 HR이 답한다
     for p in D.st.get("board_tail", [])[-6:]:
         if p["cat"] == "불만" and p["likes"] >= 25 and not p.get("answered"):
