@@ -142,7 +142,7 @@ function why(f, hz, S) {
 
 // 부채꼴 차트: 과거 가격선 뒤로 기간별 중앙값과 50% 구간
 function fanChart(f, sel) {
-  const Wd = 860, Hd = 300, P = { l: 56, r: 20, t: 18, b: 30 };
+  const sm = window.innerWidth <= 760, Wd = sm ? 430 : 860, Hd = sm ? 340 : 300, P = { l: sm ? 58 : 56, r: sm ? 12 : 20, t: 22, b: sm ? 34 : 30 }, fs = sm ? 14 : 11.5;
   const hist = f.chart.d.map((d, i) => [Date.parse(d), f.chart.c[i]]);
   const order = HZ.indexOf(sel);
   const pts = f.horizons.filter(x => x.median != null && HZ.indexOf(x.hz) <= order && x.hz !== 'open');
@@ -157,13 +157,13 @@ function fanChart(f, sel) {
   const ticks = 5, yt = Array.from({ length: ticks }, (_, i) => y0 + (y1 - y0) * i / (ticks - 1));
   const years = []; for (let y = new Date(x0).getFullYear() + 1; Date.UTC(y, 0, 1) < x1; y++) years.push(Date.UTC(y, 0, 1));
   return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${esc(f.name)} 가격과 예측 구간">
-    ${yt.map(v => `<line x1="${P.l}" x2="${Wd - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9ee"/><text x="${P.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8b95a1">${price(v, f.currency)}</text>`).join('')}
-    ${years.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${Hd - P.b}" stroke="#e6e9ee" stroke-dasharray="2 4"/><text x="${X(t)}" y="${Hd - 10}" text-anchor="middle" font-size="11" fill="#8b95a1">${new Date(t).getFullYear()}</text>`).join('')}
+    ${yt.map(v => `<line x1="${P.l}" x2="${Wd - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9ee"/><text x="${P.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="${fs}" fill="#8b95a1">${price(v, f.currency)}</text>`).join('')}
+    ${years.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${Hd - P.b}" stroke="#e6e9ee" stroke-dasharray="2 4"/><text x="${X(t)}" y="${Hd - 10}" text-anchor="middle" font-size="${fs}" fill="#8b95a1">${new Date(t).getFullYear()}</text>`).join('')}
     <polygon points="${area}" fill="rgba(27,79,156,.16)" stroke="rgba(27,79,156,.4)" stroke-width=".8"/>
     <polyline points="${[[lp[0], lp[1]], ...pts.map(p => [Date.parse(p.target), p.median])].map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}" fill="none" stroke="#1b4f9c" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <polyline points="${hist.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="#191f28" stroke-width="1.4"/>
+    <polyline points="${hist.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="#191f28" stroke-width="${sm ? 1.8 : 1.4}"/>
     ${pts.map(p => `<g><line x1="${X(Date.parse(p.target))}" x2="${X(Date.parse(p.target))}" y1="${Y(p.lo)}" y2="${Y(p.hi)}" stroke="#1b4f9c" stroke-width="${p.hz === sel ? 2.5 : 1}"/><circle cx="${X(Date.parse(p.target))}" cy="${Y(p.median)}" r="${p.hz === sel ? 4.5 : 2.6}" fill="${p.hz === sel ? '#1b4f9c' : '#0f0e0c'}" stroke="#1b4f9c"/>
-      ${p.hz === sel ? `<text x="${X(Date.parse(p.target)) - 8}" y="${Y(p.hi) - 8}" text-anchor="end" font-size="12" fill="#1b4f9c">${esc(p.label)} ${price(p.median, f.currency)} · ${p.p_up}%</text>` : ''}</g>`).join('')}
+      ${p.hz === sel ? `<text x="${Math.max(P.l + 150, X(Date.parse(p.target)) - 8)}" y="${Math.max(P.t + 2, Y(p.hi) - 8)}" text-anchor="end" font-size="${fs + 1}" font-weight="700" fill="#1b4f9c">${esc(p.label)} ${price(p.median, f.currency)} · ${p.p_up}%</text>` : ''}</g>`).join('')}
     <circle cx="${X(lp[0])}" cy="${Y(lp[1])}" r="3.5" fill="#191f28"/>
   </svg>`;
 }
@@ -171,7 +171,7 @@ function fanChart(f, sel) {
 function overlayChart(f) {
   // 과거 1개월 기준 예측(소급)의 구간과 실제 가격. 매 5거래일마다 하나씩.
   const d = f.chart.d, c = f.chart.c, n = d.length;
-  const Wd = 860, Hd = 220, P = { l: 56, r: 16, t: 14, b: 24 };
+  const sm = window.innerWidth <= 760, Wd = sm ? 430 : 860, Hd = sm ? 300 : 220, P = { l: 12, r: 12, t: sm ? 44 : 14, b: 24 }, fs = sm ? 13.5 : 11;
   const y0 = Math.min(...c) * 0.85, y1 = Math.max(...c) * 1.15;
   const X = i => P.l + i / (n - 1) * (Wd - P.l - P.r), Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (Hd - P.t - P.b);
   const segs = [];
@@ -181,7 +181,7 @@ function overlayChart(f) {
     const lo = c[i] * Math.exp(-sd), hi = c[i] * Math.exp(sd), inn = c[i + 21] >= lo && c[i + 21] <= hi;
     segs.push(`<line x1="${X(i + 21)}" x2="${X(i + 21)}" y1="${Y(lo)}" y2="${Y(hi)}" stroke="${inn ? '#12a150' : '#d64545'}" stroke-width="3" opacity=".6"/><circle cx="${X(i + 21)}" cy="${Y(c[i + 21])}" r="2.2" fill="${inn ? '#12a150' : '#d64545'}"/>`);
   }
-  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="과거 1개월 구간과 실제 가격 겹침"><text x="${P.l}" y="12" font-size="11" fill="#6b7684">1개월 50% 구간(막대)과 실제 종가(점) — 초록 포함, 빨강 이탈 (근사 재계산, 화면 표시용)</text>
+  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="과거 1개월 구간과 실제 가격 겹침"><text x="${P.l}" y="${sm ? 16 : 12}" font-size="${fs}" fill="#6b7684">${sm ? `<tspan x="${P.l}">1개월 50% 구간(막대)과 실제 종가(점)</tspan><tspan x="${P.l}" dy="17">초록 포함, 빨강 이탈` : "1개월 50% 구간(막대)과 실제 종가(점) — 초록 포함, 빨강 이탈"} (근사 재계산, 화면 표시용)</text>
     <polyline points="${c.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#8b95a1" stroke-width="1"/>${segs.join('')}</svg>`;
 }
 

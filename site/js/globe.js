@@ -12,10 +12,10 @@ export function globe(el, svg, d3, land, B, W, H) {
   mk.append('text').attr('fill', '#fff').attr('font-weight', 600).attr('paint-order', 'stroke').attr('stroke', 'rgba(8,20,32,.85)').attr('font-family', 'Pretendard Variable, sans-serif').text(f => f.branch.city);
 
   const draw = () => {
-    const u = unit(), fs = 13.5 * u, put = [];
+    const u = unit(), fs = (window.innerWidth <= 760 ? 19 : 15.5) * u, put = [];
     pr.scale(R0 * st.k); sea.attr('r', R0 * st.k); cs.attr('d', path); grat.attr('d', path);
     mk.style('display', f => front(f) ? null : 'none').attr('transform', f => `translate(${pr(at(f)) || [-99, -99]})`);
-    mk.select('circle').attr('r', 6 * u).attr('stroke-width', 1.2 * u);
+    mk.select('circle').attr('r', (window.innerWidth <= 760 ? 8.5 : 7) * u).attr('stroke-width', 1.2 * u);
     const dots = B.filter(front).map(f => [f, pr(at(f))]);
     mk.select('text').attr('font-size', fs).attr('stroke-width', 3 * u).each(function (f) { // 이름이 겹치면 다른 쪽에 놓고, 놓을 곳이 없으면 확대했을 때 보인다
       if (!front(f)) return;
