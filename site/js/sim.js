@@ -28,7 +28,7 @@ export function world(roster, floors) {
 
 // 이벤트 → 구간. role: 연출 종류, me: 대본에서 이 사람의 배역(A 보고자, B 상대, 숫자 참석자)
 export function timeline(W, ev, day) {
-  const by = new Map(), marks = [];
+  const by = new Map(), marks = [], tables = new Map(); // tables: 방마다 탁자를 쓰는 시간
   const put = (id, iv) => { if (!W.staff.has(id)) return; if (!by.has(id)) by.set(id, []); by.get(id).push(iv); };
   for (const e of ev) {
     const s = mins(e.t), d = e.dur ?? DUR[e.type] ?? 3, base = { s, e: s + d, ev: e, demo: !!e.demo, me: 'A' };
@@ -58,8 +58,10 @@ export function timeline(W, ev, day) {
         marks.push({ ...base, kind: e.type, room: e.target });
         put(e.actor, { ...base, role: away ? 'room' : 'work', at: tgtRoom }); break;
       case 'coffee': case 'lunch': case 'dinner': case 'rest': // 사내 시뮬레이션의 모임: 탕비실·구내식당·다이닝룸에 둘러앉는다
-        put(e.actor, { ...base, role: 'gather', at: e.target, me: '0', k: 0, mood: 'smile' });
-        (e.with || []).forEach((p, i) => put(p, { ...B, role: 'gather', at: e.target, me: String(i + 1), k: i + 1, bubble: true, mood: 'smile' }));
+        { const rm = W.room.get(e.target), G = rm && !rm.spots?.tables ? seatGroups(rm, W.roomFloor.get(rm.id)) : null; let g; // 비어 있는 탁자를 잡는다
+          if (G) { const L = tables.get(rm.id) || tables.set(rm.id, []).get(rm.id), used = new Set(L.filter(x => x.s < base.e && x.e > base.s).map(x => x.g)); g = G.findIndex((_, i) => !used.has(i)); if (g < 0) g = L.length % G.length; L.push({ s: base.s, e: base.e, g }); }
+          put(e.actor, { ...base, role: 'gather', at: e.target, me: '0', k: 0, g, mood: 'smile' });
+          (e.with || []).forEach((p, i) => put(p, { ...B, role: 'gather', at: e.target, me: String(i + 1), k: i + 1, g, bubble: true, mood: 'smile' })); }
         break;
       case 'alert': put(e.actor, { ...base, role: 'fx', fx: 'sweat', mood: 'sad' }); break;
       case 'promotion': put(e.actor, { ...base, role: 'fx', fx: 'star', mood: 'smile' }); break;
@@ -220,7 +222,7 @@ export function stateAt(W, TL, id, T) {
         if (G && iv.ev.type === 'rest') { const h = hash(iv.ev.actor), s = G[h % G.length][(h >>> 3) % 2]; return at(s.x, s.y, s.sit, f, { face: s.face, why, mood: 'smile' }); }
         if (iv.ev.type === 'rest') { const sp = r.spots?.stand || [], p = sp[hash(iv.ev.actor) % Math.max(1, sp.length)] || r.door; return at(p[0], p[1], true, f, { face: 'front', why, mood: 'smile' }); }
         if (r.spots?.tables) { const tb = r.spots.tables[(iv.ev.table ?? hash(iv.ev.t + iv.ev.actor)) % r.spots.tables.length], ci = iv.k % tb.chairs.length, ch = tb.chairs[ci]; return at(ch[0], ch[1], true, f, { chair: true, face: ci >= tb.chairs.length / 2 ? 'back' : 'front', talk: !!say, why }); }
-        if (G) { const g = G[hash(iv.ev.t + iv.ev.actor) % G.length], s = g[iv.k % g.length]; return at(s.x, s.y, s.sit, f, { cup: true, talk: !!say, face: s.face, why }); } // 의자에 앉거나 탁자 옆에 선다
+        if (G) { const g = G[(iv.g ?? hash(iv.ev.t + iv.ev.actor)) % G.length], s = g[iv.k % g.length], more = Math.floor(iv.k / g.length); return at(s.x + more * 17, s.y + more * 9, more ? false : s.sit, f, { cup: true, talk: !!say, face: s.face, why }); } // 의자보다 사람이 많으면 옆에 선다 // 의자에 앉거나 탁자 옆에 선다
         const sp = r.spots?.stand || [], p = sp[hash(iv.ev.t + iv.ev.actor) % Math.max(1, sp.length)] || r.door;
         return at(p[0] + [-19, 19, 0, -19, 19][iv.k % 5], p[1] + (iv.k > 1 ? 34 : 0), false, f, { cup: true, talk: !!say, face: iv.k % 2 ? 'left' : 'right', why });
       } break;

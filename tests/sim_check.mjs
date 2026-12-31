@@ -9,12 +9,18 @@ const W = world(J('company/roster.json'), J('company/floors.json'));
 for (const f of W.floors) for (const r of f.rooms) {
   const G = seatGroups(r, f.id); if (!G || r.id === 'rest_12') continue; // rest_12 는 좁아 소파가 이어져 있다
   const P = G.flat(), [x, y, w, h] = r.rect;
-  for (const p of P) assert(p.x > x + 10 && p.x < x + w - 10 && p.y > y + 40 && p.y < y + h - 6, `${r.id} 방 밖 자리 ${JSON.stringify(p)}`);
+  for (const p of P) assert(p.x > x + 10 && p.x < x + w - 10 && p.y > y + 40 && p.y < y + h - 14, `${r.id} 방 밖 자리 ${JSON.stringify(p)}`);
   P.forEach((p, i) => P.slice(i + 1).forEach(q => assert(Math.hypot(p.x - q.x, p.y - q.y) >= 22, `${r.id} 겹치는 자리 ${JSON.stringify([p, q])}`)));
 }
 for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-5)) {
   const d = J(`data/events/${f}`), evs = [...d.real, ...d.demo].sort((a, b) => a.t.localeCompare(b.t)), TL = timeline(W, evs, d.date);
   const seen = new Set(); let talk = 0;
+  { // 한 탁자에는 한 무리만 (탁자가 모자랄 때만 함께 쓴다)
+    const use = new Map();
+    for (const l of TL.by.values()) for (const iv of l) if (iv.role === 'gather' && iv.g != null) { const k = iv.at + '#' + iv.g; (use.get(k) || use.set(k, new Map()).get(k)).set(iv.ev, iv); }
+    for (const [k, m] of use) { const L = [...m.values()], n = seatGroups(W.room.get(k.split('#')[0]), W.roomFloor.get(k.split('#')[0])).length;
+      for (const a of L) for (const b of L) if (a !== b && a.s < b.e && b.s < a.e) { const busy = new Set([...TL.by.values()].flat().filter(x => x.role === 'gather' && x.at === a.at && x.s < b.e && x.e > b.s).map(x => x.ev)).size; assert(busy > n, `${d.date} ${k}: 빈 탁자가 있는데 한 탁자에 두 무리`); } }
+  }
   for (let T = 0; T < 1440; T += 1) {
     for (const id of W.staff.keys()) {
       const s = stateAt(W, TL, id, T);

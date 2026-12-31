@@ -509,3 +509,6 @@ button, .btn, a, summary, input, select, label, canvas, .sheet, .mt-play, .tabs,
 .cats .acc, .acc.cat-s { margin-bottom: 6px; } .cats .acc > summary, .acc.cat-s > summary { padding: 8px 12px; font-size: 14.5px; }
 .cat-l button { padding: 7px 8px; font-size: 14.5px; grid-template-columns: 48px minmax(0, 1fr); } .cat-l button.on b { color: var(--acc); } .cat-l span:last-child:empty { display: none; }
 @media (min-width: 900px) { .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 10px; align-items: start; } }
+.office-wrap .info-panel { columns: auto; padding: 10px; border: 0; background: none; } .info-b { padding: 8px 12px 10px; max-height: 340px; overflow: auto; }
+.cat-l i.tag { font-style: normal; margin-right: 2px; }
+@media (min-width: 900px) { .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .office-wrap .info-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 10px; align-items: start; } }

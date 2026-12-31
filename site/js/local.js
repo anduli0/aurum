@@ -121,12 +121,12 @@ export const SIT = {
 // 방의 자리 무리 [[{x, y, face, sit}]]. 탕비실은 탁자 둘레, 라운지는 소파
 export function seatGroups(r, fid) {
   const [x, y, w, h] = r.rect, L = r.type === 'pantry' && PANTRYLOOK[fid], at = (X, Y, g) => g.map(([a, b, face, sit]) => ({ x: X + a, y: Y + b + (sit ? 8 : 0), face, sit: !!sit }));
-  if (L) return SIT[L[7]].map(g => at(x + w / 2, y + h - 52, g));
+  if (L) return SIT[L[7]].map(g => at(x + w / 2, y + h - 68, g));
   if (r.type === 'pantry') return [.3, .72].map(k => at(x + w * k, y + h * .72, CAFE));
   if (r.type === 'lounge') return [70, w / 2, w - 70].map(k => at(x + k, y + 54, [[-19, 0, 'front', 1], [19, 0, 'front', 1], [0, 36, 'back', 0]]));
   return null;
 }
-export const CAFE = [[-29, 1, 'right', 1], [29, 1, 'left', 1], [0, -18, 'front', 0]];
+export const CAFE = [[-29, 1, 'right', 1], [29, 1, 'left', 1], [0, -18, 'front', 0], [0, 20, 'back', 0]];
 const box = (c, x, y, w, h, col, r = 0) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
 const el = (c, x, y, a, b) => { c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); };
@@ -142,7 +142,7 @@ export function drawPantry(c, id, [x, y, w, h]) {
   else if (lay === 'corner') { counter(x + 10, y + 18, w - 60, 18); counter(x + 10, y + 36, 20, 46); cook(x + 60, y + 20); cups(x + 90, y + 16); cold(x + w - 38, y + 6); }
   else if (lay === 'island') { cold(x + 14, y + 6); counter(x + 46, y + 18, 60, 14); counter(x + w / 2 - 44, y + 52, 100, 22); cook(x + 56, y + 18); cups(x + w / 2 - 34, y + 49); dot(c, x + w / 2 + 28, y + 58, 6, '#e8c86a'); dot(c, x + w / 2 + 25, y + 56, 2.6, '#d7553a'); }
   else if (lay === 'cart') { counter(x + 10, y + 18, 70, 18); cups(x + 20, y + 16); cold(x + 86, y + 6); box(c, x + 128, y + 28, 54, 20, '#3f8fa0', 2); box(c, x + 122, y + 12, 66, 8, '#d7322b', 2); for (let i = 0; i < 4; i++) box(c, x + 130 + i * 16, y + 12, 8, 8, '#f6f6f4'); dot(c, x + 138, y + 50, 5, '#2b2b2e'); dot(c, x + 172, y + 50, 5, '#2b2b2e'); cook(x + 144, y + 32); }
-  SEATS[seat](c, x + w / 2, y + h - 52);
+  SEATS[seat](c, x + w / 2, y + h - 68);
 }
 
 // 기후와 전통 소품 (x, y는 바닥 기준점)

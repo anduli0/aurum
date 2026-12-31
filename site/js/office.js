@@ -309,13 +309,16 @@ function bubble(c, x, y, text, tone, fw, taken) {
   c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));
 }
 
-function label(c, x, y, s, full) {
+function label(c, x, y, s, full, used = []) {
   const t = s.title.replace('리서치 어시스턴트', 'RA').replace(' 애널리스트', '').replace(' 담당', '');
   c.font = '600 9.4px "Pretendard Variable"';
   const w = Math.max(c.measureText(t).width, full ? c.measureText(s.name).width * 0.9 : 0) + 10, hh = full ? 22 : 13;
+  for (let n = 0; n < 6 && used.some(([a, b, p, q]) => x - w / 2 < a + p + 2 && x + w / 2 + 2 > a && y - hh < b + q + 1 && y + 1 > b); n++) y -= hh + 2; // 겹치면 위로 올린다
+  used.push([x - w / 2, y - hh, w, hh]);
   c.fillStyle = 'rgba(15,14,12,.78)'; rr(c, x - w / 2, y - hh, w, hh, 3); c.fill();
   c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.fillText(t, x, y - hh + 9.5);
   if (full) { c.font = '400 8.2px "Pretendard Variable"'; c.fillStyle = '#d8cdb5'; c.fillText(s.name, x, y - 4); }
+  return y - hh;
 }
 
 // ---------- 경로 ----------
@@ -328,6 +331,7 @@ function teamsOf(r) {
 }
 // 방에 들어가 있을 때의 방문: 층에서 문이 있던 바로 그 자리에 그린다
 function drawExit(c, r) {
+  if (r.parent && VIEW) { const y0 = r.door[1] - 22; c.fillStyle = 'rgba(244,239,228,.96)'; c.fillRect(VIEW[0], y0, VIEW[2] - VIEW[0], VIEW[3] - y0); c.fillStyle = '#b9ad97'; c.fillRect(VIEW[0], y0, VIEW[2] - VIEW[0], 2); } // 팀 구획: 문 뒤를 비워 문이 잘 보이게
   const [dx, dy] = r.door, top = r.row === 'top', y = top ? dy - 4 : dy - 32, h = 36;
   c.fillStyle = '#cdbb98'; rr(c, dx - 21, y - 2, 42, h + 3, 2.5); c.fill();
   c.fillStyle = '#6e4a30'; rr(c, dx - 18, y, 36, h, 1.5); c.fill(); c.strokeStyle = '#4a2f1d'; c.lineWidth = .8; c.stroke();
@@ -389,7 +393,7 @@ export async function viewFloor(main, fid, q) {
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
           <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
-          <div class="chips" id="spd">${[1, 10, 30, 60].map(s => `<button data-s="${s}" class="${s === 30 ? 'on' : ''}">${s}×</button>`).join('')}</div>
+          <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 30 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="300" max="1439" step="1" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
@@ -410,10 +414,10 @@ export async function viewFloor(main, fid, q) {
     const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 47), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 55)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
     VIEW = [rx, ry, rx + rw, ry + rh];
-    ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw, Math.max(300, window.innerHeight * .64) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
-    cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px';
+    cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px'; cv.style.margin = '0 auto';
     c.setTransform(scale * dpr, 0, 0, scale * dpr, -ox * scale * dpr, -oy * scale * dpr);
     const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
   };
@@ -429,19 +433,20 @@ export async function viewFloor(main, fid, q) {
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
     // 이 층에서 있었던 일을 분류별로. 누르면 그 시각, 그 일이 벌어지는 자리로 간다
-    const CAT = [['출퇴근', []], ['아침 구호', ['rally']], ['보고·결재', ['report', 'approve', 'reject', 'report_queue']], ['회의', ['meeting']], ['커피챗', ['coffee']], ['점심·저녁', ['lunch', 'dinner']], ['협의', ['consult']],
-      ['칭찬·질책', ['praise', 'reprimand']], ['업무', ['work_start', 'work_done']], ['휴게', ['rest']], ['발행·접수', ['forecast_publish', 'report_publish', 'client_request']]];
+    const CAT = [['하루 흐름', []], ['보고·회의', ['report', 'approve', 'reject', 'report_queue', 'meeting', 'consult', 'praise', 'reprimand', 'rally']], ['커피챗·식사', ['coffee', 'lunch', 'dinner', 'rest']],
+      ['업무·발행', ['work_start', 'work_done', 'forecast_publish', 'report_publish', 'client_request']]];
+    const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
     const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');
-    const flow = [['출근', 351], ['아침 구호', 374.6], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
+    const flow = [['출근', 351], ['아침 구호', 374.6], ['아침 보고', 392], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
     onFloor.forEach((e, i) => e._i = i);
     main.querySelector('#cats').innerHTML = CAT.map(([name, types]) => {
       const L = onFloor.filter(e => types.includes(e.type)); if (types.length && !L.length) return '';
-      const rows = types.length ? L.map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span>${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('')
+      const rows = types.length ? L.map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span><i class="tag">${KIND[e.type]}</i> ${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('')
         : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span></span></button></li>`).join('');
-      return `<details class="acc"><summary><span><b>${name}</b></span><span class="tag">${types.length ? L.length + '건' : '하루 흐름'}</span></summary><ul class="cat-l">${rows}</ul></details>`; }).join('');
+      return `<details class="acc" name="cat"><summary><span><b>${name}</b></span><span class="tag">${types.length ? L.length + '건' : '하루 흐름'}</span></summary><ul class="cat-l">${rows}</ul></details>`; }).join('');
     main.querySelectorAll('#cats [data-flow]').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.flow); setMode('replay'); st.T = T; lastT = null; stage.scrollIntoView({ block: 'nearest' }); });
     main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
-      setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; st.speed = 1; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '1')); // 그 장면은 제 속도로 본다
+      setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); // 그 장면은 천천히 본다
       const S0 = stateAt(W, TL, e.actor, T + 1); st.hl = e.actor;
       if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); location.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
       const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'center' }); });
@@ -449,7 +454,7 @@ export async function viewFloor(main, fid, q) {
   }
   if (days.includes(q.get('d'))) st.day = q.get('d');
   await loadDay();
-  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 1; }
+  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
@@ -457,6 +462,7 @@ export async function viewFloor(main, fid, q) {
   const setMode = m => {
     st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.classList.toggle('ghost', b.dataset.m !== m); });
     if (m === 'replay') { st.T = 5 * 60 + 50; lastT = null; }
+    main.querySelector('#spd').hidden = m === 'live'; // 실시간에는 재생 속도가 없다
   };
   // 지나간 시각만 보여 준다. 오늘 아직 오지 않은 시각을 고르면 어제의 같은 시각으로 간다
   const goPast = async T => {
@@ -606,7 +612,7 @@ export async function viewFloor(main, fid, q) {
       c.fillStyle = use ? '#d05555' : '#5fd39a'; c.beginPath(); c.arc(px, py - 45, 2.6, 0, 7); c.fill();
     }
     // 이름표와 말풍선은 맨 위에. 업무 대화가 잡담보다 먼저 자리를 잡는다
-    const win = Math.max(1.6, st.speed * 5 / 60), taken = [], talks = [];
+    const win = Math.max(1.6, st.speed * 5 / 60), taken = [], talks = [], tags = [];
     for (const a of actors.values()) {
       if (!a.vis || (a.state?.inside && !a.path.length)) continue;
       const s = W.staff.get(a.id), S0 = a.state || {}, k = s.look.h || 1;
@@ -614,11 +620,12 @@ export async function viewFloor(main, fid, q) {
       const head = ['회장', '부회장', 'C-Level', '과장', '연구소장', '부소장', '감사본부장', '지사장'].includes(s.rank);
       const hov = st.hover === a.id || st.hl === a.id, busy = S0.iv && ['meet', 'cheer'].includes(S0.iv.role);
       const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && S0.iv.role !== 'work');
-      if (named) label(c, a.x, topY - 2, s, hov);
+      const ly = named ? label(c, a.x, topY - 2, s, hov, tags) : null;
       if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
       if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#c9524a'; rr(c, a.x - 20, topY - 15, 40, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, topY - 5.4); }
       if (a.moving) continue;
-      const y = topY - (named ? (hov ? 24 : 15) : 0) - (S0.tag ? 15 : 0);
+      const y = (ly ?? topY) - 2 - (S0.tag ? 15 : 0);
+      if (focus && VIEW && (a.x < VIEW[0] || a.x > VIEW[2] || a.y < VIEW[1] || a.y > VIEW[3] + 30)) continue; // 방에 들어가 있으면 다른 방의 말은 띄우지 않는다
       if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood]);
       else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood]);
     }
@@ -638,7 +645,7 @@ export async function viewFloor(main, fid, q) {
   }
 
   const info = main.querySelector('#info');
-  let infoKey = '';
+  let infoKey = ''; const infoOpen = new Set(['now']);
   function renderInfo(T) {
     const act = [];
     for (const a of actors.values()) if (a.vis && a.state?.iv && a.state.iv.bubble !== false && a.state.iv.ev.text) act.push(a);
@@ -649,15 +656,14 @@ export async function viewFloor(main, fid, q) {
     const members = r => r.seats.length;
     // 따로 잡힌 일정이 없어도 자리에 있는 사람은 늘 맡은 일을 하고 있다: 담당 업무(키워드)로 보여 준다
     const desk = () => { const at = [...actors.values()].filter(a => a.vis && !a.path.length && !a.state?.iv).slice(0, 8);
-      return at.length ? at.map(a => { const s = W.staff.get(a.id), k = (s.keywords || []).find(x => !['보조', '자료 수집', '데이터 정리', '리서치 어시스턴트'].includes(x)) || '담당 업무';
-        return `<div class="task" data-id="${a.id}"><span class="tm">상시</span><span><span class="who">${esc(s.title)}</span> · ${esc(k)} 자료 검토 중 <span class="tag demo">시뮬레이션</span></span></div>`; }).join('')
+      return at.length ? at.map(a => { const s = W.staff.get(a.id), k = (s.duties || [])[0] || '담당 업무';
+        return `<div class="task" data-id="${a.id}"><span class="tm">상시</span><span><span class="who">${esc(s.title)}</span> · ${esc(k)} 중 <span class="tag demo">시뮬레이션</span></span></div>`; }).join('')
         : '<p class="small muted">지금은 이 층에 사람이 없습니다. 업무는 다른 층과 해외 지사에서 이어집니다.</p>'; };
-    info.innerHTML = `
-      <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
-      <div class="eyebrow">진행 중 업무 · ${md(st.day)} ${hm(T)}</div>
-      ${act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : desk()}
-      <div class="eyebrow" style="margin-top:18px">오늘 산출물·결재</div>
-      ${done.length ? done.map(e => `<div class="task" data-id="${e.actor}"><span class="tm">${kstTime(e.t)}</span><span>${esc(S.get(e.actor)?.title)} · ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${e.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(e.ref)}">보기 →</a>` : ''}</span></div>`).join('') : '<p class="small muted">아직 없습니다.</p>'}`;
+    const sec = (k, t, n, html) => `<details class="acc cat-s" data-k="${k}" ${infoOpen.has(k) ? 'open' : ''}><summary><span><b>${t}</b></span><span class="tag">${n}</span></summary><div class="info-b">${html}</div></details>`;
+    info.innerHTML = sec('rooms', '부서와 방', fl.rooms.length + '곳', `<ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>`)
+      + sec('now', '진행 중 업무', `${md(st.day)} ${hm(T)}`, act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : desk())
+      + sec('done', '오늘 산출물·결재', done.length + '건', done.length ? done.map(e => `<div class="task" data-id="${e.actor}"><span class="tm">${kstTime(e.t)}</span><span>${esc(S.get(e.actor)?.title)} · ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${e.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(e.ref)}">보기 →</a>` : ''}</span></div>`).join('') : '<p class="small muted">아직 없습니다.</p>');
+    info.querySelectorAll('details').forEach(d => d.ontoggle = () => d.open ? infoOpen.add(d.dataset.k) : infoOpen.delete(d.dataset.k));
     info.querySelectorAll('.task').forEach(el => el.onclick = e => {
       if (e.target.closest('a')) return;
       st.hl = el.dataset.id; const a = actors.get(st.hl);
@@ -769,6 +775,15 @@ export async function viewFloor(main, fid, q) {
     update(st.T, dt); lastT = st.T;
     render(st.T, now);
     if (focus) drawExit(c, focus);
+    else if (scale < .7) for (const r of fl.rooms) { // 작게 보일 때는 방 이름을 화면 글씨 크기로
+      const px = 12.5 / scale, [x, y, w, hh] = r.rect; if (r.type === 'wc' || w * scale < 34) continue;
+      c.font = `700 ${px}px "Pretendard Variable"`; c.textAlign = 'center';
+      const words = r.name.replace(/·/g, '· ').split(' '), L = []; let cur = '';
+      for (const wd of words) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > w - 8 / scale) { L.push(cur); cur = wd; } else cur = nx; } L.push(cur);
+      const n = r.seats.filter(s => !s.screen).length, lines = L.slice(0, 3).concat(n ? [`${n}명`] : []), bh = lines.length * px * 1.25 + px * .5, bw = Math.min(w - 2 / scale, Math.max(...lines.map(l => c.measureText(l).width)) + px);
+      c.fillStyle = 'rgba(17,24,39,.72)'; rr(c, x + w / 2 - bw / 2, y + hh / 2 - bh / 2, bw, bh, 4 / scale); c.fill();
+      lines.forEach((l, i) => { c.fillStyle = i === lines.length - 1 && n ? '#e2c27a' : '#fff'; c.fillText(l, x + w / 2, y + hh / 2 - bh / 2 + px * (1.05 + i * 1.25), bw - px * .5); });
+    }
     main.querySelector('#clk').textContent = `${md(st.day)} ${hm(st.T)}` + (br ? ' KST' : '');
     { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
     if (br) main.querySelector('#lclk').textContent = (() => { const m = st.T + br.off * 60, d = new Date(st.day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + Math.floor(m / 1440)); return `${d.getUTCMonth() + 1}.${d.getUTCDate()} ${hm(local(st.T))}`; })(); // 현지 날짜는 서울과 다를 수 있다
