@@ -670,3 +670,8 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
   #headline .mini-rank { gap: 36px; margin-top: 6px; } #headline .mini-rank ol { font-size: 18px; } #headline .mini-rank li { padding: 8px 0; } #headline li, #headline p { font-size: 17px; }
 }
 @media (min-width: 1101px) { .bld-wrap { grid-template-rows: auto 1fr auto; } }
+.pb2 { display: inline-flex; gap: 8px; white-space: nowrap; font-weight: 600; } .pb2 span { opacity: .62; } .pb2 .main { opacity: 1; font-weight: 800; } .mini-rank .pb2 { font-size: .92em; gap: 6px; }
+@media (max-width: 760px) { .t .pb2 { flex-direction: column; gap: 0; align-items: flex-end; } }
+.signoff { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin: 26px 0 8px; cursor: pointer; } .so-who { text-align: right; line-height: 1.35; } .so-who span { display: block; font-size: 12.5px; color: var(--faint); } .so-who b { display: block; font-size: 16.5px; } .so-who em { font: 400 22px "Pinyon Script", cursive; color: #14213d; }
+.so-seal { width: 62px; height: 62px; border-radius: 50%; border: 2.5px solid #c0392b; color: #c0392b; display: grid; place-items: center; font: 800 15px var(--sans); transform: rotate(-10deg); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(192,57,43,.5); flex: none; } .so-seal.no { border-color: var(--dim); color: var(--dim); box-shadow: none; }
+.route { font-size: 12px; color: var(--faint); text-align: right; margin: 0; line-height: 1.6; }

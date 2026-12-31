@@ -530,6 +530,30 @@
    "demo": true,
    "sim": true,
    "dur": 1
+  },
+  {
+   "t": "2027-01-01T01:00+09:00",
+   "type": "work_start",
+   "actor": "goog_biz",
+   "target": null,
+   "text": "알파벳 C, 생각을 바꿀 조건을 장중 흐름에 대 봅니다. 다음 분기 매출 증가율이 12% 아래로 내려오면 생각을 바꾸겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "ref": "#/stock/GOOG",
+   "tag": "장중 점검"
+  },
+  {
+   "t": "2027-01-01T01:03+09:00",
+   "type": "work_start",
+   "actor": "intc_fin",
+   "target": null,
+   "text": "인텔, 생각을 바꿀 조건을 장중 흐름에 대 봅니다. 다음 결산에서 영업이익률이 -4.5%를 지나 반대쪽으로 가면 지금 해석을 버리겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "ref": "#/stock/INTC",
+   "tag": "장중 점검"
   }
  ]
 }

@@ -20,6 +20,7 @@ import threads
 import work
 import voice
 import chatter as talk
+import coach
 import council
 from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
@@ -1214,6 +1215,50 @@ def material(D):
             break
 
 
+def teamwork(D):
+    """종목팀의 분담. 재무 담당은 재무제표에서, 사업 담당은 산업 쪽에서, 어시스턴트는 찾아 온 자료에서 저마다 한 가지를 들고 수석에게 간다.
+    에이전트가 쓴 것(work)이 있으면 그것을, 없으면 자료철에서 그 사람의 몫을 골라 그 사람의 성향대로 읽는다. 수석은 받은 것을 한 줄로 묶어 팀에 돌린다."""
+    import evidence
+    import sources
+    S = D.S
+    if D.wd >= 5:
+        return
+    for st in D.soc.stocks:
+        sr, fin, biz = st["team"]
+        if sr not in S:
+            continue
+        xs, used, got = evidence.insights(st), set(), []
+        src = sources.load(st["ticker"])
+        for k, m in enumerate((fin, biz, fin + "_ra", biz + "_ra")):
+            if m not in S:
+                continue
+            w = D.ai.get(m, {}).get("work")
+            if w:
+                line, tail = w["finding"], w.get("read") or w.get("ask") or ""
+            elif m.endswith("_ra"):
+                x = src[(k + D.day.toordinal()) % len(src)] if src else None
+                if not x:
+                    continue
+                line, tail = f"{x['publisher']} 자료를 찾아 대조했습니다. {x['fact']}", "원문 주소를 자료철에 붙여 두었습니다."
+            else:
+                x = evidence.pick([y for y in xs if y["key"] not in used], S[m], want="cash" if m == fin else "growth")
+                if not x:
+                    continue
+                used.add(x["key"])
+                line, tail = x["fact"], x["up"] if evidence.lean(S[m]) else x["down"]
+            t = max(S[m]["hours"][0], S[sr]["hours"][0]) + 14 + k * 7
+            t = t if t + 4 < 8 * 60 + 28 else 9 * 60 + 20 + k * 9  # 아침 보고 전에 못 가면 보고가 끝난 뒤에 간다
+            if not (D.free(m, t, t + 4) and D.free(sr, t, t + 4)):
+                continue
+            ack = coach.line(sr, 6, m + D.day.isoformat())
+            D.add(t, "consult", m, sr, f"{st['name']} {'재무' if '_fin' in m else '사업'} 쪽에서 찾은 것입니다.", dur=4, dlg=[["A", line], ["A", tail], ["B", ack]] if tail else [["A", line], ["B", ack]], tag="분담 보고", ref=f"#/stock/{st['ticker']}")
+            got.append((m, line))
+        if len(got) >= 2:
+            D.dm(max(S[sr]["hours"][0] + 50, 9 * 60 + 55), sr, None, [(sr, f"오늘 {st['name']}에서 받은 것 {len(got)}건, 정리해서 보고에 넣겠습니다. 재무 쪽과 사업 쪽 읽기가 갈리면 둘 다 적겠습니다.")] + [(m, "네, 숫자는 원자료에서 다시 대조해 두겠습니다." if m.endswith("_ra") else "제 쪽 근거는 표로 붙여 두었습니다.") for m, _ in got[:2]],
+                 ch=f"grp:{st['name']}팀-{sr}", members=[sr] + [m for m, _ in got])
+            D.say(9 * 60 + 56, "보고", f"[업무 분담] {st['name']} 팀: " + " / ".join(f"{S[m]['title'].replace(st['name'] + ' ', '')}: {l[:46]}" for m, l in got), [sr] + [m for m, _ in got], ref=f"#/stock/{st['ticker']}")
+
+
 def altdesk(D):
     """금·가상자산 분석팀의 하루: 맡은 자산을 실제 시세로 점검하고 팀장이 거시과장에게 보고한다."""
     S = D.S
@@ -1636,6 +1681,7 @@ def simulate(day, roster, stocks, cut=None):
         inquiries(D)
         facility(D)
         altdesk(D)
+        teamwork(D)
         material(D)
         requests(D)
         miru(D)

@@ -30,7 +30,7 @@ export function roomsOf(ms, id) {
 }
 
 // 확률 표기: 오를 쪽이면 빨간 ▲, 내릴 쪽이면 파란 ▼. hit 은 같은 산식이 과거에 방향을 맞힌 비율
-export const prob = (p, hit) => p == null ? '—' : `<span class="pb ${p >= 50 ? 'up' : 'down'}">${p >= 50 ? '▲ 오를' : '▼ 내릴'} 확률 ${p >= 50 ? p : 100 - p}%</span>${hit != null ? `<small class="ph-hit">과거 적중률 ${hit}%</small>` : ''}`;
+export const prob = (p, hit) => p == null ? '—' : `<span class="pb2"><span class="up ${p >= 50 ? 'main' : ''}">▲ 오를 ${p}%</span><span class="down ${p < 50 ? 'main' : ''}">▼ 내릴 ${100 - p}%</span></span>${hit != null ? `<small class="ph-hit">과거 적중률 ${hit}%</small>` : ''}`;
 export const after = l => /^\d+(주|개월|년)$/.test(l) ? l + ' 후' : l;
 // 사람 카드: 컴퓨터에서는 마우스를 올리면, 휴대폰에서는 한 번 누르면 뜬다
 export const personCard = (s, now, p, more) => { const mood = p ? (p.stress > .6 ? '지쳐 보임' : p.mood > .72 ? '기분 좋음' : p.mood < .4 ? '가라앉음' : '평소와 같음') : '';

@@ -43,8 +43,10 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "request": null 또는 {"kind": "인력|교육|장비|일정", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다"},
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
  "rest": true 또는 false,
+ "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
  "lesson": "오늘 배운 것, 다음에 다르게 할 것 한 문장(60자 이내). 없으면 빈 문자열",
  "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치만)"}]}
+분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 산업·경쟁·규제를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
 예측 의견은 회사 판단(하우스 뷰)에 파워로 가중돼 들어가고, 만기에 맞으면 평판·파워가 오르고 틀리면 깎인다. 근거 없이 세게 걸지 않는다.
 coffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다."""
 
@@ -55,6 +57,29 @@ LEAD = ("회장", "부회장", "C-Level", "과장", "연구소장", "부소장",
 def groups(roster):
     """판단 단위: 직원 한 사람. 에이전트 하나가 한 사람만 맡는다."""
     return {s["id"]: [s] for s in roster["staff"]}
+
+
+def team_task(s, S, stocks):
+    """종목팀에서 이 사람이 맡은 몫과, 그 몫에 필요한 실제 자료."""
+    import evidence
+    import sources
+    st = next((x for x in stocks if s["id"].split("_")[0] == x["ticker"].lower() and x["ticker"] in (s.get("cover") or [])), None)
+    if not st:
+        return None
+    i, D = s["id"], evidence.build(st)
+    role = "수석(종합 판단)" if i.endswith("_sr") else "재무 담당 어시스턴트(자료 대조)" if i.endswith("_fin_ra") else "사업 담당 어시스턴트(자료 수집)" if i.endswith("_biz_ra") else "재무 담당" if i.endswith("_fin") else "사업 담당"
+    fin = [x for x in D if x["item"] in ("회계", "재무", "가이던스와 실적", "미시 Risk·시나리오")]
+    biz = [x for x in D if x not in fin]
+    mine = D if i.endswith("_sr") else fin if "_fin" in i else biz
+    lens = None if i.endswith("_sr") else "cash" if "_fin" in i else "growth"
+    asks = [x for x in evidence.insights(st) if lens is None or x["lens"] == lens][:3]
+    out = {"ticker": st["ticker"], "name": st["name"], "role": role, "mates": {m: S[m]["title"] for a in st["team"] for m in (a, a + "_ra") if m in S and m != i},
+           "data": [{"item": x["item"], "state": x["state"], "note": x["note"]} for x in mine], "questions": [{"q": x["q"], "fact": x["fact"]} for x in asks]}
+    if i.endswith("_ra"):
+        out["found"] = [{"source": f"{x['publisher']} {x['name']}", "fact": x["fact"]} for x in sources.load(st["ticker"])]
+    if i.endswith("_sr"):
+        out["from_team"] = [{"who": S[m]["title"], **{k: w[k] for k in ("finding", "read", "ask") if w.get(k)}} for m in out["mates"] for w in [next((x.get("work") for x in reversed(memory(m)) if x.get("work")), None)] if w]
+    return out
 
 
 def memory(i):
@@ -126,7 +151,7 @@ def brief(day=None):
                            "personality": s["personality"], "work_style": s["work_style"], "strength": s["strength"], "weakness": s["weakness"], "duties": s.get("duties"), "hobby": s["hobby"], "quirk": s["quirk"],
                            "tendency": s["tendency"], "speech": s.get("speech") or f"{s['voice']['reg']} 말투. 말을 꺼낼 때 " + ", ".join(s["voice"]["open"]) + " 같은 버릇이 있다", "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
                            "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
-                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "forecast_task": {t: task[t] for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") else None, "branch": s.get("branch"),
+                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "team_task": team_task(s, S, stocks), "forecast_task": {t: task[t] for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") else None, "branch": s.get("branch"),
                            "candidates": cand})
         me = people[0]
         me["mates"] = [voice_of(S[c]) for c in list(me["candidates"])[:5] if c in S]  # 대화 상대의 말투
@@ -199,6 +224,9 @@ def check(day=None):
                      "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
                                           "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:70], "meeting_why": str(p.get("meeting_why", ""))[:110], "meeting_flip": str(p.get("meeting_flip", ""))[:90],
                      "rest": bool(p.get("rest")), "lesson": str(p.get("lesson") or "")[:80]}
+            wk = p.get("work")
+            if isinstance(wk, dict) and str(wk.get("finding") or "").strip():
+                clean["work"] = {k: str(wk.get(k) or "")[:160] for k in ("finding", "read", "ask")}
             dm = p.get("dm")
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
                 clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 2)}
@@ -225,7 +253,7 @@ def check(day=None):
                 bad.append(f"{i}: {seen[t]} 과 같은 문장 '{t[:20]}'")
     for i, p in merged.items():  # 기억: 하루에 한 줄. 같은 날 다시 판단하면 그날 것을 바꿔 쓴다
         if p["intent"] or p["lesson"]:
-            m = [x for x in memory(i) if x["date"] != day.isoformat()] + [{"date": day.isoformat(), "intent": p["intent"], "lesson": p["lesson"]}]
+            m = [x for x in memory(i) if x["date"] != day.isoformat()] + [{"date": day.isoformat(), "intent": p["intent"], "lesson": p["lesson"], **({"work": p["work"]} if p.get("work") else {})}]
             write_json(ROOT / "memory" / f"{i}.json", m[-30:])
     with open(ROOT / "runs.jsonl", "a", encoding="utf-8") as fh:  # 실행 기록: 몇 명이 판단했고 문제가 몇 건이었는지
         fh.write(json.dumps({"at": now_kst().isoformat(timespec="minutes"), "date": day.isoformat(), "decided": len(merged), "staff": len(roster), "problems": len(bad), "lessons": sum(bool(p["lesson"]) for p in merged.values())}, ensure_ascii=False) + "\n")

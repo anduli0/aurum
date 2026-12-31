@@ -246,14 +246,16 @@ export async function viewReport(main, id) {
   main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.published_at)} ${hhmm(r.published_at)} 발행</div>
     <h1 class="title" style="max-width:860px">${esc(r.title)}</h1>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}</div>
-    <div class="stamps" id="stamps" role="button" tabindex="0" aria-label="도장을 누르면 보고 장면을 재생합니다" style="cursor:pointer">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : a.result === '반려' ? '반려' : roleOf(a.step, r.kind)}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
     ${r.approval.some(a => a.talk || a.changes) ? `<details class="acc" style="margin-top:16px"><summary><b>결재 기록</b><span class="muted small">오간 의견과 고친 곳 ${r.approval.reduce((n, a) => n + (a.changes?.length || 0), 0)}건</span></summary><p style="padding:14px 16px 0;margin:0"><button class="btn on" id="rec">▶ 보고 녹화 보기</button></p>${signLog(r, S)}</details>` : ''}
-    <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div class="chart-box">${fanChart(fc, '12m')}</div><p class="small faint">차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p></article>
+    <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div class="chart-box">${fanChart(fc, '12m')}</div><p class="small faint">차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p>
+      ${(() => { const ap = r.approval.filter(a => a.result !== '미가동'), fin = ap.at(-1), fs = fin && S.get(fin.who), no = fin?.result === '반려';
+        return fin ? `<div class="signoff" id="stamps" role="button" tabindex="0" aria-label="보고 과정을 녹화로 다시 보기"><div class="so-who"><span>${no ? '반려' : '최종 책임'}</span><b>${esc(fs?.title || '')}</b><em>${esc(fs?.name || '')}</em></div><div class="so-seal ${no ? 'no' : ''}">${no ? '반려' : esc(roleOf(fin.step, r.kind))}</div></div>
+        <p class="route">보고 경로 · ${ap.map(a => `${esc(roleOf(a.step, r.kind))} ${esc(S.get(a.who)?.title || '')}`).join(' → ')}</p>` : ''; })()}</article>
     <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월 후', '3m': '3개월 후', '12m': '12개월 후' })[x.hz] : ''}</span><span class="num">${x.p_up ? prob(x.p_up) : '→'}</span></a>`).join('')}</div>
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol></div></aside></div>`;
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   const rec = main.querySelector('#rec'); if (rec) rec.onclick = () => import('./report.js').then(m => m.playReport(r, S));
-  main.querySelector('#stamps').onclick = () => import('./report.js').then(m => m.playReport(r, S)); // 도장을 누르면 보고 과정을 녹화로 다시 본다 (결재 기록은 그 아래에 함께 나온다)
+  { const sg = main.querySelector('#stamps'); if (sg) sg.onclick = () => import('./report.js').then(m => m.playReport(r, S)); } // 도장을 누르면 보고 과정을 녹화로 다시 본다 (결재 기록은 그 아래에 함께 나온다)
 }
 
 // ---------------- 성적표 ----------------
