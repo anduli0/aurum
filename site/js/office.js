@@ -413,10 +413,10 @@ export async function viewFloor(main, fid, q) {
   let setTab = () => {};
   let panes = null; const GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위
   const fit = () => {
-    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 47), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 55)] : [0, 0, fl.w, fl.h];
+    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 4, focus.rect[1] - (focus.row === 'top' ? 4 : 47), focus.rect[2] + 8, focus.rect[3] + (focus.row === 'top' ? 42 : 51)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
     VIEW = [rx, ry, rx + rw, ry + rh];
-    ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw, Math.max(300, window.innerHeight * .64) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    ox = rx; oy = ry; scale = focus ? Math.min(4.6, w / rw, Math.max(340, window.innerHeight * .76) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     panes = null;
     if (!focus && w < 760 && w / fl.w < .5) { // 휴대폰: 층을 두 줄로 나눈다. 위쪽 방들과 아래쪽 방들을 각각 방 사이에서 끊고, 어긋나는 자리는 복도로 채워 방이 잘리거나 두 번 나오지 않게 한다
