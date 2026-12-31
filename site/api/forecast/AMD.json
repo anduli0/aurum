@@ -13,11 +13,11 @@
   "amd_biz"
  ],
  "head": "head_semi",
- "price": 461.905,
+ "price": 461.81,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T02:30+09:00",
+ "quote_time": "2027-01-01T03:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -51,7 +51,7 @@
    "prev_median": 477.52,
    "band": 50,
    "conf_hit": 56.1,
-   "chg": 2.5,
+   "chg": 2.6,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 506.44,
    "band": 50,
    "conf_hit": 79.1,
-   "chg": 9.6,
+   "chg": 9.7,
    "status": "진행 중",
    "actual": null
   },

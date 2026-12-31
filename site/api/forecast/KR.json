@@ -13,11 +13,11 @@
   "kr_biz"
  ],
  "head": "head_consumer",
- "price": 67.765,
+ "price": 67.8,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T02:30+09:00",
+ "quote_time": "2027-01-01T03:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -51,7 +51,7 @@
    "prev_median": 68.54,
    "band": 50,
    "conf_hit": 51.4,
-   "chg": 0.6,
+   "chg": 0.5,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 70.54,
    "band": 50,
    "conf_hit": 62.4,
-   "chg": 4.1,
+   "chg": 4.0,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 72.69,
    "band": 50,
    "conf_hit": 74.0,
-   "chg": 7.3,
+   "chg": 7.2,
    "status": "진행 중",
    "actual": null
   },
@@ -198,7 +198,7 @@
    "prev_median": 93.16,
    "band": 50,
    "conf_hit": 74.0,
-   "chg": 37.5,
+   "chg": 37.4,
    "status": "미성숙",
    "actual": null
   }

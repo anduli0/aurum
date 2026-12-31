@@ -1,10 +1,10 @@
 {
  "date": "2027-01-01",
  "weekday": "금",
- "generated_at": "2027-01-01T02:30+09:00",
+ "generated_at": "2027-01-01T03:30+09:00",
  "publish": {
   "state": "green",
-  "label": "1.1 02:30 기준 예측 게시",
+  "label": "1.1 03:31 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -48,13 +48,13 @@
    "ticker": "COST",
    "name": "코스트코",
    "p_up": 73,
-   "chg": 7.3
+   "chg": 7.4
   },
   {
    "ticker": "LLY",
    "name": "일라이릴리",
    "p_up": 73,
-   "chg": 8.2
+   "chg": 8.3
   },
   {
    "ticker": "AAPL",
@@ -68,13 +68,13 @@
    "ticker": "SPCX",
    "name": "스페이스X",
    "p_up": 52,
-   "chg": 6.7
+   "chg": 6.5
   },
   {
    "ticker": "ANT",
    "name": "앤트로픽",
    "p_up": 52,
-   "chg": 14.3
+   "chg": 13.8
   },
   {
    "ticker": "PFE",
@@ -165,8 +165,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "aapl_sr",
-   "price": 336.41,
-   "chg": -1.05,
+   "price": 336.32,
+   "chg": -1.08,
    "tags": [
     "휴장"
    ],
@@ -225,8 +225,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "amzn_sr",
-   "price": 268.035,
-   "chg": -1.4,
+   "price": 268.49,
+   "chg": -1.23,
    "tags": [
     "휴장"
    ],
@@ -252,7 +252,7 @@
     "prev_median": 290.93,
     "band": 50,
     "conf_hit": 78.2,
-    "chg": 8.5,
+    "chg": 8.4,
     "status": "진행 중",
     "actual": null
    },
@@ -273,7 +273,7 @@
     "prev_median": 275.36,
     "band": 50,
     "conf_hit": 55.5,
-    "chg": 2.7,
+    "chg": 2.6,
     "status": "진행 중",
     "actual": null
    }
@@ -285,8 +285,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "meta_sr",
-   "price": 694.91,
-   "chg": -1.46,
+   "price": 695.19,
+   "chg": -1.42,
    "tags": [
     "휴장"
    ],
@@ -312,7 +312,7 @@
     "prev_median": 766.72,
     "band": 50,
     "conf_hit": 73.4,
-    "chg": 7.8,
+    "chg": 7.7,
     "status": "진행 중",
     "actual": null
    },
@@ -333,7 +333,7 @@
     "prev_median": 725.69,
     "band": 50,
     "conf_hit": 51.5,
-    "chg": 2.0,
+    "chg": 1.9,
     "status": "진행 중",
     "actual": null
    }
@@ -345,8 +345,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "goog_sr",
-   "price": 275.245,
-   "chg": -1.13,
+   "price": 275.11,
+   "chg": -1.18,
    "tags": [
     "휴장"
    ],
@@ -405,8 +405,8 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "msft_sr",
-   "price": 454.39,
-   "chg": -1.68,
+   "price": 454.635,
+   "chg": -1.63,
    "tags": [
     "휴장"
    ],
@@ -465,8 +465,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "nvda_sr",
-   "price": 134.53,
-   "chg": -1.57,
+   "price": 134.29,
+   "chg": -1.74,
    "tags": [
     "휴장"
    ],
@@ -492,7 +492,7 @@
     "prev_median": 148.77,
     "band": 50,
     "conf_hit": 77.6,
-    "chg": 7.9,
+    "chg": 8.1,
     "status": "진행 중",
     "actual": null
    },
@@ -513,7 +513,7 @@
     "prev_median": 140.81,
     "band": 50,
     "conf_hit": 55.1,
-    "chg": 2.1,
+    "chg": 2.3,
     "status": "진행 중",
     "actual": null
    }
@@ -525,8 +525,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "amd_sr",
-   "price": 461.905,
-   "chg": -2.36,
+   "price": 461.81,
+   "chg": -2.38,
    "tags": [
     "휴장"
    ],
@@ -552,7 +552,7 @@
     "prev_median": 506.44,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 9.6,
+    "chg": 9.7,
     "status": "진행 중",
     "actual": null
    },
@@ -585,8 +585,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "intc_sr",
-   "price": 55.41,
-   "chg": -2.05,
+   "price": 55.19,
+   "chg": -2.44,
    "tags": [
     "휴장"
    ],
@@ -612,7 +612,7 @@
     "prev_median": 61.06,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 8.4,
+    "chg": 8.8,
     "status": "진행 중",
     "actual": null
    },
@@ -633,7 +633,7 @@
     "prev_median": 57.79,
     "band": 50,
     "conf_hit": 57.5,
-    "chg": 2.6,
+    "chg": 3.0,
     "status": "진행 중",
     "actual": null
    }
@@ -645,8 +645,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "mu_sr",
-   "price": 681.36,
-   "chg": -2.41,
+   "price": 679.32,
+   "chg": -2.71,
    "tags": [
     "휴장"
    ],
@@ -672,7 +672,7 @@
     "prev_median": 756.4,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 8.8,
+    "chg": 9.1,
     "status": "진행 중",
     "actual": null
    },
@@ -693,7 +693,7 @@
     "prev_median": 715.92,
     "band": 50,
     "conf_hit": 62.3,
-    "chg": 3.0,
+    "chg": 3.3,
     "status": "진행 중",
     "actual": null
    }
@@ -705,8 +705,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "tsm_sr",
-   "price": 338.21,
-   "chg": -0.93,
+   "price": 337.467,
+   "chg": -1.15,
    "tags": [
     "휴장"
    ],
@@ -732,7 +732,7 @@
     "prev_median": 363.77,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 7.6,
+    "chg": 7.8,
     "status": "진행 중",
     "actual": null
    },
@@ -753,7 +753,7 @@
     "prev_median": 344.31,
     "band": 50,
     "conf_hit": 59.6,
-    "chg": 1.8,
+    "chg": 2.0,
     "status": "진행 중",
     "actual": null
    }
@@ -765,8 +765,8 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "alab_sr",
-   "price": 191.47,
-   "chg": -1.83,
+   "price": 190.0,
+   "chg": -2.58,
    "tags": [
     "휴장"
    ],
@@ -792,7 +792,7 @@
     "prev_median": 209.98,
     "band": 50,
     "conf_hit": 78.3,
-    "chg": 8.2,
+    "chg": 9.0,
     "status": "진행 중",
     "actual": null
    },
@@ -813,7 +813,7 @@
     "prev_median": 198.74,
     "band": 50,
     "conf_hit": 52.8,
-    "chg": 2.4,
+    "chg": 3.2,
     "status": "진행 중",
     "actual": null
    }
@@ -825,8 +825,8 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "ant_sr",
-   "price": 142.505,
-   "chg": -7.08,
+   "price": 143.07,
+   "chg": -6.72,
    "tags": [
     "상장 초기",
     "휴장"
@@ -853,7 +853,7 @@
     "prev_median": 159.64,
     "band": 50,
     "conf_hit": null,
-    "chg": 14.3,
+    "chg": 13.8,
     "status": "진행 중",
     "actual": null
    },
@@ -874,7 +874,7 @@
     "prev_median": 151.09,
     "band": 50,
     "conf_hit": null,
-    "chg": 8.2,
+    "chg": 7.7,
     "status": "진행 중",
     "actual": null
    }
@@ -886,7 +886,7 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "pltr_sr",
-   "price": 208.46,
+   "price": 208.478,
    "chg": -2.09,
    "tags": [
     "휴장"
@@ -913,7 +913,7 @@
     "prev_median": 221.42,
     "band": 50,
     "conf_hit": 76.6,
-    "chg": 8.5,
+    "chg": 8.4,
     "status": "진행 중",
     "actual": null
    },
@@ -934,7 +934,7 @@
     "prev_median": 209.58,
     "band": 50,
     "conf_hit": 59.3,
-    "chg": 2.7,
+    "chg": 2.6,
     "status": "진행 중",
     "actual": null
    }
@@ -946,8 +946,8 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "spcx_sr",
-   "price": 150.23,
-   "chg": -0.51,
+   "price": 150.488,
+   "chg": -0.34,
    "tags": [
     "상장 초기",
     "휴장"
@@ -974,7 +974,7 @@
     "prev_median": 164.05,
     "band": 50,
     "conf_hit": null,
-    "chg": 6.7,
+    "chg": 6.5,
     "status": "진행 중",
     "actual": null
    },
@@ -995,7 +995,7 @@
     "prev_median": 155.27,
     "band": 50,
     "conf_hit": null,
-    "chg": 1.0,
+    "chg": 0.8,
     "status": "진행 중",
     "actual": null
    }
@@ -1007,8 +1007,8 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "tsla_sr",
-   "price": 388.355,
-   "chg": 0.21,
+   "price": 384.586,
+   "chg": -0.76,
    "tags": [
     "휴장"
    ],
@@ -1034,7 +1034,7 @@
     "prev_median": 408.0,
     "band": 50,
     "conf_hit": 76.0,
-    "chg": 5.1,
+    "chg": 6.1,
     "status": "진행 중",
     "actual": null
    },
@@ -1055,7 +1055,7 @@
     "prev_median": 386.17,
     "band": 50,
     "conf_hit": 51.8,
-    "chg": -0.6,
+    "chg": 0.4,
     "status": "진행 중",
     "actual": null
    }
@@ -1067,8 +1067,8 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "kr_sr",
-   "price": 67.765,
-   "chg": -0.48,
+   "price": 67.8,
+   "chg": -0.43,
    "tags": [
     "휴장"
    ],
@@ -1094,7 +1094,7 @@
     "prev_median": 72.69,
     "band": 50,
     "conf_hit": 74.0,
-    "chg": 7.3,
+    "chg": 7.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1127,8 +1127,8 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "cost_sr",
-   "price": 1045.36,
-   "chg": -0.8,
+   "price": 1045.315,
+   "chg": -0.81,
    "tags": [
     "휴장"
    ],
@@ -1154,7 +1154,7 @@
     "prev_median": 1122.18,
     "band": 50,
     "conf_hit": 75.0,
-    "chg": 7.3,
+    "chg": 7.4,
     "status": "진행 중",
     "actual": null
    },
@@ -1415,8 +1415,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "pfe_sr",
-   "price": 26.294,
-   "chg": -0.96,
+   "price": 26.288,
+   "chg": -0.99,
    "tags": [
     "휴장"
    ],
@@ -1475,8 +1475,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "jnj_sr",
-   "price": 256.71,
-   "chg": -0.47,
+   "price": 256.1,
+   "chg": -0.71,
    "tags": [
     "휴장"
    ],
@@ -1502,7 +1502,7 @@
     "prev_median": 275.87,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 7.5,
+    "chg": 7.7,
     "status": "진행 중",
     "actual": null
    },
@@ -1523,7 +1523,7 @@
     "prev_median": 261.1,
     "band": 50,
     "conf_hit": 61.8,
-    "chg": 1.7,
+    "chg": 2.0,
     "status": "진행 중",
     "actual": null
    }
@@ -1535,8 +1535,8 @@
    "currency": "USD",
    "desk": "health",
    "senior": "lly_sr",
-   "price": 1325.58,
-   "chg": -1.02,
+   "price": 1323.92,
+   "chg": -1.14,
    "tags": [
     "휴장"
    ],
@@ -1562,7 +1562,7 @@
     "prev_median": 1433.89,
     "band": 50,
     "conf_hit": 79.0,
-    "chg": 8.2,
+    "chg": 8.3,
     "status": "진행 중",
     "actual": null
    },
@@ -1583,7 +1583,7 @@
     "prev_median": 1357.16,
     "band": 50,
     "conf_hit": 57.1,
-    "chg": 2.4,
+    "chg": 2.5,
     "status": "진행 중",
     "actual": null
    }

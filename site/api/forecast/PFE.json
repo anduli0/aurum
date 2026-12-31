@@ -13,11 +13,11 @@
   "pfe_biz"
  ],
  "head": "head_health",
- "price": 26.294,
+ "price": 26.288,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T02:30+09:00",
+ "quote_time": "2027-01-01T03:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -177,7 +177,7 @@
    "prev_median": 32.06,
    "band": 50,
    "conf_hit": 77.8,
-   "chg": 21.9,
+   "chg": 22.0,
    "status": "미성숙",
    "actual": null
   },

@@ -3501,11 +3501,11 @@
   2246200
  ],
  "quote": {
-  "price": 191.47,
-  "time": "2027-01-01T02:30+09:00",
+  "price": 190.0,
+  "time": "2027-01-01T03:30+09:00",
   "currency": "USD",
   "name": "Astera Labs, Inc."
  },
  "source": "https://finance.yahoo.com/quote/ALAB/history",
- "fetched_at": "2027-01-01T02:30:22+09:00"
+ "fetched_at": "2027-01-01T03:30:25+09:00"
 }

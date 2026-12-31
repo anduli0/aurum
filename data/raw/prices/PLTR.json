@@ -7861,11 +7861,11 @@
   21601500
  ],
  "quote": {
-  "price": 208.46,
-  "time": "2027-01-01T02:30+09:00",
+  "price": 208.478,
+  "time": "2027-01-01T03:30+09:00",
   "currency": "USD",
   "name": "Palantir Technologies Inc."
  },
  "source": "https://finance.yahoo.com/quote/PLTR/history",
- "fetched_at": "2027-01-01T02:30:22+09:00"
+ "fetched_at": "2027-01-01T03:30:25+09:00"
 }
