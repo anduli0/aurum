@@ -110,8 +110,9 @@ export async function viewStock(main, tk) {
   };
   const drawSrc = () => {
     body.innerHTML = `<div class="grid2"><div class="panel"><h2 class="sec"><span class="rn">VII</span>종목 자료철 일곱 항목</h2>
-      <table class="t">${f.dossier.map(d => `<tr><td>${esc(d.item)}</td><td><span class="tag">${esc(d.state)}</span></td><td class="small faint">${esc(d.note)}</td></tr>`).join('')}</table></div>
-      <div class="panel"><h2 class="sec"><span class="rn">#</span>출처</h2><ol class="sources">${f.sources.map(s => `<li id="src-${s.n}">[${s.n}] ${esc(s.name)} · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol>
+      <table class="t">${f.dossier.map(d => `<tr><td>${esc(d.item)}</td><td><span class="tag ${d.state === '확인' ? 'green' : d.state === '일부 확인' ? 'gold' : 'red'}">${esc(d.state)}</span></td><td class="small">${esc(d.note)}${(d.links || []).length ? `<div class="faint">${d.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(l.source || '보도')}</a>`).join(' · ')}</div>` : ''}</td></tr>`).join('')}</table>
+      <p class="small muted" style="margin-top:10px">'일부 확인'은 수치나 보도 분류까지만 보고 원문은 보지 못했다는 뜻입니다.</p></div>
+      <div class="panel"><h2 class="sec"><span class="rn">#</span>출처</h2><ol class="sources">${[...f.sources, { n: 2, name: 'Yahoo Finance 재무제표', url: `https://finance.yahoo.com/quote/${f.ticker}/financials` }, { n: 3, name: 'Google 뉴스 검색 (보도 분류)', url: 'https://news.google.com/' }].map(s => `<li id="src-${s.n}">[${s.n}] ${esc(s.name)} · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol>
       </div></div>`;
   };
   const drawScore = () => {
@@ -266,7 +267,7 @@ export async function viewTrack(main, q) {
       <div><div class="k">방향 적중 · 소급</div><div class="v">${o.hit}%</div><div class="s">n=${o.n.toLocaleString()}</div></div>
       <div><div class="k">50% 구간 포함 · 소급</div><div class="v">${o.cover}%</div><div class="s">목표 45~55%</div></div>
       <div><div class="k">스킬 점수 · 소급</div><div class="v ${o.skill > 0 ? 'up' : o.skill < 0 ? 'down' : ''}">${o.skill > 0 ? '+' : ''}${o.skill.toFixed(3)}</div><div class="s">0 초과면 기준선보다 나음</div></div></div>
-    ${tabsHtml([['all', '전체'], ['hz', '기간별'], ['tk', '종목별'], ['who', '직원·데스크별'], ['les', '교훈']], pre ? 'tk' : 'all')}<div id="tb"></div>`;
+    ${tabsHtml([['all', '전체'], ['hz', '기간별'], ['tk', '종목별'], ['who', '직원·데스크별'], ['les', '자체 개선']], pre ? 'tk' : 'all')}<div id="tb"></div>`;
   const tb = main.querySelector('#tb');
   const draw = k => {
     if (k === 'all') tb.innerHTML = `<div class="grid2"><div class="panel"><h2 class="sec"><span class="rn">I</span>보정 곡선</h2>${calib(bt.calibration)}
@@ -284,7 +285,12 @@ export async function viewTrack(main, q) {
     if (k === 'who') tb.innerHTML = `
       <table class="t"><tr><th>데스크</th><th>과장</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">구간 포함</th><th class="n">스킬</th><th class="n">파워</th></tr>
       ${bt.by_desk.map(r => `<tr><td>${esc(r.name)}</td><td>${who(S.get(r.head))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${r.cover}%</td><td class="n">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}</td><td class="n">${S.get(r.head).power}</td></tr>`).join('')}</table>`;
-    if (k === 'les') tb.innerHTML = `<div class="empty"><b>교훈 없음</b>주간 오차 분석 회의(토요일)는 로드맵 6단계에서 가동됩니다. 회의가 열리면 무엇을 틀렸고 무엇을 바꿨는지가 이곳에 남습니다.</div>`;
+    if (k === 'les') api('improve.json').then(m => { const nm = x => x.replace(/\|/g, ' · ');
+      tb.innerHTML = `<p class="small muted">매일 어떤 조건에서 틀리는지 재고, 고친 것이 표본 밖에서도 나은지 확인합니다. 사흘 연속 통과한 것만 절반 크기로 다음 예측부터 반영하고, 통과하지 못하면 되돌립니다. 지난 예측은 고치지 않습니다.</p>
+        <div class="grid2"><div class="panel"><h2 class="sec">지금 반영 중인 보정 ${m.active.length}개</h2>${m.active.map(a => `<p class="small"><b>${esc(nm(a.key))}</b><br>중앙값 ${a.shift > 0 ? '+' : ''}${a.shift} 시그마 · ${esc(a.since)}부터 · 표본 밖 오차 ${a.gain}% 감소</p>`).join('') || '<p class="small muted">아직 없습니다.</p>'}
+          <h2 class="sec" style="margin-top:18px">검증 중 ${m.watch.length}개</h2>${m.watch.map(w => `<p class="small">${esc(nm(w.key))} <span class="tag gold">${w.days}/${w.need}일</span></p>`).join('') || '<p class="small muted">후보가 없습니다.</p>'}</div>
+        <div class="panel"><h2 class="sec">직원 의견의 반영 폭</h2><p class="small">지금 ${m.tilt_scale}배 · 만기가 온 의견 ${m.settled}건${m.settled < 30 ? ' (30건이 넘으면 적중률에 맞춰 조정)' : ''}</p>
+          <h2 class="sec" style="margin-top:18px">바꾼 기록</h2>${m.log.map(l => `<p class="small"><span class="num faint">${esc(l.day)}</span> <b>${esc(l.what)}</b><br>${esc(l.text)}</p>`).join('') || '<p class="small muted">아직 바꾼 것이 없습니다.</p>'}</div></div>`; }).catch(() => { tb.innerHTML = '<div class="empty"><b>아직 점검 기록이 없습니다</b></div>'; });
   };
   bindTabs(main, draw); draw(pre ? 'tk' : 'all');
 }

@@ -3,7 +3,7 @@
 - 조건: RSI(14), 20거래일 모멘텀, 변동성 국면(최근/평소), 200일 평균과의 거리, 유가·거시(WTI, VIX, 미 10년물 금리, 달러 지수).
 - 오차는 표준화 잔차 z = ln(실제/중앙값) / 시그마로 잰다. 산식이 맞다면 어느 조건에서든 평균 0, |z| < 0.674 비율 50%다.
 - 후보: 앞쪽 절반 표본에서 잰 치우침으로 뒤쪽 절반의 중앙값을 옮겼을 때 오차(핀볼 손실)가 줄면 '개선 후보'다.
-- 예측 산식 변경은 방법 계약 변경이므로 오너 승인 전에는 원장에 반영하지 않는다(CLAUDE.md).
+- 후보의 채택과 철회는 improve.py 가 정해진 한도 안에서 자동으로 한다(2026-12-31 오너 지시). 산식 자체와 채점 방식은 바꾸지 않는다.
 """
 import bisect
 import math
@@ -125,7 +125,7 @@ def run(stocks):
                     row["oos"] = round((1 - after / before) * 100, 2)
                     if after < before and (sb["bias"] > 0) == (k > 0):
                         out["candidates"].append({"hz": hz, "feature": feat, "bucket": v, "shift_sigma": round(k, 3), "oos_gain_pct": row["oos"],
-                                                  "n_eff": st["n_eff"], "status": "오너 승인 대기 (원장 미반영)"})
+                                                  "n_eff": st["n_eff"], "status": "검증 중"})
                 out["groups"].append(row)
     out["candidates"].sort(key=lambda x: -x["oos_gain_pct"])
     write_json(DATA / "diagnostics" / "latest.json", out)

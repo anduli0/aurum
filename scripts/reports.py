@@ -6,6 +6,7 @@
 import datetime as dt
 import math
 
+import evidence
 import feeds
 import flow
 import market
@@ -122,10 +123,12 @@ def note(s, bt, peers, vo, all_rank=None):
                      "구간 포함률이 50%에 가까울수록 구간의 폭을 정직하게 잡았다는 뜻이다. "
                      + (f"반면 12개월 적중률 {t12['hit']}%는 기간이 겹쳐 독립 표본이 {t12['n_eff']:.0f}개에 불과하므로 큰 의미를 두기 어렵다. " if t12.get("n") and t12["n_eff"] < 5 else "")
                      + "그동안 이어진 상승장이 적중률을 끌어올렸을 가능성도 있다.")
+    ev = evidence.paragraph(s, 3 + any(t in v["tickers"] and v["topics"] for v in (vo or {}).get("people", [])))  # 재무제표에서 확인한 것. 자료가 없으면 뺀다
+    ev_sec = f"\n## 5. 재무제표에서 확인한 것\n{ev[0]}\n" if ev else ""
     who_ = [v for v in (vo or {}).get("people", []) if t in v["tickers"] and v["topics"]]
     voice = ""
     if who_:
-        voice = "\n## 5. 경영진 관련 보도는 예측에 넣지 않았다\n" + " ".join(
+        voice = f"\n## {6 if ev else 5}. 경영진 관련 보도는 예측에 넣지 않았다\n" + " ".join(
             f"최근 이틀 동안 {v['name']} 관련 보도는 {v['n']}건이었고, 가장 많이 다뤄진 주제는 {josa(v['topics'][0]['topic'], '이었다', '였다')}({v['topics'][0]['share']}%) [3]." for v in who_) + \
             " 다만 보도량은 관심의 크기를 보여 줄 뿐 방향을 말해 주지 않으므로 예측 수치에는 반영하지 않았다.\n"
     summary = (f"핵심 요약: {nm}({t})의 12개월 상승 확률은 {p12}%로, 분석 종목 {N}개 가운데 {rk}번째로 높다 [1]. 중앙값은 {money(y['median'], cur)}, 지금보다 {P((y['median'] / y['base'] - 1) * 100)} 높은 수준이다. "
@@ -165,15 +168,17 @@ def note(s, bt, peers, vo, all_rank=None):
 | 기간 | 방향 적중 | 50% 구간 포함 | 기준선 대비 | 유효 표본 |
 | --- | --- | --- | --- | --- |
 {trow or '| 이력 부족 | - | - | - | - |'}
-{voice}
-## {6 if voice else 5}. 판단을 바꿀 신호
-첫째, 종가가 한 달 안에 {money(m['lo'], cur)} 아래로 내려가거나 {money(m['hi'], cur)} 위로 올라가 닷새 연속 머물면 변동성 국면이 바뀐 것으로 보고 구간을 다시 계산한다. 둘째, 최근 변동성이 연 {max(ew, lg) * 1.4:.0f}%를 넘으면 같은 이유로 다시 계산한다. 셋째, 실적 발표와 공시는 아직 이 노트에 반영하지 못한다. 재무 자료 제공처가 연동되지 않았기 때문이다.
+{ev_sec}{voice}
+## {5 + bool(voice) + bool(ev)}. 판단을 바꿀 신호
+첫째, 종가가 한 달 안에 {money(m['lo'], cur)} 아래로 내려가거나 {money(m['hi'], cur)} 위로 올라가 닷새 연속 머물면 변동성 국면이 바뀐 것으로 보고 구간을 다시 계산한다. 둘째, 최근 변동성이 연 {max(ew, lg) * 1.4:.0f}%를 넘으면 같은 이유로 다시 계산한다.{' 셋째, 새 분기 실적이 나와 매출이나 이익률의 방향이 바뀌면 5절의 판단부터 다시 쓴다.' if ev else ' 셋째, 실적 발표와 공시는 아직 이 노트에 반영하지 못한다. 재무 자료 제공처가 연동되지 않았기 때문이다.'}
 
 ## 출처
 """
     src = [{"n": 1, "name": "Yahoo Finance", "what": f"{nm} 일봉", "url": px["source"]}, {"n": 2, "name": "Yahoo Finance", "what": "지수·금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}]
     if voice:
         src.append({"n": 3, "name": "Google 뉴스 검색", "what": "보도 건수와 주제 분류", "url": "https://news.google.com/"})
+    if ev:
+        src.append(ev[1])
     w, p1, p12 = (m["hi"] - m["lo"]) / m["base"] * 100, m["p_up"], y["p_up"]
     facts = [["1개월 50% 구간이 얼마나 넓은지 독자가 가늠할 수 있습니까?", f"1개월 50% 구간의 폭은 현재가의 {w:.1f}%다. 한 달 뒤 가격이 이 안에 들 확률과 벗어날 확률이 같다는 뜻이다.", "구간의 폭은 현재가의"],
              ["12개월 확률이 1개월보다 높은 이유를 적었습니까?", f"12개월 상승 확률({p12}%)이 1개월({p1}%)보다 높은 것은 모든 종목에 같은 장기 기대수익(연 6%)을 두기 때문이며, 이 종목만의 호재를 본 결과가 아니다.", "이 종목만의 호재를 본 결과가 아니다"],

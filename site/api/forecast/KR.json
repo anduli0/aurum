@@ -386,38 +386,73 @@
  "dossier": [
   {
    "item": "회계",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "영업현금흐름 73억 달러, 순이익 10억 달러. 매출채권은 0% 줄었다(매출은 0% 늘었다).",
+   "links": []
   },
   {
    "item": "재무",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "2026년 1월 결산 매출 1,476억 달러, 전년보다 0% 늘었다. 영업이익률 1.3%(전년 2.6%). 순차입금 214억 달러.",
+   "links": []
   },
   {
    "item": "미시 Risk·시나리오",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -26.5%, 하위 1% 충격은 -18.8%다. 규제·소송 보도 0건.",
+   "links": []
   },
   {
    "item": "오너 활동",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 27억 달러. 최근 14일 관련 보도 3건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-30T02:06+00:00",
+     "source": "scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMGtBazRJYUdMcXdJSlFNX01MVXB0YlRINUIyQlNyZTY2eXFaNlVwS3Z2V3pVdVk5SGhiQ0J4NFgtdWU1U0g2S294QVBHbFNXdzZBY3ZORFd4eTNXUk9FN1JxbG1xX1lnMnhieDRTbXgwUTZKbVJGNEtfVzNMekZFTG1LaTA0bElZQmlnVzRwUlQxTmpncVh0YkFsZ09CSXRqc2N6NmtwNGJhZGFIanl5Wjd0bkhTMzl5WUtZ?oc=5"
+    },
+    {
+     "at": "2026-12-29T18:21+00:00",
+     "source": "MarketBeat",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWjBSMmhkQWlpenhmcXFFNGd2TmlqR0lFODNFbXFvdEdYNmtsdnBCTEs3cUthVGNfZHRYMzRfVTFscUh1S2NFakN6MG5iV3VRVmtvWXRpX1lfTHFaVUwwUEJBUGRmMk1CUUdGNUEwSElpdzNDd1hWRXh1R1R6Unl3U281alpmOEFNYlZSMGEwTWcxZkxlNHFydTF4bHdfTTZkN2lHLVEtMXJxYUdyUV9abTNpRndDZW1WVnc?oc=5"
+    },
+    {
+     "at": "2026-12-21T08:00+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdmd0VnNFTkxLVUZzeEV0UVVmVUdUWGN5dUtHQmtRV0ZEYmQwV2V1QmRlSC1UX2txUExyNTJtZVRlc0VINEFXWGxLOTFDZ3VEdDc0YzI2WVFpVERibFpXanBlNUJmLXloQkpPM1dTeUJSeGxiT3BqSm1sUWt2NTJyMnd3QkxLR2hsY1dDS1FscWUwYlpJRlYzanJ6S2gzOGFHdHBJR0ZCS2ZOUzVzcDN4MmFR?oc=5"
+    }
+   ]
   },
   {
    "item": "신기술·산업",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "연구개발비를 따로 밝히지 않는다. 최근 14일 관련 보도 1건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-30T03:47+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYmRNRW5HSVFsekVYOXFvMk1DcV9WSUVBUDJDVVhsY3BNZUo5bndCZVZxUEhYWWVHQVpSaU1rRmdfQ1N6d2piYnZSSFpHNjBJeTZMVmVHMVhaM3FYMTlQUG82TWlLUTVxVE92MFdGcWx5ZlRZclZNUXM2SHNnc19TdWQwN1dTTG9xREVkR0QwZFY0R0NZSHJzMklWV3lxUm9zLVE?oc=5"
+    }
+   ]
   },
   {
    "item": "가이던스와 실적",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "2026년 7월 분기 매출 346억 달러, 1년 전보다 2% 늘었다. 최근 14일 관련 보도 1건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-30T19:35+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOR05jM0huUEZGcU9uU1UwVjdXNEdoaUU4U1J6bnVWUXNOYndqdU1tQjNUUjJMZ1UzUnFIQmg2NjRYMWFLbW9LQzRSNzFkQkJDWVk1cVpBZEF2ZlJpU3RuWkp4b0xvQlo3VTM0Ny1GTWFkUmNvWnNZZXVFN3NFNEFPWTNzamk5b19Qc0ZGSzZMbUxNZjhnYjFN?oc=5"
+    }
+   ]
   },
   {
    "item": "공시·트렌드",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 48건으로 흐름만 봤다.",
+   "links": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

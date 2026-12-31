@@ -107,6 +107,15 @@ export function pottedPlant(c, px, py, kind = 0) {
     }
   }
 }
+export function bunny(c, x, y) { // 책상 위 토끼 인형: 긴 귀, 분홍 귓속, 리본
+  c.fillStyle = '#fbfaf6'; c.strokeStyle = 'rgba(60,40,25,.55)'; c.lineWidth = .5;
+  for (const k of [-1, 1]) { c.beginPath(); c.ellipse(x + k * 1.9, y - 5.6, 1.25, 3.6, k * .16, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#f4b6c2'; c.beginPath(); c.ellipse(x + k * 1.9, y - 5.4, .5, 2.3, k * .16, 0, 7); c.fill(); c.fillStyle = '#fbfaf6'; }
+  c.beginPath(); c.ellipse(x, y + 4.2, 3.3, 3.1, 0, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = '#2a1d14'; c.fillRect(x - 1.7, y - 1, .9, .9); c.fillRect(x + .8, y - 1, .9, .9);
+  c.fillStyle = '#e88aa0'; c.beginPath(); c.arc(x, y + .9, .55, 0, 7); c.fill();
+  c.fillStyle = '#7fb4e0'; c.beginPath(); c.moveTo(x - 1.8, y + 3); c.lineTo(x, y + 3.8); c.lineTo(x + 1.8, y + 3); c.lineTo(x + 1.8, y + 4.4); c.lineTo(x, y + 3.8); c.lineTo(x - 1.8, y + 4.4); c.closePath(); c.fill();
+}
 export function teddy(c, x, y, col) { // 책상 위 곰 인형: 귀, 주둥이, 몸통, 리본
   c.fillStyle = col; c.strokeStyle = 'rgba(60,40,25,.6)'; c.lineWidth = .5;
   c.beginPath(); c.ellipse(x, y + 4.2, 3.6, 3.2, 0, 0, 7); c.fill(); c.stroke();

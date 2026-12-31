@@ -1,7 +1,7 @@
 import { api, esc, h, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel, temperOf, liveMood, fav } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
-import { decorate, cafe, props, banner, pottedPlant, teddy } from './decor.js';
+import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
 import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART, PANTRYLOOK, drawPantry } from './local.js';
 
@@ -16,6 +16,7 @@ const FLOOR_FILL = {
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
+let NOPLATE = null; // 들어가 있는 방: 방 이름은 문 위에 따로 적는다
 let LOOK = null; // 지사 인테리어 (없으면 본사 기본)
 function paintBackground(fl, hour, books, w) {
   LOOK = THEME[fl.id] || null;
@@ -95,9 +96,11 @@ function paintRoom(c, r, fl, books) {
   // 명판
   c.font = '600 10.5px "Pretendard Variable"'; c.textAlign = 'center';
   const tw = c.measureText(r.name).width + 14;
-  c.fillStyle = '#17140f'; rr(c, dx - tw / 2, top ? dy + 10 : dy - 24, tw, 14, 2); c.fill();
-  c.strokeStyle = '#c9a24b'; c.lineWidth = 0.7; c.stroke();
-  c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, top ? dy + 20.5 : dy - 13.5);
+  if (r.id !== NOPLATE) {
+    c.fillStyle = '#17140f'; rr(c, dx - tw / 2, top ? dy + 10 : dy - 24, tw, 14, 2); c.fill();
+    c.strokeStyle = '#c9a24b'; c.lineWidth = 0.7; c.stroke();
+    c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, top ? dy + 20.5 : dy - 13.5);
+  }
   const cx = x + w / 2, cyy = y + hh / 2;
   // 화분
   const plant = (px, py) => pottedPlant(c, px, py + 2, hash(r.id + px) % 3);
@@ -265,14 +268,15 @@ function drawDesk(c, s, on, t, big, why, plate, doll) {
     c.fillStyle = '#17140f'; rr(c, s.x - tw / 2, y + 12.2, tw, 8.8, 1); c.fill(); c.strokeStyle = 'rgba(201,162,75,.6)'; c.lineWidth = .5; c.stroke();
     c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.fillText(plate, s.x, y + 19, tw - 2);
   }
-  if (doll) teddy(c, s.x - (big ? 34 : 17), y + 0.5, doll); // 책상 위 곰 인형
+  if (s.id === 'hr_5') { teddy(c, s.x - 18, y + 0.5, '#d9a877'); bunny(c, s.x - 8.5, y + 0.5); } // Miru 자리: 곰돌이와 토끼
+  else if (doll) teddy(c, s.x - (big ? 34 : 17), y + 0.5, doll); // 책상 위 곰 인형
 
 }
 
 function bubble(c, x, y, text, tone, fw, taken) {
   c.font = '500 11.6px "Pretendard Variable"';
   const lines = []; let cur = '';
-  for (const wd of text.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > 150) { lines.push(cur); cur = wd; } else cur = nx; }
+  for (const wd of text.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > (text.length > 70 ? 250 : text.length > 36 ? 200 : 150)) { lines.push(cur); cur = wd; } else cur = nx; }
   lines.push(cur);
   const w = Math.max(...lines.map(l => c.measureText(l).width)) + 16, hh = lines.length * 14 + 9;
   // 말하는 사람 바로 위부터 위아래·좌우로 비켜 가며 빈 자리를 찾는다. 멀어지면 꼬리가 길어져 화자를 가리킨다
@@ -311,7 +315,7 @@ function label(c, x, y, s, full) {
 function teamsOf(r) {
   const g = new Map(); for (const s of r.seats || []) if (s.grp) (g.get(s.grp) || g.set(s.grp, []).get(s.grp)).push(s);
   if (g.size < 2) return [];
-  return [...g.values()].map(ss => { const x0 = Math.min(...ss.map(s => s.x)) - 34, x1 = Math.max(...ss.map(s => s.x)) + 34, y0 = Math.min(...ss.map(s => s.y)) - 42, y1 = Math.max(...ss.map(s => s.y)) + 26;
+  return [...g.values()].map(ss => { const x0 = Math.min(...ss.map(s => s.x)) - 34, x1 = Math.max(...ss.map(s => s.x)) + 34, y0 = Math.min(...ss.map(s => s.y)) - 42, y1 = Math.max(...ss.map(s => s.y)) + 44;
     return { id: r.id, name: ss[0].gname, type: r.type, row: 'top', rect: [x0, y0, x1 - x0, y1 - y0], door: [(x0 + x1) / 2, y1], seats: ss, parent: r }; });
 }
 // 방에 들어가 있을 때의 방문: 층에서 문이 있던 바로 그 자리에 그린다
@@ -323,6 +327,8 @@ function drawExit(c, r) {
   c.strokeStyle = 'rgba(255,255,255,.22)'; c.strokeRect(dx - 12, y + 19, 24, 12);
   c.fillStyle = '#e2c27a'; c.beginPath(); c.arc(dx + 13.6, y + h / 2 + 1, 1.7, 0, 7); c.fill();
   c.font = '700 7px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('나가기', dx, y + 28);
+  c.font = '700 8.5px "Pretendard Variable"'; const tw = c.measureText(r.name).width + 12; // 문 위 명판: 방 이름
+  c.fillStyle = '#17140f'; rr(c, dx - tw / 2, y - 16, tw, 12, 2); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .7; c.stroke(); c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, y - 7.2);
 }
 function roomAt(fl, x, y) { return fl.rooms.find(r => x >= r.rect[0] - 2 && x <= r.rect[0] + r.rect[2] + 2 && y >= r.rect[1] - 2 && y <= r.rect[1] + r.rect[3] + 2); }
 function route(fl, a, b) {
@@ -388,11 +394,14 @@ export async function viewFloor(main, fid, q) {
     </div>`;
   const cv = main.querySelector('#cv'), c = cv.getContext('2d'), stage = main.querySelector('#stage');
   let focus = fl.rooms.find(r => r.id === q?.get?.('room')) || null, ox = 0, oy = 0; // 방 확대: 누른 방 하나만 크게 (ox, oy는 그 방의 왼쪽 위)
+  NOPLATE = null;
+  let WK = { products: [] }; // 그날의 업무 산출물
   let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
   const books = 0;
 
   const fit = () => {
-    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 38), focus.rect[2] + 16, focus.rect[3] + 46] : [0, 0, fl.w, fl.h];
+    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 54), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 62)] : [0, 0, fl.w, fl.h];
+    { const np = focus ? (focus.parent || focus).id : null; if (np !== NOPLATE) { NOPLATE = np; bg = null; } }
     ox = rx; oy = ry; scale = focus ? Math.min(2.6, w / rw) : Math.max(0.28, Math.min(1.35, (w / fl.w) * (window.innerWidth <= 760 ? 1.3 : 1))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
@@ -408,6 +417,7 @@ export async function viewFloor(main, fid, q) {
   async function loadDay() {
     const f = await api(`events/${st.day}.json`).catch(() => ({ real: [], demo: [] }));
     evs = [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t));
+    WK = await api(`work/${st.day}.json`).catch(() => ({ products: [] }));
     TL = timeline(W, evs, st.day);
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
@@ -671,6 +681,16 @@ export async function viewFloor(main, fid, q) {
     const r = roomAt(fl, x, y); if (!r) return;
     const enter = f => { focus = f; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'nearest' }); };
     if (!focus) return enter(r); // 처음 누르면 그 방으로 들어간다
+    const seat = r.seats.find(s => !s.screen && Math.abs(s.x - x) < 22 && y > s.y - 24 && y < s.y + 16), sa = seat && actors.get(seat.id);
+    if (seat && !(sa?.vis && Math.hypot(sa.x - seat.x, sa.y - seat.y) < 12)) { // 빈자리: 그 사람이 지금 있는 곳으로 간다
+      const S0 = stateAt(W, TL, seat.id, st.T);
+      if (!S0 || S0.away || !S0.floor) { import('./util.js').then(m => m.openProfile(seat.id)); return; } // 퇴근했거나 출근 전
+      const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y);
+      st.hl = seat.id;
+      if (S0.floor !== fid) location.hash = `#/floor/${S0.floor}?hl=${seat.id}${r2 ? `&room=${r2.id}` : ''}`;
+      else if (r2) enter(r2); else { focus = null; fit(); }
+      return;
+    }
     if (!focus.parent) { const tm = teamsOf(focus).find(k => x >= k.rect[0] && x <= k.rect[0] + k.rect[2] && y >= k.rect[1] && y <= k.rect[1] + k.rect[3]); if (tm) return enter(tm); } // 팀이 여럿인 방에서는 팀 구획으로 한 번 더
     if (r.type === 'meeting' || r.type === 'board') {
       const T = st.T; const live = [...TL.by.values()].flat().find(iv => iv.role === 'present' && iv.at === r.id && T >= iv.s && T < iv.e);
@@ -680,9 +700,13 @@ export async function viewFloor(main, fid, q) {
           : '<p class="muted" style="margin-top:12px">지금은 진행 중인 회의가 없습니다.</p>'}</div>`);
       return;
     }
-    // 자리의 모니터: 그 직원의 마지막 산출물
-    const seat = r.seats.find(s => Math.abs(s.x - x) < 22 && y > s.y - 20 && y < s.y + 14);
-    if (seat) { const last = evs.filter(e => e.actor === seat.id && e.ref && mins(e.t) <= st.T).pop(); if (last) location.hash = last.ref; else tip(`<b>${esc(W.staff.get(seat.id).title)}</b><br><span class="small">아직 연결된 산출물이 없습니다.</span>`, e.clientX, e.clientY); }
+    // 자리의 모니터: 그 직원이 가장 최근에 보고한 산출물
+    if (seat) {
+      const p = WK.products.filter(p => p.by === seat.id && p.t <= hm(st.T)).pop(), last = evs.filter(e => e.actor === seat.id && e.ref && mins(e.t) <= st.T).pop();
+      if (p) popover(`<div class="eyebrow">${esc(W.staff.get(seat.id).title)} · ${p.t} 보고</div><p style="margin:6px 0"><b>${esc(p.claim)}</b></p><p class="small">${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p>
+        <p class="small"><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span> ${esc(W.staff.get(p.to)?.title || '')}: ${esc(p.word)}</p>${last ? `<a class="small" style="color:var(--acc)" href="${last.ref}">관련 화면 →</a>` : ''}`, e.clientX, e.clientY);
+      else if (last) location.hash = last.ref;
+    }
   };
 
   function frame(now) {

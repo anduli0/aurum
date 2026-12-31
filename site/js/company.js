@@ -20,7 +20,7 @@ export async function viewCompany(main, q) {
   const tab = q.get('tab') || 'log';
   const D = await api(`society/${day}.json`);
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
-  const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['minutes', '회의록'], ['people', '포상·평판']];
+  const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['work', '업무 산출물'], ['minutes', '회의록'], ['people', '포상·평판']];
   main.innerHTML = `
     <div class="eyebrow">사내망 · ${esc(day)}${live ? ' · 실시간' : ''}</div>
     <h1 class="title">사내</h1>
@@ -33,7 +33,7 @@ export async function viewCompany(main, q) {
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value);
   const body = main.querySelector('#co-body');
   const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
-  const R = { log, msg, board, notice: both, brief: both, sign, minutes, people }[tab] || log;
+  const R = { log, msg, board, notice: both, brief: both, sign, work, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
 }
 
@@ -161,6 +161,18 @@ async function minutes(el, D, P, S, seen, live) {
     + (M.length || rest.length ? pending(D.meetings.length - M.length, live) : '<div class="empty"><b>열린 회의가 없습니다</b></div>');
   el.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { const e = E[+b.dataset.rec]; watch(e, S, M.find(m => m.title === e.title && m.chair === e.actor)); });
   reactions(el);
+}
+
+// 업무 산출물: 보고 때 들고 간 판단과 상사의 검사 결과, 회의에서 맡은 일
+async function work(el, D, P, S) {
+  const Wk = await api(`work/${D.date}.json`).catch(() => ({ products: [], orders: [] }));
+  const who = i => S.get(i) ? `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(t2(S.get(i)))}</span></button>` : '';
+  const ps = Wk.products.slice().reverse(), od = Wk.orders.slice().reverse();
+  el.innerHTML = `${od.length ? `<h2 class="sec">회의에서 맡은 일 ${od.length}건</h2><div class="scroll-x"><table class="t"><tr><th>맡은 사람</th><th>할 일</th><th>정한 회의</th><th>상태</th></tr>
+    ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${esc(o.at.slice(5, 10))} ${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div>` : ''}
+    <h2 class="sec" style="margin-top:22px">보고한 산출물 ${ps.length}건</h2>
+    ${ps.map(p => `<article class="panel post"><div><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span> <span class="small faint num">${esc(p.t)}</span> ${who(p.by)} <span class="faint">→</span> ${who(p.to)}</div>
+      <h3>${esc(p.claim)}</h3><p>${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p><p class="small"><b>${esc(t2(S.get(p.to)))}</b> ${esc(p.word)}</p>${p.order ? `<p class="small"><span class="tag gold">맡은 일</span> ${esc(p.order)}</p>` : ''}</article>`).join('') || '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
 }
 
 function people(el, D, P, S) {

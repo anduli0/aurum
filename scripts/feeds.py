@@ -51,8 +51,8 @@ POS = re.compile(r"surge|soar|record|boost|win|rall|gain|strong|optimis|bullish|
 NEG = re.compile(r"fall|drop|warn|risk|fear|crash|cut|lawsuit|sue|probe|slump|concern|threat|war|ban|weak|problem|worse|layoff|dangerous|delay|violat", re.I)
 
 
-def _rss(q):
-    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:2d", "hl": "en-US", "gl": "US", "ceid": "US:en"})
+def _rss(q, within="2d"):
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:" + within, "hl": "en-US", "gl": "US", "ceid": "US:en"})
     for i in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AURUM-research"}), timeout=20) as r:

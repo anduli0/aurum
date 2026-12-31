@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: bash scripts/restore_live.sh
-      - run: python -m unittest tests.test_quant tests.test_flow tests.test_house
+      - run: python -m unittest tests.test_quant tests.test_flow tests.test_house tests.test_improve
       - run: node tests/sim_check.mjs
       - run: python scripts/run.py
       - name: save state
@@ -41,4 +41,6 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           sleep $((300 - $(date +%s) % 300))
-          gh workflow run refresh.yml -R "$GITHUB_REPOSITORY" --ref main
+          # 예약 실행이나 에이전트 판단으로 이미 다음 실행이 줄 서 있으면 부르지 않는다 (이어달리기가 여러 줄로 늘지 않게)
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w refresh.yml -L 20 --json status -q '[.[] | select(.status != "completed")] | length')
+          [ "$n" -gt 1 ] || gh workflow run refresh.yml -R "$GITHUB_REPOSITORY" --ref main

@@ -16,6 +16,7 @@ import feeds
 import market
 import quant
 import threads
+import work
 import voice
 import chatter as talk
 import council
@@ -127,21 +128,15 @@ class Day:
         self.outcome = {}  # id → [통과, 반려]
         self.wd = day.weekday()
         self.work = []
+        self.products = []  # 오늘 나온 업무 산출물 (work.py)
         import agents
         self.ai = ((agents.load(day) or {}).get("people")) or {}  # Claude 에이전트가 직원으로서 내린 그날의 결정. 없으면 규칙으로 채운다
         self.ai_used = 0
 
-    # 결재: 성실성, 평판, 스트레스, 상사와의 친밀도, 상사의 깐깐함으로 통과 확률을 정한다
-    def p_ok(self, a, b):
-        A, t = self.A[a], self.tr[a]
-        aff = self.soc.rel(self.st, a, b)["aff"] if b in self.S else 50
-        p = .5 + .28 * (t["C"] - .5) + .2 * (A["rep"] - 50) / 50 - .3 * (A["stress"] - .3) + .12 * (aff - 45) / 50 \
-            + .1 * (A["mood"] - .6) - STRICT.get(self.S.get(b, {}).get("rank"), .06)
-        return min(.92, max(.18, p + .18))
-
     def ok(self, a, b, what=""):
-        p = self.p_ok(a, b)
-        res = self.r.random() < p
+        """보고: a가 실제 자료로 낸 산출물을 b가 검사한다 (work.py). 통과 여부는 산출물의 내용이 정한다."""
+        import work
+        res = work.submit(self, a, b)
         self.note(a, b, res, what)
         return res
 
@@ -658,11 +653,11 @@ def branches(D):
                 elif fn == "report":
                     a = r.choice(staff_)
                     res = D.ok(a, head, "지사 보고")
-                    D.add(m, "report", a, head, "현지 동향 보고드립니다.", dur=5, dlg=talk.short_report(r, res))
+                    D.add(m, "report", a, head, "현지 동향 보고드립니다.", dur=5, dlg=(sc := work.scene(D, a, head, m, m + 25) or [talk.short_report(r, res)])[0])
                     D.add(m + 5, "approve" if res else "reject", head, a, "통과" if res else "보완 지시", dur=1)
                     if not res:
                         D.note(a, head, True, "지사 보고 재보고")
-                        D.add(m + 25, "report", a, head, "보완해서 다시 올립니다.", dur=3)
+                        D.add(m + 25, "report", a, head, "보완해서 다시 올립니다.", dur=3, dlg=sc[-1])
                         D.add(m + 28, "approve", head, a, "보완 확인. 통과.", dur=1)
                 else:
                     a, b = r.sample(staff_, 2)
@@ -687,13 +682,13 @@ def chains(D):
             t += 15
             continue
         res = D.ok(a, b, "연구 노트")
-        D.add(t, "report", a, b, f"{S[h]['title'].replace(' 연구실장', '')} 연구 노트 보고드립니다.", dur=5, dlg=talk.short_report(D.r, res))
+        D.add(t, "report", a, b, f"{S[h]['title'].replace(' 연구실장', '')} 연구 노트 보고드립니다.", dur=5, dlg=(sc := work.scene(D, a, b, t, t + 27) or [talk.short_report(D.r, res)])[0])
         D.add(t + 5, "approve" if res else "reject", b, a, "통과" if res else "보완 지시", dur=1)
         t += 12 if res else 30
         if not res:
             D.add(t - 20, "work_start", a, None, "지적받은 곳부터 고칩니다.", dur=16, tag="수정 중")
             D.note(a, b, True, "연구 노트 재보고")
-            D.add(t - 3, "report", a, b, "수정본 다시 올립니다.", dur=3)
+            D.add(t - 3, "report", a, b, "수정본 다시 올립니다.", dur=3, dlg=sc[-1])
             D.add(t, "approve", b, a, "보완 확인. 통과.", dur=1)
     D.say(9 * 60 + 30, "보고", f"{S[h]['title'].replace(' 연구실장', '')} 연구실 순번 연구 노트가 연구원 → 선임연구원 → 실장 → 부소장 → 연구소장 순서로 올라갔다.", [r_, s_, h])
 
@@ -1265,9 +1260,9 @@ def simulate(day, roster, stocks, cut=None):
     D = Day(soc, st, day, {})
     frozen_inputs(D)
     morning(D)
-    work = evmod.demo_day(day, D)
-    D.work = work
-    for e in work:  # 업무 일정이 잡힌 시간에는 다른 약속을 잡지 않는다
+    base_ev = evmod.demo_day(day, D)
+    D.work = base_ev
+    for e in base_ev:  # 업무 일정이 잡힌 시간에는 다른 약속을 잡지 않는다
         D.mark([e["actor"]] + e.get("with_", []) + ([e["target"]] if e.get("target") in soc.S else []), evmod_min(e), evmod_min(e) + e.get("dur", 3))
     if D.wd < 6:
         meetings(D)
@@ -1297,11 +1292,13 @@ def simulate(day, roster, stocks, cut=None):
     for e in D.E:
         if "with_" in e:
             e["with_"] = [x for x in e["with_"] if x in soc.S]
-    council.apply(D, work + D.E, D.meetings)  # 회의마다 실제 자료로 판단과 이유가 오가는 대본
+    council.apply(D, base_ev + D.E, D.meetings)  # 회의마다 실제 자료로 판단과 이유가 오가는 대본
+    work.save(D, cut)
     past = (lambda x: x["t"][11:16] <= f"{cut // 60:02d}:{cut % 60:02d}") if cut is not None else (lambda x: True)
-    events = sorted((e for e in work + D.E if past(e)), key=lambda e: e["t"])
+    events = sorted((e for e in base_ev + D.E if past(e)), key=lambda e: e["t"])
     pick = lambda xs: sorted((x for x in xs if past(x)), key=lambda x: x["t"])
     own = {t for d in D.ai.values() for t in [d.get("meeting_line"), (d.get("dm") or {}).get("text"), *(x for _, x in (d.get("dm") or {}).get("lines") or []), *(x for c in d.get("chats", []) for _, x in c["lines"]), d.get("meeting_why")] if t} | {x for e in events if e.get("v") == 2 for _, x in e["dlg"]}
+    own |= {x for p in D.products for x in (p["claim"], p["why"], p["flip"], p["word"])}  # 산출물의 문장은 사실이라 말투를 입히지 않는다
     events, D.msgs = voice.dress(events, D.msgs, soc.S, own, iso)  # 대본에서 나온 말에 사람마다 다른 말투를 입힌다
     rec = {"date": iso, "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료", "live": cut is not None,
            "as_of": f"{cut // 60:02d}:{cut % 60:02d}" if cut is not None else "24:00",

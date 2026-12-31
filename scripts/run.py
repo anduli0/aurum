@@ -60,6 +60,8 @@ def main(offline=False):
         col = step("시세 수집", "admin_1", "server_room", market.collect)
         mac = step("유가·거시 시세 수집", "oil_1", "oil_desk", feeds.collect_macro)
         voi = step("주요 인사 보도 수집", "sns_3", "sns_desk", feeds.collect_voices)
+        import evidence
+        step("재무제표·종목 보도 수집", "nvda_fin", "semi_desk", lambda: evidence.collect(stocks))
         step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
         extra = {"macro": mac, "voices": voi}
     published, notes = {}, {}
@@ -75,11 +77,12 @@ def main(offline=False):
 
     n_rows = step("기준 예측 산출", "quant_0", "quant_room", do_forecast)
     import house
+    hits = []
 
     def do_house():  # 종목팀 의견을 파워로 가중해 회사 판단을 낸다. 의견이 없는 날은 0건
         v = house.collect(t0.date())
         n = sum(len(house.issue(s, v, t0)) for s in stocks if market.load(s["ticker"]))
-        house.settle(stocks)
+        hits.extend(x["hit"] for x in house.settle(stocks))
         return n
 
     n_house = step("회사 판단 (위원회 집계)", "cio", "cio_office", do_house)
@@ -116,6 +119,9 @@ def main(offline=False):
                               f"결재가 끝난 리포트 {len(out)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
     today = t0.date()
     step("예측 오차 진단 (모델 검증팀)", "valid_1", "valid_desk", lambda: len(diagnose.run(stocks)["groups"]))
+    import improve
+    if step("자체 개선 점검 (보정 채택·철회)", "valid_0", "valid_desk", lambda: improve.run(hits)):
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "valid_0", "valid_desk", "검증을 통과한 개선을 다음 예측부터 반영합니다.", run_t=now_kst().isoformat(timespec="seconds")))
     import stress
     step("스트레스 시나리오 산출", "stress_1", "stress_desk", lambda: stress.run(stocks))
     step("이벤트 기록·사이트 내보내기", "admin_2", "ops_desk", lambda: export(t0, uni, scores, bt, notes, log, col, real))
@@ -238,6 +244,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         btr = bt.get(s["ticker"], [])
         track = {hz: quant.aggregate([r for r in btr if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
         tags = (["상장 초기"] if early else []) + (["휴장"] if notes.get(s["ticker"], {}).get("close") == "휴장" else [])
+        import evidence
         import house
         house_rows = house.read(s["ticker"])
         fc = {
@@ -251,8 +258,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
                             {"part": "애널리스트 조정 (회사 판단)", "share": 0, "state": "가동" if house_rows else "의견 대기"},
                             {"part": "거시 반영", "share": 0, "state": "3단계 가동 전"},
                             {"part": "기술적분석", "share": 0, "state": "3단계 가동 전"}],
-            "dossier": [{"item": k, "state": "미확인", "note": "종목팀 가동 전 (2단계)"} for k in
-                        ["회계", "재무", "미시 Risk·시나리오", "오너 활동", "신기술·산업", "가이던스와 실적", "공시·트렌드"]],
+            "dossier": evidence.build(s),
             "next_event": "미확인 (실적 일정 제공처 미연동)",
             "chart": {"d": px["d"][-260:], "c": px["c"][-260:]},
             "history": [{k: r[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "median", "lo", "hi", "p_up", "reason")}
@@ -397,7 +403,8 @@ def write_status(t0, stocks, log, col, notes, extra):
         *[{"name": n, "state": "연동" if (x := extra.get(k)) and x["ok"] else ("실패" if extra else "이번 실행 건너뜀"), "last": x["at"] if (x := extra.get(k)) else None,
            "detail": f"성공 {len(x['ok'])}, 실패 {len(x['fail'])}" if (x := extra.get(k)) else None}
           for k, n in (("macro", "유가·금리·환율 · Yahoo Finance"), ("voices", "주요 인사 보도 · Google 뉴스 RSS"))],
-        {"name": "X·Threads 원문", "state": "미연동"}, {"name": "공시·재무 · SEC EDGAR", "state": "미연동"}, {"name": "거시 · FRED", "state": "미연동"}, {"name": "실적 일정", "state": "미연동"},
+        {"name": "재무제표 · Yahoo Finance 재무 시계열", "state": "연동", "last": max((read_json(p)["at"] for p in (DATA / "raw" / "evidence").glob("*.json")), default=None), "detail": f"{len(list((DATA / 'raw' / 'evidence').glob('*.json')))}종목"},
+        {"name": "X·Threads 원문", "state": "미연동"}, {"name": "공시 원문 · SEC EDGAR", "state": "미연동"}, {"name": "거시 · FRED", "state": "미연동"}, {"name": "실적 일정", "state": "미연동"},
         {"name": "알림 · 이메일", "state": "미연동"}, {"name": "알림 · 텔레그램", "state": "미연동"},
     ]
     hist_p = DATA / "status_log.jsonl"

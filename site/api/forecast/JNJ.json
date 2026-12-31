@@ -416,38 +416,94 @@
  "dossier": [
   {
    "item": "회계",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "영업현금흐름 245억 달러, 순이익 268억 달러. 이익보다 현금이 덜 들어왔다. 매출채권은 16% 늘었다(매출은 6% 늘었다).",
+   "links": []
   },
   {
    "item": "재무",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 942억 달러, 전년보다 6% 늘었다. 영업이익률 27.2%(전년 23.9%). 순차입금 282억 달러.",
+   "links": []
   },
   {
    "item": "미시 Risk·시나리오",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -25.9%, 하위 1% 충격은 -11.5%다. 규제·소송 보도 2건.",
+   "links": [
+    {
+     "at": "2026-12-29T18:44+00:00",
+     "source": "Kalkine Media",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUVFnUDVabjRXczJveTdNdzI3d2xzYVJDMmRCdjdrT0xfR0VPNFBHaVlvbzJmWmVncDdNdEZkYnU3UDhvbHN2SVJPM2JjV3VEM0VMdkZCQmM0RlA5dWhhM0otYWYzZWlteUJrdWpON0thdVBjaXZiZGJfNzAtQ21TRXpjc1dwODE0OXVBSENHMWJBdDBEVmN1R1FKdlJLSFNubDZ2TjZuSENQY0VlV0RhYUhhcWlRSTg?oc=5"
+    },
+    {
+     "at": "2026-12-23T21:02+00:00",
+     "source": "PrimeXBT",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWng0MVhiNmxQclRVb3lsU2JvOG9UdW01M1JpMDViQU5EYXVILV9qWXc1WDY1eFlRc0VOQUtTTGloa3QtR0FnVE5qRnQ4ZlpMSXZ5VWZmVzNmOWNWY1hBLU5reWtlNHYwSUdZb01Ya1BWWmJVOUhXQlRsM0xHRnlRRjktN09FekJ4VXRLZV9NZEI5NUg3dm9B?oc=5"
+    }
+   ]
   },
   {
    "item": "오너 활동",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 60억 달러. 최근 14일 관련 보도 1건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-23T08:05+00:00",
+     "source": "AktienCheck.de",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9aeV9qd3ZDa3Q2ZEJjUGFNWDlPQU5VdFY0cVhlY0kwZFV2dmlFSkVOc1pEWjFnX2lOZ2ZNNUprUjRzc2NheXNxR2xzWHhwQ2EzUDlkVkN3VFZmemxLNm1Ka25ET2tqLUUzSlE?oc=5"
+    }
+   ]
   },
   {
    "item": "신기술·산업",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "연구개발비 147억 달러, 매출의 15.6%. 최근 14일 관련 보도 8건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-29T22:22+00:00",
+     "source": "TIKR.com",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQQkJ1NUVDTU9JUmlxVkszRzhIV3hBSDFPYW1QUG9lSlJFdzhWY2w4UkpTa1hpWGFvR2tRWG9HZDc3amdIVFVOVHdCaFE1OHB5Y3pvUlVPYjU2ck83RVpjWmZqWmZaMlRGNXFLZnppajRJMUJvV0JPelF3SXZ1VzlFTV9ya3d0VllhZTA4aG96TFBLREt2c1pMd2ZQTS04ZFRjdVFfYnl2YjJiUzRNLWhicFQ2U0tmVVNQeWRaWGlYdGxzU0ZWUTNkbEpxSWN2T3c?oc=5"
+    },
+    {
+     "at": "2026-12-29T00:30+00:00",
+     "source": "Moomoo",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcDdPT0czRDVuSDdFRDZBNlRJVTJIWFBfaXdNTDg3ZmJnNEVmcDBXVUlCX2lITEs3X1J4bHM2YzhzNDNreEhWY1hlWVBaSkFYZndXb3k1bktySEVNNFpnVkV0eF9vX01LaEF1NTdWQWNHUWZlQnhUa3YtVTFCdzJIaUdtVFcyX2FvOTRlOXg4VkFNeVFHNE9aWmlOMHFJLUczUE5zclF2YlNjQQ?oc=5"
+    },
+    {
+     "at": "2026-12-28T21:32+00:00",
+     "source": "The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNc2Z0UkpraXhKclMtbUNXU0VkUWRCRGZtZGx0YUMxZ2JyUEUzaVZEaXFHS1NKeWphVEVNWWUzZDYzelJsMlZUUUhJYzV0ZTlzNmpCWnBMRFBCU18xWG5yRzNMRWhMWEFKUkhTem1XWks3TGhGbnlDdDU1Qng2XzdFRGZHUlZTaTVkSS03UUVCNjBlS3RBeTg1UExQcW1GaVhReXhWeE9ISDB2RWZs?oc=5"
+    }
+   ]
   },
   {
    "item": "가이던스와 실적",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 254억 달러, 1년 전보다 6% 늘었다. 최근 14일 관련 보도 3건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-29T22:22+00:00",
+     "source": "TIKR.com",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQQkJ1NUVDTU9JUmlxVkszRzhIV3hBSDFPYW1QUG9lSlJFdzhWY2w4UkpTa1hpWGFvR2tRWG9HZDc3amdIVFVOVHdCaFE1OHB5Y3pvUlVPYjU2ck83RVpjWmZqWmZaMlRGNXFLZnppajRJMUJvV0JPelF3SXZ1VzlFTV9ya3d0VllhZTA4aG96TFBLREt2c1pMd2ZQTS04ZFRjdVFfYnl2YjJiUzRNLWhicFQ2U0tmVVNQeWRaWGlYdGxzU0ZWUTNkbEpxSWN2T3c?oc=5"
+    },
+    {
+     "at": "2026-12-22T12:38+00:00",
+     "source": "Kalkine India",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNbFdDbHFCcHVSWkNCbkhORWJoeFhGOWFSMEg1Q2QzemRYdzAtejktRTRMOEo1V2hsZzB3NUE5aTk3V0tPcTB0RDhfcF85dlczTW56VHVMSmZ1anFIRWx6a0o5ejJRU19EeXBPWjRSaXFEaG9jb0NjaHJsc0czVGluZ0VtbGJtbEM0UzBUbFBISWdNaS01eVliNXV4dlBaUmI4eTByamF3eGdqeUdvNzk0Z2VEV1RUMnRBenM0dVNzb0RZeVhTU0ZDNC1uWDBRVmxDMGpmcUdyUjVxY19sbEtaR2pxOA?oc=5"
+    },
+    {
+     "at": "2026-12-21T08:00+00:00",
+     "source": "Simply Wall St",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUDcwZTQ4UE9Rb0lIX1k4MElsUnltcERQcy1EanlxcC1zMEhZUDE4aGdacktSVFpfdFlWbVRVdlBwX21kWnotbUR2d1VCc21KaGlVcEpRUHByQndYS090cGliU3RUNzBCNEJZeTgtR2FHLXlORldtTGVEb1hEMUpxdWFKX3ZSeE1adm9fd0U0QXU?oc=5"
+    }
+   ]
   },
   {
    "item": "공시·트렌드",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 100건으로 흐름만 봤다.",
+   "links": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

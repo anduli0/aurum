@@ -188,6 +188,9 @@ def forecast_stock(stock, now=None):
     last = {}
     for r in ledger:
         last[r["hz"]] = r
+    import diagnose
+    import improve
+    cond = {**diagnose.buckets(s.c, s, i), **diagnose.macro_buckets(s.d[i])}
     sess = todays_session(mk, now)
     rows, notes = [], {}
     for hz, label, days, years in HORIZONS:
@@ -224,6 +227,10 @@ def forecast_stock(stock, now=None):
         if f is None:
             notes[hz] = "산출 불가"
             continue
+        k, tuned = improve.shift(hz, cond)  # 표본 밖 검증을 통과해 스스로 채택한 보정. 이번에 내는 예측부터만 적용한다
+        if k:
+            m = math.exp(k * f["sigma"])
+            f.update({x: round(f[x] * m, 2) for x in ("median", "lo", "hi")}, p_up=int(min(99, max(1, round(NormalDist().cdf(NormalDist().inv_cdf(f["p_up"] / 100) + k) * 100)))), tuned=tuned)
         f["conf"], f["conf_hit"] = confidence(s, i, hz, h, f["early"])
         prev = last.get(hz)
         reason = "첫 예측"

@@ -71,6 +71,12 @@ def collect(day=None):
         for v in d.get("views", []):
             if i in S:
                 out.setdefault((v["ticker"], v["hz"]), []).append({"id": i, "tilt": v["tilt"], "reason": v["reason"]})
+    if out or now_kst().hour >= 12:  # 에이전트 의견이 먼저다. 에이전트가 돌지 않은 날은 정오부터 산출물만으로 낸다
+        import work
+        for v in work.views(day):  # 상사의 검사를 통과한 종목 산출물
+            vs = out.setdefault((v["ticker"], "12m"), [])
+            if v["id"] in S and v["id"] not in {x["id"] for x in vs}:
+                vs.append({"id": v["id"], "tilt": v["tilt"], "reason": v["reason"]})
     for vs in out.values():
         factors(vs, S, {i: p.get("traits") for i, p in P.items()}, {i: p.get("stress", 0) for i, p in P.items()}, rel)
         for v in vs:
@@ -88,6 +94,8 @@ def issue(stock, views, now=None):
     last = {}
     for r in quant.read_ledger(t):
         last[r["hz"]] = r
+    import improve
+    per = PER_TILT * improve.state()["tilt_scale"]  # 만기 성적에 따라 스스로 조정한 반영 폭
     rows = []
     for hz in HZ:
         b, vs = last.get(hz), views.get((t, hz))
@@ -99,7 +107,7 @@ def issue(stock, views, now=None):
         W = sum(v["w"] for v in vs)
         s = sum(v["w"] * v["adj"] for v in vs) / W
         h = quant.trading_days_between(stock["market"], dt.date.fromisoformat(b["as_of"]), dt.date.fromisoformat(b["target"]))
-        shift = max(-2 * PER_TILT, min(2 * PER_TILT, s * PER_TILT)) * h / 252  # 기간에 맞춘 로그수익 이동
+        shift = max(-2 * per, min(2 * per, s * per)) * h / 252  # 기간에 맞춘 로그수익 이동
         m0, sig = math.log(b["median"] / b["base"]), b["sigma"]
         # 기준 확률에는 과거 상승 빈도가 섞여 있어 다시 계산하지 않고, 이동이 만든 차이만 더한다
         d = (NormalDist().cdf((m0 + shift) / sig) - NormalDist().cdf(m0 / sig)) * 100 if sig > 0 else 0

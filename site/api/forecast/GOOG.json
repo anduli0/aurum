@@ -386,38 +386,56 @@
  "dossier": [
   {
    "item": "회계",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "영업현금흐름 1,647억 달러, 순이익 1,322억 달러. 매출채권은 20% 늘었다(매출은 15% 늘었다).",
+   "links": []
   },
   {
    "item": "재무",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 4,028억 달러, 전년보다 15% 늘었다. 영업이익률 32.0%(전년 32.1%). 순차입금 286억 달러.",
+   "links": []
   },
   {
    "item": "미시 Risk·시나리오",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -29.4%, 하위 1% 충격은 -17.7%다. 규제·소송 보도 0건.",
+   "links": []
   },
   {
    "item": "오너 활동",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 457억 달러. 최근 14일 관련 보도는 찾지 못했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": []
   },
   {
    "item": "신기술·산업",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "연구개발비 611억 달러, 매출의 15.2%. 최근 14일 관련 보도 2건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-29T16:03+00:00",
+     "source": "Longbridge",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ONGdSV3I5RGI0WTJHSGxIQjZHSnZpT3ZrSF9LUHJBWHpKM25rUmJmcDdnWkZmdjNfSExnbjV0WnAwMWtDczNfUzhLOElnWEdBcmc?oc=5"
+    },
+    {
+     "at": "2026-12-21T21:30+00:00",
+     "source": "Moomoo",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMDlvSWZLZFpjYUFYajNMQmlhZnlTNE1hWUoyelNLOXkyUnpOTFBWVEhhWE9rLURWMkhqaGwxaDcybU0xZ2dQdzBXMG1mbml1aW1JN1VsMklSWmh1VDRsemVrQ1Zid1VvRlI5ZExLWkFOYTI5a0djbG5aalpqT0hfZ1h2MnZwUXlsRWYxd0tOSnhXVHRXa0RPNWdrZw?oc=5"
+    }
+   ]
   },
   {
    "item": "가이던스와 실적",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 1,276억 달러, 1년 전보다 25% 늘었다. 최근 14일 관련 보도는 찾지 못했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": []
   },
   {
    "item": "공시·트렌드",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 15건으로 흐름만 봤다.",
+   "links": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

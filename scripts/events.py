@@ -7,6 +7,7 @@
 import datetime as dt
 
 import dialogue as talk
+import work
 from common import COMPANY, DATA, KST, read_json, rng, write_json
 
 
@@ -38,22 +39,25 @@ def demo_day(day, D=None):
     def report_scene(t, a, b, desk, what, ok, again=None):
         """보고 한 판. 답을 못 하면 반려·질책 → 자리에서 수정 → 재보고 → 승인까지 이어진다. 끝난 시각(분)을 돌려준다."""
         say, q = talk.report(r, desk, ok)
+        sc = D and work.scene(D, a, b, t, again or t + 19)  # 실제 산출물로 하는 보고
+        if sc:
+            say, q = sc[0], [sc[0][-1][1]]
         add(at(day, "00:00", t), "report", a, b, what, dur=5, dlg=say)
         if D and not ok:
             D.note(a, b, True, what + " 재보고")  # 고쳐 와서 통과한다
         if ok:
-            add(at(day, "00:00", t + 5), "approve", b, a, "질문에 모두 답했다. 통과.", dur=1, dlg=[["A", "통과!"]])
+            add(at(day, "00:00", t + 5), "approve", b, a, say[-1][1] if sc else "질문에 모두 답했다. 통과.", dur=1, dlg=[["A", say[-1][1] if sc else "통과!"]])
             return t + 6
-        add(at(day, "00:00", t + 5), "reject", b, a, "질문에 답하지 못했다. 보완 지시.", dur=2, reason=q[0], dlg=[["A", "고쳐서 다시 오세요. 기다리겠습니다."]])
+        add(at(day, "00:00", t + 5), "reject", b, a, q[0] if sc else "질문에 답하지 못했다. 보완 지시.", dur=2, reason=q[0], dlg=[["A", q[0] if sc else "고쳐서 다시 오세요. 기다리겠습니다."]])
         again = again or t + 19
         ra = next((m for m in roster[a]["rel"]["mentees"]), None)
         add(at(day, "00:00", t + 7), "work_start", a, None, r.choice(talk.FIXING), dur=again - t - 8, tag="수정 중")
         if ra:  # 어시스턴트가 자료를 찾아 온다
             h = r.choice(talk.HELP)
             add(at(day, "00:00", t + 11), "consult", ra, a, "보완 자료를 찾아 왔습니다.", dur=3, dlg=[["B", h[0]], ["A", h[1]]])
-        say, _ = talk.report(r, desk, True, retry=True, asked=q)
+        say = sc[1] if sc and len(sc) > 1 else talk.report(r, desk, True, retry=True, asked=q)[0]
         add(at(day, "00:00", again), "report", a, b, "지적받은 곳을 고쳐 다시 보고한다.", dur=3, dlg=say)
-        add(at(day, "00:00", again + 3), "approve", b, a, "보완 확인. 통과.", dur=1, dlg=[["A", "통과! 수고했어요."]])
+        add(at(day, "00:00", again + 3), "approve", b, a, "보완 확인. 통과.", dur=1, dlg=[["A", say[-1][1] if sc else "통과! 수고했어요."]])
         return again + 4
 
     # 아침: 구호 → 점검 → 종목팀 보고(과장)

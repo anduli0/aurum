@@ -1,0 +1,14 @@
+{
+ "day": "2026-12-31",
+ "active": [],
+ "watch": [
+  {
+   "key": "1w|VIX 수준|30 이상",
+   "days": 1,
+   "need": 3
+  }
+ ],
+ "tilt_scale": 1.0,
+ "settled": 0,
+ "log": []
+}

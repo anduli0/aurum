@@ -380,38 +380,67 @@
  "dossier": [
   {
    "item": "회계",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "영업현금흐름 2조 2,750억 대만달러, 순이익 1조 6,976억 대만달러. 매출채권은 3% 늘었다(매출은 32% 늘었다).",
+   "links": []
   },
   {
    "item": "재무",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 3조 8,091억 대만달러, 전년보다 32% 늘었다. 영업이익률 50.8%(전년 45.7%). 순현금 1조 7,033억 대만달러.",
+   "links": []
   },
   {
    "item": "미시 Risk·시나리오",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -25.2%, 하위 1% 충격은 -18.5%다. 규제·소송 보도 0건.",
+   "links": []
   },
   {
    "item": "오너 활동",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "최근 14일 관련 보도 1건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-26T06:07+00:00",
+     "source": "VOCO News",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5UT3hWaW9PY3lmb3RDQTh1LVJVQU9NTnRXY1lYX0s3TFNsMEp0Mzd1Y0pqcGl0MmFRdUN4dlphZjlwUThKREpaOEVuVjVaSXhMRXZVNUpMdTJqQ2RZNWtTZ21aSVR0YVNjSHBJNm1Jb28wNEN5dllSWVU2QQ?oc=5"
+    }
+   ]
   },
   {
    "item": "신기술·산업",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "연구개발비 2,464억 대만달러, 매출의 6.5%. 최근 14일 관련 보도 5건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-30T22:35+00:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBrU2FwUC03ekdYcFkwN2RQbEZvbHc5SjI2WWVVU3hSTWtOMlVGY0pqbXNyVmZ6SXYyYzQxNmVJNm5oQUJQZmNuaE9GS05NNlk0QTRaME95ZU10UHVTV0ZwenlCcGZORDJWSDI3Tm9NWEtxNENSZmc?oc=5"
+    },
+    {
+     "at": "2026-12-30T01:35+00:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1uLTFWOVJCYWpmQ2dMampPUzBRdVJXV3JGZjRjenZyOUR3b0szMUdqM29UbnI4TnYzSGRTbmFFWWt2NjZKYVhOcnpIZ2VnNzBnUmFOdndyMHcyM2dLRFZDYzZWNmIzbnRYV2F2em1jMUNrZ1JCSkE?oc=5"
+    },
+    {
+     "at": "2026-12-23T08:32+00:00",
+     "source": "www.mcgoo.com.au",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPT0ZUYlFBN3l2czBtWTZnYlBIcWduN2ZOaGItSTF6dW9LX3ZBakxOcFU2NTRkX0paS2NsVThKeTltSDE4UmlVTFVwUGU1ZDlLa054VGJ4WnR2TUw0UE5Ya2JmUThVa1Z6dEdkMkJOUjVEQzZlYW1tOTF5cHVCblEtV1ZKakNDWHlaTlc3cVo0b0RoNGQ1ZnZ1eXgyTjdSc2dsdzR1bzZXVDFQQ0lqVVRSZlFzcEhLblhqWVE2VHNSZ3J6Zw?oc=5"
+    }
+   ]
   },
   {
    "item": "가이던스와 실적",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 1조 4,942억 대만달러, 1년 전보다 51% 늘었다. 최근 14일 관련 보도는 찾지 못했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": []
   },
   {
    "item": "공시·트렌드",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 8건으로 흐름만 봤다.",
+   "links": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

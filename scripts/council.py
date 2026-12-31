@@ -2,6 +2,7 @@
 수치는 모두 수집 시세, 예측 원장, 소급 성적, 사내 상태에서 읽는다. 에이전트가 판단과 이유를 직접 쓴 사람은 그 말을 그대로 쓴다."""
 import math
 
+import evidence
 import feeds
 import market
 import quant
@@ -130,26 +131,44 @@ def _day(t):
     return abs(c[-1] / c[-2] - 1) if len(c) > 1 else 0
 
 
-def judge(D, i, used, focus=None):
+def insight(D, i, t, key=None):
+    """담당 종목의 재무·주가에서 이 사람이 꺼낸 판단. 같은 사실도 성향에 따라 다르게 읽고, 날마다 다른 것을 꺼낸다."""
+    s = next(x for x in D.soc.stocks if x["ticker"] == t)
+    xs = _once(("i", t), lambda: evidence.insights(s))
+    k = D.day.toordinal() % max(1, len(xs))
+    x = next((x for x in xs if x["key"] == key), None) if key else evidence.pick(xs[k:] + xs[:k], D.S[i])
+    if not x:
+        return None
+    up = evidence.lean(D.S[i])
+    name = {"price": "실적과 주가의 차이", "cash": "이익의 질", "margin": "이익률", "invest": "투자", "debt": "빚과 현금", "tail": "최악의 경우"}[x["key"]]
+    return {"key": t + ":" + x["key"], "mat": True, "ticker": t, "stance": 0 if x["key"] == "tail" else 1 if up else -1, "subj": f"{s['name']}의 {name}", "pos": x["up"] if up else x["down"], "why": f"{s['name']}, {x['fact']}", "flip": x["flip"],
+            "dec": f"{s['name']} {name}에 관한 판단 기록", "do": f"{s['name']} {name} 다시 계산"}
+
+
+def judge(D, i, used, focus=None, want=None):
     """이 사람이 회의에서 낼 판단. 에이전트가 판단과 이유를 썼으면 그것을 쓴다."""
     s, ai = D.S[i], D.ai.get(i, {})
-    if ai.get("meeting_why") and ai.get("meeting_line"):
+    if ai.get("meeting_why") and ai.get("meeting_line") and "ai" + i not in used and not want:
         return {"key": "ai" + i, "subj": ai.get("topic") or "이 안건", "pos": ai["meeting_line"], "why": ai["meeting_why"], "flip": ai.get("meeting_flip") or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": ai["meeting_line"].rstrip(". ")[:40], "do": "근거 자료 정리"}
+    if want and ":" in want:  # 맡은 업무 지시
+        c = insight(D, i, *want.split(":"))
+        if c:
+            return c
     cand = []
     if focus:  # 한 종목을 파는 회의에서는 모두 그 종목을 서로 다른 각도로 본다
         first = "fin" if "_fin" in i else "biz" if "_biz" in i else "sr"
-        cand = [stock(D, focus, k) for k in (first, "sr", "biz", "fin")] + [macro("SOX" if next((x["desk"] for x in D.soc.stocks if x["ticker"] == focus), "") == "semi" else "US10Y")]
+        cand = [insight(D, i, focus)] + [stock(D, focus, k) for k in (first, "sr", "biz", "fin")] + [macro("SOX" if next((x["desk"] for x in D.soc.stocks if x["ticker"] == focus), "") == "semi" else "US10Y")]
     elif s["dept"] == "HR":
         cand = [care(D, k) for k in range(4)]
     elif s.get("branch"):
         cand = [macro(CITY.get(s["branch"], "SPX")), macro("SPX"), macro("DXY"), macro("US10Y"), macro("VIX"), macro("GOLD")]
     elif s.get("cover"):
         role = "fin" if "_fin" in i else "biz" if "_biz" in i else "sr"
-        cand = [stock(D, s["cover"][0], role), stock(D, s["cover"][0]), stock(D, s["cover"][0], "fin"), stock(D, s["cover"][0], "biz")]
+        cand = [insight(D, i, s["cover"][0]), stock(D, s["cover"][0], role), *(insight(D, i, s["cover"][0], x["key"]) for x in _once(("i", s["cover"][0]), lambda: evidence.insights(next(z for z in D.soc.stocks if z["ticker"] == s["cover"][0])))), stock(D, s["cover"][0]), stock(D, s["cover"][0], "fin"), stock(D, s["cover"][0], "biz")]
     elif i.startswith("head_") and i != "head_macro":
         ts = sorted((x["ticker"] for x in D.soc.stocks if x["desk"] == i[5:]), key=lambda t: -_day(t))
         k = ("sr", "biz", "fin")[sum(map(ord, i)) % 3]  # 과장마다 보는 각도가 다르다
-        cand = [stock(D, t, k) for t in ts] + [stock(D, t) for t in ts]
+        cand = [insight(D, i, t) for t in ts[:3]] + [stock(D, t, k) for t in ts] + [stock(D, t) for t in ts]
     elif i.startswith("macro_"):
         cand = [macro(MACRO.get(s["title"].split(" 담당")[0].split(" 리서치")[0], "SPX")), *(macro(k) for k in ("GOLD", "KRW", "SOX", "VIX"))]
     elif i.startswith("oil_"):
@@ -170,7 +189,7 @@ def judge(D, i, used, focus=None):
         ts = sorted((x["ticker"] for x in D.soc.stocks), key=lambda t: -_day(t))[:4]
         cand = [stock(D, t) for t in ts]
     cand += [macro(k) for k in ("US10Y", "VIX", "SPX", "DXY", "GOLD")]
-    return next((c for c in cand if c and c["key"] not in used), None)
+    return (want and next((c for c in cand if c and c["key"] == want), None)) or next((c for c in cand if c and c["key"] not in used), None)
 
 
 def script(D, e):
@@ -228,7 +247,7 @@ def script(D, e):
     if c != a:
         M.append(f"이견: {T(c)}: {L[-5][1] if L[-5][0] == code[c] else L[-4][1]} → {T(a)}: {L[-4][1] if L[-5][0] == code[c] else L[-3][1]}")
     M += [f"결정: {ja['dec']}. {(jc if c != a else jb)['dec']}.", f"할 일: {T(a)} {ja['do']}, {T(c if c != a else b)} {(jc if c != a else jb)['do']} (기한 {due}).", "회의 결론은 토론의 기록이다. 예측 수치는 종목팀 의견을 모은 회사 판단으로만 바뀐다."]
-    return L, M
+    return L, M, [{"who": x, "do": y["do"], "key": y["key"], "due": due} for x, y in ((a, ja), (c if c != a else b, jc if c != a else jb))]
 
 
 def apply(D, events, meetings):
@@ -243,6 +262,6 @@ def apply(D, events, meetings):
         e["dlg"], e["v"], e["text"] = x[0], 2, x[0][0][1]
         rec = next((m for m in meetings if m["title"] == e.get("title") and m["chair"] == e["actor"]), None)
         if rec:
-            rec["minutes"] = x[1]
+            rec["minutes"], rec["orders"] = x[1], x[2]  # 맡은 일은 업무 지시가 되어 그 사람의 다음 산출물로 끝난다
         else:
             e["minutes"] = x[1]

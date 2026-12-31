@@ -416,38 +416,88 @@
  "dossier": [
   {
    "item": "회계",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "영업현금흐름 117억 달러, 순이익 78억 달러. 매출채권은 4% 늘었다(매출은 2% 줄었다).",
+   "links": []
   },
   {
    "item": "재무",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 626억 달러, 전년보다 2% 줄었다. 영업이익률 27.8%(전년 23.5%). 순차입금 628억 달러.",
+   "links": []
   },
   {
    "item": "미시 Risk·시나리오",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -21.2%, 하위 1% 충격은 -15.8%다. 규제·소송 보도 2건.",
+   "links": [
+    {
+     "at": "2026-12-30T15:38+00:00",
+     "source": "AD HOC NEWS",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTUtaSHdRQzJzU0kwc2lOM2N4aldjOWlycUNRVENnejJSODhRSjNkRUtqdUhZWF9oSkJ4LUxmRXNrWkFBZlNTQTc0SmdyN2kydURjRG9YaHc2MFhtOUFQUjk0by1MdTBwVENPX00zc3lvNXhiLVVUNzFVYzNGdWhzRUFPTEtUZ3lBQlpRNHUyMHFRd19zdlJWOGItdnE2czhZWjltcmdpS1lOcFRqd2NKWkl5Qmd1dkMt?oc=5"
+    },
+    {
+     "at": "2026-12-29T16:30+00:00",
+     "source": "AD HOC NEWS",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPREZMWGNNNHUwOThlQnVfSGxjVlVyVWVPZWtjbzdieHpkbE1zaHhYcmE2R1R2WkRDZkVZZEh5Mm10dE9DTnJCWWpYeGJITGNtOXJjS1ZFWmM3ZjJ2Rkd5UFZmbjgwZ21CSUphczV5NGRTb1J1eHg2b3I4QUJpRzNudTNNY0xwbjg3Ym5hQXdpYl9EaFE1WVFxNGpsZ0ZOOVJMeVpLWVc3TXliU0RUN1FDRVRROE1NZHBGdVE?oc=5"
+    }
+   ]
   },
   {
    "item": "오너 활동",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "최근 14일 관련 보도는 찾지 못했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": []
   },
   {
    "item": "신기술·산업",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "연구개발비 104억 달러, 매출의 16.7%. 최근 14일 관련 보도 16건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-30T18:15+00:00",
+     "source": "JournalArta",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLWZoemQ2aDA3d3BIZlRrTDVCRHp6bDJieTFvOVVrYzFkNjVFWlJOeDEtSjZfYmNtVF9xZ1JVQUNrZ2RRcXZGdmpzMV9TeGk2RElxOXVjd181WXRTQlNDNFBZb3lnT0o1Znl0VnpyclVETndhRXh0LV9yR09DcG9ZY1ExbnR6Y05YUHg0VHVqRjhzeXRpUk1tUmNERnVWbEVTc01FY1Z5N01HRXBUOFE?oc=5"
+    },
+    {
+     "at": "2026-12-30T15:38+00:00",
+     "source": "AD HOC NEWS",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTUtaSHdRQzJzU0kwc2lOM2N4aldjOWlycUNRVENnejJSODhRSjNkRUtqdUhZWF9oSkJ4LUxmRXNrWkFBZlNTQTc0SmdyN2kydURjRG9YaHc2MFhtOUFQUjk0by1MdTBwVENPX00zc3lvNXhiLVVUNzFVYzNGdWhzRUFPTEtUZ3lBQlpRNHUyMHFRd19zdlJWOGItdnE2czhZWjltcmdpS1lOcFRqd2NKWkl5Qmd1dkMt?oc=5"
+    },
+    {
+     "at": "2026-12-29T19:19+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOOVQ0UzBJbW9MZzEyWG11aFJ4eFJfOWtmaUU1aFNQV2R2SmEyb2NHVlJYM21Namc4SGJGazZwaG9RNlZPTWNERXU0cWtxYWo3eWRHa0ExdEYtbWNqd0VYVlJhbWdyMEFudk1LaENFV3hpSXdEaUNhNlQ2aWEyekYtN0JENFJwSDVWRWljTDZfYzA2QTc2cXEzdXd1TzJFNjg?oc=5"
+    }
+   ]
   },
   {
    "item": "가이던스와 실적",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 166억 달러, 1년 전보다 0% 줄었다. 최근 14일 관련 보도 16건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-29T11:48+00:00",
+     "source": "Trefis",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVjBqbFVSdnFYSUZjZUlxZ1labVBmcXJ1RUNFY200Z3pKaFA4TnpDTjc2cHFzU1pEaTQ2enREYVFPVHdWUzJfWFNteU42OUU1LW5oOU1PMm1qVnhBNFRzd0l4dzY5el9scFZ6ZnJuRXk3M0RYVEZYV3BGVzhUNXhfVDVOcjBwVzFxbFRsT2FfczV2ckVheWZPRTMtNmV6Mk1Hd0N0R0dWVGk3YkE?oc=5"
+    },
+    {
+     "at": "2026-12-27T08:00+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTUJPYTlsQlljbXN0V2YxbzN0eUhJVk5ZaHZLeDR5cVBSb1VtbXA2bng2eDgxSkRiUklNWDRmazI0U3R1TGh2aTFOVi1PZUhIb0xjcGlPNG1yZEhzT1FiaDBzNllqbzZQVzFyOGhTUFEzRV9nbHNhMVlOb005M2p3cUhRdDI4MUpNeUtSN29tcVg?oc=5"
+    },
+    {
+     "at": "2026-12-25T08:00+00:00",
+     "source": "LiteFinance",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQ1ZyLVdYVDVNaE1MUThWNENrNXFhaW5mS01QSTg2NkYzd3JPaEt1U0VsMF9aakJEOG95MVBINGxPZnBqdm93eUVhNjlYRFJHMUxwR1U2ZElWeDZZUHp0dHhoUXp4bmFGZ0Q0Zmd6Mk1TNmhJU1Ewdmk4cC1vS2ZCYk5NSGxqOEtTSFUxN0U0NlBJSFpjd0FpNTR3?oc=5"
+    }
+   ]
   },
   {
    "item": "공시·트렌드",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 65건으로 흐름만 봤다.",
+   "links": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

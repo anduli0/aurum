@@ -15,12 +15,14 @@ class FlowTest(unittest.TestCase):
         self.t = tempfile.TemporaryDirectory()
         flow.ROOT = pathlib.Path(self.t.name)
         flow.FLOW = flow.ROOT / "_flow"
+        flow._enrich = lambda f: None  # 실제 명부와 자료철 없이 절차만 본다
+        flow._question = lambda f, boss: None
 
     def tearDown(self):
         self.t.cleanup()
 
     def draft(self, body, facts=()):
-        flow.start("r1", "notes", "노트", "제목", "a", body, [{"n": 1}], [], [], "rv", "ap", facts)
+        flow.start("r1", "notes", "노트", "제목", "aapl_sr", body, [{"n": 1, "url": "u"}], [], [], "head_bigtech", "cio", facts)
         return flow.open_flows()[0]
 
     def test_steps_run_in_order_and_build_on_each_other(self):
@@ -65,6 +67,16 @@ class FlowTest(unittest.TestCase):
             f = self.draft(src)
             flow.act(f, {"body": bad})
             self.assertEqual(f["body"], src)  # 자료에 없는 숫자·출처, 너무 짧은 글은 받지 않는다
+
+    def test_note_without_financials_goes_back_once(self):
+        f = self.draft("근거는 여기다 [1].")
+        f["evidence"] = ["매출은 7억 달러다 [2].", {"n": 2, "url": "fin"}]
+        seen = []
+        while f["stage"] in flow.STEP:
+            seen.append(flow.act(f))
+        self.assertEqual(seen, ["기안", "검토", "협조", "수정", "협조", "결재"])
+        self.assertIn("매출은 7억 달러다", f["body"])
+        self.assertIn("fin", [s["url"] for s in f["sources"]])
 
     def test_one_step_per_morning_run(self):
         self.draft("가격은 100이다 [1].")

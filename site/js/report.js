@@ -15,7 +15,7 @@ function script(d) {
     const say = (id, text, mark) => { const l = { id, text, s: t, e: t + read(text), sc }; if (mark) { l.mark = mark; sc.marks.push(l); l.e += 1.4; } lines.push(l); t = l.e + .4; };
     for (const c of s.changes || []) say(au, c.before && c.after ? `이 문장을 고칩니다. ${c.why}` : c.before ? `이 문장은 뺍니다. ${c.why}` : `설명을 보탭니다. ${c.why}`, c);
     for (const [w, x] of s.talk || []) say(who(w), x);
-    if (/결재|협조/.test(role)) { sc.stamp = t; t += 1.8; }
+    if (/결재|협조/.test(role) && s.result !== '보완 요청') { sc.stamp = t; t += 1.8; }
     sc.out = t; t += OUT; sc.e = t; t += .3; scenes.push(sc);
   }
   return { scenes, P: { lines, end: t } };

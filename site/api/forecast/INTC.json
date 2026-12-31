@@ -386,38 +386,104 @@
  "dossier": [
   {
    "item": "회계",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "영업현금흐름 97억 달러, 순이익 -3억 달러. 매출채권은 10% 늘었다(매출은 0% 줄었다).",
+   "links": []
   },
   {
    "item": "재무",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 529억 달러, 전년보다 0% 줄었다. 영업이익률 -0.0%(전년 -8.9%). 순차입금 323억 달러.",
+   "links": []
   },
   {
    "item": "미시 Risk·시나리오",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -53.8%, 하위 1% 충격은 -39.4%다. 규제·소송 보도 2건.",
+   "links": [
+    {
+     "at": "2026-12-22T08:00+00:00",
+     "source": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdlRpaWtfWmhSRFRnV04ybWdfaVNMQjdPcmR0eVpUSE5UdmwtVXFscmViZ1dmRXB1NWJLNjBuNzhSSG9VTHNrVFo5ckMyZHBqTjk5ckpkWS1lM0V6TnpCckN0UlhxVUhhS1dMX05QU0FMSzd1ZGlLd1I3S25sVFNEaU9aWGJsM2JHUWpLMnJyRF9rWElqdUQ3NDFlM3N0clJiUVltTGZyYmFva24zSVRv?oc=5"
+    },
+    {
+     "at": "2026-12-21T08:00+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcEJaMC1ZOElDMVBPU3lkd2xaNDFFVjc5SUJTVlc3NXQwWTI4a3EydTMyZVYzQVE0bnBHT2tIanBHd2d5Vy1uTkNqQ3lCLWZkMFlqeHBoNWI1bEdVOEFob21wYVdmVk51N2NWa3U0OWk5YlhlTUw1VUx0RnVKaTQxQ0ZjYjZmTTNtUVhMb19tWTZSNmNDRXMzMTV3?oc=5"
+    }
+   ]
   },
   {
    "item": "오너 활동",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "최근 14일 관련 보도 6건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-28T17:53+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNaFBrZGZFNGtEd1QwVWVEOVc0dkFtVG1LWDZfNEh1Y19VQXFZeXdDTHBlcVNNdkhKbkNqU2E4YVM0ODlUZkExMC1CZ2FlZm5OZ0F4dHFxOTZyLVR4VndqaEgyVUZPdUhNTmVEV25WV1k2VXk0SUhZZjJKZXBEMWhGU045ZlFCSW5tY1FRaV94R01GNTE2U1F4WkhJckJXQzdVemhWbWJrdDJlWDRxaTBKTWwxbDB5N21CQ3FfTGFGaWEtdl9JV1BubDJZY3ljUE40TkE2NUZOQmN2RU5FeENHSzkxTEc4MVJBQ19HVUNkVXZpMU44?oc=5"
+    },
+    {
+     "at": "2026-12-28T11:00+00:00",
+     "source": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQemh2N1VvbW5xUmtydEZwaUtDTTdvSUtrMUw2OWhMTFJ6RFJ2V0RpWi1VbmI5UnRWckhXN2libmxoejRybFN2RDRKX3U3VG8yb1BWekFqbnZQa2ZyYkI1d1oxOWpNMTVMOWZaNXdEdjVmeGlNVEYzN2hMMzdTQWZWb2tUVDhQal9oTzduamUwTFhvdGxPVnFmRjJ1V3FxOFZodVVsYVBsc0JhWkxQdW9qR0t6aFVrWXZXZVBqRGxqU0sxYm9GeWR2NzhEUnlxOGFRV19JRQ?oc=5"
+    },
+    {
+     "at": "2026-12-24T15:51+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQTFZ2TFJuckxCUlg3eUtDM29DSmk4R1FadkNDaXRvMjVna3VjSDN1Z1JvSWg2T2NWSW1qbmNHaExRWGU0Y2dqSGFGeHdEcUk2eEpYcmlkS25zTmhzSGdScFV5UnpSSWxrTlpna2dMVFBMT0taUWdDVDl6al9oa0ZGc18xZnBlSnpodWFqSkM5OG82anpPbHQ1aEFxTC1sN20wZUltNklUSXpZSG5vRUFHM2FiZ0NaajZKcWJYZjdfSzBfaVlwaFdETENyYUl3azFDcGlKWlJhbDhubEEwYU0zNWhZc0hwWmZDRUZn?oc=5"
+    }
+   ]
   },
   {
    "item": "신기술·산업",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "확인",
+   "note": "연구개발비 138억 달러, 매출의 26.1%. 최근 14일 관련 보도 30건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-30T09:11+00:00",
+     "source": "MSN",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZTVYQThCN25HR3pfS2pZZVVsbVRSb0loeDBBVDBkWGpnektmZEVWOGY1ZFBiNTdUaUR2bHFvTEhXZ3M1bHRLWm5KelU2T3J5aFpFSnV2Ym1SWEZudnVaOEx2Ry1GUVRVNkMyR2xvWC1oVWRVQmVmRTB1WldmRHAyY3Z2ZjRnWGdlNGtOS05xdnhwTjhkLXFHZlNsSUdXWHpfMWFHVkdHSkJZYWxlLUMxSzh4el96dDBteVpDY3NyMGJyZ1hKX3BkeXlxam8yZTRSSEZ3VVg5b0dHRWFueVJTS0FSZWY?oc=5"
+    },
+    {
+     "at": "2026-12-30T06:11+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRmxNemI4ZVhiQ1pwai1vUHNCek5aMW5xdzBDRW5wWFh1SC1LMTlhSDlvMU1TcmNKbGtGam56OEpJUDNpTmFzb2hEVkZmc0pWTmtHU256ZFRCeVNhYXF2WXh6UEVUWTlNM28yVFhxc3BZVldyRzczZTdjYm1oYndtX1lPczJuaDBaUXpkX2tDZkg?oc=5"
+    },
+    {
+     "at": "2026-12-29T16:03+00:00",
+     "source": "Barron's",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAzajYzS0Q2Q3A1MnlWVGtpY1JLVThXcmVmZ29wdkZhYVpBSWNXYTgwY1FIN25XLTR0SFBFeHlWNHBTMEYzMV9yX2V1ZldDTXF2d2M0WGI2V0tUMUFKRnRkSnBBNG5KRlVCT194bk9NTGd4cTl1bG5SSVNpRQ?oc=5"
+    }
+   ]
   },
   {
    "item": "가이던스와 실적",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 165억 달러, 1년 전보다 21% 늘었다. 최근 14일 관련 보도 8건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-30T21:45+00:00",
+     "source": "Longbridge",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAyUjRpeERDa01ReENlY0F3cWZ1UmJLX2NmZFhFTHdsLURpbzJNbXpXUlRLc0RLanEyOXdEX09qYlM2N0RQY3UtN3dfTTE5Mi00Smc?oc=5"
+    },
+    {
+     "at": "2026-12-30T16:18+00:00",
+     "source": "Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSU8yVm5vXzNfVklXTHIwNlp2SXFDQWh3dTd3TS1ZRS1KNmQzX1V4cXVIdVpaX2ZXTFFERXVLX0lmY1R3cndZOVQ1a3lCOTFQTHduWldHc2NIVEcwVHYwcmNONjJGWmJ3aGRKSEFoYlE2ZFY2Zk43Mk5FTzFwYm56b0c4cl9lbFNUNkxMMUwzNFotclg4Q1FORw?oc=5"
+    },
+    {
+     "at": "2026-12-30T16:18+00:00",
+     "source": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZWxTMnY4c3k3S0I5b1ctLWw1VFVDOEJ6eGF4d29mV2JtOHExTjJKN0pySGpIejFXajJ4VWF2OElLMllkR181RXh0RC1fV1pvVkhsakd2SXJySE90bDZxZjlYd2RMczJpTnlRVUFCcWd5NGVDcEo0ckd5RkhETmlOT0pJaGNxOVNrVmNNOEthQVp1SFZBV092UVhWcXYwYTB1d3ZuVHI5UV9aVmYwLV9MbS1rcjZUQW16?oc=5"
+    }
+   ]
   },
   {
    "item": "공시·트렌드",
-   "state": "미확인",
-   "note": "종목팀 가동 전 (2단계)"
+   "state": "일부 확인",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 100건으로 흐름만 봤다.",
+   "links": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",
