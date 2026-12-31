@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T18:15+09:00",
+ "generated_at": "2026-12-31T18:25+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 18:15 기준 예측 게시",
+  "label": "12.31 18:26 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,6 +85,42 @@
  ],
  "notes": [
   {
+   "id": "note-ker-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "케링 예측 노트",
+   "title": "케링, 1년 저점 부근이지만 12개월 상승 확률은 55%로 유지된다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T18:26+09:00",
+   "author": "ker_sr",
+   "tickers": [
+    "KER"
+   ]
+  },
+  {
+   "id": "note-mc-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "LVMH 예측 노트",
+   "title": "LVMH, 1년 저점 부근이지만 12개월 상승 확률은 61%로 유지된다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T18:26+09:00",
+   "author": "mc_sr",
+   "tickers": [
+    "MC"
+   ]
+  },
+  {
+   "id": "note-or-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "로레알 예측 노트",
+   "title": "로레알, 1년 고점까지 2.4% 남겨 둔 채 12개월 상승 확률은 67%",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T18:26+09:00",
+   "author": "or_sr",
+   "tickers": [
+    "OR"
+   ]
+  },
+  {
    "id": "note-nvda-2026-12-30-b50-s4",
    "kind": "notes",
    "kind_name": "엔비디아 예측 노트",
@@ -118,42 +154,6 @@
    "author": "aapl_sr",
    "tickers": [
     "AAPL"
-   ]
-  },
-  {
-   "id": "note-spcx-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "스페이스X 예측 노트",
-   "title": "스페이스X, 평소보다 조용한 흐름 속에 한 달 구간이 40% 폭으로 좁아졌다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "spcx_sr",
-   "tickers": [
-    "SPCX"
-   ]
-  },
-  {
-   "id": "note-cost-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "코스트코 예측 노트",
-   "title": "코스트코, 석 달 동안 지수보다 20%p 앞섰지만 한 달 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "cost_sr",
-   "tickers": [
-    "COST"
-   ]
-  },
-  {
-   "id": "note-pfe-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "화이자 예측 노트",
-   "title": "화이자, 12개월 상승 확률은 55%이나 한 달 안의 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "pfe_sr",
-   "tickers": [
-    "PFE"
    ]
   }
  ],
@@ -1427,8 +1427,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 365.9,
-   "chg": -1.31,
+   "price": 366.0,
+   "chg": -1.28,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1489,7 +1489,7 @@
     "prev_median": 374.17,
     "band": 50,
     "conf_hit": 44.5,
-    "chg": 2.3,
+    "chg": 2.2,
     "status": "진행 중",
     "actual": null
    }
@@ -1501,8 +1501,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 145.22,
-   "chg": -1.25,
+   "price": 145.02,
+   "chg": -1.39,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1521,7 +1521,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 3.4,
+    "chg": 3.5,
     "status": "채점 완료",
     "actual": 147.06
    },
@@ -1542,7 +1542,7 @@
     "prev_median": 159.47,
     "band": 50,
     "conf_hit": 75.9,
-    "chg": 7.5,
+    "chg": 7.7,
     "status": "진행 중",
     "actual": null
    },
@@ -1563,7 +1563,7 @@
     "prev_median": 150.93,
     "band": 50,
     "conf_hit": 50.6,
-    "chg": 1.8,
+    "chg": 1.9,
     "status": "진행 중",
     "actual": null
    }
@@ -1575,8 +1575,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 450.0,
-   "chg": -0.77,
+   "price": 450.25,
+   "chg": -0.72,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1595,7 +1595,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 0.2,
+    "chg": 0.1,
     "status": "채점 완료",
     "actual": 453.5
    },
