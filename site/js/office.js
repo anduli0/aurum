@@ -468,7 +468,7 @@ export async function viewFloor(main, fid, q) {
     </div>
     <div class="office-wrap">
       <div>
-        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
+        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allf" id="allf" hidden>한눈에 보기</button><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
@@ -494,8 +494,10 @@ export async function viewFloor(main, fid, q) {
   // 미니맵: 층 전체에서 지금 보는 곳 (휴대폰). 누르면 그곳으로 간다
   const mini = main.querySelector('#mini'), mc = mini.getContext('2d');
   const mbox = main.querySelector('#mbox'); let miniBox = null;
+  const allf = main.querySelector('#allf'), allv = main.querySelector('#allv');
   const drawMini = () => {
     if (innerWidth > 760 || !bg) return;
+    { const hb = document.querySelector('.top').getBoundingClientRect().bottom, s1 = stage.getBoundingClientRect(), hide = st.all || allv.getBoundingClientRect().bottom > hb + 4 || s1.bottom < hb + 80 || s1.top > innerHeight - 120; if (allf.hidden !== hide) allf.hidden = hide; if (!hide) allf.style.top = hb + 8 + 'px'; } // 위 단추가 화면 밖으로 밀리면 그림 위에 비치는 단추로 따라온다
     { const s0 = stage.getBoundingClientRect(), b0 = mbox.getBoundingClientRect(), on = s0.bottom > b0.top + 40 && s0.top < b0.bottom - 40; mbox.style.opacity = on ? '' : 0; mbox.style.pointerEvents = on ? '' : 'none';
       const c0 = cv.getBoundingClientRect(); miniBox = on ? [ox + (b0.left - c0.left) / scale - 4, oy + (b0.top - c0.top) / scale - 4, b0.width / scale + 8, b0.height / scale + 8] : null; }
     const r = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
@@ -548,7 +550,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       st.z = z; fit(); stage.scrollLeft = sx; stage.scrollTop = sy; }, { passive: false });
     stage.addEventListener('touchend', () => { d0 = 0; }); }
   const showAll = on => { st.all = on; st.z = 1; if (on) focus = null; main.querySelector('#fwrap').classList.toggle('all', on); document.body.classList.toggle('noscroll', on); fit(); };
-  main.querySelector('#allv').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll');
+  main.querySelector('#allv').onclick = main.querySelector('#allf').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll');
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 
   async function loadDay() {
