@@ -3208,11 +3208,11 @@
   9491.349609
  ],
  "quote": {
-  "price": 9491.351,
-  "time": "2026-12-31T07:15+09:00",
+  "price": 9418.026,
+  "time": "2027-01-01T00:00+09:00",
   "currency": "USD",
   "name": "PHLX Semiconductor"
  },
- "partial": false,
+ "partial": true,
  "source": "https://finance.yahoo.com/quote/%5ESOX/history"
 }

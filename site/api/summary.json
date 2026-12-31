@@ -1,10 +1,10 @@
 {
- "date": "2026-12-31",
- "weekday": "목",
- "generated_at": "2026-12-31T23:15+09:00",
+ "date": "2027-01-01",
+ "weekday": "금",
+ "generated_at": "2027-01-01T00:00+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 23:16 기준 예측 게시",
+  "label": "1.1 00:00 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -48,19 +48,19 @@
    "ticker": "COST",
    "name": "코스트코",
    "p_up": 73,
-   "chg": 6.5
+   "chg": 6.6
   },
   {
    "ticker": "LLY",
    "name": "일라이릴리",
    "p_up": 73,
-   "chg": 7.1
+   "chg": 7.4
   },
   {
    "ticker": "AAPL",
    "name": "애플",
    "p_up": 72,
-   "chg": 7.3
+   "chg": 7.7
   }
  ],
  "bottom": [
@@ -68,19 +68,19 @@
    "ticker": "SPCX",
    "name": "스페이스X",
    "p_up": 52,
-   "chg": 6.2
+   "chg": 5.5
   },
   {
    "ticker": "ANT",
    "name": "앤트로픽",
    "p_up": 52,
-   "chg": 6.2
+   "chg": 10.5
   },
   {
    "ticker": "PFE",
    "name": "화이자",
    "p_up": 55,
-   "chg": 6.7
+   "chg": 7.1
   }
  ],
  "notes": [
@@ -165,29 +165,15 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "aapl_sr",
-   "price": 339.98,
-   "chg": -1.0,
-   "tags": [],
+   "price": 338.555,
+   "chg": -0.42,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 339.98,
-    "median": 340.06,
-    "lo": 337.13,
-    "hi": 343.01,
-    "p_up": 51,
-    "conf": "낮음",
-    "reason": "기준 종가 339.98 → 339.98 반영, 중앙값 +0.0%",
-    "prev_median": 340.06,
-    "band": 50,
-    "conf_hit": 51.6,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -206,7 +192,7 @@
     "prev_median": 364.63,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 7.3,
+    "chg": 7.7,
     "status": "진행 중",
     "actual": null
    },
@@ -227,7 +213,7 @@
     "prev_median": 345.12,
     "band": 50,
     "conf_hit": 60.2,
-    "chg": 1.5,
+    "chg": 1.9,
     "status": "진행 중",
     "actual": null
    }
@@ -239,29 +225,15 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "amzn_sr",
-   "price": 271.84,
-   "chg": -0.78,
-   "tags": [],
+   "price": 269.84,
+   "chg": -0.74,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 271.84,
-    "median": 271.9,
-    "lo": 268.53,
-    "hi": 275.32,
-    "p_up": 51,
-    "conf": "낮음",
-    "reason": "기준 종가 271.84 → 271.84 반영, 중앙값 +0.0%",
-    "prev_median": 271.9,
-    "band": 50,
-    "conf_hit": 51.0,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -280,7 +252,7 @@
     "prev_median": 290.93,
     "band": 50,
     "conf_hit": 78.2,
-    "chg": 7.0,
+    "chg": 7.8,
     "status": "진행 중",
     "actual": null
    },
@@ -301,7 +273,7 @@
     "prev_median": 275.36,
     "band": 50,
     "conf_hit": 55.5,
-    "chg": 1.3,
+    "chg": 2.0,
     "status": "진행 중",
     "actual": null
    }
@@ -313,29 +285,15 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "meta_sr",
-   "price": 705.19,
-   "chg": -2.34,
-   "tags": [],
+   "price": 700.23,
+   "chg": -0.7,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 705.19,
-    "median": 705.36,
-    "lo": 693.55,
-    "hi": 717.36,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 705.19 → 705.19 반영, 중앙값 +0.0%",
-    "prev_median": 705.36,
-    "band": 50,
-    "conf_hit": 51.0,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -354,7 +312,7 @@
     "prev_median": 766.72,
     "band": 50,
     "conf_hit": 73.4,
-    "chg": 6.2,
+    "chg": 6.9,
     "status": "진행 중",
     "actual": null
    },
@@ -375,7 +333,7 @@
     "prev_median": 725.69,
     "band": 50,
     "conf_hit": 51.5,
-    "chg": 0.5,
+    "chg": 1.2,
     "status": "진행 중",
     "actual": null
    }
@@ -387,29 +345,15 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "goog_sr",
-   "price": 278.39,
-   "chg": -1.19,
-   "tags": [],
+   "price": 277.16,
+   "chg": -0.44,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 278.39,
-    "median": 278.46,
-    "lo": 274.21,
-    "hi": 282.77,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 278.39 → 278.39 반영, 중앙값 +0.0%",
-    "prev_median": 278.46,
-    "band": 50,
-    "conf_hit": 50.2,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -428,7 +372,7 @@
     "prev_median": 299.17,
     "band": 50,
     "conf_hit": 77.9,
-    "chg": 6.2,
+    "chg": 6.7,
     "status": "진행 중",
     "actual": null
    },
@@ -449,7 +393,7 @@
     "prev_median": 283.16,
     "band": 50,
     "conf_hit": 55.5,
-    "chg": 0.5,
+    "chg": 0.9,
     "status": "진행 중",
     "actual": null
    }
@@ -461,29 +405,15 @@
    "currency": "USD",
    "desk": "bigtech",
    "senior": "msft_sr",
-   "price": 462.17,
-   "chg": 0.07,
-   "tags": [],
+   "price": 459.836,
+   "chg": -0.51,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 462.17,
-    "median": 462.28,
-    "lo": 456.06,
-    "hi": 468.59,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 462.17 → 462.17 반영, 중앙값 +0.0%",
-    "prev_median": 462.28,
-    "band": 50,
-    "conf_hit": 51.6,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -502,7 +432,7 @@
     "prev_median": 490.4,
     "band": 50,
     "conf_hit": 73.4,
-    "chg": 6.1,
+    "chg": 6.6,
     "status": "진행 중",
     "actual": null
    },
@@ -523,7 +453,7 @@
     "prev_median": 464.15,
     "band": 50,
     "conf_hit": 49.1,
-    "chg": 0.4,
+    "chg": 0.9,
     "status": "진행 중",
     "actual": null
    }
@@ -535,29 +465,15 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "nvda_sr",
-   "price": 136.67,
-   "chg": -2.46,
-   "tags": [],
+   "price": 136.245,
+   "chg": -0.31,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 136.67,
-    "median": 136.7,
-    "lo": 132.04,
-    "hi": 141.52,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 136.67 → 136.67 반영, 중앙값 +0.0%",
-    "prev_median": 136.7,
-    "band": 50,
-    "conf_hit": 51.2,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -576,7 +492,7 @@
     "prev_median": 148.77,
     "band": 50,
     "conf_hit": 77.6,
-    "chg": 6.2,
+    "chg": 6.5,
     "status": "진행 중",
     "actual": null
    },
@@ -597,7 +513,7 @@
     "prev_median": 140.81,
     "band": 50,
     "conf_hit": 55.1,
-    "chg": 0.5,
+    "chg": 0.8,
     "status": "진행 중",
     "actual": null
    }
@@ -609,29 +525,15 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "amd_sr",
-   "price": 473.05,
-   "chg": -0.82,
-   "tags": [],
+   "price": 467.73,
+   "chg": -1.12,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 473.05,
-    "median": 473.16,
-    "lo": 456.29,
-    "hi": 490.66,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 473.05 → 473.05 반영, 중앙값 +0.0%",
-    "prev_median": 473.16,
-    "band": 50,
-    "conf_hit": 53.7,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -650,7 +552,7 @@
     "prev_median": 506.44,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 7.1,
+    "chg": 8.3,
     "status": "진행 중",
     "actual": null
    },
@@ -671,7 +573,7 @@
     "prev_median": 479.34,
     "band": 50,
     "conf_hit": 54.8,
-    "chg": 1.3,
+    "chg": 2.5,
     "status": "진행 중",
     "actual": null
    }
@@ -683,29 +585,15 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "intc_sr",
-   "price": 56.57,
-   "chg": -1.62,
-   "tags": [],
+   "price": 56.11,
+   "chg": -0.81,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 56.57,
-    "median": 56.58,
-    "lo": 54.69,
-    "hi": 58.54,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 56.57 → 56.57 반영, 중앙값 +0.0%",
-    "prev_median": 56.58,
-    "band": 50,
-    "conf_hit": 48.1,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -724,7 +612,7 @@
     "prev_median": 61.06,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.2,
+    "chg": 7.1,
     "status": "진행 중",
     "actual": null
    },
@@ -745,7 +633,7 @@
     "prev_median": 57.79,
     "band": 50,
     "conf_hit": 57.5,
-    "chg": 0.5,
+    "chg": 1.3,
     "status": "진행 중",
     "actual": null
    }
@@ -757,29 +645,15 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "mu_sr",
-   "price": 698.22,
-   "chg": -1.98,
-   "tags": [],
+   "price": 692.86,
+   "chg": -0.77,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 698.22,
-    "median": 698.39,
-    "lo": 672.68,
-    "hi": 725.08,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 698.22 → 698.22 반영, 중앙값 +0.0%",
-    "prev_median": 698.39,
-    "band": 50,
-    "conf_hit": 53.2,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -798,7 +672,7 @@
     "prev_median": 756.4,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.2,
+    "chg": 7.0,
     "status": "진행 중",
     "actual": null
    },
@@ -819,7 +693,7 @@
     "prev_median": 715.92,
     "band": 50,
     "conf_hit": 62.3,
-    "chg": 0.5,
+    "chg": 1.3,
     "status": "진행 중",
     "actual": null
    }
@@ -831,29 +705,15 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "tsm_sr",
-   "price": 341.38,
-   "chg": -0.35,
-   "tags": [],
+   "price": 340.535,
+   "chg": -0.25,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 341.38,
-    "median": 341.46,
-    "lo": 333.55,
-    "hi": 349.56,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 341.38 → 341.38 반영, 중앙값 +0.0%",
-    "prev_median": 341.46,
-    "band": 50,
-    "conf_hit": 52.8,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -872,7 +732,7 @@
     "prev_median": 363.77,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 6.6,
+    "chg": 6.8,
     "status": "진행 중",
     "actual": null
    },
@@ -893,7 +753,7 @@
     "prev_median": 344.31,
     "band": 50,
     "conf_hit": 59.6,
-    "chg": 0.9,
+    "chg": 1.1,
     "status": "진행 중",
     "actual": null
    }
@@ -905,29 +765,15 @@
    "currency": "USD",
    "desk": "semi",
    "senior": "alab_sr",
-   "price": 195.03,
-   "chg": -1.38,
-   "tags": [],
+   "price": 193.647,
+   "chg": -0.71,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 195.03,
-    "median": 195.08,
-    "lo": 186.27,
-    "hi": 204.3,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 195.03 → 195.03 반영, 중앙값 +0.0%",
-    "prev_median": 195.08,
-    "band": 50,
-    "conf_hit": 52.6,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -946,7 +792,7 @@
     "prev_median": 209.98,
     "band": 50,
     "conf_hit": 78.3,
-    "chg": 6.2,
+    "chg": 6.9,
     "status": "진행 중",
     "actual": null
    },
@@ -967,7 +813,7 @@
     "prev_median": 198.74,
     "band": 50,
     "conf_hit": 52.8,
-    "chg": 0.5,
+    "chg": 1.2,
     "status": "진행 중",
     "actual": null
    }
@@ -979,31 +825,16 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "ant_sr",
-   "price": 153.37,
-   "chg": 2.02,
+   "price": 147.4,
+   "chg": -3.89,
    "tags": [
-    "상장 초기"
+    "상장 초기",
+    "휴장"
    ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 153.37,
-    "median": 153.41,
-    "lo": 144.41,
-    "hi": 162.97,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 153.37 → 153.37 반영, 중앙값 +0.0%",
-    "prev_median": 153.41,
-    "band": 50,
-    "conf_hit": null,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1022,7 +853,7 @@
     "prev_median": 159.64,
     "band": 50,
     "conf_hit": null,
-    "chg": 6.2,
+    "chg": 10.5,
     "status": "진행 중",
     "actual": null
    },
@@ -1043,7 +874,7 @@
     "prev_median": 151.09,
     "band": 50,
     "conf_hit": null,
-    "chg": 0.5,
+    "chg": 4.6,
     "status": "진행 중",
     "actual": null
    }
@@ -1055,29 +886,15 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "pltr_sr",
-   "price": 212.92,
-   "chg": 2.11,
-   "tags": [],
+   "price": 213.62,
+   "chg": 0.33,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 212.92,
-    "median": 212.97,
-    "lo": 208.47,
-    "hi": 217.56,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 212.92 → 212.92 반영, 중앙값 +0.0%",
-    "prev_median": 212.97,
-    "band": 50,
-    "conf_hit": 53.2,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1096,7 +913,7 @@
     "prev_median": 221.42,
     "band": 50,
     "conf_hit": 76.6,
-    "chg": 6.2,
+    "chg": 5.8,
     "status": "진행 중",
     "actual": null
    },
@@ -1117,7 +934,7 @@
     "prev_median": 209.58,
     "band": 50,
     "conf_hit": 59.3,
-    "chg": 0.5,
+    "chg": 0.2,
     "status": "진행 중",
     "actual": null
    }
@@ -1129,31 +946,16 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "spcx_sr",
-   "price": 151.0,
-   "chg": -2.27,
+   "price": 152.015,
+   "chg": 0.67,
    "tags": [
-    "상장 초기"
+    "상장 초기",
+    "휴장"
    ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 151.0,
-    "median": 151.04,
-    "lo": 146.52,
-    "hi": 155.69,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 151.00 → 151.00 반영, 중앙값 +0.0%",
-    "prev_median": 151.04,
-    "band": 50,
-    "conf_hit": null,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1172,7 +974,7 @@
     "prev_median": 164.05,
     "band": 50,
     "conf_hit": null,
-    "chg": 6.2,
+    "chg": 5.5,
     "status": "진행 중",
     "actual": null
    },
@@ -1193,7 +995,7 @@
     "prev_median": 155.27,
     "band": 50,
     "conf_hit": null,
-    "chg": 0.5,
+    "chg": -0.2,
     "status": "진행 중",
     "actual": null
    }
@@ -1205,29 +1007,15 @@
    "currency": "USD",
    "desk": "growth",
    "senior": "tsla_sr",
-   "price": 387.54,
-   "chg": 0.86,
-   "tags": [],
+   "price": 387.455,
+   "chg": -0.02,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 387.54,
-    "median": 387.63,
-    "lo": 379.3,
-    "hi": 396.15,
-    "p_up": 50,
-    "conf": "낮음",
-    "reason": "기준 종가 387.54 → 387.54 반영, 중앙값 +0.0%",
-    "prev_median": 387.63,
-    "band": 50,
-    "conf_hit": 50.2,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1267,7 +1055,7 @@
     "prev_median": 386.17,
     "band": 50,
     "conf_hit": 51.8,
-    "chg": -0.4,
+    "chg": -0.3,
     "status": "진행 중",
     "actual": null
    }
@@ -1279,29 +1067,15 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "kr_sr",
-   "price": 68.09,
-   "chg": -0.54,
-   "tags": [],
+   "price": 67.97,
+   "chg": -0.18,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 68.09,
-    "median": 68.11,
-    "lo": 67.33,
-    "hi": 68.89,
-    "p_up": 51,
-    "conf": "낮음",
-    "reason": "기준 종가 68.09 → 68.09 반영, 중앙값 +0.0%",
-    "prev_median": 68.11,
-    "band": 50,
-    "conf_hit": 49.0,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1320,7 +1094,7 @@
     "prev_median": 72.69,
     "band": 50,
     "conf_hit": 74.0,
-    "chg": 6.8,
+    "chg": 6.9,
     "status": "진행 중",
     "actual": null
    },
@@ -1341,7 +1115,7 @@
     "prev_median": 68.8,
     "band": 50,
     "conf_hit": 51.0,
-    "chg": 1.0,
+    "chg": 1.2,
     "status": "진행 중",
     "actual": null
    }
@@ -1353,29 +1127,15 @@
    "currency": "USD",
    "desk": "consumer",
    "senior": "cost_sr",
-   "price": 1053.83,
-   "chg": -0.28,
-   "tags": [],
+   "price": 1053.1,
+   "chg": -0.07,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 1053.83,
-    "median": 1054.08,
-    "lo": 1046.02,
-    "hi": 1062.21,
-    "p_up": 51,
-    "conf": "낮음",
-    "reason": "기준 종가 1053.83 → 1053.83 반영, 중앙값 +0.0%",
-    "prev_median": 1054.08,
-    "band": 50,
-    "conf_hit": 49.6,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1394,7 +1154,7 @@
     "prev_median": 1122.18,
     "band": 50,
     "conf_hit": 75.0,
-    "chg": 6.5,
+    "chg": 6.6,
     "status": "진행 중",
     "actual": null
    },
@@ -1415,7 +1175,7 @@
     "prev_median": 1062.13,
     "band": 50,
     "conf_hit": 50.6,
-    "chg": 0.8,
+    "chg": 0.9,
     "status": "진행 중",
     "actual": null
    }
@@ -1429,7 +1189,9 @@
    "senior": "mc_sr",
    "price": 367.45,
    "chg": -0.89,
-   "tags": [],
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
@@ -1503,7 +1265,9 @@
    "senior": "ker_sr",
    "price": 145.42,
    "chg": -1.12,
-   "tags": [],
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
@@ -1577,7 +1341,9 @@
    "senior": "or_sr",
    "price": 452.5,
    "chg": -0.22,
-   "tags": [],
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
@@ -1649,29 +1415,15 @@
    "currency": "USD",
    "desk": "health",
    "senior": "pfe_sr",
-   "price": 26.55,
-   "chg": -0.45,
-   "tags": [],
+   "price": 26.44,
+   "chg": -0.41,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 26.55,
-    "median": 26.56,
-    "lo": 26.27,
-    "hi": 26.85,
-    "p_up": 51,
-    "conf": "낮음",
-    "reason": "기준 종가 26.55 → 26.55 반영, 중앙값 +0.0%",
-    "prev_median": 26.56,
-    "band": 50,
-    "conf_hit": 49.8,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1690,7 +1442,7 @@
     "prev_median": 28.32,
     "band": 50,
     "conf_hit": 77.8,
-    "chg": 6.7,
+    "chg": 7.1,
     "status": "진행 중",
     "actual": null
    },
@@ -1711,7 +1463,7 @@
     "prev_median": 26.8,
     "band": 50,
     "conf_hit": 54.5,
-    "chg": 0.9,
+    "chg": 1.4,
     "status": "진행 중",
     "actual": null
    }
@@ -1723,29 +1475,15 @@
    "currency": "USD",
    "desk": "health",
    "senior": "jnj_sr",
-   "price": 257.93,
-   "chg": -0.72,
-   "tags": [],
+   "price": 257.63,
+   "chg": -0.12,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 257.93,
-    "median": 257.99,
-    "lo": 255.92,
-    "hi": 260.08,
-    "p_up": 51,
-    "conf": "낮음",
-    "reason": "기준 종가 257.93 → 257.93 반영, 중앙값 +0.0%",
-    "prev_median": 257.99,
-    "band": 50,
-    "conf_hit": 54.3,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1764,7 +1502,7 @@
     "prev_median": 275.87,
     "band": 50,
     "conf_hit": 79.1,
-    "chg": 7.0,
+    "chg": 7.1,
     "status": "진행 중",
     "actual": null
    },
@@ -1785,7 +1523,7 @@
     "prev_median": 261.1,
     "band": 50,
     "conf_hit": 61.8,
-    "chg": 1.2,
+    "chg": 1.3,
     "status": "진행 중",
     "actual": null
    }
@@ -1797,29 +1535,15 @@
    "currency": "USD",
    "desk": "health",
    "senior": "lly_sr",
-   "price": 1339.25,
-   "chg": -0.82,
-   "tags": [],
+   "price": 1335.33,
+   "chg": -0.29,
+   "tags": [
+    "휴장"
+   ],
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "지각",
-    "issued_at": "2026-12-31T23:15:23+09:00",
-    "as_of": "2026-12-30",
-    "target": "2026-12-31",
-    "base": 1339.25,
-    "median": 1339.57,
-    "lo": 1327.06,
-    "hi": 1352.19,
-    "p_up": 51,
-    "conf": "낮음",
-    "reason": "기준 종가 1339.25 → 1339.25 반영, 중앙값 +0.0%",
-    "prev_median": 1339.57,
-    "band": 50,
-    "conf_hit": 53.2,
-    "chg": 0.0,
-    "status": "지각",
-    "actual": null
+    "status": "휴장"
    },
    "m12": {
     "hz": "12m",
@@ -1838,7 +1562,7 @@
     "prev_median": 1433.89,
     "band": 50,
     "conf_hit": 79.0,
-    "chg": 7.1,
+    "chg": 7.4,
     "status": "진행 중",
     "actual": null
    },
@@ -1859,7 +1583,7 @@
     "prev_median": 1357.16,
     "band": 50,
     "conf_hit": 57.1,
-    "chg": 1.3,
+    "chg": 1.6,
     "status": "진행 중",
     "actual": null
    }

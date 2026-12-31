@@ -1,0 +1,24 @@
+{
+ "date": "2027-01-01",
+ "real": [
+  {
+   "t": "2027-01-01T00:00+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "리포트 3건의 자료를 작성자들에게 넘겼습니다.",
+   "run_t": "2027-01-01T00:00:58+09:00",
+   "ref": "#/company?tab=sign"
+  },
+  {
+   "t": "2027-01-01T00:00+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "개인 리포트 3건을 라이브러리에 꽂았습니다.",
+   "run_t": "2027-01-01T00:00:59+09:00",
+   "ref": "#/reports"
+  }
+ ],
+ "demo": []
+}

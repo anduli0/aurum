@@ -1,5 +1,5 @@
 {
- "partial": false,
+ "partial": true,
  "d": [
   "2020-09-30",
   "2020-10-01",
@@ -6289,11 +6289,11 @@
   212.919998
  ],
  "quote": {
-  "price": 212.92,
-  "time": "2026-12-31T06:00+09:00",
+  "price": 213.62,
+  "time": "2027-01-01T00:00+09:00",
   "currency": "USD",
   "name": "Palantir Technologies Inc."
  },
  "source": "https://finance.yahoo.com/quote/PLTR/history",
- "fetched_at": "2026-12-31T23:15:28+09:00"
+ "fetched_at": "2027-01-01T00:00:24+09:00"
 }

@@ -20,7 +20,9 @@
  "quote_time": "2026-12-31T22:03+09:00",
  "early": false,
  "obs": 2559,
- "tags": [],
+ "tags": [
+  "휴장"
+ ],
  "horizons": [
   {
    "hz": "open",

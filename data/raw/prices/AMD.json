@@ -1,5 +1,5 @@
 {
- "partial": false,
+ "partial": true,
  "d": [
   "2017-01-03",
   "2017-01-04",
@@ -10057,11 +10057,11 @@
   473.049988
  ],
  "quote": {
-  "price": 473.05,
-  "time": "2026-12-31T06:00+09:00",
+  "price": 467.73,
+  "time": "2027-01-01T00:00+09:00",
   "currency": "USD",
   "name": "Advanced Micro Devices, Inc."
  },
  "source": "https://finance.yahoo.com/quote/AMD/history",
- "fetched_at": "2026-12-31T23:15:27+09:00"
+ "fetched_at": "2027-01-01T00:00:23+09:00"
 }

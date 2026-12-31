@@ -1,5 +1,5 @@
 {
- "partial": false,
+ "partial": true,
  "d": [
   "2017-01-03",
   "2017-01-04",
@@ -10057,11 +10057,11 @@
   271.839996
  ],
  "quote": {
-  "price": 271.84,
-  "time": "2026-12-31T06:00+09:00",
+  "price": 269.84,
+  "time": "2027-01-01T00:00+09:00",
   "currency": "USD",
   "name": "Amazon.com, Inc."
  },
  "source": "https://finance.yahoo.com/quote/AMZN/history",
- "fetched_at": "2026-12-31T23:15:25+09:00"
+ "fetched_at": "2027-01-01T00:00:22+09:00"
 }

@@ -13,56 +13,26 @@
   "pltr_biz"
  ],
  "head": "head_growth",
- "price": 212.92,
+ "price": 213.62,
  "price_date": "2026-12-30",
- "live": false,
+ "live": true,
  "band": 50,
- "quote_time": "2026-12-31T06:00+09:00",
+ "quote_time": "2027-01-01T00:00+09:00",
  "early": false,
  "obs": 1570,
- "tags": [],
+ "tags": [
+  "휴장"
+ ],
  "horizons": [
   {
    "hz": "open",
    "label": "오늘 시가",
-   "stage": "지각",
-   "issued_at": "2026-12-31T23:15:23+09:00",
-   "as_of": "2026-12-30",
-   "target": "2026-12-31",
-   "base": 212.92,
-   "median": 212.92,
-   "lo": 209.96,
-   "hi": 215.92,
-   "p_up": 50,
-   "conf": "낮음",
-   "reason": "기준 종가 212.92 → 212.92 반영, 중앙값 +0.0%",
-   "prev_median": 212.92,
-   "band": 50,
-   "conf_hit": 51.6,
-   "chg": 0.0,
-   "status": "지각",
-   "actual": null
+   "status": "휴장"
   },
   {
    "hz": "close",
    "label": "오늘 종가",
-   "stage": "지각",
-   "issued_at": "2026-12-31T23:15:23+09:00",
-   "as_of": "2026-12-30",
-   "target": "2026-12-31",
-   "base": 212.92,
-   "median": 212.97,
-   "lo": 208.47,
-   "hi": 217.56,
-   "p_up": 50,
-   "conf": "낮음",
-   "reason": "기준 종가 212.92 → 212.92 반영, 중앙값 +0.0%",
-   "prev_median": 212.97,
-   "band": 50,
-   "conf_hit": 53.2,
-   "chg": 0.0,
-   "status": "지각",
-   "actual": null
+   "status": "휴장"
   },
   {
    "hz": "1w",
@@ -81,7 +51,7 @@
    "prev_median": 208.78,
    "band": 50,
    "conf_hit": 55.0,
-   "chg": 0.1,
+   "chg": -0.2,
    "status": "진행 중",
    "actual": null
   },
@@ -102,7 +72,7 @@
    "prev_median": 209.58,
    "band": 50,
    "conf_hit": 59.3,
-   "chg": 0.5,
+   "chg": 0.2,
    "status": "진행 중",
    "actual": null
   },
@@ -123,7 +93,7 @@
    "prev_median": 211.68,
    "band": 50,
    "conf_hit": 62.0,
-   "chg": 1.5,
+   "chg": 1.2,
    "status": "진행 중",
    "actual": null
   },
@@ -144,7 +114,7 @@
    "prev_median": 214.88,
    "band": 50,
    "conf_hit": 68.2,
-   "chg": 3.0,
+   "chg": 2.7,
    "status": "진행 중",
    "actual": null
   },
@@ -165,7 +135,7 @@
    "prev_median": 221.42,
    "band": 50,
    "conf_hit": 76.6,
-   "chg": 6.2,
+   "chg": 5.8,
    "status": "진행 중",
    "actual": null
   },
@@ -186,7 +156,7 @@
    "prev_median": 235.62,
    "band": 50,
    "conf_hit": 76.6,
-   "chg": 13.0,
+   "chg": 12.6,
    "status": "미성숙",
    "actual": null
   },
@@ -207,7 +177,7 @@
    "prev_median": 250.67,
    "band": 50,
    "conf_hit": 76.6,
-   "chg": 20.2,
+   "chg": 19.8,
    "status": "미성숙",
    "actual": null
   },
@@ -228,7 +198,7 @@
    "prev_median": 283.77,
    "band": 50,
    "conf_hit": 76.6,
-   "chg": 36.1,
+   "chg": 35.6,
    "status": "미성숙",
    "actual": null
   }
