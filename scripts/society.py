@@ -1229,12 +1229,20 @@ def teamwork(D):
             continue
         xs, used, got = evidence.insights(st), set(), []
         src = sources.load(st["ticker"])
-        for k, m in enumerate((fin, biz, fin + "_ra", biz + "_ra")):
+        chart = st["ticker"].lower() + "_chart"
+        for k, m in enumerate((fin, biz, fin + "_ra", biz + "_ra", chart)):
             if m not in S:
                 continue
             w = D.ai.get(m, {}).get("work")
             if w:
                 line, tail = w["finding"], w.get("read") or w.get("ask") or ""
+            elif m == chart:
+                import technical
+                T = technical.ta(st)
+                x = T[D.day.toordinal() % len(T)] if T else None
+                if not x:
+                    continue
+                line, tail = x["fact"], x["up"] if evidence.lean(S[m]) else x["down"]
             elif m.endswith("_ra"):
                 x = src[(k + D.day.toordinal()) % len(src)] if src else None
                 if not x:
@@ -1251,7 +1259,7 @@ def teamwork(D):
             if not (D.free(m, t, t + 4) and D.free(sr, t, t + 4)):
                 continue
             ack = coach.line(sr, 6, m + D.day.isoformat())
-            D.add(t, "consult", m, sr, f"{st['name']} {'재무' if '_fin' in m else '사업'} 쪽에서 찾은 것입니다.", dur=4, dlg=[["A", line], ["A", tail], ["B", ack]] if tail else [["A", line], ["B", ack]], tag="분담 보고", ref=f"#/stock/{st['ticker']}")
+            D.add(t, "consult", m, sr, f"{st['name']} {'차트' if m == chart else '재무' if '_fin' in m else '사업'} 쪽에서 찾은 것입니다.", dur=4, dlg=[["A", line], ["A", tail], ["B", ack]] if tail else [["A", line], ["B", ack]], tag="분담 보고", ref=f"#/stock/{st['ticker']}")
             got.append((m, line))
         if len(got) >= 2:
             D.dm(max(S[sr]["hours"][0] + 50, 9 * 60 + 55), sr, None, [(sr, f"오늘 {st['name']}에서 받은 것 {len(got)}건, 정리해서 보고에 넣겠습니다. 재무 쪽과 사업 쪽 읽기가 갈리면 둘 다 적겠습니다.")] + [(m, "네, 숫자는 원자료에서 다시 대조해 두겠습니다." if m.endswith("_ra") else "제 쪽 근거는 표로 붙여 두었습니다.") for m, _ in got[:2]],

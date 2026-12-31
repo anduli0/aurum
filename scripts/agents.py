@@ -46,8 +46,9 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
  "lesson": "오늘 배운 것, 다음에 다르게 할 것 한 문장(60자 이내). 없으면 빈 문자열",
  "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치만)"}]}
+정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, quirk, tendency, speech 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다.
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
-분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 산업·경쟁·규제를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
+분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 산업·경쟁·규제를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
 예측 의견은 회사 판단(하우스 뷰)에 파워로 가중돼 들어가고, 만기에 맞으면 평판·파워가 오르고 틀리면 깎인다. 근거 없이 세게 걸지 않는다.
 coffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다."""
 
@@ -68,13 +69,13 @@ def team_task(s, S, stocks):
     if not st:
         return None
     i, D = s["id"], evidence.build(st)
-    role = "수석(종합 판단)" if i.endswith("_sr") else "재무 담당 어시스턴트(자료 대조)" if i.endswith("_fin_ra") else "사업 담당 어시스턴트(자료 수집)" if i.endswith("_biz_ra") else "재무 담당" if i.endswith("_fin") else "사업 담당"
+    role = "차트 분석 담당(차트·거래량·매물대로 지금 값의 자리를 본다)" if i.endswith("_chart") else "수석(종합 판단)" if i.endswith("_sr") else "재무 담당 어시스턴트(자료 대조)" if i.endswith("_fin_ra") else "사업 담당 어시스턴트(자료 수집)" if i.endswith("_biz_ra") else "재무 담당" if i.endswith("_fin") else "사업 담당"
     fin = [x for x in D if x["item"] in ("회계", "재무", "가이던스와 실적", "미시 Risk·시나리오")]  # 나머지(오너 활동, 신기술·산업, 산업 동향, 섹터 위치, 기관 자료)는 사업 담당 몫
     biz = [x for x in D if x not in fin]
-    mine = D if i.endswith("_sr") else fin if "_fin" in i else biz
+    mine = D if i.endswith("_sr") else [x for x in D if x["item"] in ("차트·거래량", "계량 신호", "미시 Risk·시나리오", "섹터 위치")] if i.endswith("_chart") else fin if "_fin" in i else biz
     lens = None if i.endswith("_sr") else "cash" if "_fin" in i else "growth"
     asks = [x for x in evidence.insights(st) if lens is None or x["lens"] == lens][:3]
-    out = {"ticker": st["ticker"], "name": st["name"], "role": role, "mates": {m: S[m]["title"] for a in st["team"] for m in (a, a + "_ra") if m in S and m != i},
+    out = {"ticker": st["ticker"], "name": st["name"], "role": role, "mates": {m: S[m]["title"] for m in [x for a in st["team"] for x in (a, a + "_ra")] + [st["ticker"].lower() + "_chart"] if m in S and m != i},
            "data": [{"item": x["item"], "state": x["state"], "note": x["note"]} for x in mine], "questions": [{"q": x["q"], "fact": x["fact"]} for x in asks]}
     if i.endswith("_ra"):
         out["found"] = [{"source": f"{x['publisher']} {x['name']}", "fact": x["fact"]} for x in sources.load(st["ticker"])]
@@ -157,6 +158,7 @@ def brief(day=None):
         me = people[0]
         me["mates"] = [voice_of(S[c]) for c in list(me["candidates"])[:5] if c in S]  # 대화 상대의 말투
         me["memory"], me["feedback"] = memory(g)[-7:], feedback(g, day)
+        me["lessons"] = list(dict.fromkeys(x["lesson"] for x in memory(g)[:-7] if x.get("lesson")))[-12:]  # 오래 쌓인 교훈: 이 사람을 이 사람이게 하는 것
         # 상황 서명: 기분, 오늘 일어난 일, 소식이 그대로면 다시 판단하지 않는다 (기분은 10점 단위로만 본다)
         sig = hashlib.sha256(repr((round((me["mood"] or 0) * 10), round((me["stress"] or 0) * 10), me["today_so_far"], news, me["schedule_hint"], me["feedback"])).encode()).hexdigest()[:12]
         write_json(out / f"{g}.json", {"date": day.isoformat(), "now": now_kst().strftime("%H:%M") if day == now_kst().date() else "07:00", "sig": sig, "out": f"data/agents/decide/{day.isoformat()}/{g}.json", "news_today": news,
@@ -255,7 +257,7 @@ def check(day=None):
     for i, p in merged.items():  # 기억: 하루에 한 줄. 같은 날 다시 판단하면 그날 것을 바꿔 쓴다
         if p["intent"] or p["lesson"]:
             m = [x for x in memory(i) if x["date"] != day.isoformat()] + [{"date": day.isoformat(), "intent": p["intent"], "lesson": p["lesson"], **({"work": p["work"]} if p.get("work") else {})}]
-            write_json(ROOT / "memory" / f"{i}.json", m[-30:])
+            write_json(ROOT / "memory" / f"{i}.json", m[-400:])  # 기억은 지우지 않고 쌓는다 (1년 반쯤). brief 에는 최근 며칠과 오래된 교훈만 간추려 준다
     with open(ROOT / "runs.jsonl", "a", encoding="utf-8") as fh:  # 실행 기록: 몇 명이 판단했고 문제가 몇 건이었는지
         fh.write(json.dumps({"at": now_kst().isoformat(timespec="minutes"), "date": day.isoformat(), "decided": len(merged), "staff": len(roster), "problems": len(bad), "lessons": sum(bool(p["lesson"]) for p in merged.values())}, ensure_ascii=False) + "\n")
     out = {"date": day.isoformat(), "decided_at": now_kst().strftime("%H:%M"), "by": "Claude Code agents (직원 한 명에 하나)", "people": merged, "problems": bad,

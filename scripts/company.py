@@ -31,11 +31,11 @@ FLOORS = [
         ("top", "ce_office", "수석 이코노미스트실", "office", 240),
         ("bot", "qh_office", "퀀트 총괄실", "office", 260)]),
     ("10F", "대회의실 · 산업·섹터 분석", "통합 리포트 보고 회의실, 행사장", [
-        ("bot", "event_hall", "AURUM 홀", "hall", 480),  # 시상식과 사내 행사를 여는 곳. 사람이 많이 모이는 방을 앞에 둔다 (세로 배치에서 맨 위)
-        ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 720),
-        ("top", "board_pantry", "탕비실", "pantry", 260),
+        ("bot", "event_hall", "AURUM 홀", "hall", 700),  # 시무식, 시상식, 설명회, 사내 행사를 여는 곳. 사람이 많이 모이는 방을 앞에 둔다 (세로 배치에서 맨 위)
+        ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 620),
+        ("top", "board_pantry", "탕비실", "pantry", 220),
         ("bot", "industry_desk", "산업 동향 분석팀", "team", 280),  # 숫자에 안 잡히는 산업의 흐름을 종목팀에 넘긴다 (오너의 첫 기획)
-        ("bot", "sector_desk", "섹터 분석팀", "team", 230)]),  # 시상식과 사내 행사를 여는 곳
+        ("top", "sector_desk", "섹터 분석팀", "team", 230)]),  # 시상식과 사내 행사를 여는 곳
     ("9F", "컴플라이언스 본부", "감사본부장실, Risk 관리, 내부규칙 심의, 고충, 감사", [
         ("top", "audit_office", "감사본부장실", "office", 320),
         ("top", "audit_sec", "비서실", "team", 260),
@@ -417,15 +417,18 @@ def build():
     # 요청으로 뽑은 사람들 (needs.py 가 company/hires.json 에 쌓는다). 기존 직원의 이름과 얼굴이 바뀌지 않게 맨 뒤에 더한다
     for h in read_json(COMPANY / "hires.json") or []:
         if h["start"] <= now_kst().date().isoformat():
-            add(h["id"], h["title"], h["rank"], h["dept"], h["room"], gender=h.get("gender"), new_hire=True)
+            add(h["id"], h["title"], h["rank"], h["dept"], h["room"], gender=h.get("gender"), new_hire=True, cover=h.get("cover"), desk=h.get("desk"))
             staff[-1]["joined"] = h["start"]
+            if h["id"].endswith("_chart") and h["by"] in by:  # 종목팀의 차트 분석 담당: 수석 밑으로 들어간다
+                by[h["id"]] = staff[-1]
+                link(h["by"], h["id"])
             if h["room"] == "night_desk":
                 staff[-1]["nights"] = [0, 1, 2, 3, 4]  # 밤 전담
             y = 2013 + sum(map(ord, h["id"])) % 8
             for key, major, c1, c2, cert in (("바리스타", "바리스타·커피", "스페셜티 카페 바리스타", "특급 호텔 라운지 바리스타", "SCA 바리스타 스킬 프로페셔널"), ("주방장", "조리", "특급 호텔 한식당 조리사", "대기업 구내식당 조리장", "조리기능장"),
                                               ("조리사", "조리", "호텔 주방 조리사", "단체급식 조리사", "한식조리기능사"), ("건물관리", "건축공학", "건설사 공무팀", "대기업 총무·시설팀장", "건축기사"),
                                               ("공간 계획", "실내건축", "인테리어 설계사무소", "대기업 공간기획 담당", "실내건축기사"),
-                                              ("차트 패턴", "통계학", "증권사 기술적분석 담당", "자산운용사 차트 분석 담당", "CMT"), ("매물대·거래량", "금융공학", "거래소 시장 감시", "증권사 수급 분석 담당", "CMT"), ("추세·모멘텀", "물리학", "선물 회사 추세 추종 운용", "증권사 기술적분석 담당", "CMT"),
+                                              ("차트 분석 담당 애널리스트", "통계학", "증권사 기술적분석 담당", "자산운용사 종목 차트 분석 담당", "CMT"), ("차트 패턴", "통계학", "증권사 기술적분석 담당", "자산운용사 차트 분석 담당", "CMT"), ("매물대·거래량", "금융공학", "거래소 시장 감시", "증권사 수급 분석 담당", "CMT"), ("추세·모멘텀", "물리학", "선물 회사 추세 추종 운용", "증권사 기술적분석 담당", "CMT"),
                                               ("알고리즘 매매", "컴퓨터공학", "증권사 알고리즘 트레이딩 개발", "헤지펀드 실행 알고리즘 연구", "FRM"), ("인공지능 매매", "인공지능", "AI 연구소 시계열 모형 연구", "자산운용사 AI 운용 모형 개발", "CQF"), ("머신러닝", "데이터사이언스", "빅테크 머신러닝 엔지니어", "퀀트 운용사 신호 연구", "CQF"), ("계량 종목", "수학", "지수 회사 팩터 지수 설계", "자산운용사 팩터 리서치", "CFA"),
                                               ("산업 동향 분석팀장", "산업공학", "전략 컨설팅 회사 산업 분석", "증권사 리서치센터 산업 분석 팀장", "CFA"), ("산업 동향 담당", "경영학", "산업 전문지 기자", "시장조사 회사 산업 애널리스트", "CFA"),
                                               ("섹터 분석팀장", "금융공학", "자산운용사 섹터 전략", "증권사 리서치센터 섹터 전략 팀장", "CFA"), ("섹터", "통계학", "지수 회사 섹터 분류", "자산운용사 섹터 로테이션 담당", "FRM"),
@@ -477,7 +480,7 @@ def build():
         if x["rank"] in ("애널리스트", "현지 애널리스트", "선임연구원", "연구원"):
             x["role"] = (core if core.endswith(("분석", "연구")) else core + (" 연구" if "연구" in x["rank"] else " 분석")).strip() if core else None
         elif x["rank"] == "리서치 어시스턴트":
-            x["role"] = (core + " 자료").strip() if core else None
+            x["role"] = (core + " RA").strip() if core else "RA"
         elif x["rank"] == "매니저" and core:
             x["role"] = core
     import habits
@@ -813,7 +816,7 @@ def seats(room, members, by):
     if lab_room:  # 연구실끼리 붙어 앉아야 파티션으로 나눌 수 있다
         leads.sort(key=lambda m: (int(m.split("_")[1]), {"": 0, "s": 1, "r": 2}[(m.split("_") + [""])[2]]))
     if stock_room:
-        units = [[m, f"{m[:-3]}_fin", f"{m[:-3]}_biz", f"{m[:-3]}_fin_ra", f"{m[:-3]}_biz_ra"] for m in leads if m.endswith("_sr")]
+        units = [[m, f"{m[:-3]}_fin", f"{m[:-3]}_biz", f"{m[:-3]}_fin_ra", f"{m[:-3]}_biz_ra"] + ([f"{m[:-3]}_chart"] if f"{m[:-3]}_chart" in by else []) for m in leads if m.endswith("_sr")]
         step = 62 if room.get("narrow") else 56
         unit_w = 3 * step + (14 if room.get("narrow") else 24)
     else:
@@ -873,7 +876,7 @@ def seats(room, members, by):
         ux = x + 12 + c * pitch + (pitch - unit_w) // 2
         uy = y + 74 + r * gap_y
         for j, sid in enumerate(unit):
-            k, line = (j, 0) if j < 3 else (j - 2, 1)
+            k, line = (j, 0) if j < 3 else (0, 1) if j == 5 else (j - 2, 1)  # 여섯째(차트 분석)는 수석 뒤 빈자리
             sx = ux + (unit_w - step * (min(3, len(unit)) - 1)) // 2 + k * step
             if lab_room:
                 k, line = [(.5, 0), (0, 1), (1, 1)][j]

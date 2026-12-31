@@ -138,7 +138,7 @@ function paintRoom(c, r, fl, books) {
   // 명판
   c.font = `600 ${10.5 * PK}px "Pretendard Variable"`; c.textAlign = 'center';
   const nm = r.type === 'wc' && PK > 1.2 ? (r.gender === 'm' ? '남자' : '여자') : r.name, tw = c.measureText(nm).width + 14 * PK, ph = 14 * PK;
-  if (r.id !== NOPLATE && r.type !== 'wc') { const px = Math.max(x + tw / 2 - 4, Math.min(x + w - tw / 2 + 4, r.side ? x + w / 2 : dx)), py = r.side ? y + 8 : top ? dy + 10 : dy - 10 - ph; // 옆문 방은 명판을 방 안 위쪽에
+  if (r.id !== NOPLATE && r.type !== 'wc') { const px = Math.max(x + tw / 2 - 4, Math.min(x + w - tw / 2 + 4, r.side ? x + w / 2 : dx)), py = r.side ? (top ? y + hh + 10 : y - 10 - ph) : top ? dy + 10 : dy - 10 - ph; // 옆문 방은 명판을 방 안 위쪽에
     BLOCK.push([px - tw / 2, py, tw, ph]);
     c.fillStyle = '#17140f'; rr(c, px - tw / 2, py, tw, ph, 2 * PK); c.fill();
     c.strokeStyle = '#c9a24b'; c.lineWidth = 0.7 * PK; c.stroke();
@@ -184,7 +184,7 @@ function paintRoom(c, r, fl, books) {
     }
     case 'hall': { // 행사장: 뒷벽의 현수막, 단상과 연단, 객석 쪽 조명
       c.fillStyle = '#17223d'; rr(c, x + 24, y + 8, w - 48, 30, 3); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1.2; c.stroke();
-      c.fillStyle = '#e2c27a'; c.font = '700 15px "Cormorant Garamond", serif'; c.textAlign = 'center'; c.fillText('A U R U M   A W A R D S', cx, y + 28);
+      c.fillStyle = '#e2c27a'; c.font = '700 15px "Cormorant Garamond", serif'; c.textAlign = 'center'; c.fillText('A U R U M   H A L L', cx, y + 28);
       c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(x + 26, y + 92, w - 52, 5); c.fillStyle = '#7a2a2f'; rr(c, x + 26, y + 44, w - 52, 50, 3); c.fill(); c.fillStyle = '#93373d'; c.fillRect(x + 26, y + 44, w - 52, 5); // 단상
       c.fillStyle = '#c9a24b'; for (let i = x + 40; i < x + w - 40; i += 26) c.fillRect(i, y + 92, 12, 1.6);
       c.fillStyle = '#4b3424'; rr(c, cx - 11, y + 80, 22, 13, 2); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(cx - 8, y + 83, 16, 2); // 연단
@@ -532,7 +532,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     VIEW = [rx, ry, rx + rw, ry + rh];
     ROOMBOX = focus ? [Math.max(rx, focus.rect[0]), focus.rect[1], Math.min(rx + rw, focus.rect[0] + focus.rect[2]), focus.rect[1] + focus.rect[3]] : null;
     ox = rx; oy = ry; scale = focus ? Math.min(focus.parent ? 6 : 4.6, w < 760 && w / rw < 1.05 ? 1.5 : w / rw, Math.max(340, window.innerHeight * (w < 760 ? .62 : .76)) / rh * (w < 760 && w / rw < 1.05 ? 1.4 : 1)) : Math.min(1.9, w / fl.w * (fl.spine && w < 760 ? 1.45 : 1)); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
-    if (st.all) scale = Math.min((innerWidth - 12) / fl.w, (innerHeight - 24) / fl.h) * (st.z || 1); // 한눈에 보기: 층 전체가 화면에 들어오게
+    if (st.all) scale = Math.min((innerWidth - 12) / fl.w, (innerHeight - 24 - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0)) / fl.h) * (st.z || 1); // 한눈에 보기: 층 전체가 화면에 들어오게
     const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt(14e6 / Math.max(1, rw * rh * scale * scale))); // 휴대폰 캔버스 넓이 한도
     panes = null;
     const stack = (src, cap) => { scale = Math.min(cap, w / Math.max(...src.map(s => s[2]))); let y = 0; panes = src.map(([sx, sy, sw, sh, cover]) => { const p = [sx, sy, sw, sh, (w - sw * scale) / 2, y, cover || []]; y += sh * scale + GAP; return p; });
@@ -840,7 +840,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   }
 
   // 클릭 · 호버
-  const atLift = (x, y) => fl.spine ? Math.abs(x - fl.elevator[0]) < 40 && y < 72 : x < 80 && Math.abs(y - CORR_MID) < 80;
+  const atLift = (x, y) => { const k = st.all ? 2.2 : 1; return fl.spine ? Math.abs(x - fl.elevator[0]) < 40 * k && y < 72 * (st.all ? 1.5 : 1) : x < 80 * (st.all ? 1.5 : 1) && Math.abs(y - CORR_MID) < 80 * (st.all ? 1.5 : 1); }; // 한눈에 보기에서는 그림이 작아 손가락이 닿는 넓이를 키운다
   const atBridge = (x, y) => (fid === '3F' || fid === 'A3') && (fl.bridge ? Math.abs(x - fl.bridge[0]) < 34 && Math.abs(y - fl.bridge[1]) < 34 : x > fl.w - 40 && Math.abs(y - CORR_MID) < 50);
   const atDoor = (x, y) => focus && (focus.side ? Math.abs(x - (focus.door[0] - focus.side * 26)) < 26 && Math.abs(y - focus.door[1]) < 30 : Math.abs(x - focus.door[0]) < 30 && (focus.row === 'top' ? y > focus.door[1] - 14 : y < focus.door[1] + 14));
   const pick = e => {

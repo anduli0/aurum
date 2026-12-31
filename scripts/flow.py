@@ -86,6 +86,12 @@ def _team(f):
         if x:
             used.add(x["key"])
             out.append((P[m]["title"], f"{x['fact']} {x['up'] if evidence.lean(P[m]) else x['down']} {x['flip']}"))
+    c = s and s["ticker"].lower() + "_chart"
+    if c in P:  # 차트 분석 담당이 본 값의 자리
+        import technical
+        T = technical.ta(s)
+        if T:
+            out.append((P[c]["title"], f"{T[0]['fact']} {T[0]['up'] if evidence.lean(P[c]) else T[0]['down']} {T[0]['flip']}"))
     return out
 
 

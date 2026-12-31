@@ -166,6 +166,10 @@ def judge(D, i, used, focus=None, want=None):
         cand = [care(D, k) for k in range(4)]
     elif s.get("branch"):
         cand = [macro(CITY.get(s["branch"], "SPX")), macro("SPX"), macro("DXY"), macro("US10Y"), macro("VIX"), macro("GOLD")]
+    elif i.endswith("_chart") and s.get("cover"):  # 종목팀의 차트 분석 담당: 자기 종목의 차트와 거래량
+        import technical
+        st_ = next(z for z in D.soc.stocks if z["ticker"] == s["cover"][0])
+        cand = [{"key": x["key"] + st_["ticker"], "mat": x["mat"], "subj": x["subj"], "pos": x["up"] if evidence.lean(s) else x["down"], "why": x["fact"], "flip": x["flip"]} for x in _once(("ta", st_["ticker"]), lambda: technical.ta(st_))] + [stock(D, s["cover"][0], "fin")]
     elif s.get("cover"):
         role = "fin" if "_fin" in i else "biz" if "_biz" in i else "sr"
         cand = [insight(D, i, s["cover"][0]), stock(D, s["cover"][0], role), *(insight(D, i, s["cover"][0], x["key"]) for x in _once(("i", s["cover"][0]), lambda: evidence.insights(next(z for z in D.soc.stocks if z["ticker"] == s["cover"][0])))), stock(D, s["cover"][0]), stock(D, s["cover"][0], "fin"), stock(D, s["cover"][0], "biz")]

@@ -72,6 +72,12 @@ def detect(now=None):
             boss = boss or ("lab_head" if fl["id"].startswith("A") else "admin_0")
             new += [{"id": f"{r['id']}_f{k}", "title": t.format(room=r["name"]), "rank": rank, "dept": dept, "room": r["id"], "date": day.isoformat(), "at": at + 4 * len({x["room"] for x in new}),
                      "start": workday(day, 1).isoformat(), "by": boss, "where": f"{fl['id']} {r['name']}", "why": why} for k, (t, rank) in enumerate(roles)]
+    have_id = {h["id"] for h in H}
+    for s in read_json(COMPANY / "universe.json")["stocks"]:  # 오너 지시: 미시 종목팀마다 차트를 보는 사람을 반드시 둔다
+        cid = f"{s['ticker'].lower()}_chart"
+        if cid not in have_id and s.get("senior") in roster:
+            new.append({"id": cid, "title": f"{s['name']} 차트 분석 담당 애널리스트", "rank": "애널리스트", "dept": "RA 미시", "room": roster[s["senior"]]["room"], "desk": s["desk"], "cover": [s["ticker"]], "date": day.isoformat(), "at": at + 30,
+                        "start": workday(day, 1).isoformat(), "by": s["senior"], "where": f"{s['name']} 팀", "why": "오너 지시입니다. 종목팀마다 차트와 거래량을 보는 사람이 있어야 합니다. 재무와 사업만으로는 지금 값이 어디에 있는지 말하지 못합니다."})
     import agents
     st = (read_json(DATA / "society" / "state.json") or {}).get("agents", {})
     done = read_json(DATA / "needs" / f"{now.date().isoformat()}.json") or []
