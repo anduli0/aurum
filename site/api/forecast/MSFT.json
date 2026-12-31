@@ -13,11 +13,11 @@
   "msft_biz"
  ],
  "head": "head_bigtech",
- "price": 454.635,
+ "price": 454.84,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T03:30+09:00",
+ "quote_time": "2027-01-01T04:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -51,7 +51,7 @@
    "prev_median": 462.39,
    "band": 50,
    "conf_hit": 53.6,
-   "chg": 1.8,
+   "chg": 1.7,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 464.15,
    "band": 50,
    "conf_hit": 49.1,
-   "chg": 2.1,
+   "chg": 2.0,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 475.91,
    "band": 50,
    "conf_hit": 66.4,
-   "chg": 4.7,
+   "chg": 4.6,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 490.4,
    "band": 50,
    "conf_hit": 73.4,
-   "chg": 7.9,
+   "chg": 7.8,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 521.84,
    "band": 50,
    "conf_hit": 73.4,
-   "chg": 14.8,
+   "chg": 14.7,
    "status": "미성숙",
    "actual": null
   },
