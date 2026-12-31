@@ -1,15 +1,23 @@
 {
- "at": "2026-12-31T22:50+09:00",
- "by": "aapl_biz",
+ "at": "2027-01-01T00:41+09:00",
+ "by": "aapl_fin",
  "how": "self",
  "got": [
   {
-   "id": "fedreg",
-   "name": "연방관보",
-   "publisher": "미국 연방정부",
-   "fact": "최근 60일 미국 연방관보에 인공지능·디지털 플랫폼 관련 문서가 16건 실렸다. 가장 최근 것은 2026-12-29자다.",
-   "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
-   "why": "아직 가격에 덜 비친 규제 변화"
+   "id": "fedpress",
+   "name": "연준 보도자료",
+   "publisher": "미국 연방준비제도",
+   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+   "why": "정책과 감독의 움직임"
+  },
+  {
+   "id": "bls",
+   "name": "소비자물가와 고용",
+   "publisher": "미국 노동통계국(BLS)",
+   "fact": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
+   "url": "https://www.bls.gov/cpi/",
+   "why": "소비 여력과 금리 방향"
   },
   {
    "id": "finra",
@@ -18,6 +26,14 @@
    "fact": "12월 30일 장외·시설 거래 가운데 공매도로 나온 몫은 38.2%다.",
    "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
    "why": "하락에 거는 거래가 늘었는지"
+  },
+  {
+   "id": "fred",
+   "name": "FRED 경제통계",
+   "publisher": "세인트루이스 연방준비은행",
+   "fact": "미국 10년 국채 금리: 2026-12-29 기준 5.07%, 그 전(2026-12-28)에는 5.04%였다.",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "why": "이 업종에 먼저 닿는 경제지표"
   }
  ],
  "miss": [],

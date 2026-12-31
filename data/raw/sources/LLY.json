@@ -1,23 +1,15 @@
 {
- "at": "2026-12-31T21:53+09:00",
- "by": "lly_biz",
+ "at": "2027-01-01T00:41+09:00",
+ "by": "lly_fin",
  "how": "self",
  "got": [
   {
-   "id": "clinical",
-   "name": "ClinicalTrials.gov",
-   "publisher": "미국 국립보건원(NIH)",
-   "fact": "지금 참가자를 모집 중인 일라이릴리 주관 임상시험은 133건이다.",
-   "url": "https://clinicaltrials.gov/search?lead=Eli+Lilly+and+Company&aggFilters=status%3Arec",
-   "why": "다음 약이 어디까지 왔는지"
-  },
-  {
-   "id": "fedreg",
-   "name": "연방관보",
-   "publisher": "미국 연방정부",
-   "fact": "최근 60일 미국 연방관보에 처방약 가격 관련 문서가 20건 실렸다. 가장 최근 것은 2026-12-28자다.",
-   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26306/agency-information-collection-activities-submission-for-omb-review-comment-request",
-   "why": "아직 가격에 덜 비친 규제 변화"
+   "id": "fedpress",
+   "name": "연준 보도자료",
+   "publisher": "미국 연방준비제도",
+   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+   "why": "정책과 감독의 움직임"
   },
   {
    "id": "finra",
@@ -26,6 +18,22 @@
    "fact": "12월 30일 장외·시설 거래 가운데 공매도로 나온 몫은 45.1%다.",
    "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
    "why": "하락에 거는 거래가 늘었는지"
+  },
+  {
+   "id": "openfda",
+   "name": "의약품 회수 기록",
+   "publisher": "미국 식품의약국(FDA)",
+   "fact": "2026년부터 지금까지 FDA에 등록된 의약품 회수는 0건이다.",
+   "url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm",
+   "why": "품질 문제로 돈이 새는 곳이 있는지"
+  },
+  {
+   "id": "clinical",
+   "name": "ClinicalTrials.gov",
+   "publisher": "미국 국립보건원(NIH)",
+   "fact": "지금 참가자를 모집 중인 일라이릴리 주관 임상시험은 133건이다.",
+   "url": "https://clinicaltrials.gov/search?lead=Eli+Lilly+and+Company&aggFilters=status%3Arec",
+   "why": "다음 약이 어디까지 왔는지"
   }
  ],
  "miss": [],

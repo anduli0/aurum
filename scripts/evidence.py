@@ -170,7 +170,7 @@ def paragraph(s, n):
     text = (f"{d['재무']['note']} [{n}] {q} [{n}] {d['회계']['note']} [{n}] "
             f"다만 {', '.join(lo)}에 관한 내용은 원문까지 확인하지 못했으므로 이 노트의 근거로 쓰지 않았다.")
     src = [{"n": n, "name": "Yahoo Finance", "what": f"{s['name']} 재무제표 수치", "url": f"https://finance.yahoo.com/quote/{s['yahoo']}/financials"}]
-    for x in sources.load(s["ticker"])[:4]:  # 담당자가 더 찾아본 자료. 저마다 각주를 단다
+    for x in sources.load(s["ticker"])[:6]:  # 담당자가 더 찾아본 자료. 저마다 각주를 단다
         k = n + len(src)
         src.append({"n": k, "name": f"{x['publisher']} {x['name']}", "what": x["why"], "url": x["url"]})
         text += f" {x['fact']} [{k}]"

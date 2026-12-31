@@ -435,6 +435,18 @@
    ]
   },
   {
+   "item": "연준 보도자료",
+   "state": "확인",
+   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연준 보도자료 · 미국 연방준비제도",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
+    }
+   ]
+  },
+  {
    "item": "일별 공매도 거래량",
    "state": "확인",
    "note": "12월 30일 장외·시설 거래 가운데 공매도로 나온 몫은 49.4%다.",

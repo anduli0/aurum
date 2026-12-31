@@ -441,14 +441,14 @@
    "links": []
   },
   {
-   "item": "연방관보",
+   "item": "연준 보도자료",
    "state": "확인",
-   "note": "최근 60일 미국 연방관보에 인공지능 안전 관련 문서가 25건 실렸다. 가장 최근 것은 2026-12-29자다.",
+   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
    "links": [
     {
      "at": "",
-     "source": "연방관보 · 미국 연방정부",
-     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
+     "source": "연준 보도자료 · 미국 연방준비제도",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
     }
    ]
   },
@@ -465,14 +465,26 @@
    ]
   },
   {
+   "item": "소비자물가와 고용",
+   "state": "확인",
+   "note": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
+   "links": [
+    {
+     "at": "",
+     "source": "소비자물가와 고용 · 미국 노동통계국(BLS)",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ]
+  },
+  {
    "item": "FRED 경제통계",
    "state": "확인",
-   "note": "미국 하이일드 회사채 가산금리는 2026-12-29 기준 3.51%다. 직전 값(2026-12-28)은 3.52%였다.",
+   "note": "미국 10년 실질금리: 2026-12-29 기준 2.89%, 그 전(2026-12-28)에는 2.87%였다.",
    "links": [
     {
      "at": "",
      "source": "FRED 경제통계 · 세인트루이스 연방준비은행",
-     "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+     "url": "https://fred.stlouisfed.org/series/DFII10"
     }
    ]
   }

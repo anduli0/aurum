@@ -451,6 +451,18 @@
    "links": []
   },
   {
+   "item": "연준 보도자료",
+   "state": "확인",
+   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연준 보도자료 · 미국 연방준비제도",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
+    }
+   ]
+  },
+  {
    "item": "일별 공매도 거래량",
    "state": "확인",
    "note": "12월 30일 장외·시설 거래 가운데 공매도로 나온 몫은 53.1%다.",
@@ -471,6 +483,30 @@
      "at": "",
      "source": "연방관보 · 미국 연방정부",
      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list"
+    }
+   ]
+  },
+  {
+   "item": "소비자물가와 고용",
+   "state": "확인",
+   "note": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
+   "links": [
+    {
+     "at": "",
+     "source": "소비자물가와 고용 · 미국 노동통계국(BLS)",
+     "url": "https://www.bls.gov/cpi/"
+    }
+   ]
+  },
+  {
+   "item": "FRED 경제통계",
+   "state": "확인",
+   "note": "달러 실효환율지수: 2026-12-24 기준 125.37, 그 전(2026-12-23)에는 125.71였다.",
+   "links": [
+    {
+     "at": "",
+     "source": "FRED 경제통계 · 세인트루이스 연방준비은행",
+     "url": "https://fred.stlouisfed.org/series/DTWEXBGS"
     }
    ]
   }

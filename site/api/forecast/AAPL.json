@@ -445,14 +445,26 @@
    "links": []
   },
   {
-   "item": "연방관보",
+   "item": "연준 보도자료",
    "state": "확인",
-   "note": "최근 60일 미국 연방관보에 인공지능·디지털 플랫폼 관련 문서가 16건 실렸다. 가장 최근 것은 2026-12-29자다.",
+   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
    "links": [
     {
      "at": "",
-     "source": "연방관보 · 미국 연방정부",
-     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
+     "source": "연준 보도자료 · 미국 연방준비제도",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
+    }
+   ]
+  },
+  {
+   "item": "소비자물가와 고용",
+   "state": "확인",
+   "note": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
+   "links": [
+    {
+     "at": "",
+     "source": "소비자물가와 고용 · 미국 노동통계국(BLS)",
+     "url": "https://www.bls.gov/cpi/"
     }
    ]
   },
@@ -465,6 +477,18 @@
      "at": "",
      "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
      "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+    }
+   ]
+  },
+  {
+   "item": "FRED 경제통계",
+   "state": "확인",
+   "note": "미국 10년 국채 금리: 2026-12-29 기준 5.07%, 그 전(2026-12-28)에는 5.04%였다.",
+   "links": [
+    {
+     "at": "",
+     "source": "FRED 경제통계 · 세인트루이스 연방준비은행",
+     "url": "https://fred.stlouisfed.org/series/DGS10"
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
- "at": "2026-12-31T23:16+09:00",
- "by": "pfe_biz",
+ "at": "2027-01-01T00:41+09:00",
+ "by": "pfe_fin",
  "how": "self",
  "got": [
   {
@@ -18,6 +18,14 @@
    "fact": "최근 60일 미국 연방관보에 처방약 가격 관련 문서가 20건 실렸다. 가장 최근 것은 2026-12-28자다.",
    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26306/agency-information-collection-activities-submission-for-omb-review-comment-request",
    "why": "아직 가격에 덜 비친 규제 변화"
+  },
+  {
+   "id": "fedpress",
+   "name": "연준 보도자료",
+   "publisher": "미국 연방준비제도",
+   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+   "why": "정책과 감독의 움직임"
   }
  ],
  "miss": [],

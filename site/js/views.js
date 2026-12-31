@@ -253,7 +253,7 @@ export async function viewReport(main, id) {
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)}<br><a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(s.url)}</a></li>`).join('')}</ol></div></aside></div>`;
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   const rec = main.querySelector('#rec'); if (rec) rec.onclick = () => import('./report.js').then(m => m.playReport(r, S));
-  main.querySelector('#stamps').onclick = () => r.approval.some(a => a.talk?.length || a.changes?.length) ? import('./report.js').then(m => m.playReport(r, S)) : openModal(`<div class="sheet-body"><div class="eyebrow">결재 기록</div><h2 class="title" style="font-size:20px">${esc(r.title)}</h2>${signLog(r, S)}</div>`);
+  main.querySelector('#stamps').onclick = () => import('./report.js').then(m => m.playReport(r, S)); // 도장을 누르면 보고 과정을 녹화로 다시 본다 (결재 기록은 그 아래에 함께 나온다)
 }
 
 // ---------------- 성적표 ----------------

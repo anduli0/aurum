@@ -15,6 +15,7 @@ import json
 import os
 import re
 import socket
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -22,9 +23,14 @@ from common import COMPANY, DATA, now_kst, read_json, write_json
 
 ROOT, DECIDE = DATA / "raw" / "sources", DATA / "sources" / "decide"
 UA = {"User-Agent": "AURUM-research/1.0 (+https://github.com/anduli0/aurum)", "Accept-Encoding": "identity"}
-MAX_PER_RUN = 3  # 5분 실행이 늦어지지 않게 나눠 받는다
-FRED = {"bigtech": ("DGS10", "미국 10년 국채 금리", "%"), "growth": ("BAMLH0A0HYM2", "미국 하이일드 회사채 가산금리", "%"), "semi": ("IPG3344S", "미국 반도체·전자부품 산업생산지수", ""),
-        "consumer": ("RSAFS", "미국 소매판매(백만 달러)", ""), "health": ("CPIMEDSL", "미국 의료비 물가지수", "")}
+MAX_PER_RUN = 4  # 5분 실행이 늦어지지 않게 나눠 받는다
+# 데스크마다 먼저 닿는 경제지표 (FRED 계열 번호, 이름, 단위). 담당자가 이 가운데 하나를 골라 본다
+FRED = {"bigtech": [("DGS10", "미국 10년 국채 금리", "%"), ("NASDAQCOM", "나스닥 종합지수", ""), ("T10YIE", "미국 10년 기대 인플레이션", "%")],
+        "growth": [("BAMLH0A0HYM2", "미국 하이일드 회사채 가산금리", "%"), ("VIXCLS", "변동성 지수(VIX)", ""), ("DFII10", "미국 10년 실질금리", "%")],
+        "semi": [("IPG3344S", "미국 반도체·전자부품 산업생산지수", ""), ("PCU334413334413", "미국 반도체 생산자물가지수", ""), ("DTWEXBGS", "달러 실효환율지수", "")],
+        "consumer": [("RSAFS", "미국 소매판매(백만 달러)", ""), ("UMCSENT", "미시간대 소비자심리지수", ""), ("PCE", "미국 개인소비지출(십억 달러)", "")],
+        "health": [("CPIMEDSL", "미국 의료비 물가지수", ""), ("PCU325412325412", "미국 의약품 생산자물가지수", ""), ("DGS10", "미국 10년 국채 금리", "%")]}
+FRED_EU = [("DEXUSEU", "유로당 달러 환율", "달러"), ("CP0000EZ19M086NEST", "유로존 소비자물가지수", ""), ("IRLTLT01EZM156N", "유로존 10년 국채 금리", "%")]
 TERM = {"semi": ("semiconductor export controls", "반도체 수출통제"), "bigtech": ("artificial intelligence digital platforms", "인공지능·디지털 플랫폼"), "growth": ("artificial intelligence safety", "인공지능 안전"),
         "consumer": ("tariff imported consumer goods", "소비재 관세"), "health": ("prescription drug pricing", "처방약 가격")}
 SPONSOR = {"PFE": "Pfizer", "JNJ": "Janssen", "LLY": "Eli Lilly and Company"}
@@ -35,12 +41,77 @@ def get(url, limit=3_000_000, headers=None):
         return r.read(limit).decode("utf-8", "replace")
 
 
-def fred(s):
-    sid, name, unit = FRED[s["desk"]]
-    rows = [r for r in csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={now_kst().year - 1}-01-01")))][1:]
+def _fred(sid, name, unit):
+    rows = [r for r in csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={now_kst().year - 3}-01-01")))][1:]  # 늦게 나오는 통계도 있어 넉넉히 받는다
     v = [(d, float(x)) for d, x in rows if x not in ("", ".")]
     (d0, a), (d1, b) = v[-2], v[-1]
-    return f"{name}는 {d1} 기준 {b:,.2f}{unit}다. 직전 값({d0})은 {a:,.2f}{unit}였다.", f"https://fred.stlouisfed.org/series/{sid}"
+    n = lambda x: f"{x:,.0f}" if abs(x) >= 1000 else f"{x:,.2f}"
+    return f"{name}: {d1} 기준 {n(b)}{unit}, 그 전({d0})에는 {n(a)}{unit}였다.", f"https://fred.stlouisfed.org/series/{sid}"
+
+
+def fred(s):
+    L = FRED[s["desk"]]
+    return _fred(*L[(sum(map(ord, s["ticker"])) + now_kst().toordinal()) % len(L)])  # 날마다 다른 지표를 본다
+
+
+def fred_eu(s):
+    return _fred(*FRED_EU[(sum(map(ord, s["ticker"])) + now_kst().toordinal()) % len(FRED_EU)])
+
+
+def _daily(name, make):
+    """하루에 한 번만 받아 두고 모든 종목이 같이 쓰는 자료."""
+    p = ROOT / "_daily" / f"{name}.json"
+    d = read_json(p)
+    if not d or d["day"] != now_kst().date().isoformat():
+        d = {"day": now_kst().date().isoformat(), "v": make()}
+        write_json(p, d)
+    return d["v"]
+
+
+def treasury(s):
+    def make():
+        rows = []
+        for y in (now_kst().year, now_kst().year - 1):  # 연초에는 올해 표가 아직 없다
+            try:
+                rows = [r for r in csv.reader(io.StringIO(get(f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&_format=csv")))]
+            except urllib.error.HTTPError:
+                continue
+            if len(rows) >= 2:
+                break
+        h, last = rows[0], rows[1]
+        return {"date": last[0], "y2": float(last[h.index("2 Yr")]), "y10": float(last[h.index("10 Yr")]), "m3": float(last[h.index("3 Mo")])}
+    v = _daily("treasury", make)
+    gap = v["y10"] - v["y2"]
+    return (f"미국 국채 금리는 {v['date']} 기준 2년 {v['y2']:.2f}%, 10년 {v['y10']:.2f}%다. 10년에서 2년을 뺀 차이는 {gap:+.2f}%p로, {'긴 금리가 더 높다' if gap > 0 else '짧은 금리가 더 높다(금리 역전)'}.",
+            "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve")
+
+
+def bls(s):
+    def make():
+        out = {}
+        for sid, k in (("CUUR0000SA0", "cpi"), ("LNS14000000", "un")):
+            d = json.loads(get(f"https://api.bls.gov/publicAPI/v1/timeseries/data/{sid}"))["Results"]["series"][0]["data"]
+            d = [x for x in d if x["period"].startswith("M") and x["period"] != "M13" and x["value"] not in ("-", "")]
+            out[k] = [[x["year"], x["periodName"], float(x["value"])] for x in d[:14]]
+        return out
+    v = _daily("bls", make)
+    c, u = v["cpi"], v["un"]
+    yoy = next(((c[0][2] / x[2] - 1) * 100 for x in c[1:] if x[1] == c[0][1] and int(x[0]) == int(c[0][0]) - 1), None)
+    mon = {"January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6, "July": 7, "August": 8, "September": 9, "October": 10, "November": 11, "December": 12}
+    return ((f"미국 소비자물가는 {c[0][0]}년 {mon[c[0][1]]}월에 1년 전보다 {yoy:.1f}% 올랐다. " if yoy is not None else "") + f"실업률은 {u[0][0]}년 {mon[u[0][1]]}월 {u[0][2]:.1f}%다.",
+            "https://www.bls.gov/cpi/")
+
+
+def fedpress(s):
+    def make():
+        import xml.etree.ElementTree as ET
+        import email.utils
+        it = ET.fromstring(get("https://www.federalreserve.gov/feeds/press_all.xml").lstrip("\ufeff")).iter("item")
+        return sorted((email.utils.parsedate_to_datetime(x.findtext("pubDate")).date().isoformat() for x in it), reverse=True)
+    D = _daily("fedpress", make)
+    since = (now_kst().date() - dt.timedelta(days=30)).isoformat()
+    n = sum(d >= since for d in D)
+    return f"연준이 최근 30일 동안 낸 보도자료는 {n}건이고, 가장 최근 것은 {D[0]}자다.", "https://www.federalreserve.gov/newsevents/pressreleases.htm"
 
 
 def fedreg(s):
@@ -119,6 +190,10 @@ def sec(s):
 CATALOG = {
     "sec": ("EDGAR 공시", "미국 증권거래위원회(SEC)", "회사가 직접 낸 공시와 내부자 거래 신고", sec, lambda s: s["market"] == "US" and bool(os.environ.get("SEC_CONTACT")), "fin"),
     "fred": ("FRED 경제통계", "세인트루이스 연방준비은행", "이 업종에 먼저 닿는 경제지표", fred, lambda s: s["desk"] in FRED, "macro"),
+    "fred_eu": ("FRED 유로존 통계", "세인트루이스 연방준비은행", "유로로 버는 회사에 닿는 환율과 물가", fred_eu, lambda s: s["market"] == "PA", "macro"),
+    "treasury": ("국채 수익률 곡선", "미국 재무부", "할인율과 경기 신호", treasury, lambda s: True, "macro"),
+    "bls": ("소비자물가와 고용", "미국 노동통계국(BLS)", "소비 여력과 금리 방향", bls, lambda s: True, "macro"),
+    "fedpress": ("연준 보도자료", "미국 연방준비제도", "정책과 감독의 움직임", fedpress, lambda s: s["market"] == "US", "risk"),
     "fedreg": ("연방관보", "미국 연방정부", "아직 가격에 덜 비친 규제 변화", fedreg, lambda s: s["desk"] in TERM, "biz"),
     "finra": ("일별 공매도 거래량", "미국 금융산업규제국(FINRA)", "하락에 거는 거래가 늘었는지", finra, lambda s: s["market"] == "US", "risk"),
     "clinical": ("ClinicalTrials.gov", "미국 국립보건원(NIH)", "다음 약이 어디까지 왔는지", clinical, lambda s: s["ticker"] in SPONSOR, "biz"),
@@ -137,7 +212,7 @@ def choose(s, p):
     t = p.get("tendency") or {}
     like = {"fin": 1.0 if "_fin" in p["id"] else .5, "biz": 1.0 if "_biz" in p["id"] else .6, "risk": .4 + (1 - t.get("risk", .5)) * .7, "macro": .5 + t.get("trend", 0) * .3}
     order = sorted(can, key=lambda k: (-like[CATALOG[k][5]] - (sum(map(ord, p["id"] + k)) % 10) / 50, k))
-    return order[: 2 + sum(x in MORE for x in p.get("personality", []))], "self"
+    return order[: 3 + sum(x in MORE for x in p.get("personality", []))], "self"
 
 
 def _open_public(url):

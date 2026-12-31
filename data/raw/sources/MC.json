@@ -1,6 +1,6 @@
 {
- "at": "2026-12-31T21:53+09:00",
- "by": "mc_biz",
+ "at": "2027-01-01T00:41+09:00",
+ "by": "mc_fin",
  "how": "self",
  "got": [
   {
@@ -15,9 +15,25 @@
    "id": "fred",
    "name": "FRED 경제통계",
    "publisher": "세인트루이스 연방준비은행",
-   "fact": "미국 소매판매(백만 달러)는 2026-11-01 기준 748,738.00다. 직전 값(2026-10-01)은 748,693.00였다.",
-   "url": "https://fred.stlouisfed.org/series/RSAFS",
+   "fact": "미국 개인소비지출(십억 달러): 2026-11-01 기준 22,633, 그 전(2026-10-01)에는 22,544였다.",
+   "url": "https://fred.stlouisfed.org/series/PCE",
    "why": "이 업종에 먼저 닿는 경제지표"
+  },
+  {
+   "id": "treasury",
+   "name": "국채 수익률 곡선",
+   "publisher": "미국 재무부",
+   "fact": "미국 국채 금리는 12/30/2026 기준 2년 4.83%, 10년 5.06%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+   "why": "할인율과 경기 신호"
+  },
+  {
+   "id": "bls",
+   "name": "소비자물가와 고용",
+   "publisher": "미국 노동통계국(BLS)",
+   "fact": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
+   "url": "https://www.bls.gov/cpi/",
+   "why": "소비 여력과 금리 방향"
   }
  ],
  "miss": [],
