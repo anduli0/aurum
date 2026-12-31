@@ -1,0 +1,37 @@
+{
+ "sig": "148162c35cf8",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "lab_front_1",
+   "intent": "뉴스가 없으니 방문 기록부터 맞추고 판단은 내일로 미룬다.",
+   "coffee_with": ["admin_0"],
+   "lunch_with": [],
+   "chats": [
+    {
+     "with": "admin_0",
+     "topic": "방문 기록 정리",
+     "lines": [
+      ["me", "admin_0님, 방문 기록 정리 끝났어요? 그냥 말할게요, 어제 목록이 좀 빠졌더라고요."],
+      ["you", "아 그래요? 제가 급하게 넘기느라 놓쳤나 봐요. 다시 확인해 볼게요!"],
+      ["me", "끝까지 읽어 봤어요? 날짜 칸 두 줄이 비어 있어요."],
+      ["you", "헉, 진짜네요. 점심 전에 맞춰 둘게요."],
+      ["me", "좋아요. 저는 자료실 동선표부터 한 번 더 보겠습니다."],
+      ["you", "역시 꼼꼼하시네요. 커피는 제가 살게요!"]
+     ]
+    }
+   ],
+   "topic": "방문 기록 정리",
+   "meeting_stance": "hold",
+   "meeting_line": "오늘은 판단을 보류하고 내일 소식을 기다리자고 하겠습니다.",
+   "meeting_why": "오늘 시장 소식이 비어 있고 수치도 없어 근거가 부족합니다.",
+   "meeting_flip": "내일 아침 소식이나 수치가 나오면 판단을 바로 바꾸겠습니다.",
+   "dm": null,
+   "memo": null,
+   "request": null,
+   "board": null,
+   "rest": false,
+   "lesson": ""
+  }
+ ]
+}

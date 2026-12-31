@@ -1,0 +1,24 @@
+{
+ "sig": "5491c76a95d9",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_2_d",
+   "intent": "오늘 소식이 비어 있으니 출처를 먼저 대조하고 보고서는 보류한다",
+   "coffee_with": [],
+   "lunch_with": [],
+   "chats": [],
+   "topic": "현지 동향 보고서",
+   "meeting_stance": "hold",
+   "meeting_line": "확인된 출처가 생기기 전까지 파리 동향 보고서 발행을 보류하자",
+   "meeting_why": "오늘 소식이 없어 확인된 숫자가 없고, 출처 대조 없이 올리면 이름에 책임이 남는다",
+   "meeting_flip": "출처 두 곳 이상에서 같은 내용이 확인되면 판단을 바꾼다",
+   "dm": null,
+   "memo": null,
+   "request": null,
+   "board": null,
+   "rest": true,
+   "lesson": ""
+  }
+ ]
+}

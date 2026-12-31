@@ -1,0 +1,24 @@
+{
+  "sig": "80867e64e675",
+  "decided_by": "claude-code agent",
+  "people": [
+    {
+      "id": "macro_5",
+      "intent": "오늘은 소식이 없어서 배당 지표를 조용히 점검하고 체크리스트를 정리한다.",
+      "coffee_with": [],
+      "lunch_with": [],
+      "chats": [],
+      "topic": "배당 점검",
+      "meeting_stance": "hold",
+      "meeting_line": "오늘 소식이 없으니 배당 판단은 보류하고 점검 목록만 확인하자.",
+      "meeting_why": "오늘 소식 목록이 비어 있어 배당 지표를 새로 판단할 근거가 없습니다.",
+      "meeting_flip": "새 배당 공시나 자사주 매입 발표가 나오면 판단을 바꾼다.",
+      "dm": null,
+      "memo": null,
+      "request": null,
+      "board": null,
+      "rest": false,
+      "lesson": ""
+    }
+  ]
+}

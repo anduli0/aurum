@@ -1,0 +1,38 @@
+{
+  "sig": "d408a1734423",
+  "decided_by": "claude-code agent",
+  "people": [
+    {
+      "id": "macro_7",
+      "intent": "오늘 소식이 비어 있으니 판단은 보류하고 펀드 지표부터 다시 점검하기",
+      "coffee_with": ["macro_6"],
+      "lunch_with": ["macro_7_ra"],
+      "chats": [
+        {
+          "with": "macro_7_ra",
+          "topic": "오늘 점심 메뉴",
+          "lines": [
+            ["me", "점심 어디로 가요? 메뉴 고르기가 귀찮네요."],
+            ["you", "음, 국밥 괜찮아요. 저는 든든한 게 좋아요."],
+            ["me", "국밥 좋죠. 그런데 오늘 시장 소식이 비어 있어서 허전해요."],
+            ["you", "맞아요. 뉴스가 없으면 쉬는 날 같기도 해요."],
+            ["me", "거기까지는 동의해요. 그래도 지표는 한 번 더 봐야겠어요."],
+            ["you", "그럼 점심 먹고 같이 볼까요? 자금 흐름부터요."]
+          ]
+        }
+      ],
+      "topic": "연초 점검",
+      "meeting_stance": "hold",
+      "meeting_line": "오늘은 거시 의견을 바꾸지 말고 펀드 지표만 다시 보자고 제안합니다",
+      "meeting_why": "오늘 소식이 비어 있고, 시장 기준 판단값이 -0.029로 거의 중립입니다.",
+      "meeting_flip": "자금 흐름 지표가 한 방향으로 뚜렷이 움직이면 생각을 바꾸겠습니다.",
+      "dm": null,
+      "memo": null,
+      "request": null,
+      "board": null,
+      "rest": false,
+      "views": [],
+      "lesson": ""
+    }
+  ]
+}

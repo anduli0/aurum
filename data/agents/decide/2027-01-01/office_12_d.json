@@ -1,0 +1,37 @@
+{
+ "sig": "f4166468b0fe",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_12_d",
+   "intent": "오늘은 소식이 없으니 샌프란시스코 현지 자료를 조용히 정리한다",
+   "coffee_with": ["office_12_l2"],
+   "lunch_with": [],
+   "chats": [
+    {
+     "with": "office_12_l2",
+     "topic": "현지 동향 자료",
+     "lines": [
+      ["me", "간단해요. 오늘은 소식이 없어서 현지 자료부터 정리하려고요."],
+      ["you", "그럼 샌프란시스코 AI 쪽 자료는 제가 같이 볼게요."],
+      ["me", "역시 그렇죠? 연구·모델 쪽 메모 먼저 공유드릴게요."],
+      ["you", "좋아요. 근데 러닝 끝나고 보는 건 괜찮아요?"],
+      ["me", "아, 잠깐만요. 새벽 러닝 하고 보면 생각이 잘 정리돼요."],
+      ["you", "그럼 내일 새벽에 같이 뛰면서 얘기해요."]
+     ]
+    }
+   ],
+   "topic": "현지 동향 자료",
+   "meeting_stance": "hold",
+   "meeting_line": "오늘은 새 판단을 내지 않고 현지 자료를 더 모은 뒤 다시 봅시다.",
+   "meeting_why": "오늘 시장 소식이 없어 판단의 근거가 되는 숫자가 brief 에 없습니다.",
+   "meeting_flip": "본사나 현지에서 샌프란시스코 관련 새 자료가 나오면 판단을 바꿉니다.",
+   "dm": null,
+   "memo": null,
+   "request": null,
+   "board": null,
+   "rest": false,
+   "lesson": "가설은 빨리 세우고, 공유는 근거가 모인 뒤 한 번에 하기"
+  }
+ ]
+}

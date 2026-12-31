@@ -1,0 +1,37 @@
+{
+ "sig": "550ea137cb3f",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_7_l1",
+   "intent": "오늘은 도쿄 현지 외신과 공시를 먼저 확인하고 판단은 보류합니다.",
+   "coffee_with": ["office_7_d"],
+   "lunch_with": ["office_7_l2"],
+   "chats": [
+    {
+     "with": "office_7_d",
+     "topic": "아침 외신 점검",
+     "lines": [
+      ["me", "아침 회의 전에 외신부터 천천히 보면 어떨까요?"],
+      ["you", "좋습니다. 공시 쪽은 제가 먼저 확인해 두겠습니다."],
+      ["me", "그럼 저는 외신 제목만 훑어서 정리해 보겠습니다."],
+      ["you", "원칙상 출처 확인이 먼저입니다. 제목만으로는 곤란합니다."],
+      ["me", "맞습니다. 반증 조건부터 적어 두고 읽겠습니다."],
+      ["you", "그렇게 하시지요. 등산 얘기는 점심 때 다시 나누죠."]
+     ]
+    }
+   ],
+   "topic": "아침 외신 점검",
+   "meeting_stance": "hold",
+   "meeting_line": "오늘은 판단을 보류하고 현지 외신과 공시를 먼저 확인하자고 하겠습니다.",
+   "meeting_why": "오늘 소식이 비어 있어 새로 확인된 시장 수치가 없습니다.",
+   "meeting_flip": "현지 외신이나 공시에서 실적 관련 변화가 확인되면 입장을 바꾸겠습니다.",
+   "dm": null,
+   "memo": null,
+   "request": null,
+   "board": null,
+   "rest": false,
+   "lesson": "판단 전에 반증 조건을 먼저 적는다."
+  }
+ ]
+}
