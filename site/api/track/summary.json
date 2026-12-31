@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31T22:45+09:00",
+ "as_of": "2026-12-31T23:15+09:00",
  "live": {
   "overall": {
    "n": 69,
@@ -73,7 +73,7 @@
     "n": 0
    }
   ],
-  "ledger_rows": 1414
+  "ledger_rows": 1454
  },
  "backtest": {
   "overall": {

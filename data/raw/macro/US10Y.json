@@ -3208,11 +3208,11 @@
   5.056
  ],
  "quote": {
-  "price": 5.056,
-  "time": "2026-12-31T04:59+09:00",
+  "price": 5.146,
+  "time": "2026-12-31T23:00+09:00",
   "currency": "USD",
   "name": "CBOE Interest Rate 10 Year T Note"
  },
- "partial": false,
+ "partial": true,
  "source": "https://finance.yahoo.com/quote/%5ETNX/history"
 }

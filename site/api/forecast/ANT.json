@@ -27,8 +27,8 @@
   {
    "hz": "open",
    "label": "오늘 시가",
-   "stage": "장전 확정",
-   "issued_at": "2026-12-31T20:35:24+09:00",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
    "as_of": "2026-12-30",
    "target": "2026-12-31",
    "base": 153.37,
@@ -42,14 +42,14 @@
    "band": 50,
    "conf_hit": null,
    "chg": 0.0,
-   "status": "진행 중",
+   "status": "지각",
    "actual": null
   },
   {
    "hz": "close",
    "label": "오늘 종가",
-   "stage": "장전 확정",
-   "issued_at": "2026-12-31T20:35:24+09:00",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
    "as_of": "2026-12-30",
    "target": "2026-12-31",
    "base": 153.37,
@@ -63,7 +63,7 @@
    "band": 50,
    "conf_hit": null,
    "chg": 0.0,
-   "status": "진행 중",
+   "status": "지각",
    "actual": null
   },
   {
@@ -475,6 +475,30 @@
    "state": "일부 확인",
    "note": "공시 원문은 미연동이다. 최근 14일 보도 100건으로 흐름만 봤다.",
    "links": []
+  },
+  {
+   "item": "연방관보",
+   "state": "확인",
+   "note": "최근 60일 미국 연방관보에 인공지능 안전 관련 문서가 25건 실렸다. 가장 최근 것은 2026-12-29자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
+    }
+   ]
+  },
+  {
+   "item": "일별 공매도 거래량",
+   "state": "확인",
+   "note": "12월 30일 장외·시설 거래 가운데 공매도로 나온 몫은 68.1%다.",
+   "links": [
+    {
+     "at": "",
+     "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
+     "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+    }
+   ]
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",
@@ -1277,6 +1301,30 @@
    "hz": "close",
    "stage": "장전 확정",
    "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.41,
+   "lo": 144.41,
+   "hi": 162.97,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 153.37 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "open",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.37,
+   "lo": 148.27,
+   "hi": 158.64,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 153.37 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
    "as_of": "2026-12-30",
    "target": "2026-12-31",
    "median": 153.41,

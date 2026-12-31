@@ -25,8 +25,8 @@
   {
    "hz": "open",
    "label": "오늘 시가",
-   "stage": "장전 확정",
-   "issued_at": "2026-12-31T20:35:24+09:00",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
    "as_of": "2026-12-30",
    "target": "2026-12-31",
    "base": 257.93,
@@ -40,14 +40,14 @@
    "band": 50,
    "conf_hit": 50.6,
    "chg": 0.0,
-   "status": "진행 중",
+   "status": "지각",
    "actual": null
   },
   {
    "hz": "close",
    "label": "오늘 종가",
-   "stage": "장전 확정",
-   "issued_at": "2026-12-31T20:35:24+09:00",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
    "as_of": "2026-12-30",
    "target": "2026-12-31",
    "base": 257.93,
@@ -61,7 +61,7 @@
    "band": 50,
    "conf_hit": 54.3,
    "chg": 0.0,
-   "status": "진행 중",
+   "status": "지각",
    "actual": null
   },
   {
@@ -504,6 +504,30 @@
    "state": "일부 확인",
    "note": "공시 원문은 미연동이다. 최근 14일 보도 100건으로 흐름만 봤다.",
    "links": []
+  },
+  {
+   "item": "ClinicalTrials.gov",
+   "state": "확인",
+   "note": "지금 참가자를 모집 중인 존슨앤존슨 주관 임상시험은 91건이다.",
+   "links": [
+    {
+     "at": "",
+     "source": "ClinicalTrials.gov · 미국 국립보건원(NIH)",
+     "url": "https://clinicaltrials.gov/search?lead=Janssen&aggFilters=status%3Arec"
+    }
+   ]
+  },
+  {
+   "item": "연방관보",
+   "state": "확인",
+   "note": "최근 60일 미국 연방관보에 처방약 가격 관련 문서가 20건 실렸다. 가장 최근 것은 2026-12-28자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26306/agency-information-collection-activities-submission-for-omb-review-comment-request"
+    }
+   ]
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",
@@ -1770,6 +1794,30 @@
    "hz": "close",
    "stage": "장전 확정",
    "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.99,
+   "lo": 255.92,
+   "hi": 260.08,
+   "p_up": 51,
+   "reason": "기준 종가 257.93 → 257.93 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "open",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.93,
+   "lo": 256.52,
+   "hi": 259.35,
+   "p_up": 50,
+   "reason": "기준 종가 257.93 → 257.93 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
    "as_of": "2026-12-30",
    "target": "2026-12-31",
    "median": 257.99,

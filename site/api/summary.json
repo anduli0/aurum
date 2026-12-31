@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T22:45+09:00",
+ "generated_at": "2026-12-31T23:15+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 22:45 기준 예측 게시",
+  "label": "12.31 23:16 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -121,6 +121,30 @@
    ]
   },
   {
+   "id": "note-nvda-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "엔비디아 예측 노트",
+   "title": "엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "nvda_sr",
+   "tickers": [
+    "NVDA"
+   ]
+  },
+  {
+   "id": "note-tsm-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "TSMC 예측 노트",
+   "title": "TSMC, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "tsm_sr",
+   "tickers": [
+    "TSM"
+   ]
+  },
+  {
    "id": "note-aapl-2026-12-30-b50-s4",
    "kind": "notes",
    "kind_name": "애플 예측 노트",
@@ -130,30 +154,6 @@
    "author": "aapl_sr",
    "tickers": [
     "AAPL"
-   ]
-  },
-  {
-   "id": "note-alab-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스, 석 달 동안 지수보다 40%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "alab_sr",
-   "tickers": [
-    "ALAB"
-   ]
-  },
-  {
-   "id": "note-amd-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "AMD 예측 노트",
-   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "amd_sr",
-   "tickers": [
-    "AMD"
    ]
   }
  ],
@@ -171,8 +171,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 339.98,
@@ -186,7 +186,7 @@
     "band": 50,
     "conf_hit": 51.6,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -245,8 +245,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 271.84,
@@ -260,7 +260,7 @@
     "band": 50,
     "conf_hit": 51.0,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -319,8 +319,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 705.19,
@@ -334,7 +334,7 @@
     "band": 50,
     "conf_hit": 51.0,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -393,8 +393,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 278.39,
@@ -408,7 +408,7 @@
     "band": 50,
     "conf_hit": 50.2,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -467,8 +467,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 462.17,
@@ -482,7 +482,7 @@
     "band": 50,
     "conf_hit": 51.6,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -541,8 +541,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 136.67,
@@ -556,7 +556,7 @@
     "band": 50,
     "conf_hit": 51.2,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -615,8 +615,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 473.05,
@@ -630,7 +630,7 @@
     "band": 50,
     "conf_hit": 53.7,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -689,8 +689,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 56.57,
@@ -704,7 +704,7 @@
     "band": 50,
     "conf_hit": 48.1,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -763,8 +763,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 698.22,
@@ -778,7 +778,7 @@
     "band": 50,
     "conf_hit": 53.2,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -837,8 +837,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 341.38,
@@ -852,7 +852,7 @@
     "band": 50,
     "conf_hit": 52.8,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -911,8 +911,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 195.03,
@@ -926,7 +926,7 @@
     "band": 50,
     "conf_hit": 52.6,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -987,8 +987,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 153.37,
@@ -1002,7 +1002,7 @@
     "band": 50,
     "conf_hit": null,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1061,8 +1061,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 212.92,
@@ -1076,7 +1076,7 @@
     "band": 50,
     "conf_hit": 53.2,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1137,8 +1137,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 151.0,
@@ -1152,7 +1152,7 @@
     "band": 50,
     "conf_hit": null,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1211,8 +1211,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 387.54,
@@ -1226,7 +1226,7 @@
     "band": 50,
     "conf_hit": 50.2,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1285,8 +1285,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 68.09,
@@ -1300,7 +1300,7 @@
     "band": 50,
     "conf_hit": 49.0,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1359,8 +1359,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 1053.83,
@@ -1374,7 +1374,7 @@
     "band": 50,
     "conf_hit": 49.6,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1427,8 +1427,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 366.425,
-   "chg": -1.17,
+   "price": 367.45,
+   "chg": -0.89,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1447,7 +1447,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 1.8,
+    "chg": 1.5,
     "status": "채점 완료",
     "actual": 370.75
    },
@@ -1468,7 +1468,7 @@
     "prev_median": 395.32,
     "band": 50,
     "conf_hit": 71.7,
-    "chg": 7.9,
+    "chg": 7.6,
     "status": "진행 중",
     "actual": null
    },
@@ -1489,7 +1489,7 @@
     "prev_median": 374.17,
     "band": 50,
     "conf_hit": 44.5,
-    "chg": 2.1,
+    "chg": 1.8,
     "status": "진행 중",
     "actual": null
    }
@@ -1501,8 +1501,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 145.46,
-   "chg": -1.09,
+   "price": 145.42,
+   "chg": -1.12,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1521,7 +1521,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 3.2,
+    "chg": 3.3,
     "status": "채점 완료",
     "actual": 147.06
    },
@@ -1542,7 +1542,7 @@
     "prev_median": 159.47,
     "band": 50,
     "conf_hit": 75.9,
-    "chg": 7.3,
+    "chg": 7.4,
     "status": "진행 중",
     "actual": null
    },
@@ -1575,8 +1575,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 451.85,
-   "chg": -0.36,
+   "price": 452.5,
+   "chg": -0.22,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1595,7 +1595,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": -0.2,
+    "chg": -0.4,
     "status": "채점 완료",
     "actual": 453.5
    },
@@ -1616,7 +1616,7 @@
     "prev_median": 479.37,
     "band": 50,
     "conf_hit": 76.4,
-    "chg": 6.1,
+    "chg": 5.9,
     "status": "진행 중",
     "actual": null
    },
@@ -1637,7 +1637,7 @@
     "prev_median": 453.71,
     "band": 50,
     "conf_hit": 57.1,
-    "chg": 0.4,
+    "chg": 0.3,
     "status": "진행 중",
     "actual": null
    }
@@ -1655,8 +1655,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 26.55,
@@ -1670,7 +1670,7 @@
     "band": 50,
     "conf_hit": 49.8,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1729,8 +1729,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 257.93,
@@ -1744,7 +1744,7 @@
     "band": 50,
     "conf_hit": 54.3,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
@@ -1803,8 +1803,8 @@
    "close": {
     "hz": "close",
     "label": "오늘 종가",
-    "stage": "장전 확정",
-    "issued_at": "2026-12-31T20:35:24+09:00",
+    "stage": "지각",
+    "issued_at": "2026-12-31T23:15:23+09:00",
     "as_of": "2026-12-30",
     "target": "2026-12-31",
     "base": 1339.25,
@@ -1818,7 +1818,7 @@
     "band": 50,
     "conf_hit": 53.2,
     "chg": 0.0,
-    "status": "진행 중",
+    "status": "지각",
     "actual": null
    },
    "m12": {
