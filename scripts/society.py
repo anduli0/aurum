@@ -885,6 +885,43 @@ def gossip(D):
             D.dm(r.randint(17 * 60, 18 * 60), who, None, [(who, txt)] + [(w, x) for w, x in re_ if w in S], ch=ch, members=mem(ch))
 
 
+def newyear(D):
+    """새해: 1월 1일에는 회장의 신년사와 임원들의 새해 인사가 돌고, 그해 첫 근무일 아침에는 AURUM 홀에서 시무식을 연다.
+    신년사의 숫자는 성적표와 명부에서 읽는다. 말은 그 사람의 성격을 따른다."""
+    S, A, day = D.S, D.A, D.day
+    first = next(d for d in (dt.date(day.year, 1, k) for k in range(2, 9)) if d.weekday() < 5)  # 1월 1일 다음의 첫 평일
+    if not ((day.month, day.day) == (1, 1) or day == first):
+        return
+    o = ((read_json(DATA.parent / "site" / "api" / "track" / "summary.json") or {}).get("backtest") or {}).get("overall") or {}
+    n, br, st = sum(1 for s in S.values() if not s.get("branch")), len({s["branch"] for s in S.values() if s.get("branch")}), len(D.soc.stocks)
+    fact = f"지난해 우리는 {st}개 종목의 예측을 날마다 냈습니다." + (f" 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, 예상 범위에 든 비율은 {o['cover']}%입니다." if o.get("hit") else "")
+    tone = lambda i, cool, warm, plain: cool if D.tr[i]["A"] < .45 else warm if D.tr[i]["E"] > .55 else plain
+    W = (["새해에도 근거 없는 문장은 내지 맙시다. 건강들 하십시오.", "덕담은 짧게 하겠습니다. 올해도 각자 숫자에 책임집시다.", "새해라고 기준이 달라지진 않습니다. 다들 몸은 챙기십시오."],
+         ["새해 복 많이 받으세요! 올해도 같이 웃으면서 맞혀 봅시다.", "모두 새해 복 많이 받으세요! 첫 주 점심은 제가 사겠습니다.", "올해도 잘 부탁드려요! 좋은 일만 가득하길 바랍니다."],
+         ["새해 복 많이 받으십시오. 올해도 잘 부탁드립니다.", "지난해 수고 많으셨습니다. 새해에도 건강하십시오.", "새해 복 많이 받으십시오. 올해는 조금 덜 틀려 봅시다."])
+    k = lambda i: sum(map(ord, i)) % 3
+    wish = {i: tone(i, W[0][k(i)], W[1][k(i)], W[2][k(i)]) for i in ("vc", "cio", "ce", "qh", "lab_head", "audit_head", "hr_0") if i in S}
+    if (day.month, day.day) == (1, 1):
+        D.notices.append({"t": at(day, 9 * 60), "cat": "신년사", "title": f"[신년사] {day.year}년을 열며", "body": f"회장입니다. {fact} 맞힌 것보다 틀린 것을 지우지 않은 것이 우리의 자산입니다. 올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적겠습니다. {S['chairman']['name']} 드림. 시무식은 {first.month}월 {first.day}일 09:10 10층 AURUM 홀에서 엽니다."})
+        D.say(9 * 60, "행사", f"회장이 {day.year}년 신년사를 냈다. 시무식은 {first.month}월 {first.day}일 아침 AURUM 홀에서 연다.", ["chairman"])
+        mem = ["chairman"] + list(wish)
+        D.dm(9 * 60 + 6, "chairman", None, [("chairman", "새해입니다. 신년사는 공지에 올렸습니다. 올해도 숫자로 말합시다.")] + [(i, w) for i, w in wish.items()], ch="grp:새해-chairman", members=mem)
+        for i in A:
+            A[i]["mood"] = min(1, A[i]["mood"] + .03)
+        return
+    m0, hall = 9 * 60 + 10, "event_hall"
+    stage = [i for i in ("vc", "cio", "ce", "qh", "lab_head") if i in S and D.free(i, m0, m0 + 20)]
+    crowd = [i for i in sorted((i for i in S if not S[i].get("branch") and i not in stage and i != "chairman"), key=lambda i: -S[i]["power"]) if D.free(i, m0, m0 + 20)][:40]
+    if not D.free("chairman", m0, m0 + 20):
+        return
+    lines = [["A", f"{day.year}년 시무식을 시작하겠습니다."], ["A", fact], ["A", "올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적습니다. 그것 하나만 지킵시다."]]
+    lines += [[str(k), wish[i]] for k, i in enumerate(stage) if i in wish][:3] + [["A", "새해 복 많이 받으십시오. 이상입니다."], ["*", "새해 복 많이 받으세요!"]]
+    D.add(m0, "ceremony", "chairman", hall, lines[0][1], dur=18, with_=stage + crowd, title=f"{day.year}년 시무식", dlg=lines, winners=len(stage))
+    D.say(m0, "행사", f"{day.year}년 시무식이 10F AURUM 홀에서 열렸다. 회장과 임원 {len(stage)}명이 단상에 섰고 {len(crowd)}명이 함께했다.", ["chairman"] + stage)
+    for i in A:
+        A[i]["mood"] = min(1, A[i]["mood"] + .02)
+
+
 HOT = {"직설적", "고집 셈", "카리스마", "승부욕 강함", "경쟁적", "대담함", "열정적"}
 COLD = {"과묵함", "냉철함", "쿨함", "예민함", "수줍음", "조용함", "츤데레"}
 
@@ -1551,6 +1588,7 @@ def simulate(day, roster, stocks, cut=None):
         rivalry(D)
     import night
     night.run(D)
+    newyear(D)
     aw = awards(D)
     moved = []
     for k, v in st["rel"].items():

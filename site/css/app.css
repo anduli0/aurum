@@ -631,3 +631,5 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 .co-bar .daypick { flex: 1 1 100%; } .timebar .daypick { order: 6; flex: 1 1 100%; }
 /* 순위표: 점수 칸이 카드 밖으로 나가지 않게 */
 .co-grid aside .t.rk { width: 100%; table-layout: fixed; } .co-grid aside .t.rk th { white-space: normal; } .co-grid aside .t.rk th:first-child, .co-grid aside .t.rk td:first-child { width: 44px; } .co-grid aside .t.rk th.n, .co-grid aside .t.rk td.n { width: 92px; } .co-grid aside .co-card { overflow: hidden; }
+.sheet { scrollbar-width: none; } .sheet::-webkit-scrollbar { display: none; }
+.sbar { position: fixed; width: 4px; border-radius: 4px; background: linear-gradient(#e2c27a, #b08a34); box-shadow: 0 0 0 1px rgba(20,33,61,.18); pointer-events: none; z-index: 61; display: none; }

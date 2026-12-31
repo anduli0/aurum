@@ -104,6 +104,10 @@ export function openModal(html, onMount) {
   m.hidden = false;
   m.querySelector('[data-close]').focus();
   onMount && onMount(m.querySelector('.sheet'));
+  { const sh = m.querySelector('.sheet'), bar = document.createElement('i'); bar.className = 'sbar'; m.appendChild(bar);
+    const upd = () => { const r = sh.getBoundingClientRect(), over = sh.scrollHeight - sh.clientHeight; if (over < 4) { bar.style.display = 'none'; return; } const h = Math.max(36, r.height * sh.clientHeight / sh.scrollHeight);
+      bar.style.cssText = `display:block;left:${r.right - 7}px;top:${r.top + 6 + (r.height - h - 12) * sh.scrollTop / over}px;height:${h}px`; };
+    sh.addEventListener('scroll', upd, { passive: true }); new ResizeObserver(upd).observe(sh); new MutationObserver(upd).observe(sh, { childList: true, subtree: true }); requestAnimationFrame(upd); }
 }
 export function closeModal() { const m = modal(); m.hidden = true; m.innerHTML = ''; lastFocus && lastFocus.focus && lastFocus.focus(); }
 document.addEventListener('click', e => {
