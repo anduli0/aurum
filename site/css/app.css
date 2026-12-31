@@ -662,3 +662,10 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 /* 뒤로 가기: 머리줄이 아니라 본문 맨 위에 둔다 */
 .goback, .goback:not([hidden]) { display: none; }
 @media (max-width: 760px) { .goback:not([hidden]) { display: inline-flex; align-items: center; gap: 2px; width: auto; height: auto; margin: 10px 0 -4px 12px; padding: 6px 12px 6px 6px; border-radius: 99px; background: #eef1f5; color: #14213d; font: 600 14.5px var(--sans); align-self: flex-start; } .goback svg { width: 18px; height: 18px; } body:has(.back-tl) .goback { display: none; } }
+/* 넓은 화면: 오늘의 헤드라인을 건물 그림 아래에 크게 둔다 */
+@media (min-width: 1101px) {
+  .bld-wrap .side-col { display: contents; } .bld-wrap > div:first-child { grid-column: 1; grid-row: 1 / span 2; } .bld-wrap #bsa { grid-column: 2; grid-row: 1; } .bld-wrap #dir { grid-column: 2; grid-row: 2; }
+  .bld-wrap #headline { grid-column: 1; grid-row: 3; padding: 26px 30px; margin-top: 4px; }
+  #headline .eyebrow { font-size: 15px; } #headline .ttl { font: 600 30px/1.4 var(--sans); margin: 10px 0 16px; } #headline .ttl + .small { font-size: 15.5px; }
+  #headline .mini-rank { gap: 36px; margin-top: 6px; } #headline .mini-rank ol { font-size: 18px; } #headline .mini-rank li { padding: 8px 0; } #headline li, #headline p { font-size: 17px; }
+}
