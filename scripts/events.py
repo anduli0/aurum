@@ -166,9 +166,6 @@ def demo_day(day, D=None):
         if D:
             D.praised(f"head_{did}", g["senior"])
         add(at(day, "16:20", k * 5), "praise", f"head_{did}", g["senior"], x[0], dur=2, dlg=[["A", x[0]], ["B", x[1]]])
-    if r.random() < 0.6:
-        add(at(day, "11:20"), "client_request", "client_1", "client_desk", "종목 요청서 접수했습니다.", dur=6)
-        add(at(day, "11:30"), "consult", "client_1", "client_head", "요청 형식 검사 끝났습니다.", dur=5)
     # 장전 확정
     for k, s in enumerate(desks["consumer"]):
         if s["market"] == "PA":

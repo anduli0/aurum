@@ -31,6 +31,10 @@ def main(offline=False):
         import company
         company.build()
         uni = read_json(COMPANY / "universe.json")
+    if not offline:
+        import intake
+        if intake.process(t0):  # 오너의 종목 분석 지시 (1F 창구)
+            uni = read_json(COMPANY / "universe.json")
     import needs
     needs.sync(t0)  # 비어 있는 자리, 직원이 낸 요청을 살피고 채용을 명부에 반영한다
     stocks = uni["stocks"]
@@ -327,7 +331,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     w = read_json(DATA / "raw" / "weather.json")
     if w:
         write_json(API / "weather.json", w)
-    write_json(API / "requests.json", {"note": "요청 창구는 저장소의 이슈 양식이다. 요청자 이름은 싣지 않는다.", "items": []})
+    write_json(API / "requests.json", {"note": "1F 창구에서 종목을 적어 올리면 다음 갱신(약 5분) 때 처리한다.", "items": [{k: x.get(k) for k in ("q", "kind", "at", "status", "reason", "ticker", "name")} for x in (read_json(DATA / "intake" / "log.json") or [])][::-1][:30]})
     (API / "org").mkdir(parents=True, exist_ok=True)
     ro = read_json(COMPANY / "roster.json")
     bonus = (read_json(DATA / "society" / "state.json") or {}).get("bonus", {})

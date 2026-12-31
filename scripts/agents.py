@@ -102,7 +102,7 @@ def brief(day=None):
             cross = cross[(sum(map(ord, i)) * 7 % max(1, len(cross) - 6)):][:6] if not s.get("branch") else []
             cand = {c["id"]: c["title"] for c in close} | {x["id"]: x["title"] for x in same_floor + cross}
             people.append({"id": i, "title": s["title"], "rank": s["rank"], "dept": s["dept"], "gender": s["look"]["g"],
-                           "personality": s["personality"], "work_style": s["work_style"], "hobby": s["hobby"], "quirk": s["quirk"],
+                           "personality": s["personality"], "work_style": s["work_style"], "strength": s["strength"], "weakness": s["weakness"], "duties": s.get("duties"), "hobby": s["hobby"], "quirk": s["quirk"],
                            "tendency": s["tendency"], "speech": s.get("speech") or f"{s['voice']['reg']} 말투. 말을 꺼낼 때 " + ", ".join(s["voice"]["open"]) + " 같은 버릇이 있다", "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
                            "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
                            "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "forecast_task": {t: task[t] for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") else None, "branch": s.get("branch"),

@@ -22,7 +22,7 @@ export async function viewStocks(main) {
     </div>
     <div id="board"></div>
     <hr class="rule"><h2 class="sec"><span class="rn">REQ</span>종목 요청 현황</h2>
-    ${req.items.length ? '' : `<div class="empty"><b>접수된 요청이 없습니다</b>${esc(req.note)}</div>`}`;
+    ${req.items.length ? `<div class="scroll-x"><table class="t"><tr><th>접수</th><th>종목</th><th>결과</th><th>내용</th></tr>${req.items.map(x => `<tr><td class="num small">${kstTime(x.at)}</td><td>${x.ticker && x.status === '편입' ? `<a href="#/stock/${x.ticker}" style="color:var(--acc)">${esc(x.name || x.q)}</a>` : esc(x.name || x.q)}</td><td><span class="tag ${x.status === '편입' ? 'green' : x.status === '보류' ? 'gold' : 'red'}">${esc(x.status)}</span></td><td class="small">${esc(x.reason)}</td></tr>`).join('')}</table></div>` : `<div class="empty"><b>접수된 요청이 없습니다</b>${esc(req.note)}</div>`}`;
   const desks = Object.fromEntries(uni.desks.map(d => [d.id, d]));
   const card = c => {
     const s = S.get(c.senior), cl = c.close, m = c.m12;

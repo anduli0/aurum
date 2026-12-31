@@ -171,6 +171,7 @@ LAST = ["Ainsworth", "Blackwood", "Carrow", "Davenport", "Ellery", "Fairfax", "G
 def build():
     uni = read_json(COMPANY / "universe.json")
     stocks, desks = uni["stocks"], {d["id"]: d for d in uni["desks"]}
+    core, late = [s for s in stocks if not s.get("added")], [s for s in stocks if s.get("added")]  # late: 오너 지시로 나중에 편입한 종목 (intake.py)
     staff, used = [], {"Silas Ainsworth"}  # CPO가 Jessie로 바뀌기 전 이름. 다른 직원 이름·이력이 연쇄로 바뀌지 않게 비워 둔다
 
     def name(gender, r):
@@ -222,7 +223,7 @@ def build():
              "health": ("헬스케어 과장", "Owen Pryce", "m")}
     for did, (t, nm, g) in heads.items():
         add(f"head_{did}", t, "과장", "RA 미시", f"{did}_head", nm, g, desk=did, cover=[s["ticker"] for s in stocks if s["desk"] == did])
-    for s in stocks:
+    for s in core:
         tk, nm, did = s["ticker"].lower(), s["name"], s["desk"]
         room = f"{did}_desk"
         sr = add(f"{tk}_sr", f"{nm} 수석", "수석 애널리스트", "RA 미시", room, desk=did, cover=[s["ticker"]])
@@ -306,7 +307,7 @@ def build():
             desk=next((x["desk"] for x in stocks if x["ticker"] in s["cover"]), None))
     by = {s["id"]: s for s in staff}
     # 야간조: 미국 장(22:30~05:00 KST)을 두 종목에 한 명꼴로 돌아가며 지킨다. nights 는 근무하는 밤의 요일(월=0 … 금=4)
-    for i, s in enumerate(x for x in stocks if x["market"] == "US"):
+    for i, s in enumerate(x for x in core if x["market"] == "US"):
         crew = [s["team"][1], s["team"][2] + "_ra", s["team"][2], s["team"][1] + "_ra"]
         for k, n in enumerate(n for n in range(5) if (n + i) % 2 == 0):
             by[crew[(i // 2 + k) % 4]].setdefault("nights", []).append(n)
@@ -324,14 +325,14 @@ def build():
         if s["id"].startswith(("oil_", "sns_")):
             link(s["id"][:3] + "_0", s["id"])
 
-    for s in stocks:
+    for s in core:
         sr, a1, a2 = s["team"]
         link(sr, a1), link(sr, a2), link(f"head_{s['desk']}", sr)
         by[a1]["rel"]["collab"].append(a2), by[a2]["rel"]["collab"].append(a1)
     for did in heads:
         link("cio", f"head_{did}")
     for did in heads:
-        srs = [s["senior"] for s in stocks if s["desk"] == did]
+        srs = [s["senior"] for s in core if s["desk"] == did]
         for i, sid in enumerate(srs):
             by[sid]["rel"]["rival"] = srs[(i + 1) % len(srs)]
     pairs = [("cio", "ce"), ("head_bigtech", "head_semi"), ("head_growth", "head_consumer"),
@@ -339,7 +340,7 @@ def build():
     for a, b in pairs:
         by[a]["rel"]["rival"] = b
         by[b]["rel"]["rival"] = by[b]["rel"]["rival"] or a
-    for i, s in enumerate(stocks):
+    for i, s in enumerate(core):
         by[s["senior"]]["rel"]["collab"].append(f"macro_{1 + i % 12}")
     link("vc", "cio"), link("vc", "ce"), link("vc", "qh"), link("chairman", "vc")
     link("head_macro", "macro_1"), link("audit_head", "comp_0")
@@ -390,6 +391,20 @@ def build():
         link("brief_0", f"brief_{i}")
     by["brief_2"]["rel"]["collab"].append("hr_2")
 
+    for s in late:  # 새로 편입한 종목의 팀. 기존 직원의 이름과 얼굴이 바뀌지 않게 맨 뒤에 만든다
+        tk, nm, did, room = s["ticker"].lower(), s["name"], s["desk"], s.get("room") or f"{s['desk']}_desk"
+        ids = []
+        for sid, t, rank in ((f"{tk}_sr", f"{nm} 수석", "수석 애널리스트"), (f"{tk}_fin", f"{nm} 재무 담당 애널리스트", "애널리스트"), (f"{tk}_biz", f"{nm} 사업 담당 애널리스트", "애널리스트"),
+                             (f"{tk}_fin_ra", f"{nm} 재무 리서치 어시스턴트", "리서치 어시스턴트"), (f"{tk}_biz_ra", f"{nm} 사업 리서치 어시스턴트", "리서치 어시스턴트")):
+            add(sid, t, rank, "RA 미시", room, desk=did, cover=[s["ticker"]], new_hire=True)
+            staff[-1]["joined"] = s["added"]
+            by[sid] = staff[-1]
+            ids.append(sid)
+        sr, a1, a2 = ids[:3]
+        s["senior"], s["team"] = sr, [sr, a1, a2]
+        link(sr, a1), link(sr, a2), link(f"head_{did}", sr), link(a1, ids[3]), link(a2, ids[4])
+        by[a1]["rel"]["collab"].append(a2), by[a2]["rel"]["collab"].append(a1)
+        by[sr]["rel"]["rival"] = next((x["senior"] for x in core if x["desk"] == did), None)
     # 요청으로 뽑은 사람들 (needs.py 가 company/hires.json 에 쌓는다). 기존 직원의 이름과 얼굴이 바뀌지 않게 맨 뒤에 더한다
     for h in read_json(COMPANY / "hires.json") or []:
         if h["start"] <= now_kst().date().isoformat():
@@ -423,6 +438,9 @@ def build():
     for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
         x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]  # 박사 학위 없는 사람에게 박사 논문상은 없다
         x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
+    import habits
+    for x in staff:
+        x["hours"] = habits.hours(x)  # 일하는 방식에 따른 출퇴근 시각 차이(분)
     import duties
     duties.assign(staff, stocks, {k: d["name"] for k, d in desks.items()}, staffing.MACRO_KW)  # 사람마다 정해진 자기 일
     voice.assign(staff)  # 사람마다 다른 말투와 말버릇
@@ -477,7 +495,9 @@ def layout(by):
     for s in sorted(by.values(), key=lambda s: -s["power"]):  # 파워가 높을수록 창가(위쪽 줄 앞자리)
         room_members.setdefault(s["room"], []).append(s["id"])
     out = []
+    extra = read_json(COMPANY / "rooms.json") or {}  # 자리가 모자라 새로 낸 방 (intake.py)
     for fid, name, desc, rooms in FLOORS:
+        rooms = rooms + [tuple(r) for r in extra.get(fid, [])]
         x_top = x_bot = X0
         CORR_Y = 20 + (TALL if fid in TALL_TOP else LOW)
         H = CORR_Y + CORR_H + (TALL if fid in TALL_BOT else LOW) + 20

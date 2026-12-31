@@ -8,6 +8,7 @@
 import datetime as dt
 
 import coach
+import habits
 import council
 from common import API, DATA, read_json, write_json
 
@@ -91,9 +92,10 @@ def scene(D, a, b, t, again=None):
     ASK = ["언제 그 판단을 접겠습니까?", "틀렸다는 걸 무엇으로 알 수 있습니까?", "반대로 볼 조건은 뭡니까?", "어디까지 가면 생각을 바꿉니까?"]
     ask = ASK[sum(map(ord, a + ps[0]["key"])) % len(ASK)]
     out = [[["A", ps[0]["claim"]], ["A", ps[0]["why"]], ["B", coach.line(b, 5, a + ps[0]["key"], q=ask)], ["A", ps[0]["flip"]], ["B", ps[0]["word"]]]]
+    out[0] = habits.shape(D.S[a], ps[0], out[0])  # 말하는 순서와 방식은 그 사람의 일하는 방식대로
     if len(ps) > 1:
         ps[1]["t"] = again or t + 19
-        out.append([["A", "지적하신 곳을 다시 봤습니다. " + ps[1]["claim"]], ["A", ps[1]["why"]], ["B", ps[1]["word"]]])
+        out.append([["A", ("제가 틀렸습니다. 다시 봤습니다. " if D.S[a]["strength"] == "틀렸을 때 가장 먼저 인정한다" else "지적하신 곳을 다시 봤습니다. ") + ps[1]["claim"]], ["A", ps[1]["why"]], ["B", ps[1]["word"]]])
     return out
 
 

@@ -15,6 +15,7 @@ import events as evmod
 import feeds
 import market
 import quant
+import habits
 import threads
 import work
 import voice
@@ -153,8 +154,9 @@ class Day:
         else:
             A["no"] += 1
             A["rep"] = max(1, A["rep"] - .6)
-            A["mood"] = max(0, A["mood"] - .08 * (1 + self.tr[a]["N"]))
-            A["stress"] = min(1, A["stress"] + .07 * (1 + self.tr[a]["N"]))
+            fm, fs = habits.feel(self, a, "reject")
+            A["mood"] = max(0, A["mood"] - .08 * (1 + self.tr[a]["N"]) * fm)
+            A["stress"] = min(1, A["stress"] + .07 * (1 + self.tr[a]["N"]) * fs)
             self.soc.bump(self.st, a, b, aff=-1.2 * (1.2 - self.tr[a]["A"]), why=f"{what} 반려", day=self.day)
 
     def pick_praise(self, ids):
@@ -172,7 +174,7 @@ class Day:
     def praised(self, a, b):
         self.A[b]["praise"] += 1
         self.A[b]["rep"] = min(99, self.A[b]["rep"] + 1)
-        self.A[b]["mood"] = min(1, self.A[b]["mood"] + .1)
+        self.A[b]["mood"] = min(1, self.A[b]["mood"] + .1 * habits.feel(self, b, "praise")[0])
         self.A[b]["month"] += 2
         self.soc.bump(self.st, a, b, aff=2.5, why="칭찬", day=self.day)
 
@@ -366,6 +368,8 @@ def room_busy(D, room, m, dur):
 
 
 def run(D, title, kind, chair, room, m, dur, att):
+    if D.S[chair]["strength"] == "회의를 20분 안에 끝낸다":
+        dur = min(dur, 20)
     S, A, people = D.S, D.A, [chair] + att
     # 발언 순서는 파워 순서(포상 가산 포함)
     order = sorted(people, key=lambda i: -(S[i]["power"] + D.st["bonus"].get(i, 0)))
@@ -471,6 +475,15 @@ def socials(D):
 
     def chat(g, m, dur, place, kind):
         """대화 한 판: 소식 하나와 사적인 이야기. 친밀도가 오른다."""
+        why = habits.open_to(D, g[0], m)
+        skip = [(j, habits.open_to(D, j, m)) for j in g[1:]]
+        for j, w in skip:  # 그 사람의 일하는 방식 때문에 이번 청은 넘긴다
+            if w and getattr(D, "_declined", 0) < 6:
+                D._declined = getattr(D, "_declined", 0) + 1
+                D.say(m - 5, "커피챗", f"{josa(S[j]['title'], '은', '는')} {w} {S[g[0]]['title']}의 청을 다음으로 미뤘다.", [j, g[0]])
+        g = [g[0]] + [j for j, w in skip if not w]
+        if why or len(g) < 2:
+            return None
         a = g[0]
         tb = table(place, m, dur)
         if tb == -1:  # 자리가 없으면 이번에는 같이 가지 않는다
@@ -957,6 +970,25 @@ def hires(D):
         D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청을 CPO가 승인했다. {', '.join(D.S[i]['title'] + ' ' + D.S[i]['name'] for i in new)}."})
 
 
+def intake(D):
+    """오너의 종목 분석 지시가 1F 창구에 들어와 팀이 신설되기까지 (intake.py 가 실제로 처리한 건)."""
+    for x in read_json(DATA / "intake" / "log.json") or []:
+        if x["at"][:10] != D.day.isoformat():
+            continue
+        m, q = int(x["at"][11:13]) * 60 + int(x["at"][14:16]), x.get("name") or x["q"]
+        D.add(m, "client_request", "client_1", "client_desk", f"오너 지시 접수: {q} 분석.", dur=6)
+        D.memo(m + 2, "client_1", "client_head", "오너 지시 접수", f"오너가 {q} 분석을 지시했습니다. 종목 확인 결과: {x['reason']}.")
+        if x["status"] != "편입":
+            D.say(m + 6, "신종목", f"[오너 지시] {q}: {x['status']}. {x['reason']}.", ["client_1", "client_head"])
+            continue
+        team, head, nr = [i for i in D.S if i.startswith(x["ticker"].lower() + "_")], f"head_{x['desk']}", x.get("new_room")
+        D.memo(m + 6, "client_head", "hr_0", f"팀 신설 요청: {q}", f"오너 지시로 {josa(q, '을', '를')} 분석 종목에 넣습니다. {x['desk_name']} 데스크에 담당 팀을 꾸려 주십시오.")
+        D.dm(m + 9, "hr_0", head, [("hr_0", f"{q} 팀을 과장님 데스크에 신설합니다. 수석 한 명, 애널리스트 둘, 어시스턴트 둘입니다."), (head, "받겠습니다. 지금 방에는 자리가 없습니다만." if nr else "받겠습니다. 자리는 어디로 잡습니까?"),
+                                   ("hr_0", f"{nr['floor']}에 '{nr['name']}' 방을 새로 냈습니다." if nr else "지금 데스크 방 빈 구획에 앉힙니다.")])
+        D.say(m + 15, "인사", f"[CPO 결정] 팀 신설: 오너 지시로 {q}({x['ticker']}) 팀 {len(team)}명을 {x['desk_name']} 데스크에 꾸렸다." + (f" 자리가 모자라 {nr['floor']}에 '{nr['name']}' 방을 새로 냈다." if nr else ""), ["hr_0", head] + team[:3])
+        D.notices.append({"t": at(D.day, m + 20), "cat": "인사", "title": f"[인사] {q} 팀 신설", "body": f"오너 지시로 {q}({x['ticker']})를 분석 종목에 넣고 {x['desk_name']} 데스크에 {len(team)}명 팀을 신설했다. 다음 갱신부터 예측과 리포트가 나온다.", "ref": f"#/stock/{x['ticker']}"})
+
+
 def requests(D):
     """직원이 스스로 낸 요청과 받은 부서의 답 (needs.py 가 처리한 결과)."""
     for x in read_json(DATA / "needs" / f"{D.day.isoformat()}.json") or []:
@@ -1336,8 +1368,10 @@ def simulate(day, roster, stocks, cut=None):
         records_routine(D)
         exec_people(D)
         hires(D)
+        intake(D)
         requests(D)
         miru(D)
+        habits.daily(D)
         socials(D)
         rest(D)
         secretaries(D)

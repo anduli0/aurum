@@ -54,7 +54,7 @@ def macro(k):
     loud = [f"{n} 변화를 첫 문단에 넣어야 합니다.", f"{josa(n, '을', '를')} 빼고는 오늘 판단을 설명할 수 없다고 봅니다."]
     m = MEAN[k][0 if up else 1] if s["big"] else MEAN[k][2]
     return {"key": k, "mat": s["big"], "subj": n, "pos": loud if s["big"] else calm, "why": f"{josa(n, '은', '는')} 20거래일 동안 {s['chs']} 움직여 지금 {s['last']}입니다. {m}.",
-            "flip": f"{josa(n, '이', '가')} {josa(s['hi'], '을', '를')} 넘거나 {s['lo']} 아래로 내려가면 제가 먼저 다시 올리겠습니다.", "dec": f"{josa(n, '은', '는')} {'본문 첫 문단에' if s['big'] else '한 줄로만 언급'}", "do": f"{n} 20일 범위({s['lo']}~{s['hi']}) 이탈 확인"}
+            "flip": f"{josa(n, '이', '가')} {josa(s['hi'], '을', '를')} 넘거나 {s['lo']} 아래로 내려가면 제가 이 안건을 회의에 다시 올리겠습니다.", "dec": f"{josa(n, '은', '는')} {'본문 첫 문단에' if s['big'] else '한 줄로만 언급'}", "do": f"{n} 20일 범위({s['lo']}~{s['hi']}) 이탈 확인"}
 
 
 def stock(D, t, role="sr"):

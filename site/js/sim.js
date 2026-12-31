@@ -94,8 +94,9 @@ function presence(W, TL, id) {
   if (wd === 6) { if (day.length) out.push([day[0].s - 20 - r() * 10, day[day.length - 1].e + 10 + r() * 20]); }
   else if (wd > 0 && !off) {
     const exec = ['회장', '부회장', 'C-Level'].includes(s.rank), ra = s.rank === '리서치 어시스턴트';
-    const a = Math.min((exec ? 400 : ra ? 340 : 350) + r() * 20, day.length ? day[0].s - 5 - r() * 4 : 1e9);
-    const b = Math.max((exec ? 1080 : ra ? 1170 : 1110) + r() * 90, day.length ? day[day.length - 1].e + 8 : 0);
+    const hh = s.hours || [0, 0]; // 새벽형은 일찍, 막판에 몰아 하는 사람은 늦게
+    const a = Math.min((exec ? 400 : ra ? 340 : 350) + r() * 20 + hh[0], day.length ? day[0].s - 5 - r() * 4 : 1e9);
+    const b = Math.max((exec ? 1080 : ra ? 1170 : 1110) + r() * 90 + hh[1], day.length ? day[day.length - 1].e + 8 : 0);
     out.push([a, b]);
   }
   if (night) out.push([1290 + r() * 30, 1450]);

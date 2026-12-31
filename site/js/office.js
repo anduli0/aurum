@@ -246,7 +246,7 @@ function paintRoom(c, r, fl, books) {
 
 const RANK = { '수석 애널리스트': '수석', '애널리스트': '분석가', '리서치 어시스턴트': 'RA', '선임연구원': '선임', '연구실장': '실장', '연구원': '연구원', '현지 애널리스트': '현지', '매니저': '매니저', '팀장': '팀장', '비서': '비서', '과장': '과장', 'C-Level': '', '부회장': '부회장', '회장': '회장', '연구소장': '소장', '부소장': '부소장', '감사본부장': '본부장', '지사장': '지사장' };
 const DOLLS = ['#e8c39e', '#f2b8c6', '#b9d7f0', '#f6e08a', '#cfe8c2'];
-function drawDesk(c, s, on, t, big, why, plate, doll) {
+function drawDesk(c, s, on, t, big, why, plate, doll, where) {
   const w = big ? 76 : 40, x = s.x - w / 2, y = s.y - 8;
   c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x + 2, y + 18, w, 4);
   c.fillStyle = big ? '#3e2a1c' : LOOK?.desk || '#6b4a32'; rr(c, x, y, w, 14, 2); c.fill();
@@ -259,14 +259,17 @@ function drawDesk(c, s, on, t, big, why, plate, doll) {
   if (on) { c.fillStyle = '#9fd0ff'; c.fillRect(mx + 1, my + 9, 12, 1); }
   if (big) { c.fillStyle = '#efe8da'; c.fillRect(s.x - 28, y + 2, 14, 9); c.fillStyle = '#c9a24b'; c.fillRect(s.x - 6, y + 4, 12, 3); }
   else { c.fillStyle = '#e9e2d3'; c.fillRect(s.x - 14, y + 3, 9, 6); }
-  if (why) { // 자리 비움 팻말: 어디 갔는지 적는다
-    c.font = '700 8.2px "Pretendard Variable"'; const tw = c.measureText(why).width + 9;
-    c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, s.x - tw / 2 + 1, y - 11, tw, 12, 2); c.fill();
-    c.fillStyle = why === '퇴근' || why === '출근 전' || why.startsWith('야간') ? '#cfc4ae' : '#fff6dc'; rr(c, s.x - tw / 2, y - 12.5, tw, 12, 2); c.fill();
-    c.strokeStyle = '#8a7440'; c.lineWidth = 0.7; c.stroke(); c.fillStyle = '#4a3420'; c.textAlign = 'center'; c.fillText(why, s.x, y - 3.8);
+  if (why) { // 자리 비움 팻말: 왜 비웠는지, 그리고 지금 어디 있는지
+    c.font = '700 9.4px "Pretendard Variable"'; const w1 = c.measureText(why).width; c.font = '700 8px "Pretendard Variable"'; const w2 = where ? c.measureText('▸ ' + where).width : 0;
+    const tw = Math.max(w1, w2) + 10, th = where ? 24 : 13.5, ty = y - 13 - (where ? 10.5 : 0);
+    c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, s.x - tw / 2 + 1, ty + 1.5, tw, th, 2.5); c.fill();
+    c.fillStyle = why === '퇴근' || why === '출근 전' || why.startsWith('야간') ? '#cfc4ae' : '#fff6dc'; rr(c, s.x - tw / 2, ty, tw, th, 2.5); c.fill();
+    c.strokeStyle = where ? '#1b4f9c' : '#8a7440'; c.lineWidth = where ? 1.1 : 0.7; c.stroke(); c.textAlign = 'center';
+    c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#4a3420'; c.fillText(why, s.x, ty + 10);
+    if (where) { c.font = '700 8px "Pretendard Variable"'; c.fillStyle = '#1b4f9c'; c.fillText('▸ ' + where, s.x, ty + 20.5); }
   }
   if (plate) { // 책상 앞 명패: 직급과 이름
-    c.font = '600 6.6px "Pretendard Variable"'; const tw = Math.min(w + 14, c.measureText(plate).width + 6);
+    c.font = '600 7.4px "Pretendard Variable"'; const tw = Math.min(w + 18, c.measureText(plate).width + 6);
     c.fillStyle = '#17140f'; rr(c, s.x - tw / 2, y + 12.2, tw, 8.8, 1); c.fill(); c.strokeStyle = 'rgba(201,162,75,.6)'; c.lineWidth = .5; c.stroke();
     c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.fillText(plate, s.x, y + 19, tw - 2);
   }
@@ -330,7 +333,7 @@ function drawExit(c, r) {
   c.fillStyle = '#e2c27a'; c.beginPath(); c.arc(dx + 13.6, y + h / 2 + 1, 1.7, 0, 7); c.fill();
   c.font = '700 7px "Pretendard Variable"'; c.textAlign = 'center'; c.fillStyle = '#fff'; c.fillText('나가기', dx, y + 28);
   c.font = '700 8.5px "Pretendard Variable"'; const tw = c.measureText(r.name).width + 12; // 문 위 명판: 방 이름
-  c.fillStyle = '#17140f'; rr(c, dx - tw / 2, y - 16, tw, 12, 2); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .7; c.stroke(); c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, y - 7.2);
+  c.fillStyle = '#17140f'; rr(c, dx - tw / 2, y - 14, tw, 12, 2); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .7; c.stroke(); c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, y - 5.2);
 }
 function roomAt(fl, x, y) { return fl.rooms.find(r => x >= r.rect[0] - 2 && x <= r.rect[0] + r.rect[2] + 2 && y >= r.rect[1] - 2 && y <= r.rect[1] + r.rect[3] + 2); }
 function route(fl, a, b) {
@@ -402,9 +405,9 @@ export async function viewFloor(main, fid, q) {
   const books = 0;
 
   const fit = () => {
-    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 54), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 62)] : [0, 0, fl.w, fl.h];
+    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 47), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 55)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
-    ox = rx; oy = ry; scale = focus ? Math.min(2.6, w / rw) : Math.max(0.28, Math.min(1.35, (w / fl.w) * (window.innerWidth <= 760 ? 1.3 : 1))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw) : Math.max(0.5, Math.min(1.7, (w / fl.w) * (window.innerWidth <= 760 ? 2 : 1.15))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
     cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px';
@@ -550,9 +553,11 @@ export async function viewFloor(main, fid, q) {
       const a = actors.get(s.id), on = a?.vis && a.state?.type && !a.moving && Math.hypot(a.x - s.x, a.y - s.y) < 2;
       const atSeat = a?.vis && Math.hypot(a.x - s.x, a.y - s.y) < 12, st0 = stateAt(W, TL, s.id, T);
       const why = atSeat || !st0 ? null : st0.why || '자리 비움';
+      let where = null; // 자리를 비운 사람이 지금 있는 곳
+      if (why && !st0.away && st0.floor) { const f2 = st0.floor === fid ? fl : floors.floors.find(f => f.id === st0.floor), r2 = f2 && roomAt(f2, st0.x, st0.y); if (st0.floor !== fid || (r2 && r2.id !== r.id)) where = `${st0.floor !== fid ? st0.floor + ' ' : ''}${r2 ? r2.name : '복도'}`; }
       const p = W.staff.get(s.id), plate = p && (p.dept === 'HR' ? `${p.id === 'hr_5' ? 'Miru' : p.name.split(' ')[0]}님` : `${RANK[p.rank] ?? ''}${RANK[p.rank] ? ' ' : ''}${p.rank === 'C-Level' ? p.title + ' ' : ''}${p.name.split(' ').pop()}`); // HR은 직급 없이 이름에 '님'
       const doll = (r.vibe?.chat ?? 0) >= 0.3 && hash(s.id + 'doll') % 4 === 0 ? DOLLS[hash(s.id) % DOLLS.length] : null; // 분위기가 밝은 방일수록 책상에 인형이 있다
-      draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big, why, plate, doll) });
+      draws.push({ y: s.y + 0.5, f: () => drawDesk(c, s, on, t, s.big, why, plate, doll, where) });
     }
     for (const a of actors.values()) {
       if (!a.vis || (a.state?.inside && !a.path.length)) continue;
@@ -562,7 +567,7 @@ export async function viewFloor(main, fid, q) {
       draws.push({
         y: a.y, a, f: () => {
           c.save(); c.translate(a.x, a.y);
-          if (st.hl === a.id) { c.strokeStyle = `rgba(226,194,122,${0.6 + Math.sin(t * 5) * 0.4})`; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 16, 5, 0, 0, 7); c.stroke(); }
+          if (st.hl === a.id) { c.strokeStyle = `rgba(27,79,156,${0.65 + Math.sin(t * 5) * 0.35})`; c.lineWidth = 2.6; c.beginPath(); c.ellipse(0, 0, 18, 6, 0, 0, 7); c.stroke(); const by = -58 + Math.sin(t * 4) * 3; c.fillStyle = '#1b4f9c'; c.beginPath(); c.moveTo(-7, by - 9); c.lineTo(7, by - 9); c.lineTo(0, by); c.closePath(); c.fill(); } // 찾아온 사람: 머리 위 화살표
           const dir = a.moving ? a.dir : seated && S0.face === 'back' ? 'back' : S0.face === 'back' ? 'back' : S0.face === 'left' || S0.face === 'right' ? 'side' : 'front';
           const still = !a.moving;
           drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, bag: !!S0.commute, ...(S0.commute ? outfit(wx(br ? fid : 'SEL', st.day, T)) : {}), t: t + (hash(a.id) % 50) / 7, sit: seated,
@@ -694,6 +699,18 @@ export async function viewFloor(main, fid, q) {
       return;
     }
     if (!focus.parent) { const tm = teamsOf(focus).find(k => x >= k.rect[0] && x <= k.rect[0] + k.rect[2] && y >= k.rect[1] && y <= k.rect[1] + k.rect[3]); if (tm) return enter(tm); } // 팀이 여럿인 방에서는 팀 구획으로 한 번 더
+    if (r.id === 'client_desk') { // 1F 창구: 종목을 적어 분석을 지시한다
+      api('requests.json').catch(() => ({ items: [] })).then(req => {
+        openModal(`<div class="sheet-body"><div class="eyebrow">1F · 클라이언트팀 창구</div><h2 class="title" style="font-size:22px">종목 분석 지시</h2>
+          <form id="rq" style="display:flex;gap:8px;margin:12px 0"><input name="q" required maxlength="40" placeholder="종목명 또는 티커 (예: Netflix, NFLX)" aria-label="종목명 또는 티커" style="flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit"><button class="btn on">접수</button></form>
+          <p class="small muted">접수를 누르면 저장소의 종목 요청 양식이 채워져 열립니다. 거기서 올리면 다음 갱신 때 클라이언트팀이 종목을 확인하고, HR이 담당 팀을 신설합니다. 자리가 모자라면 방을 새로 냅니다. 미국과 파리 상장 종목을 받습니다.</p>
+          ${req.items.length ? `<h3 class="ph">최근 접수</h3><ul class="nl">${req.items.slice(0, 8).map(x => `<li><span class="tag ${x.status === '편입' ? 'green' : x.status === '보류' ? 'gold' : 'red'}">${esc(x.status)}</span> <b>${esc(x.name || x.q)}</b> <span class="num faint small">${kstTime(x.at)}</span><br><span class="small">${esc(x.reason)}</span></li>`).join('')}</ul>` : ''}</div>`, sh => {
+          sh.querySelector('#rq').onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (!q) return;
+            window.open(`https://github.com/anduli0/aurum/issues/new?${new URLSearchParams({ template: 'stock-request.yml', title: `[종목 요청] ${q}`, kind: '편입', name: q, ticker: q, exchange: '자동', reason: '오너 지시' })}`, '_blank', 'noopener'); };
+        });
+      });
+      return;
+    }
     if (r.id === 'archive') { // 기록보관소: 보관 중인 기록의 목록. 누르면 그 기록을 연다
       Promise.all([api('reports/index.json'), api('society/index.json'), api('universe.json'), api('records.json').catch(() => null)]).then(([reps, ds, uni, rec]) => {
         const days = ds.slice().reverse(), sec = (t, n, body, open) => `<details class="acc" ${open ? 'open' : ''}><summary><span><b>${t}</b></span><span class="tag">${n}</span></summary><div style="padding:10px 16px">${body}</div></details>`;
