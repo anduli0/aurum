@@ -85,6 +85,10 @@ const more = document.getElementById('more');
 more.onclick = () => { const open = document.body.classList.toggle('menu-open'); more.setAttribute('aria-expanded', open); };
 window.addEventListener('hashchange', () => { document.body.classList.remove('menu-open'); more.setAttribute('aria-expanded', 'false'); });
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
+// 뒤로 가기: 들어온 뒤 화면을 옮긴 적이 있으면 그 전 화면으로, 처음 연 화면이면 빌딩으로
+{ const gb = document.getElementById('goback'); let depth = 0; const show = () => { gb.hidden = /^#?\/?$/.test(location.hash); };
+  window.addEventListener('hashchange', () => { depth++; show(); }); show();
+  gb.onclick = () => { if (depth > 0 && history.length > 1) { depth = Math.max(0, depth - 2); history.back(); } else location.hash = '#/'; }; }
 window.addEventListener('hashchange', route);
 chrome();
 route();
