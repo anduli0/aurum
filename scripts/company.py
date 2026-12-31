@@ -477,12 +477,23 @@ def seats(room, members, by):
     per_row = max(1, (w - 30) // unit_w)
     if lab_room:  # 한 연구실(3명)이 줄을 넘지 않게
         per_row = max(3, per_row - per_row % 3)
+    if macro_room:  # 팀마다 새 줄에서 시작해야 줄 사이 칸막이로 팀을 나눌 수 있다 (None = 빈칸)
+        team = lambda u: MACRO_TEAM.get(by[u[0]]["title"].replace(" 담당", ""), 9)
+        padded = []
+        for i, u in enumerate(units):
+            if i and team(u) != team(units[i - 1]) and len(padded) % per_row:
+                padded += [None] * (per_row - len(padded) % per_row)
+            padded.append(u)
+        units = padded
     rows = (len(units) + per_row - 1) // per_row
     gap_y = min(136 if stock_room else 100, (h - 60) // max(rows, 1))
     out = []
     for i, unit in enumerate(units):
-        r, c = divmod(i, per_row)
-        n_in_row = min(per_row, len(units) - r * per_row)
+        if unit is None:
+            continue
+        r = i // per_row
+        row = units[r * per_row:(r + 1) * per_row]
+        c, n_in_row = sum(1 for u in row[:i - r * per_row] if u), sum(1 for u in row if u)
         ux = x + (w - n_in_row * unit_w) // 2 + c * unit_w
         uy = y + 74 + r * gap_y
         for j, sid in enumerate(unit):

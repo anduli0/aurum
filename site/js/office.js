@@ -196,8 +196,8 @@ function paintRoom(c, r, fl, books) {
     if (sameRow && a.x1 <= b.x0 + 4 && b.x0 - a.x1 < 60 && !G.some(g => g !== a && g !== b && g.x0 > a.x1 - 2 && g.x1 < b.x0 + 2 && g.y0 < a.y1 && a.y0 < g.y1)) {
       const mx = (a.x1 + b.x0) / 2; wall(mx, Math.max(a.y0, b.y0) - 4, mx, Math.min(a.y1, b.y1) + 2);
     }
-    if (!sameRow && a.y1 <= b.y0 + 6 && b.y0 - a.y1 < 40 && a.x0 < b.x1 && b.x0 < a.x1) {
-      const my = (a.y1 + b.y0) / 2 + 4; wall(Math.max(a.x0, b.x0) + 6, my, Math.min(a.x1, b.x1) - 6, my);
+    if (!sameRow && a.y1 <= b.y0 + 6 && b.y0 - a.y1 < 72 && a.x0 < b.x1 && b.x0 < a.x1) {
+      const my = (a.y1 + b.y0) / 2 + 4; wall(Math.min(a.x0, b.x0) + 6, my, Math.max(a.x1, b.x1) - 6, my);
     }
   }
   for (const g of G) {

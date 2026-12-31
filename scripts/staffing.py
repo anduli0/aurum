@@ -235,6 +235,9 @@ def make(sid, title, rank, dept, desk, r, new_hire=False):
         awards.append(r.choice(AWARDS[cert]))
     awards += r.sample(AWARDS["acad"], 1 if ra or r.random() < 0.7 else 0)
     awards += r.sample(AWARDS["scholar" if cert == "acad" else "pro"], 0 if ra else 2 if senior else (1 if r.random() < 0.5 else 0))
+    if sid.startswith("cafe_"):  # 바리스타는 명문대 학위가 아니라 커피 실무로 뽑는다 (직무에 맞는 채용)
+        edu = [{"school": "호텔외식조리 전문학교", "degree": "전문학사", "major": "바리스타·커피", "year": 2016}]
+        awards = ["SCA 바리스타 스킬 프로페셔널", "라떼아트 대회 입상"]
     return {
         "edu": edu, "career_list": career, "career": "신진 리서치 인재" if ra else bg[0], "awards": awards,
         "keywords": sorted(set(kws)), "joined": HIRED if new_hire else FOUNDED,
