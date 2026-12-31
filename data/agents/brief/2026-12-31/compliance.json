@@ -1,0 +1,402 @@
+{
+ "date": "2026-12-31",
+ "team": "compliance",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "comp_0",
+   "title": "Risk 관리 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "gender": "f",
+   "personality": [
+    "냉철함",
+    "승부욕 강함",
+    "섬세함"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "마라톤",
+    "골프"
+   ],
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "tendency": {
+    "optimism": -0.81,
+    "trend": 0.15,
+    "risk": 0.89,
+    "conviction": 0.39
+   },
+   "mood": 0.6890000000000001,
+   "stress": 0.3,
+   "reputation": 44.4,
+   "market_view": -0.218,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "comp_2",
+     "title": "직원 고충 담당",
+     "aff": 79.9
+    },
+    {
+     "id": "audit_head",
+     "title": "감사본부장",
+     "aff": 65.2
+    },
+    {
+     "id": "comp_3",
+     "title": "합목적성 감사 담당",
+     "aff": 50.8
+    },
+    {
+     "id": "comp_1",
+     "title": "내부규칙 심의 담당",
+     "aff": 48.2
+    },
+    {
+     "id": "comp_4",
+     "title": "효율성 감사 담당",
+     "aff": 44.4
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "comp_2": "직원 고충 담당",
+    "audit_head": "감사본부장",
+    "comp_3": "합목적성 감사 담당",
+    "comp_1": "내부규칙 심의 담당",
+    "comp_4": "효율성 감사 담당",
+    "tsla_sr": "테슬라 수석",
+    "tsla_fin": "테슬라 재무 담당 애널리스트",
+    "tsla_biz": "테슬라 사업 담당 애널리스트",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트"
+   }
+  },
+  {
+   "id": "comp_1",
+   "title": "내부규칙 심의 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "gender": "f",
+   "personality": [
+    "열정적",
+    "꼼꼼함",
+    "사교적"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "클래식 LP 수집",
+    "등산"
+   ],
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "tendency": {
+    "optimism": 0.41,
+    "trend": -0.54,
+    "risk": 0.34,
+    "conviction": 0.78
+   },
+   "mood": 0.5880000000000001,
+   "stress": 0.46699999999999997,
+   "reputation": 39.699999999999974,
+   "market_view": 0.13,
+   "recent": {
+    "approved": 13,
+    "rejected": 6,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "comp_4",
+     "title": "효율성 감사 담당",
+     "aff": 79.8
+    },
+    {
+     "id": "comp_2",
+     "title": "직원 고충 담당",
+     "aff": 55.6
+    },
+    {
+     "id": "comp_0",
+     "title": "Risk 관리 담당",
+     "aff": 48.2
+    },
+    {
+     "id": "audit_head",
+     "title": "감사본부장",
+     "aff": 39.8
+    },
+    {
+     "id": "lab_5_s",
+     "title": "국제기구 선임연구원",
+     "aff": 39.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "comp_4": "효율성 감사 담당",
+    "comp_2": "직원 고충 담당",
+    "comp_0": "Risk 관리 담당",
+    "audit_head": "감사본부장",
+    "lab_5_s": "국제기구 선임연구원",
+    "comp_3": "합목적성 감사 담당",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "mc_sr": "LVMH 수석",
+    "mc_fin": "LVMH 재무 담당 애널리스트",
+    "mc_biz": "LVMH 사업 담당 애널리스트",
+    "ker_sr": "케링 수석"
+   }
+  },
+  {
+   "id": "comp_2",
+   "title": "직원 고충 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "gender": "m",
+   "personality": [
+    "예민함",
+    "수다쟁이",
+    "낙천적"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "테니스",
+    "마라톤"
+   ],
+   "quirk": "\"반증 조건은요?\"",
+   "tendency": {
+    "optimism": -0.14,
+    "trend": -0.01,
+    "risk": 0.66,
+    "conviction": 0.6
+   },
+   "mood": 0.654,
+   "stress": 0.3,
+   "reputation": 40.2,
+   "market_view": -0.025,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "comp_0",
+     "title": "Risk 관리 담당",
+     "aff": 79.9
+    },
+    {
+     "id": "comp_1",
+     "title": "내부규칙 심의 담당",
+     "aff": 55.6
+    },
+    {
+     "id": "comp_4",
+     "title": "효율성 감사 담당",
+     "aff": 47.2
+    },
+    {
+     "id": "comp_3",
+     "title": "합목적성 감사 담당",
+     "aff": 46.8
+    },
+    {
+     "id": "audit_head",
+     "title": "감사본부장",
+     "aff": 43.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "comp_0": "Risk 관리 담당",
+    "comp_1": "내부규칙 심의 담당",
+    "comp_4": "효율성 감사 담당",
+    "comp_3": "합목적성 감사 담당",
+    "audit_head": "감사본부장",
+    "ker_biz": "케링 사업 담당 애널리스트",
+    "or_sr": "로레알 수석",
+    "or_fin": "로레알 재무 담당 애널리스트",
+    "or_biz": "로레알 사업 담당 애널리스트",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트"
+   }
+  },
+  {
+   "id": "comp_3",
+   "title": "합목적성 감사 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "gender": "m",
+   "personality": [
+    "냉철함",
+    "수다쟁이",
+    "승부욕 강함"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "체스",
+    "피아노"
+   ],
+   "quirk": "\"결론부터 말씀드리면\"",
+   "tendency": {
+    "optimism": 0.75,
+    "trend": 0.11,
+    "risk": 0.61,
+    "conviction": 0.39
+   },
+   "mood": 0.667,
+   "stress": 0.3,
+   "reputation": 40.2,
+   "market_view": 0.219,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "audit_sec1",
+     "title": "감사본부장 비서",
+     "aff": 56.6
+    },
+    {
+     "id": "comp_0",
+     "title": "Risk 관리 담당",
+     "aff": 50.8
+    },
+    {
+     "id": "comp_2",
+     "title": "직원 고충 담당",
+     "aff": 46.8
+    },
+    {
+     "id": "comp_4",
+     "title": "효율성 감사 담당",
+     "aff": 44.4
+    },
+    {
+     "id": "audit_head",
+     "title": "감사본부장",
+     "aff": 39.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "audit_sec1": "감사본부장 비서",
+    "comp_0": "Risk 관리 담당",
+    "comp_2": "직원 고충 담당",
+    "comp_4": "효율성 감사 담당",
+    "audit_head": "감사본부장",
+    "comp_1": "내부규칙 심의 담당",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "lly_fin": "일라이릴리 재무 담당 애널리스트",
+    "lly_biz": "일라이릴리 사업 담당 애널리스트"
+   }
+  },
+  {
+   "id": "comp_4",
+   "title": "효율성 감사 담당",
+   "rank": "매니저",
+   "dept": "컴플라이언스",
+   "gender": "f",
+   "personality": [
+    "분석적",
+    "대담함",
+    "엉뚱함"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "클래식 LP 수집",
+    "보드게임"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": -0.1,
+    "trend": 0.33,
+    "risk": 0.9,
+    "conviction": 0.51
+   },
+   "mood": 0.708,
+   "stress": 0.279,
+   "reputation": 40.2,
+   "market_view": -0.033,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "comp_1",
+     "title": "내부규칙 심의 담당",
+     "aff": 79.8
+    },
+    {
+     "id": "comp_2",
+     "title": "직원 고충 담당",
+     "aff": 47.2
+    },
+    {
+     "id": "comp_3",
+     "title": "합목적성 감사 담당",
+     "aff": 44.4
+    },
+    {
+     "id": "comp_0",
+     "title": "Risk 관리 담당",
+     "aff": 44.4
+    },
+    {
+     "id": "audit_sec1",
+     "title": "감사본부장 비서",
+     "aff": 37.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "comp_1": "내부규칙 심의 담당",
+    "comp_2": "직원 고충 담당",
+    "comp_3": "합목적성 감사 담당",
+    "comp_0": "Risk 관리 담당",
+    "audit_sec1": "감사본부장 비서",
+    "macro_1": "거시 Risk 담당",
+    "macro_2": "FED 담당",
+    "macro_3": "인수·합병 담당",
+    "macro_4": "주식·밸류에이션 담당",
+    "macro_5": "배당 담당",
+    "macro_6": "지수 담당"
+   }
+  }
+ ]
+}

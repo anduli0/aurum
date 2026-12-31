@@ -1,0 +1,324 @@
+{
+ "date": "2026-12-31",
+ "team": "brief_desk",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "brief_0",
+   "title": "정보공유팀장",
+   "rank": "팀장",
+   "dept": "정보공유",
+   "gender": "f",
+   "personality": [
+    "섬세함",
+    "냉철함",
+    "분석적"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "드립 커피",
+    "첼로"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": 0.69,
+    "trend": 0.57,
+    "risk": 0.79,
+    "conviction": 0.36
+   },
+   "mood": 0.7040000000000001,
+   "stress": 0.3,
+   "reputation": 54.2,
+   "market_view": 0.214,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "brief_1",
+     "title": "시사 분석 담당",
+     "aff": 83.3
+    },
+    {
+     "id": "brief_3",
+     "title": "사내 공지·인트라넷 담당",
+     "aff": 58.9
+    },
+    {
+     "id": "brief_2",
+     "title": "교육자료·교육 운영 담당",
+     "aff": 58.5
+    },
+    {
+     "id": "vc",
+     "title": "부회장",
+     "aff": 52
+    },
+    {
+     "id": "hr_1",
+     "title": "성과평가·보상 담당",
+     "aff": 37.4
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "brief_1": "시사 분석 담당",
+    "brief_3": "사내 공지·인트라넷 담당",
+    "brief_2": "교육자료·교육 운영 담당",
+    "vc": "부회장",
+    "hr_1": "성과평가·보상 담당",
+    "lab_2_r": "경제학 연구원",
+    "lab_3": "경영학 연구실장",
+    "lab_3_s": "경영학 선임연구원",
+    "lab_3_r": "경영학 연구원",
+    "lab_4": "법학·정책학 연구실장",
+    "lab_4_s": "법학·정책학 선임연구원"
+   }
+  },
+  {
+   "id": "brief_1",
+   "title": "시사 분석 담당",
+   "rank": "매니저",
+   "dept": "정보공유",
+   "gender": "f",
+   "personality": [
+    "자유분방",
+    "사교적",
+    "유머러스"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "SF 소설",
+    "드립 커피"
+   ],
+   "quirk": "\"리스크부터 봅시다\"",
+   "tendency": {
+    "optimism": -0.74,
+    "trend": 0.15,
+    "risk": 0.18,
+    "conviction": 0.53
+   },
+   "mood": 0.7110000000000001,
+   "stress": 0.29,
+   "reputation": 44.6,
+   "market_view": -0.229,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "brief_0",
+     "title": "정보공유팀장",
+     "aff": 83.3
+    },
+    {
+     "id": "brief_3",
+     "title": "사내 공지·인트라넷 담당",
+     "aff": 50.3
+    },
+    {
+     "id": "brief_2",
+     "title": "교육자료·교육 운영 담당",
+     "aff": 49.4
+    },
+    {
+     "id": "head_semi",
+     "title": "반도체 과장",
+     "aff": 37.6
+    },
+    {
+     "id": "alab_fin",
+     "title": "아스테라랩스 재무 담당 애널리스트",
+     "aff": 35.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "brief_0": "정보공유팀장",
+    "brief_3": "사내 공지·인트라넷 담당",
+    "brief_2": "교육자료·교육 운영 담당",
+    "head_semi": "반도체 과장",
+    "alab_fin": "아스테라랩스 재무 담당 애널리스트",
+    "lab_5": "국제기구 연구실장",
+    "lab_5_s": "국제기구 선임연구원",
+    "lab_5_r": "국제기구 연구원",
+    "lab_6": "언론·미디어 연구실장",
+    "lab_6_s": "언론·미디어 선임연구원",
+    "lab_6_r": "언론·미디어 연구원"
+   }
+  },
+  {
+   "id": "brief_2",
+   "title": "교육자료·교육 운영 담당",
+   "rank": "매니저",
+   "dept": "정보공유",
+   "gender": "f",
+   "personality": [
+    "승부욕 강함",
+    "분석적",
+    "신중함"
+   ],
+   "work_style": "혼자 깊게 파고든 뒤 한 번에 공유한다",
+   "hobby": [
+    "마라톤",
+    "클래식 LP 수집"
+   ],
+   "quirk": "\"확인하고 다시 올게요\"",
+   "tendency": {
+    "optimism": -0.87,
+    "trend": -0.66,
+    "risk": 0.17,
+    "conviction": 0.82
+   },
+   "mood": 0.59,
+   "stress": 0.3,
+   "reputation": 40.9,
+   "market_view": -0.27,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "brief_0",
+     "title": "정보공유팀장",
+     "aff": 58.5
+    },
+    {
+     "id": "hr_2",
+     "title": "교육 담당",
+     "aff": 49.4
+    },
+    {
+     "id": "brief_1",
+     "title": "시사 분석 담당",
+     "aff": 49.4
+    },
+    {
+     "id": "brief_3",
+     "title": "사내 공지·인트라넷 담당",
+     "aff": 44.3
+    },
+    {
+     "id": "hr_1",
+     "title": "성과평가·보상 담당",
+     "aff": 40.1
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "brief_0": "정보공유팀장",
+    "hr_2": "교육 담당",
+    "brief_1": "시사 분석 담당",
+    "brief_3": "사내 공지·인트라넷 담당",
+    "hr_1": "성과평가·보상 담당",
+    "lab_7_s": "심리·정치·지리학 선임연구원",
+    "lab_7_r": "심리·정치·지리학 연구원",
+    "lab_8": "철학 연구실장",
+    "lab_8_s": "철학 선임연구원",
+    "lab_8_r": "철학 연구원",
+    "lab_intl_0": "해외협력 코디네이터"
+   }
+  },
+  {
+   "id": "brief_3",
+   "title": "사내 공지·인트라넷 담당",
+   "rank": "매니저",
+   "dept": "정보공유",
+   "gender": "m",
+   "personality": [
+    "열정적",
+    "고집 셈",
+    "냉철함"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "피아노",
+    "체스"
+   ],
+   "quirk": "\"출처부터 볼게요\"",
+   "tendency": {
+    "optimism": -0.38,
+    "trend": -0.58,
+    "risk": 0.14,
+    "conviction": 0.39
+   },
+   "mood": 0.67,
+   "stress": 0.3,
+   "reputation": 38.1,
+   "market_view": -0.091,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "brief_0",
+     "title": "정보공유팀장",
+     "aff": 58.9
+    },
+    {
+     "id": "brief_1",
+     "title": "시사 분석 담당",
+     "aff": 50.3
+    },
+    {
+     "id": "brief_2",
+     "title": "교육자료·교육 운영 담당",
+     "aff": 44.3
+    },
+    {
+     "id": "comp_3",
+     "title": "합목적성 감사 담당",
+     "aff": 39.0
+    },
+    {
+     "id": "tsla_sr",
+     "title": "테슬라 수석",
+     "aff": 37.0
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "brief_0": "정보공유팀장",
+    "brief_1": "시사 분석 담당",
+    "brief_2": "교육자료·교육 운영 담당",
+    "comp_3": "합목적성 감사 담당",
+    "tsla_sr": "테슬라 수석",
+    "lab_intl_2": "유럽·미주 권역 코디네이터",
+    "lab_intl_3": "아시아 권역 코디네이터",
+    "lab_intl_4": "인도·중동·러시아 권역 코디네이터",
+    "records_0": "기록연구팀장",
+    "records_1": "기록 보존 담당",
+    "records_2": "자료 정리·폐기 담당"
+   }
+  }
+ ]
+}

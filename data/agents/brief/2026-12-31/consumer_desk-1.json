@@ -1,0 +1,785 @@
+{
+ "date": "2026-12-31",
+ "team": "consumer_desk-1",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "mc_biz_ra",
+   "title": "LVMH 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "허당미",
+    "유머러스",
+    "카리스마"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "고양이 집사",
+    "체스"
+   ],
+   "quirk": "\"좋아요, 다음\"",
+   "tendency": {
+    "optimism": 0.56,
+    "trend": -0.16,
+    "risk": 0.99,
+    "conviction": 0.97
+   },
+   "mood": 0.7040000000000001,
+   "stress": 0.306,
+   "reputation": 30.099999999999998,
+   "market_view": 0.187,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "mc_biz",
+     "title": "LVMH 사업 담당 애널리스트",
+     "aff": 66.8
+    },
+    {
+     "id": "or_fin",
+     "title": "로레알 재무 담당 애널리스트",
+     "aff": 61.8
+    },
+    {
+     "id": "or_sr",
+     "title": "로레알 수석",
+     "aff": 53.4
+    },
+    {
+     "id": "ker_biz",
+     "title": "케링 사업 담당 애널리스트",
+     "aff": 49.8
+    },
+    {
+     "id": "cost_biz_ra",
+     "title": "코스트코 사업 리서치 어시스턴트",
+     "aff": 49.5
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "mc_biz": "LVMH 사업 담당 애널리스트",
+    "or_fin": "로레알 재무 담당 애널리스트",
+    "or_sr": "로레알 수석",
+    "ker_biz": "케링 사업 담당 애널리스트",
+    "cost_biz_ra": "코스트코 사업 리서치 어시스턴트",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "vc": "부회장",
+    "vc_sec1": "부회장 비서",
+    "vc_sec2": "부회장 비서",
+    "cio": "CIO",
+    "ce": "수석 이코노미스트",
+    "qh": "퀀트 총괄"
+   }
+  },
+  {
+   "id": "mc_fin",
+   "title": "LVMH 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "고집 셈",
+    "호기심 많음",
+    "의리파"
+   ],
+   "work_style": "반대 논리부터 세우고 시작한다",
+   "hobby": [
+    "바둑",
+    "미술관 순례"
+   ],
+   "quirk": "\"그래서 숫자가 뭐예요?\"",
+   "tendency": {
+    "optimism": -0.08,
+    "trend": -0.43,
+    "risk": 0.77,
+    "conviction": 0.62
+   },
+   "mood": 0.6890000000000001,
+   "stress": 0.294,
+   "reputation": 45.1,
+   "market_view": -0.004,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "mc_sr",
+     "title": "LVMH 수석",
+     "aff": 60.3
+    },
+    {
+     "id": "kr_fin",
+     "title": "크로거 재무 담당 애널리스트",
+     "aff": 54.2
+    },
+    {
+     "id": "or_fin_ra",
+     "title": "로레알 재무 리서치 어시스턴트",
+     "aff": 52.4
+    },
+    {
+     "id": "mc_fin_ra",
+     "title": "LVMH 재무 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "mc_biz",
+     "title": "LVMH 사업 담당 애널리스트",
+     "aff": 50.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "mc_sr": "LVMH 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "or_fin_ra": "로레알 재무 리서치 어시스턴트",
+    "mc_fin_ra": "LVMH 재무 리서치 어시스턴트",
+    "mc_biz": "LVMH 사업 담당 애널리스트",
+    "kr_sr": "크로거 수석",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "macro_2_ra": "FED 리서치 어시스턴트",
+    "macro_3_ra": "인수·합병 리서치 어시스턴트",
+    "macro_4_ra": "주식·밸류에이션 리서치 어시스턴트",
+    "macro_5_ra": "배당 리서치 어시스턴트",
+    "macro_6_ra": "지수 리서치 어시스턴트",
+    "macro_7_ra": "펀드 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "mc_fin_ra",
+   "title": "LVMH 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "끈질김",
+    "수줍음",
+    "모범생"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "필름 카메라",
+    "피아노"
+   ],
+   "quirk": "\"이건 가설입니다\"",
+   "tendency": {
+    "optimism": -0.63,
+    "trend": -0.54,
+    "risk": 0.83,
+    "conviction": 0.67
+   },
+   "mood": 0.61,
+   "stress": 0.296,
+   "reputation": 32.7,
+   "market_view": -0.209,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "mc_fin",
+     "title": "LVMH 재무 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "cost_sr",
+     "title": "코스트코 수석",
+     "aff": 49.6
+    },
+    {
+     "id": "kr_biz",
+     "title": "크로거 사업 담당 애널리스트",
+     "aff": 49.0
+    },
+    {
+     "id": "kr_biz_ra",
+     "title": "크로거 사업 리서치 어시스턴트",
+     "aff": 48.6
+    },
+    {
+     "id": "mc_biz_ra",
+     "title": "LVMH 사업 리서치 어시스턴트",
+     "aff": 47.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "mc_fin": "LVMH 재무 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "kr_biz_ra": "크로거 사업 리서치 어시스턴트",
+    "mc_biz_ra": "LVMH 사업 리서치 어시스턴트",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "lab_4_s": "법학·정책학 선임연구원",
+    "lab_4_r": "법학·정책학 연구원",
+    "lab_5": "국제기구 연구실장",
+    "lab_5_s": "국제기구 선임연구원",
+    "lab_5_r": "국제기구 연구원",
+    "lab_6": "언론·미디어 연구실장"
+   }
+  },
+  {
+   "id": "mc_sr",
+   "title": "LVMH 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "낙천적",
+    "승부욕 강함",
+    "카리스마"
+   ],
+   "work_style": "혼자 깊게 파고든 뒤 한 번에 공유한다",
+   "hobby": [
+    "첼로",
+    "골프"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": -0.67,
+    "trend": 0.06,
+    "risk": 0.01,
+    "conviction": 0.24
+   },
+   "mood": 0.677,
+   "stress": 0.296,
+   "reputation": 58.09999999999997,
+   "market_view": -0.044,
+   "recent": {
+    "approved": 13,
+    "rejected": 5,
+    "praised": 1
+   },
+   "close": [
+    {
+     "id": "ker_biz_ra",
+     "title": "케링 사업 리서치 어시스턴트",
+     "aff": 74.3
+    },
+    {
+     "id": "mc_biz",
+     "title": "LVMH 사업 담당 애널리스트",
+     "aff": 60.7
+    },
+    {
+     "id": "mc_fin",
+     "title": "LVMH 재무 담당 애널리스트",
+     "aff": 60.3
+    },
+    {
+     "id": "head_consumer",
+     "title": "소비재·럭셔리 과장",
+     "aff": 59.9
+    },
+    {
+     "id": "kr_sr",
+     "title": "크로거 수석",
+     "aff": 51.2
+    }
+   ],
+   "rivals": [
+    {
+     "id": "ker_sr",
+     "title": "케링 수석",
+     "riv": 78
+    },
+    {
+     "id": "cost_sr",
+     "title": "코스트코 수석",
+     "riv": 72
+    }
+   ],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "ker_biz_ra": "케링 사업 리서치 어시스턴트",
+    "mc_biz": "LVMH 사업 담당 애널리스트",
+    "mc_fin": "LVMH 재무 담당 애널리스트",
+    "head_consumer": "소비재·럭셔리 과장",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "brief_2": "교육자료·교육 운영 담당",
+    "brief_3": "사내 공지·인트라넷 담당",
+    "audit_head": "감사본부장",
+    "audit_sec1": "감사본부장 비서",
+    "audit_sec2": "감사본부장 비서",
+    "comp_0": "Risk 관리 담당"
+   }
+  },
+  {
+   "id": "or_biz",
+   "title": "로레알 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "열정적",
+    "겸손함",
+    "엉뚱함"
+   ],
+   "work_style": "반대 논리부터 세우고 시작한다",
+   "hobby": [
+    "클래식 LP 수집",
+    "드립 커피"
+   ],
+   "quirk": "\"반증 조건은요?\"",
+   "tendency": {
+    "optimism": -0.93,
+    "trend": -0.22,
+    "risk": 0.42,
+    "conviction": 0.25
+   },
+   "mood": 0.6920000000000001,
+   "stress": 0.3,
+   "reputation": 45.1,
+   "market_view": -0.204,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "or_fin_ra",
+     "title": "로레알 재무 리서치 어시스턴트",
+     "aff": 73.3
+    },
+    {
+     "id": "or_sr",
+     "title": "로레알 수석",
+     "aff": 53.8
+    },
+    {
+     "id": "or_biz_ra",
+     "title": "로레알 사업 리서치 어시스턴트",
+     "aff": 53.8
+    },
+    {
+     "id": "or_fin",
+     "title": "로레알 재무 담당 애널리스트",
+     "aff": 51.6
+    },
+    {
+     "id": "jnj_fin",
+     "title": "존슨앤존슨 재무 담당 애널리스트",
+     "aff": 49.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "12:00 로레알 심층 분석"
+   ],
+   "branch": null,
+   "candidates": {
+    "or_fin_ra": "로레알 재무 리서치 어시스턴트",
+    "or_sr": "로레알 수석",
+    "or_biz_ra": "로레알 사업 리서치 어시스턴트",
+    "or_fin": "로레알 재무 담당 애널리스트",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "scout_0": "신종목발굴 팀장",
+    "scout_1": "신종목발굴 매니저",
+    "client_head": "클라이언트팀장",
+    "client_1": "접수·회신 매니저",
+    "client_2": "편입·편출 매니저",
+    "hr_0": "CPO (최고인사책임자)"
+   }
+  },
+  {
+   "id": "or_biz_ra",
+   "title": "로레알 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "꼼꼼함",
+    "분석적",
+    "대담함"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "수영",
+    "필름 카메라"
+   ],
+   "quirk": "\"반대로 생각해 보면요\"",
+   "tendency": {
+    "optimism": -0.71,
+    "trend": -0.89,
+    "risk": 0.84,
+    "conviction": 0.0
+   },
+   "mood": 0.662,
+   "stress": 0.3,
+   "reputation": 27.6,
+   "market_view": -0.175,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "or_biz",
+     "title": "로레알 사업 담당 애널리스트",
+     "aff": 53.8
+    },
+    {
+     "id": "ker_biz",
+     "title": "케링 사업 담당 애널리스트",
+     "aff": 52.4
+    },
+    {
+     "id": "mc_biz_ra",
+     "title": "LVMH 사업 리서치 어시스턴트",
+     "aff": 47.2
+    },
+    {
+     "id": "kr_sr",
+     "title": "크로거 수석",
+     "aff": 46.2
+    },
+    {
+     "id": "kr_biz_ra",
+     "title": "크로거 사업 리서치 어시스턴트",
+     "aff": 46.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "12:00 로레알 심층 분석"
+   ],
+   "branch": null,
+   "candidates": {
+    "or_biz": "로레알 사업 담당 애널리스트",
+    "ker_biz": "케링 사업 담당 애널리스트",
+    "mc_biz_ra": "LVMH 사업 리서치 어시스턴트",
+    "kr_sr": "크로거 수석",
+    "kr_biz_ra": "크로거 사업 리서치 어시스턴트",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "chair_sec2": "업무 분장 비서",
+    "chair_sec3": "업무 보고 비서",
+    "vc": "부회장",
+    "vc_sec1": "부회장 비서",
+    "vc_sec2": "부회장 비서",
+    "cio": "CIO"
+   }
+  },
+  {
+   "id": "or_fin",
+   "title": "로레알 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "카리스마",
+    "승부욕 강함",
+    "자유분방"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "SF 소설",
+    "체스"
+   ],
+   "quirk": "\"일단 커피부터요\"",
+   "tendency": {
+    "optimism": 0.41,
+    "trend": 0.17,
+    "risk": 0.95,
+    "conviction": 0.11
+   },
+   "mood": 0.517,
+   "stress": 0.476,
+   "reputation": 43.0,
+   "market_view": 0.153,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "mc_biz_ra",
+     "title": "LVMH 사업 리서치 어시스턴트",
+     "aff": 61.8
+    },
+    {
+     "id": "or_sr",
+     "title": "로레알 수석",
+     "aff": 61.6
+    },
+    {
+     "id": "or_fin_ra",
+     "title": "로레알 재무 리서치 어시스턴트",
+     "aff": 53.6
+    },
+    {
+     "id": "or_biz",
+     "title": "로레알 사업 담당 애널리스트",
+     "aff": 51.6
+    },
+    {
+     "id": "pfe_biz",
+     "title": "화이자 사업 담당 애널리스트",
+     "aff": 49.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "12:00 로레알 심층 분석"
+   ],
+   "branch": null,
+   "candidates": {
+    "mc_biz_ra": "LVMH 사업 리서치 어시스턴트",
+    "or_sr": "로레알 수석",
+    "or_fin_ra": "로레알 재무 리서치 어시스턴트",
+    "or_biz": "로레알 사업 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "comp_4": "효율성 감사 담당",
+    "macro_1_ra": "거시 Risk 리서치 어시스턴트",
+    "macro_2_ra": "FED 리서치 어시스턴트",
+    "macro_3_ra": "인수·합병 리서치 어시스턴트",
+    "macro_4_ra": "주식·밸류에이션 리서치 어시스턴트",
+    "macro_5_ra": "배당 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "or_fin_ra",
+   "title": "로레알 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "분석적",
+    "끈질김",
+    "예민함"
+   ],
+   "work_style": "모든 판단을 한 장으로 줄여야 직성이 풀린다",
+   "hobby": [
+    "바둑",
+    "드립 커피"
+   ],
+   "quirk": "\"그래서 숫자가 뭐예요?\"",
+   "tendency": {
+    "optimism": 0.76,
+    "trend": -0.19,
+    "risk": 0.78,
+    "conviction": 0.11
+   },
+   "mood": 0.616,
+   "stress": 0.3,
+   "reputation": 33.2,
+   "market_view": 0.285,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "or_biz",
+     "title": "로레알 사업 담당 애널리스트",
+     "aff": 73.3
+    },
+    {
+     "id": "or_fin",
+     "title": "로레알 재무 담당 애널리스트",
+     "aff": 53.6
+    },
+    {
+     "id": "mc_fin",
+     "title": "LVMH 재무 담당 애널리스트",
+     "aff": 52.4
+    },
+    {
+     "id": "kr_biz_ra",
+     "title": "크로거 사업 리서치 어시스턴트",
+     "aff": 46.2
+    },
+    {
+     "id": "or_sr",
+     "title": "로레알 수석",
+     "aff": 45.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "12:00 로레알 심층 분석"
+   ],
+   "branch": null,
+   "candidates": {
+    "or_biz": "로레알 사업 담당 애널리스트",
+    "or_fin": "로레알 재무 담당 애널리스트",
+    "mc_fin": "LVMH 재무 담당 애널리스트",
+    "kr_biz_ra": "크로거 사업 리서치 어시스턴트",
+    "or_sr": "로레알 수석",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "lab_3_r": "경영학 연구원",
+    "lab_4": "법학·정책학 연구실장",
+    "lab_4_s": "법학·정책학 선임연구원",
+    "lab_4_r": "법학·정책학 연구원",
+    "lab_5": "국제기구 연구실장",
+    "lab_5_s": "국제기구 선임연구원"
+   }
+  },
+  {
+   "id": "or_sr",
+   "title": "로레알 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "꼼꼼함",
+    "대담함",
+    "신중함"
+   ],
+   "work_style": "숫자를 세 번 검산한 뒤에야 보낸다",
+   "hobby": [
+    "바둑",
+    "체스"
+   ],
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "tendency": {
+    "optimism": -0.21,
+    "trend": 0.47,
+    "risk": 0.13,
+    "conviction": 0.86
+   },
+   "mood": 0.636,
+   "stress": 0.184,
+   "reputation": 69.20000000000005,
+   "market_view": -0.021,
+   "recent": {
+    "approved": 18,
+    "rejected": 1,
+    "praised": 7
+   },
+   "close": [
+    {
+     "id": "head_consumer",
+     "title": "소비재·럭셔리 과장",
+     "aff": 85.8
+    },
+    {
+     "id": "or_fin",
+     "title": "로레알 재무 담당 애널리스트",
+     "aff": 61.6
+    },
+    {
+     "id": "or_biz",
+     "title": "로레알 사업 담당 애널리스트",
+     "aff": 53.8
+    },
+    {
+     "id": "mc_biz_ra",
+     "title": "LVMH 사업 리서치 어시스턴트",
+     "aff": 53.4
+    },
+    {
+     "id": "mc_fin",
+     "title": "LVMH 재무 담당 애널리스트",
+     "aff": 49.6
+    }
+   ],
+   "rivals": [
+    {
+     "id": "ker_sr",
+     "title": "케링 수석",
+     "riv": 74
+    },
+    {
+     "id": "kr_sr",
+     "title": "크로거 수석",
+     "riv": 73
+    }
+   ],
+   "schedule_hint": [
+    "12:00 로레알 심층 분석"
+   ],
+   "branch": null,
+   "candidates": {
+    "head_consumer": "소비재·럭셔리 과장",
+    "or_fin": "로레알 재무 담당 애널리스트",
+    "or_biz": "로레알 사업 담당 애널리스트",
+    "mc_biz_ra": "LVMH 사업 리서치 어시스턴트",
+    "mc_fin": "LVMH 재무 담당 애널리스트",
+    "kr_sr": "크로거 수석",
+    "kr_fin": "크로거 재무 담당 애널리스트",
+    "kr_biz": "크로거 사업 담당 애널리스트",
+    "cost_sr": "코스트코 수석",
+    "cost_fin": "코스트코 재무 담당 애널리스트",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "brief_0": "정보공유팀장",
+    "brief_1": "시사 분석 담당",
+    "brief_2": "교육자료·교육 운영 담당",
+    "brief_3": "사내 공지·인트라넷 담당",
+    "audit_head": "감사본부장",
+    "audit_sec1": "감사본부장 비서"
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "team": "audit_office",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "audit_head",
+   "intent": "연말 감사 점검 결과를 한 장으로 정리해 보고하겠다",
+   "coffee_with": [
+    "comp_0"
+   ],
+   "lunch_with": [
+    "comp_0",
+    "comp_2",
+    "comp_1"
+   ],
+   "talk": [
+    "올해 리스크 점검 한 장으로 정리했어요",
+    "내년 기준은 더 단단하게 가시죠"
+   ],
+   "topic": "연말 감사 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단은 이렇습니다, 리스크 무난합니다",
+   "dm": {
+    "to": "comp_0",
+    "text": "Risk 관리 담당님, 연말 점검표 공유 부탁드려요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

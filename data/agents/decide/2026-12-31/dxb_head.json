@@ -1,0 +1,31 @@
+{
+ "team": "dxb_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_10",
+   "intent": "지사 아침 회의 전 헤드폰 끼고 연간 정리한다",
+   "coffee_with": [
+    "office_10_ops"
+   ],
+   "lunch_with": [
+    "office_10_l1",
+    "office_10_d",
+    "office_10_l2"
+   ],
+   "talk": [
+    "이건 가설입니다만, 내년이 더 낫겠죠",
+    "유가 -1.2%, 현지 분위기 어때요?"
+   ],
+   "topic": "유가 동향",
+   "meeting_stance": "agree",
+   "meeting_line": "이건 가설입니다, 현지 확인 부탁드려요",
+   "dm": {
+    "to": "office_10_d",
+    "text": "오늘 회의 전 유가 메모 공유 부탁드려요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

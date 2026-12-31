@@ -19,7 +19,8 @@ def at(day, hm, plus=0):
     return (dt.datetime.combine(day, dt.time(h, m), KST) + dt.timedelta(minutes=plus)).isoformat(timespec="minutes")
 
 
-def demo_day(day):
+def demo_day(day, D=None):
+    """D(society.Day)가 있으면 결재 결과와 칭찬·질책 대상을 직원 상태로 정한다. 없으면 고정 난수."""
     roster = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
     stocks = read_json(COMPANY / "universe.json")["stocks"]
     r = rng("demo", day.isoformat())
@@ -29,7 +30,7 @@ def demo_day(day):
     if wd == 6:
         return []
     if wd == 5:
-        return demo_saturday(day, roster, stocks, r)
+        return demo_saturday(day, roster, stocks, r, D)
 
     desks = {}
     for s in stocks:
@@ -38,6 +39,8 @@ def demo_day(day):
         """보고 한 판. 답을 못 하면 반려·질책 → 자리에서 수정 → 재보고 → 승인까지 이어진다. 끝난 시각(분)을 돌려준다."""
         say, q = talk.report(r, desk, ok)
         add(at(day, "00:00", t), "report", a, b, what, dur=5, dlg=say)
+        if D and not ok:
+            D.note(a, b, True, what + " 재보고")  # 고쳐 와서 통과한다
         if ok:
             add(at(day, "00:00", t + 5), "approve", b, a, "질문에 모두 답했다. 통과.", dur=1, dlg=[["A", "통과!"]])
             return t + 6
@@ -74,7 +77,7 @@ def demo_day(day):
             t = 6 * 60 + 32 + k * 7
             if k:
                 add(at(day, "00:00", t - 4), "report_queue", sr, head, f"{nm} 보고 대기. 예상 질문을 다시 읽는다.", dur=4)
-            report_scene(t, sr, head, did, f"{nm} 아침 보고", k != fail, again=6 * 60 + 32 + len(ss) * 7)
+            report_scene(t, sr, head, did, f"{nm} 아침 보고", D.ok(sr, head, f"{nm} 아침 보고") if D else k != fail, again=6 * 60 + 32 + len(ss) * 7)
     # 거시·유가·여론
     for i in range(1, 13):
         add(at(day, "06:18", r.randint(0, 5)), "work_start", f"macro_{i}", None, "담당 지표 점검 시작합니다.", dur=22)
@@ -91,12 +94,12 @@ def demo_day(day):
     # 과장 → CIO, 거시 과장 → 수석 이코노미스트 (층 이동)
     bad_head = r.choice(list(desks))
     for k, did in enumerate(sorted(desks, key=lambda d: (len(desks[d]), d))):
-        report_scene(7 * 60 + 12 + k * 8, f"head_{did}", "cio", "exec", "데스크 요약 보고", did != bad_head, again=8 * 60 + 12)
-    report_scene(7 * 60 + 4, "head_macro", "ce", "macro", "오늘 거시 판단 보고", True)
+        report_scene(7 * 60 + 12 + k * 8, f"head_{did}", "cio", "exec", "데스크 요약 보고", D.ok(f"head_{did}", "cio", "데스크 요약 보고") if D else did != bad_head, again=8 * 60 + 12)
+    report_scene(7 * 60 + 4, "head_macro", "ce", "macro", "오늘 거시 판단 보고", D.ok("head_macro", "ce", "거시 판단 보고") if D else True)
     # 컴플라이언스 관문
     add(at(day, "07:10"), "work_start", "comp_1", None, "통합 원고 팩트체크 시작합니다.", dur=8)
     add(at(day, "07:10"), "work_start", "comp_0", None, "조정 크기 상한 점검합니다.", dur=8)
-    report_scene(7 * 60 + 19, "comp_1", "audit_head", "audit", "관문 점검 결과 보고", r.random() < 0.6)
+    report_scene(7 * 60 + 19, "comp_1", "audit_head", "audit", "관문 점검 결과 보고", D.ok("comp_1", "audit_head", "관문 점검 보고") if D else r.random() < 0.6)
     # 10F 보고 회의
     add(at(day, "08:20"), "meeting", "cio", "board_room", "오늘 결론부터 보고드립니다.", dur=16,
         with_=["chairman", "vc", "ce", "qh", "audit_head", "head_macro"], title="AURUM 데일리 보고 회의",
@@ -134,23 +137,30 @@ def demo_day(day):
     # 유가·여론팀 낮 업무와 보고
     add(at(day, "09:20"), "work_start", "oil_1", None, "원유 수급표 갱신합니다.", dur=35)
     add(at(day, "09:25"), "work_start", "oil_2", None, "에너지 지정학 메모 정리합니다.", dur=30)
-    report_scene(10 * 60 + 10, "oil_0", "head_macro", "macro", "유가 영향 보고", r.random() < 0.6)
+    report_scene(10 * 60 + 10, "oil_0", "head_macro", "macro", "유가 영향 보고", D.ok("oil_0", "head_macro", "유가 영향 보고") if D else r.random() < 0.6)
     for k in range(1, 4):
         add(at(day, "09:15", k * 3), "work_start", f"sns_{k}", None, "발언 원문과 지난 발언을 나란히 비교합니다.", dur=40)
     add(at(day, "10:20"), "meeting", "sns_0", "f3_meeting", "말한 것보다 뺀 것을 봅시다.", dur=20, with_=["sns_1", "sns_2", "sns_3", "reg_0", "reg_2"], title="발언 행간 읽기",
         dlg=[["A", "말한 것보다 뺀 것을 봅시다."], ["1", "지난번에 쓰던 단어가 이번엔 없습니다."], ["A", "누구 들으라고 한 말일까요?"], ["0", "규제 당국을 의식한 것 같습니다."],
              ["3", "그건 추측이죠. 근거 등급은요?"], ["0", "C로 적고, 확인할 신호를 달겠습니다."], ["A", "좋아요. 추측은 추측이라고 씁시다."]])
-    report_scene(11 * 60, "sns_0", "cio", "exec", "주요 인사 발언 보고", True)
+    report_scene(11 * 60, "sns_0", "cio", "exec", "주요 인사 발언 보고", D.ok("sns_0", "cio", "발언 보고") if D else True)
     # 낮 재점검 보고: 데스크마다 한 팀. 절반은 막힌다
     for k, (did, ss) in enumerate(desks.items()):
         s = r.choice(ss)
-        report_scene(14 * 60 + k * 6, s["senior"], f"head_{did}", did, f"{s['name']} 오후 점검 보고", r.random() < 0.5)
+        report_scene(14 * 60 + k * 6, s["senior"], f"head_{did}", did, f"{s['name']} 오후 점검 보고", D.ok(s["senior"], f"head_{did}", f"{s['name']} 오후 보고") if D else r.random() < 0.5)
         s2 = r.choice(ss)
         x = r.choice(talk.SCOLD_RA)
-        ra = r.choice([m for x_ in s2["team"][1:] for m in (x_ + "_ra", x_) if not {wd, wd - 1} & set(roster[m].get("nights", []))])
+        pool = [m for y_ in ([s2] if not D else ss) for x_ in y_["team"][1:] for m in (x_ + "_ra", x_) if not {wd, wd - 1} & set(roster[m].get("nights", []))]
+        ra = D.pick_scold(pool) if D else r.choice(pool)
+        if D:  # 질책은 그날 가장 흔들린 사람에게, 사수가 그 자리의 상사다
+            s2 = next(x_ for x_ in ss if ra.split("_")[0] == x_["ticker"].lower())
+            D.scolded(s2["senior"], ra)
         add(at(day, "15:40", k * 5), "reprimand", s2["senior"], ra, x[0], dur=2, dlg=[["A", x[0]], ["B", x[1]]])
         add(at(day, "15:42", k * 5), "work_start", ra, None, "기본부터 다시 맞추겠습니다.", dur=12, tag="수정 중")
-        g, x = r.choice(ss), r.choice(talk.PRAISE)
+        x = r.choice(talk.PRAISE)
+        g = {"senior": D.pick_praise([x_["senior"] for x_ in ss])} if D else r.choice(ss)
+        if D:
+            D.praised(f"head_{did}", g["senior"])
         add(at(day, "16:20", k * 5), "praise", f"head_{did}", g["senior"], x[0], dur=2, dlg=[["A", x[0]], ["B", x[1]]])
     if r.random() < 0.6:
         add(at(day, "11:20"), "client_request", "client_1", "client_desk", "종목 요청서 접수했습니다.", dur=6)
@@ -181,7 +191,7 @@ def demo_day(day):
     return sorted(out, key=lambda e: e["t"])
 
 
-def demo_saturday(day, roster, stocks, r):
+def demo_saturday(day, roster, stocks, r, D=None):
     E = []
     add = lambda *a, **k: E.append(ev(*a, demo=True, **k))
     for i in range(3):
@@ -204,8 +214,10 @@ def demo_saturday(day, roster, stocks, r):
     add(at(day, "11:40"), "report_queue", "audit_head", "chairman", "회장님 감사 보고 대기합니다.", dur=3)
     add(at(day, "11:44"), "report", "audit_head", "chairman", "주간 감사 보고드립니다.", dur=6)
     add(at(day, "11:51"), "approve", "chairman", "audit_head", "확인했습니다. 원칙대로.")
-    good = r.choice(stocks)
-    add(at(day, "13:30"), "praise", "cio", good["senior"], "이번 주 반려가 없었어요. 수고했어요.")
+    good = {"senior": D.pick_praise([s["senior"] for s in stocks])} if D else r.choice(stocks)
+    if D:
+        D.praised("cio", good["senior"])
+    add(at(day, "13:30"), "praise", "cio", good["senior"], "이번 주 일이 가장 깔끔했어요. 수고했어요.")
     return sorted(E, key=lambda e: e["t"])
 
 
@@ -215,7 +227,17 @@ def write_day(day, real):
     old = read_json(p, {"real": []})
     seen = {(e["t"], e["type"], e["actor"], e.get("text")) for e in old["real"]}
     merged = old["real"] + [e for e in real if (e["t"], e["type"], e["actor"], e.get("text")) not in seen]
-    out = {"date": day.isoformat(), "real": sorted(merged, key=lambda e: e["t"]), "demo": demo_day(day)}
+    import society
+    roster = read_json(COMPANY / "roster.json")
+    stocks = read_json(COMPANY / "universe.json")["stocks"]
+    society.backfill(roster, stocks, day)
+    from common import now_kst
+    n = now_kst()
+    cut = n.hour * 60 + n.minute if day == n.date() else None  # 오늘은 지금까지 일어난 일만
+    if day > n.date():
+        return None
+    demo, _ = society.simulate(day, roster, stocks, cut)
+    out = {"date": day.isoformat(), "real": sorted(merged, key=lambda e: e["t"]), "demo": demo}
     for e in out["demo"]:
         if "with_" in e:
             e["with"] = e.pop("with_")

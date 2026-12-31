@@ -1,8 +1,9 @@
 import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr } from './util.js';
 import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
+import { loadWeather, wx, outfit, skySvg } from './weather.js';
 
-const ABOVE = ['PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F'];
+const ABOVE = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F'];
 const GROUND = 880, TX = 200, TW = 360, AX = 650, AW = 190;
 const FH = id => id === 'PH' ? 64 : id === '1F' ? 70 : 52;
 
@@ -27,13 +28,15 @@ export async function viewBuilding(main) {
   catch (e) { return loadErr(main, e.message); }
   const W = world(roster, floors), S = await staff();
   const today = todayKst(), day = days.includes(today) ? today : null;
-  const evf = day ? await api(`events/${day}.json`) : { real: [], demo: [] };
-  const TL = timeline(W, [...evf.real, ...evf.demo].sort((a, b) => a.t.localeCompare(b.t)), day || today);
+  const load = async d => { const f = d ? await api(`events/${d}.json`).catch(() => ({ real: [], demo: [] })) : { real: [], demo: [] }; return { evf: f, TL: timeline(W, [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t)), d || today), day: d || today }; };
+  await loadWeather();
+  const live = await load(day);
+  let cur = live;
 
   main.innerHTML = h`
     <div class="eyebrow">AURUM TOWER · 서울</div>
     <h1 class="title">최고의 인재가, 최고의 기준으로</h1>
-    <p class="lede">PROBATUM AURUM, 시험을 거친 금만 남는다. 층을 누르면 그 층으로 들어갑니다. 거리에는 지금 출근하거나 퇴근하는 직원만 보입니다. 결재·회의 장면은 <span class="tag demo">시연</span> 시나리오로 보입니다.</p>
+    <p class="lede">층을 누르면 들어갑니다. <a href="#/guide" style="color:var(--gold)">이용 가이드</a></p>
     <div class="bld-wrap">
       <div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
         <div class="scene-bar"><span class="num" id="bt"></span><div class="chips" id="bs"><button data-t="" class="on">실시간</button><button data-t="350">출근길</button><button data-t="640">한낮</button><button data-t="1112">퇴근길</button><button data-t="1312">야간조 교대</button></div><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
@@ -47,21 +50,30 @@ export async function viewBuilding(main) {
   renderHeadline(main.querySelector('#headline'), summary, S);
   // 시각: 실시간이거나, 장면 단추를 누르면 그 시각부터 6배속
   let shift = null, last = 0;
-  const now = () => { const n = nowKst(); return shift ? Math.min(1439, shift.t + (performance.now() - shift.p) / 10000) : n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
+  const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
+  const now = () => {
+    if (!shift) return real();
+    const T = Math.min(1439, shift.t + (performance.now() - shift.p) / 10000);
+    if (cur.day === today && T >= real()) { shift = null; cur = live; main.querySelectorAll('#bs button').forEach(x => x.classList.toggle('on', !x.dataset.t)); return real(); } // 지금을 따라잡으면 실시간으로
+    return T;
+  };
   const draw = () => {
-    const T = now(), sum = floorSummary(W, TL, T); last = T;
-    renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T);
+    const T = now(), TL = cur.TL, evf = cur.evf, sum = floorSummary(W, TL, T); last = T;
+    renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T));
     renderDir(main.querySelector('#dir'), floors, sum);
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
   const cv = main.querySelector('#street'), c = cv.getContext('2d');
-  main.querySelectorAll('#bs button').forEach(b => b.onclick = () => {
-    shift = b.dataset.t ? { t: +b.dataset.t, p: performance.now() } : null;
+  main.querySelectorAll('#bs button').forEach(b => b.onclick = async () => {
+    const t = b.dataset.t ? +b.dataset.t : null;
+    cur = live;
+    if (t != null && t > real()) { const prev = days.filter(d => d < today).pop(); if (prev) cur = await load(prev); } // 아직 오지 않은 시각은 보여 주지 않는다
+    shift = t != null ? { t, p: performance.now() } : null;
     main.querySelectorAll('#bs button').forEach(x => x.classList.toggle('on', x === b)); draw();
   });
   function street() { // 정문 앞 보도: 왼쪽·오른쪽 길 끝과 정문 사이를 걷는다
     if (!document.body.contains(cv)) return;
-    const T = now(); if (Math.abs(T - last) > (shift ? 0.4 : 0.25)) draw();
+    const T = now(), TL = cur.TL; if (Math.abs(T - last) > (shift ? 0.4 : 0.25)) draw();
     const w = S_.svg.clientWidth, k = w / 900, dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(950 * k * dpr); cv.style.width = w + 'px'; cv.style.height = 950 * k + 'px'; }
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, 900, 950);
@@ -69,34 +81,34 @@ export async function viewBuilding(main) {
     for (const p of l) {
       const h = hash(p.id), left = h % 2, far = left ? -20 : 920, x = far + (door - far) * p.f, y = GROUND - 1 + h % 9, toRight = (p.dir === 'in') === !!left;
       c.save(); c.translate(x, y); c.scale(0.95, 0.95); c.globalAlpha = Math.min(1, (1 - p.f) * 12);
-      drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 0.9 : 5) + h % 10, mood: 'smile' }); c.restore();
+      drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 0.9 : 5) + h % 10, mood: 'smile', bag: true, ...outfit(wx('SEL', cur.day, T)) }); c.restore();
     }
-    main.querySelector('#bt').textContent = hm(T);
+    main.querySelector('#bt').textContent = (cur.day !== today ? `${cur.day.slice(5)} ` : '') + hm(T);
     main.querySelector('#bw').textContent = l.length ? `지금 ${l.filter(p => p.dir === 'in').length}명 출근, ${l.filter(p => p.dir === 'out').length}명 퇴근 중` : '지금 거리를 오가는 직원은 없습니다';
     requestAnimationFrame(street);
   }
   draw(); requestAnimationFrame(street);
 }
 
-function renderTower(el, floors, sum, hour, roster, T) {
+function renderTower(el, floors, sum, hour, roster, T, w) {
   const [s1, s2, mode] = sky(hour), night = mode === 'night';
   const byId = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   let y = GROUND, out = [];
   const pos = {};
   for (const id of [...ABOVE].reverse()) { const fh = FH(id); y -= fh; pos[id] = [TX, y, TW, fh]; }
   pos.B1 = [TX, GROUND + 4, TW, 50];
-  pos.A1 = [AX, GROUND - 70, AW, 70]; pos.A2 = [AX, GROUND - 70 - 54, AW, 54];
-  const top = pos.PH[1];
+  pos.A1 = [AX, GROUND - 70, AW, 70]; pos.A2 = [AX, GROUND - 70 - 54, AW, 54]; pos.A3 = [AX, GROUND - 70 - 108, AW, 54];
+  const top = pos[ABOVE[0]][1]; // 맨 위층(12F) 지붕
 
   const win = (x, y, w, hh, lit, act, i, n) => {
     const glass = lit ? (act ? '#ffe3a1' : '#f2cf86') : night ? '#1b2438' : mode === 'day' ? '#9dbcd2' : '#6d6f86';
-    let s = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2.5" fill="${glass}" ${lit && act ? 'filter="url(#glow)"' : ''}/>`;
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="2.5" fill="${glass}" ${lit && act ? 'stroke="#fff1c4" stroke-width="1.2"' : ''}/>`; // 흐림 필터 대신 테두리: 창마다 필터를 걸면 화면이 무거워진다
     if (!lit && !night) s += `<path d="M${x + 4} ${y + hh - 3} L${x + w * 0.6} ${y + 3}" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`;
     if (lit) { // 창 안의 작은 실루엣
       const k = Math.min(3, Math.ceil(n / 7) + (i % 2));
       for (let j = 0; j < k && i * 3 + j < n * 1.2; j++) {
         const px = x + 7 + j * (w - 10) / Math.max(1, k), py = y + hh - 4;
-        s += `<g class="ppl" style="animation-delay:${(i * 3 + j) * 0.37 % 3}s"><rect x="${px - 3.4}" y="${py - 8}" width="6.8" height="8" rx="2.8" fill="#3b2f25" opacity=".8"/><circle cx="${px}" cy="${py - 11}" r="4" fill="#3b2f25" opacity=".85"/></g>`;
+        s += `<g><rect x="${px - 3.4}" y="${py - 8}" width="6.8" height="8" rx="2.8" fill="#3b2f25" opacity=".8"/><circle cx="${px}" cy="${py - 11}" r="4" fill="#3b2f25" opacity=".85"/></g>`;
       }
     }
     return s;
@@ -123,9 +135,20 @@ function renderTower(el, floors, sum, hour, roster, T) {
       for (let i = 0; i < wn; i++) s += win(x + 14 + i * (ww + gap), y + 9, ww, fh - 18, lit, act, i, f.present);
       if (id === 'PH') s += `<line x1="${x}" y1="${y + 2}" x2="${x + w}" y2="${y + 2}" stroke="#c9a24b" stroke-width="2"/>`;
     }
-    s += `<text x="${kind === 'annex' ? x + w + 10 : x - 12}" y="${y + fh / 2 + 5}" text-anchor="${kind === 'annex' ? 'start' : 'end'}" font-family="Jost" font-size="15" font-weight="500" fill="#e2c27a">${id}</text>`;
+    // 층 이름표: 본관은 왼쪽, 별관은 건물 위에 어두운 띠를 깔고 층 번호와 이름을 크게 쓴다
+    const nm = (byId[id]?.name || '').replace(/ · /g, '·'), short = nm.length > 9 ? nm.slice(0, 9) + '…' : nm; // 이름표가 화면 왼쪽 밖으로 나가지 않게
+    if (kind === 'annex') {
+      s += `<rect x="${x + 4}" y="${y + fh / 2 - 10}" width="${w - 8}" height="20" rx="3" fill="rgba(12,11,9,.82)" stroke="#8a7440" stroke-width=".6"/>
+        <text x="${x + 12}" y="${y + fh / 2 + 4.5}" font-family="Jost" font-size="13" font-weight="600" fill="#e2c27a">${id}</text>
+        <text x="${x + 40}" y="${y + fh / 2 + 4.5}" font-family="Noto Serif KR" font-size="11.5" fill="#f4eee2">${esc(short)}</text>`;
+    } else {
+      const lw = 46 + short.length * 12.6 + (f.present ? 30 : 0), lx = x - 10 - lw;
+      s += `<rect x="${lx}" y="${y + fh / 2 - 11}" width="${lw}" height="22" rx="3" fill="rgba(12,11,9,.78)" stroke="#8a7440" stroke-width=".6"/>
+        <text x="${lx + 8}" y="${y + fh / 2 + 5}" font-family="Jost" font-size="14" font-weight="600" fill="#e2c27a">${id}</text>
+        <text x="${lx + 42}" y="${y + fh / 2 + 4.5}" font-family="Noto Serif KR" font-size="12.5" fill="#f4eee2">${esc(short)}${f.present ? ` <tspan fill="#a39a86" font-size="10.5">${f.present}명</tspan>` : ''}</text>`;
+    }
     const t = f.tasks[0];
-    if (t && y < GROUND - 140 && kind !== 'annex') {
+    if (t && y < GROUND - 200 && kind !== 'annex') {
       const line = `${esc(byId[id].name)} · ${esc(t.iv.ev.text)}`;
       s += `<g opacity=".95"><line x1="${x + w}" y1="${y + fh / 2}" x2="${x + w + 16}" y2="${y + fh / 2}" stroke="#c9a24b" stroke-width=".8"/><circle cx="${x + w + 18}" cy="${y + fh / 2}" r="2" fill="${t.iv.demo ? '#b6a6e0' : '#5fd39a'}"/>
         <text x="${x + w + 26}" y="${y + fh / 2 + 4}" font-size="12" fill="#efe7d6" font-family="Noto Serif KR">${line.length > 30 ? line.slice(0, 30) + '…' : line}</text></g>`;
@@ -140,28 +163,36 @@ function renderTower(el, floors, sum, hour, roster, T) {
     <rect width="900" height="1000" fill="url(#sky)"/>`);
   if (night) for (let i = 0; i < 60; i++) out.push(`<circle class="twinkle" style="animation-delay:${(i * 0.53) % 4}s" cx="${(i * 137) % 900}" cy="${(i * 71) % 520}" r="${i % 5 ? 0.9 : 1.6}" fill="#fff" opacity=".8"/>`);
   const frac = Math.max(0, Math.min(1, (hour - 6) / 13));
-  if (night || mode === 'dawn') out.push(`<circle cx="760" cy="110" r="26" fill="#f4ecd6"/><circle cx="772" cy="102" r="24" fill="${s1}"/>`);
+  if (night || mode === 'dawn') out.push(`<circle cx="660" cy="96" r="26" fill="#f4ecd6"/><circle cx="672" cy="88" r="24" fill="${s1}"/>`);
   else out.push(`<circle cx="${100 + frac * 700}" cy="${260 - Math.sin(frac * Math.PI) * 190}" r="30" fill="#ffe3a0" opacity=".95"/>`);
   out.push(`<g class="clouds" opacity="${night ? 0.12 : 0.7}">${[[120, 160], [520, 90], [780, 230]].map(([x, y], i) => `<g style="animation-duration:${80 + i * 30}s"><ellipse cx="${x}" cy="${y}" rx="48" ry="12" fill="#fff"/><ellipse cx="${x + 22}" cy="${y - 8}" rx="26" ry="12" fill="#fff"/></g>`).join('')}</g>`);
+  out.push(skySvg(w));
   const far = night ? '#121827' : mode === 'day' ? '#a8c2d4' : '#4d4560';
   out.push(`<path d="M0 ${GROUND} V700 h50 v-60 h40 v90 h40 v-140 h30 v140 h50 V${GROUND}z M600 ${GROUND} V640 h30 v-70 h40 v130 h40 v-40 h40 v90 h60 v-170 h40 v170 h50 V${GROUND}z" fill="${far}" opacity=".7"/>`);
 
   // 왕관 장식과 첨탑
   out.push(`<g><rect x="${TX - 6}" y="${top - 10}" width="${TW + 12}" height="10" fill="url(#gold)"/>
-    <path d="M${TX + 40} ${top - 10} L${TX + TW / 2} ${top - 64} L${TX + TW - 40} ${top - 10}z" fill="#1e1b17" stroke="#c9a24b" stroke-width="1.5"/>
-    <circle cx="${TX + TW / 2}" cy="${top - 36}" r="9" fill="none" stroke="#c9a24b" stroke-width="1.5"/><text x="${TX + TW / 2}" y="${top - 32}" text-anchor="middle" font-family="Jost" font-size="10" fill="#e2c27a">A</text>
-    <line x1="${TX + TW / 2}" y1="${top - 64}" x2="${TX + TW / 2}" y2="${top - 110}" stroke="#c9a24b" stroke-width="2"/>
+    ${logoSign(TX + TW / 2, top - 12, night)}
+    <line x1="${TX + TW / 2}" y1="${top - 76}" x2="${TX + TW / 2}" y2="${top - 110}" stroke="#c9a24b" stroke-width="2"/>
     <circle class="beacon" cx="${TX + TW / 2}" cy="${top - 112}" r="3" fill="#ff6b5b"/>
     <path d="M${TX + TW / 2} ${top - 104} l22 6 l-22 6z" fill="#c9a24b" class="flag"/>
     ${[TX + 14, TX + 34, TX + TW - 34, TX + TW - 14].map(x => `<rect x="${x - 4}" y="${top - 18}" width="8" height="8" fill="#5b4632"/><circle cx="${x}" cy="${top - 24}" r="9" fill="#3e6b4a"/><circle cx="${x - 3}" cy="${top - 27}" r="4" fill="#5d8f63"/>`).join('')}</g>`);
 
   for (const id of ABOVE) out.push(floorG(id, pos[id]));
   // 별관과 구름다리
-  out.push(`<rect x="${AX - 4}" y="${pos.A2[1] - 8}" width="${AW + 8}" height="8" fill="url(#gold)"/>
-    <text x="${AX + AW / 2}" y="${pos.A2[1] - 14}" text-anchor="middle" font-family="Jost" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
-    <g><rect x="${TX + TW}" y="${pos.A2[1] + 10}" width="${AX - TX - TW}" height="30" fill="${night ? '#24314a' : '#a9c6d8'}" opacity=".75" stroke="#c9a24b"/>
-    ${[1, 2, 3].map(i => `<line x1="${TX + TW + i * (AX - TX - TW) / 4}" y1="${pos.A2[1] + 10}" x2="${TX + TW + i * (AX - TX - TW) / 4}" y2="${pos.A2[1] + 40}" stroke="#c9a24b" stroke-width=".8"/>`).join('')}</g>`);
-  out.push(floorG('A2', pos.A2, 'annex'), floorG('A1', pos.A1, 'annex'));
+  out.push(`<rect x="${AX - 4}" y="${pos.A3[1] - 8}" width="${AW + 8}" height="8" fill="url(#gold)"/>
+    <text x="${AX + AW / 2}" y="${pos.A3[1] - 14}" text-anchor="middle" font-family="Jost" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
+    ${skyBridge(TX + TW, AX, pos.A3[1] + 6, night)}`);
+  out.push(floorG('A3', pos.A3, 'annex'), floorG('A2', pos.A2, 'annex'), floorG('A1', pos.A1, 'annex'));
+  // 해외 지사 지구본: 누르면 세계 지도로 간다
+  const gx = 836, gy = 58; // 오른쪽 맨 위
+  out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 12곳, 지구본 열기"><g class="globe-g">
+    <circle cx="${gx}" cy="${gy}" r="40" fill="#123a5a" stroke="#c9a24b" stroke-width="2"/>
+    <path d="M${gx - 30} ${gy - 18} q14 -10 26 -2 t18 8 q-6 12 -20 10 t-24 -16z M${gx + 4} ${gy + 6} q16 -4 24 6 q-2 16 -14 22 q-12 -8 -10 -28z M${gx - 36} ${gy + 8} q10 2 12 12 q-8 10 -16 4z" fill="#3e7a5a" opacity=".9"/>
+    <ellipse cx="${gx}" cy="${gy}" rx="40" ry="14" fill="none" stroke="rgba(226,194,122,.45)"/><ellipse cx="${gx}" cy="${gy}" rx="16" ry="40" fill="none" stroke="rgba(226,194,122,.45)"/>
+    ${[[-22, -20], [-4, -24], [10, -8], [24, 4], [-30, 0], [30, -16], [14, 18], [-12, 14]].map(([dx, dy]) => `<circle class="beacon" cx="${gx + dx}" cy="${gy + dy}" r="2.4" fill="#ffd27a"/>`).join('')}
+    <text x="${gx}" y="${gy + 56}" text-anchor="middle" font-family="Jost" font-size="10" letter-spacing="2.5" fill="#e2c27a">GLOBAL OFFICES</text>
+    <text x="${gx}" y="${gy + 69}" text-anchor="middle" font-family="Noto Serif KR" font-size="10" fill="#d8cdb5">해외 지사 12곳</text></g></a>`);
   out.push(`<text x="${AX + AW + 12}" y="${pos.A2[1] + 32}" font-family="Jost" font-size="0"></text>`);
   // 지면
   out.push(`<rect x="0" y="${GROUND}" width="900" height="4" fill="#7b6a4f"/><rect x="0" y="${GROUND + 4}" width="900" height="120" fill="#16130f"/>
@@ -174,27 +205,56 @@ function renderTower(el, floors, sum, hour, roster, T) {
     </svg><div class="bld-clocks" id="clocks"></div>`;
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
-  el.querySelector('#clocks').innerHTML = `<div><b>${hm(T)}</b><span>서울 KST</span></div><div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
+  el.querySelector('#clocks').innerHTML = `<div><b>${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     g.onclick = () => location.hash = `#/floor/${id}`;
     g.onkeydown = e => { if (e.key === 'Enter') location.hash = `#/floor/${id}`; };
-    g.onmousemove = e => tip(`<b>${id} ${esc(fl.name)}</b><br><span class="muted small">${esc(fl.desc)}</span><br>현재 ${f.present}명${f.tasks.length ? ` · 진행 ${f.tasks.length}건<br>${esc(f.tasks[0].iv.ev.text)}${f.tasks[0].iv.demo ? ' <span class="tag demo">시연</span>' : ''}` : ''}`, e.clientX, e.clientY);
+    g.onmousemove = e => tip(`<b>${id} ${esc(fl.name)}</b><br><span class="muted small">${esc(fl.desc)}</span><br>현재 ${f.present}명${f.tasks.length ? ` · 진행 ${f.tasks.length}건<br>${esc(f.tasks[0].iv.ev.text)}${f.tasks[0].iv.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}` : ''}`, e.clientX, e.clientY);
     g.onmouseleave = () => tip(null);
     g.onmouseenter = () => document.querySelector(`.dir-row[data-floor="${id}"]`)?.classList.add('hl');
     g.addEventListener('mouseleave', () => document.querySelector(`.dir-row[data-floor="${id}"]`)?.classList.remove('hl'));
   });
 }
 
+// 본관과 연구소 별관을 잇는 유리 구름다리: 금색 트러스, 아치 지붕, 밤에는 불이 켜진다
+function skyBridge(x0, x1, y, night) {
+  const w = x1 - x0, h = 34, glass = night ? '#f2cf86' : '#bcd6e6';
+  return `<g class="bridge"><path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6} V${y + h} H${x0}z" fill="${glass}" opacity="${night ? .85 : .7}"/>
+    <path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6}" fill="none" stroke="#c9a24b" stroke-width="2"/>
+    <rect x="${x0}" y="${y + h - 4}" width="${w}" height="5" fill="#3a3128"/><rect x="${x0}" y="${y + h + 1}" width="${w}" height="2" fill="#c9a24b"/>
+    ${Array.from({ length: 5 }, (_, i) => { const xx = x0 + (i + 1) * w / 6; return `<line x1="${xx}" y1="${y + 3 - Math.sin((i + 1) / 6 * Math.PI) * 8}" x2="${xx}" y2="${y + h - 4}" stroke="#c9a24b" stroke-width=".9"/>`; }).join('')}
+    ${Array.from({ length: 6 }, (_, i) => `<line x1="${x0 + i * w / 6}" y1="${y + h - 4}" x2="${x0 + (i + 1) * w / 6}" y2="${y + 10}" stroke="rgba(201,162,75,.55)" stroke-width=".6"/>`).join('')}
+    <text x="${x0 + w / 2}" y="${y - 12}" text-anchor="middle" font-family="Jost" font-size="7.5" letter-spacing="2.2" fill="#e2c27a">SKY BRIDGE</text>
+    <text x="${x0 + w / 2}" y="${y + h + 13}" text-anchor="middle" font-family="Noto Serif KR" font-size="9" fill="#f4eee2">구름다리</text></g>`;
+}
+
+// AURUM 로고: 가는 금선 이중 원 안의 세리프 A 모노그램과 넓은 자간의 세리프 워드마크. 옥상 간판은 밤에 은은하게 빛난다
+const MARK = c => `<circle cx="20" cy="20" r="18.2" fill="none" stroke="${c}" stroke-width=".7"/><circle cx="20" cy="20" r="16.4" fill="none" stroke="${c}" stroke-width=".35" opacity=".7"/>
+  <path d="M20 8.2 L11.6 30.4 M20 8.2 L28.4 30.4" stroke="${c}" stroke-width="1.15" fill="none" stroke-linecap="square"/><path d="M14.3 23.2 H25.7" stroke="${c}" stroke-width=".6"/>
+  <path d="M9.4 30.4 H13.8 M26.2 30.4 H30.6" stroke="${c}" stroke-width=".6"/><path d="M20 4.6 l1 1.4 l-1 1.4 l-1 -1.4z" fill="${c}"/>`;
+export function logoTile(x, y, k = 1, c = '#d6b86f') { return `<g transform="translate(${x} ${y}) scale(${k})">${MARK(c)}</g>`; }
+function logoSign(cx, base, night) {
+  const w = 236, h = 50, x = cx - w / 2, y = base - h - 12, gold = night ? '#f0d79a' : '#d6b86f';
+  return `<g class="logo-sign">${[x + 30, x + w - 30].map(px => `<rect x="${px - 1.5}" y="${y + h}" width="3" height="12" fill="#2a241d"/>`).join('')}
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="#0d0b09" stroke="${gold}" stroke-width=".8" ${night ? 'filter="url(#glow)"' : ''}/>
+    <rect x="${x + 3.5}" y="${y + 3.5}" width="${w - 7}" height="${h - 7}" fill="none" stroke="${gold}" stroke-width=".35" opacity=".6"/>
+    ${logoTile(x + 12, y + 6, 0.95, gold)}
+    <text x="${x + 146}" y="${y + 29}" text-anchor="middle" font-family="Cormorant Garamond, Noto Serif KR, serif" font-size="25" font-weight="500" letter-spacing="9" fill="${gold}">AURUM</text>
+    <path d="M${x + 76} ${y + 36} H${x + 120} M${x + 172} ${y + 36} H${x + 216}" stroke="${gold}" stroke-width=".4" opacity=".7"/>
+    <text x="${x + 146}" y="${y + 39}" text-anchor="middle" font-family="Jost" font-size="5.6" letter-spacing="2.6" fill="#a39a86">EST. MMXXVI</text></g>`;
+}
+
 function renderDir(el, floors, sum) {
-  const order = ['PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A2', 'A1'];
+  const order = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   el.innerHTML = `<h3>FLOOR DIRECTORY<small>층 안내</small></h3>` + order.map(id => {
     const f = sum.get(id), fl = by[id];
-    return `<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id.replace('A2', '별관 A2').replace('A1', '별관 A1')}</span><span>${esc(fl.name)}</span>
+    return `<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id.replace(/^A(\d)$/, '별관 A$1')}</span><span>${esc(fl.name)}</span>
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;
-  }).join('');
+  }).join('') + `<div class="dir-row" data-world="1" role="link" tabindex="0"><span class="fl">해외</span><span>해외 지사 12곳 (지구본)</span><span class="cnt">${floors.floors.filter(f => f.branch).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0)}명</span></div>`;
   el.querySelectorAll('.dir-row').forEach(r => {
+    if (r.dataset.world) { r.onclick = () => location.hash = '#/world'; return; }
     const go = () => location.hash = `#/floor/${r.dataset.floor}`;
     r.onclick = go; r.onkeydown = e => e.key === 'Enter' && go();
     r.onmouseenter = () => document.querySelector(`.floor-hit[data-floor="${r.dataset.floor}"]`)?.classList.add('hl');
@@ -220,7 +280,7 @@ function renderNews(el, evs, T, S, W) {
   if (!past.length) { el.innerHTML = '<li>오늘은 아직 소식이 없습니다.</li>'; return; }
   el.innerHTML = past.map(e => {
     const a = S.get(e.actor), fl = W.seatOf(e.actor)?.floor;
-    return `<li data-f="${fl}" data-a="${e.actor}"><span class="tm">${kstTime(e.t)}</span>${esc(a?.title || '')} · ${esc(e.text)}${e.demo ? ' <span class="tag demo">시연</span>' : ''}</li>`;
+    return `<li data-f="${fl}" data-a="${e.actor}"><span class="tm">${kstTime(e.t)}</span>${esc(a?.title || '')} · ${esc(e.text)}${e.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}</li>`;
   }).join('');
   el.querySelectorAll('li[data-f]').forEach(li => li.onclick = () => location.hash = `#/floor/${li.dataset.f}?hl=${li.dataset.a}`);
 }

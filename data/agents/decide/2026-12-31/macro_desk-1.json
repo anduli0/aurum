@@ -1,0 +1,194 @@
+{
+ "team": "macro_desk-1",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "macro_6",
+   "intent": "아침 조율에서 반대 논리부터 세우고 지수 관점을 정리하겠다",
+   "coffee_with": [
+    "macro_6_ra"
+   ],
+   "lunch_with": [
+    "macro_7",
+    "macro_1",
+    "macro_4"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다, 반대 논리부터요",
+    "유가 하락이 지수엔 어떻게 갈까요"
+   ],
+   "topic": "지수 관점",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단은 이렇습니다, 유가 영향은 제한적입니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_6_ra",
+   "intent": "연말 지수 데이터 표를 깔끔하게 마감하겠다",
+   "coffee_with": [
+    "macro_8_ra"
+   ],
+   "lunch_with": [
+    "macro_8_ra",
+    "macro_12_ra",
+    "macro_11_ra"
+   ],
+   "talk": [
+    "AURUM답게 표는 오늘 마감할게요",
+    "내년엔 더 꼼꼼히 봐야죠"
+   ],
+   "topic": "데이터 마감",
+   "meeting_stance": "agree",
+   "meeting_line": "지수 데이터 정리 끝났습니다",
+   "dm": {
+    "to": "macro_6",
+    "text": "담당님, 연말 표 확인 부탁드립니다"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_7",
+   "intent": "펀드 흐름을 한 장으로 줄여 아침 조율에 올리겠다",
+   "coffee_with": [
+    "macro_7_ra",
+    "head_bigtech"
+   ],
+   "lunch_with": [
+    "macro_7_ra",
+    "macro_6",
+    "ce"
+   ],
+   "talk": [
+    "표본이 얼마예요? 그 결론은 이르죠",
+    "펀드 흐름 한 장으로 줄였어요"
+   ],
+   "topic": "펀드 흐름",
+   "meeting_stance": "hold",
+   "meeting_line": "표본이 얼마예요? 아직 결론은 이릅니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_7_ra",
+   "intent": "펀드 자료를 숫자 한 장으로 정리해 담당께 넘기겠다",
+   "coffee_with": [
+    "macro_7"
+   ],
+   "lunch_with": [
+    "macro_4",
+    "macro_1"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 정리 끝났어요",
+    "올해 마지막 커피 제가 살게요"
+   ],
+   "topic": "펀드 자료",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면 정리는 마쳤습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_8",
+   "intent": "새벽부터 지표 확인하고 연말 통계 정리를 마치겠다",
+   "coffee_with": [
+    "macro_8_ra",
+    "macro_9"
+   ],
+   "lunch_with": [
+    "head_macro",
+    "macro_9",
+    "intc_sr"
+   ],
+   "talk": [
+    "확인하고 다시 올게요, 지표 많네요",
+    "올해 마지막 날인데 다들 뭐 하세요?"
+   ],
+   "topic": "연말 지표",
+   "meeting_stance": "agree",
+   "meeting_line": "확인하고 다시 올게요, 지표는 정리 중입니다",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "올해 마지막 새벽 출근",
+    "body": "오늘도 새벽에 나왔는데 사무실이 조용하네요. 모두 따뜻한 연말 보내세요."
+   },
+   "rest": false
+  },
+  {
+   "id": "macro_8_ra",
+   "intent": "마감 전에 지표 정리를 몰아서 끝내겠다",
+   "coffee_with": [
+    "macro_6_ra"
+   ],
+   "lunch_with": [
+    "macro_6_ra",
+    "oil_1_ra",
+    "quant_0_ra"
+   ],
+   "talk": [
+    "좋아요, 다음 건 뭐죠?",
+    "유가 움직임 데이터 같이 볼까요"
+   ],
+   "topic": "지표 마감",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음 해 지표 틀도 준비하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_9",
+   "intent": "유가 하락이 선물에 주는 의미를 질문부터 던져 보겠다",
+   "coffee_with": [
+    "macro_3",
+    "macro_11"
+   ],
+   "lunch_with": [
+    "macro_3",
+    "macro_8",
+    "macro_4_ra"
+   ],
+   "talk": [
+    "반대로 생각해 보면요, 유가가 기회죠",
+    "오늘 같은 날 누가 거래하겠어요"
+   ],
+   "topic": "선물 흐름",
+   "meeting_stance": "agree",
+   "meeting_line": "반대로 생각해 보면요, 유가 하락도 봐야죠",
+   "dm": {
+    "to": "macro_8",
+    "text": "유가 하락 관련 지표 같이 봐요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_9_ra",
+   "intent": "화이트보드에 리스크 시나리오를 펼쳐 담당을 설득하겠다",
+   "coffee_with": [
+    "macro_9"
+   ],
+   "lunch_with": [
+    "macro_3",
+    "macro_9",
+    "macro_7"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 보드 그려볼게요",
+    "유가 하락 리스크도 짚어야죠"
+   ],
+   "topic": "리스크 점검",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다, 낙관은 이릅니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

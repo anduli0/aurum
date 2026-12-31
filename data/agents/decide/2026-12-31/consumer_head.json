@@ -1,0 +1,32 @@
+{
+ "team": "consumer_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "head_consumer",
+   "intent": "로레알 심층 분석을 세 번 검산해 연내 마무리한다",
+   "coffee_with": [
+    "or_sr",
+    "kr_sr"
+   ],
+   "lunch_with": [
+    "or_sr",
+    "cost_sr",
+    "mc_sr"
+   ],
+   "talk": [
+    "로레알 숫자 한 번 더 맞춰보죠",
+    "올해 고생 많으셨어요, 수석님"
+   ],
+   "topic": "로레알 분석",
+   "meeting_stance": "hold",
+   "meeting_line": "제 판단은 이렇습니다, 근거가 부족해요",
+   "dm": {
+    "to": "or_sr",
+    "text": "12시 분석 전에 숫자 한 번 더 봐요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

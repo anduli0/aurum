@@ -1,0 +1,13 @@
+{
+  "name": "AURUM Equity Research",
+  "short_name": "AURUM",
+  "description": "지정 종목의 주가를 10개 지평으로 예측하고 근거와 과거 성적을 함께 공개하는 AI 리서치 회사",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f0e0c",
+  "theme_color": "#0f0e0c",
+  "lang": "ko",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

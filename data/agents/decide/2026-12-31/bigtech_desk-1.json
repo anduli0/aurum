@@ -1,0 +1,217 @@
+{
+ "team": "bigtech_desk-1",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "meta_biz_ra",
+   "intent": "13시 메타 심층 분석 전에 사업부 숫자를 다시 맞춰 둔다",
+   "coffee_with": [
+    "meta_biz"
+   ],
+   "lunch_with": [
+    "aapl_biz_ra"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 분석 전에 맞춰요",
+    "사업부별 표는 제가 정리해 두겠습니다"
+   ],
+   "topic": "메타 심층 분석",
+   "meeting_stance": "agree",
+   "meeting_line": "사업부 숫자부터 확인하고 가겠습니다",
+   "dm": {
+    "to": "meta_biz",
+    "text": "분석 자료 초안 공유드릴까요?"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "meta_fin",
+   "intent": "연말이라도 메타 재무 가정은 끝까지 다듬어 심층 분석에 낸다",
+   "coffee_with": [
+    "meta_sr",
+    "meta_fin_ra"
+   ],
+   "lunch_with": [
+    "meta_sr",
+    "meta_biz"
+   ],
+   "talk": [
+    "AURUM답게 갑시다, 가정 하나도 안 넘겨요",
+    "재무 가정은 오늘 확정하겠습니다"
+   ],
+   "topic": "재무 가정 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "AURUM답게 근거로 끝까지 갑시다",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "심층 분석 전 가정표 공유",
+    "body": "분석 회의 전에 핵심 가정표를 미리 돌리면 좋겠습니다. 논의 시간이 훨씬 줄어듭니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "meta_fin_ra",
+   "intent": "재무 담당이 낙관적이라 보수적 시나리오를 따로 준비한다",
+   "coffee_with": [
+    "meta_fin"
+   ],
+   "lunch_with": [],
+   "talk": [
+    "좋아요, 다음. 보수 시나리오도 보셔야죠",
+    "낙관 가정은 근거가 약합니다"
+   ],
+   "topic": "보수 시나리오",
+   "meeting_stance": "hold",
+   "meeting_line": "낙관 가정은 근거가 부족해 보류합니다",
+   "dm": {
+    "to": "meta_fin",
+    "text": "보수 시나리오 따로 넣어두겠습니다"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "meta_sr",
+   "intent": "올해 마지막 메타 심층 분석을 팀과 즐겁게 마무리하고 싶다",
+   "coffee_with": [
+    "head_bigtech",
+    "msft_sr"
+   ],
+   "lunch_with": [
+    "meta_fin",
+    "amzn_biz",
+    "msft_sr"
+   ],
+   "talk": [
+    "올 한 해 다들 정말 고생 많으셨어요",
+    "좋아요, 다음 분기 아이디어도 들어볼게요"
+   ],
+   "topic": "연말 회고",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음 단계로 넘어가 봅시다",
+   "dm": {
+    "to": "meta_fin",
+    "text": "오늘 분석 준비 고마워요. 기대돼요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "msft_biz",
+   "intent": "연말 정리하며 사업부 리서치 노트를 수석께 먼저 보여드린다",
+   "coffee_with": [
+    "msft_sr",
+    "msft_biz_ra"
+   ],
+   "lunch_with": [
+    "msft_sr",
+    "msft_biz_ra",
+    "msft_fin"
+   ],
+   "talk": [
+    "노트 한번 봐주시면 감사하겠습니다",
+    "AURUM답게 내년도 잘 가봅시다"
+   ],
+   "topic": "사업부 노트",
+   "meeting_stance": "agree",
+   "meeting_line": "수석님 의견 반영해 보완하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "msft_biz_ra",
+   "intent": "결론부터 정리한 요약본을 담당 애널리스트께 넘긴다",
+   "coffee_with": [
+    "goog_fin_ra"
+   ],
+   "lunch_with": [
+    "msft_biz",
+    "goog_fin_ra"
+   ],
+   "talk": [
+    "결론부터 말씀드리면, 요약은 다 됐어요",
+    "연말이라 좀 느긋하게 가셔도 돼요"
+   ],
+   "topic": "요약본 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "결론부터 말씀드리면 동의합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "msft_fin",
+   "intent": "재무 모델 검증을 마치고 연말 마감을 깔끔히 한다",
+   "coffee_with": [
+    "msft_fin_ra"
+   ],
+   "lunch_with": [
+    "msft_fin_ra",
+    "aapl_biz"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 검증은 끝났습니다",
+    "모델 셀 하나씩 다시 보겠습니다"
+   ],
+   "topic": "모델 검증",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면 문제없습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "msft_fin_ra",
+   "intent": "모델에 쓴 자료 출처를 하나씩 재확인한다",
+   "coffee_with": [
+    "msft_fin"
+   ],
+   "lunch_with": [
+    "msft_fin",
+    "macro_4"
+   ],
+   "talk": [
+    "출처부터 볼게요, 두 개가 애매해요",
+    "밸류에이션 담당께도 여쭤볼게요"
+   ],
+   "topic": "출처 확인",
+   "meeting_stance": "agree",
+   "meeting_line": "출처 확인 완료 후 반영하겠습니다",
+   "dm": {
+    "to": "macro_4",
+    "text": "밸류에이션 자료 출처 여쭤봐도 될까요?"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "msft_sr",
+   "intent": "경쟁 수석들보다 한발 앞선 내년 관점을 정리해 둔다",
+   "coffee_with": [
+    "head_bigtech",
+    "meta_sr"
+   ],
+   "lunch_with": [
+    "meta_sr",
+    "msft_biz",
+    "amzn_biz"
+   ],
+   "talk": [
+    "확인하고 다시 올게요, 내년 그림 그려요",
+    "과장님께 먼저 말씀드려 볼게요"
+   ],
+   "topic": "내년 관점",
+   "meeting_stance": "hold",
+   "meeting_line": "확인하고 다시 올게요, 지금은 보류입니다",
+   "dm": {
+    "to": "head_bigtech",
+    "text": "내년 관점 초안 잠깐 보실 수 있을까요?"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

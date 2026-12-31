@@ -1,0 +1,94 @@
+{
+ "team": "fra_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_4_d",
+   "intent": "지사 회의 전 화이트보드에 리스크 항목을 정리한다",
+   "coffee_with": [
+    "office_4"
+   ],
+   "lunch_with": [
+    "office_4",
+    "lab_2"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 보드에 적어뒀어요",
+    "WTI 유가 -1.2%, 유럽 쪽도 봐야죠"
+   ],
+   "topic": "유가 리스크",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다, 결론은 아직 이릅니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_4_l1",
+   "intent": "현지 분석 근거 등급을 조용히 점검한다",
+   "coffee_with": [
+    "office_4_l2"
+   ],
+   "lunch_with": [
+    "office_4",
+    "office_4_l2"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 그것부터요",
+    "연말이라 사무실이 조용하네요"
+   ],
+   "topic": "근거 등급",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급만 확인하면 동의합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_4_l2",
+   "intent": "현지 시장 표본을 확인하고 회의 자료를 낸다",
+   "coffee_with": [
+    "office_4_l1"
+   ],
+   "lunch_with": [
+    "office_4_l1",
+    "office_4_ops"
+   ],
+   "talk": [
+    "표본이 얼마예요? 그게 궁금해요",
+    "헤드폰 끼고 있어도 불러주세요"
+   ],
+   "topic": "시장 표본",
+   "meeting_stance": "agree",
+   "meeting_line": "표본이 얼마예요? 확인 후 반영하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_4_ops",
+   "intent": "연말 지사 운영 점검을 혼자 마치고 회의 때 공유한다",
+   "coffee_with": [
+    "office_4"
+   ],
+   "lunch_with": [
+    "office_4",
+    "office_4_l1",
+    "office_4_d"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다, 운영은 문제없어요",
+    "연초 일정은 제가 정리해 둘게요"
+   ],
+   "topic": "지사 운영",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단은 이렇습니다, 일정은 맞추겠습니다",
+   "dm": {
+    "to": "office_4",
+    "text": "연초 지사 일정 초안 보내드렸습니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

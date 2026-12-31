@@ -110,3 +110,30 @@ def voices():
 if __name__ == "__main__":
     print(collect_macro())
     print(collect_voices())
+
+
+# ---------- 날씨 (Open-Meteo, 키 불필요) ----------
+# 서울 본사와 해외 지사 도시. 지나간 시각의 관측·분석값만 화면에 쓴다(앞으로의 예보는 싣지 않는다)
+CITIES = {"SEL": (37.57, 126.98, "Asia/Seoul"), "LON": (51.51, -0.09, "Europe/London"), "SIN": (1.28, 103.85, "Asia/Singapore"),
+          "PAR": (48.87, 2.33, "Europe/Paris"), "NYC": (40.71, -74.01, "America/New_York"), "FRA": (50.11, 8.68, "Europe/Berlin"),
+          "HCM": (10.78, 106.70, "Asia/Ho_Chi_Minh"), "SHA": (31.24, 121.50, "Asia/Shanghai"), "TYO": (35.68, 139.77, "Asia/Tokyo"), "HKG": (22.28, 114.16, "Asia/Hong_Kong"),
+          "MUM": (18.93, 72.83, "Asia/Kolkata"), "DXB": (25.20, 55.27, "Asia/Dubai"), "MOW": (55.75, 37.62, "Europe/Moscow")}
+
+
+def collect_weather():
+    import json
+    ids = list(CITIES)
+    q = urllib.parse.urlencode({"latitude": ",".join(str(CITIES[k][0]) for k in ids), "longitude": ",".join(str(CITIES[k][1]) for k in ids),
+                                "hourly": "temperature_2m,weather_code,precipitation,cloud_cover", "past_days": 1, "forecast_days": 1, "timezone": "Asia/Seoul"})
+    req = urllib.request.Request(f"https://api.open-meteo.com/v1/forecast?{q}", headers={"User-Agent": "AURUM research bot"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        res = json.load(r)
+    res = res if isinstance(res, list) else [res]
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%dT%H:00")
+    out = {"source": "Open-Meteo (https://open-meteo.com/)", "fetched_at": now, "cities": {}}
+    for k, x in zip(ids, res):
+        hrs = x["hourly"]
+        keep = [i for i, t in enumerate(hrs["time"]) if t <= now]  # 지나간 시각만
+        out["cities"][k] = {f: [hrs[f][i] for i in keep] for f in ("time", "temperature_2m", "weather_code", "precipitation", "cloud_cover")}
+    write_json(DATA / "raw" / "weather.json", out)
+    return len(out["cities"])

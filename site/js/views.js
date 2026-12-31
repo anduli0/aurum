@@ -321,8 +321,9 @@ export async function viewOrg(main) {
           ${group('클라이언트', by(s => s.dept === '클라이언트'), 'client_desk')}
           ${group('HR', by(s => s.dept === 'HR'), 'hr_desk')}
           ${group('행정/서무', by(s => s.dept === '행정/서무'), 'ops_desk')}
+          ${group('정보공유팀 (시사 브리핑·사내 교육)', by(s => s.dept === '정보공유'), 'brief_desk')}
         </ul></li>
-        <li>${node(S.get('lab_head'), ' <small>연구소</small>')}<ul>${group('연구실 9개', by(s => s.room === 'labs'), 'labs')}${group('해외 사무소 8곳', by(s => s.room === 'situation_room'), 'situation_room')}${group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')}</ul></li>
+        <li>${node(S.get('lab_head'), ' <small>연구소</small>')}<ul>${S.get('lab_deputy') ? `<li>${node(S.get('lab_deputy'))}</li>` : ''}${group('연구실 9개 (실장·선임연구원·연구원)', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs')}${group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room')}${group('해외 지사 12곳', by(s => !!s.branch), null)}${group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')}</ul></li>
         <li>${node(S.get('audit_head'), ' <small>컴플라이언스 · 서열 밖 거부권</small>')}<ul>${group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance')}${group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')}</ul></li>
       </ul></li></ul></div>`;
     }

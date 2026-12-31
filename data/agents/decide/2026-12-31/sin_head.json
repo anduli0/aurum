@@ -1,0 +1,32 @@
+{
+ "team": "sin_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_1",
+   "intent": "싱가포르 아침 회의를 활기차게 이끌고 연말을 마무리한다",
+   "coffee_with": [
+    "office_1_ops",
+    "office_1_l1"
+   ],
+   "lunch_with": [
+    "office_1_ops",
+    "office_1_l1",
+    "office_1_d"
+   ],
+   "talk": [
+    "AURUM답게 올해 잘 마무리하죠",
+    "유가 하락, 현지 분위기 어때요?"
+   ],
+   "topic": "연말 마무리",
+   "meeting_stance": "agree",
+   "meeting_line": "AURUM답게 현지 반응부터 정리하죠",
+   "dm": {
+    "to": "lab_deputy",
+    "text": "연말 인사드립니다, 내년도 잘 부탁드려요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

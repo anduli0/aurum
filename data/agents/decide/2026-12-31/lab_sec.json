@@ -1,0 +1,53 @@
+{
+ "team": "lab_sec",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "lab_sec1",
+   "intent": "헤드폰 끼고 연말 정리를 빠르게 끝낸다",
+   "coffee_with": [
+    "lab_deputy"
+   ],
+   "lunch_with": [
+    "lab_sec2",
+    "lab_0"
+   ],
+   "talk": [
+    "좋아요, 다음이요. 연말 서류 끝났어요",
+    "올해도 무사히 넘겼네요"
+   ],
+   "topic": "연말 서류",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음 안건 바로 가시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_sec2",
+   "intent": "연구소 연간 일정을 한 장으로 정리한다",
+   "coffee_with": [
+    "lab_sec1",
+    "lab_3_s"
+   ],
+   "lunch_with": [
+    "lab_sec1",
+    "lab_3_s",
+    "lab_0"
+   ],
+   "talk": [
+    "일단 커피부터요, 오늘 마지막 날이잖아요",
+    "연간 일정 한 장으로 뽑았어요"
+   ],
+   "topic": "연간 일정",
+   "meeting_stance": "agree",
+   "meeting_line": "연간 일정 한 장 요약 드리겠습니다",
+   "dm": {
+    "to": "lab_3_s",
+    "text": "오후에 커피 한잔 어떠세요?"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

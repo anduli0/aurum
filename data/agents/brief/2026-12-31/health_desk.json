@@ -1,0 +1,1255 @@
+{
+ "date": "2026-12-31",
+ "team": "health_desk",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "jnj_biz",
+   "title": "존슨앤존슨 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "신중함",
+    "차분함",
+    "자유분방"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "요트",
+    "미술관 순례"
+   ],
+   "quirk": "\"그래서 숫자가 뭐예요?\"",
+   "tendency": {
+    "optimism": 0.39,
+    "trend": -0.03,
+    "risk": 0.36,
+    "conviction": 0.13
+   },
+   "mood": 0.731,
+   "stress": 0.25,
+   "reputation": 39.5,
+   "market_view": 0.199,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "aff": 52
+    },
+    {
+     "id": "jnj_biz_ra",
+     "title": "존슨앤존슨 사업 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "jnj_fin",
+     "title": "존슨앤존슨 재무 담당 애널리스트",
+     "aff": 48
+    },
+    {
+     "id": "cost_biz_ra",
+     "title": "코스트코 사업 리서치 어시스턴트",
+     "aff": 45.1
+    },
+    {
+     "id": "pfe_fin_ra",
+     "title": "화이자 재무 리서치 어시스턴트",
+     "aff": 44.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_biz_ra": "존슨앤존슨 사업 리서치 어시스턴트",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "cost_biz_ra": "코스트코 사업 리서치 어시스턴트",
+    "pfe_fin_ra": "화이자 재무 리서치 어시스턴트",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "macro_9_ra": "선물 리서치 어시스턴트",
+    "macro_10_ra": "외환 리서치 어시스턴트",
+    "macro_11_ra": "섹터·산업 리서치 어시스턴트",
+    "macro_12_ra": "부동산 리서치 어시스턴트",
+    "reg_1_ra": "감독·법률 리서치 어시스턴트",
+    "reg_2_ra": "정치·뉴스 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "jnj_biz_ra",
+   "title": "존슨앤존슨 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "눈치 빠름",
+    "대담함",
+    "엉뚱함"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "SF 소설",
+    "드립 커피"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": 0.24,
+    "trend": 0.08,
+    "risk": 0.34,
+    "conviction": 0.13
+   },
+   "mood": 0.607,
+   "stress": 0.3,
+   "reputation": 32.5,
+   "market_view": 0.168,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "jnj_biz",
+     "title": "존슨앤존슨 사업 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "lly_biz_ra",
+     "title": "일라이릴리 사업 리서치 어시스턴트",
+     "aff": 49.0
+    },
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 45.1
+    },
+    {
+     "id": "or_fin_ra",
+     "title": "로레알 재무 리서치 어시스턴트",
+     "aff": 38.0
+    },
+    {
+     "id": "or_fin",
+     "title": "로레알 재무 담당 애널리스트",
+     "aff": 38.0
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "lly_biz_ra": "일라이릴리 사업 리서치 어시스턴트",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "or_fin_ra": "로레알 재무 리서치 어시스턴트",
+    "or_fin": "로레알 재무 담당 애널리스트",
+    "pfe_sr": "화이자 수석",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "lab_6_r": "언론·미디어 연구원",
+    "lab_7": "심리·정치·지리학 연구실장",
+    "lab_7_s": "심리·정치·지리학 선임연구원",
+    "lab_7_r": "심리·정치·지리학 연구원",
+    "lab_8": "철학 연구실장",
+    "lab_8_s": "철학 선임연구원"
+   }
+  },
+  {
+   "id": "jnj_fin",
+   "title": "존슨앤존슨 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "예민함",
+    "신중함",
+    "겸손함"
+   ],
+   "work_style": "모든 판단을 한 장으로 줄여야 직성이 풀린다",
+   "hobby": [
+    "테니스",
+    "클래식 LP 수집"
+   ],
+   "quirk": "\"반증 조건은요?\"",
+   "tendency": {
+    "optimism": -0.3,
+    "trend": -0.04,
+    "risk": 0.24,
+    "conviction": 0.96
+   },
+   "mood": 0.516,
+   "stress": 0.3,
+   "reputation": 43.7,
+   "market_view": 0.007,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "aff": 55.6
+    },
+    {
+     "id": "jnj_fin_ra",
+     "title": "존슨앤존슨 재무 리서치 어시스턴트",
+     "aff": 54.1
+    },
+    {
+     "id": "or_biz",
+     "title": "로레알 사업 담당 애널리스트",
+     "aff": 49.8
+    },
+    {
+     "id": "jnj_biz",
+     "title": "존슨앤존슨 사업 담당 애널리스트",
+     "aff": 48
+    },
+    {
+     "id": "cost_fin_ra",
+     "title": "코스트코 재무 리서치 어시스턴트",
+     "aff": 47.0
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin_ra": "존슨앤존슨 재무 리서치 어시스턴트",
+    "or_biz": "로레알 사업 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "cost_fin_ra": "코스트코 재무 리서치 어시스턴트",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "lab_0": "통계·데이터사이언스 연구실장",
+    "lab_0_s": "통계·데이터사이언스 선임연구원",
+    "lab_0_r": "통계·데이터사이언스 연구원",
+    "lab_1": "컴퓨터공학·AI·보안 연구실장",
+    "lab_1_s": "컴퓨터공학·AI·보안 선임연구원",
+    "lab_1_r": "컴퓨터공학·AI·보안 연구원"
+   }
+  },
+  {
+   "id": "jnj_fin_ra",
+   "title": "존슨앤존슨 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "눈치 빠름",
+    "다정함",
+    "과묵함"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "수영",
+    "바둑"
+   ],
+   "quirk": "\"출처부터 볼게요\"",
+   "tendency": {
+    "optimism": 0.75,
+    "trend": 0.0,
+    "risk": 0.67,
+    "conviction": 0.15
+   },
+   "mood": 0.634,
+   "stress": 0.3,
+   "reputation": 27.6,
+   "market_view": 0.32,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "jnj_fin",
+     "title": "존슨앤존슨 재무 담당 애널리스트",
+     "aff": 54.1
+    },
+    {
+     "id": "lly_sr",
+     "title": "일라이릴리 수석",
+     "aff": 50.4
+    },
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 49.8
+    },
+    {
+     "id": "lly_fin",
+     "title": "일라이릴리 재무 담당 애널리스트",
+     "aff": 45.1
+    },
+    {
+     "id": "pfe_fin_ra",
+     "title": "화이자 재무 리서치 어시스턴트",
+     "aff": 44.9
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "lly_fin": "일라이릴리 재무 담당 애널리스트",
+    "pfe_fin_ra": "화이자 재무 리서치 어시스턴트",
+    "pfe_sr": "화이자 수석",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "macro_10": "외환 담당",
+    "macro_11": "섹터·산업 담당",
+    "macro_12": "부동산 담당",
+    "reg_0": "규제·뉴스 데스크장",
+    "reg_1": "감독·법률 담당",
+    "reg_2": "정치·뉴스 담당"
+   }
+  },
+  {
+   "id": "jnj_sr",
+   "title": "존슨앤존슨 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "섬세함",
+    "차분함",
+    "뚝심"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "서예",
+    "퍼즐"
+   ],
+   "quirk": "\"결론부터 말씀드리면\"",
+   "tendency": {
+    "optimism": 0.03,
+    "trend": -0.14,
+    "risk": 0.11,
+    "conviction": 0.7
+   },
+   "mood": 0.661,
+   "stress": 0.285,
+   "reputation": 55.39999999999997,
+   "market_view": 0.013,
+   "recent": {
+    "approved": 15,
+    "rejected": 5,
+    "praised": 1
+   },
+   "close": [
+    {
+     "id": "head_health",
+     "title": "헬스케어 과장",
+     "aff": 62.1
+    },
+    {
+     "id": "jnj_fin",
+     "title": "존슨앤존슨 재무 담당 애널리스트",
+     "aff": 55.6
+    },
+    {
+     "id": "jnj_biz",
+     "title": "존슨앤존슨 사업 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "lly_fin",
+     "title": "일라이릴리 재무 담당 애널리스트",
+     "aff": 52.0
+    },
+    {
+     "id": "macro_10",
+     "title": "외환 담당",
+     "aff": 48
+    }
+   ],
+   "rivals": [
+    {
+     "id": "pfe_sr",
+     "title": "화이자 수석",
+     "riv": 75
+    },
+    {
+     "id": "lly_sr",
+     "title": "일라이릴리 수석",
+     "riv": 67.0
+    }
+   ],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "head_health": "헬스케어 과장",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "lly_fin": "일라이릴리 재무 담당 애널리스트",
+    "macro_10": "외환 담당",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "hr_2": "교육 담당",
+    "hr_3": "조직·배치 담당",
+    "hr_4": "조직문화 담당",
+    "admin_0": "서무 매니저",
+    "admin_1": "운영 매니저",
+    "admin_2": "배포 매니저"
+   }
+  },
+  {
+   "id": "lly_biz",
+   "title": "일라이릴리 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "모범생",
+    "경쟁적",
+    "뚝심"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "필름 카메라",
+    "퍼즐"
+   ],
+   "quirk": "\"확인하고 다시 올게요\"",
+   "tendency": {
+    "optimism": -0.64,
+    "trend": 0.52,
+    "risk": 0.25,
+    "conviction": 0.66
+   },
+   "mood": 0.592,
+   "stress": 0.3,
+   "reputation": 41.0,
+   "market_view": -0.15,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "lly_sr",
+     "title": "일라이릴리 수석",
+     "aff": 52
+    },
+    {
+     "id": "lly_biz_ra",
+     "title": "일라이릴리 사업 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "lly_fin",
+     "title": "일라이릴리 재무 담당 애널리스트",
+     "aff": 48
+    },
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "aff": 46.8
+    },
+    {
+     "id": "pfe_biz_ra",
+     "title": "화이자 사업 리서치 어시스턴트",
+     "aff": 46.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "lly_sr": "일라이릴리 수석",
+    "lly_biz_ra": "일라이릴리 사업 리서치 어시스턴트",
+    "lly_fin": "일라이릴리 재무 담당 애널리스트",
+    "jnj_sr": "존슨앤존슨 수석",
+    "pfe_biz_ra": "화이자 사업 리서치 어시스턴트",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "audit_head": "감사본부장",
+    "audit_sec1": "감사본부장 비서",
+    "audit_sec2": "감사본부장 비서",
+    "comp_0": "Risk 관리 담당",
+    "comp_1": "내부규칙 심의 담당",
+    "comp_2": "직원 고충 담당"
+   }
+  },
+  {
+   "id": "lly_biz_ra",
+   "title": "일라이릴리 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "느긋함",
+    "차분함",
+    "허당미"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "SF 소설",
+    "골프"
+   ],
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "tendency": {
+    "optimism": 0.49,
+    "trend": 0.17,
+    "risk": 0.78,
+    "conviction": 0.2
+   },
+   "mood": 0.537,
+   "stress": 0.47,
+   "reputation": 30.4,
+   "market_view": 0.206,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "lly_biz",
+     "title": "일라이릴리 사업 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "pfe_biz",
+     "title": "화이자 사업 담당 애널리스트",
+     "aff": 52.0
+    },
+    {
+     "id": "jnj_biz_ra",
+     "title": "존슨앤존슨 사업 리서치 어시스턴트",
+     "aff": 49.0
+    },
+    {
+     "id": "ker_sr",
+     "title": "케링 수석",
+     "aff": 45.1
+    },
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 44.9
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "lly_biz": "일라이릴리 사업 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_biz_ra": "존슨앤존슨 사업 리서치 어시스턴트",
+    "ker_sr": "케링 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_sr": "화이자 수석",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "lab_1_s": "컴퓨터공학·AI·보안 선임연구원",
+    "lab_1_r": "컴퓨터공학·AI·보안 연구원",
+    "lab_2": "경제학 연구실장",
+    "lab_2_s": "경제학 선임연구원",
+    "lab_2_r": "경제학 연구원",
+    "lab_3": "경영학 연구실장"
+   }
+  },
+  {
+   "id": "lly_fin",
+   "title": "일라이릴리 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "꼼꼼함",
+    "의리파",
+    "예민함"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "서예",
+    "등산"
+   ],
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "tendency": {
+    "optimism": 0.95,
+    "trend": -0.81,
+    "risk": 0.37,
+    "conviction": 0.27
+   },
+   "mood": 0.6960000000000001,
+   "stress": 0.294,
+   "reputation": 45.300000000000004,
+   "market_view": 0.346,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "lly_fin_ra",
+     "title": "일라이릴리 재무 리서치 어시스턴트",
+     "aff": 55.8
+    },
+    {
+     "id": "lly_sr",
+     "title": "일라이릴리 수석",
+     "aff": 53.8
+    },
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "aff": 52.0
+    },
+    {
+     "id": "lly_biz",
+     "title": "일라이릴리 사업 담당 애널리스트",
+     "aff": 48
+    },
+    {
+     "id": "ker_fin",
+     "title": "케링 재무 담당 애널리스트",
+     "aff": 46.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "lly_fin_ra": "일라이릴리 재무 리서치 어시스턴트",
+    "lly_sr": "일라이릴리 수석",
+    "jnj_sr": "존슨앤존슨 수석",
+    "lly_biz": "일라이릴리 사업 담당 애널리스트",
+    "ker_fin": "케링 재무 담당 애널리스트",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "client_head": "클라이언트팀장",
+    "client_1": "접수·회신 매니저",
+    "client_2": "편입·편출 매니저",
+    "hr_0": "CPO (최고인사책임자)",
+    "hr_1": "성과평가·보상 담당",
+    "hr_2": "교육 담당"
+   }
+  },
+  {
+   "id": "lly_fin_ra",
+   "title": "일라이릴리 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "대담함",
+    "겸손함",
+    "낙천적"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "보드게임",
+    "첼로"
+   ],
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "tendency": {
+    "optimism": 0.34,
+    "trend": 0.46,
+    "risk": 0.75,
+    "conviction": 0.24
+   },
+   "mood": 0.57,
+   "stress": 0.268,
+   "reputation": 26.9,
+   "market_view": 0.129,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "lly_fin",
+     "title": "일라이릴리 재무 담당 애널리스트",
+     "aff": 55.8
+    },
+    {
+     "id": "ker_biz_ra",
+     "title": "케링 사업 리서치 어시스턴트",
+     "aff": 50.5
+    },
+    {
+     "id": "lly_sr",
+     "title": "일라이릴리 수석",
+     "aff": 46.6
+    },
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "aff": 45.9
+    },
+    {
+     "id": "jnj_fin",
+     "title": "존슨앤존슨 재무 담당 애널리스트",
+     "aff": 44.9
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "lly_fin": "일라이릴리 재무 담당 애널리스트",
+    "ker_biz_ra": "케링 사업 리서치 어시스턴트",
+    "lly_sr": "일라이릴리 수석",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "vc": "부회장",
+    "vc_sec1": "부회장 비서",
+    "vc_sec2": "부회장 비서",
+    "cio": "CIO",
+    "ce": "수석 이코노미스트",
+    "qh": "퀀트 총괄"
+   }
+  },
+  {
+   "id": "lly_sr",
+   "title": "일라이릴리 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "유머러스",
+    "예민함",
+    "섬세함"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "골프",
+    "바둑"
+   ],
+   "quirk": "\"표본이 얼마예요?\"",
+   "tendency": {
+    "optimism": -0.26,
+    "trend": 0.45,
+    "risk": 0.92,
+    "conviction": 0.22
+   },
+   "mood": 0.351,
+   "stress": 0.5249999999999999,
+   "reputation": 59.69999999999996,
+   "market_view": -0.03,
+   "recent": {
+    "approved": 19,
+    "rejected": 8,
+    "praised": 2
+   },
+   "close": [
+    {
+     "id": "head_health",
+     "title": "헬스케어 과장",
+     "aff": 73.9
+    },
+    {
+     "id": "lly_fin",
+     "title": "일라이릴리 재무 담당 애널리스트",
+     "aff": 53.8
+    },
+    {
+     "id": "lly_biz",
+     "title": "일라이릴리 사업 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "jnj_fin_ra",
+     "title": "존슨앤존슨 재무 리서치 어시스턴트",
+     "aff": 50.4
+    },
+    {
+     "id": "macro_11",
+     "title": "섹터·산업 담당",
+     "aff": 48
+    }
+   ],
+   "rivals": [
+    {
+     "id": "pfe_sr",
+     "title": "화이자 수석",
+     "riv": 75
+    },
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "riv": 67.0
+    }
+   ],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "head_health": "헬스케어 과장",
+    "lly_fin": "일라이릴리 재무 담당 애널리스트",
+    "lly_biz": "일라이릴리 사업 담당 애널리스트",
+    "jnj_fin_ra": "존슨앤존슨 재무 리서치 어시스턴트",
+    "macro_11": "섹터·산업 담당",
+    "pfe_sr": "화이자 수석",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "quant_1": "채점 담당 퀀트",
+    "quant_2": "구간 보정 담당 퀀트",
+    "oil_0": "유가 분석팀장",
+    "oil_1": "원유 수급 담당",
+    "oil_2": "에너지 지정학 담당",
+    "sns_0": "여론 분석팀장"
+   }
+  },
+  {
+   "id": "pfe_biz",
+   "title": "화이자 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "경쟁적",
+    "허당미",
+    "다정함"
+   ],
+   "work_style": "모든 판단을 한 장으로 줄여야 직성이 풀린다",
+   "hobby": [
+    "필름 카메라",
+    "SF 소설"
+   ],
+   "quirk": "\"결론부터 말씀드리면\"",
+   "tendency": {
+    "optimism": 0.47,
+    "trend": -0.57,
+    "risk": 0.92,
+    "conviction": 0.63
+   },
+   "mood": 0.4790000000000001,
+   "stress": 0.44,
+   "reputation": 41.6,
+   "market_view": 0.095,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "pfe_biz_ra",
+     "title": "화이자 사업 리서치 어시스턴트",
+     "aff": 71.1
+    },
+    {
+     "id": "cost_sr",
+     "title": "코스트코 수석",
+     "aff": 56.3
+    },
+    {
+     "id": "lly_biz_ra",
+     "title": "일라이릴리 사업 리서치 어시스턴트",
+     "aff": 52.0
+    },
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 50.5
+    },
+    {
+     "id": "pfe_sr",
+     "title": "화이자 수석",
+     "aff": 49.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "pfe_biz_ra": "화이자 사업 리서치 어시스턴트",
+    "cost_sr": "코스트코 수석",
+    "lly_biz_ra": "일라이릴리 사업 리서치 어시스턴트",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_sr": "화이자 수석",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "lab_2_s": "경제학 선임연구원",
+    "lab_2_r": "경제학 연구원",
+    "lab_3": "경영학 연구실장",
+    "lab_3_s": "경영학 선임연구원",
+    "lab_3_r": "경영학 연구원",
+    "lab_4": "법학·정책학 연구실장"
+   }
+  },
+  {
+   "id": "pfe_biz_ra",
+   "title": "화이자 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "완벽주의",
+    "쿨함",
+    "끈질김"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "서예",
+    "필름 카메라"
+   ],
+   "quirk": "\"반대로 생각해 보면요\"",
+   "tendency": {
+    "optimism": 0.45,
+    "trend": -0.09,
+    "risk": 0.07,
+    "conviction": 0.67
+   },
+   "mood": 0.619,
+   "stress": 0.3,
+   "reputation": 27.6,
+   "market_view": 0.124,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "pfe_biz",
+     "title": "화이자 사업 담당 애널리스트",
+     "aff": 71.1
+    },
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "aff": 46.8
+    },
+    {
+     "id": "lly_biz",
+     "title": "일라이릴리 사업 담당 애널리스트",
+     "aff": 46.8
+    },
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 44.9
+    },
+    {
+     "id": "lly_biz_ra",
+     "title": "일라이릴리 사업 리서치 어시스턴트",
+     "aff": 44.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_sr": "존슨앤존슨 수석",
+    "lly_biz": "일라이릴리 사업 담당 애널리스트",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "lly_biz_ra": "일라이릴리 사업 리서치 어시스턴트",
+    "pfe_sr": "화이자 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "ta_1": "기술적분석 애널리스트",
+    "quant_0": "집계 담당 퀀트",
+    "quant_1": "채점 담당 퀀트",
+    "quant_2": "구간 보정 담당 퀀트",
+    "oil_0": "유가 분석팀장",
+    "oil_1": "원유 수급 담당"
+   }
+  },
+  {
+   "id": "pfe_fin",
+   "title": "화이자 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "다정함",
+    "츤데레",
+    "사교적"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "수영",
+    "고양이 집사"
+   ],
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "tendency": {
+    "optimism": -0.71,
+    "trend": -0.05,
+    "risk": 0.81,
+    "conviction": 0.59
+   },
+   "mood": 0.614,
+   "stress": 0.3,
+   "reputation": 39.5,
+   "market_view": -0.112,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "pfe_sr",
+     "title": "화이자 수석",
+     "aff": 54.2
+    },
+    {
+     "id": "pfe_fin_ra",
+     "title": "화이자 재무 리서치 어시스턴트",
+     "aff": 52.4
+    },
+    {
+     "id": "pfe_biz",
+     "title": "화이자 사업 담당 애널리스트",
+     "aff": 50.5
+    },
+    {
+     "id": "jnj_fin_ra",
+     "title": "존슨앤존슨 재무 리서치 어시스턴트",
+     "aff": 49.8
+    },
+    {
+     "id": "jnj_biz_ra",
+     "title": "존슨앤존슨 사업 리서치 어시스턴트",
+     "aff": 45.1
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "pfe_sr": "화이자 수석",
+    "pfe_fin_ra": "화이자 재무 리서치 어시스턴트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_fin_ra": "존슨앤존슨 재무 리서치 어시스턴트",
+    "jnj_biz_ra": "존슨앤존슨 사업 리서치 어시스턴트",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "cio": "CIO",
+    "ce": "수석 이코노미스트",
+    "qh": "퀀트 총괄",
+    "head_macro": "거시 과장",
+    "macro_1": "거시 Risk 담당",
+    "macro_2": "FED 담당"
+   }
+  },
+  {
+   "id": "pfe_fin_ra",
+   "title": "화이자 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "섬세함",
+    "수줍음",
+    "분석적"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "프랑스 요리",
+    "베이킹"
+   ],
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "tendency": {
+    "optimism": 0.09,
+    "trend": 0.22,
+    "risk": 0.47,
+    "conviction": 0.93
+   },
+   "mood": 0.649,
+   "stress": 0.3,
+   "reputation": 33.2,
+   "market_view": 0.045,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 52.4
+    },
+    {
+     "id": "jnj_fin_ra",
+     "title": "존슨앤존슨 재무 리서치 어시스턴트",
+     "aff": 44.9
+    },
+    {
+     "id": "lly_sr",
+     "title": "일라이릴리 수석",
+     "aff": 44.6
+    },
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "aff": 44.6
+    },
+    {
+     "id": "jnj_biz",
+     "title": "존슨앤존슨 사업 담당 애널리스트",
+     "aff": 44.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "jnj_fin_ra": "존슨앤존슨 재무 리서치 어시스턴트",
+    "lly_sr": "일라이릴리 수석",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "pfe_sr": "화이자 수석",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "brief_0": "정보공유팀장",
+    "brief_1": "시사 분석 담당",
+    "brief_2": "교육자료·교육 운영 담당",
+    "brief_3": "사내 공지·인트라넷 담당",
+    "audit_head": "감사본부장",
+    "audit_sec1": "감사본부장 비서"
+   }
+  },
+  {
+   "id": "pfe_sr",
+   "title": "화이자 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "경쟁적",
+    "고집 셈",
+    "차분함"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "피아노",
+    "식물 키우기"
+   ],
+   "quirk": "\"확인하고 다시 올게요\"",
+   "tendency": {
+    "optimism": -0.83,
+    "trend": -0.65,
+    "risk": 0.8,
+    "conviction": 0.68
+   },
+   "mood": 1,
+   "stress": 0.12399999999999999,
+   "reputation": 66.69999999999999,
+   "market_view": -0.117,
+   "recent": {
+    "approved": 18,
+    "rejected": 2,
+    "praised": 10
+   },
+   "close": [
+    {
+     "id": "head_health",
+     "title": "헬스케어 과장",
+     "aff": 98.9
+    },
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 54.2
+    },
+    {
+     "id": "pfe_biz",
+     "title": "화이자 사업 담당 애널리스트",
+     "aff": 49.8
+    },
+    {
+     "id": "macro_9",
+     "title": "선물 담당",
+     "aff": 48.4
+    },
+    {
+     "id": "jnj_fin_ra",
+     "title": "존슨앤존슨 재무 리서치 어시스턴트",
+     "aff": 44.8
+    }
+   ],
+   "rivals": [
+    {
+     "id": "jnj_sr",
+     "title": "존슨앤존슨 수석",
+     "riv": 75
+    },
+    {
+     "id": "lly_sr",
+     "title": "일라이릴리 수석",
+     "riv": 75
+    }
+   ],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "head_health": "헬스케어 과장",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "pfe_biz": "화이자 사업 담당 애널리스트",
+    "macro_9": "선물 담당",
+    "jnj_fin_ra": "존슨앤존슨 재무 리서치 어시스턴트",
+    "jnj_sr": "존슨앤존슨 수석",
+    "jnj_fin": "존슨앤존슨 재무 담당 애널리스트",
+    "jnj_biz": "존슨앤존슨 사업 담당 애널리스트",
+    "lly_sr": "일라이릴리 수석",
+    "reg_2_ra": "정치·뉴스 리서치 어시스턴트",
+    "ta_1_ra": "기술적분석 리서치 어시스턴트",
+    "quant_0_ra": "집계 퀀트 리서치 어시스턴트",
+    "quant_1_ra": "채점 퀀트 리서치 어시스턴트",
+    "quant_2_ra": "구간 보정 퀀트 리서치 어시스턴트",
+    "oil_1_ra": "원유 수급 리서치 어시스턴트"
+   }
+  }
+ ]
+}

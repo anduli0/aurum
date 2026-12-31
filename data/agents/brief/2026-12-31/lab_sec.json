@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-31",
+ "team": "lab_sec",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "lab_sec1",
+   "title": "연구소장 비서",
+   "rank": "비서",
+   "dept": "연구소",
+   "gender": "f",
+   "personality": [
+    "유머러스",
+    "츤데레",
+    "대담함"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "프랑스 요리",
+    "마라톤"
+   ],
+   "quirk": "\"좋아요, 다음\"",
+   "tendency": {
+    "optimism": -0.72,
+    "trend": -0.18,
+    "risk": 0.8,
+    "conviction": 0.14
+   },
+   "mood": 0.609,
+   "stress": 0.3,
+   "reputation": 35.3,
+   "market_view": -0.223,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "lab_deputy",
+     "title": "연구소 부소장",
+     "aff": 48.6
+    },
+    {
+     "id": "lab_0",
+     "title": "통계·데이터사이언스 연구실장",
+     "aff": 39.8
+    },
+    {
+     "id": "lab_2_s",
+     "title": "경제학 선임연구원",
+     "aff": 38.8
+    },
+    {
+     "id": "lab_3_s",
+     "title": "경영학 선임연구원",
+     "aff": 38.6
+    },
+    {
+     "id": "lab_1_s",
+     "title": "컴퓨터공학·AI·보안 선임연구원",
+     "aff": 36.9
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "lab_deputy": "연구소 부소장",
+    "lab_0": "통계·데이터사이언스 연구실장",
+    "lab_2_s": "경제학 선임연구원",
+    "lab_3_s": "경영학 선임연구원",
+    "lab_1_s": "컴퓨터공학·AI·보안 선임연구원",
+    "lab_sec2": "연구소장 비서",
+    "vc": "부회장",
+    "vc_sec1": "부회장 비서",
+    "vc_sec2": "부회장 비서",
+    "cio": "CIO",
+    "ce": "수석 이코노미스트",
+    "qh": "퀀트 총괄"
+   }
+  },
+  {
+   "id": "lab_sec2",
+   "title": "연구소장 비서",
+   "rank": "비서",
+   "dept": "연구소",
+   "gender": "m",
+   "personality": [
+    "의리파",
+    "뚝심",
+    "자유분방"
+   ],
+   "work_style": "모든 판단을 한 장으로 줄여야 직성이 풀린다",
+   "hobby": [
+    "수영",
+    "SF 소설"
+   ],
+   "quirk": "\"일단 커피부터요\"",
+   "tendency": {
+    "optimism": 0.36,
+    "trend": 0.55,
+    "risk": 0.37,
+    "conviction": 0.44
+   },
+   "mood": 0.631,
+   "stress": 0.27499999999999997,
+   "reputation": 35.00000000000001,
+   "market_view": 0.11,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "lab_3_s",
+     "title": "경영학 선임연구원",
+     "aff": 49.2
+    },
+    {
+     "id": "lab_0",
+     "title": "통계·데이터사이언스 연구실장",
+     "aff": 39.2
+    },
+    {
+     "id": "lab_1",
+     "title": "컴퓨터공학·AI·보안 연구실장",
+     "aff": 38.8
+    },
+    {
+     "id": "pfe_fin",
+     "title": "화이자 재무 담당 애널리스트",
+     "aff": 38.2
+    },
+    {
+     "id": "lab_1_s",
+     "title": "컴퓨터공학·AI·보안 선임연구원",
+     "aff": 38.1
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "lab_3_s": "경영학 선임연구원",
+    "lab_0": "통계·데이터사이언스 연구실장",
+    "lab_1": "컴퓨터공학·AI·보안 연구실장",
+    "pfe_fin": "화이자 재무 담당 애널리스트",
+    "lab_1_s": "컴퓨터공학·AI·보안 선임연구원",
+    "lab_sec1": "연구소장 비서",
+    "head_semi": "반도체 과장",
+    "head_growth": "신성장 과장",
+    "head_consumer": "소비재·럭셔리 과장",
+    "head_health": "헬스케어 과장",
+    "aapl_sr": "애플 수석",
+    "aapl_fin": "애플 재무 담당 애널리스트"
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "team": "cpo_office",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "hr_0",
+   "intent": "연말 평가 결과를 표로 정리해 부회장께 보고하겠다",
+   "coffee_with": [
+    "hr_1"
+   ],
+   "lunch_with": [
+    "records_0",
+    "hr_1",
+    "hr_3"
+   ],
+   "talk": [
+    "올해 평가표 한 장으로 정리했어요",
+    "AURUM답게 갑시다, 내년 배치도요"
+   ],
+   "topic": "연말 평가",
+   "meeting_stance": "agree",
+   "meeting_line": "평가 결과는 표로 공유드리겠습니다",
+   "dm": {
+    "to": "vc",
+    "text": "연말 인사 평가 요약 보고드리겠습니다"
+   },
+   "board": {
+    "cat": "칭찬",
+    "title": "올 한 해 모두 수고하셨습니다",
+    "body": "각 팀의 성과가 모두의 자부심입니다. 내년에도 AURUM답게 갑시다."
+   },
+   "rest": false
+  }
+ ]
+}

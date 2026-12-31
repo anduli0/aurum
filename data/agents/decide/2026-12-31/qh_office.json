@@ -1,0 +1,30 @@
+{
+ "team": "qh_office",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "qh",
+   "intent": "데일리 보고와 간부회의를 한 줄 요약으로 빠르게 끝낸다",
+   "coffee_with": [
+    "cio"
+   ],
+   "lunch_with": [
+    "vc",
+    "cio"
+   ],
+   "talk": [
+    "한 줄로 정리하면요, 내년 더 좋아집니다",
+    "연구실장 쪽 모델과 비교해 보죠"
+   ],
+   "topic": "퀀트 전략",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면 계속 갑니다",
+   "dm": {
+    "to": "cio",
+    "text": "간부회의 전 5분 괜찮으세요?"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

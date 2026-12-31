@@ -1,0 +1,31 @@
+{
+ "team": "hkg_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_8",
+   "intent": "홍콩 지사 아침 회의를 열고 연말 보고 숫자를 세 번 검산한다",
+   "coffee_with": [
+    "office_8_d"
+   ],
+   "lunch_with": [
+    "office_8_d",
+    "office_8_l2",
+    "office_8_ops"
+   ],
+   "talk": [
+    "반증 조건은요? 그것만 확인하면 됩니다",
+    "올해 홍콩 지사 다들 고생 많았어요"
+   ],
+   "topic": "연말 보고",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건 확인되면 홍콩 지사도 동의합니다",
+   "dm": {
+    "to": "lab_deputy",
+    "text": "연말 지사 보고 오늘 중 송부드리겠습니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

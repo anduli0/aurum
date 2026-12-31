@@ -1,0 +1,126 @@
+{
+ "team": "situation_room",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "lab_intl_0",
+   "intent": "권역별 연말 리스크 메모를 동료들과 맞춰보겠다",
+   "coffee_with": [
+    "lab_intl_1",
+    "lab_intl_4"
+   ],
+   "lunch_with": [
+    "lab_intl_1",
+    "lab_intl_2",
+    "lab_intl_4"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 연말에도요",
+    "권역 메모 같이 맞춰봐요"
+   ],
+   "topic": "권역 리스크",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 봅시다, 권역 메모 공유하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_intl_1",
+   "intent": "지사 운영 현황을 한 장으로 줄여 정리하겠다",
+   "coffee_with": [
+    "lab_intl_2"
+   ],
+   "lunch_with": [
+    "lab_intl_2",
+    "lab_intl_0",
+    "oil_0"
+   ],
+   "talk": [
+    "반증 조건은요? 지사 보고 기준이요",
+    "한 장으로 줄이면 이렇습니다"
+   ],
+   "topic": "지사 운영",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건은 보고서에 명시하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_intl_2",
+   "intent": "근거 등급 기준을 정리해 내년 보고 틀을 제안하겠다",
+   "coffee_with": [
+    "lab_intl_1",
+    "lab_intl_0"
+   ],
+   "lunch_with": [
+    "lab_intl_1",
+    "lab_deputy",
+    "sns_2"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 기준 맞춰봐요",
+    "표 하나로 비교해 왔어요"
+   ],
+   "topic": "근거 등급",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급 표 기준으로 정리했습니다",
+   "dm": null,
+   "board": {
+    "cat": "질문",
+    "title": "권역 보고 근거 등급 기준 문의",
+    "body": "권역별 보고의 근거 등급 기준이 팀마다 다른 것 같습니다. 내년엔 통일하면 어떨까요?"
+   },
+   "rest": false
+  },
+  {
+   "id": "lab_intl_3",
+   "intent": "아시아 권역 판단에 반대 논리부터 세워 점검하겠다",
+   "coffee_with": [
+    "lab_deputy"
+   ],
+   "lunch_with": [
+    "lab_deputy",
+    "lab_intl_4",
+    "hr_4"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 아시아는 신중해야죠",
+    "반대 논리부터 세워봤어요"
+   ],
+   "topic": "아시아 권역",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면 아시아는 더 보겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_intl_4",
+   "intent": "유가 하락이 중동 권역에 주는 의미를 표로 정리하겠다",
+   "coffee_with": [
+    "lab_intl_1",
+    "cafe_0"
+   ],
+   "lunch_with": [
+    "lab_intl_0",
+    "lab_intl_3",
+    "records_0"
+   ],
+   "talk": [
+    "이건 가설입니다, 유가와 중동이요",
+    "연말 커피는 바리스타님 추천으로요"
+   ],
+   "topic": "중동 권역",
+   "meeting_stance": "agree",
+   "meeting_line": "이건 가설입니다, 중동 영향 표로 보겠습니다",
+   "dm": {
+    "to": "lab_intl_0",
+    "text": "유가 하락 권역 영향 같이 보실래요?"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

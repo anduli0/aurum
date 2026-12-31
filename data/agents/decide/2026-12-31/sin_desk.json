@@ -1,0 +1,92 @@
+{
+ "team": "sin_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_1_d",
+   "intent": "10:20 아침 회의에서 표로 지난 판단을 복기하겠습니다",
+   "coffee_with": [
+    "office_1"
+   ],
+   "lunch_with": [
+    "office_1",
+    "office_1_l1"
+   ],
+   "talk": [
+    "표로 보면 반반이었네요",
+    "AURUM답게 갑시다"
+   ],
+   "topic": "판단 복기",
+   "meeting_stance": "agree",
+   "meeting_line": "복기 표 공유드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_1_l1",
+   "intent": "회의 전에 반증 조건을 신중하게 정리하겠습니다",
+   "coffee_with": [
+    "office_1_d"
+   ],
+   "lunch_with": [
+    "office_1_d",
+    "office_1_ops"
+   ],
+   "talk": [
+    "반증 조건은요?",
+    "조심스럽지만 의견 드려요"
+   ],
+   "topic": "반증 조건",
+   "meeting_stance": "hold",
+   "meeting_line": "반증 조건 없이는 보류하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_1_l2",
+   "intent": "최근 반려가 많아 지쳤지만 회의만은 버텨 보겠습니다",
+   "coffee_with": [
+    "office_1_ops"
+   ],
+   "lunch_with": [
+    "office_1_ops"
+   ],
+   "talk": [
+    "요즘 좀 지치네요",
+    "이건 가설입니다"
+   ],
+   "topic": "컨디션",
+   "meeting_stance": "agree",
+   "meeting_line": "보완해서 다시 올리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "office_1_ops",
+   "intent": "헤드폰 끼고 지사 운영 리스크를 연말 전 점검합니다",
+   "coffee_with": [
+    "office_1_l2"
+   ],
+   "lunch_with": [
+    "office_1_l2",
+    "office_1_l1"
+   ],
+   "talk": [
+    "리스크부터 봅시다",
+    "오늘 점심 제가 살게요"
+   ],
+   "topic": "운영 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "운영 리스크 점검 끝냈습니다",
+   "dm": {
+    "to": "office_1_l2",
+    "text": "시장 담당님, 오늘 점심 같이 해요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

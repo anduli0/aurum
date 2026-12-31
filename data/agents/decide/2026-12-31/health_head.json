@@ -1,0 +1,28 @@
+{
+ "team": "health_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "head_health",
+   "intent": "과장급 회의 전 헬스케어 커버리지 표본을 다시 묻는다",
+   "coffee_with": [
+    "pfe_sr"
+   ],
+   "lunch_with": [
+    "pfe_sr",
+    "lly_sr",
+    "jnj_sr"
+   ],
+   "talk": [
+    "표본이 얼마예요? 연말에도 그건 묻죠",
+    "올해 헬스케어 팀 진짜 잘 버텼어요"
+   ],
+   "topic": "커버리지 점검",
+   "meeting_stance": "hold",
+   "meeting_line": "표본이 얼마예요? 근거부터 다시 보시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

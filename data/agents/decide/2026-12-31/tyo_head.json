@@ -1,0 +1,33 @@
+{
+ "team": "tyo_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_7",
+   "intent": "9시 20분 회의를 열정적으로 이끌고 팀원들을 챙긴다",
+   "coffee_with": [
+    "office_7_l2",
+    "office_7_d"
+   ],
+   "lunch_with": [
+    "office_7_l2",
+    "office_7_d",
+    "office_7_ops"
+   ],
+   "talk": [
+    "좋아요, 다음. 올해 정말 잘해주셨어요",
+    "내년에도 이 팀으로 갑시다"
+   ],
+   "topic": "연말 격려",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음 해도 이렇게 갑시다",
+   "dm": null,
+   "board": {
+    "cat": "칭찬",
+    "title": "도쿄 지사 한 해 감사",
+    "body": "올 한 해 도쿄 지사 팀원 모두 고생 많으셨습니다. 서로 챙겨준 덕분에 버텼습니다."
+   },
+   "rest": false
+  }
+ ]
+}

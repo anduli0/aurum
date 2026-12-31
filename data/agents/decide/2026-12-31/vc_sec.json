@@ -1,0 +1,49 @@
+{
+ "team": "vc_sec",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "vc_sec1",
+   "intent": "연말 부회장 일정을 결론부터 정리해 공유하겠습니다",
+   "coffee_with": [
+    "vc_sec2",
+    "ce"
+   ],
+   "lunch_with": [
+    "vc_sec2",
+    "hr_1"
+   ],
+   "talk": [
+    "결론부터 말씀드리면요",
+    "연말 일정 꽉 찼네요"
+   ],
+   "topic": "연말 일정",
+   "meeting_stance": "agree",
+   "meeting_line": "일정 정리 공유드립니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "vc_sec2",
+   "intent": "부회장 보고 자료 숫자를 혼자 꼼꼼히 확인합니다",
+   "coffee_with": [
+    "vc_sec1"
+   ],
+   "lunch_with": [
+    "vc_sec1",
+    "ce"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요?",
+    "확인 끝나면 공유드릴게요"
+   ],
+   "topic": "보고 자료",
+   "meeting_stance": "agree",
+   "meeting_line": "보고 자료 확인했습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

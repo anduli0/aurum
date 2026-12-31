@@ -1,0 +1,28 @@
+{
+ "team": "mow_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_11",
+   "intent": "지사 아침 회의에서 연말 리스크를 신중히 점검한다",
+   "coffee_with": [
+    "office_11_l2"
+   ],
+   "lunch_with": [
+    "office_11_l2",
+    "office_11_d",
+    "office_11_ops"
+   ],
+   "talk": [
+    "좋아요, 다음. WTI 유가 -1.2%도 보죠",
+    "올해 지사 다들 수고 많았습니다"
+   ],
+   "topic": "유가 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음. 리스크는 보수적으로 봅시다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

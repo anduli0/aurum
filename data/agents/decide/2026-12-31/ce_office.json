@@ -1,0 +1,32 @@
+{
+ "team": "ce_office",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "ce",
+   "intent": "연말 데일리 보고를 한 장으로 정리하고 내년 반증 조건을 점검한다",
+   "coffee_with": [
+    "vc",
+    "head_macro"
+   ],
+   "lunch_with": [
+    "vc",
+    "vc_sec1",
+    "head_macro"
+   ],
+   "talk": [
+    "유가 하락, 반증 조건은요?",
+    "올해 판단들 한 장으로 묶어보죠"
+   ],
+   "topic": "연말 결산",
+   "meeting_stance": "agree",
+   "meeting_line": "WTI 하락은 반증 조건부터 적어두죠",
+   "dm": {
+    "to": "head_macro",
+    "text": "유가 하락 영향 한 장 요약 부탁드려요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

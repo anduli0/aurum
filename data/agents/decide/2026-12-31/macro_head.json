@@ -1,0 +1,32 @@
+{
+ "team": "macro_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "head_macro",
+   "intent": "유가 하락의 의미를 질문으로 풀며 회의를 이끈다",
+   "coffee_with": [
+    "macro_8",
+    "oil_0"
+   ],
+   "lunch_with": [
+    "macro_8",
+    "macro_1",
+    "oil_0"
+   ],
+   "talk": [
+    "일단 커피부터요, 유가 -1.2% 어떻게 봐요?",
+    "올해 마지막 날, 질문 하나만 더요"
+   ],
+   "topic": "유가 하락",
+   "meeting_stance": "hold",
+   "meeting_line": "유가 해석은 한 번 더 따져봐야 합니다",
+   "dm": {
+    "to": "oil_0",
+    "text": "유가 -1.2% 해석 회의 전 공유 부탁해요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

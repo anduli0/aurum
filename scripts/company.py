@@ -4,12 +4,18 @@ from common import COMPANY, read_json, rng, write_json
 
 W = 1300                  # 층 평면의 최대 너비
 CORR_H = 70               # 복도
-TALL, LOW = 315, 222      # 방 높이: 자리가 여러 줄인 층과 아닌 층
+TALL, LOW = 352, 222      # 방 높이: 자리가 여러 줄인 층과 아닌 층
 TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "4F"}, {"5F", "4F"}
 X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
 FLOORS = [
+    ("12F", "구내식당 · 스카이 라운지", "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지", [
+        ("top", "canteen", "구내식당", "canteen", 820),
+        ("top", "cafe_bar", "카페 바", "pantry", 300),
+        ("bot", "dining_room", "프라이빗 다이닝룸", "canteen", 420),
+        ("bot", "sky_lounge", "스카이 라운지", "lounge", 420),
+        ("bot", "rest_12", "직원 휴게실", "lounge", 150)]),
     ("PH", "회장실", "회장 집무실, 비서실, 접견실", [
         ("top", "chair_office", "회장 집무실", "office", 470),
         ("top", "reception_room", "접견실", "meeting", 330),
@@ -19,6 +25,7 @@ FLOORS = [
         ("top", "vc_office", "부회장실", "office", 320),
         ("top", "cio_office", "CIO실", "office", 240),
         ("top", "ce_office", "수석 이코노미스트실", "office", 240),
+        ("top", "cpo_office", "CPO실", "office", 240),
         ("bot", "qh_office", "퀀트 총괄실", "office", 260),
         ("bot", "vc_sec", "부회장 비서실", "team", 280),
         ("bot", "exec_meeting", "임원 회의실", "meeting", 320)]),
@@ -71,27 +78,67 @@ FLOORS = [
     ("2F", "HR · 행정/서무", "성과평가·보상, 교육, 조직·승진·배치, 채용·구조조정, 조직문화, 행정/서무", [
         ("top", "hr_desk", "HR", "team", 460),
         ("top", "admin_desk", "행정/서무", "team", 260),
+        ("top", "brief_desk", "정보공유팀", "team", 300),
         ("bot", "edu_room", "교육실", "meeting", 340),
         ("bot", "f2_pantry", "탕비실", "pantry", 240)]),
     ("1F", "로비 · 클라이언트", "안내 데스크, 클라이언트팀 창구, 리포트 라이브러리, 고객 라운지", [
         ("top", "info_desk", "안내 데스크", "reception", 280),
         ("top", "client_desk", "클라이언트팀 창구", "team", 400),
+        ("top", "lobby_cafe", "AURUM 카페", "cafe", 300),
         ("bot", "library", "리포트 라이브러리", "library", 400),
         ("bot", "client_lounge", "고객 라운지", "lounge", 360)]),
     ("B1", "데이터센터", "수집 서버실, 운영 상황판", [
         ("top", "server_room", "수집 서버실", "server", 520),
         ("top", "ops_desk", "운영 상황판", "team", 400),
-        ("bot", "b1_store", "자재실", "pantry", 260)]),
-    ("A2", "연구소 해외 사무소", "상황실 (런던, 싱가포르, 파리, 뉴욕, 프랑크푸르트, 하노이, 베이징, 도쿄)", [
-        ("top", "situation_room", "상황실", "video", 760),
-        ("bot", "a2_meeting", "화상 회의실", "meeting", 340),
-        ("bot", "a2_pantry", "탕비실", "pantry", 240)]),
-    ("A1", "연구소", "연구소장실, 연구실 9개", [
-        ("top", "lab_head", "연구소장실", "office", 300),
-        ("top", "lab_sec", "비서실", "team", 260),
+        ("top", "records_desk", "기록연구팀", "team", 240),
+        ("bot", "b1_store", "자재실", "pantry", 260),
+        ("bot", "rest_b1", "휴게실·수면실", "lounge", 300)]),
+    ("A3", "연구소 해외협력", "해외협력실, 지사 화상 회의실 (해외 지사 12곳과 연결)", [
+        ("top", "situation_room", "해외협력실", "team", 560),
+        ("top", "a3_video", "지사 화상 회의실", "meeting", 400),
+        ("bot", "a3_pantry", "탕비실", "pantry", 300)]),
+    ("A2", "연구소 연구실 Ⅱ", "법학·정책학, 국제기구, 언론·미디어, 심리·정치·지리학, 철학 연구실", [
+        ("top", "labs_b", "연구실 Ⅱ", "team", 860),
+        ("bot", "a2_meeting", "토론실", "meeting", 360),
+        ("bot", "a2_pantry", "탕비실", "pantry", 260)]),
+    ("A1", "연구소 본부 · 연구실 Ⅰ", "연구소장실, 부소장실, 세미나실, 통계·컴퓨터공학·경제학·경영학 연구실", [
+        ("top", "lab_head", "연구소장실", "office", 280),
+        ("top", "lab_deputy_office", "부소장실", "office", 240),
+        ("top", "lab_sec", "비서실", "team", 220),
         ("top", "lab_meeting", "세미나실", "meeting", 320),
-        ("bot", "labs", "연구실 9개", "team", 700)]),
+        ("bot", "labs", "연구실 Ⅰ", "team", 760),
+        ("bot", "a1_pantry", "탕비실", "pantry", 200)]),
 ]
+
+# 해외 지사: 각 나라 경제 중심지에 AURUM 지사 빌딩을 둔다. off = 현지 시각 - KST(시간)
+# shortcut: 서머타임을 무시한 겨울 기준 시차, 서머타임 기간에는 1시간 어긋난다
+BRANCHES = [  # (층 id, 도시, 나라, world-atlas 나라 번호, 위도, 경도, off)
+    ("LON", "런던", "영국", "826", 51.51, -0.09, -9),
+    ("SIN", "싱가포르", "싱가포르", "702", 1.28, 103.85, -1),
+    ("PAR", "파리", "프랑스", "250", 48.87, 2.33, -8),
+    ("NYC", "뉴욕", "미국", "840", 40.71, -74.01, -14),
+    ("FRA", "프랑크푸르트", "독일", "276", 50.11, 8.68, -8),
+    ("HCM", "호찌민", "베트남", "704", 10.78, 106.70, -2),
+    ("SHA", "상하이", "중국", "156", 31.24, 121.50, -1),
+    ("TYO", "도쿄", "일본", "392", 35.68, 139.77, 0),
+    ("HKG", "홍콩", "홍콩", "344", 22.28, 114.16, -1),
+    ("MUM", "뭄바이", "인도", "356", 18.93, 72.83, -3.5),
+    ("DXB", "두바이", "아랍에미리트", "784", 25.20, 55.27, -5),
+    ("MOW", "모스크바", "러시아", "643", 55.75, 37.62, -6),
+]
+MACRO_TEAM = {"FED": 0, "지표통계": 0, "외환": 0, "인수·합병": 1, "주식·밸류에이션": 1, "배당": 1, "지수": 1, "펀드": 1,
+              "거시 Risk": 2, "선물": 2, "섹터·산업": 2, "부동산": 2}
+MACRO_NAMES = {0: "통화·금리팀", 1: "자본시장팀", 2: "리스크·실물팀", 9: "거시"}
+LABS = ["통계·데이터사이언스", "컴퓨터공학·AI·보안", "경제학", "경영학", "법학·정책학", "국제기구",
+        "언론·미디어", "심리·정치·지리학", "철학"]
+for _b in BRANCHES:
+    k = _b[0].lower()
+    FLOORS.append((_b[0], f"{_b[1]} 지사", f"AURUM {_b[1]} 지사 ({_b[2]})", [
+        ("top", f"{k}_head", "지사장실", "office", 260),
+        ("top", f"{k}_desk", "리서치 오피스", "team", 520),
+        ("top", f"{k}_meeting", "회의실", "meeting", 300),
+        ("bot", f"{k}_pantry", "탕비실", "pantry", 260),
+        ("bot", f"{k}_lounge", "고객 라운지", "lounge", 340)]))
 
 FIRST_M = ["Adrian", "Benedict", "Caspian", "Declan", "Elliot", "Felix", "Gideon", "Harrison", "Ivo", "Jasper",
            "Kieran", "Lionel", "Magnus", "Nolan", "Oscar", "Percival", "Quentin", "Rowan", "Silas", "Theo",
@@ -130,8 +177,11 @@ def build():
         used.add(nm)
         new = new_hire or rank == "리서치 어시스턴트"
         look = staffing.look(g, exec_ or rank in ("회장", "부회장"), r)
+        if dept == "연구소":  # 연구소는 본부보다 복장이 자유롭다. 다른 외모가 바뀌지 않도록 난수를 더 뽑지 않고 id로 정한다
+            staffing.casual(look, sid, rank)
         base = {"회장": 95, "부회장": 88, "C-Level": 80, "연구소장": 76, "감사본부장": 78, "과장": 66,
-                "수석 애널리스트": 56, "팀장": 54, "애널리스트": 40, "매니저": 38, "비서": 34, "연구원": 44, "리서치 어시스턴트": 22}.get(rank, 40)
+                "수석 애널리스트": 56, "팀장": 54, "애널리스트": 40, "매니저": 38, "비서": 34, "연구원": 36, "리서치 어시스턴트": 22,
+                "부소장": 70, "연구실장": 54, "선임연구원": 46, "지사장": 56, "현지 애널리스트": 38}.get(rank, 40)
         if dept == "연구소":
             base -= 4
         staff.append({
@@ -190,21 +240,39 @@ def build():
     add("client_head", "클라이언트팀장", "팀장", "클라이언트", "client_desk", "Harper Quinn", "f")
     add("client_1", "접수·회신 매니저", "매니저", "클라이언트", "client_desk")
     add("client_2", "편입·편출 매니저", "매니저", "클라이언트", "client_desk")
-    for i, k in enumerate(["HR 팀장", "성과평가·보상 담당", "교육 담당", "조직·배치 담당", "조직문화 담당"]):
-        add(f"hr_{i}", k, "팀장" if i == 0 else "매니저", "HR", "hr_desk")
+    # 2026-12-31 오너 지시: HR·행정 최고 책임자를 CPO(C-Level)로 격상. 조직·인사 이동은 CPO가 자율로 정한다
+    for i, k in enumerate(["CPO (최고인사책임자)", "성과평가·보상 담당", "교육 담당", "조직·배치 담당", "조직문화 담당"]):
+        add(f"hr_{i}", k, "C-Level" if i == 0 else "매니저", "HR", "cpo_office" if i == 0 else "hr_desk")
     add("admin_0", "서무 매니저", "매니저", "행정/서무", "admin_desk")
     add("admin_1", "운영 매니저", "매니저", "행정/서무", "ops_desk")
     add("admin_2", "배포 매니저", "매니저", "행정/서무", "ops_desk")
+    add("cafe_0", "바리스타", "매니저", "행정/서무", "lobby_cafe", new_hire=True)
 
-    # 연구소
+    # 연구소: 소장 · 부소장 · 비서 2, 연구실 9개(실장 · 선임연구원 · 연구원), 해외협력실, 해외 지사 12곳
     add("lab_head", "연구소장", "연구소장", "연구소", "lab_head", "Nora Ellison", "f")
+    add("lab_deputy", "연구소 부소장", "부소장", "연구소", "lab_deputy_office", exec_=True)
     for i in range(2):
         add(f"lab_sec{i+1}", "연구소장 비서", "비서", "연구소", "lab_sec")
-    for i, k in enumerate(["통계·데이터사이언스", "컴퓨터공학·AI·보안", "경제학", "경영학", "법학·정책학", "국제기구",
-                           "언론·미디어", "심리·정치·지리학", "철학"]):
-        add(f"lab_{i}", f"{k} 연구실장", "연구원", "연구소", "labs")
-    for i, c in enumerate(["런던", "싱가포르", "파리", "뉴욕", "프랑크푸르트", "하노이", "베이징", "도쿄"]):
-        add(f"office_{i}", f"{c} 사무소장", "연구원", "연구소", "situation_room")
+    for i, k in enumerate(LABS):
+        room = "labs" if i < 4 else "labs_b"
+        add(f"lab_{i}", f"{k} 연구실장", "연구실장", "연구소", room)
+        add(f"lab_{i}_s", f"{k} 선임연구원", "선임연구원", "연구소", room)
+        add(f"lab_{i}_r", f"{k} 연구원", "연구원", "연구소", room, new_hire=True)
+    for i, k in enumerate(["해외협력 코디네이터", "지사 운영 코디네이터", "유럽·미주 권역 코디네이터", "아시아 권역 코디네이터", "인도·중동·러시아 권역 코디네이터"]):
+        add(f"lab_intl_{i}", k, "연구원", "연구소", "situation_room", new_hire=True)
+    for i, (fid, city, *_rest) in enumerate(BRANCHES):
+        k = fid.lower()
+        add(f"office_{i}", f"{city} 지사장", "지사장", "연구소", f"{k}_head")
+        add(f"office_{i}_d", f"{city} 파견 선임연구원", "선임연구원", "연구소", f"{k}_desk", new_hire=True)
+        add(f"office_{i}_l1", f"{city} 현지 애널리스트", "현지 애널리스트", "연구소", f"{k}_desk", new_hire=True)
+        add(f"office_{i}_l2", f"{city} 현지 시장 담당", "현지 애널리스트", "연구소", f"{k}_desk", new_hire=True)
+        add(f"office_{i}_ops", f"{city} 지사 운영 매니저", "매니저", "연구소", f"{k}_desk", new_hire=True)
+    # 기록연구팀: 기록 보존·보관, 불필요한 자료 정리, 정기 간행물. 실제 정리 작업은 scripts/records.py
+    for i, k in enumerate(["기록연구팀장", "기록 보존 담당", "자료 정리·폐기 담당", "정기 간행물 담당"]):
+        add(f"records_{i}", k, "팀장" if i == 0 else "매니저", "기록연구", "records_desk", new_hire=True)
+    # 정보공유팀: 매일 시사 분석과 교육자료를 내고 사내 교육·공지를 맡는다
+    for i, k in enumerate(["정보공유팀장", "시사 분석 담당", "교육자료·교육 운영 담당", "사내 공지·인트라넷 담당"]):
+        add(f"brief_{i}", k, "팀장" if i == 0 else "매니저", "정보공유", "brief_desk", new_hire=True)
 
     # 컴플라이언스
     add("audit_head", "감사본부장", "감사본부장", "컴플라이언스", "audit_office", "Gregory Stroud", "m")
@@ -257,8 +325,34 @@ def build():
     for i, s in enumerate(stocks):
         by[s["senior"]]["rel"]["collab"].append(f"macro_{1 + i % 12}")
     link("vc", "cio"), link("vc", "ce"), link("vc", "qh"), link("chairman", "vc")
-    link("head_macro", "macro_1"), link("lab_head", "lab_0"), link("audit_head", "comp_0")
+    link("head_macro", "macro_1"), link("audit_head", "comp_0")
+    # 연구소 보고선: 연구원 → 선임연구원 → 연구실장 → 부소장 → 연구소장. 지사 직원 → 지사장 → 부소장
+    link("lab_head", "lab_deputy")
+    for i in range(len(LABS)):
+        link("lab_deputy", f"lab_{i}"), link(f"lab_{i}", f"lab_{i}_s"), link(f"lab_{i}_s", f"lab_{i}_r")
+    for i in range(5):
+        link("lab_deputy", f"lab_intl_{i}")
+    for i, b in enumerate(BRANCHES):
+        link("lab_deputy", f"office_{i}")
+        for x in ("_d", "_l1", "_l2", "_ops"):
+            link(f"office_{i}", f"office_{i}{x}")
+            by[f"office_{i}{x}"]["branch"], by[f"office_{i}{x}"]["tz_off"] = b[0], b[6]
+        by[f"office_{i}"]["branch"], by[f"office_{i}"]["tz_off"] = b[0], b[6]
+        by[f"office_{i}_d"]["rel"]["collab"].append(f"lab_{[5, 1, 3, 2, 2, 7, 7, 1, 2, 2, 7, 7][i]}")  # 파견자는 본사 연구실과 짝을 이룬다
+    link("vc", "hr_0")
+    for x in ("hr_1", "hr_2", "hr_3", "hr_4", "admin_0", "admin_1", "admin_2", "cafe_0"):
+        link("hr_0", x)
+    link("hr_0", "records_0")
+    for i in (1, 2, 3):
+        link("records_0", f"records_{i}")
+    link("vc", "brief_0")
+    for i in (1, 2, 3):
+        link("brief_0", f"brief_{i}")
+    by["brief_2"]["rel"]["collab"].append("hr_2")
 
+    for sid, tone in (("chairman", "#f9d9c2"), ("vc", "#fde6d6")):  # 오너 지시: 회장·부회장은 백인
+        by[sid]["look"]["skin"] = tone
+    unique_faces(staff)
     floors = layout(by)
     roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "초기 배정값 (주간 채점 가동 전)",
               "staff": staff}
@@ -272,9 +366,32 @@ def build():
         "hr_news": [
             {"date": staffing.HIRED, "title": "유가 분석팀 신설", "text": "7F에 유가 분석팀 3명을 새로 뽑았다. 원유 트레이딩과 에너지 리서치 경력자로 채웠다."},
             {"date": staffing.HIRED, "title": "여론 분석팀 신설", "text": "3F에 여론 분석팀 4명을 새로 뽑았다. 주요 인사의 공개 발언을 매일 모아 방향과 의도를 읽는다."},
+            {"date": staffing.HIRED, "title": "연구소 확대 개편", "text": "부소장직을 새로 두고, 연구실 9곳에 선임연구원과 연구원을 한 명씩 더 배치했다. 해외협력실을 신설해 연구소 별관을 3개 층으로 늘렸다."},
+            {"date": staffing.HIRED, "title": "해외 지사 12곳 개소", "text": "런던, 싱가포르, 파리, 뉴욕, 프랑크푸르트, 호찌민, 상하이, 도쿄, 홍콩, 뭄바이, 두바이, 모스크바 지사에 지사장과 파견 선임연구원, 현지 채용 인력을 배치했다."},
+            {"date": staffing.HIRED, "title": "HR 조직개편: 거시 데스크 3개 팀", "text": "HR이 업무 묶음을 검토해 거시 데스크를 통화·금리팀(FED·지표통계·외환), 자본시장팀(M&A·밸류에이션·배당·지수·펀드), 리스크·실물팀(거시 Risk·선물·섹터·부동산)으로 나누고 낮은 칸막이로 구획했다. 연구소 경제학 연구실의 의견을 받았다."},
+            {"date": staffing.HIRED, "title": "기록연구팀 신설", "text": "B1에 기록연구팀 4명을 뽑았다. 기록을 보존하고, 그날만 필요한 임시 자료와 겹쳐 저장된 자료를 정리하며, 정리 결과를 매일 실제 수치로 보고한다. 예측 원장, 리포트, 이벤트 기록은 지우지 않는다."},
+            {"date": staffing.HIRED, "title": "1F AURUM 카페 개장", "text": "로비에 카페를 열고 바리스타 한 명을 뽑았다. 층이 다른 직원끼리 만나는 커피챗은 주로 이곳에서 열린다."},
+            {"date": staffing.HIRED, "title": "정보공유팀 신설·구내식당 개장", "text": "2F에 정보공유팀 4명을 뽑아 매일 시사 분석과 교육자료를 낸다. 12F에 구내식당과 스카이 라운지를 열었다."},
             {"date": staffing.HIRED, "title": f"리서치 어시스턴트 {len(helped)}명 채용", "text": "애널리스트마다 한 명씩 붙여 자료 수집과 기초 분석을 나눠 맡긴다."},
             {"date": staffing.HIRED, "title": "업무와 전공·경력 재배치", "text": "전 직원의 전공과 경력을 맡은 일에 맞췄다. 금융감독당국, 중앙은행, 경제학·통계학 교수, 반도체 엔지니어, 스타트업 출신이 해당 업무에 배치됐다."}]})
     return roster, floors
+
+
+def unique_faces(staff):
+    """얼굴이 같은 사람이 없게 한다. 겹치면 눈매 → 눈썹 → 입 → 안경 → 점 순서로 하나씩 바꿔 본다 (겹친 사람만 바뀐다)."""
+    F = ("g", "skin", "hair", "style", "eyes", "eye", "brow", "mouth", "face", "glasses", "beard", "freckles", "mole")
+    OPT = {"eye": ["round", "sparkle", "droopy", "sharp", "smile"], "brow": ["soft", "thick", "arched", "worried"],
+           "mouth": ["smile", "cat", "open", "small"], "glasses": [None, "round", "square", "half"], "mole": [False, True], "freckles": [False, True]}
+    seen = set()
+    for p in staff:
+        L = p["look"]
+        k = 0
+        while tuple(L.get(f) for f in F) in seen:
+            f = ["eye", "brow", "mouth", "glasses", "mole", "freckles"][k % 6]
+            o = OPT[f]
+            L[f] = o[(o.index(L.get(f)) + 1 + k // 6) % len(o)] if L.get(f) in o else o[0]
+            k += 1
+        seen.add(tuple(L.get(f) for f in F))
 
 
 def layout(by):
@@ -288,7 +405,7 @@ def layout(by):
         CORR_Y = 20 + (TALL if fid in TALL_TOP else LOW)
         H = CORR_Y + CORR_H + (TALL if fid in TALL_BOT else LOW) + 20
         rs = []
-        for row, rid, rname, rtype, w in rooms + [("bot", f"wc_{fid}", "화장실", "wc", 96)]:
+        for row, rid, rname, rtype, w in rooms + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", 84), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", 84)]:
             if row == "top":
                 rect = [x_top, 20, w, CORR_Y - 20]
                 x_top += w + 10
@@ -309,12 +426,18 @@ def layout(by):
                 room["visit"] = [x + w_ // 2, min(y + h_ // 2 + 78, y + h_ - 16)]
                 side = 1 if row == "top" else -1
                 room["wait"] = [[door[0] + 66 + i * 30, door[1] + side * 14] for i in range(4)]
-            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc"):
+            if rid.startswith("wc_"):
+                room["gender"] = rid[3]
+            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe"):
                 room["spots"] = spots(room)
             rs.append(room)
         fw = max(r["rect"][0] + r["rect"][2] for r in rs) + (110 if fid == "1F" else 16)  # 층마다 방 끝까지만 그린다. 1F는 오른쪽 끝이 정문
-        out.append({"id": fid, "name": name, "desc": desc, "w": fw, "h": H, "corridor": [CORR_Y, CORR_H],
-                    "elevator": [40, CORR_Y + CORR_H // 2], "rooms": rs})
+        fl = {"id": fid, "name": name, "desc": desc, "w": fw, "h": H, "corridor": [CORR_Y, CORR_H],
+              "elevator": [40, CORR_Y + CORR_H // 2], "rooms": rs}
+        b = next((b for b in BRANCHES if b[0] == fid), None)
+        if b:
+            fl["branch"] = {"city": b[1], "country": b[2], "iso": b[3], "lat": b[4], "lon": b[5], "off": b[6]}
+        out.append(fl)
     return {"generated_from": "화면기획서.md 층 안내도 / scripts/company.py", "floors": out}
 
 
@@ -335,6 +458,12 @@ def seats(room, members, by):
     # 팀 자리: 종목팀 5명(수석·재무·사업·어시스턴트 2)은 한 묶음, 나머지는 애널리스트와 어시스턴트가 옆자리
     leads = [m for m in members if not m.endswith("_ra")]
     stock_room = any(m.endswith("_sr") for m in members)
+    lab_room = room["id"] in ("labs", "labs_b")
+    macro_room = room["id"] == "macro_desk"
+    if macro_room:  # 2026-12-31 HR 조직개편: 거시 데스크를 세 팀으로 나눠 앉힌다
+        leads.sort(key=lambda m: (MACRO_TEAM.get(by[m]["title"].replace(" 담당", ""), 9), m))
+    if lab_room:  # 연구실끼리 붙어 앉아야 파티션으로 나눌 수 있다
+        leads.sort(key=lambda m: (int(m.split("_")[1]), {"": 0, "s": 1, "r": 2}[(m.split("_") + [""])[2]]))
     if stock_room:
         units = [[m, f"{m[:-3]}_fin", f"{m[:-3]}_biz", f"{m[:-3]}_fin_ra", f"{m[:-3]}_biz_ra"] for m in leads if m.endswith("_sr")]
         unit_w, step = 3 * 56 + 24, 56
@@ -343,6 +472,8 @@ def seats(room, members, by):
         units = [[m] + ([m + "_ra"] if m + "_ra" in members else []) for m in leads]
         unit_w, step = (2 * 54 + 20 if paired else 74), 54
     per_row = max(1, (w - 30) // unit_w)
+    if lab_room:  # 한 연구실(3명)이 줄을 넘지 않게
+        per_row = max(3, per_row - per_row % 3)
     rows = (len(units) + per_row - 1) // per_row
     gap_y = min(136 if stock_room else 100, (h - 60) // max(rows, 1))
     out = []
@@ -355,7 +486,16 @@ def seats(room, members, by):
             k, line = (j, 0) if j < 3 else (j - 2, 1)
             sx = ux + (unit_w - step * (min(3, len(unit)) - 1)) // 2 + k * step
             by[sid]["seat"] = [room["id"], len(out)]
-            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None})
+            grp = gname = None
+            if stock_room:
+                grp, gname = unit[0], by[unit[0]]["title"].replace(" 수석", " 팀")
+            elif lab_room:
+                k = int(sid.split("_")[1])
+                grp, gname = f"lab_{k}", LABS[k] + " 연구실"
+            elif macro_room:
+                k = MACRO_TEAM.get(by[unit[0]]["title"].replace(" 담당", ""), 9)
+                grp, gname = f"macro_{k}", MACRO_NAMES[k]
+            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname})
     return out
 
 
@@ -371,7 +511,16 @@ def spots(room):
         return {"table": [cx - tw // 2, cy - 18, tw, 40], "chairs": [p for ab in zip(top, bot) for p in ab],
                 "presenter": [x + 40, cy + 8], "screen": [x + 12, cy - 40, 10, 80]}
     if room["type"] == "wc":
-        return {"stand": [[x + 26, y + 84], [x + 70, y + 84], [x + 26, y + 158], [x + 70, y + 158]]}
+        return {"stand": [[x + 22, y + 84], [x + w - 22, y + 84], [x + 22, y + 158], [x + w - 22, y + 158]][:4 if h > 170 else 2]}
+    if room["type"] == "canteen":  # 4인 식탁을 두 줄로. 식사 약속은 한 식탁에 둘러앉는다
+        cols, rows = max(1, (w - 40) // 112), max(1, (h - 30) // 80)
+        tables = []
+        for r_ in range(rows):
+            for c_ in range(cols):
+                tx, ty = x + 26 + c_ * ((w - 40) // cols), y + 22 + r_ * ((h - 30) // rows)
+                tw = min(70, (w - 40) // cols - 34)
+                tables.append({"rect": [tx, ty + 20, tw, 18], "chairs": [[tx + 16, ty + 14], [tx + tw - 16, ty + 14], [tx + 16, ty + 54], [tx + tw - 16, ty + 54]]})
+        return {"tables": tables, "stand": [[t["rect"][0] + 10, t["rect"][1] + 40] for t in tables]}
     return {"stand": [[x + 40 + i * ((w - 80) // 4), cy + (12 if i % 2 else -12)] for i in range(5)]}
 
 

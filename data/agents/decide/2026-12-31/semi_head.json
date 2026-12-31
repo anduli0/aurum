@@ -1,0 +1,28 @@
+{
+ "team": "semi_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "head_semi",
+   "intent": "과장급 회의에서 반도체 리스크를 한 장으로 밀어붙인다",
+   "coffee_with": [
+    "tsm_sr"
+   ],
+   "lunch_with": [
+    "intc_sr",
+    "tsm_sr",
+    "nvda_sr"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 한 장 준비했어요",
+    "내년엔 반도체가 더 앞서갑니다"
+   ],
+   "topic": "반도체 리스크",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다, 그 결론엔 동의 못 합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "team": "oil_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "oil_0",
+   "intent": "유가 하락을 팀과 짚고 과장급 회의에서 연간 성과를 보고하겠다",
+   "coffee_with": [
+    "oil_1",
+    "oil_2"
+   ],
+   "lunch_with": [
+    "oil_1",
+    "oil_2",
+    "head_macro"
+   ],
+   "talk": [
+    "WTI가 -1.2% 움직였네요, 반대로 보면요",
+    "올해 팀 다들 고생 많았어요"
+   ],
+   "topic": "유가 하락",
+   "meeting_stance": "agree",
+   "meeting_line": "반대로 생각해 보면요, 하락폭은 크지 않습니다",
+   "dm": {
+    "to": "oil_1",
+    "text": "유가 하락 수급 요인 정리 부탁해요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "oil_1",
+   "intent": "WTI -1.2% 움직임을 수급 표로 원칙대로 정리하겠다",
+   "coffee_with": [
+    "oil_0",
+    "oil_1_ra"
+   ],
+   "lunch_with": [
+    "oil_0",
+    "oil_1_ra",
+    "oil_2"
+   ],
+   "talk": [
+    "반대로 생각해 보면요, 수급만으론 부족해요",
+    "표로 보면 금방 보여요"
+   ],
+   "topic": "원유 수급",
+   "meeting_stance": "agree",
+   "meeting_line": "수급 쪽 근거는 표로 정리했습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "oil_1_ra",
+   "intent": "새벽부터 수급 데이터를 숫자로 깔끔하게 정리하겠다",
+   "coffee_with": [
+    "oil_2_ra"
+   ],
+   "lunch_with": [
+    "oil_1",
+    "oil_2_ra",
+    "macro_8_ra"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 하락은 -1.2%요",
+    "연말인데 데이터는 쉬지 않네요"
+   ],
+   "topic": "수급 데이터",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면 데이터는 준비됐습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "oil_2",
+   "intent": "헤드폰 끼고 유가 하락의 지정학 가설을 세워보겠다",
+   "coffee_with": [
+    "oil_2_ra"
+   ],
+   "lunch_with": [
+    "oil_2_ra",
+    "oil_0",
+    "oil_1"
+   ],
+   "talk": [
+    "이건 가설입니다, 지정학 변수도 있어요",
+    "내기할까요, 내년 첫 주 유가 방향"
+   ],
+   "topic": "지정학 가설",
+   "meeting_stance": "agree",
+   "meeting_line": "이건 가설입니다, 근거는 보완하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "oil_2_ra",
+   "intent": "마감 직전 몰아서 지정학 자료를 다듬겠다",
+   "coffee_with": [
+    "oil_1_ra"
+   ],
+   "lunch_with": [
+    "oil_2",
+    "oil_1_ra",
+    "reg_2_ra"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 자료 거의 됐어요",
+    "담당님 가설 근거 찾아볼게요"
+   ],
+   "topic": "자료 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "지정학 자료는 오늘 안에 넘기겠습니다",
+   "dm": {
+    "to": "oil_2",
+    "text": "담당님, 가설 근거 자료 찾아두겠습니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

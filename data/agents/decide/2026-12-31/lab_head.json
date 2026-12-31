@@ -1,0 +1,32 @@
+{
+ "team": "lab_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "lab_head",
+   "intent": "세미나와 간부회의에서 연구소 한 해 성과를 표로 정리하겠다",
+   "coffee_with": [
+    "lab_deputy",
+    "lab_3_s"
+   ],
+   "lunch_with": [
+    "lab_deputy",
+    "lab_1_r",
+    "lab_0_s"
+   ],
+   "talk": [
+    "출처부터 볼게요, 올해 노트 좋았어요",
+    "내년 연구 주제 표로 짜봤어요"
+   ],
+   "topic": "연구 회고",
+   "meeting_stance": "hold",
+   "meeting_line": "출처부터 볼게요, 결론은 근거 확인 뒤에요",
+   "dm": {
+    "to": "lab_deputy",
+    "text": "간부회의 자료 표 한 장만 맞춰봐요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

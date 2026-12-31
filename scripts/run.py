@@ -13,6 +13,8 @@ import feeds
 import market
 import quant
 import reports
+import diagnose
+import society
 from common import API, COMPANY, DATA, DISCLAIMER, HORIZONS, KST, now_kst, read_json, todays_session, write_json
 
 WD = "월화수목금토일"
@@ -53,6 +55,7 @@ def main(offline=False):
         col = step("시세 수집", "admin_1", "server_room", market.collect)
         mac = step("유가·거시 시세 수집", "oil_1", "oil_desk", feeds.collect_macro)
         voi = step("주요 인사 보도 수집", "sns_3", "sns_desk", feeds.collect_voices)
+        step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
         extra = {"macro": mac, "voices": voi}
     published, notes = {}, {}
 
@@ -91,9 +94,24 @@ def main(offline=False):
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
                               f"예측 리포트 {len(made)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
     today = t0.date()
+    step("예측 오차 진단", "quant_1", "score_room", lambda: len(diagnose.run(stocks)["groups"]))
     step("이벤트 기록·사이트 내보내기", "admin_2", "ops_desk", lambda: export(t0, uni, scores, bt, notes, log, col, real))
+    pers = step("개인 리포트 작성", "head_bigtech", "bigtech_head", lambda: reports.write_personal(stocks, today))
+    if pers:
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
+                              f"개인 리포트 {len(pers)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
+        export_reports()
     # 내보내기 단계의 끝 기록까지 담도록 이벤트와 상태를 한 번 더 쓴다
     events.write_day(today, real)
+    society.export(API, read_json(COMPANY / "roster.json"), stocks)
+    import records
+    rec_ = step("기록 정리 (기록연구팀)", "records_2", "records_desk", records.run)
+    if rec_:
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "records_2", "records_desk",
+                              f"기록 정리: 임시 자료 {rec_['removed']}건 삭제, 겹친 기록 {rec_['slimmed']}건 정리. {(rec_['bytes_before'] - rec_['bytes_after']) / 1024:.0f}KB 줄였습니다.",
+                              run_t=now_kst().isoformat(timespec="seconds")))
+        events.write_day(today, real)
+        write_json(API / "records.json", rec_)
     write_status(t0, stocks, log, col, notes, extra)
     copy_events()
     write_json(DATA / "runs" / f"{t0.strftime('%Y%m%d-%H%M%S')}.json", log)
@@ -261,13 +279,9 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     })
 
     # 리포트
-    reps = sorted((read_json(p) for p in (DATA / "reports").rglob("*.json")), key=lambda r: r["published_at"], reverse=True)
-    write_json(API / "reports" / "index.json", [{k: r[k] for k in ("id", "kind", "kind_name", "title", "date", "published_at", "author", "tickers", "approval")}
-                                               for r in reps[:600]])
+    reps = export_reports()
     vo, _ = feeds.voices()
     write_json(API / "voices.json", vo or {"people": []})
-    for r in reps:
-        write_json(API / "reports" / f"{r['id']}.json", r)
 
     head_keys = ("id", "kind", "kind_name", "title", "date", "published_at", "author", "tickers")
     rk = sorted(cards, key=lambda c: -(c["m12"].get("p_up") or 0))
@@ -285,9 +299,21 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     })
     write_json(API / "quotes.json", {"as_of": max(q["time"] for q in quotes) if quotes else None, "delayed": True, "quotes": quotes})
     write_json(API / "universe.json", uni)
+    import invite
+    invite.export()  # 초대장 목록(해시)과 서한 본문
+    w = read_json(DATA / "raw" / "weather.json")
+    if w:
+        write_json(API / "weather.json", w)
     write_json(API / "requests.json", {"note": "요청 창구는 저장소의 이슈 양식이다. 요청자 이름은 싣지 않는다.", "items": []})
     (API / "org").mkdir(parents=True, exist_ok=True)
-    shutil.copy(COMPANY / "roster.json", API / "org" / "roster.json")
+    ro = read_json(COMPANY / "roster.json")
+    bonus = (read_json(DATA / "society" / "state.json") or {}).get("bonus", {})
+    for s_ in ro["staff"]:  # 월간 포상 가산점을 파워에 더한다
+        if bonus.get(s_["id"]):
+            s_["power"] = min(99, s_["power"] + bonus[s_["id"]])
+    if bonus:
+        ro["power_note"] = "초기 배정값 + 월간 포상 가산점 (주간 채점 가동 전)"
+    write_json(API / "org" / "roster.json", ro)
     shutil.copy(COMPANY / "floors.json", API / "org" / "floors.json")
     events.write_day(t0.date(), real)
     for k in range(1, 6):  # 시연 시나리오가 있는 지난 날짜도 다시 볼 수 있게
@@ -295,6 +321,26 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         if not (DATA / "events" / f"{d.isoformat()}.json").exists():
             events.write_day(d, [])
     return len(cards)
+
+
+def export_reports():
+    """리포트 목록. 같은 날 같은 종류·작성자의 리포트가 여럿이면(문체 개편 전후) 가장 늦게 낸 것만 목록에 싣는다. 옛 판도 주소로는 열린다."""
+    reps = sorted((read_json(p) for p in (DATA / "reports").rglob("*.json")), key=lambda r: r["published_at"], reverse=True)
+    seen, idx = set(), []
+    for r in reps:
+        k = (r["kind"], r["kind_name"], r["date"], r["author"])
+        if k in seen:
+            continue
+        seen.add(k)
+        idx.append(r)
+    write_json(API / "reports" / "index.json", [{k: r[k] for k in ("id", "kind", "kind_name", "title", "date", "published_at", "author", "tickers", "approval")}
+                                               for r in idx[:600]])
+    for r in reps:
+        write_json(API / "reports" / f"{r['id']}.json", r)
+    d = read_json(DATA / "diagnostics" / "latest.json")
+    if d:
+        write_json(API / "track" / "diagnostics.json", {**d, "narrative": diagnose.narrative(d)})
+    return idx
 
 
 def copy_events():

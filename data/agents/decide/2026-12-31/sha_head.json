@@ -1,0 +1,31 @@
+{
+ "team": "sha_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_6",
+   "intent": "새벽에 나와 상하이 지사 회의 결론을 한 줄로 낸다",
+   "coffee_with": [
+    "office_6_d"
+   ],
+   "lunch_with": [
+    "office_6_d",
+    "office_6_l1",
+    "office_6_l2"
+   ],
+   "talk": [
+    "한 줄로 정리하면요, 내년엔 더 이깁니다",
+    "올해 상하이 성과는 끝까지 챙깁니다"
+   ],
+   "topic": "지사 성과",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면요, 상하이는 준비됐습니다",
+   "dm": {
+    "to": "lab_deputy",
+    "text": "연말 지사 결산 오후에 보고드리겠습니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

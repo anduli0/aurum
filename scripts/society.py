@@ -1,0 +1,1162 @@
+"""사내 사회 시뮬레이션. 직원(규칙 기반 에이전트)이 성격, 관계, 그날의 실제 시장 자료에 따라 스스로 움직인다.
+
+정해진 대본을 틀어 주는 것이 아니라, 하루가 끝날 때마다 상태(기분, 스트레스, 평판, 시장 관점, 친밀도, 경쟁심)가 바뀌고
+다음 날의 선택(누구와 커피를 마시고 점심을 먹는지, 결재가 통과되는지, 회의에서 누가 버티는지)이 그 상태에서 나온다.
+
+- 시장 수치(등락률, 예측 확률)는 실제 수집 자료다. 사람 사이의 일(대화, 결재, 회의, 게시글)은 시뮬레이션이며 화면에 그렇게 표시한다.
+- 성격과 관계는 연출과 사내 의견(개인 리포트의 관점)에만 쓰고, 예측 원장의 수치에는 들어가지 않는다(my-company.md §9 한계선).
+- 성별로 판단 성향을 정하지 않는다. 관점의 차이는 개인의 성향 값에서만 나온다.
+- 같은 날을 다시 돌리면 전날 상태에서 다시 계산하므로 두 번 쌓이지 않는다.
+"""
+import datetime as dt
+import math
+
+import events as evmod
+import feeds
+import market
+import quant
+import chatter as talk
+from chatter import josa
+from common import COMPANY, DATA, read_json, rng, write_json
+
+ROOT = DATA / "society"
+START = dt.date(2026, 12, 14)  # 이벤트 기록이 시작된 날. 상태는 이날부터 쌓는다
+
+# 성격 낱말 → 다섯 가지 성향(E 외향, A 친화, C 성실, N 예민, O 개방)과 경쟁심(K)
+TRAIT = {
+    "사교적": "E+", "수다쟁이": "E+", "유머러스": "E+", "카리스마": "E+", "열정적": "E+", "과묵함": "E-", "수줍음": "E-",
+    "다정함": "A+", "겸손함": "A+", "의리파": "A+", "츤데레": "A+", "직설적": "A-", "고집 셈": "A-", "냉철함": "A-",
+    "꼼꼼함": "C+", "완벽주의": "C+", "모범생": "C+", "신중함": "C+", "끈질김": "C+", "분석적": "C+", "자유분방": "C-",
+    "느긋함": "C-", "허당미": "C-", "예민함": "N+", "섬세함": "N+", "차분함": "N-", "쿨함": "N-", "뚝심": "N-",
+    "호기심 많음": "O+", "엉뚱함": "O+", "대담함": "O+", "원칙주의": "O-", "경쟁적": "K+", "승부욕 강함": "K+",
+    "낙천적": "N-", "눈치 빠름": "A+",
+}
+STRICT = {"회장": .2, "부회장": .18, "C-Level": .14, "감사본부장": .2, "연구소장": .12, "부소장": .1, "과장": .1}
+
+
+def at(day, m):
+    return evmod.at(day, "00:00", int(m))
+
+
+def key(a, b):
+    return f"{a}|{b}" if a < b else f"{b}|{a}"
+
+
+class Society:
+    def __init__(self, roster, stocks):
+        self.S = {s["id"]: s for s in roster["staff"]}
+        self.stocks = stocks
+        self.desk_of = {s["ticker"]: s["desk"] for s in stocks}
+        self.tr = {i: self.traits(s) for i, s in self.S.items()}
+
+    @staticmethod
+    def traits(s):
+        t = dict(E=.5, A=.5, C=.5, N=.5, O=.5, K=.4)
+        for w in s["personality"]:
+            k = TRAIT.get(w)
+            if k:
+                t[k[0]] = min(1, max(0, t[k[0]] + (.25 if k[1] == "+" else -.25)))
+        return t
+
+    # ---------- 상태 ----------
+    def fresh(self):
+        ag = {}
+        for i, s in self.S.items():
+            ag[i] = {"mood": .62, "stress": .3, "rep": round(min(90, s["power"] * .7 + 15), 1),
+                     "view": round(s["tendency"]["optimism"] * .4, 3), "ok": 0, "no": 0, "praise": 0, "scold": 0,
+                     "shared": 0, "month": 0.0}
+        rel = {}
+        for i, s in self.S.items():
+            r = s["rel"]
+            for j in [r["mentor"], *r["mentees"]]:
+                if j:
+                    rel.setdefault(key(i, j), {"aff": 52, "riv": 6, "n": 0})
+            for j in r["collab"]:
+                rel.setdefault(key(i, j), {"aff": 48, "riv": 12, "n": 0})
+            if r["rival"]:
+                rel[key(i, r["rival"])] = {"aff": 36, "riv": 58, "n": 0}
+        return {"through": None, "agents": ag, "rel": rel, "awards": [], "bonus": {}, "board_tail": []}
+
+    def ensure(self, st):
+        """명부에 새로 들어온 직원에게 처음 상태를 준다."""
+        base = self.fresh()
+        for i, a in base["agents"].items():
+            st["agents"].setdefault(i, a)
+        for k, v in base["rel"].items():
+            st["rel"].setdefault(k, v)
+        return st
+
+    def rel(self, st, a, b, store=False):
+        """두 사람 관계. 처음 보는 짝은 같은 방·부서·직급으로 기본값을 정하고, 실제로 부딪힐 때만 저장한다."""
+        k = key(a, b)
+        if k not in st["rel"]:
+            sa, sb = self.S[a], self.S[b]
+            aff = 30 + (8 if sa["room"] == sb["room"] else 0) + (5 if sa["dept"] == sb["dept"] else 0)
+            riv = 4 + (12 if sa["rank"] == sb["rank"] and sa["dept"] == sb["dept"] and sa["rank"] not in ("리서치 어시스턴트", "비서") else 0)
+            v = {"aff": aff, "riv": riv, "n": 0}
+            if not store:
+                return v
+            st["rel"][k] = v
+        return st["rel"][k]
+
+    def bump(self, st, a, b, aff=0.0, riv=0.0, why=None, day=None):
+        if a == b or a not in self.S or b not in self.S:
+            return
+        r = self.rel(st, a, b, store=True)
+        r["aff"] = round(min(100, max(0, r["aff"] + aff)), 1)
+        r["riv"] = round(min(100, max(0, r["riv"] + riv)), 1)
+        r["n"] += 1
+        if why:
+            r["last"] = [day.isoformat() if day else None, why]
+
+
+# ---------- 하루 ----------
+class Day:
+    """하루치 결정과 기록. events.demo_day 가 결재 결과와 칭찬·질책 대상을 여기서 묻는다."""
+
+    def __init__(self, soc, st, day, mk):
+        self.soc, self.st, self.day, self.mk = soc, st, day, mk
+        self.S, self.A, self.tr = soc.S, st["agents"], soc.tr
+        self.r = rng("society", day.isoformat())
+        self.E, self.log, self.msgs, self.board, self.meetings = [], [], [], [], []
+        self.notices, self.trainings, self.items, self.know = [], [], [], {}
+        self.busy = {}
+        self.outcome = {}  # id → [통과, 반려]
+        self.wd = day.weekday()
+        self.work = []
+        import agents
+        self.ai = ((agents.load(day) or {}).get("people")) or {}  # Claude 에이전트가 직원으로서 내린 그날의 결정. 없으면 규칙으로 채운다
+        self.ai_used = 0
+
+    # 결재: 성실성, 평판, 스트레스, 상사와의 친밀도, 상사의 깐깐함으로 통과 확률을 정한다
+    def p_ok(self, a, b):
+        A, t = self.A[a], self.tr[a]
+        aff = self.soc.rel(self.st, a, b)["aff"] if b in self.S else 50
+        p = .5 + .28 * (t["C"] - .5) + .2 * (A["rep"] - 50) / 50 - .3 * (A["stress"] - .3) + .12 * (aff - 45) / 50 \
+            + .1 * (A["mood"] - .6) - STRICT.get(self.S.get(b, {}).get("rank"), .06)
+        return min(.92, max(.18, p + .18))
+
+    def ok(self, a, b, what=""):
+        p = self.p_ok(a, b)
+        res = self.r.random() < p
+        self.note(a, b, res, what)
+        return res
+
+    def note(self, a, b, res, what=""):
+        A = self.A[a]
+        self.outcome.setdefault(a, [0, 0])[0 if res else 1] += 1
+        if res:
+            A["ok"] += 1
+            A["rep"] = min(99, A["rep"] + .4)
+            A["mood"] = min(1, A["mood"] + .03)
+            A["stress"] = max(0, A["stress"] - .02)
+            A["month"] += 1
+            self.soc.bump(self.st, a, b, aff=.6)
+        else:
+            A["no"] += 1
+            A["rep"] = max(1, A["rep"] - .6)
+            A["mood"] = max(0, A["mood"] - .08 * (1 + self.tr[a]["N"]))
+            A["stress"] = min(1, A["stress"] + .07 * (1 + self.tr[a]["N"]))
+            self.soc.bump(self.st, a, b, aff=-1.2 * (1.2 - self.tr[a]["A"]), why=f"{what} 반려", day=self.day)
+
+    def pick_praise(self, ids):
+        ids = [i for i in ids if i in self.S]
+        if not ids:
+            return None
+        return max(ids, key=lambda i: (self.outcome.get(i, [0, 0])[0] - 2 * self.outcome.get(i, [0, 0])[1], self.A[i]["rep"] + self.r.random()))
+
+    def pick_scold(self, ids):
+        ids = [i for i in ids if i in self.S]
+        if not ids:
+            return None
+        return max(ids, key=lambda i: (self.outcome.get(i, [0, 0])[1], self.A[i]["stress"] - self.tr[i]["C"] + self.r.random() * .3))
+
+    def praised(self, a, b):
+        self.A[b]["praise"] += 1
+        self.A[b]["rep"] = min(99, self.A[b]["rep"] + 1)
+        self.A[b]["mood"] = min(1, self.A[b]["mood"] + .1)
+        self.A[b]["month"] += 2
+        self.soc.bump(self.st, a, b, aff=2.5, why="칭찬", day=self.day)
+
+    def scolded(self, a, b):
+        self.A[b]["scold"] += 1
+        self.A[b]["mood"] = max(0, self.A[b]["mood"] - .1)
+        self.A[b]["stress"] = min(1, self.A[b]["stress"] + .08)
+        self.soc.bump(self.st, a, b, aff=-2 * (1.1 - self.tr[b]["A"]), why="질책", day=self.day)
+
+    # ---------- 일정 충돌 ----------
+    def mark(self, ids, s, e):
+        for i in ids:
+            self.busy.setdefault(i, []).append((s, e))
+
+    def free(self, i, s, e):
+        if i not in self.S:
+            return False
+        n = self.S[i].get("nights", [])
+        if s < 1200 and {self.wd, self.wd - 1} & set(n):
+            return False
+        return not any(a < e + 2 and b > s - 2 for a, b in self.busy.get(i, []))
+
+    def add(self, m, typ, actor, target=None, text="", dur=3, **kw):
+        e = evmod.ev(at(self.day, m), typ, actor, target, text, demo=True, sim=True, dur=dur, **kw)
+        self.E.append(e)
+        self.mark([actor] + kw.get("with_", []) + ([target] if target in self.S else []), m, m + dur)
+        return e
+
+    def say(self, m, cat, text, who=(), ref=None, **kw):
+        self.log.append({"t": at(self.day, m), "cat": cat, "text": text, "who": [w for w in who if w], "ref": ref, **kw})
+
+    def dm(self, m, a, b, lines, ch=None):
+        """사내 메신저. lines 는 [(보낸 사람, 말)]. ch 가 있으면 단체방."""
+        for k, (w, x) in enumerate(lines):
+            self.msgs.append({"t": at(self.day, m + k * 1.3), "ch": ch or "dm:" + key(a, b), "from": w, "text": x,
+                              **({} if ch else {"to": b if w == a else a})})
+
+    # ---------- 정보 ----------
+    def item(self, text, short, sent, owners, tickers=(), real=True):
+        it = {"id": len(self.items), "text": text, "short": short, "sent": sent, "tickers": list(tickers), "real": real, "reach": 0}
+        self.items.append(it)
+        for o in owners:
+            self.know.setdefault(o, set()).add(it["id"])
+        return it
+
+    def learn(self, i, it, src=None, count=True):
+        """i 가 소식을 듣는다. 관점은 말한 사람을 믿는 만큼(친밀도와 평판), 그리고 확신이 약할수록 더 움직인다."""
+        if it["id"] in self.know.get(i, set()):
+            return False
+        self.know.setdefault(i, set()).add(it["id"])
+        it["reach"] += 1
+        A = self.A[i]
+        trust = .5
+        if src:
+            trust = .45 * self.soc.rel(self.st, i, src)["aff"] / 100 + .45 * self.A[src]["rep"] / 100 + .1
+            A["view"] += (self.A[src]["view"] - A["view"]) * trust * .12 * (1 - self.S[i]["tendency"]["conviction"] * .6)
+            if count:
+                self.A[src]["shared"] += 1
+                self.A[src]["month"] += .3
+        A["view"] = round(max(-1, min(1, A["view"] + it["sent"] * .05 * trust)), 3)
+        return True
+
+
+def news_items(D):
+    """그날 아침 회사에 들어오는 실제 소식: 전날 종가 등락이 큰 종목과 거시 지표."""
+    out, day = [], D.day
+    for s in D.soc.stocks:
+        px = market.load(s["ticker"])
+        if not px:
+            continue
+        idx = [k for k, d in enumerate(px["d"]) if d < day.isoformat()]
+        if len(idx) < 2:
+            continue
+        k = idx[-1]
+        chg = (px["c"][k] / px["c"][k - 1] - 1) * 100
+        D.mk.setdefault("chg", {})[s["ticker"]] = chg
+        if D.st.setdefault("seen", {}).get(s["ticker"]) == px["d"][k]:
+            continue  # 같은 종가를 이틀 연속 새 소식으로 다루지 않는다 (아직 새 종가가 들어오지 않은 날)
+        D.st["seen"][s["ticker"]] = px["d"][k]
+        if abs(chg) >= 2.0:
+            team = [m for x in s["team"] for m in (x, x + "_ra")] + [f"head_{s['desk']}"]
+            out.append(D.item(f"{josa(s['name'], '이', '가')} 직전 거래일 {chg:+.1f}% 움직였다 ({px['d'][k]} 종가 기준).",
+                              f"{s['name']} {chg:+.1f}%", max(-1, min(1, chg / 5)), team, [s["ticker"]]))
+    for k_, nm, owners in (("WTI", "WTI 유가", ["oil_0", "oil_1", "oil_2"]), ("US10Y", "미 10년물 금리", ["macro_1", "head_macro"]),
+                           ("SPX", "S&P 500", ["macro_4", "head_macro"]), ("DXY", "달러 지수", ["macro_10"])):
+        m = feeds.macro(k_)
+        if not m:
+            continue
+        idx = [k for k, d in enumerate(m["d"]) if d < day.isoformat()]
+        if len(idx) < 2:
+            continue
+        k = idx[-1]
+        if k_ == "US10Y":
+            ch = m["c"][k] - m["c"][k - 1]
+            if abs(ch) >= .05:
+                out.append(D.item(f"{nm}가 {ch * 100:+.0f}bp 움직여 {m['c'][k]:.2f}%가 됐다.", f"10년물 {ch * 100:+.0f}bp", -ch * 6, owners))
+        else:
+            ch = (m["c"][k] / m["c"][k - 1] - 1) * 100
+            D.mk.setdefault("macro", {})[k_] = ch
+            if abs(ch) >= (1.0 if k_ != "DXY" else .4):
+                sent = ch / 3 if k_ == "SPX" else -ch / 6 if k_ == "DXY" else 0
+                out.append(D.item(f"{josa(nm, '이', '가')} {ch:+.1f}% 움직였다.", f"{nm} {ch:+.1f}%", max(-1, min(1, sent)), owners))
+    return out
+
+
+# ---------- 일과 ----------
+def morning(D):
+    """출근 직후: 주말 회복, 전날 시장이 내 관점과 맞았는지에 따른 기분 변화."""
+    chg = D.mk.get("chg", {})
+    for i, A in D.A.items():
+        s = D.S[i]
+        A["mood"] += (.6 - A["mood"]) * (.4 if D.wd == 0 else .22) + D.r.uniform(-.05, .05)
+        A["stress"] += (.3 - A["stress"]) * (.4 if D.wd == 0 else .08)
+        mv = [chg[t] for t in s["cover"] if t in chg]
+        if mv:
+            m = sum(mv) / len(mv)
+            hit = (m > 0) == (A["view"] > 0)
+            A["mood"] += (.03 if hit else -.03) * min(2, abs(m) / 2)
+            A["view"] += max(-.08, min(.08, m / 40))  # 시장이 관점을 조금씩 끌고 간다
+        A["view"] = round(max(-1, min(1, A["view"] * .985)), 3)
+        A["mood"] = round(max(0, min(1, A["mood"])), 3)
+        A["stress"] = round(max(0, min(1, A["stress"])), 3)
+
+
+DESK_ROOM = {"bigtech": "f5_meeting", "growth": "f5_meeting", "consumer": "f4_meeting", "health": "f4_meeting", "semi": "semi_meeting"}
+
+
+def meetings(D):
+    """정기 회의(요일별)와 수시 소집. 회의는 참석자의 관점을 파워 가중 합의 쪽으로 당기고, 버티는 사람은 경쟁심이 오른다."""
+    wd, S, day = D.wd, D.S, D.day
+    if wd >= 5:
+        return
+    labs = [f"lab_{i}" for i in range(9)]
+    heads = [f"head_{d}" for d in DESK_ROOM] + ["head_macro"]
+    leads = ["reg_0", "ta_0", "oil_0", "sns_0", "client_head", "scout_0", "brief_0", "records_0"]
+    srs = [s["senior"] for s in D.soc.stocks]
+    first_mon = wd == 0 and day.day <= 7
+    plan = []
+    if wd == 0:
+        plan.append(("정기 간부회의", "정기", "chairman", "exec_meeting", 9 * 60, 30, ["vc", "cio", "ce", "qh", "hr_0", "audit_head", "lab_head"]))
+        plan.append(("연구소 정례 회의", "정기", "lab_head", "lab_meeting", 10 * 60 + 30, 30, ["lab_deputy"] + labs))
+    if first_mon or (wd == 3 and day.day > 21):
+        plan.append(("연구소 공동 간부회의", "정기", "vc", "board_room", 16 * 60, 40, ["cio", "ce", "qh", "lab_head", "lab_deputy", "lab_0", "lab_2"]))
+    if wd in (1, 3):
+        plan.append(("과장급 회의", "정기", "cio", "exec_meeting", 10 * 60 + 30, 30, heads + leads[:4]))
+    if wd == 2:
+        pick = D.r.sample(srs, 9) + D.r.sample([f"macro_{i}" for i in range(1, 13)], 3)
+        plan.append(("실무자 회의", "정기", "head_semi" if D.r.random() < .5 else "head_bigtech", "board_room", 13 * 60 + 30, 35, pick))
+        topic_labs = D.r.sample([f"lab_{i}_s" for i in range(9)], 4) + ["lab_intl_0"]
+        plan.append(("연구소 공동 실무자회의", "정기", "lab_deputy", "lab_meeting", 15 * 60 + 30, 35, topic_labs + D.r.sample(srs, 5)))
+    if wd == 1:
+        plan.append(("해외 지사 화상 회의", "정기", "lab_deputy", "a3_video", 17 * 60, 30, [f"lab_intl_{i}" for i in range(5)] + ["lab_0", "lab_5"]))
+    # 수시 소집: 담당 종목이 크게 움직인 데스크, 반려가 몰린 데스크, 연구소와 본부의 관점 차이
+    chg = D.mk.get("chg", {})
+    for did, room in DESK_ROOM.items():
+        big = [(t, c) for t, c in chg.items() if D.soc.desk_of.get(t) == did and abs(c) >= 4]
+        if big:
+            t, c = max(big, key=lambda x: abs(x[1]))
+            s = next(x for x in D.soc.stocks if x["ticker"] == t)
+            plan.append((f"{s['name']} 긴급 점검 회의 ({c:+.1f}%)", "수시", f"head_{did}", room, 6 * 60 + 5, 12, list(s["team"]) + [s["team"][1] + "_ra"]))
+    hq = sum(D.A[i]["view"] for i in ["cio", "ce", "qh"] + heads) / (3 + len(heads))
+    lb = sum(D.A[i]["view"] for i in ["lab_head", "lab_deputy"] + labs) / 11
+    if abs(hq - lb) > .3 and wd in (1, 2, 4):
+        plan.append(("연구소·본부 관점 조율 회의 (수시)", "수시", "lab_head", "board_room", 15 * 60, 30, ["cio", "ce", "lab_deputy", "lab_2", "lab_8", "head_macro"]))
+        D.mk["dissent"] = (hq, lb)
+
+    for title, kind, chair, room, m0, dur, att0 in plan:
+        for m in (m0, m0 + 30, m0 + 60, m0 + 90) + ((m0 - 30,) if m0 >= 540 else ()):  # 주재자가 바쁘면 시간을 옮겨 다시 잡는다
+            att = [a for a in dict.fromkeys(att0) if a in S and a != chair and D.free(a, m, m + dur)]
+            if D.free(chair, m, m + dur) and len(att) >= max(2, len(att0) // 2) and not room_busy(D, room, m, dur):
+                if m != m0:
+                    D.say(m, "일정", f"{title} 일정이 {m0 // 60:02d}:{m0 % 60:02d}에서 {m // 60:02d}:{m % 60:02d}로 조정됐다 (주재자·참석자 일정 충돌).", [chair])
+                run(D, title, kind, chair, room, m, dur, att)
+                break
+        else:
+            D.say(m0, "일정", f"{josa(title, '은', '는')} 참석자 일정이 맞지 않아 이번에는 열리지 않았다.", [chair])
+
+
+def room_busy(D, room, m, dur):
+    return any(e["target"] == room and e["type"] == "meeting" and evmod_min(e) < m + dur and evmod_min(e) + e.get("dur", 3) > m for e in D.E + D.work)
+
+
+def run(D, title, kind, chair, room, m, dur, att):
+    S, A, people = D.S, D.A, [chair] + att
+    # 발언 순서는 파워 순서(포상 가산 포함)
+    order = sorted(people, key=lambda i: -(S[i]["power"] + D.st["bonus"].get(i, 0)))
+    w = {i: (S[i]["power"] + D.st["bonus"].get(i, 0)) * (1.5 if i == chair else 1) for i in people}
+    cons = sum(A[i]["view"] * w[i] for i in people) / sum(w.values())
+    hold, moved = [], []
+    for i in att:
+        c = S[i]["tendency"]["conviction"]
+        gap = A[i]["view"] - cons
+        dec = D.ai.get(i, {}).get("meeting_stance")
+        if (dec == "hold") if dec else (abs(gap) > .25 and c > .6 and D.tr[i]["A"] < .6):  # 버틸지는 본인이 판단한다
+            hold.append(i)
+            D.soc.bump(D.st, i, chair, riv=2.5, why=f"{title}에서 맞섬", day=D.day)
+        else:
+            A[i]["view"] = round(A[i]["view"] - gap * (.25 + .2 * (1 - c)), 3)
+            moved.append(i)
+        for j in att:
+            if i < j:
+                D.soc.bump(D.st, i, j, aff=.4)
+    # 회의에서 아는 소식이 서로 퍼진다
+    shared = []
+    for i in people:
+        for iid in list(D.know.get(i, set()))[:2]:
+            it = D.items[iid]
+            n = sum(D.learn(j, it, i, count=False) for j in people if j != i)
+            if n:
+                A[i]["shared"] += 1
+                if it not in shared:
+                    shared.append(it)
+    tone = "낙관" if cons > .15 else "신중" if cons < -.15 else "중립"
+    lines = talk.meeting_lines(D.r, title, S, chair, att, order, hold, shared, tone)
+    own = [["A" if i == chair else str(att.index(i)), D.ai[i]["meeting_line"]] for i in order if D.ai.get(i, {}).get("meeting_line")][:5]
+    if own:  # 참석자가 직접 고른 발언
+        lines = [lines[0]] + own + [lines[-1]]
+    D.add(m, "meeting", chair, room, lines[0][1], dur=dur, with_=att, title=title, dlg=lines, kind=kind)
+    rec = {"t": at(D.day, m), "title": title, "kind": kind, "chair": chair, "room": room, "with": att, "dur": dur,
+           "order": order[:6], "consensus": round(cons, 2), "tone": tone, "held": hold, "shared": [it["short"] for it in shared[:4]],
+           "minutes": talk.minutes(title, S, chair, order, hold, shared, tone)}
+    D.meetings.append(rec)
+    D.say(m, "회의", f"{title}: {S[chair]['title']} 주재, {len(att)}명 참석. {talk.TONE[tone]}" +
+          (f" {josa(', '.join(S[h]['title'] for h in hold[:2]), '은', '는')} 끝까지 다른 의견을 지켰다." if hold else ""),
+          [chair] + att[:3], kind=kind)
+
+
+def socials(D):
+    """커피챗(오전·오후), 점심, 저녁. 누구와 갈지는 각자 친밀도, 외향성, 인맥을 넓히려는 욕구로 고른다."""
+    if D.wd == 6:
+        return
+    S, A, r = D.S, D.A, D.r
+    hq = [i for i, s in S.items() if not s.get("branch") and "seat" in s]
+    floor_of = {}
+    fl = read_json(COMPANY / "floors.json")
+    room_floor = {rm["id"]: f["id"] for f in fl["floors"] for rm in f["rooms"]}
+    pantry = {f["id"]: next((rm["id"] for rm in f["rooms"] if rm["type"] == "pantry"), None) for f in fl["floors"]}
+    for i in hq:
+        floor_of[i] = room_floor.get(S[i]["room"])
+
+    def want(i, j):
+        rl = D.soc.rel(D.st, i, j)
+        t = D.tr[i]
+        u = rl["aff"] / 18 + (1.2 if floor_of.get(i) == floor_of.get(j) else 0) + (.8 if S[i]["dept"] == S[j]["dept"] else 0)
+        u += t["K"] * (A[j]["rep"] - A[i]["rep"]) / 30  # 경쟁심이 크면 평판 높은 사람과 가까워지려 한다
+        u += .9 * len(set(S[i]["hobby"]) & set(S[j]["hobby"]))
+        u -= rl["riv"] / 30 * (1 - t["K"])
+        if S[i]["dept"] != S[j]["dept"]:  # 다른 팀 사정이 궁금하다: 그 부서와 오래 이야기 안 했을수록, 상대가 내가 모르는 소식을 알수록
+            last = A[i].get("seen_dept", {}).get(S[j]["dept"])
+            stale = min(1.5, (D.day - dt.date.fromisoformat(last)).days / 4) if last else 1.5
+            news = len(D.know.get(j, set()) - D.know.get(i, set()))
+            u += t["O"] * (0.8 + stale) + min(1.2, news * .4)
+        return u + r.gauss(0, .9)
+
+    def group(i, pool, n, s, e, kind="coffee"):
+        pref = [j for j in (D.ai.get(i, {}).get("lunch_with" if kind == "lunch" else "coffee_with", [])) if j != i and j in S and D.free(j, s, e) and not S[j].get("branch")]
+        if pref:  # 본인이 정한 상대가 있으면 그 사람부터 청한다. 상대도 받아들일지는 상대의 결정·친밀도로
+            out = [j for j in pref if i in D.ai.get(j, {}).get("coffee_with", []) + D.ai.get(j, {}).get("lunch_with", []) or r.random() < .45 + D.soc.rel(D.st, i, j)["aff"] / 200][:n]
+            if out:
+                D.ai_used += 1
+                return out
+        c = sorted((j for j in pool if j != i and D.free(j, s, e)), key=lambda j: -want(i, j))[: n * 3]
+        out = []
+        for j in c:
+            if len(out) >= n:
+                break
+            if r.random() < .55 + .3 * D.tr[j]["E"] + (A[i]["rep"] - A[j]["rep"]) / 200:
+                out.append(j)
+        return out
+
+    ntab = {rm["id"]: len(rm["spots"]["tables"]) for f in fl["floors"] for rm in f["rooms"] if rm.get("spots", {}).get("tables")}
+    used = {}
+
+    def table(place, m, dur):
+        """비어 있는 식탁 번호. 같은 시간에 두 무리가 한 식탁에 앉지 않게 한다."""
+        n = ntab.get(place)
+        if not n:
+            return None
+        busy = {k for k, (a, b) in used.get(place, {}).items() if a < m + dur and b > m}
+        free_ = [k for k in range(n) if k not in busy]
+        if not free_:
+            return -1
+        k = free_[0]
+        used.setdefault(place, {})[k] = (m, m + dur)
+        return k
+
+    def chat(g, m, dur, place, kind):
+        """대화 한 판: 소식 하나와 사적인 이야기. 친밀도가 오른다."""
+        a = g[0]
+        tb = table(place, m, dur)
+        if tb == -1:  # 자리가 없으면 이번에는 같이 가지 않는다
+            return None
+        ks = [it for it in (D.items[x] for x in D.know.get(a, set())) if any(it["id"] not in D.know.get(j, set()) for j in g[1:])]
+        it = max(ks, key=lambda x: abs(x["sent"]) + r.random() * .3) if ks else None
+        personal = talk.personal(r, S, A, g)
+        lines = [(w, talk.tone(A, D.tr, g[w], x)) for w, x in (talk.info_lines(r, it) if it else []) + personal["lines"]]
+        said = [(k, D.ai[x]["talk"]) for k, x in enumerate(g) if D.ai.get(x, {}).get("talk")]
+        if said:  # 에이전트가 스스로 고른 말로 대화한다
+            lines = [(k, t[0]) for k, t in said] + [(k, t[1]) for k, t in said if len(t) > 1]
+            personal = {**personal, "topic": D.ai[g[said[0][0]]].get("topic") or personal["topic"]}
+            D.ai_used += 1
+        for j in g[1:]:
+            if it:
+                D.learn(j, it, a)
+        for x in g:
+            for y in g:
+                if S[x]["dept"] != S[y]["dept"]:
+                    A[x].setdefault("seen_dept", {})[S[y]["dept"]] = D.day.isoformat()
+                if x < y:
+                    D.soc.bump(D.st, x, y, aff={"coffee": 1.6, "lunch": 2.6, "dinner": 4.2, "tea": 2.2}[kind] * (0.6 + D.tr[x]["A"] * .4 + D.tr[y]["A"] * .4)
+                               + (1.2 if set(S[x]["hobby"]) & set(S[y]["hobby"]) else 0),
+                               why={"coffee": "커피챗", "lunch": "점심", "dinner": "저녁 식사", "tea": "공동 티타임"}[kind], day=D.day)
+            if personal.get("vent") == x:
+                A[x]["stress"] = max(0, A[x]["stress"] - .06)
+            A[x]["mood"] = min(1, A[x]["mood"] + .01)
+        ev = D.add(m, kind if kind != "tea" else "coffee", a, place, lines[0][1] if lines else "", dur=dur, with_=g[1:],
+                   dlg=[[str(w), x] for w, x in lines], info=it["short"] if it else None, topic=personal["topic"], **({"table": tb} if tb is not None else {}))
+        what = {"coffee": "커피챗", "lunch": "점심", "dinner": "저녁", "tea": "티타임"}[kind]
+        cross = len({S[x]["dept"] for x in g}) > 1
+        D.say(m, what, f"{', '.join(S[x]['title'] for x in g)}의 {what}. " + ("서로 다른 팀의 사정을 묻고 들었다. " if cross else "") + (f"'{it['short']}' 소식이 오갔고, " if it else "") + f"{personal['topic']} 이야기로 가까워졌다.", g, info=bool(it), cross=cross)
+        return ev
+
+    # 커피챗: 층마다 오전·오후 두 번
+    by_floor = {}
+    for i in hq:
+        by_floor.setdefault(floor_of.get(i), []).append(i)
+    for f, ids in by_floor.items():
+        if not pantry.get(f) or len(ids) < 3:
+            continue
+        for base in (10 * 60 + 10, 13 * 60 + 35, 15 * 60 + 20):  # 탕비실은 눈치 볼 곳이 아니다. 하루 세 번, 자연스럽게 모인다
+            for _ in range(1 + len(ids) // 10):
+                ini = [i for i in ids if r.random() < .35 + .45 * D.tr[i]["E"] and D.free(i, base, base + 12)]
+                if not ini:
+                    continue
+                a = r.choice(ini)
+                m = base + r.randint(0, 25)
+                g = [a] + group(a, ids + ([x for x in hq if r.random() < .05 + .15 * D.tr[a]["O"]]), 1 if r.random() < .6 else 2, m, m + 9)  # 호기심 많은 사람은 다른 층 사람도 부른다
+                if len(g) > 1:
+                    away = len({floor_of.get(x) for x in g}) > 1 or r.random() < .2  # 층이 다르면 1F 카페에서 만난다
+                    if away and D.free("cafe_0", m - 3, m) and chat(g, m, 10, "lobby_cafe", "coffee"):
+                        D.add(m - 3, "work_start", "cafe_0", None, r.choice(["라떼 두 잔 나갑니다.", "아메리카노 준비됐어요.", "오늘 원두 괜찮아요."]), dur=3)
+                    else:
+                        chat(g, m, 8, pantry[f], "coffee")
+    # 점심: 12F 구내식당. 친한 사람끼리 식탁을 잡는다. 메신저로 먼저 약속한다
+    if D.wd < 5:
+        for base in (11 * 60 + 30, 12 * 60 + 10):
+            for _ in range(len(hq) // 14):
+                ini = [i for i in hq if D.free(i, base, base + 45)]
+                if not ini:
+                    break
+                a = max(r.sample(ini, min(8, len(ini))), key=lambda i: D.tr[i]["E"] + r.random())
+                m = base + r.randint(0, 6)
+                g = [a] + group(a, hq, r.choice([1, 2, 2, 3]), m, m + 42, "lunch")
+                if len(g) < 2:
+                    continue
+                if not chat(g, m, 40, "canteen", "lunch"):
+                    continue
+                D.dm(m - 40, a, g[1], talk.invite(r, "점심", S, a, g[1])) if len(g) == 2 else \
+                    D.dm(m - 40, a, None, talk.invite(r, "점심", S, a, g[1], group=g), ch=f"grp:점심-{a}")
+    # 저녁: 친밀도를 더 쌓고 싶거나 위로가 필요한 사람이 청한다 (주 3회 정도)
+    if D.wd in (1, 3, 4):
+        for _ in range(4):
+            ini = [i for i in hq if D.free(i, 18 * 60 + 40, 20 * 60 + 10) and (A[i]["stress"] > .45 or D.tr[i]["E"] > .6)]
+            if not ini:
+                break
+            a = r.choice(ini)
+            g = [a] + group(a, hq, r.choice([1, 2, 3]), 18 * 60 + 40, 20 * 60)
+            if len(g) < 2:
+                continue
+            m = 18 * 60 + 40 + r.randint(0, 15)
+            if chat(g, m, 70, "dining_room", "dinner"):
+                D.dm(m - 150, a, g[1], talk.invite(r, "저녁", S, a, g[1]))
+    # 연구소 공동 티타임 (금요일 15:00, 12F 스카이 라운지): 연구소와 본부가 섞이도록 짝을 맞춘다
+    if D.wd == 4:
+        lab = [i for i in hq if S[i]["dept"] == "연구소" and D.free(i, 900, 940)]
+        hqp = [i for i in hq if S[i]["dept"] != "연구소" and S[i]["rank"] not in ("리서치 어시스턴트",) and D.free(i, 900, 940)]
+        r.shuffle(lab)
+        for k, a in enumerate(lab[:6]):
+            b = max(r.sample(hqp, min(10, len(hqp))), key=lambda j: want(a, j)) if hqp else None
+            if b:
+                hqp.remove(b)
+                chat([a, b], 900 + k * 3, 30, "sky_lounge", "tea")
+        D.say(900, "티타임", "연구소·본부 공동 티타임이 12F 스카이 라운지에서 열렸다.", ["lab_head", "cio"])
+
+
+def rest(D):
+    """휴게실: 지친 사람이 쉬러 간다. 탕비실 커피타임과 달리 오래 자리를 비우는 일이라 근태를 의식한다.
+    성실한 사람일수록 덜 가고, 사수(상사)가 같은 층에서 한가하면 잠깐만 쉬고 돌아온다. 회사가 막지는 않는다."""
+    if D.wd >= 5:
+        return
+    S, A, r = D.S, D.A, D.r
+    fl = read_json(COMPANY / "floors.json")
+    room_floor = {rm["id"]: f["id"] for f in fl["floors"] for rm in f["rooms"]}
+    short = 0
+    for i, s in S.items():
+        if s.get("branch") or "seat" not in s:
+            continue
+        a, t = A[i], D.tr[i]
+        p = max(0, (a["stress"] - .22) * 1.4 + (.55 - a["mood"]) * .5) * (1 - t["C"] * .6)
+        if i in D.ai:
+            p = .85 if D.ai[i].get("rest") else .03  # 쉴지는 본인이 정한다 (눈치는 그대로 본다)
+        if r.random() > p:
+            continue
+        m = r.randint(14 * 60 + 20, 16 * 60 + 40)
+        boss = s["rel"]["mentor"]
+        watch = boss and boss in S and room_floor.get(S[boss]["room"]) == room_floor.get(s["room"]) and D.free(boss, m, m + 15)
+        if watch and r.random() < .5 + t["N"] * .3:  # 눈치가 보여 아예 안 간다
+            continue
+        dur = 6 if watch else r.randint(10, 15)
+        if not D.free(i, m, m + dur):
+            continue
+        place = "rest_b1" if room_floor.get(s["room"]) in ("B1", "1F") else "rest_12"
+        D.add(m, "rest", i, place, "잠깐 쉬었다 갈게요.", dur=dur, dlg=[["0", r.choice(["10분만 쉬자.", "눈 좀 붙이자.", "잠깐 숨 돌리고."])], ["0", "이제 들어가 봐야지."]])
+        a["stress"] = max(0, a["stress"] - (.03 if watch else .08))
+        a["mood"] = min(1, a["mood"] + .03)
+        if watch:
+            short += 1
+            D.say(m, "휴게", f"{josa(s['title'], '이', '가')} 휴게실에 갔다가 {S[boss]['title']} 눈치가 보여 {dur}분 만에 자리로 돌아갔다.", [i, boss])
+        else:
+            D.say(m, "휴게", f"{josa(s['title'], '이', '가')} 휴게실에서 {dur}분 쉬었다.", [i])
+    D.mk["nunchi"] = short
+
+
+def branches(D):
+    """해외 지사: 현지 시각 기준 일과. 아침 회의, 지사장 보고, 커피챗. KST로 옮겨 그날 안에 드는 것만 남긴다."""
+    S = D.S
+    for fid in sorted({s["branch"] for s in S.values() if s.get("branch")}):
+        ids = [i for i, s in S.items() if s.get("branch") == fid]
+        head = next(i for i in ids if S[i]["rank"] == "지사장")
+        staff_ = [i for i in ids if i != head]
+        k = fid.lower()
+        off = S[head]["tz_off"]
+        for back in (0, 1):
+            ld = D.day - dt.timedelta(days=back)
+            if ld.weekday() >= 5:
+                continue
+            r = rng("branch", fid, ld.isoformat())
+            for lm, fn in ((9 * 60 + 20, "meet"), (10 * 60 + 40, "report"), (15 * 60 + 30, "coffee")):
+                m = lm - off * 60 - back * 1440
+                if not 0 <= m < 1430:
+                    continue
+                if fn == "meet":
+                    lines = talk.branch_lines(r, S, head, S[head]["title"].split(" ")[0])
+                    D.add(m, "meeting", head, f"{k}_meeting", lines[0][1], dur=20, with_=staff_, title=f"{S[head]['title'].split(' ')[0]} 지사 아침 회의", dlg=lines, kind="정기")
+                elif fn == "report":
+                    a = r.choice(staff_)
+                    res = D.ok(a, head, "지사 보고")
+                    D.add(m, "report", a, head, "현지 동향 보고드립니다.", dur=5, dlg=talk.short_report(r, res))
+                    D.add(m + 5, "approve" if res else "reject", head, a, "통과" if res else "보완 지시", dur=1)
+                    if not res:
+                        D.note(a, head, True, "지사 보고 재보고")
+                        D.add(m + 25, "report", a, head, "보완해서 다시 올립니다.", dur=3)
+                        D.add(m + 28, "approve", head, a, "보완 확인. 통과.", dur=1)
+                else:
+                    a, b = r.sample(staff_, 2)
+                    pers = talk.personal(r, S, D.A, [a, b])
+                    D.add(m, "coffee", a, f"{k}_pantry", pers["lines"][0][1], dur=8, with_=[b], dlg=[[str(w), x] for w, x in pers["lines"]], topic=pers["topic"])
+                    D.soc.bump(D.st, a, b, aff=1.5, why="커피챗", day=D.day)
+        if D.wd < 5:
+            D.say(9 * 60 + 20 - off * 60 if 0 <= 9 * 60 + 20 - off * 60 < 1440 else 600, "지사",
+                  f"{josa(S[head]['title'], '이', '가')} 현지 아침 회의를 열고 본사 해외협력실에 동향을 올렸다.", [head])
+
+
+def chains(D):
+    """연구소 보고선: 연구원 → 선임연구원 → 연구실장 → 부소장 → 연구소장. 주 1회 순번 연구 노트."""
+    if D.wd >= 5:
+        return
+    i = (D.day.toordinal()) % 9
+    r_, s_, h = f"lab_{i}_r", f"lab_{i}_s", f"lab_{i}"
+    S = D.S
+    t = 9 * 60 + 30
+    for a, b in ((r_, s_), (s_, h), (h, "lab_deputy"), ("lab_deputy", "lab_head")):
+        if not (D.free(a, t, t + 8) and D.free(b, t, t + 8)):
+            t += 15
+            continue
+        res = D.ok(a, b, "연구 노트")
+        D.add(t, "report", a, b, f"{S[h]['title'].replace(' 연구실장', '')} 연구 노트 보고드립니다.", dur=5, dlg=talk.short_report(D.r, res))
+        D.add(t + 5, "approve" if res else "reject", b, a, "통과" if res else "보완 지시", dur=1)
+        t += 12 if res else 30
+        if not res:
+            D.add(t - 20, "work_start", a, None, "지적받은 곳부터 고칩니다.", dur=16, tag="수정 중")
+            D.note(a, b, True, "연구 노트 재보고")
+            D.add(t - 3, "report", a, b, "수정본 다시 올립니다.", dur=3)
+            D.add(t, "approve", b, a, "보완 확인. 통과.", dur=1)
+    D.say(9 * 60 + 30, "보고", f"{S[h]['title'].replace(' 연구실장', '')} 연구실 순번 연구 노트가 연구원 → 선임연구원 → 실장 → 부소장 → 연구소장 순서로 올라갔다.", [r_, s_, h])
+
+
+TRAININGS = [  # (주제, 대상, 강사 구분)
+    ("예측 구간 읽는 법과 채점 기준", "전 직원", "사내"), ("출처 표기와 근거 등급", "애널리스트·어시스턴트", "사내"),
+    ("결론부터 쓰는 보고서", "신규 입사자", "사내"), ("거시 지표 수정치 다루기", "거시·미시 애널리스트", "사내"),
+    ("반도체 공급망 기초", "분야 밖 직원", "사내"), ("임상시험 단계와 주가", "분야 밖 직원", "사내"),
+]
+EXTERNAL = ["전 중앙은행 통화정책 담당 이코노미스트", "글로벌 투자은행 출신 리스크 관리 전문가", "대학 행동재무학 교수",
+            "반도체 제조사 출신 공정 엔지니어", "의약품 규제 자문 변호사"]
+
+
+def training_and_notices(D):
+    S, r = D.S, D.r
+    if D.wd >= 5:
+        return
+    rej = sorted((i for i, o in D.outcome.items() if o[1] >= 2), key=lambda i: -D.outcome[i][1])
+    if D.wd == 2:  # 정기 교육 (수 16:30, 2F 교육실)
+        topic, who, _ = TRAININGS[(D.day.toordinal() // 7) % len(TRAININGS)]
+        ext = D.day.day > 7 and D.day.day <= 14  # 매달 둘째 주는 외부 강사
+        lect = f"외부 강사 ({r.choice(EXTERNAL)})" if ext else S["brief_2"]["title"]
+        att = [i for i in r.sample([x for x in S if not S[x].get("branch")], 40) if D.free(i, 990, 1035)][:16]
+        D.add(990, "meeting", "brief_2", "edu_room", f"오늘 주제는 '{topic}'입니다.", dur=45, with_=att, title=f"사내 교육: {topic}",
+              dlg=[["A", f"오늘 주제는 '{topic}'입니다."], ["A", "끝나고 퀴즈 세 문제 있습니다."], ["0", "자료는 인트라넷에 있나요?"], ["A", "네, 공지에 올렸습니다."]], kind="정기")
+        for i in att:
+            D.A[i]["stress"] = max(0, D.A[i]["stress"] - .01)
+            D.A[i]["rep"] = min(99, D.A[i]["rep"] + .2)
+        D.trainings.append({"t": at(D.day, 990), "title": topic, "kind": "정기", "target": who, "lecturer": lect, "n": len(att), "room": "2F 교육실"})
+        D.notices.append({"t": at(D.day, 480), "cat": "교육", "title": f"[정기 교육] {topic}", "body": f"오늘 16:30 2F 교육실. 대상 {who}. 강사 {lect}."})
+    if rej and D.r.random() < .7:  # 수시 보수교육: 같은 날 두 번 이상 반려된 사람
+        att = [i for i in rej[:6] if D.free(i, 1050, 1080)]
+        if att:
+            D.add(1050, "meeting", "brief_2", "edu_room", "반려 사유 공통점부터 보겠습니다.", dur=30, with_=att, title="수시 보수교육: 반려 줄이기", kind="수시",
+                  dlg=[["A", "반려 사유 공통점부터 보겠습니다."], ["0", "출처 날짜가 제일 많네요."], ["A", "체크리스트 하나로 막을 수 있어요."]])
+            D.trainings.append({"t": at(D.day, 1050), "title": "반려 줄이기 (출처·근거 체크리스트)", "kind": "수시", "target": f"오늘 2회 이상 반려 {len(att)}명", "lecturer": S["brief_2"]["title"], "n": len(att), "room": "2F 교육실"})
+            D.say(1050, "교육", f"오늘 반려가 몰린 {len(att)}명을 대상으로 수시 보수교육이 열렸다.", att[:3])
+    menu = r.choice(["한식 뷔페, 갈비찜", "파스타와 샐러드 바", "연어 덮밥", "쌀국수와 반미", "스테이크 정식", "비빔밥과 된장국"])
+    D.notices.append({"t": at(D.day, 420), "cat": "식당", "title": f"[구내식당] 오늘 점심: {menu}", "body": "12F 구내식당 11:30~13:30. 저녁은 18:30부터 프라이빗 다이닝룸 예약제."})
+
+
+BRIEF_CONCEPTS = [
+    ("변동성", "가격이 하루에 얼마나 흔들리는지를 연 단위로 환산한 값이다. 즉 숫자가 클수록 예측 구간이 넓어진다는 뜻이다."),
+    ("50% 구간", "실제 가격이 이 안에 들어올 확률이 절반이 되도록 잡은 범위다. 벗어나는 날도 절반이므로 틀렸다는 신호로 바로 읽지 않는다."),
+    ("베타", "시장이 1% 움직일 때 그 종목이 평균적으로 몇 % 움직였는지를 나타낸다. 같이 움직였다는 뜻일 뿐 원인을 말해 주지는 않는다."),
+    ("기준선 대비 스킬", "'가격이 그대로일 것'이라는 가장 단순한 예측보다 얼마나 나았는지를 잰 값이다. 0보다 크면 산식이 밥값을 했다는 뜻이다."),
+    ("금리와 성장주", "먼 미래의 이익을 오늘 가치로 바꿀 때 금리로 할인하므로, 금리가 오르면 이익이 먼 성장주의 값이 더 크게 깎이는 경향이 있다."),
+    ("달러 지수", "주요 통화 대비 달러의 힘이다. 달러가 강해지면 해외 매출 비중이 큰 미국 기업의 실적이 원화나 유로로 환산될 때 줄어든다."),
+]
+
+
+def briefing(D):
+    """정보공유팀 시사 브리핑: 실제 수집 자료로 쓰고, 분야 밖 직원을 위한 개념 설명을 하나 붙인다."""
+    if D.mk.get("briefing_frozen"):
+        D.mk["briefing"] = D.mk["briefing_frozen"]
+        if D.wd < 5 and D.free("brief_1", 8 * 60, 8 * 60 + 10):
+            D.add(8 * 60, "report_publish", "brief_1", "brief_desk", "오늘 시사 브리핑 올렸습니다.", dur=4)
+            D.notices.append({"t": at(D.day, 480), "cat": "브리핑", "title": D.mk["briefing"]["title"], "body": (D.mk["briefing"]["lines"] or ["브리핑 자료 없음"])[0], "ref": "#/company?tab=brief"})
+        return
+    chg, mac = D.mk.get("chg", {}), D.mk.get("macro", {})
+    nm = {s["ticker"]: s["name"] for s in D.soc.stocks}
+    up = sorted(chg.items(), key=lambda x: -x[1])[:3]
+    dn = sorted(chg.items(), key=lambda x: x[1])[:3]
+    vo, _ = feeds.voices()
+    topics = []
+    for p in (vo or {}).get("people", [])[:4]:
+        if p.get("topics"):
+            topics.append(f"{p['name']} 관련 보도는 {p['n']}건이었고, 가장 많이 다뤄진 주제는 {josa(p['topics'][0]['topic'], '이었다', '였다')}.")
+    c, d = BRIEF_CONCEPTS[D.day.toordinal() % len(BRIEF_CONCEPTS)]
+    lines = []
+    if chg:
+        lines.append(f"커버리지 {len(chg)}종목 가운데 직전 거래일에 가장 많이 오른 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in up) +
+                     "이고, 가장 많이 내린 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in dn) + "이다.")
+    if mac:
+        lines.append("거시 쪽에서는 " + ", ".join(f"{ {'WTI': 'WTI 유가', 'SPX': 'S&P 500', 'DXY': '달러 지수'}.get(k, k)} {v:+.1f}%" for k, v in mac.items()) + " 움직임이 있었다.")
+    lines += topics[:3]
+    D.mk["briefing"] = {"date": D.day.isoformat(), "by": "brief_1", "title": f"{D.day.month}월 {D.day.day}일 사내 시사 브리핑", "lines": lines,
+                        "concept": {"name": c, "text": d}, "real": True,
+                        "note": "등락률과 보도 건수는 수집 자료(Yahoo Finance, Google 뉴스 검색)에서 그대로 옮겼다. 원인 해석은 담지 않았다."}
+    if D.wd < 5 and D.free("brief_1", 8 * 60, 8 * 60 + 10):
+        D.add(8 * 60, "report_publish", "brief_1", "brief_desk", "오늘 시사 브리핑 올렸습니다.", dur=4)
+        D.notices.append({"t": at(D.day, 480), "cat": "브리핑", "title": D.mk["briefing"]["title"], "body": lines[0] if lines else "브리핑 자료 없음", "ref": "#/company?tab=brief"})
+
+
+def board(D):
+    """익명 게시판: 기분이 크게 오르내린 사람이 쓴다. 글쓴이는 저장하지 않는다. 공감이 많은 불만은 다음 날 HR이 답한다."""
+    S, A, r = D.S, D.A, D.r
+    cand = sorted(A, key=lambda i: -abs(A[i]["mood"] - .6) - A[i]["stress"] * .5 - r.random() * .3)[:40]
+    n = 0
+    mine = [(i, D.ai[i]["board"]) for i in sorted(D.ai) if D.ai[i].get("board")]
+    for i, b in mine[:8]:  # 에이전트가 쓰기로 한 글. 글쓴이는 남기지 않는다
+        m = r.randint(9 * 60, 22 * 60)
+        likes = sum(1 for j in r.sample(list(S), 80) if r.random() < ({"불만": A[j]["stress"] * .7, "칭찬": .25 + A[j]["mood"] * .2}.get(b["cat"], .12)))
+        D.board.append({"t": at(D.day, m), "cat": b["cat"], "title": b["title"], "body": b["body"], "likes": likes, "comments": [talk.board_comment(r, b["cat"]) for _ in range(r.randint(0, 3))]})
+        A[i]["stress"] = max(0, A[i]["stress"] - .05)
+        n += 1
+    if mine:
+        cand = []
+    for i in cand:
+        if n >= 6 or r.random() > .35:
+            continue
+        o = D.outcome.get(i, [0, 0])
+        wts = {"불만": A[i]["stress"] * 1.4 + (1 - A[i]["mood"]) * .6 + o[1] * .3, "칭찬": A[i]["mood"] * .7 + o[0] * .05,
+               "제안": .3 + D.tr[i]["O"] * .3, "잡담": .25 + D.tr[i]["E"] * .3, "질문": .2}
+        cat = r.choices(list(wts), weights=list(wts.values()))[0]
+        mates = sorted((j for j in S if j != i and key(i, j) in D.st["rel"]), key=lambda j: -D.st["rel"][key(i, j)]["aff"])
+        post = talk.board_post(r, cat, S, i, mates[:3], D.meetings, D.outcome)
+        if not post:
+            continue
+        m = r.randint(9 * 60, 22 * 60)
+        likes = sum(1 for j in r.sample(list(S), 80) if r.random() < ({"불만": A[j]["stress"] * .7, "칭찬": .25 + A[j]["mood"] * .2}.get(cat, .12)))
+        cm = [talk.board_comment(r, cat) for _ in range(r.randint(0, 3))]
+        D.board.append({"t": at(D.day, m), "cat": cat, "title": post["title"], "body": post["body"], "likes": likes, "comments": cm})
+        if cat == "칭찬" and post.get("target"):
+            A[post["target"]]["rep"] = min(99, A[post["target"]]["rep"] + .8)
+            A[post["target"]]["mood"] = min(1, A[post["target"]]["mood"] + .05)
+        A[i]["stress"] = max(0, A[i]["stress"] - .05)  # 털어놓으면 조금 가벼워진다
+        n += 1
+    # 어제 공감이 많았던 불만에 HR이 답한다
+    for p in D.st.get("board_tail", [])[-6:]:
+        if p["cat"] == "불만" and p["likes"] >= 25 and not p.get("answered"):
+            p["answered"] = D.day.isoformat()
+            D.notices.append({"t": at(D.day, 540), "cat": "HR", "title": f"[HR 답변] 익명 게시판 '{p['title']}' 관련", "body": "의견 감사합니다. 이번 주 조직문화 간담회 안건으로 올리고 결과를 공지하겠습니다."})
+            for j in A:
+                A[j]["mood"] = min(1, A[j]["mood"] + .01)
+            D.say(540, "게시판", f"익명 게시판의 '{p['title']}' 글에 공감 {p['likes']}개가 모여 HR이 공식 답변을 올렸다.", ["hr_0"])
+            break
+
+
+def gossip(D):
+    """사내 메신저: 회의 결과, 반려, 칭찬 뒤에 친한 동료끼리 주고받는 말."""
+    S, A, r = D.S, D.A, D.r
+    for rec in D.meetings[:6]:
+        m = int(rec["t"][11:13]) * 60 + int(rec["t"][14:16]) + rec["dur"] + 3
+        a = r.choice(rec["with"])
+        mates = sorted((j for j in S if j not in rec["with"] and j != rec["chair"] and key(a, j) in D.st["rel"]), key=lambda j: -D.st["rel"][key(a, j)]["aff"])
+        if mates and D.st["rel"][key(a, mates[0])]["aff"] > 45:
+            D.dm(m, a, mates[0], talk.after_meeting(r, rec, S, a, mates[0]))
+            for it in D.items:
+                if it["short"] in rec["shared"]:
+                    D.learn(mates[0], it, a)
+                    break
+    for i, (ok_, no) in sorted(D.outcome.items(), key=lambda x: -x[1][1])[:5]:
+        if no:
+            mates = sorted((j for j in S if j != i and key(i, j) in D.st["rel"]), key=lambda j: -D.st["rel"][key(i, j)]["aff"])
+            if mates:
+                D.dm(r.randint(15 * 60, 18 * 60), mates[0], i, talk.console(r, S, mates[0], i))
+                A[i]["stress"] = max(0, A[i]["stress"] - .03)
+                D.soc.bump(D.st, i, mates[0], aff=1.5, why="메신저로 위로", day=D.day)
+    for i in sorted(D.ai):  # 에이전트가 보내기로 한 메신저
+        dm = D.ai[i].get("dm")
+        if dm:
+            D.dm(r.randint(9 * 60, 18 * 60), i, dm["to"], [(i, dm["text"])])
+    # 부서 단체방 공지
+    for ch, who, txt in (("grp:연구소 전체", "lab_sec1", "내일 세미나실 예약 현황 공유드립니다."), ("grp:반도체 데스크", "head_semi", "내일 아침 보고 순서는 어제와 같습니다."),
+                         ("grp:신규 입사자 동기방", "brief_3", "인트라넷 교육 일정 올라왔어요. 확인해 주세요!")):
+        if D.wd < 5:
+            D.msgs.append({"t": at(D.day, r.randint(17 * 60, 18 * 60)), "ch": ch, "from": who, "text": txt})
+
+
+def rivalry(D):
+    """같은 자리를 두고 경쟁하는 사람끼리: 그날 성과 차이가 클수록 경쟁심이 오른다."""
+    for s in D.soc.stocks:
+        a = s["senior"]
+        b = D.S[a]["rel"]["rival"]
+        if not b:
+            continue
+        da = D.outcome.get(a, [0, 0])
+        db = D.outcome.get(b, [0, 0])
+        diff = (da[0] - da[1]) - (db[0] - db[1])
+        if diff:
+            D.soc.bump(D.st, a, b, riv=1 + abs(diff), aff=-.3, why="결재 성과 비교", day=D.day)
+
+
+def awards(D):
+    """월말 마지막 영업일: 금·은·동상. 파워 가산으로 회의 발언 순서와 리포트 게재 순서가 바뀐다."""
+    nxt = D.day + dt.timedelta(days=1)
+    while nxt.weekday() >= 5:
+        nxt += dt.timedelta(days=1)
+    if nxt.month == D.day.month or D.wd >= 5:
+        return None
+    A, S = D.A, D.S
+    score = {i: A[i]["month"] + A[i]["rep"] * .05 for i in A if S[i]["rank"] not in ("회장", "부회장")}
+    top, depts = [], set()
+    for i in sorted(score, key=lambda i: -score[i]):  # 메달은 서로 다른 부서에 하나씩
+        if S[i]["dept"] not in depts:
+            top.append(i), depts.add(S[i]["dept"])
+        if len(top) == 3:
+            break
+    medals = list(zip(["금상", "은상", "동상"], top, [6, 4, 2]))
+    for m, i, b in medals:
+        D.st["bonus"][i] = D.st["bonus"].get(i, 0) + b
+        A[i]["rep"] = min(99, A[i]["rep"] + b)
+        A[i]["mood"] = min(1, A[i]["mood"] + .2)
+        rv = S[i]["rel"]["rival"]
+        if rv:
+            D.soc.bump(D.st, i, rv, riv=4, why=f"{m} 수상", day=D.day)
+            A[rv]["mood"] = max(0, A[rv]["mood"] - .05)
+    reason = lambda i: ", ".join(f"{k} {v}회" for k, v in (("결재 통과", A[i]["ok"]), ("칭찬", A[i]["praise"]), ("사내 정보 공유", A[i]["shared"])) if v) or "꾸준한 성과"
+    rec = {"month": D.day.strftime("%Y-%m"), "date": D.day.isoformat(), "winners": [{"medal": m, "id": i, "bonus": b, "reason": reason(i)} for m, i, b in medals]}
+    D.st["awards"].append(rec)
+    att = [i for i in ["vc", "cio", "ce", "qh", "lab_head", "audit_head"] + top if D.free(i, 960, 990)]
+    D.add(960, "meeting", "chairman", "board_room", f"{D.day.month}월 우수 직원 시상을 시작하겠습니다.", dur=25, with_=att, title=f"{D.day.month}월 우수 직원 시상식", kind="정기",
+          dlg=[["A", f"{D.day.month}월 우수 직원 시상을 시작하겠습니다."]] + [["A", f"{m}, {S[i]['title']}. 축하합니다."] for m, i, _ in medals] + [["*", "축하합니다!"]])
+    for m, i, _ in medals:
+        D.add(985, "praise", "chairman", i, f"{m} 수상을 축하합니다.", dur=2)
+    for i in A:
+        A[i]["month"] = 0
+    D.notices.append({"t": at(D.day, 1000), "cat": "포상", "title": f"[포상] {D.day.month}월 우수 직원 금·은·동상", "body": " / ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ". 수상자에게 파워 가산점이 붙어 다음 달 회의 발언 순서와 리포트 게재 순서에 반영된다."})
+    D.say(960, "포상", f"{D.day.month}월 시상식: " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ".", top)
+    return rec
+
+
+def reputation(soc, st, i):
+    """평판 한두 문장. 상태에서 바로 만든다."""
+    s, A, t = soc.S[i], st["agents"][i], soc.tr[i]
+    mine = [(k, v) for k, v in st["rel"].items() if i in k.split("|")]
+    close = sorted((v["aff"], k) for k, v in mine if v["aff"] >= 60)
+    rivals = sorted(((v["riv"], k) for k, v in mine if v["riv"] >= 50), reverse=True)
+    other = lambda k: next(x for x in k.split("|") if x != i)
+    lvl = "사내 평판이 매우 높다" if A["rep"] >= 75 else "신뢰가 두텁다" if A["rep"] >= 60 else "평판이 보통이다" if A["rep"] >= 40 else "최근 평판이 흔들리고 있다"
+    tot = A["ok"] + A["no"]
+    bits = [f"{lvl}(평판 {A['rep']:.0f}점)."]
+    if tot >= 3:
+        bits.append(f"누적 결재 통과율 {A['ok'] / tot * 100:.0f}%({tot}건).")
+    if t["E"] > .6 and len(close) >= 3:
+        bits.append(f"발이 넓어 가까운 동료가 {len(close)}명이다.")
+    elif len(close) >= 1:
+        bits.append(f"{josa(soc.S[other(close[-1][1])]['title'], '과', '와')} 특히 가깝다.")
+    if rivals:
+        bits.append(f"{josa(soc.S[other(rivals[0][1])]['title'], '과', '와')} 경쟁 관계다.")
+    if A["shared"] >= 5:
+        bits.append("커피챗에서 소식을 자주 전하는 정보통으로 통한다.")
+    if A["stress"] > .55:
+        bits.append("요즘 업무 부담이 커 보인다.")
+    bonus = st["bonus"].get(i)
+    if bonus:
+        bits.append(f"포상 가산점 +{bonus}.")
+    return " ".join(bits)
+
+
+# ---------- 실행 ----------
+SECRETARY = {"chairman": "chair_sec1", "vc": "vc_sec1", "lab_head": "lab_sec1", "audit_head": "audit_sec1",
+             "cio": "vc_sec2", "ce": "vc_sec2", "qh": "vc_sec2", "hr_0": "vc_sec2"}
+
+
+def secretaries(D):
+    """임원 보고는 비서를 통해 일정을 잡고 들어간다. 문의 방법은 사람마다 다르다:
+    외향적인 사람은 직접 찾아가고, 꼼꼼한 사람은 메신저로 남기고, 나머지는 전화한다."""
+    S, r = D.S, D.r
+    done = set()
+    for e in sorted(D.work, key=lambda x: x["t"]):
+        boss, a = e.get("target"), e["actor"]
+        if e["type"] != "report" or boss not in SECRETARY or (a, boss) in done or a not in S or S[a]["rank"] == "비서":
+            continue
+        done.add((a, boss))
+        sec, m = SECRETARY[boss], evmod_min(e)
+        ask = m - r.randint(18, 30)
+        if ask < 6 * 60 + 40 or sec not in S:
+            continue
+        t = D.tr[a]
+        how = "visit" if t["E"] > .62 else "messenger" if t["C"] > .55 else "phone"
+        slot = f"{m // 60:02d}:{m % 60:02d}"
+        if how == "visit" and D.free(a, ask, ask + 3) and D.free(sec, ask, ask + 3):
+            D.add(ask, "consult", a, sec, f"{S[boss]['title']}님 보고 일정 여쭤보러 왔습니다.", dur=3,
+                  dlg=[["A", f"{S[boss]['title']}님께 보고드릴 게 있는데요."], ["B", f"{slot}에 비어 있습니다. 그때 오세요."], ["A", "감사합니다."]])
+        elif how == "messenger":
+            D.dm(ask, a, sec, [(a, f"{S[boss]['title']}님 보고 일정 가능할까요?"), (sec, f"{slot}에 잡아 두었습니다. 5분 전에 와 주세요.")])
+        elif D.free(a, ask, ask + 2):
+            D.add(ask, "work_start", a, None, f"(전화) 비서실에 {S[boss]['title']}님 보고 일정 문의", dur=2, tag="통화 중")
+            D.add(ask, "work_start", sec, None, f"(전화) {S[a]['title']} 보고 {slot}로 잡았습니다.", dur=2, tag="통화 중")
+        else:
+            continue
+        wait = r.randint(3, 6)  # 정해진 시각보다 조금 일찍 와서 대기한다
+        if D.free(a, m - wait, m):
+            D.add(m - wait, "report_queue", a, boss, f"{S[boss]['title']}님 보고 대기 중입니다.", dur=wait)
+        D.say(ask, "보고", f"{josa(S[a]['title'], '이', '가')} {S[boss]['title']} 보고를 앞두고 비서실에 {({'visit': '직접 찾아가', 'messenger': '메신저로', 'phone': '전화로'})[how]} 일정을 잡고 대기 후 들어갔다.", [a, sec, boss])
+
+
+PROPOSALS = [  # 신종목발굴팀 후보군: 지금 커버리지에 없는 업종 (티커는 상장 거래소 기준)
+    ("ASML", "ASML", "반도체 장비", "semi"), ("AVGO", "브로드컴", "통신 반도체·소프트웨어", "semi"), ("NFLX", "넷플릭스", "미디어 플랫폼", "bigtech"),
+    ("JPM", "JP모건", "금융", None), ("UNH", "유나이티드헬스", "헬스케어 서비스", "health"), ("V", "비자", "결제 네트워크", None),
+    ("ORCL", "오라클", "클라우드 데이터베이스", "bigtech"), ("NVO", "노보 노디스크", "비만·당뇨 치료제", "health")]
+
+
+def hr_review(D):
+    """HR(CPO)의 자율 인사: 매주 금요일 상태를 보고 자리 재배치, 업무 조정, 사수 배정을 정한다.
+    조직 문화와 관련된 큰 결정은 연구소(심리·정치·지리학, 경영학 연구실)와 먼저 협의한다."""
+    if D.wd != 4:
+        return
+    S, A, st = D.S, D.A, D.st
+    acts = []
+    for k, v in st["rel"].items():
+        a, b = k.split("|")
+        if v["riv"] >= 80 and v["aff"] <= 32 and S[a]["dept"] == S[b]["dept"]:
+            v["riv"] = round(v["riv"] - 15, 1)
+            acts.append(("자리 재배치", f"{S[a]['title']}와 {S[b]['title']}의 갈등이 깊어 두 사람의 협업 배치를 분리했다.", [a, b]))
+        if len(acts) >= 2:
+            break
+    tired = sorted((i for i in A if A[i]["stress"] > .62 and not S[i].get("branch")), key=lambda i: -A[i]["stress"])[:3]
+    for i in tired:
+        A[i]["stress"] = round(A[i]["stress"] - .18, 3)
+        A[i]["mood"] = min(1, A[i]["mood"] + .05)
+        acts.append(("업무 조정", f"{S[i]['title']}의 업무 부담이 커 이번 주 낮 심층 분석 배정을 줄였다.", [i]))
+    weak = sorted((i for i in A if A[i]["no"] >= 6 and A[i]["no"] > A[i]["ok"] * 0.6 and S[i]["rel"]["mentor"]), key=lambda i: -A[i]["no"])[:2]
+    for i in weak:
+        m = S[i]["rel"]["mentor"]
+        D.soc.bump(st, i, m, aff=3, why="HR 사수 면담 배정", day=D.day)
+        acts.append(("사수 면담", f"{josa(S[i]['title'], '은', '는')} 반려가 잦아 {S[m]['title']}와 주 1회 면담을 잡았다.", [i, m]))
+    if not acts:
+        return
+    big = any(k == "자리 재배치" for k, *_ in acts)
+    if big and D.free("hr_0", 14 * 60, 14 * 60 + 25):
+        att = [x for x in ("hr_3", "hr_4", "lab_7", "lab_3") if D.free(x, 14 * 60, 14 * 60 + 25)]
+        if att:
+            D.add(14 * 60, "meeting", "hr_0", "edu_room", "갈등 배치 문제, 연구소 의견부터 듣겠습니다.", dur=25, with_=att, title="HR·연구소 조직 협의", kind="수시",
+                  dlg=[["A", "갈등 배치 문제, 연구소 의견부터 듣겠습니다."], [str(min(2, len(att) - 1)), "협업 빈도를 줄이면 경쟁이 성과로 갑니다."], ["A", "그 방향으로 정리하겠습니다."]])
+    for kind, text, who in acts:
+        D.say(14 * 60 + 30, "인사", f"[CPO 결정] {kind}: {text}", ["hr_0"] + who)
+    D.notices.append({"t": at(D.day, 14 * 60 + 40), "cat": "인사", "title": f"[인사] 이번 주 CPO 인사 조정 {len(acts)}건", "body": " / ".join(f"{k}: {t}" for k, t, _ in acts)})
+    st.setdefault("hr_actions", []).extend({"date": D.day.isoformat(), "kind": k, "text": t} for k, t, _ in acts)
+
+
+def scout_review(D):
+    """신종목발굴팀: 매달 첫 수요일 후보를 올리고, 실무자 회의 → 간부회의 → HR 인력 검토를 거쳐 편입 의견을 정한다.
+    실제 편입(원장·종목팀 신설)은 오너 승인 뒤 클라이언트팀 절차로 한다(my-company.md §3-1)."""
+    if not (D.wd == 2 and D.day.day <= 7):
+        return
+    S, r = D.S, D.r
+    covered = {s["ticker"] for s in D.soc.stocks}
+    pool = [p for p in PROPOSALS if p[0] not in covered]
+    if not pool:
+        return
+    picks = r.sample(pool, min(2, len(pool)))
+    names = ", ".join(f"{n}({t})" for t, n, *_ in picks)
+    m = 11 * 60 + 20
+    if D.free("scout_0", m, m + 30):
+        att = [x for x in ("scout_1", "head_semi", "head_bigtech", "head_health", "reg_0") if D.free(x, m, m + 30)]
+        D.add(m, "meeting", "scout_0", "f3_meeting", f"이번 달 편입 후보는 {names}입니다.", dur=30, with_=att, title="신종목 후보 실무자 검토", kind="정기",
+              dlg=[["A", "이번 달 편입 후보 두 곳입니다."], ["0", "기존 종목과 논지가 겹치는지 봤어요."], ["1", "데이터는 무료로 받을 수 있나요?"], ["A", "시세는 받을 수 있습니다."]])
+    votes = {t: (D.A["cio"]["view"] + D.A["vc"]["view"]) / 2 + r.uniform(-.3, .3) for t, *_ in picks}
+    hr_ok = sum(1 for s in S.values() if s["rank"] == "리서치 어시스턴트") > 40
+    decided = [(t, n, sec, v) for (t, n, sec, _), v in ((p, votes[p[0]]) for p in picks)]
+    for t, n, sec, v in decided:
+        verdict = "편입 추천" if v > -0.05 and hr_ok else "보류"
+        D.say(m + 40, "신종목", f"{n}({t}, {sec}) 후보: 실무자 회의와 간부회의, HR 인력 검토를 거쳐 '{verdict}' 의견. 실제 편입은 오너 승인 뒤 진행한다.", ["scout_0", "cio", "hr_0"])
+        D.st.setdefault("scout", []).append({"date": D.day.isoformat(), "ticker": t, "name": n, "sector": sec, "verdict": verdict, "status": "오너 승인 대기" if verdict == "편입 추천" else "보류"})
+    D.notices.append({"t": at(D.day, m + 45), "cat": "신종목", "title": "[신종목] 이번 달 편입 후보 검토 결과", "body": " / ".join(f"{n}({t}): {'편입 추천 (오너 승인 대기)' if v > -0.05 and hr_ok else '보류'}" for t, n, sec, v in decided)})
+
+
+def frozen_inputs(D):
+    """그날의 바깥 소식(실제 수집 자료)은 그날 첫 실행 때 고정한다. 같은 날 다시 돌려도 이미 공개한 과거가 바뀌지 않게 하기 위해서다.
+    shortcut: 낮에 새로 들어온 종가·보도는 다음 날 아침 소식으로 반영된다. 장중 수시 반영은 아직 없다."""
+    p = ROOT / "inputs" / f"{D.day.isoformat()}.json"
+    f = read_json(p)
+    if f:
+        D.items = f["items"]
+        for it, owners in zip(D.items, f["owners"]):
+            for o in owners:
+                D.know.setdefault(o, set()).add(it["id"])
+        D.mk.update({k: f[k] for k in ("chg", "macro") if k in f})
+        D.st["seen"] = {**D.st.get("seen", {}), **f.get("seen", {})}
+        D.mk["briefing_frozen"] = f.get("briefing")
+        return
+    news_items(D)
+    owners = [[o for o, ks in D.know.items() if it["id"] in ks] for it in D.items]
+    briefing(D)
+    write_json(p, {"items": D.items, "owners": owners, "chg": D.mk.get("chg", {}), "macro": D.mk.get("macro", {}),
+                   "seen": D.st.get("seen", {}), "briefing": D.mk.get("briefing")})
+    D.mk["briefing_frozen"] = D.mk.get("briefing")
+    D.E, D.notices, D.busy = [], [], {}  # 브리핑 내용만 고정하고, 게시 장면은 아래 일과에서 한 번만 만든다
+    for it in D.items:
+        it["reach"] = 0
+
+
+def simulate(day, roster, stocks, cut=None):
+    """day 하루를 시뮬레이션한다. (이벤트 목록, 하루 기록)을 돌려준다.
+
+    - 끝난 날(cut=None): 하루 전체를 기록하고, 그날 저녁의 상태(관계·평판·기분)를 확정한다.
+    - 진행 중인 날(cut=지금 분): 지금까지 일어난 일만 기록·공개한다. 상태는 하루가 끝난 뒤에만 확정한다.
+      직원의 결정은 전날 상태와 그날 아침 고정한 소식에서 나오므로, 나중에 다시 돌려도 이미 공개한 과거는 그대로다.
+    """
+    soc = Society(roster, stocks)
+    p_state = ROOT / "state.json"
+    st0 = read_json(p_state)
+    iso = day.isoformat()
+    if st0 and st0["through"] and st0["through"] >= iso:  # 이미 끝난 날
+        rec = read_json(ROOT / "days" / f"{iso}.json")
+        if rec and "events" not in rec:  # 기록연구팀이 겹친 이벤트를 data/events 로 정리했다
+            rec["events"] = (read_json(DATA / "events" / f"{iso}.json") or {}).get("demo", [])
+        return (rec or {}).get("events", []), rec
+    base = soc.ensure(st0) if st0 else soc.fresh()
+    import copy
+    st = copy.deepcopy(base)
+    D = Day(soc, st, day, {})
+    frozen_inputs(D)
+    morning(D)
+    work = evmod.demo_day(day, D)
+    D.work = work
+    for e in work:  # 업무 일정이 잡힌 시간에는 다른 약속을 잡지 않는다
+        D.mark([e["actor"]] + e.get("with_", []) + ([e["target"]] if e.get("target") in soc.S else []), evmod_min(e), evmod_min(e) + e.get("dur", 3))
+    if D.wd < 6:
+        meetings(D)
+        chains(D)
+        branches(D)
+        socials(D)
+        rest(D)
+        secretaries(D)
+        hr_review(D)
+        scout_review(D)
+        briefing(D)
+        training_and_notices(D)
+        gossip(D)
+        board(D)
+        rivalry(D)
+    aw = awards(D)
+    moved = []
+    for k, v in st["rel"].items():
+        b = base["rel"].get(k, {"aff": v["aff"], "riv": v["riv"]})
+        if abs(v["aff"] - b["aff"]) >= 5 or abs(v["riv"] - b["riv"]) >= 4:
+            moved.append({"pair": k.split("|"), "aff": v["aff"], "riv": v["riv"], "d_aff": round(v["aff"] - b["aff"], 1), "d_riv": round(v["riv"] - b["riv"], 1), "why": (v.get("last") or [None, ""])[1]})
+    moved.sort(key=lambda x: -(abs(x["d_aff"]) + abs(x["d_riv"])))
+    for e in D.E:
+        if "with_" in e:
+            e["with_"] = [x for x in e["with_"] if x in soc.S]
+    past = (lambda x: x["t"][11:16] <= f"{cut // 60:02d}:{cut % 60:02d}") if cut is not None else (lambda x: True)
+    events = sorted((e for e in work + D.E if past(e)), key=lambda e: e["t"])
+    pick = lambda xs: sorted((x for x in xs if past(x)), key=lambda x: x["t"])
+    rec = {"date": iso, "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료", "live": cut is not None,
+           "as_of": f"{cut // 60:02d}:{cut % 60:02d}" if cut is not None else "24:00",
+           "log": pick(D.log), "messenger": pick(D.msgs), "board": pick(D.board), "meetings": pick(D.meetings),
+           "notices": pick(D.notices), "trainings": pick(D.trainings), "briefing": D.mk.get("briefing"),
+           "items": D.items, "relations": moved[:24] if cut is None else [], "awards": aw if aw and past({"t": iso + "T16:00"}) else None,
+           "dissent": D.mk.get("dissent"), "events": events,
+           "ai": {"decided": len(D.ai), "used": D.ai_used, "by": "Claude Code agents" if D.ai else None},
+           "intents": {i: d["intent"] for i, d in D.ai.items() if d.get("intent")}}
+    # 오늘 중간에 에이전트 결정이 들어오면, 이미 공개한 과거는 그대로 두고 결정 시각 뒤부터 새 결정을 따른다
+    old = read_json(ROOT / "days" / f"{iso}.json")
+    import agents
+    dec = agents.load(day)
+    if cut is not None and old and dec and not (old.get("ai") or {}).get("decided"):
+        t0 = f"{iso}T{dec['decided_at']}"
+        for k in ("log", "messenger", "board", "meetings", "notices", "trainings", "events"):
+            rec[k] = sorted([x for x in old.get(k, []) if x["t"] <= t0] + [x for x in rec[k] if x["t"] > t0], key=lambda x: x["t"])
+        rec["ai"]["from"] = dec["decided_at"]
+        events = rec["events"]
+    elif old and (old.get("ai") or {}).get("from"):
+        rec["ai"]["from"] = old["ai"]["from"]
+        t0 = f"{iso}T{old['ai']['from']}"
+        for k in ("log", "messenger", "board", "meetings", "notices", "trainings", "events"):
+            rec[k] = sorted([x for x in old.get(k, []) if x["t"] <= t0] + [x for x in rec[k] if x["t"] > t0], key=lambda x: x["t"])
+        events = rec["events"]
+    write_json(ROOT / "days" / f"{iso}.json", rec)
+    if cut is None:
+        st["board_tail"] = (st.get("board_tail", []) + D.board)[-60:]
+        st["through"] = iso
+        write_json(p_state, st)
+    return events, rec
+
+
+def evmod_min(e):
+    return int(e["t"][11:13]) * 60 + int(e["t"][14:16])
+
+
+def backfill(roster, stocks, until):
+    """상태가 없으면 START부터 하루씩 쌓는다."""
+    st = read_json(ROOT / "state.json")
+    d = dt.date.fromisoformat(st["through"]) + dt.timedelta(days=1) if st else START
+    while d < until:
+        simulate(d, roster, stocks)
+        d += dt.timedelta(days=1)
+
+
+def export(api, roster, stocks):
+    """사이트용 요약: 직원별 상태와 평판, 가까운 사람·경쟁 상대, 최근 하루 기록."""
+    soc = Society(roster, stocks)
+    st = read_json(ROOT / "state.json")
+    if not st:
+        return
+    people = {}
+    for i in soc.S:
+        A = st["agents"].get(i)
+        if not A:
+            continue
+        mine = [(next(x for x in k.split("|") if x != i), v) for k, v in st["rel"].items() if i in k.split("|")]
+        people[i] = {"mood": A["mood"], "stress": A["stress"], "rep": round(A["rep"], 1), "view": A["view"], "ok": A["ok"], "no": A["no"],
+                     "praise": A["praise"], "shared": A["shared"], "bonus": st["bonus"].get(i, 0),
+                     "close": [{"id": j, "aff": v["aff"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["aff"])[:5]],
+                     "rivals": [{"id": j, "riv": v["riv"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["riv"])[:3] if v["riv"] >= 25],
+                     "reputation": reputation(soc, st, i), "traits": {k: round(v, 2) for k, v in soc.tr[i].items()}}
+    days = sorted(p.stem for p in (ROOT / "days").glob("*.json"))[-30:]
+    last = read_json(ROOT / "days" / f"{days[-1]}.json") if days else {}
+    for i, t in (last.get("intents") or {}).items():  # 오늘 각자 스스로 정한 생각 (Claude 에이전트)
+        if i in people:
+            people[i]["intent"] = t
+    write_json(api / "society" / "people.json", {"through": st["through"], "people": people, "awards": st["awards"][-12:], "ai": last.get("ai"),
+                                                 "note": "성격·관계·평판은 사내 시뮬레이션의 상태다. 예측 원장 수치에는 들어가지 않는다."})
+    write_json(api / "society" / "index.json", days)
+    for d in days:
+        rec = read_json(ROOT / "days" / f"{d}.json")
+        rec.pop("events", None)
+        write_json(api / "society" / f"{d}.json", rec)

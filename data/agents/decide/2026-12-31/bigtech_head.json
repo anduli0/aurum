@@ -1,0 +1,31 @@
+{
+ "team": "bigtech_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "head_bigtech",
+   "intent": "애플·메타 심층 분석을 화이트보드로 정리하고 과장급 회의에 들어간다",
+   "coffee_with": [
+    "goog_sr"
+   ],
+   "lunch_with": [
+    "goog_sr",
+    "msft_sr",
+    "aapl_sr"
+   ],
+   "talk": [
+    "이건 가설입니다만, 애플은 보수적으로 봅시다",
+    "연말인데 다들 마무리 잘하고 계시죠?"
+   ],
+   "topic": "애플 심층 분석",
+   "meeting_stance": "agree",
+   "meeting_line": "이건 가설입니다, 반증 조건부터 보겠습니다",
+   "dm": {
+    "to": "meta_sr",
+    "text": "오후 메타 분석 전에 화이트보드 잠깐 쓰시죠"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

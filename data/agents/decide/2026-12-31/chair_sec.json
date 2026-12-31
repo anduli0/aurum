@@ -1,0 +1,73 @@
+{
+ "team": "chair_sec",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "chair_sec1",
+   "intent": "회장님 연초 일정을 체크리스트로 하나씩 확정하겠다",
+   "coffee_with": [
+    "chair_sec2"
+   ],
+   "lunch_with": [
+    "chair_sec2",
+    "chair_sec3"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 연초 일정 겹쳐요",
+    "신년 일정표 오늘 안에 확정하죠"
+   ],
+   "topic": "신년 일정",
+   "meeting_stance": "agree",
+   "meeting_line": "신년 일정 충돌부터 정리하겠습니다",
+   "dm": {
+    "to": "chairman",
+    "text": "회장님, 신년 일정안 오후에 올리겠습니다"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "chair_sec2",
+   "intent": "새벽부터 나와 연말 업무 분장표를 마무리한다",
+   "coffee_with": [
+    "chair_sec1",
+    "chair_sec3"
+   ],
+   "lunch_with": [
+    "chair_sec1",
+    "chair_sec3"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 부서별 건수요",
+    "올해 마지막 날인데 다들 고생하셨어요"
+   ],
+   "topic": "업무 분장",
+   "meeting_stance": "agree",
+   "meeting_line": "내년 분장안 초안 공유드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "chair_sec3",
+   "intent": "연간 업무 보고서를 차분히 마감하겠다",
+   "coffee_with": [
+    "chair_sec1"
+   ],
+   "lunch_with": [
+    "chair_sec1",
+    "chair_sec2"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 보고서 누락 없죠?",
+    "WTI 유가 -1.2% 소식도 넣을게요"
+   ],
+   "topic": "연간 보고",
+   "meeting_stance": "agree",
+   "meeting_line": "연간 보고서 오늘 마감합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

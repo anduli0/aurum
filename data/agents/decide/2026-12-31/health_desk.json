@@ -1,0 +1,334 @@
+{
+ "team": "health_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "jnj_biz",
+   "intent": "수석께 질문부터 던지고 연간 정리 방향 잡는다",
+   "coffee_with": [
+    "jnj_sr"
+   ],
+   "lunch_with": [
+    "jnj_biz_ra",
+    "jnj_fin"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 올해 기준으로요",
+    "연말이라 마음이 좀 가볍네요"
+   ],
+   "topic": "연간 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자 기준부터 맞추면 좋겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "jnj_biz_ra",
+   "intent": "화이트보드에 올해 사업 흐름을 그려 본다",
+   "coffee_with": [
+    "jnj_biz"
+   ],
+   "lunch_with": [
+    "jnj_biz",
+    "lly_biz_ra"
+   ],
+   "talk": [
+    "AURUM답게 마지막 날도 갑시다",
+    "화이트보드 한 장이면 정리돼요"
+   ],
+   "topic": "한 해 회고",
+   "meeting_stance": "agree",
+   "meeting_line": "올해 흐름은 한 장으로 정리했습니다",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "올해 마지막 근무일",
+    "body": "다들 한 해 고생 많으셨습니다. 탕비실 커피 한 잔씩 하시고 마무리하세요."
+   },
+   "rest": false
+  },
+  {
+   "id": "jnj_fin",
+   "intent": "반증 조건 없는 결론에는 동의하지 않기로 한다",
+   "coffee_with": [
+    "jnj_fin_ra"
+   ],
+   "lunch_with": [
+    "jnj_sr",
+    "jnj_fin_ra"
+   ],
+   "talk": [
+    "반증 조건은요? 그게 먼저예요",
+    "한 장으로 줄이면 빈틈이 보여요"
+   ],
+   "topic": "반증 조건",
+   "meeting_stance": "hold",
+   "meeting_line": "반증 조건이 빠졌으니 보류하겠습니다",
+   "dm": {
+    "to": "jnj_fin_ra",
+    "text": "오늘 자료 출처 한 번 더 봐주세요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "jnj_fin_ra",
+   "intent": "출처를 다시 확인하고 조용히 마감에 집중한다",
+   "coffee_with": [
+    "jnj_fin"
+   ],
+   "lunch_with": [
+    "jnj_fin",
+    "pfe_fin_ra"
+   ],
+   "talk": [
+    "출처부터 볼게요, 금방 드릴게요",
+    "오늘은 일찍 마무리하고 싶네요"
+   ],
+   "topic": "자료 출처",
+   "meeting_stance": "agree",
+   "meeting_line": "출처 확인은 끝냈습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "jnj_sr",
+   "intent": "화이자 수석에게 밀리지 않게 결론을 다듬는다",
+   "coffee_with": [
+    "jnj_fin"
+   ],
+   "lunch_with": [
+    "jnj_fin",
+    "jnj_biz",
+    "head_health"
+   ],
+   "talk": [
+    "결론부터 말씀드리면, 기준은 지킵니다",
+    "올해 승인 건 다시 짚어 보죠"
+   ],
+   "topic": "연간 성과",
+   "meeting_stance": "hold",
+   "meeting_line": "결론부터 말씀드리면 좀 더 보겠습니다",
+   "dm": {
+    "to": "head_health",
+    "text": "연간 정리안 오늘 오후에 드리겠습니다"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lly_biz",
+   "intent": "수석이 지쳐 보여 실무를 대신 챙겨 둔다",
+   "coffee_with": [
+    "lly_biz_ra"
+   ],
+   "lunch_with": [
+    "lly_fin",
+    "lly_biz_ra"
+   ],
+   "talk": [
+    "확인하고 다시 올게요, 제가 챙길게요",
+    "마감 전에 한 번 몰아서 하죠"
+   ],
+   "topic": "업무 분담",
+   "meeting_stance": "agree",
+   "meeting_line": "확인하고 다시 보고드리겠습니다",
+   "dm": {
+    "to": "lly_sr",
+    "text": "오늘 자료는 제가 정리해 두겠습니다"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lly_biz_ra",
+   "intent": "피곤해서 오늘은 페이스를 낮추기로 한다",
+   "coffee_with": [],
+   "lunch_with": [
+    "lly_biz"
+   ],
+   "talk": [
+    "오늘은 좀 천천히 가도 될까요?",
+    "숫자로 말씀드리면 거의 다 했어요"
+   ],
+   "topic": "컨디션",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자는 거의 정리됐습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "lly_fin",
+   "intent": "근거 등급을 확인하며 수석을 챙긴다",
+   "coffee_with": [
+    "lly_fin_ra"
+   ],
+   "lunch_with": [
+    "lly_fin_ra",
+    "lly_biz"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 같이 보죠",
+    "수석님 요즘 많이 힘드신 것 같아요"
+   ],
+   "topic": "근거 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급은 제가 확인하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lly_fin_ra",
+   "intent": "체크리스트를 하나씩 지우며 연말을 마무리한다",
+   "coffee_with": [
+    "lly_fin"
+   ],
+   "lunch_with": [
+    "lly_fin",
+    "ker_biz_ra"
+   ],
+   "talk": [
+    "숫자로 말씀드리면 다 끝났어요",
+    "내년엔 더 잘될 거예요"
+   ],
+   "topic": "체크리스트",
+   "meeting_stance": "agree",
+   "meeting_line": "체크리스트 항목 모두 완료했습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lly_sr",
+   "intent": "스트레스가 쌓여 오늘은 조용히 쉬어 가려 한다",
+   "coffee_with": [],
+   "lunch_with": [
+    "lly_fin"
+   ],
+   "talk": [
+    "표본이 얼마예요? 좀 더 보고요",
+    "오늘은 조금 쉬고 싶네요"
+   ],
+   "topic": "휴식",
+   "meeting_stance": "agree",
+   "meeting_line": "표본을 더 보고 정리하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "pfe_biz",
+   "intent": "마음이 무거워 결론을 한 장으로 다시 줄인다",
+   "coffee_with": [
+    "pfe_biz_ra"
+   ],
+   "lunch_with": [
+    "pfe_biz_ra",
+    "pfe_fin"
+   ],
+   "talk": [
+    "결론부터 말씀드리면 아직 부족해요",
+    "한 장으로 줄여 보니 보이네요"
+   ],
+   "topic": "결론 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "결론은 한 장으로 다시 드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pfe_biz_ra",
+   "intent": "반대 논리를 끝까지 파서 빈틈을 메운다",
+   "coffee_with": [
+    "pfe_biz"
+   ],
+   "lunch_with": [
+    "pfe_biz",
+    "lly_biz"
+   ],
+   "talk": [
+    "반대로 생각해 보면요, 위험도 있죠",
+    "마감 직전이 제일 잘 돼요"
+   ],
+   "topic": "반대 논리",
+   "meeting_stance": "agree",
+   "meeting_line": "반대 시나리오도 정리해 두었습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pfe_fin",
+   "intent": "헤드폰 끼고 정리한 뒤 팀과 점심 나눈다",
+   "coffee_with": [
+    "pfe_fin_ra"
+   ],
+   "lunch_with": [
+    "pfe_sr",
+    "pfe_fin_ra",
+    "pfe_biz"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다, 무난해요",
+    "올해 우리 팀 잘했죠"
+   ],
+   "topic": "팀 성과",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단으로는 무리 없습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pfe_fin_ra",
+   "intent": "분석 근거가 약한 대목은 끝까지 짚는다",
+   "coffee_with": [
+    "jnj_fin_ra"
+   ],
+   "lunch_with": [
+    "pfe_fin",
+    "jnj_fin_ra"
+   ],
+   "talk": [
+    "숫자로 말씀드리면 이 부분이 약해요",
+    "옆자리랑 얘기하니 정리되네요"
+   ],
+   "topic": "근거 보강",
+   "meeting_stance": "hold",
+   "meeting_line": "숫자로 보면 이 부분은 보류입니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pfe_sr",
+   "intent": "좋은 흐름을 유지하며 내년 계획을 세운다",
+   "coffee_with": [
+    "pfe_fin"
+   ],
+   "lunch_with": [
+    "pfe_fin",
+    "pfe_biz",
+    "head_health"
+   ],
+   "talk": [
+    "확인하고 다시 올게요, 표로요",
+    "올해 팀원들 정말 잘해 줬어요"
+   ],
+   "topic": "내년 계획",
+   "meeting_stance": "agree",
+   "meeting_line": "표로 정리해서 다시 올리겠습니다",
+   "dm": {
+    "to": "pfe_biz",
+    "text": "올해 수고 많았어요, 표 같이 봐요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

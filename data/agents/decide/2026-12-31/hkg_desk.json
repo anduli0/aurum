@@ -1,0 +1,88 @@
+{
+ "team": "hkg_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_8_d",
+   "intent": "기분이 가라앉아 회의만 챙기고 무리하지 않으려 한다",
+   "coffee_with": [
+    "office_8_ops"
+   ],
+   "lunch_with": [
+    "office_8"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 오늘은 짧게요",
+    "요즘 좀 지쳐서 쉬엄쉬엄 할게요"
+   ],
+   "topic": "컨디션",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 보고 나머지는 따르겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "office_8_l1",
+   "intent": "아침 회의 전에 근거 등급을 다시 정리한다",
+   "coffee_with": [
+    "office_8_l2"
+   ],
+   "lunch_with": [
+    "office_8_l2",
+    "office_8_ops"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 하나씩 볼게요",
+    "유가 -1.2%는 체크해 뒀어요"
+   ],
+   "topic": "근거 등급",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급 확인 후 반영하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_8_l2",
+   "intent": "표본을 점검하며 차분히 현지 시장 메모를 마무리한다",
+   "coffee_with": [
+    "office_8_l1"
+   ],
+   "lunch_with": [
+    "office_8_l1"
+   ],
+   "talk": [
+    "표본이 얼마예요? 아직 작아 보여요",
+    "메모는 오늘 안에 마무리할게요"
+   ],
+   "topic": "시장 메모",
+   "meeting_stance": "agree",
+   "meeting_line": "표본 보완하면 동의합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_8_ops",
+   "intent": "회의 준비와 연말 지사 운영 마감을 조용히 처리한다",
+   "coffee_with": [
+    "office_8"
+   ],
+   "lunch_with": [
+    "office_8",
+    "office_8_l1"
+   ],
+   "talk": [
+    "반증 조건은요? 정리해서 올릴게요",
+    "연말 정산 자료는 다 준비됐습니다"
+   ],
+   "topic": "운영 마감",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건만 정리해 주시면 됩니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

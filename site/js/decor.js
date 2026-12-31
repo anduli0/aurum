@@ -1,7 +1,7 @@
 // 과별 인테리어: 업무 성격이 벽과 소품에서 보이게 한다. 벽 장식은 방 위쪽 띠(높이 34)에 그린다.
 const G = '#c9a24b';
 function rr(c, x, y, w, h, r, f) { c.beginPath(); c.roundRect(x, y, w, h, r); if (f) { c.fillStyle = f; c.fill(); } }
-const txt = (c, s, x, y, f = '#e2c27a', font = '600 8px "Noto Serif KR"', al = 'center') => { c.fillStyle = f; c.font = font; c.textAlign = al; c.fillText(s, x, y); };
+const txt = (c, s, x, y, f = '#e2c27a', font = '600 8.8px "Noto Serif KR"', al = 'center') => { c.fillStyle = f; c.font = font; c.textAlign = al; c.fillText(s, x, y); };
 const frame = (c, x, y, w, h, f) => { rr(c, x, y, w, h, 2, f); c.strokeStyle = '#3a2a1c'; c.lineWidth = 1.2; c.stroke(); };
 function chart(c, x, y, w, h, seed, col = '#5fd39a') { c.strokeStyle = col; c.lineWidth = 1.2; c.beginPath(); for (let i = 0; i <= 10; i++) { const v = Math.sin(i * 1.3 + seed) * 0.28 + Math.sin(i * 0.6 + seed * 2) * 0.2 + 0.5; c[i ? 'lineTo' : 'moveTo'](x + 3 + i * (w - 6) / 10, y + 3 + v * (h - 6)); } c.stroke(); }
 const rug = (c, r, col) => { const [x, y, w, h] = r.rect; rr(c, x + 14, y + 42, w - 28, h - 58, 10, col); c.strokeStyle = 'rgba(255,248,230,.45)'; c.lineWidth = 1.5; rr(c, x + 19, y + 47, w - 38, h - 68, 7); c.stroke(); };
@@ -79,4 +79,89 @@ export function decorate(c, r) {
   if (RUG[r.id]) rug(c, r, RUG[r.id]);
   if (r.type === 'meeting') meet(c, r.rect);
   if (D[r.id]) { c.save(); D[r.id](c, r.rect[0], r.rect[1] + 1, r.rect[2]); c.restore(); }
+}
+
+// 과 분위기 소품. 자리 배치를 가리지 않도록 방 모서리에만 둔다
+const leaf = (c, x, y, len, ang, col) => { // 잎 하나: 끝이 뾰족한 잎몸과 잎맥
+  c.save(); c.translate(x, y); c.rotate(ang);
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(len * 0.45, -len * 0.32, len, 0); c.quadraticCurveTo(len * 0.45, len * 0.32, 0, 0); c.fillStyle = col; c.fill();
+  c.strokeStyle = 'rgba(20,40,25,.35)'; c.lineWidth = .5; c.stroke();
+  c.strokeStyle = 'rgba(230,245,220,.45)'; c.beginPath(); c.moveTo(1, 0); c.lineTo(len * 0.85, 0); c.stroke();
+  c.restore();
+};
+export function pottedPlant(c, px, py, kind = 0) {
+  const pot = ['#b5683f', '#f1ede4', '#2b2b2e'][kind % 3]; // 테라코타·흰 도자기·검은 화분
+  c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(px, py + 6, 9, 2.6, 0, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(px - 7, py - 5); c.lineTo(px + 7, py - 5); c.lineTo(px + 5.4, py + 6); c.lineTo(px - 5.4, py + 6); c.closePath(); c.fillStyle = pot; c.fill(); c.strokeStyle = 'rgba(0,0,0,.3)'; c.lineWidth = .6; c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.18)'; c.fillRect(px - 7.4, py - 6.4, 14.8, 2.2); c.fillStyle = '#4a3324'; c.beginPath(); c.ellipse(px, py - 5, 6.4, 1.6, 0, 0, 7); c.fill();
+  if (kind % 3 === 0) { // 몬스테라
+    c.strokeStyle = '#3f6b3a'; c.lineWidth = 1; for (const a of [-1.2, -0.5, 0.3, 1.0]) { c.beginPath(); c.moveTo(px, py - 5); c.lineTo(px + Math.sin(a) * 12, py - 5 - Math.cos(a) * 14); c.stroke(); }
+    for (const [a, l, col] of [[-2.3, 13, '#2f6b3f'], [-1.6, 15, '#3f8a4e'], [-0.9, 14, '#2f6b3f'], [-0.2, 12, '#4f9a5b']]) leaf(c, px + Math.cos(a + 1.57) * 4, py - 15, l, a, col);
+  } else if (kind % 3 === 1) { // 고무나무
+    c.strokeStyle = '#5a3f2a'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(px, py - 5); c.lineTo(px, py - 30); c.stroke();
+    for (let i = 0; i < 6; i++) leaf(c, px, py - 12 - i * 3.4, 8 - i * 0.3, i % 2 ? -0.5 : -2.6, i % 2 ? '#2e5a3a' : '#3d7448');
+  } else { // 산세베리아
+    for (const [dx, hh, col] of [[-4, 20, '#3f7a4a'], [-1.5, 26, '#5a8f4e'], [1.5, 23, '#3f7a4a'], [4, 18, '#6a9f5a']]) {
+      c.beginPath(); c.moveTo(px + dx - 1.6, py - 5); c.quadraticCurveTo(px + dx - 1.2, py - 5 - hh * 0.6, px + dx, py - 5 - hh); c.quadraticCurveTo(px + dx + 1.2, py - 5 - hh * 0.6, px + dx + 1.6, py - 5); c.closePath(); c.fillStyle = col; c.fill();
+      c.strokeStyle = 'rgba(230,220,140,.6)'; c.lineWidth = .4; c.stroke();
+    }
+  }
+}
+export function teddy(c, x, y, col) { // 책상 위 곰 인형: 귀, 주둥이, 몸통, 리본
+  c.fillStyle = col; c.strokeStyle = 'rgba(60,40,25,.6)'; c.lineWidth = .5;
+  c.beginPath(); c.ellipse(x, y + 4.2, 3.6, 3.2, 0, 0, 7); c.fill(); c.stroke();
+  for (const k of [-1, 1]) { c.beginPath(); c.arc(x + k * 3.1, y - 3.3, 1.7, 0, 7); c.fill(); c.stroke(); }
+  c.beginPath(); c.arc(x, y, 3.7, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,248,235,.85)'; c.beginPath(); c.ellipse(x, y + 1.1, 1.7, 1.3, 0, 0, 7); c.fill();
+  c.fillStyle = '#2a1d14'; c.fillRect(x - 1.7, y - 1.1, .9, .9); c.fillRect(x + .8, y - 1.1, .9, .9); c.beginPath(); c.arc(x, y + .7, .5, 0, 7); c.fill();
+  c.fillStyle = '#c9524a'; c.beginPath(); c.moveTo(x - 1.8, y + 3); c.lineTo(x, y + 3.8); c.lineTo(x + 1.8, y + 3); c.lineTo(x + 1.8, y + 4.4); c.lineTo(x, y + 3.8); c.lineTo(x - 1.8, y + 4.4); c.closePath(); c.fill();
+}
+const purifier = (c, px, py) => { rr(c, px - 7, py - 26, 14, 26, 4, '#f4f2ec'); c.strokeStyle = '#bdb7aa'; c.lineWidth = .8; c.stroke(); rr(c, px - 5, py - 23, 10, 3, 1.5, '#e2ded4'); for (let i = 0; i < 4; i++) { c.fillStyle = '#cfcabd'; c.fillRect(px - 4.5, py - 17 + i * 3.4, 9, 1.1); } c.fillStyle = '#5fb8e8'; c.beginPath(); c.arc(px, py - 3.5, 1.5, 0, 7); c.fill(); };
+const water = (c, px, py) => { rr(c, px - 6, py - 14, 12, 14, 2, '#e9e6de'); rr(c, px - 5, py - 27, 10, 13, 4, 'rgba(140,200,240,.85)'); c.fillStyle = '#d05555'; c.fillRect(px - 3, py - 9, 2, 2); c.fillStyle = '#5f9fd0'; c.fillRect(px + 1, py - 9, 2, 2); };
+const aircon = (c, px, py) => { // 스탠드형 에어컨
+  rr(c, px - 8, py - 38, 16, 38, 3, '#f7f6f2'); c.strokeStyle = '#c4beb2'; c.lineWidth = .8; c.stroke();
+  c.fillStyle = '#dcd8ce'; for (let i = 0; i < 5; i++) c.fillRect(px - 6, py - 35 + i * 2.4, 12, 1.1);
+  rr(c, px - 4, py - 20, 8, 4, 1, '#1d2a33'); c.fillStyle = '#7fd4ff'; c.fillRect(px - 2.5, py - 18.8, 5, 1.4);
+};
+const cabinet = (c, px, py, n = 3) => { // 서류 캐비닛
+  rr(c, px - 10, py - 7 * n - 2, 20, 7 * n + 2, 1.5, '#8b929a'); c.strokeStyle = '#5d636a'; c.lineWidth = .7; c.stroke();
+  for (let i = 0; i < n; i++) { const yy = py - 7 * n + i * 7; c.strokeStyle = '#6d737a'; c.strokeRect(px - 8.5, yy, 17, 6); c.fillStyle = '#dcdfe2'; c.fillRect(px - 3, yy + 2.4, 6, 1.2); c.fillStyle = '#f4efe4'; c.fillRect(px - 7.5, yy + 1, 3, 2); }
+};
+const coatRack = (c, px, py) => { // 옷걸이: 기둥, 갈고리, 코트와 우산
+  c.strokeStyle = '#4a3324'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(px, py); c.lineTo(px, py - 40); c.moveTo(px - 6, py); c.lineTo(px + 6, py); c.stroke();
+  c.lineWidth = 1; c.beginPath(); c.moveTo(px, py - 38); c.lineTo(px - 5, py - 41); c.moveTo(px, py - 38); c.lineTo(px + 5, py - 41); c.stroke();
+  c.fillStyle = '#2f3b55'; c.beginPath(); c.moveTo(px - 5, py - 39); c.lineTo(px - 9, py - 20); c.lineTo(px - 1, py - 20); c.closePath(); c.fill();
+  c.fillStyle = '#b8895a'; c.beginPath(); c.moveTo(px + 5, py - 39); c.lineTo(px + 2, py - 24); c.lineTo(px + 9, py - 24); c.closePath(); c.fill();
+  c.strokeStyle = '#7a2a2f'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(px + 3, py - 18); c.lineTo(px + 4, py - 3); c.stroke();
+};
+export function props(c, r) {
+  const [x, y, w, h] = r.rect;
+  if (!['team', 'office', 'meeting', 'board', 'lounge', 'canteen'].includes(r.type)) return;
+  const k = r.id.length;
+  if (r.type === 'team' && w >= 240) {
+    pottedPlant(c, x + 16, y + h - 10, k); purifier(c, x + w - 40, y + h - 8); aircon(c, x + 16, y + 84);
+    if (w >= 380) { coatRack(c, x + w - 16, y + 88); cabinet(c, x + 44, y + h - 6); }
+    if (w >= 500) { water(c, x + 70, y + h - 8); cabinet(c, x + w - 64, y + h - 6, 2); }
+  }
+  if (r.type === 'office') { purifier(c, x + w - 40, y + h - 8); coatRack(c, x + 16, y + 88); cabinet(c, x + w - 18, y + 58, 2); }
+  if (r.type === 'meeting' || r.type === 'board') { pottedPlant(c, x + 16, y + h - 10, k + 1); aircon(c, x + w - 16, y + h - 6); }
+  if (r.type === 'canteen' || r.type === 'lounge') { pottedPlant(c, x + w - 18, y + 46, k + 2); purifier(c, x + 22, y + 40); }
+}
+
+// 현수막: 과마다 하나씩, 방 앞 복도 벽에 건다
+const SLOGAN = { semi_desk: '공급망 끝까지 본다', bigtech_desk: '결론 먼저, 근거는 표로', growth_desk: '반증부터 찾는다', consumer_desk: '숫자 뒤의 소비자를 본다',
+  health_desk: '임상 일정이 우리의 달력', macro_desk: '수정치까지 확인한다', oil_desk: '재고와 지정학을 함께 본다', sns_desk: '말한 것보다 뺀 것을 본다',
+  reg_desk: '원문부터 확인한다', compliance: '출처 없는 문장은 나가지 않는다', labs: '가정을 의심한다', labs_b: '다른 관점이 판단을 지킨다',
+  hr_desk: '함께라서 AURUM', client_desk: '고객의 말을 끝까지 듣는다', quant_room: '표본이 먼저다', situation_room: '세계는 늘 열려 있다',
+  canteen: '오늘도 든든하게', brief_desk: '분야 밖도 따라잡는다', ta_desk: '거래량이 먼저 말한다', scout_desk: '다음 후보는 근거로 고른다' };
+export function banner(c, r, fl) {
+  const t = SLOGAN[r.id] || (r.id.endsWith('_desk') && fl.branch ? `AURUM ${fl.branch.city}` : null);
+  if (!t || r.rect[2] < 240) return;
+  const [cy, ch] = fl.corridor, top = r.row === 'top';
+  c.font = '700 9.4px "Noto Serif KR"';
+  const w = c.measureText(t).width + 22, x = r.rect[0] + 14, y = top ? cy + 3 : cy + ch - 16;
+  c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x + 2, y + 2, w, 13);
+  c.fillStyle = r.id.includes('lab') ? '#244a3c' : '#6b1f2a'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.lineTo(x + w - 5, y + 6.5); c.lineTo(x + w, y + 13); c.lineTo(x, y + 13); c.lineTo(x + 5, y + 6.5); c.closePath(); c.fill();
+  c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.stroke();
+  c.fillStyle = '#f3dc9c'; c.textAlign = 'center'; c.fillText(t, x + w / 2, y + 9.7);
 }

@@ -1,0 +1,32 @@
+{
+ "team": "growth_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "head_growth",
+   "intent": "앤트로픽 급등 점검과 심층 분석으로 근거 등급을 확인한다",
+   "coffee_with": [
+    "ant_sr",
+    "cio"
+   ],
+   "lunch_with": [
+    "ant_sr",
+    "pltr_sr",
+    "tsla_sr"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 급등 이유부터요",
+    "연말이라 더 냉정하게 봐야죠"
+   ],
+   "topic": "앤트로픽 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급부터 확인하고 판단하겠습니다",
+   "dm": {
+    "to": "ant_sr",
+    "text": "긴급 점검 전 근거 자료 먼저 주세요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-31",
+ "team": "lab_head",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "lab_head",
+   "title": "연구소장",
+   "rank": "연구소장",
+   "dept": "연구소",
+   "gender": "f",
+   "personality": [
+    "열정적",
+    "느긋함",
+    "허당미"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "요트",
+    "필름 카메라"
+   ],
+   "quirk": "\"출처부터 볼게요\"",
+   "tendency": {
+    "optimism": 0.9,
+    "trend": -0.36,
+    "risk": 0.41,
+    "conviction": 0.49
+   },
+   "mood": 0.742,
+   "stress": 0.232,
+   "reputation": 67.5,
+   "market_view": 0.098,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "lab_deputy",
+     "title": "연구소 부소장",
+     "aff": 78.1
+    },
+    {
+     "id": "lab_3_s",
+     "title": "경영학 선임연구원",
+     "aff": 53.6
+    },
+    {
+     "id": "lab_1_r",
+     "title": "컴퓨터공학·AI·보안 연구원",
+     "aff": 43.7
+    },
+    {
+     "id": "lab_3",
+     "title": "경영학 연구실장",
+     "aff": 43.4
+    },
+    {
+     "id": "lab_0_s",
+     "title": "통계·데이터사이언스 선임연구원",
+     "aff": 42.2
+    }
+   ],
+   "rivals": [
+    {
+     "id": "cio",
+     "title": "CIO",
+     "riv": 58.0
+    }
+   ],
+   "schedule_hint": [
+    "13:10 연구 노트 세미나",
+    "16:00 연구소 공동 간부회의"
+   ],
+   "branch": null,
+   "candidates": {
+    "lab_deputy": "연구소 부소장",
+    "lab_3_s": "경영학 선임연구원",
+    "lab_1_r": "컴퓨터공학·AI·보안 연구원",
+    "lab_3": "경영학 연구실장",
+    "lab_0_s": "통계·데이터사이언스 선임연구원",
+    "cost_biz": "코스트코 사업 담당 애널리스트",
+    "mc_sr": "LVMH 수석",
+    "mc_fin": "LVMH 재무 담당 애널리스트",
+    "mc_biz": "LVMH 사업 담당 애널리스트",
+    "ker_sr": "케링 수석",
+    "ker_fin": "케링 재무 담당 애널리스트"
+   }
+  }
+ ]
+}

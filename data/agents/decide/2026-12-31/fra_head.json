@@ -1,0 +1,30 @@
+{
+ "team": "fra_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_4",
+   "intent": "17시 20분 아침 회의에서 지사 숫자를 확실히 짚는다",
+   "coffee_with": [
+    "office_4_d"
+   ],
+   "lunch_with": [
+    "office_4_d",
+    "office_4_l1"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 정확히 갑시다",
+    "연말이라도 마감 기준은 그대로예요"
+   ],
+   "topic": "지사 실적",
+   "meeting_stance": "agree",
+   "meeting_line": "그래서 숫자가 뭐예요? 바로 확인합시다",
+   "dm": {
+    "to": "office_4_l1",
+    "text": "회의 전에 숫자 정리해 주세요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

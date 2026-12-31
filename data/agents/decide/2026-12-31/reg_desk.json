@@ -1,0 +1,127 @@
+{
+ "team": "reg_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "reg_0",
+   "intent": "발언 행간 읽기와 과장급 회의를 체크리스트로 준비한다",
+   "coffee_with": [
+    "reg_2"
+   ],
+   "lunch_with": [
+    "reg_2",
+    "reg_2_ra",
+    "sns_0"
+   ],
+   "talk": [
+    "반대로 생각해 보면요",
+    "오늘 체크리스트 같이 볼까요?"
+   ],
+   "topic": "행간 읽기",
+   "meeting_stance": "agree",
+   "meeting_line": "반대 해석도 함께 올리겠습니다",
+   "dm": {
+    "to": "reg_2",
+    "text": "10시 20분 행간 읽기 자료 공유해요"
+   },
+   "board": {
+    "cat": "제안",
+    "title": "연말 규제 이슈 정리 공유",
+    "body": "올해 규제 이슈를 체크리스트로 묶었습니다. 내년 점검에 활용해 주세요."
+   },
+   "rest": false
+  },
+  {
+   "id": "reg_1",
+   "intent": "감독·법률 이슈를 숫자로 확인하며 연내 정리한다",
+   "coffee_with": [
+    "reg_1_ra"
+   ],
+   "lunch_with": [
+    "reg_1_ra",
+    "lab_4",
+    "pfe_sr"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요?",
+    "올해 남은 건 오늘 다 지웁시다"
+   ],
+   "topic": "법률 정리",
+   "meeting_stance": "hold",
+   "meeting_line": "그래서 숫자가 뭐예요? 근거가 약합니다",
+   "dm": {
+    "to": "lab_4",
+    "text": "정책 이슈 자문 잠깐 가능하실까요?"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "reg_1_ra",
+   "intent": "새벽부터 나와 감독 자료 근거 등급을 매긴다",
+   "coffee_with": [
+    "reg_1"
+   ],
+   "lunch_with": [
+    "reg_1",
+    "scout_0",
+    "reg_2_ra"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠?",
+    "새벽에 정리 다 해놨어요"
+   ],
+   "topic": "근거 등급",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급 표시해서 드렸습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "reg_2",
+   "intent": "행간 읽기에서 리스크부터 짚어낸다",
+   "coffee_with": [
+    "reg_2_ra",
+    "reg_0"
+   ],
+   "lunch_with": [
+    "reg_2_ra",
+    "sns_3",
+    "reg_0"
+   ],
+   "talk": [
+    "리스크부터 봅시다",
+    "연말이라 발언도 조용하네요"
+   ],
+   "topic": "발언 리스크",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 정리해서 공유하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "reg_2_ra",
+   "intent": "반대 논리로 뉴스 해석을 점검한다",
+   "coffee_with": [
+    "reg_2"
+   ],
+   "lunch_with": [
+    "reg_2",
+    "reg_1_ra",
+    "sns_3_ra"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠?",
+    "반대 시나리오도 준비했어요"
+   ],
+   "topic": "뉴스 해석",
+   "meeting_stance": "agree",
+   "meeting_line": "반대 해석도 근거와 함께 드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

@@ -1,0 +1,1349 @@
+{
+ "date": "2026-12-31",
+ "team": "semi_desk-0",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "alab_biz",
+   "title": "아스테라랩스 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "섬세함",
+    "츤데레",
+    "고집 셈"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "미술관 순례",
+    "클래식 LP 수집"
+   ],
+   "quirk": "\"결론부터 말씀드리면\"",
+   "tendency": {
+    "optimism": 0.06,
+    "trend": -0.55,
+    "risk": 0.8,
+    "conviction": 0.33
+   },
+   "mood": 0.541,
+   "stress": 0.3,
+   "reputation": 41.699999999999996,
+   "market_view": -0.068,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "alab_sr",
+     "title": "아스테라랩스 수석",
+     "aff": 54.9
+    },
+    {
+     "id": "alab_fin",
+     "title": "아스테라랩스 재무 담당 애널리스트",
+     "aff": 52.2
+    },
+    {
+     "id": "alab_biz_ra",
+     "title": "아스테라랩스 사업 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "intc_sr",
+     "title": "인텔 수석",
+     "aff": 46.6
+    },
+    {
+     "id": "amd_biz",
+     "title": "AMD 사업 담당 애널리스트",
+     "aff": 46.0
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "alab_sr": "아스테라랩스 수석",
+    "alab_fin": "아스테라랩스 재무 담당 애널리스트",
+    "alab_biz_ra": "아스테라랩스 사업 리서치 어시스턴트",
+    "intc_sr": "인텔 수석",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "lab_deputy": "연구소 부소장",
+    "lab_sec1": "연구소장 비서",
+    "lab_sec2": "연구소장 비서",
+    "lab_0": "통계·데이터사이언스 연구실장",
+    "lab_0_s": "통계·데이터사이언스 선임연구원",
+    "lab_0_r": "통계·데이터사이언스 연구원"
+   }
+  },
+  {
+   "id": "alab_biz_ra",
+   "title": "아스테라랩스 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "느긋함",
+    "완벽주의",
+    "승부욕 강함"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "첼로",
+    "수영"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": 0.04,
+    "trend": 0.89,
+    "risk": 0.37,
+    "conviction": 0.47
+   },
+   "mood": 0.663,
+   "stress": 0.263,
+   "reputation": 28.3,
+   "market_view": -0.084,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "alab_biz",
+     "title": "아스테라랩스 사업 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "tsm_sr",
+     "title": "TSMC 수석",
+     "aff": 49.0
+    },
+    {
+     "id": "nvda_fin",
+     "title": "엔비디아 재무 담당 애널리스트",
+     "aff": 48.6
+    },
+    {
+     "id": "amd_sr",
+     "title": "AMD 수석",
+     "aff": 46.8
+    },
+    {
+     "id": "intc_biz",
+     "title": "인텔 사업 담당 애널리스트",
+     "aff": 46.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "alab_biz": "아스테라랩스 사업 담당 애널리스트",
+    "tsm_sr": "TSMC 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "intc_biz": "인텔 사업 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "macro_7": "펀드 담당",
+    "macro_8": "지표통계 담당",
+    "macro_9": "선물 담당",
+    "macro_10": "외환 담당",
+    "macro_11": "섹터·산업 담당",
+    "macro_12": "부동산 담당"
+   }
+  },
+  {
+   "id": "alab_fin",
+   "title": "아스테라랩스 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "수줍음",
+    "대담함",
+    "원칙주의"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "서예",
+    "드립 커피"
+   ],
+   "quirk": "\"리스크부터 봅시다\"",
+   "tendency": {
+    "optimism": -0.0,
+    "trend": -0.78,
+    "risk": 0.87,
+    "conviction": 0.29
+   },
+   "mood": 0.622,
+   "stress": 0.296,
+   "reputation": 41.2,
+   "market_view": -0.145,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "alab_fin_ra",
+     "title": "아스테라랩스 재무 리서치 어시스턴트",
+     "aff": 72.6
+    },
+    {
+     "id": "alab_sr",
+     "title": "아스테라랩스 수석",
+     "aff": 56.7
+    },
+    {
+     "id": "alab_biz",
+     "title": "아스테라랩스 사업 담당 애널리스트",
+     "aff": 52.2
+    },
+    {
+     "id": "nvda_fin_ra",
+     "title": "엔비디아 재무 리서치 어시스턴트",
+     "aff": 49.0
+    },
+    {
+     "id": "mu_fin",
+     "title": "마이크론 재무 담당 애널리스트",
+     "aff": 48.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "alab_fin_ra": "아스테라랩스 재무 리서치 어시스턴트",
+    "alab_sr": "아스테라랩스 수석",
+    "alab_biz": "아스테라랩스 사업 담당 애널리스트",
+    "nvda_fin_ra": "엔비디아 재무 리서치 어시스턴트",
+    "mu_fin": "마이크론 재무 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "ta_1_ra": "기술적분석 리서치 어시스턴트",
+    "quant_0_ra": "집계 퀀트 리서치 어시스턴트",
+    "quant_1_ra": "채점 퀀트 리서치 어시스턴트",
+    "quant_2_ra": "구간 보정 퀀트 리서치 어시스턴트",
+    "oil_1_ra": "원유 수급 리서치 어시스턴트",
+    "oil_2_ra": "에너지 지정학 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "alab_fin_ra",
+   "title": "아스테라랩스 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "수다쟁이",
+    "차분함",
+    "허당미"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "드립 커피",
+    "SF 소설"
+   ],
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "tendency": {
+    "optimism": 0.29,
+    "trend": -0.17,
+    "risk": 0.07,
+    "conviction": 0.68
+   },
+   "mood": 0.575,
+   "stress": 0.294,
+   "reputation": 33.9,
+   "market_view": -0.009,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "alab_fin",
+     "title": "아스테라랩스 재무 담당 애널리스트",
+     "aff": 72.6
+    },
+    {
+     "id": "tsm_biz",
+     "title": "TSMC 사업 담당 애널리스트",
+     "aff": 59.0
+    },
+    {
+     "id": "nvda_sr",
+     "title": "엔비디아 수석",
+     "aff": 55.2
+    },
+    {
+     "id": "intc_sr",
+     "title": "인텔 수석",
+     "aff": 47.7
+    },
+    {
+     "id": "tsm_sr",
+     "title": "TSMC 수석",
+     "aff": 47.7
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "alab_fin": "아스테라랩스 재무 담당 애널리스트",
+    "tsm_biz": "TSMC 사업 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "intc_sr": "인텔 수석",
+    "tsm_sr": "TSMC 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "lab_8_r": "철학 연구원",
+    "lab_intl_0": "해외협력 코디네이터",
+    "lab_intl_1": "지사 운영 코디네이터",
+    "lab_intl_2": "유럽·미주 권역 코디네이터",
+    "lab_intl_3": "아시아 권역 코디네이터",
+    "lab_intl_4": "인도·중동·러시아 권역 코디네이터"
+   }
+  },
+  {
+   "id": "alab_sr",
+   "title": "아스테라랩스 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "수다쟁이",
+    "유머러스",
+    "의리파"
+   ],
+   "work_style": "숫자를 세 번 검산한 뒤에야 보낸다",
+   "hobby": [
+    "퍼즐",
+    "필름 카메라"
+   ],
+   "quirk": "\"표본이 얼마예요?\"",
+   "tendency": {
+    "optimism": -0.38,
+    "trend": -0.99,
+    "risk": 0.63,
+    "conviction": 0.83
+   },
+   "mood": 0.7040000000000001,
+   "stress": 0.252,
+   "reputation": 54.699999999999974,
+   "market_view": -0.178,
+   "recent": {
+    "approved": 16,
+    "rejected": 6,
+    "praised": 1
+   },
+   "close": [
+    {
+     "id": "head_semi",
+     "title": "반도체 과장",
+     "aff": 68.9
+    },
+    {
+     "id": "alab_fin",
+     "title": "아스테라랩스 재무 담당 애널리스트",
+     "aff": 56.7
+    },
+    {
+     "id": "alab_biz",
+     "title": "아스테라랩스 사업 담당 애널리스트",
+     "aff": 54.9
+    },
+    {
+     "id": "mu_biz",
+     "title": "마이크론 사업 담당 애널리스트",
+     "aff": 53.1
+    },
+    {
+     "id": "amd_sr",
+     "title": "AMD 수석",
+     "aff": 53.1
+    }
+   ],
+   "rivals": [
+    {
+     "id": "nvda_sr",
+     "title": "엔비디아 수석",
+     "riv": 72
+    },
+    {
+     "id": "tsm_sr",
+     "title": "TSMC 수석",
+     "riv": 69
+    }
+   ],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "head_semi": "반도체 과장",
+    "alab_fin": "아스테라랩스 재무 담당 애널리스트",
+    "alab_biz": "아스테라랩스 사업 담당 애널리스트",
+    "mu_biz": "마이크론 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "macro_4_ra": "주식·밸류에이션 리서치 어시스턴트",
+    "macro_5_ra": "배당 리서치 어시스턴트",
+    "macro_6_ra": "지수 리서치 어시스턴트",
+    "macro_7_ra": "펀드 리서치 어시스턴트",
+    "macro_8_ra": "지표통계 리서치 어시스턴트",
+    "macro_9_ra": "선물 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "amd_biz",
+   "title": "AMD 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "차분함",
+    "원칙주의",
+    "의리파"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "바둑",
+    "미술관 순례"
+   ],
+   "quirk": "\"이건 가설입니다\"",
+   "tendency": {
+    "optimism": 0.75,
+    "trend": -0.32,
+    "risk": 0.02,
+    "conviction": 0.89
+   },
+   "mood": 0.635,
+   "stress": 0.258,
+   "reputation": 44.4,
+   "market_view": 0.29,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "mu_biz",
+     "title": "마이크론 사업 담당 애널리스트",
+     "aff": 55.0
+    },
+    {
+     "id": "mu_fin_ra",
+     "title": "마이크론 재무 리서치 어시스턴트",
+     "aff": 53.1
+    },
+    {
+     "id": "amd_sr",
+     "title": "AMD 수석",
+     "aff": 52
+    },
+    {
+     "id": "amd_biz_ra",
+     "title": "AMD 사업 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "amd_fin",
+     "title": "AMD 재무 담당 애널리스트",
+     "aff": 48
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "mu_biz": "마이크론 사업 담당 애널리스트",
+    "mu_fin_ra": "마이크론 재무 리서치 어시스턴트",
+    "amd_sr": "AMD 수석",
+    "amd_biz_ra": "AMD 사업 리서치 어시스턴트",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "intc_sr": "인텔 수석",
+    "chairman": "회장",
+    "chair_sec1": "일정 조율 비서",
+    "chair_sec2": "업무 분장 비서",
+    "chair_sec3": "업무 보고 비서",
+    "vc": "부회장",
+    "vc_sec1": "부회장 비서"
+   }
+  },
+  {
+   "id": "amd_biz_ra",
+   "title": "AMD 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "차분함",
+    "유머러스",
+    "예민함"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "베이킹",
+    "마라톤"
+   ],
+   "quirk": "\"리스크부터 봅시다\"",
+   "tendency": {
+    "optimism": 0.69,
+    "trend": -0.82,
+    "risk": 0.73,
+    "conviction": 0.1
+   },
+   "mood": 0.5710000000000001,
+   "stress": 0.3,
+   "reputation": 30.4,
+   "market_view": 0.202,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "tsm_fin_ra",
+     "title": "TSMC 재무 리서치 어시스턴트",
+     "aff": 56.1
+    },
+    {
+     "id": "intc_biz_ra",
+     "title": "인텔 사업 리서치 어시스턴트",
+     "aff": 52.4
+    },
+    {
+     "id": "amd_biz",
+     "title": "AMD 사업 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "amd_fin",
+     "title": "AMD 재무 담당 애널리스트",
+     "aff": 49.8
+    },
+    {
+     "id": "intc_biz",
+     "title": "인텔 사업 담당 애널리스트",
+     "aff": 49.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "tsm_fin_ra": "TSMC 재무 리서치 어시스턴트",
+    "intc_biz_ra": "인텔 사업 리서치 어시스턴트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "intc_biz": "인텔 사업 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "lab_intl_2": "유럽·미주 권역 코디네이터",
+    "lab_intl_3": "아시아 권역 코디네이터",
+    "lab_intl_4": "인도·중동·러시아 권역 코디네이터",
+    "records_0": "기록연구팀장",
+    "records_1": "기록 보존 담당",
+    "records_2": "자료 정리·폐기 담당"
+   }
+  },
+  {
+   "id": "amd_fin",
+   "title": "AMD 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "모범생",
+    "완벽주의",
+    "카리스마"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "피아노",
+    "등산"
+   ],
+   "quirk": "\"결론부터 말씀드리면\"",
+   "tendency": {
+    "optimism": 0.45,
+    "trend": -0.48,
+    "risk": 0.29,
+    "conviction": 0.64
+   },
+   "mood": 0.618,
+   "stress": 0.294,
+   "reputation": 43.7,
+   "market_view": 0.205,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "intc_biz_ra",
+     "title": "인텔 사업 리서치 어시스턴트",
+     "aff": 65.2
+    },
+    {
+     "id": "amd_sr",
+     "title": "AMD 수석",
+     "aff": 53.9
+    },
+    {
+     "id": "tsm_fin_ra",
+     "title": "TSMC 재무 리서치 어시스턴트",
+     "aff": 53.1
+    },
+    {
+     "id": "amd_fin_ra",
+     "title": "AMD 재무 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "amd_biz_ra",
+     "title": "AMD 사업 리서치 어시스턴트",
+     "aff": 49.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "intc_biz_ra": "인텔 사업 리서치 어시스턴트",
+    "amd_sr": "AMD 수석",
+    "tsm_fin_ra": "TSMC 재무 리서치 어시스턴트",
+    "amd_fin_ra": "AMD 재무 리서치 어시스턴트",
+    "amd_biz_ra": "AMD 사업 리서치 어시스턴트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "intc_sr": "인텔 수석",
+    "lab_3": "경영학 연구실장",
+    "lab_3_s": "경영학 선임연구원",
+    "lab_3_r": "경영학 연구원",
+    "lab_4": "법학·정책학 연구실장",
+    "lab_4_s": "법학·정책학 선임연구원",
+    "lab_4_r": "법학·정책학 연구원"
+   }
+  },
+  {
+   "id": "amd_fin_ra",
+   "title": "AMD 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "차분함",
+    "끈질김",
+    "고집 셈"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "프랑스 요리",
+    "베이킹"
+   ],
+   "quirk": "\"표본이 얼마예요?\"",
+   "tendency": {
+    "optimism": -0.54,
+    "trend": 0.77,
+    "risk": 0.76,
+    "conviction": 0.71
+   },
+   "mood": 0.665,
+   "stress": 0.27899999999999997,
+   "reputation": 32.7,
+   "market_view": -0.121,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "mu_sr",
+     "title": "마이크론 수석",
+     "aff": 55.2
+    },
+    {
+     "id": "amd_fin",
+     "title": "AMD 재무 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "intc_biz_ra",
+     "title": "인텔 사업 리서치 어시스턴트",
+     "aff": 49.1
+    },
+    {
+     "id": "amd_biz_ra",
+     "title": "AMD 사업 리서치 어시스턴트",
+     "aff": 48.2
+    },
+    {
+     "id": "mu_biz_ra",
+     "title": "마이크론 사업 리서치 어시스턴트",
+     "aff": 46.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "mu_sr": "마이크론 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "intc_biz_ra": "인텔 사업 리서치 어시스턴트",
+    "amd_biz_ra": "AMD 사업 리서치 어시스턴트",
+    "mu_biz_ra": "마이크론 사업 리서치 어시스턴트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "quant_1": "채점 담당 퀀트",
+    "quant_2": "구간 보정 담당 퀀트",
+    "oil_0": "유가 분석팀장",
+    "oil_1": "원유 수급 담당",
+    "oil_2": "에너지 지정학 담당",
+    "sns_0": "여론 분석팀장"
+   }
+  },
+  {
+   "id": "amd_sr",
+   "title": "AMD 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "다정함",
+    "겸손함",
+    "의리파"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "고양이 집사",
+    "프랑스 요리"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": -0.71,
+    "trend": 0.66,
+    "risk": 0.56,
+    "conviction": 0.39
+   },
+   "mood": 0.5660000000000001,
+   "stress": 0.43699999999999994,
+   "reputation": 52.29999999999997,
+   "market_view": -0.156,
+   "recent": {
+    "approved": 16,
+    "rejected": 8,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "head_semi",
+     "title": "반도체 과장",
+     "aff": 70.9
+    },
+    {
+     "id": "tsm_biz_ra",
+     "title": "TSMC 사업 리서치 어시스턴트",
+     "aff": 61.6
+    },
+    {
+     "id": "amd_fin",
+     "title": "AMD 재무 담당 애널리스트",
+     "aff": 53.9
+    },
+    {
+     "id": "alab_sr",
+     "title": "아스테라랩스 수석",
+     "aff": 53.1
+    },
+    {
+     "id": "amd_biz",
+     "title": "AMD 사업 담당 애널리스트",
+     "aff": 52
+    }
+   ],
+   "rivals": [
+    {
+     "id": "intc_sr",
+     "title": "인텔 수석",
+     "riv": 72.0
+    },
+    {
+     "id": "nvda_sr",
+     "title": "엔비디아 수석",
+     "riv": 71
+    }
+   ],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "head_semi": "반도체 과장",
+    "tsm_biz_ra": "TSMC 사업 리서치 어시스턴트",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "alab_sr": "아스테라랩스 수석",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "intc_sr": "인텔 수석",
+    "lab_sec1": "연구소장 비서",
+    "lab_sec2": "연구소장 비서",
+    "lab_0": "통계·데이터사이언스 연구실장",
+    "lab_0_s": "통계·데이터사이언스 선임연구원",
+    "lab_0_r": "통계·데이터사이언스 연구원",
+    "lab_1": "컴퓨터공학·AI·보안 연구실장"
+   }
+  },
+  {
+   "id": "intc_biz",
+   "title": "인텔 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "꼼꼼함",
+    "카리스마",
+    "과묵함"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "요트",
+    "마라톤"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": 0.27,
+    "trend": -0.7,
+    "risk": 0.36,
+    "conviction": 0.91
+   },
+   "mood": 0.523,
+   "stress": 0.294,
+   "reputation": 39.5,
+   "market_view": 0.092,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "intc_biz_ra",
+     "title": "인텔 사업 리서치 어시스턴트",
+     "aff": 55.2
+    },
+    {
+     "id": "nvda_biz_ra",
+     "title": "엔비디아 사업 리서치 어시스턴트",
+     "aff": 54.2
+    },
+    {
+     "id": "intc_sr",
+     "title": "인텔 수석",
+     "aff": 52
+    },
+    {
+     "id": "intc_fin",
+     "title": "인텔 재무 담당 애널리스트",
+     "aff": 49.8
+    },
+    {
+     "id": "amd_biz_ra",
+     "title": "AMD 사업 리서치 어시스턴트",
+     "aff": 49.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "intc_biz_ra": "인텔 사업 리서치 어시스턴트",
+    "nvda_biz_ra": "엔비디아 사업 리서치 어시스턴트",
+    "intc_sr": "인텔 수석",
+    "intc_fin": "인텔 재무 담당 애널리스트",
+    "amd_biz_ra": "AMD 사업 리서치 어시스턴트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "macro_11": "섹터·산업 담당",
+    "macro_12": "부동산 담당",
+    "reg_0": "규제·뉴스 데스크장",
+    "reg_1": "감독·법률 담당",
+    "reg_2": "정치·뉴스 담당",
+    "ta_0": "기술적분석 수석"
+   }
+  },
+  {
+   "id": "intc_biz_ra",
+   "title": "인텔 사업 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "카리스마",
+    "예민함",
+    "경쟁적"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "등산",
+    "베이킹"
+   ],
+   "quirk": "\"일단 커피부터요\"",
+   "tendency": {
+    "optimism": 0.13,
+    "trend": 0.13,
+    "risk": 0.65,
+    "conviction": 0.84
+   },
+   "mood": 0.5720000000000001,
+   "stress": 0.296,
+   "reputation": 32.7,
+   "market_view": 0.068,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "amd_fin",
+     "title": "AMD 재무 담당 애널리스트",
+     "aff": 65.2
+    },
+    {
+     "id": "intc_sr",
+     "title": "인텔 수석",
+     "aff": 57.2
+    },
+    {
+     "id": "tsm_fin",
+     "title": "TSMC 재무 담당 애널리스트",
+     "aff": 56.9
+    },
+    {
+     "id": "intc_biz",
+     "title": "인텔 사업 담당 애널리스트",
+     "aff": 55.2
+    },
+    {
+     "id": "amd_biz_ra",
+     "title": "AMD 사업 리서치 어시스턴트",
+     "aff": 52.4
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "intc_sr": "인텔 수석",
+    "tsm_fin": "TSMC 재무 담당 애널리스트",
+    "intc_biz": "인텔 사업 담당 애널리스트",
+    "amd_biz_ra": "AMD 사업 리서치 어시스턴트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "macro_3_ra": "인수·합병 리서치 어시스턴트",
+    "macro_4_ra": "주식·밸류에이션 리서치 어시스턴트",
+    "macro_5_ra": "배당 리서치 어시스턴트",
+    "macro_6_ra": "지수 리서치 어시스턴트",
+    "macro_7_ra": "펀드 리서치 어시스턴트",
+    "macro_8_ra": "지표통계 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "intc_fin",
+   "title": "인텔 재무 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "m",
+   "personality": [
+    "자유분방",
+    "츤데레",
+    "뚝심"
+   ],
+   "work_style": "혼자 깊게 파고든 뒤 한 번에 공유한다",
+   "hobby": [
+    "새벽 러닝",
+    "피아노"
+   ],
+   "quirk": "\"반대로 생각해 보면요\"",
+   "tendency": {
+    "optimism": -0.97,
+    "trend": -0.2,
+    "risk": 0.33,
+    "conviction": 0.91
+   },
+   "mood": 0.702,
+   "stress": 0.294,
+   "reputation": 46.5,
+   "market_view": -0.34,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "nvda_biz_ra",
+     "title": "엔비디아 사업 리서치 어시스턴트",
+     "aff": 58.0
+    },
+    {
+     "id": "intc_sr",
+     "title": "인텔 수석",
+     "aff": 52
+    },
+    {
+     "id": "intc_fin_ra",
+     "title": "인텔 재무 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "intc_biz",
+     "title": "인텔 사업 담당 애널리스트",
+     "aff": 49.8
+    },
+    {
+     "id": "alab_sr",
+     "title": "아스테라랩스 수석",
+     "aff": 48.0
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "nvda_biz_ra": "엔비디아 사업 리서치 어시스턴트",
+    "intc_sr": "인텔 수석",
+    "intc_fin_ra": "인텔 재무 리서치 어시스턴트",
+    "intc_biz": "인텔 사업 담당 애널리스트",
+    "alab_sr": "아스테라랩스 수석",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "lab_intl_3": "아시아 권역 코디네이터",
+    "lab_intl_4": "인도·중동·러시아 권역 코디네이터",
+    "records_0": "기록연구팀장",
+    "records_1": "기록 보존 담당",
+    "records_2": "자료 정리·폐기 담당",
+    "records_3": "정기 간행물 담당"
+   }
+  },
+  {
+   "id": "intc_fin_ra",
+   "title": "인텔 재무 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "원칙주의",
+    "열정적",
+    "츤데레"
+   ],
+   "work_style": "새벽형. 개장 세 시간 전에 이미 자리에 있다",
+   "hobby": [
+    "필름 카메라",
+    "요트"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": 0.62,
+    "trend": 0.21,
+    "risk": 0.11,
+    "conviction": 0.36
+   },
+   "mood": 0.617,
+   "stress": 0.263,
+   "reputation": 29.0,
+   "market_view": 0.146,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "nvda_biz_ra",
+     "title": "엔비디아 사업 리서치 어시스턴트",
+     "aff": 61.9
+    },
+    {
+     "id": "intc_fin",
+     "title": "인텔 재무 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "tsm_fin_ra",
+     "title": "TSMC 재무 리서치 어시스턴트",
+     "aff": 51.1
+    },
+    {
+     "id": "tsm_biz",
+     "title": "TSMC 사업 담당 애널리스트",
+     "aff": 48.8
+    },
+    {
+     "id": "alab_fin",
+     "title": "아스테라랩스 재무 담당 애널리스트",
+     "aff": 47.7
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "nvda_biz_ra": "엔비디아 사업 리서치 어시스턴트",
+    "intc_fin": "인텔 재무 담당 애널리스트",
+    "tsm_fin_ra": "TSMC 재무 리서치 어시스턴트",
+    "tsm_biz": "TSMC 사업 담당 애널리스트",
+    "alab_fin": "아스테라랩스 재무 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "admin_2": "배포 매니저",
+    "cafe_0": "바리스타",
+    "lab_head": "연구소장",
+    "lab_deputy": "연구소 부소장",
+    "lab_sec1": "연구소장 비서",
+    "lab_sec2": "연구소장 비서"
+   }
+  },
+  {
+   "id": "intc_sr",
+   "title": "인텔 수석",
+   "rank": "수석 애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "완벽주의",
+    "겸손함",
+    "뚝심"
+   ],
+   "work_style": "숫자를 세 번 검산한 뒤에야 보낸다",
+   "hobby": [
+    "등산",
+    "수영"
+   ],
+   "quirk": "\"제 판단은 이렇습니다\"",
+   "tendency": {
+    "optimism": -0.15,
+    "trend": 0.77,
+    "risk": 0.95,
+    "conviction": 0.87
+   },
+   "mood": 1,
+   "stress": 0.171,
+   "reputation": 72.90000000000002,
+   "market_view": -0.058,
+   "recent": {
+    "approved": 16,
+    "rejected": 1,
+    "praised": 10
+   },
+   "close": [
+    {
+     "id": "head_semi",
+     "title": "반도체 과장",
+     "aff": 88.7
+    },
+    {
+     "id": "intc_biz_ra",
+     "title": "인텔 사업 리서치 어시스턴트",
+     "aff": 57.2
+    },
+    {
+     "id": "tsm_sr",
+     "title": "TSMC 수석",
+     "aff": 56.6
+    },
+    {
+     "id": "intc_fin",
+     "title": "인텔 재무 담당 애널리스트",
+     "aff": 52
+    },
+    {
+     "id": "intc_biz",
+     "title": "인텔 사업 담당 애널리스트",
+     "aff": 52
+    }
+   ],
+   "rivals": [
+    {
+     "id": "amd_sr",
+     "title": "AMD 수석",
+     "riv": 72.0
+    },
+    {
+     "id": "mu_sr",
+     "title": "마이크론 수석",
+     "riv": 66
+    }
+   ],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "head_semi": "반도체 과장",
+    "intc_biz_ra": "인텔 사업 리서치 어시스턴트",
+    "tsm_sr": "TSMC 수석",
+    "intc_fin": "인텔 재무 담당 애널리스트",
+    "intc_biz": "인텔 사업 담당 애널리스트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "lab_6_s": "언론·미디어 선임연구원",
+    "lab_6_r": "언론·미디어 연구원",
+    "lab_7": "심리·정치·지리학 연구실장",
+    "lab_7_s": "심리·정치·지리학 선임연구원",
+    "lab_7_r": "심리·정치·지리학 연구원",
+    "lab_8": "철학 연구실장"
+   }
+  },
+  {
+   "id": "mu_biz",
+   "title": "마이크론 사업 담당 애널리스트",
+   "rank": "애널리스트",
+   "dept": "RA 미시",
+   "gender": "f",
+   "personality": [
+    "예민함",
+    "원칙주의",
+    "뚝심"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "드립 커피",
+    "미술관 순례"
+   ],
+   "quirk": "\"반증 조건은요?\"",
+   "tendency": {
+    "optimism": 0.32,
+    "trend": -0.6,
+    "risk": 0.69,
+    "conviction": 0.53
+   },
+   "mood": 0.736,
+   "stress": 0.3,
+   "reputation": 40.9,
+   "market_view": -0.308,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "amd_biz",
+     "title": "AMD 사업 담당 애널리스트",
+     "aff": 55.0
+    },
+    {
+     "id": "alab_sr",
+     "title": "아스테라랩스 수석",
+     "aff": 53.1
+    },
+    {
+     "id": "mu_sr",
+     "title": "마이크론 수석",
+     "aff": 52
+    },
+    {
+     "id": "mu_biz_ra",
+     "title": "마이크론 사업 리서치 어시스턴트",
+     "aff": 52
+    },
+    {
+     "id": "nvda_sr",
+     "title": "엔비디아 수석",
+     "aff": 51.4
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "amd_biz": "AMD 사업 담당 애널리스트",
+    "alab_sr": "아스테라랩스 수석",
+    "mu_sr": "마이크론 수석",
+    "mu_biz_ra": "마이크론 사업 리서치 어시스턴트",
+    "nvda_sr": "엔비디아 수석",
+    "nvda_fin": "엔비디아 재무 담당 애널리스트",
+    "nvda_biz": "엔비디아 사업 담당 애널리스트",
+    "amd_sr": "AMD 수석",
+    "amd_fin": "AMD 재무 담당 애널리스트",
+    "hr_2": "교육 담당",
+    "hr_3": "조직·배치 담당",
+    "hr_4": "조직문화 담당",
+    "admin_0": "서무 매니저",
+    "admin_1": "운영 매니저",
+    "admin_2": "배포 매니저"
+   }
+  }
+ ]
+}

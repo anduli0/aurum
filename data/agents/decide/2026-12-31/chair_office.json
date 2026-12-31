@@ -1,0 +1,31 @@
+{
+ "team": "chair_office",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "chairman",
+   "intent": "한 해 마지막 보고를 꼼꼼히 듣고 내년 기준을 짚어주겠다",
+   "coffee_with": [
+    "vc"
+   ],
+   "lunch_with": [
+    "vc",
+    "chair_sec3",
+    "records_0"
+   ],
+   "talk": [
+    "결론부터 말씀드리면, 올해 수고 많았습니다",
+    "틀린 예측은 고쳐서 내년에 이깁시다"
+   ],
+   "topic": "연간 회고",
+   "meeting_stance": "agree",
+   "meeting_line": "결론부터 말씀드리면, 내년 기준은 더 높입니다",
+   "dm": {
+    "to": "chair_sec3",
+    "text": "연간 보고 요약본 오전 중 부탁합니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

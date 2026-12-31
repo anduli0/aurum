@@ -3,6 +3,8 @@
 2026-12-30 오너 지시: 명문대 위주, 업무와 전공·경력 매칭, 직무 다변화, 프로필 강화, 외모·성격 다변화.
 직원은 모두 가상의 AI 캐릭터다. 전 직장은 실명 없이 업종으로만 적는다.
 """
+import re
+
 
 HYPS = ["하버드대", "예일대", "프린스턴대", "스탠퍼드대"]
 OTHER = ["MIT", "펜실베이니아대 와튼스쿨", "컬럼비아대", "시카고대", "옥스퍼드대", "케임브리지대", "런던정경대(LSE)",
@@ -44,6 +46,7 @@ BG = {
     "ir": ("IR·PB 출신", ["상장사 IR 담당"], ["프라이빗 뱅크 시니어 PB"]),
     "vc": ("벤처캐피털 출신", ["벤처캐피털 심사역"], ["성장투자 펀드 수석 심사역"]),
     "thinktank": ("싱크탱크 출신", ["정책 연구원 연구위원"], ["싱크탱크 선임연구위원", "국제기구 정책 자문관"]),
+    "cafe": ("호텔 카페 출신", ["특급 호텔 라운지 바리스타"], ["스페셜티 커피 로스터리 헤드 바리스타"]),
     "technical": ("트레이딩 데스크 출신", ["투자은행 주식 트레이더"], ["프랍 트레이딩펌 차트 전략가"]),
 }
 
@@ -170,21 +173,27 @@ def spec(sid, title, dept, desk):
         return ["ir", "consulting"], ["biz", "psych", "econ"], ["MBA"], ["고객", "종목 요청", "접수", "회신", "편입", "편출"], "cert_fin"
     if sid.startswith("hr_"):
         return ["hr", "consulting"], ["psych", "biz", "soc"], ["조직심리학 석사", "MBA"], ["인사", "채용", "평가", "보상", "교육", "승진", "배치", "조직문화"], "none"
+    if sid.startswith("records_"):
+        return ["ops", "thinktank"], ["cs", "pubpol", "journ"], ["기록관리학 석사", "공학 석사"], ["기록 보존", "아카이브", "자료 정리", "데이터 최적화", "정기 간행물"], "none"
+    if sid.startswith("cafe_"):
+        return ["cafe"], ["biz"], ["MBA"], ["커피", "바리스타", "카페", "라떼아트"], "none"
     if sid.startswith("admin_"):
         return ["ops", "startup"], ["cs", "ie", "biz"], ["공학 석사"], ["운영", "서무", "배포", "수집", "서버", "자동화"], "none"
     if sid.startswith("comp_") or sid == "audit_head":
         return ["regulator", "audit", "law"], ["law", "acct", "pubpol"], ["법학전문석사(JD)", "회계학 석사"], ["컴플라이언스", "감사", "팩트체크", "위험 관리", "내부규칙", "고충", "레드팀"], "cert_law"
-    if sid.startswith("lab_") and sid[4:].isdigit():
-        i = int(sid[4:])
+    if re.fullmatch(r"lab_\d+(_s|_r)?", sid):
+        i = int(sid.split("_")[1])
         bg = [["statprof"], ["prof", "bigtech"], ["econprof"], ["prof", "consulting"], ["law", "thinktank"], ["thinktank"],
               ["journalist"], ["prof", "thinktank"], ["prof"]][i]
         mj = [["stat", "math"], ["cs"], ["econ"], ["biz"], ["law", "pubpol"], ["ir"], ["journ"], ["psych", "pol", "geo"], ["phil"]][i]
-        return bg, mj, [f"{M[mj[0]]} 박사"], ["연구 노트", "논문", title.replace(" 연구실장", "")], "acad"
+        return bg, mj, [f"{M[mj[0]]} 박사"], ["연구 노트", "논문", re.sub(r" (연구실장|선임연구원|연구원)$", "", title)], "acad"
     if sid.startswith("office_"):
-        return ["journalist", "thinktank", "sellside"], ["ir", "econ", "pol"], ["국제관계학 석사", "MBA"], ["해외 동향", "외신", "현지 시장", title.replace(" 사무소장", "")], "cert_fin"
+        return ["journalist", "thinktank", "sellside"], ["ir", "econ", "pol"], ["국제관계학 석사", "MBA"], ["해외 동향", "외신", "현지 시장", title.split(" ")[0]], "cert_fin"
+    if sid.startswith("brief_"):
+        return ["journalist", "thinktank", "hr"], ["journ", "econ", "pol", "soc"], ["언론정보학 석사", "MBA"], ["시사 브리핑", "사내 교육", "교육자료", "정보 공유", "공지", "외부 강사"], "none"
     if "sec" in sid:
         return ["secretary"], ["biz", "ir", "ling"], ["MBA"], ["일정", "의전", "보고", "브리핑"], "none"
-    if sid == "lab_head":
+    if sid in ("lab_head", "lab_deputy"):
         return ["econprof", "prof"], ["econ", "stat"], ["경제학 박사"], ["연구소", "연구 총괄"], "acad"
     if sid == "ce":
         return ["econprof", "centralbank"], ["econ"], ["경제학 박사"], ["거시 판단", "경제 전망", "금리"], "acad"
@@ -204,7 +213,7 @@ def make(sid, title, rank, dept, desk, r, new_hire=False):
     if ra:
         kws = ["자료 수집", "데이터 정리", "보조", "리서치 어시스턴트"] + kws
     bg = BG[r.choice(bgs)]
-    senior = rank in ("회장", "부회장", "C-Level", "연구소장", "감사본부장", "과장", "수석 애널리스트", "팀장") or sid.startswith(("lab_", "office_"))
+    senior = rank in ("회장", "부회장", "C-Level", "연구소장", "부소장", "감사본부장", "과장", "수석 애널리스트", "팀장", "연구실장", "선임연구원", "지사장")
     school = lambda: r.choice(HYPS) if r.random() < 0.72 else r.choice(OTHER)
     major = M[r.choice(majors)]
     grad_year = r.randint(2021, 2025) if ra else r.randint(1988, 2000) if rank in ("회장", "부회장") else r.randint(1996, 2010) if senior else r.randint(2010, 2021)
@@ -249,9 +258,26 @@ F_SHOES = ["#17181c", "#c99a7a", "#6b1f2a", "#ece4d4"]
 M_SHOES = ["#3a2418", "#17181c", "#5b3a24"]
 
 
+SKIN_W = [0.24, 0.24, 0.2, 0.14, 0.09, 0.05, 0.04]  # 2026-12-31 오너 지시: 밝은 피부톤 비중을 높인다
+
+
+def skin(r, salt=""):
+    """예전과 같은 난수 하나를 쓰고(다른 외모가 바뀌지 않게) 그 순위를 가중 분포로 옮긴다. 칸 안의 위치는 salt 해시로 정한다."""
+    import hashlib
+    u = int(hashlib.md5(salt.encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+    q = (SKIN.index(r.choice(SKIN)) + u) / len(SKIN)
+    acc = 0
+    for c, w in zip(SKIN, SKIN_W):
+        acc += w
+        if q <= acc:
+            return c
+    return SKIN[-1]
+
+
 def look(g, old, r):
+    k = r.getstate()[1][:4]  # 이 사람의 난수 상태를 칸 안 위치의 씨앗으로 쓴다 (난수를 더 뽑지 않는다)
     return {
-        "g": g, "skin": r.choice(SKIN), "hair": r.choice(HAIR_GREY if old and r.random() < 0.6 else HAIR),
+        "g": g, "skin": skin(r, str(k)), "hair": r.choice(HAIR_GREY if old and r.random() < 0.6 else HAIR),
         "style": r.choice(M_STYLES if g == "m" else F_STYLES), "eyes": r.choice(EYES),
         "eye": r.choice(["round", "round", "sparkle", "droopy", "sharp", "smile"]),
         "brow": r.choice(["soft", "thick", "arched", "worried"]), "mouth": r.choice(["smile", "smile", "cat", "open", "small"]),
@@ -266,6 +292,25 @@ def look(g, old, r):
         "acc": sorted(r.sample(["watch", "square", "pearls", "scarf", "brooch", "earrings", "cuff"] if g == "f"
                                else ["watch", "square", "cuff"], 2)),
     }
+
+
+KNIT = ["#d9cbb0", "#2f3b55", "#3f5a46", "#7a2e38", "#b8895a", "#8a8d93", "#e8e2d4", "#5a4a6a"]
+CHINO = ["#c2ab84", "#4a5260", "#7b6a52", "#2f3440", "#9a8f7c"]
+
+
+def casual(look, sid, rank):
+    """연구소 복장: 니트·카디건·셔츠 차림, 넥타이 없음, 치노와 스니커즈. 소장·부소장·지사장은 넥타이 없는 정장."""
+    import hashlib
+    h = int(hashlib.md5(sid.encode()).hexdigest()[:8], 16)
+    if rank in ("연구소장", "부소장", "지사장"):
+        look.update({"dress": "suit", "tie_kind": "none", "vest": False})
+        return look
+    style = ["knit", "knit", "cardigan", "cardigan", "shirt", "suit"][h % 6]
+    look.update({"dress": style, "tie_kind": "none", "vest": False, "pattern": "plain",
+                 "suit": KNIT[(h >> 4) % len(KNIT)] if style != "suit" else look["suit"],
+                 "pants": CHINO[(h >> 8) % len(CHINO)], "bottom": "pants" if look["g"] == "m" or (h >> 12) % 3 else look["bottom"],
+                 "shoes": "#f2efe8" if (h >> 14) % 2 else look["shoes"], "sneaker": bool((h >> 14) % 2)})
+    return look
 
 
 # ---------- 과 분위기 (item 12): 방마다 말투와 속도가 다르다 ----------
@@ -285,6 +330,8 @@ VIBE = {
     "sns_desk": (0.55, "화면마다 타임라인. 말 한마디의 속뜻을 두고 토론한다", ["원문 전체를 읽어야 해요.", "단어 선택을 지난번과 비교해요.", "누구 들으라고 한 말일까요?", "말한 것보다 뺀 것을 봐요."]),
     "scout_desk": (0.45, "보물찾기 분위기. 후보 명단이 매일 바뀐다", ["이 회사 아세요?", "상장 서류 목록 훑을게요.", "실사표 채워 볼게요."]),
     "hr_desk": (0.50, "따뜻하다. 간식 바구니와 생일 달력", ["이번 달 생일자 세 분이에요.", "교육 일정 잡았어요.", "면담 어떠셨어요?"]),
+    "lobby_cafe": (0.55, "원두 볶는 냄새와 낮은 재즈. 층이 다른 사람들이 여기서 만난다", ["라떼 아트 하트로 할게요.", "오늘 원두는 에티오피아예요.", "늘 드시던 걸로요?"]),
+    "records_desk": (0.20, "서고처럼 조용하다. 라벨기 소리와 보존 기한 달력", ["이 자료 보존 기한이 언제죠?", "중복본은 정리했어요.", "원본은 절대 안 지웁니다."]),
     "admin_desk": (0.40, "묵묵하고 든든하다. 뭐든 여기 물어보면 된다", ["회의실 잡아 뒀어요.", "비품 채웠습니다."]),
     "client_desk": (0.60, "밝고 정중하다. 전화벨과 미소", ["요청서 잘 받았습니다.", "회신 문안 봐 주세요.", "고객 응대는 우리가 최고죠."]),
     "ops_desk": (0.20, "상황판 앞 야간 근무. 초록불이면 평화롭다", ["수집 정상입니다.", "배포 끝났어요.", "재시도 한 번 있었어요."]),

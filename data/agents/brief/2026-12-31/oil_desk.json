@@ -1,0 +1,404 @@
+{
+ "date": "2026-12-31",
+ "team": "oil_desk",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "oil_0",
+   "title": "유가 분석팀장",
+   "rank": "팀장",
+   "dept": "유가 분석",
+   "gender": "m",
+   "personality": [
+    "모범생",
+    "대담함",
+    "의리파"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "체스",
+    "퍼즐"
+   ],
+   "quirk": "\"반대로 생각해 보면요\"",
+   "tendency": {
+    "optimism": 0.5,
+    "trend": -0.28,
+    "risk": 0.12,
+    "conviction": 0.25
+   },
+   "mood": 0.548,
+   "stress": 0.44099999999999995,
+   "reputation": 54.199999999999974,
+   "market_view": 0.042,
+   "recent": {
+    "approved": 13,
+    "rejected": 4,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "oil_1",
+     "title": "원유 수급 담당",
+     "aff": 58.9
+    },
+    {
+     "id": "oil_2",
+     "title": "에너지 지정학 담당",
+     "aff": 57.4
+    },
+    {
+     "id": "oil_1_ra",
+     "title": "원유 수급 리서치 어시스턴트",
+     "aff": 44.6
+    },
+    {
+     "id": "head_macro",
+     "title": "거시 과장",
+     "aff": 42.1
+    },
+    {
+     "id": "or_fin",
+     "title": "로레알 재무 담당 애널리스트",
+     "aff": 38.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "06:46 거시 아침 조율",
+    "11:30 과장급 회의"
+   ],
+   "branch": null,
+   "candidates": {
+    "oil_1": "원유 수급 담당",
+    "oil_2": "에너지 지정학 담당",
+    "oil_1_ra": "원유 수급 리서치 어시스턴트",
+    "head_macro": "거시 과장",
+    "or_fin": "로레알 재무 담당 애널리스트",
+    "oil_2_ra": "에너지 지정학 리서치 어시스턴트",
+    "spcx_fin_ra": "스페이스X 재무 리서치 어시스턴트",
+    "spcx_biz_ra": "스페이스X 사업 리서치 어시스턴트",
+    "tsla_fin_ra": "테슬라 재무 리서치 어시스턴트",
+    "tsla_biz_ra": "테슬라 사업 리서치 어시스턴트",
+    "kr_fin_ra": "크로거 재무 리서치 어시스턴트",
+    "kr_biz_ra": "크로거 사업 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "oil_1",
+   "title": "원유 수급 담당",
+   "rank": "애널리스트",
+   "dept": "유가 분석",
+   "gender": "m",
+   "personality": [
+    "자유분방",
+    "츤데레",
+    "원칙주의"
+   ],
+   "work_style": "말보다 표로 설득한다",
+   "hobby": [
+    "보드게임",
+    "서예"
+   ],
+   "quirk": "\"반대로 생각해 보면요\"",
+   "tendency": {
+    "optimism": -0.52,
+    "trend": -0.92,
+    "risk": 0.25,
+    "conviction": 0.86
+   },
+   "mood": 0.685,
+   "stress": 0.3,
+   "reputation": 46.5,
+   "market_view": -0.14,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "oil_0",
+     "title": "유가 분석팀장",
+     "aff": 58.9
+    },
+    {
+     "id": "oil_1_ra",
+     "title": "원유 수급 리서치 어시스턴트",
+     "aff": 55.2
+    },
+    {
+     "id": "oil_2_ra",
+     "title": "에너지 지정학 리서치 어시스턴트",
+     "aff": 49.3
+    },
+    {
+     "id": "oil_2",
+     "title": "에너지 지정학 담당",
+     "aff": 47.6
+    },
+    {
+     "id": "macro_3_ra",
+     "title": "인수·합병 리서치 어시스턴트",
+     "aff": 42.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "oil_0": "유가 분석팀장",
+    "oil_1_ra": "원유 수급 리서치 어시스턴트",
+    "oil_2_ra": "에너지 지정학 리서치 어시스턴트",
+    "oil_2": "에너지 지정학 담당",
+    "macro_3_ra": "인수·합병 리서치 어시스턴트",
+    "cost_biz_ra": "코스트코 사업 리서치 어시스턴트",
+    "mc_fin_ra": "LVMH 재무 리서치 어시스턴트",
+    "mc_biz_ra": "LVMH 사업 리서치 어시스턴트",
+    "ker_fin_ra": "케링 재무 리서치 어시스턴트",
+    "ker_biz_ra": "케링 사업 리서치 어시스턴트",
+    "or_fin_ra": "로레알 재무 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "oil_1_ra",
+   "title": "원유 수급 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "유가 분석",
+   "gender": "m",
+   "personality": [
+    "쿨함",
+    "사교적",
+    "냉철함"
+   ],
+   "work_style": "새벽형. 개장 세 시간 전에 이미 자리에 있다",
+   "hobby": [
+    "SF 소설",
+    "첼로"
+   ],
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "tendency": {
+    "optimism": -0.61,
+    "trend": -0.4,
+    "risk": 0.42,
+    "conviction": 0.28
+   },
+   "mood": 0.633,
+   "stress": 0.3,
+   "reputation": 26.9,
+   "market_view": -0.209,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "oil_1",
+     "title": "원유 수급 담당",
+     "aff": 55.2
+    },
+    {
+     "id": "oil_2_ra",
+     "title": "에너지 지정학 리서치 어시스턴트",
+     "aff": 49.5
+    },
+    {
+     "id": "oil_0",
+     "title": "유가 분석팀장",
+     "aff": 44.6
+    },
+    {
+     "id": "oil_2",
+     "title": "에너지 지정학 담당",
+     "aff": 44.4
+    },
+    {
+     "id": "macro_11_ra",
+     "title": "섹터·산업 리서치 어시스턴트",
+     "aff": 35.2
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "oil_1": "원유 수급 담당",
+    "oil_2_ra": "에너지 지정학 리서치 어시스턴트",
+    "oil_0": "유가 분석팀장",
+    "oil_2": "에너지 지정학 담당",
+    "macro_11_ra": "섹터·산업 리서치 어시스턴트",
+    "macro_6_ra": "지수 리서치 어시스턴트",
+    "macro_7_ra": "펀드 리서치 어시스턴트",
+    "macro_8_ra": "지표통계 리서치 어시스턴트",
+    "macro_9_ra": "선물 리서치 어시스턴트",
+    "macro_10_ra": "외환 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "oil_2",
+   "title": "에너지 지정학 담당",
+   "rank": "애널리스트",
+   "dept": "유가 분석",
+   "gender": "f",
+   "personality": [
+    "허당미",
+    "승부욕 강함",
+    "유머러스"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "식물 키우기",
+    "드립 커피"
+   ],
+   "quirk": "\"이건 가설입니다\"",
+   "tendency": {
+    "optimism": -0.29,
+    "trend": -0.45,
+    "risk": 0.76,
+    "conviction": 0.28
+   },
+   "mood": 0.587,
+   "stress": 0.3,
+   "reputation": 46.5,
+   "market_view": -0.057,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "oil_2_ra",
+     "title": "에너지 지정학 리서치 어시스턴트",
+     "aff": 58.9
+    },
+    {
+     "id": "oil_0",
+     "title": "유가 분석팀장",
+     "aff": 57.4
+    },
+    {
+     "id": "oil_1",
+     "title": "원유 수급 담당",
+     "aff": 47.6
+    },
+    {
+     "id": "oil_1_ra",
+     "title": "원유 수급 리서치 어시스턴트",
+     "aff": 44.4
+    },
+    {
+     "id": "macro_6_ra",
+     "title": "지수 리서치 어시스턴트",
+     "aff": 40.1
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "oil_2_ra": "에너지 지정학 리서치 어시스턴트",
+    "oil_0": "유가 분석팀장",
+    "oil_1": "원유 수급 담당",
+    "oil_1_ra": "원유 수급 리서치 어시스턴트",
+    "macro_6_ra": "지수 리서치 어시스턴트",
+    "pfe_fin_ra": "화이자 재무 리서치 어시스턴트",
+    "pfe_biz_ra": "화이자 사업 리서치 어시스턴트",
+    "jnj_fin_ra": "존슨앤존슨 재무 리서치 어시스턴트",
+    "jnj_biz_ra": "존슨앤존슨 사업 리서치 어시스턴트",
+    "lly_fin_ra": "일라이릴리 재무 리서치 어시스턴트",
+    "lly_biz_ra": "일라이릴리 사업 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "oil_2_ra",
+   "title": "에너지 지정학 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "유가 분석",
+   "gender": "f",
+   "personality": [
+    "모범생",
+    "겸손함",
+    "의리파"
+   ],
+   "work_style": "마감 직전 집중력이 폭발한다",
+   "hobby": [
+    "미술관 순례",
+    "필름 카메라"
+   ],
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "tendency": {
+    "optimism": -0.52,
+    "trend": -0.41,
+    "risk": 0.66,
+    "conviction": 0.67
+   },
+   "mood": 0.622,
+   "stress": 0.287,
+   "reputation": 27.6,
+   "market_view": -0.154,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "oil_2",
+     "title": "에너지 지정학 담당",
+     "aff": 58.9
+    },
+    {
+     "id": "oil_1_ra",
+     "title": "원유 수급 리서치 어시스턴트",
+     "aff": 49.5
+    },
+    {
+     "id": "oil_1",
+     "title": "원유 수급 담당",
+     "aff": 49.3
+    },
+    {
+     "id": "macro_10_ra",
+     "title": "외환 리서치 어시스턴트",
+     "aff": 43.2
+    },
+    {
+     "id": "macro_5",
+     "title": "배당 담당",
+     "aff": 37.4
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "oil_2": "에너지 지정학 담당",
+    "oil_1_ra": "원유 수급 리서치 어시스턴트",
+    "oil_1": "원유 수급 담당",
+    "macro_10_ra": "외환 리서치 어시스턴트",
+    "macro_5": "배당 담당",
+    "oil_0": "유가 분석팀장",
+    "reg_1_ra": "감독·법률 리서치 어시스턴트",
+    "reg_2_ra": "정치·뉴스 리서치 어시스턴트",
+    "ta_1_ra": "기술적분석 리서치 어시스턴트",
+    "quant_0_ra": "집계 퀀트 리서치 어시스턴트",
+    "quant_1_ra": "채점 퀀트 리서치 어시스턴트",
+    "quant_2_ra": "구간 보정 퀀트 리서치 어시스턴트"
+   }
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "team": "quant_room",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "quant_0",
+   "intent": "집계 결과를 세 번 검산하고 리스크 항목을 먼저 짚는다",
+   "coffee_with": [
+    "quant_2"
+   ],
+   "lunch_with": [
+    "quant_2",
+    "quant_0_ra",
+    "quant_1"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 집계 누락 없죠?",
+    "아, 시트 하나 또 안 저장했네요"
+   ],
+   "topic": "집계 검산",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다, 이 집계로는 결론 못 냅니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "quant_0_ra",
+   "intent": "체크리스트대로 집계 데이터 근거 등급을 맞춘다",
+   "coffee_with": [
+    "quant_0"
+   ],
+   "lunch_with": [
+    "quant_0",
+    "quant_1_ra"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 표시 안 된 게 있어요",
+    "체크리스트 거의 끝났습니다"
+   ],
+   "topic": "데이터 등급",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급 표시 완료했습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "quant_1",
+   "intent": "채점 기준을 화이트보드에 다시 그려 완벽하게 맞춘다",
+   "coffee_with": [
+    "quant_1_ra"
+   ],
+   "lunch_with": [
+    "quant_1_ra",
+    "quant_0",
+    "quant_2"
+   ],
+   "talk": [
+    "확인하고 다시 올게요, 기준이 애매해요",
+    "연말 채점은 한 번 더 보죠"
+   ],
+   "topic": "채점 기준",
+   "meeting_stance": "agree",
+   "meeting_line": "확인하고 다시 올게요, 기준 보완하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "quant_1_ra",
+   "intent": "채점 결과를 혼자 깊게 확인한 뒤 숫자로 공유한다",
+   "coffee_with": [
+    "quant_1"
+   ],
+   "lunch_with": [
+    "quant_1",
+    "quant_2_ra"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 편차가 보입니다",
+    "정리 끝나면 한 번에 드릴게요"
+   ],
+   "topic": "채점 편차",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면요, 확인 결과 공유드립니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "quant_2",
+   "intent": "구간 보정 결과를 직설적으로 공유하고 개선안을 낸다",
+   "coffee_with": [
+    "quant_0",
+    "quant_2_ra"
+   ],
+   "lunch_with": [
+    "quant_0",
+    "quant_2_ra",
+    "quant_1"
+   ],
+   "talk": [
+    "표본이 얼마예요? 보정은 그다음이죠",
+    "내년엔 더 나아질 거라 봅니다"
+   ],
+   "topic": "구간 보정",
+   "meeting_stance": "agree",
+   "meeting_line": "표본 충분하면 보정안 적용하시죠",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "구간 보정 표본 기준 통일",
+    "body": "팀마다 보정 표본 기준이 달라 비교가 어렵습니다. 연초에 기준을 통일하면 좋겠습니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "quant_2_ra",
+   "intent": "보정 결과를 한 장으로 정리해 조용히 제출한다",
+   "coffee_with": [
+    "quant_2"
+   ],
+   "lunch_with": [
+    "quant_2",
+    "quant_1_ra"
+   ],
+   "talk": [
+    "AURUM답게 갑시다, 원칙대로 정리했어요",
+    "한 장으로 줄여 봤습니다"
+   ],
+   "topic": "한 장 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "원칙대로 정리한 한 장 공유드립니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

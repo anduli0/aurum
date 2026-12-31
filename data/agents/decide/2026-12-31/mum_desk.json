@@ -1,0 +1,90 @@
+{
+ "team": "mum_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_9_d",
+   "intent": "12시 50분 회의 전에 고집스레 내 가설을 다시 확인한다",
+   "coffee_with": [
+    "office_9_l2"
+   ],
+   "lunch_with": [
+    "office_9",
+    "office_9_l2"
+   ],
+   "talk": [
+    "확인하고 다시 올게요, 가설은 그대로예요",
+    "연말이지만 방향은 낙관적으로 봐요"
+   ],
+   "topic": "가설 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "확인하고 다시 올게요, 방향은 맞습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_9_l1",
+   "intent": "반대 시나리오를 준비해 회의에서 균형을 맞춘다",
+   "coffee_with": [
+    "office_9_ops"
+   ],
+   "lunch_with": [
+    "office_9_ops",
+    "office_9_l2"
+   ],
+   "talk": [
+    "반대로 생각해 보면요, 하방도 있어요",
+    "유가 -1.2%도 같이 봐야죠"
+   ],
+   "topic": "반대 시나리오",
+   "meeting_stance": "agree",
+   "meeting_line": "반대로 생각해 보면 보완이 필요합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_9_l2",
+   "intent": "리스크 관점을 유머 있게 풀어 팀 분위기를 살린다",
+   "coffee_with": [
+    "office_9_d",
+    "office_9_l1"
+   ],
+   "lunch_with": [
+    "office_9_l1",
+    "office_9_d"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 연말 선물 대신요",
+    "올해 마지막 회의는 웃으며 해요"
+   ],
+   "topic": "연말 리스크",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 보고 결론 내리시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_9_ops",
+   "intent": "지사 운영 숫자를 조용히 마감하고 회의 자료를 돌린다",
+   "coffee_with": [
+    "office_9"
+   ],
+   "lunch_with": [
+    "office_9_l1"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 정리해 드릴게요",
+    "회의 자료는 미리 공유했습니다"
+   ],
+   "topic": "운영 마감",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자는 제가 정리해 두겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

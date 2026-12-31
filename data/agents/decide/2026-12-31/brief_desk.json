@@ -1,0 +1,103 @@
+{
+ "team": "brief_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "brief_0",
+   "intent": "연말 정보공유 현황을 표 한 장으로 정리해 마무리하겠습니다",
+   "coffee_with": [
+    "brief_1"
+   ],
+   "lunch_with": [
+    "brief_1",
+    "brief_3",
+    "brief_2"
+   ],
+   "talk": [
+    "올해 공유 자료를 표로 정리해 봤어요",
+    "내년에도 AURUM답게 갑시다"
+   ],
+   "topic": "연말 결산",
+   "meeting_stance": "agree",
+   "meeting_line": "올해 정리 표 공유드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "brief_1",
+   "intent": "WTI 하락 소식으로 연말 시사 브리핑을 마감 전 정리합니다",
+   "coffee_with": [
+    "brief_0",
+    "head_semi"
+   ],
+   "lunch_with": [
+    "brief_0",
+    "brief_3"
+   ],
+   "talk": [
+    "유가가 -1.2%라니 리스크부터 봅시다",
+    "연말인데 마감은 오늘도 있네요"
+   ],
+   "topic": "유가 동향",
+   "meeting_stance": "agree",
+   "meeting_line": "유가 하락, 리스크부터 짚겠습니다",
+   "dm": {
+    "to": "head_semi",
+    "text": "과장님, 연말 커피 한잔 어떠세요?"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "brief_2",
+   "intent": "내년 교육자료 개편안을 혼자 끝까지 다듬어 보겠습니다",
+   "coffee_with": [
+    "hr_2"
+   ],
+   "lunch_with": [
+    "hr_2",
+    "brief_0"
+   ],
+   "talk": [
+    "교육 커리큘럼 개편안 거의 됐어요",
+    "확인하고 다시 올게요"
+   ],
+   "topic": "교육 개편",
+   "meeting_stance": "hold",
+   "meeting_line": "개편안은 근거 보강 후 다시 보죠",
+   "dm": {
+    "to": "hr_2",
+    "text": "교육 담당님, 개편안 검토 부탁드려요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "brief_3",
+   "intent": "연말 공지 출처를 하나씩 확인하며 인트라넷을 정리합니다",
+   "coffee_with": [
+    "brief_1",
+    "records_0"
+   ],
+   "lunch_with": [
+    "brief_1",
+    "brief_0"
+   ],
+   "talk": [
+    "연말 공지 출처부터 볼게요",
+    "인트라넷 정리하니 한 해가 보이네요"
+   ],
+   "topic": "연말 공지",
+   "meeting_stance": "agree",
+   "meeting_line": "공지 초안 오늘 올리겠습니다",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "한 해 수고 많으셨습니다",
+    "body": "올해 공지에 협조해 주셔서 감사합니다. 내년에도 잘 부탁드립니다."
+   },
+   "rest": false
+  }
+ ]
+}

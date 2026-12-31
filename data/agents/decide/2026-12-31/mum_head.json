@@ -1,0 +1,31 @@
+{
+ "team": "mum_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_9",
+   "intent": "뭄바이 회의 결론을 한 장으로 줄이고 가설은 엄격히 구분한다",
+   "coffee_with": [
+    "office_9_d"
+   ],
+   "lunch_with": [
+    "office_9_d",
+    "office_9_l1",
+    "office_9_ops"
+   ],
+   "talk": [
+    "이건 가설입니다, 사실과 섞지 맙시다",
+    "한 장으로 줄이면 결론이 보입니다"
+   ],
+   "topic": "한 장 보고",
+   "meeting_stance": "hold",
+   "meeting_line": "이건 가설입니다, 확정하기엔 이릅니다",
+   "dm": {
+    "to": "office_9_l1",
+    "text": "회의 전 요약 한 장 부탁드립니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

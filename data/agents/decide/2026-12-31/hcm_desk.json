@@ -1,0 +1,98 @@
+{
+ "team": "hcm_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_5_d",
+   "intent": "아침 회의만 짧게 마치고 오늘은 조용히 정리하겠다",
+   "coffee_with": [],
+   "lunch_with": [
+    "office_5"
+   ],
+   "talk": [
+    "한 줄로 정리하면요, 올해 고생 많았죠",
+    "내년엔 반려 좀 줄여야죠"
+   ],
+   "topic": "연말 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면요, 올해 지사 잘 버텼습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "office_5_l1",
+   "intent": "반려된 건의 반증 조건을 다시 점검해 보겠다",
+   "coffee_with": [
+    "office_5_l2"
+   ],
+   "lunch_with": [
+    "office_5",
+    "office_5_l2",
+    "office_5_ops"
+   ],
+   "talk": [
+    "반증 조건은요? 그 건 다시 보고 싶어요",
+    "내년 첫 보고서 같이 봐주실래요?"
+   ],
+   "topic": "반려 복기",
+   "meeting_stance": "agree",
+   "meeting_line": "반려 건은 보완해서 다시 올리겠습니다",
+   "dm": {
+    "to": "office_5_d",
+    "text": "선임연구원님, 반려 건 조언 부탁드려요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_5_l2",
+   "intent": "분위기 띄우면서 내년 현지 시장 아이디어를 밀어보겠다",
+   "coffee_with": [
+    "office_5_ops",
+    "office_5_l1"
+   ],
+   "lunch_with": [
+    "office_5",
+    "office_5_ops",
+    "office_5_d"
+   ],
+   "talk": [
+    "일단 커피부터요, 올해 마지막 커피죠",
+    "내년엔 현지 소비 쪽 더 파볼까요"
+   ],
+   "topic": "현지 시장",
+   "meeting_stance": "hold",
+   "meeting_line": "현지 시장 판단은 근거 더 보고 정하시죠",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "지사 연초 현장 탐방 제안",
+    "body": "새해 첫 주에 현지 시장을 함께 돌아보면 좋겠습니다. 근거는 현장에 있습니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "office_5_ops",
+   "intent": "연말 운영 정산 마무리하고 동료들과 수다로 한 해 정리하겠다",
+   "coffee_with": [
+    "office_5_l2"
+   ],
+   "lunch_with": [
+    "office_5",
+    "office_5_l2",
+    "office_5_l1"
+   ],
+   "talk": [
+    "정산 거의 끝났어요, 반증 조건은요?",
+    "내년 사무실 배치 바꿔볼까요"
+   ],
+   "topic": "운영 정산",
+   "meeting_stance": "agree",
+   "meeting_line": "연말 운영 정산은 오늘 마감합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

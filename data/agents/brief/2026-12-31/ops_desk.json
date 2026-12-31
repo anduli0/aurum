@@ -1,0 +1,170 @@
+{
+ "date": "2026-12-31",
+ "team": "ops_desk",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "admin_1",
+   "title": "운영 매니저",
+   "rank": "매니저",
+   "dept": "행정/서무",
+   "gender": "m",
+   "personality": [
+    "섬세함",
+    "수다쟁이",
+    "신중함"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "클래식 LP 수집",
+    "SF 소설"
+   ],
+   "quirk": "\"확인하고 다시 올게요\"",
+   "tendency": {
+    "optimism": 0.52,
+    "trend": 0.76,
+    "risk": 0.4,
+    "conviction": 0.44
+   },
+   "mood": 0.655,
+   "stress": 0.289,
+   "reputation": 38.8,
+   "market_view": 0.16,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "hr_0",
+     "title": "CPO (최고인사책임자)",
+     "aff": 52
+    },
+    {
+     "id": "admin_2",
+     "title": "배포 매니저",
+     "aff": 51.0
+    },
+    {
+     "id": "records_0",
+     "title": "기록연구팀장",
+     "aff": 37.2
+    },
+    {
+     "id": "hr_1",
+     "title": "성과평가·보상 담당",
+     "aff": 34.1
+    },
+    {
+     "id": "chairman",
+     "title": "회장",
+     "aff": 33.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "hr_0": "CPO (최고인사책임자)",
+    "admin_2": "배포 매니저",
+    "records_0": "기록연구팀장",
+    "hr_1": "성과평가·보상 담당",
+    "chairman": "회장",
+    "lab_8_r": "철학 연구원",
+    "lab_intl_0": "해외협력 코디네이터",
+    "lab_intl_1": "지사 운영 코디네이터",
+    "lab_intl_2": "유럽·미주 권역 코디네이터",
+    "lab_intl_3": "아시아 권역 코디네이터",
+    "lab_intl_4": "인도·중동·러시아 권역 코디네이터"
+   }
+  },
+  {
+   "id": "admin_2",
+   "title": "배포 매니저",
+   "rank": "매니저",
+   "dept": "행정/서무",
+   "gender": "f",
+   "personality": [
+    "신중함",
+    "쿨함",
+    "예민함"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "새벽 러닝",
+    "고양이 집사"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": 0.01,
+    "trend": 0.95,
+    "risk": 0.31,
+    "conviction": 0.66
+   },
+   "mood": 0.547,
+   "stress": 0.287,
+   "reputation": 42.3,
+   "market_view": 0.004,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "hr_0",
+     "title": "CPO (최고인사책임자)",
+     "aff": 52
+    },
+    {
+     "id": "admin_1",
+     "title": "운영 매니저",
+     "aff": 51.0
+    },
+    {
+     "id": "records_1",
+     "title": "기록 보존 담당",
+     "aff": 35.4
+    },
+    {
+     "id": "records_3",
+     "title": "정기 간행물 담당",
+     "aff": 33.2
+    },
+    {
+     "id": "reg_2_ra",
+     "title": "정치·뉴스 리서치 어시스턴트",
+     "aff": 32.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "hr_0": "CPO (최고인사책임자)",
+    "admin_1": "운영 매니저",
+    "records_1": "기록 보존 담당",
+    "records_3": "정기 간행물 담당",
+    "reg_2_ra": "정치·뉴스 리서치 어시스턴트",
+    "records_2": "자료 정리·폐기 담당",
+    "brief_0": "정보공유팀장",
+    "brief_1": "시사 분석 담당",
+    "brief_2": "교육자료·교육 운영 담당"
+   }
+  }
+ ]
+}

@@ -9,9 +9,13 @@
 python scripts/run.py            # 시세 수집 → 기준 예측(원장 추가) → 채점·백테스트 → 퀀트 일보 → 이벤트 → site/api 내보내기
 python scripts/run.py --offline  # 이미 받은 시세로만
 python -m unittest tests.test_quant
-node tests/sim_check.mjs          # 사무실 움직임 엔진 자체 검사
+node tests/sim_check.mjs          # 사무실 움직임 엔진 자체 검사 (오늘 파일에 미래 이벤트가 없는지도 본다)
 python scripts/verify_setup.py    # 종목·지평·명부 수, 필수 파일, 비밀값 검색
 cd site && python -m http.server 8765   # http://localhost:8765
+python scripts/invite.py new --to "김OO 님" --note "덧붙이는 한 줄"   # 초대 링크 발급 (코드는 이때 한 번만 보인다)
+python scripts/invite.py list / revoke --to "김OO 님"
+# 초대 서한 본문은 company/letter.md 를 고쳐 쓴다. 서명은 site/img/signature.png
+# 초대장이 하나라도 있으면 사이트 입구에 관문이 생긴다. 정적 사이트의 화면 관문일 뿐 보안 장치는 아니다
 ```
 
 Python 3.11+ 표준 라이브러리만 쓴다. 사이트는 빌드 도구 없는 정적 페이지(ES 모듈).
@@ -25,8 +29,12 @@ Python 3.11+ 표준 라이브러리만 쓴다. 사이트는 빌드 도구 없는
 | 만기 채점, 500거래일 소급 백테스트, 보정 곡선 | 가동 |
 | 유가·금리·환율 시세 (Yahoo Finance), 주요 인사 보도 분류 (Google 뉴스 RSS, 제목·본문은 저장하지 않음) | 가동 |
 | 리포트: 종목 노트 23건, AURUM 데일리, 유가·거시·발언, 퀀트 일보 (스크립트가 실제 수치로 작성) | 가동 |
-| 직원 222명 명부(학력·경력·성격), 15개 층 평면, 출퇴근·보고·커피타임 연출 | 가동 |
-| 종목팀·결재선·연구소 등 AI 부서 | 미가동. 화면에는 `시연` 표시 시나리오로만 보인다 |
+| 직원 279명 명부, 본사 17개 층(12F 구내식당·휴게실, 별관 A1~A3 연구소) + 해외 지사 12곳(지구본에서 진입), 남녀 화장실, 팀 파티션 | 가동 |
+| 사내 시뮬레이션 (`scripts/society.py`, `chatter.py`) | 가동. 규칙 기반 직원 에이전트가 성격·관계(친밀도·경쟁심)·평판·기분·시장 관점을 가지고 하루를 스스로 정한다: 결재 통과 여부, 커피챗·점심·저녁·휴게, 정기·수시 회의, 연구소 보고선, 해외 지사 현지 일과, 메신저, 익명 게시판, 교육·공지, 월간 금은동상. 하루가 끝나야 상태를 확정하고, 오늘은 지나간 시각의 일만 공개한다. 화면에는 `시뮬레이션` 표시. 예측 원장 수치에는 들어가지 않는다 |
+| 직원 AI 판단 (`scripts/agents.py`, `/agents-day`) | 가동(수동). 팀별 brief → Claude Code 에이전트가 직원으로서 하루를 정함 → `check` → 시뮬레이션이 실행. API 키 없이 Claude Code 세션에서 돌린다. GitHub 자동 실행에서는 결정이 없으면 규칙으로 채운다 |
+| 개인 리포트 (`reports.write_personal`) | 가동. 관점이 산식과 가장 벌어진 수석 3명이 낸다. 수치는 원장 그대로, 판단은 개인 의견(근거 등급 C), 금지 표현 검사와 결재 이력(시뮬레이션) 포함 |
+| 예측 오차 진단 (`scripts/diagnose.py`) | 가동. RSI(14)·모멘텀·변동성 국면·200일선 거리별 표준화 잔차와 표본 밖 개선 검증. 후보가 나와도 방법 계약 변경이라 오너 승인 전에는 원장에 반영하지 않는다 |
+| 종목팀·결재선 등 LLM이 쓰는 AI 부서 | 미가동. 리포트 문장은 스크립트가 실제 수치로 쓴다 |
 | X·Threads 원문, SEC EDGAR, FRED, 실적 일정, 이메일, 텔레그램 | 미연동 |
 | GitHub 저장소·Pages (https://anduli0.github.io/aurum/), `refresh.yml` 장전 갱신·배포, 종목 요청 양식 | 가동 |
 | Secrets (알림 토큰 등) | 미등록 (알림 미연동) |

@@ -1,0 +1,146 @@
+"""AI 직원 판단층. 규칙 대신 Claude(Claude Code 에이전트)가 직원 한 사람 한 사람으로서 그날의 행동을 스스로 정한다.
+
+흐름 (하루 한 번, 아침):
+  1. python scripts/agents.py brief      → data/agents/brief/<날짜>/<팀>.json  (팀별 상황 설명서)
+  2. Claude Code 에이전트가 팀마다 brief 를 읽고 직원별 결정을 data/agents/decide/<날짜>/<팀>.json 에 쓴다
+     (API가 아니라 Claude Code 세션의 에이전트로 돌린다. 지시문은 PROMPT)
+  3. python scripts/agents.py check      → 형식 검사, 잘못된 id·긴 말풍선을 걸러 data/agents/decide/<날짜>/_merged.json
+  4. society.simulate 가 결정을 읽어 실행한다. 코드는 시간·장소·빈 시간 같은 물리 규칙만 맡고, 결정이 없는 사람만 규칙으로 채운다.
+"""
+import datetime as dt
+import json
+import sys
+
+from common import COMPANY, DATA, now_kst, read_json, write_json
+
+ROOT = DATA / "agents"
+
+PROMPT = """너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.
+규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.
+지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.
+근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.
+출력: decide 파일에 JSON 하나. {"team": 팀, "decided_by": "claude-code agent", "people": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.
+직원 결정 형식:
+{"id": "직원 id", "intent": "오늘의 생각과 계획 한 문장(60자 이내)",
+ "coffee_with": ["같이 커피 마시고 싶은 직원 id", ...최대 2], "lunch_with": ["점심 같이 할 id", ...최대 3],
+ "talk": ["커피·식사 때 내가 할 말 1(40자 이내)", "말 2"], "topic": "대화 주제 한 단어구",
+ "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 할 한마디(40자 이내)",
+ "dm": null 또는 {"to": "id", "text": "메신저(40자 이내)"},
+ "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
+ "rest": true 또는 false}
+coffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다."""
+
+
+def groups(roster):
+    """판단 단위: 방(팀) 기준, 너무 크면 나눈다."""
+    by = {}
+    for s in roster["staff"]:
+        by.setdefault(s["room"], []).append(s)
+    out = {}
+    for room, ss in by.items():
+        ss.sort(key=lambda s: s["id"])
+        for k in range(0, len(ss), 16):
+            out[f"{room}" + (f"-{k // 16}" if len(ss) > 16 else "")] = ss[k:k + 16]
+    return out
+
+
+def brief(day=None):
+    import society
+    day = day or now_kst().date()
+    roster = read_json(COMPANY / "roster.json")
+    stocks = read_json(COMPANY / "universe.json")["stocks"]
+    st = read_json(DATA / "society" / "state.json") or {}
+    S = {s["id"]: s for s in roster["staff"]}
+    soc = society.Society(roster, stocks)
+    A = st.get("agents", {})
+    rel = st.get("rel", {})
+    inputs = read_json(DATA / "society" / "inputs" / f"{day.isoformat()}.json") or {}
+    news = [it["text"] for it in inputs.get("items", [])]
+    culture = read_json(COMPANY / "culture.json") or {}
+    sched = {}
+    ev = read_json(DATA / "events" / f"{(day - dt.timedelta(days=7)).isoformat()}.json")  # 지난주 같은 요일 일정으로 오늘의 대략적인 일정을 알려 준다
+    for e in (ev or {}).get("demo", []):
+        if e["type"] == "meeting" and e.get("title"):
+            for i in [e["actor"], *e.get("with", [])]:
+                sched.setdefault(i, []).append(f"{e['t'][11:16]} {e['title']}")
+    out = ROOT / "brief" / day.isoformat()
+    n = 0
+    for g, ss in groups(roster).items():
+        people = []
+        for s in ss:
+            i, a = s["id"], A.get(s["id"], {})
+            mine = sorted(((k, v) for k, v in rel.items() if i in k.split("|")), key=lambda kv: -kv[1]["aff"])
+            other = lambda k: next(x for x in k.split("|") if x != i)
+            close = [{"id": other(k), "title": S[other(k)]["title"], "aff": v["aff"]} for k, v in mine[:5] if other(k) in S]
+            rivals = [{"id": other(k), "title": S[other(k)]["title"], "riv": v["riv"]} for k, v in sorted(mine, key=lambda kv: -kv[1]["riv"])[:2] if v["riv"] >= 40 and other(k) in S]
+            same_floor = [x for x in roster["staff"] if x["room"] == s["room"] and x["id"] != i][:6]
+            cross = [x for x in roster["staff"] if x["dept"] != s["dept"] and not x.get("branch")]
+            cross = cross[(sum(map(ord, i)) * 7 % max(1, len(cross) - 6)):][:6] if not s.get("branch") else []
+            cand = {c["id"]: c["title"] for c in close} | {x["id"]: x["title"] for x in same_floor + cross}
+            people.append({"id": i, "title": s["title"], "rank": s["rank"], "dept": s["dept"], "gender": s["look"]["g"],
+                           "personality": s["personality"], "work_style": s["work_style"], "hobby": s["hobby"], "quirk": s["quirk"],
+                           "tendency": s["tendency"], "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
+                           "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
+                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "branch": s.get("branch"),
+                           "candidates": cand})
+        write_json(out / f"{g}.json", {"date": day.isoformat(), "team": g, "instructions": PROMPT, "news_today": news,
+                                       "culture": {"motto": culture.get("motto"), "credo": culture.get("credo")}, "people": people})
+        n += 1
+    return n
+
+
+def check(day=None):
+    """결정 파일 검사와 합치기. 잘못된 id·후보 밖 상대·긴 말은 걸러 낸다."""
+    day = day or now_kst().date()
+    roster = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
+    d = ROOT / "decide" / day.isoformat()
+    merged, bad = {}, []
+    for f in sorted(d.glob("*.json")) if d.exists() else []:
+        if f.name.startswith("_"):
+            continue
+        try:
+            x = json.loads(f.read_text(encoding="utf-8"))
+        except Exception as e:
+            bad.append(f"{f.name}: JSON 오류 {e}")
+            continue
+        b = read_json(ROOT / "brief" / day.isoformat() / f.name) or {"people": []}
+        cands = {p["id"]: set(p["candidates"]) for p in b["people"]}
+        for p in x.get("people", []):
+            i = p.get("id")
+            if i not in roster:
+                bad.append(f"{f.name}: 없는 직원 {i}")
+                continue
+            ok = cands.get(i, set(roster))
+            clean = {"intent": str(p.get("intent", ""))[:80], "topic": str(p.get("topic", ""))[:20],
+                     "coffee_with": [c for c in p.get("coffee_with", []) if c in ok and c in roster][:2],
+                     "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
+                     "talk": [str(t)[:40] for t in p.get("talk", [])][:2],
+                     "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:40],
+                     "rest": bool(p.get("rest"))}
+            dm = p.get("dm")
+            if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
+                clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40]}
+            bd = p.get("board")
+            if isinstance(bd, dict) and bd.get("cat") in ("칭찬", "불만", "제안", "질문", "잡담"):
+                clean["board"] = {"cat": bd["cat"], "title": str(bd.get("title", ""))[:40], "body": str(bd.get("body", ""))[:160]}
+            merged[i] = clean
+    out = {"date": day.isoformat(), "decided_at": now_kst().strftime("%H:%M"), "by": "Claude Code agents", "people": merged, "problems": bad,
+           "coverage": f"{len(merged)}/{len(roster)}"}
+    write_json(d / "_merged.json", out)
+    return out
+
+
+def load(day):
+    return read_json(ROOT / "decide" / day.isoformat() / "_merged.json")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "brief"
+    day = dt.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else None
+    if cmd == "brief":
+        print("brief", brief(day), "팀")
+    elif cmd == "check":
+        r = check(day)
+        print("결정", r["coverage"], "문제", len(r["problems"]))
+        for b in r["problems"][:10]:
+            print(" -", b)

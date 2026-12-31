@@ -2,31 +2,41 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0e0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AURUM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>AURUM · Equity Research House</title>
 <meta name="description" content="지정 종목의 주가를 10개 지평으로 예측하고 근거와 과거 성적을 함께 공개하는 AI 리서치 회사">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0e0c'/%3E%3Cpath d='M9 26V11l7-5 7 5v15z' fill='none' stroke='%23c9a24b' stroke-width='2'/%3E%3Cpath d='M13 26v-6h6v6' fill='none' stroke='%23c9a24b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Crect%20width%3D%2740%27%20height%3D%2740%27%20rx%3D%278%27%20fill%3D%27%230f0e0c%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2718.2%27%20fill%3D%27none%27%20stroke%3D%27%23d6b86f%27%20stroke-width%3D%27.7%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2720%27%20r%3D%2716.4%27%20fill%3D%27none%27%20stroke%3D%27%23d6b86f%27%20stroke-width%3D%27.35%27%20opacity%3D%27.7%27/%3E%3Cpath%20d%3D%27M20%208.2%20L11.6%2030.4%20M20%208.2%20L28.4%2030.4%27%20stroke%3D%27%23d6b86f%27%20stroke-width%3D%271.15%27%20fill%3D%27none%27%20stroke-linecap%3D%27square%27/%3E%3Cpath%20d%3D%27M14.3%2023.2%20H25.7%27%20stroke%3D%27%23d6b86f%27%20stroke-width%3D%27.6%27/%3E%3Cpath%20d%3D%27M9.4%2030.4%20H13.8%20M26.2%2030.4%20H30.6%27%20stroke%3D%27%23d6b86f%27%20stroke-width%3D%27.6%27/%3E%3Cpath%20d%3D%27M20%204.6%20l1%201.4%20l-1%201.4%20l-1%20-1.4z%27%20fill%3D%27%23d6b86f%27/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">본문으로</a>
 <header class="top">
   <a class="brand" href="#/" aria-label="AURUM 홈">
-    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 25V10l7-5.5L21 10v15" /><path d="M11 25v-5.5h6V25" /><path d="M10.5 13h7M10.5 16.5h7" /></svg>
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="#d6b86f" stroke-width=".7"/><circle cx="20" cy="20" r="16.4" fill="none" stroke="#d6b86f" stroke-width=".35" opacity=".7"/><path d="M20 8.2 L11.6 30.4 M20 8.2 L28.4 30.4" stroke="#d6b86f" stroke-width="1.15" fill="none" stroke-linecap="square"/><path d="M14.3 23.2 H25.7" stroke="#d6b86f" stroke-width=".6"/><path d="M9.4 30.4 H13.8 M26.2 30.4 H30.6" stroke="#d6b86f" stroke-width=".6"/><path d="M20 4.6 l1 1.4 l-1 1.4 l-1 -1.4z" fill="#d6b86f"/></svg>
     <span class="wordmark">AURUM</span>
     <span class="est">EQUITY RESEARCH · EST. 2026</span>
   </a>
   <nav class="menu" aria-label="주 메뉴">
     <a href="#/" data-nav="building">빌딩</a>
+    <a href="#/company" data-nav="company">사내</a>
+    <a href="#/world" data-nav="world">해외 지사</a>
     <a href="#/stocks" data-nav="stocks">종목</a>
     <a href="#/reports" data-nav="reports">리포트</a>
     <a href="#/track" data-nav="track">성적표</a>
     <a href="#/org" data-nav="org">조직</a>
     <a href="#/status" data-nav="status">운영</a>
     <a href="#/about" data-nav="about">소개</a>
+    <a href="#/guide" data-nav="guide">가이드</a>
   </nav>
   <button class="find" id="find" aria-label="직원 찾기"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>직원 찾기</button>
   <a class="lamp" href="#/status" id="lamp" title="발행 상태"><i></i><span>확인 중</span></a>
@@ -35,11 +45,19 @@
 <main id="main" tabindex="-1"></main>
 <footer class="foot">
   <p class="disc">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p>
-  <p class="meta"><span id="foot-time">데이터 기준 시각 확인 중</span><span>·</span><span>모든 시각 KST</span><span>·</span><a id="repo-link" href="#/about">저장소</a></p>
+  <p class="meta"><span id="foot-time">데이터 기준 시각 확인 중</span><span>·</span><span>모든 시각 KST</span><span>·</span><a href="#/guide">이용 가이드</a><span>·</span><a id="repo-link" href="#/about">저장소</a></p>
   <p class="meta small">직원은 모두 가상의 AI 캐릭터이며 실존 인물과 무관합니다.</p>
 </footer>
+<nav class="tabbar" aria-label="모바일 메뉴">
+  <a href="#/" data-nav="building"><svg viewBox="0 0 24 24"><path d="M5 21V8l7-5 7 5v13M9 21v-5h6v5"/></svg>빌딩</a>
+  <a href="#/company" data-nav="company"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5"/></svg>사내</a>
+  <a href="#/stocks" data-nav="stocks"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>종목</a>
+  <a href="#/reports" data-nav="reports"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>리포트</a>
+  <button id="more" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>더보기</button>
+</nav>
 <div id="modal" class="modal" hidden></div>
 <div id="tip" class="tip" hidden></div>
 <script type="module" src="js/app.js"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

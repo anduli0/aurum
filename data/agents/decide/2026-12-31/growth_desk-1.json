@@ -1,0 +1,101 @@
+{
+ "team": "growth_desk-1",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "tsla_biz_ra",
+   "intent": "테슬라 사업 리스크를 반대 논리부터 정리하겠습니다",
+   "coffee_with": [
+    "tsla_biz",
+    "oil_1"
+   ],
+   "lunch_with": [
+    "tsla_biz",
+    "ant_fin"
+   ],
+   "talk": [
+    "유가 하락이 수요에 어떨까요",
+    "리스크부터 봅시다"
+   ],
+   "topic": "유가와 수요",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크 항목부터 짚겠습니다",
+   "dm": {
+    "to": "oil_1",
+    "text": "원유 수급 담당님, 유가 얘기 듣고 싶어요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "tsla_fin",
+   "intent": "테슬라 재무 근거 등급을 화이트보드에 다시 정리합니다",
+   "coffee_with": [
+    "tsla_sr",
+    "tsla_fin_ra"
+   ],
+   "lunch_with": [
+    "tsla_sr",
+    "tsla_fin_ra",
+    "tsla_biz"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠?",
+    "화이트보드에 다시 정리해 봐요"
+   ],
+   "topic": "근거 등급",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급부터 맞추시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "tsla_fin_ra",
+   "intent": "체크리스트를 하나씩 지우며 연말 재무 자료를 끝냅니다",
+   "coffee_with": [
+    "tsla_fin",
+    "ant_fin_ra"
+   ],
+   "lunch_with": [
+    "tsla_fin",
+    "tsla_biz"
+   ],
+   "talk": [
+    "체크리스트 거의 다 지웠어요!",
+    "연말엔 뭐 하세요?"
+   ],
+   "topic": "연말 계획",
+   "meeting_stance": "agree",
+   "meeting_line": "체크리스트 완료했습니다",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "연말 체크리스트 공유해요",
+    "body": "팀별 연말 마감 체크리스트를 공유하면 좋겠습니다. 양식 만들어 두었습니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "tsla_sr",
+   "intent": "테슬라 연간 의견을 마감 전에 한 줄로 정리하겠습니다",
+   "coffee_with": [
+    "tsla_fin"
+   ],
+   "lunch_with": [
+    "tsla_fin",
+    "head_growth"
+   ],
+   "talk": [
+    "한 줄로 정리하면요",
+    "뭐, 올해 다들 잘했어요"
+   ],
+   "topic": "연간 의견",
+   "meeting_stance": "hold",
+   "meeting_line": "그 결론엔 동의하기 어렵습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

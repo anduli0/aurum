@@ -1,0 +1,569 @@
+{
+ "date": "2026-12-31",
+ "team": "sns_desk",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "sns_0",
+   "title": "여론 분석팀장",
+   "rank": "팀장",
+   "dept": "여론 분석",
+   "gender": "f",
+   "personality": [
+    "차분함",
+    "츤데레",
+    "고집 셈"
+   ],
+   "work_style": "새벽형. 개장 세 시간 전에 이미 자리에 있다",
+   "hobby": [
+    "수영",
+    "식물 키우기"
+   ],
+   "quirk": "\"리스크부터 봅시다\"",
+   "tendency": {
+    "optimism": -0.2,
+    "trend": -0.57,
+    "risk": 0.56,
+    "conviction": 0.41
+   },
+   "mood": 0.645,
+   "stress": 0.24000000000000002,
+   "reputation": 56.199999999999974,
+   "market_view": 0.037,
+   "recent": {
+    "approved": 13,
+    "rejected": 3,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "sns_3",
+     "title": "SNS 데이터 담당",
+     "aff": 55.7
+    },
+    {
+     "id": "sns_1",
+     "title": "정책 인사 발언 담당",
+     "aff": 53.8
+    },
+    {
+     "id": "sns_2",
+     "title": "빅테크·AI 경영진 발언 담당",
+     "aff": 53.4
+    },
+    {
+     "id": "sns_3_ra",
+     "title": "SNS 데이터 리서치 어시스턴트",
+     "aff": 49.0
+    },
+    {
+     "id": "sns_1_ra",
+     "title": "정책 인사 발언 리서치 어시스턴트",
+     "aff": 44.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "10:20 발언 행간 읽기",
+    "11:30 과장급 회의"
+   ],
+   "branch": null,
+   "candidates": {
+    "sns_3": "SNS 데이터 담당",
+    "sns_1": "정책 인사 발언 담당",
+    "sns_2": "빅테크·AI 경영진 발언 담당",
+    "sns_3_ra": "SNS 데이터 리서치 어시스턴트",
+    "sns_1_ra": "정책 인사 발언 리서치 어시스턴트",
+    "sns_2_ra": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+    "oil_0": "유가 분석팀장",
+    "oil_1": "원유 수급 담당",
+    "oil_2": "에너지 지정학 담당",
+    "scout_0": "신종목발굴 팀장",
+    "scout_1": "신종목발굴 매니저",
+    "client_head": "클라이언트팀장"
+   }
+  },
+  {
+   "id": "sns_1",
+   "title": "정책 인사 발언 담당",
+   "rank": "애널리스트",
+   "dept": "여론 분석",
+   "gender": "f",
+   "personality": [
+    "의리파",
+    "호기심 많음",
+    "대담함"
+   ],
+   "work_style": "화이트보드 없이는 생각을 못 한다",
+   "hobby": [
+    "보드게임",
+    "바둑"
+   ],
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "tendency": {
+    "optimism": -0.44,
+    "trend": 0.89,
+    "risk": 0.45,
+    "conviction": 0.57
+   },
+   "mood": 0.606,
+   "stress": 0.283,
+   "reputation": 39.7,
+   "market_view": -0.17,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "sns_1_ra",
+     "title": "정책 인사 발언 리서치 어시스턴트",
+     "aff": 54.9
+    },
+    {
+     "id": "sns_0",
+     "title": "여론 분석팀장",
+     "aff": 53.8
+    },
+    {
+     "id": "sns_3",
+     "title": "SNS 데이터 담당",
+     "aff": 47.2
+    },
+    {
+     "id": "sns_2_ra",
+     "title": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+     "aff": 46.6
+    },
+    {
+     "id": "sns_3_ra",
+     "title": "SNS 데이터 리서치 어시스턴트",
+     "aff": 45.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "10:20 발언 행간 읽기"
+   ],
+   "branch": null,
+   "candidates": {
+    "sns_1_ra": "정책 인사 발언 리서치 어시스턴트",
+    "sns_0": "여론 분석팀장",
+    "sns_3": "SNS 데이터 담당",
+    "sns_2_ra": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+    "sns_3_ra": "SNS 데이터 리서치 어시스턴트",
+    "sns_2": "빅테크·AI 경영진 발언 담당",
+    "client_2": "편입·편출 매니저",
+    "hr_0": "CPO (최고인사책임자)",
+    "hr_1": "성과평가·보상 담당",
+    "hr_2": "교육 담당",
+    "hr_3": "조직·배치 담당",
+    "hr_4": "조직문화 담당"
+   }
+  },
+  {
+   "id": "sns_1_ra",
+   "title": "정책 인사 발언 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "여론 분석",
+   "gender": "m",
+   "personality": [
+    "대담함",
+    "차분함",
+    "모범생"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "체스",
+    "서예"
+   ],
+   "quirk": "\"반증 조건은요?\"",
+   "tendency": {
+    "optimism": 0.66,
+    "trend": -0.35,
+    "risk": 0.28,
+    "conviction": 0.05
+   },
+   "mood": 0.591,
+   "stress": 0.3,
+   "reputation": 33.9,
+   "market_view": 0.205,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "sns_2_ra",
+     "title": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+     "aff": 69.2
+    },
+    {
+     "id": "sns_1",
+     "title": "정책 인사 발언 담당",
+     "aff": 54.9
+    },
+    {
+     "id": "sns_3_ra",
+     "title": "SNS 데이터 리서치 어시스턴트",
+     "aff": 48.1
+    },
+    {
+     "id": "sns_2",
+     "title": "빅테크·AI 경영진 발언 담당",
+     "aff": 45.6
+    },
+    {
+     "id": "sns_3",
+     "title": "SNS 데이터 담당",
+     "aff": 45.3
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "sns_2_ra": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+    "sns_1": "정책 인사 발언 담당",
+    "sns_3_ra": "SNS 데이터 리서치 어시스턴트",
+    "sns_2": "빅테크·AI 경영진 발언 담당",
+    "sns_3": "SNS 데이터 담당",
+    "sns_0": "여론 분석팀장",
+    "lab_7_s": "심리·정치·지리학 선임연구원",
+    "lab_7_r": "심리·정치·지리학 연구원",
+    "lab_8": "철학 연구실장",
+    "lab_8_s": "철학 선임연구원",
+    "lab_8_r": "철학 연구원",
+    "lab_intl_0": "해외협력 코디네이터"
+   }
+  },
+  {
+   "id": "sns_2",
+   "title": "빅테크·AI 경영진 발언 담당",
+   "rank": "애널리스트",
+   "dept": "여론 분석",
+   "gender": "f",
+   "personality": [
+    "냉철함",
+    "경쟁적",
+    "차분함"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "베이킹",
+    "체스"
+   ],
+   "quirk": "\"그래서 숫자가 뭐예요?\"",
+   "tendency": {
+    "optimism": 0.32,
+    "trend": 0.27,
+    "risk": 0.4,
+    "conviction": 0.83
+   },
+   "mood": 0.706,
+   "stress": 0.296,
+   "reputation": 46.7,
+   "market_view": 0.108,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "sns_2_ra",
+     "title": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+     "aff": 57.1
+    },
+    {
+     "id": "sns_0",
+     "title": "여론 분석팀장",
+     "aff": 53.4
+    },
+    {
+     "id": "sns_3",
+     "title": "SNS 데이터 담당",
+     "aff": 46.4
+    },
+    {
+     "id": "sns_3_ra",
+     "title": "SNS 데이터 리서치 어시스턴트",
+     "aff": 46.4
+    },
+    {
+     "id": "sns_1_ra",
+     "title": "정책 인사 발언 리서치 어시스턴트",
+     "aff": 45.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "10:20 발언 행간 읽기"
+   ],
+   "branch": null,
+   "candidates": {
+    "sns_2_ra": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+    "sns_0": "여론 분석팀장",
+    "sns_3": "SNS 데이터 담당",
+    "sns_3_ra": "SNS 데이터 리서치 어시스턴트",
+    "sns_1_ra": "정책 인사 발언 리서치 어시스턴트",
+    "sns_1": "정책 인사 발언 담당",
+    "admin_1": "운영 매니저",
+    "admin_2": "배포 매니저",
+    "cafe_0": "바리스타",
+    "lab_head": "연구소장",
+    "lab_deputy": "연구소 부소장",
+    "lab_sec1": "연구소장 비서"
+   }
+  },
+  {
+   "id": "sns_2_ra",
+   "title": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "여론 분석",
+   "gender": "m",
+   "personality": [
+    "유머러스",
+    "느긋함",
+    "과묵함"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "서예",
+    "마라톤"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": -0.35,
+    "trend": 0.81,
+    "risk": 0.68,
+    "conviction": 0.6
+   },
+   "mood": 0.67,
+   "stress": 0.263,
+   "reputation": 29.7,
+   "market_view": -0.077,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "sns_1_ra",
+     "title": "정책 인사 발언 리서치 어시스턴트",
+     "aff": 69.2
+    },
+    {
+     "id": "sns_2",
+     "title": "빅테크·AI 경영진 발언 담당",
+     "aff": 57.1
+    },
+    {
+     "id": "sns_1",
+     "title": "정책 인사 발언 담당",
+     "aff": 46.6
+    },
+    {
+     "id": "sns_3",
+     "title": "SNS 데이터 담당",
+     "aff": 45.8
+    },
+    {
+     "id": "sns_3_ra",
+     "title": "SNS 데이터 리서치 어시스턴트",
+     "aff": 45.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "sns_1_ra": "정책 인사 발언 리서치 어시스턴트",
+    "sns_2": "빅테크·AI 경영진 발언 담당",
+    "sns_1": "정책 인사 발언 담당",
+    "sns_3": "SNS 데이터 담당",
+    "sns_3_ra": "SNS 데이터 리서치 어시스턴트",
+    "sns_0": "여론 분석팀장",
+    "lab_intl_2": "유럽·미주 권역 코디네이터",
+    "lab_intl_3": "아시아 권역 코디네이터",
+    "lab_intl_4": "인도·중동·러시아 권역 코디네이터",
+    "records_0": "기록연구팀장",
+    "records_1": "기록 보존 담당",
+    "records_2": "자료 정리·폐기 담당"
+   }
+  },
+  {
+   "id": "sns_3",
+   "title": "SNS 데이터 담당",
+   "rank": "애널리스트",
+   "dept": "여론 분석",
+   "gender": "m",
+   "personality": [
+    "원칙주의",
+    "냉철함",
+    "사교적"
+   ],
+   "work_style": "숫자를 세 번 검산한 뒤에야 보낸다",
+   "hobby": [
+    "요트",
+    "테니스"
+   ],
+   "quirk": "\"반대로 생각해 보면요\"",
+   "tendency": {
+    "optimism": -0.04,
+    "trend": -0.29,
+    "risk": 0.68,
+    "conviction": 0.91
+   },
+   "mood": 0.628,
+   "stress": 0.3,
+   "reputation": 45.8,
+   "market_view": 0.033,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "sns_3_ra",
+     "title": "SNS 데이터 리서치 어시스턴트",
+     "aff": 77.7
+    },
+    {
+     "id": "sns_0",
+     "title": "여론 분석팀장",
+     "aff": 55.7
+    },
+    {
+     "id": "reg_2",
+     "title": "정치·뉴스 담당",
+     "aff": 48.2
+    },
+    {
+     "id": "sns_1",
+     "title": "정책 인사 발언 담당",
+     "aff": 47.2
+    },
+    {
+     "id": "sns_2",
+     "title": "빅테크·AI 경영진 발언 담당",
+     "aff": 46.4
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [
+    "10:20 발언 행간 읽기"
+   ],
+   "branch": null,
+   "candidates": {
+    "sns_3_ra": "SNS 데이터 리서치 어시스턴트",
+    "sns_0": "여론 분석팀장",
+    "reg_2": "정치·뉴스 담당",
+    "sns_1": "정책 인사 발언 담당",
+    "sns_2": "빅테크·AI 경영진 발언 담당",
+    "sns_1_ra": "정책 인사 발언 리서치 어시스턴트",
+    "sns_2_ra": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+    "lab_0": "통계·데이터사이언스 연구실장",
+    "lab_0_s": "통계·데이터사이언스 선임연구원",
+    "lab_0_r": "통계·데이터사이언스 연구원",
+    "lab_1": "컴퓨터공학·AI·보안 연구실장",
+    "lab_1_s": "컴퓨터공학·AI·보안 선임연구원",
+    "lab_1_r": "컴퓨터공학·AI·보안 연구원"
+   }
+  },
+  {
+   "id": "sns_3_ra",
+   "title": "SNS 데이터 리서치 어시스턴트",
+   "rank": "리서치 어시스턴트",
+   "dept": "여론 분석",
+   "gender": "m",
+   "personality": [
+    "완벽주의",
+    "냉철함",
+    "느긋함"
+   ],
+   "work_style": "헤드폰을 끼면 아무도 못 말린다",
+   "hobby": [
+    "테니스",
+    "드립 커피"
+   ],
+   "quirk": "\"반증 조건은요?\"",
+   "tendency": {
+    "optimism": -0.01,
+    "trend": -0.73,
+    "risk": 0.47,
+    "conviction": 0.98
+   },
+   "mood": 0.6890000000000001,
+   "stress": 0.21999999999999997,
+   "reputation": 32.5,
+   "market_view": 0.011,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "sns_3",
+     "title": "SNS 데이터 담당",
+     "aff": 77.7
+    },
+    {
+     "id": "sns_0",
+     "title": "여론 분석팀장",
+     "aff": 49.0
+    },
+    {
+     "id": "sns_1_ra",
+     "title": "정책 인사 발언 리서치 어시스턴트",
+     "aff": 48.1
+    },
+    {
+     "id": "sns_2",
+     "title": "빅테크·AI 경영진 발언 담당",
+     "aff": 46.4
+    },
+    {
+     "id": "sns_2_ra",
+     "title": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+     "aff": 45.8
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "sns_3": "SNS 데이터 담당",
+    "sns_0": "여론 분석팀장",
+    "sns_1_ra": "정책 인사 발언 리서치 어시스턴트",
+    "sns_2": "빅테크·AI 경영진 발언 담당",
+    "sns_2_ra": "빅테크·AI 경영진 발언 리서치 어시스턴트",
+    "sns_1": "정책 인사 발언 담당",
+    "brief_0": "정보공유팀장",
+    "brief_1": "시사 분석 담당",
+    "brief_2": "교육자료·교육 운영 담당",
+    "brief_3": "사내 공지·인트라넷 담당",
+    "audit_head": "감사본부장",
+    "audit_sec1": "감사본부장 비서"
+   }
+  }
+ ]
+}

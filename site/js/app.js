@@ -1,6 +1,8 @@
 import { api, esc, kstTime, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, REPO_URL } from './util.js';
 import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
+import { viewCompany, viewWorld } from './company.js';
+import { viewInvite, viewGate, allowed, viewGuide } from './letter.js';
 import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout } from './views.js';
 
 const main = document.getElementById('main');
@@ -8,6 +10,11 @@ const main = document.getElementById('main');
 const routes = [
   [/^\/?$/, 'building', () => viewBuilding(main)],
   [/^\/floor\/([\w]+)$/, 'building', (m, q) => viewFloor(main, m[1], q)],
+  [/^\/invite$/, 'invite', (m, q) => viewInvite(main, q)],
+  [/^\/guide$/, 'guide', () => viewGuide(main)],
+  [/^\/letter$/, 'invite', (m, q) => viewInvite(main, q)],
+  [/^\/company$/, 'company', (m, q) => viewCompany(main, q)],
+  [/^\/world$/, 'world', (m, q) => viewWorld(main, q)],
   [/^\/stocks$/, 'stocks', () => viewStocks(main)],
   [/^\/stock\/([\w.]+)$/, 'stocks', m => viewStock(main, m[1].toUpperCase())],
   [/^\/reports$/, 'reports', () => viewReports(main)],
@@ -23,6 +30,11 @@ async function route() {
   const raw = location.hash.slice(1) || '/';
   const [path, qs] = raw.split('?');
   const q = new URLSearchParams(qs || '');
+  if (!/^\/(invite|letter)$/.test(path)) { // 초대받은 사람만 들어온다
+    const acc = await allowed();
+    if (!acc.ok) return viewGate(main);
+  }
+  document.body.classList.remove('gated');
   for (const [re, nav, fn] of routes) {
     const m = path.match(re);
     if (!m) continue;
@@ -57,6 +69,10 @@ async function chrome() {
 }
 
 document.getElementById('find').onclick = () => openSearch();
+// 모바일: 하단 탭바의 '더보기'가 전체 메뉴를 펼친다
+const more = document.getElementById('more');
+more.onclick = () => { const open = document.body.classList.toggle('menu-open'); more.setAttribute('aria-expanded', open); };
+window.addEventListener('hashchange', () => { document.body.classList.remove('menu-open'); more.setAttribute('aria-expanded', 'false'); });
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
 window.addEventListener('hashchange', route);
 chrome();

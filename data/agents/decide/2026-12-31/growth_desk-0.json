@@ -1,0 +1,361 @@
+{
+ "team": "growth_desk-0",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "ant_biz",
+   "intent": "앤트로픽 긴급 점검 내용을 화이트보드로 정리해 팀을 돕는다",
+   "coffee_with": [
+    "ant_sr",
+    "ant_biz_ra"
+   ],
+   "lunch_with": [
+    "ant_sr",
+    "ant_biz_ra",
+    "goog_biz"
+   ],
+   "talk": [
+    "AURUM답게 갑시다, 사업 근거는 제가 챙겨요",
+    "오늘 아침부터 정신없으셨죠?"
+   ],
+   "topic": "앤트로픽 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "AURUM답게 갑시다, 사업 측면 보강하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "ant_biz_ra",
+   "intent": "심층 분석 전 근거 등급 자료를 떠들며 빠르게 모은다",
+   "coffee_with": [
+    "ant_biz",
+    "spcx_sr"
+   ],
+   "lunch_with": [
+    "ant_biz",
+    "tsla_biz_ra"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 이건 1차 자료예요",
+    "급하게 움직인 날은 커피가 필수죠"
+   ],
+   "topic": "근거 수집",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급 표시해서 올리겠습니다",
+   "dm": {
+    "to": "tsla_biz_ra",
+    "text": "점심 같이 하실래요? 오늘 할 얘기 많아요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "ant_fin",
+   "intent": "긴급 점검 결과를 표로 정리해 심층 분석에 넘긴다",
+   "coffee_with": [
+    "ant_sr"
+   ],
+   "lunch_with": [
+    "ant_sr",
+    "ant_fin_ra",
+    "tsla_biz"
+   ],
+   "talk": [
+    "출처부터 볼게요, 표는 제가 만들었어요",
+    "좋은 쪽으로 볼 여지도 있습니다"
+   ],
+   "topic": "재무 점검표",
+   "meeting_stance": "agree",
+   "meeting_line": "출처 확인된 수치만 표에 넣었습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "ant_fin_ra",
+   "intent": "아침 긴급 회의로 지쳐 필요한 작업만 하고 쉰다",
+   "coffee_with": [],
+   "lunch_with": [
+    "ant_fin"
+   ],
+   "talk": [
+    "표본이 얼마예요? 오늘은 그것만 볼게요",
+    "솔직히 아침부터 좀 지쳤어요"
+   ],
+   "topic": "피로",
+   "meeting_stance": "agree",
+   "meeting_line": "표본 확인은 제가 마무리하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "ant_sr",
+   "intent": "긴급 점검과 심층 분석을 이끌고 팀원들을 챙긴다",
+   "coffee_with": [
+    "head_growth",
+    "ant_fin"
+   ],
+   "lunch_with": [
+    "head_growth",
+    "ant_biz",
+    "ant_fin"
+   ],
+   "talk": [
+    "결론부터 말씀드리면, 아직 확인이 필요해요",
+    "다들 아침 일찍 나와줘서 고마워요"
+   ],
+   "topic": "긴급 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "결론부터 말씀드리면, 근거 확인 후 판단합니다",
+   "dm": null,
+   "board": {
+    "cat": "칭찬",
+    "title": "앤트로픽 팀 새벽 점검 감사",
+    "body": "연말 아침 긴급 점검에 모두 빠르게 모여 주셨습니다. 덕분에 정리가 빨랐습니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "pltr_biz",
+   "intent": "팔란티어 사업 자료를 혼자 깊게 판 뒤 한 번에 공유한다",
+   "coffee_with": [],
+   "lunch_with": [
+    "pltr_sr",
+    "pltr_biz_ra"
+   ],
+   "talk": [
+    "표본이 얼마예요? 하하, 제 입버릇이죠",
+    "정리 다 되면 한 번에 드릴게요"
+   ],
+   "topic": "사업 자료",
+   "meeting_stance": "agree",
+   "meeting_line": "표본 확인 후 한 번에 공유드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pltr_biz_ra",
+   "intent": "화이트보드에 팔란티어 리스크 지도를 그려 본다",
+   "coffee_with": [
+    "pltr_biz",
+    "ant_fin_ra"
+   ],
+   "lunch_with": [
+    "pltr_biz",
+    "tsla_fin_ra"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 계약 쪽이 걸려요",
+    "제 방식대로 한 번 더 그려 볼게요"
+   ],
+   "topic": "리스크 지도",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 봅시다, 정리본 드리겠습니다",
+   "dm": {
+    "to": "ant_fin_ra",
+    "text": "오늘 많이 힘드셨죠? 필요하면 말씀 주세요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pltr_fin",
+   "intent": "팔란티어 재무 논지의 반증 조건을 떠들며 다듬는다",
+   "coffee_with": [
+    "pltr_fin_ra",
+    "pltr_sr"
+   ],
+   "lunch_with": [
+    "pltr_fin_ra",
+    "pltr_biz",
+    "spcx_sr"
+   ],
+   "talk": [
+    "반증 조건은요? 이건 꼭 짚어야죠",
+    "내년 방향은 꽤 밝게 봐요"
+   ],
+   "topic": "재무 반증",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건만 명시되면 찬성입니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pltr_fin_ra",
+   "intent": "담당님 질문에 맞춰 출처 확인을 끈질기게 마친다",
+   "coffee_with": [
+    "pltr_fin"
+   ],
+   "lunch_with": [
+    "pltr_fin",
+    "ant_sr"
+   ],
+   "talk": [
+    "출처부터 볼게요, 원문 찾아 놨어요",
+    "앤트로픽 쪽 아침에 바빴다면서요"
+   ],
+   "topic": "출처 확인",
+   "meeting_stance": "agree",
+   "meeting_line": "출처 원문 첨부해 두었습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "pltr_sr",
+   "intent": "숫자를 세 번 검산하고 느긋하게 연말 보고를 마친다",
+   "coffee_with": [
+    "head_growth"
+   ],
+   "lunch_with": [
+    "head_growth",
+    "pltr_biz",
+    "pltr_fin"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 그것만 주세요",
+    "앤트로픽 쪽 소란은 지켜보죠"
+   ],
+   "topic": "숫자 검증",
+   "meeting_stance": "agree",
+   "meeting_line": "그래서 숫자가 뭐예요? 확인되면 동의합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "spcx_biz",
+   "intent": "스페이스X 사업 자료를 혼자 파고들며 출처를 챙긴다",
+   "coffee_with": [
+    "spcx_sr"
+   ],
+   "lunch_with": [
+    "spcx_sr",
+    "spcx_biz_ra"
+   ],
+   "talk": [
+    "출처부터 볼게요, 아직 정리 중이에요",
+    "다른 팀보다 늦지 않게 끝낼게요"
+   ],
+   "topic": "사업 출처",
+   "meeting_stance": "agree",
+   "meeting_line": "출처 정리 끝나면 공유드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "spcx_biz_ra",
+   "intent": "반대 논리부터 세워 스페이스X 자료를 한 줄로 요약한다",
+   "coffee_with": [
+    "spcx_biz",
+    "spcx_fin_ra"
+   ],
+   "lunch_with": [
+    "spcx_biz",
+    "pltr_fin_ra"
+   ],
+   "talk": [
+    "한 줄로 정리하면요, 아직 판단 보류예요",
+    "반대 논리 먼저 적어 봤습니다"
+   ],
+   "topic": "한 줄 요약",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면요, 원칙대로 가시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "spcx_fin",
+   "intent": "화이트보드에 스페이스X 재무 반증 조건을 적는다",
+   "coffee_with": [
+    "spcx_fin_ra",
+    "pltr_sr"
+   ],
+   "lunch_with": [
+    "spcx_fin_ra",
+    "spcx_biz",
+    "tsla_biz"
+   ],
+   "talk": [
+    "반증 조건은요? 이건 이겨야 할 논쟁이에요",
+    "연말 마감은 우리가 먼저 하죠"
+   ],
+   "topic": "재무 반증",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건 정리해 바로 올리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "spcx_fin_ra",
+   "intent": "헤드폰을 끼고 리스크 항목을 조용히 확인한다",
+   "coffee_with": [
+    "spcx_fin"
+   ],
+   "lunch_with": [
+    "spcx_fin",
+    "spcx_biz_ra"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 제가 놓친 건 없죠?",
+    "아, 파일 이름 또 잘못 붙였네요"
+   ],
+   "topic": "리스크 확인",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크 항목 다시 확인하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "spcx_sr",
+   "intent": "반려가 쌓여 지친 상태라 연말엔 무리하지 않고 표만 정리한다",
+   "coffee_with": [
+    "spcx_biz"
+   ],
+   "lunch_with": [
+    "spcx_biz",
+    "ant_biz"
+   ],
+   "talk": [
+    "일단 커피부터요, 오늘은 천천히 가죠",
+    "표는 정리해 뒀으니 보시면 됩니다"
+   ],
+   "topic": "연말 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "일단 커피부터요, 표 보고 판단하시죠",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "tsla_biz",
+   "intent": "헤드폰 끼고 테슬라 사업 논지를 반대로 뒤집어 본다",
+   "coffee_with": [
+    "tsla_biz_ra"
+   ],
+   "lunch_with": [
+    "tsla_biz_ra",
+    "ant_fin",
+    "tsla_sr"
+   ],
+   "talk": [
+    "반대로 생각해 보면요, 유가 하락도 변수죠",
+    "앤트로픽 쪽 표 잘 봤습니다"
+   ],
+   "topic": "반대 시나리오",
+   "meeting_stance": "agree",
+   "meeting_line": "반대로 생각해 보면요, 보완 의견 드립니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

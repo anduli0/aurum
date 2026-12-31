@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .env
+.fablize/
+.claude/settings.local.json

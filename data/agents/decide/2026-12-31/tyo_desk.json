@@ -1,0 +1,96 @@
+{
+ "team": "tyo_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_7_d",
+   "intent": "새벽에 나와 지사 회의 자료의 숫자를 점검한다",
+   "coffee_with": [
+    "office_7"
+   ],
+   "lunch_with": [
+    "office_7",
+    "office_7_l1",
+    "lab_1"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 확인 끝났어요",
+    "연말이라도 원칙은 지켜야죠"
+   ],
+   "topic": "회의 자료",
+   "meeting_stance": "agree",
+   "meeting_line": "그래서 숫자가 뭐예요? 확인은 끝났습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_7_l1",
+   "intent": "옆자리와 얘기하며 현지 분석을 마무리한다",
+   "coffee_with": [
+    "office_7_l2"
+   ],
+   "lunch_with": [
+    "office_7",
+    "office_7_l2"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 무난한 하루예요",
+    "연말 분위기 좋네요"
+   ],
+   "topic": "현지 분석",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면 큰 이견은 없습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_7_l2",
+   "intent": "체크리스트로 시장 리스크를 하나씩 점검한다",
+   "coffee_with": [
+    "office_7_ops"
+   ],
+   "lunch_with": [
+    "office_7",
+    "office_7_ops"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 체크리스트 있어요",
+    "하나라도 빠지면 마음이 불편해요"
+   ],
+   "topic": "시장 리스크",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 봅시다, 항목은 다 확인했습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_7_ops",
+   "intent": "화이트보드로 지사 운영 가설을 세우고 직설적으로 밀어본다",
+   "coffee_with": [
+    "office_7"
+   ],
+   "lunch_with": [
+    "office_7",
+    "office_7_l2",
+    "office_7_d"
+   ],
+   "talk": [
+    "이건 가설입니다, 근데 확신 있어요",
+    "내년 운영 방식 바꿔보면 어떨까요"
+   ],
+   "topic": "지사 운영",
+   "meeting_stance": "hold",
+   "meeting_line": "이건 가설입니다, 지금 방식은 재검토하죠",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "지사 아침 회의 방식 개선",
+    "body": "회의 전 화이트보드에 안건을 미리 적어두면 좋겠습니다. 시간도 줄고 논점도 분명해집니다."
+   },
+   "rest": false
+  }
+ ]
+}

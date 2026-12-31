@@ -1,0 +1,71 @@
+// 초대 서한과 입장 관문. 주주서한처럼 편지지에 오너의 글과 서명을 싣는다.
+// shortcut: 정적 사이트의 클라이언트 측 관문이다. 보안 장치가 아니며, 진짜 접근 제어는 호스팅 쪽에서 해야 한다.
+import { api, esc } from './util.js';
+
+const KEY = 'aurum_invite';
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const store = { get: () => { try { return localStorage.getItem(KEY); } catch { return null; } }, set: v => { try { localStorage.setItem(KEY, v); } catch { } } };
+
+// 들어올 수 있는가: 초대가 하나도 없으면 열려 있다. 있으면 저장된 코드의 해시가 목록에 있어야 한다
+export async function allowed() {
+  const inv = await api('invites.json').catch(() => ({ enabled: false, keys: [] }));
+  if (!inv.enabled) return { ok: true, inv };
+  const k = store.get();
+  const me = k && inv.keys.find(x => x.h === k);
+  return { ok: !!me, inv, me };
+}
+
+const MARK = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="#9c7a34" stroke-width=".7"/><circle cx="20" cy="20" r="16.4" fill="none" stroke="#9c7a34" stroke-width=".35"/><path d="M20 8.2 L11.6 30.4 M20 8.2 L28.4 30.4" stroke="#9c7a34" stroke-width="1.15" fill="none"/><path d="M14.3 23.2 H25.7 M9.4 30.4 H13.8 M26.2 30.4 H30.6" stroke="#9c7a34" stroke-width=".6"/></svg>';
+
+function paper(to, note, L, foot) {
+  const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+  return `<article class="letter">
+    <header class="lt-head">${MARK}<div><div class="lt-word">AURUM</div><div class="lt-sub">EQUITY RESEARCH HOUSE · SEOUL</div></div></header>
+    <div class="lt-date">${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일</div>
+    <p class="lt-to">${esc(to || 'AURUM에 초대받은 분')}께</p>
+    ${L.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
+    ${note ? `<p class="lt-note">${esc(note)}</p>` : ''}
+    <div class="lt-sign"><div><div class="lt-name">${esc(L.signer)} 드림</div><div class="lt-role">${esc(L.role)}</div></div><img src="${esc(L.signature)}" alt="${esc(L.signer)} 서명"></div>
+    <p class="lt-fine">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 직원은 모두 가상의 AI 캐릭터입니다.</p>
+    ${foot}
+  </article>`;
+}
+
+export async function viewInvite(main, q) {
+  const [L, inv] = await Promise.all([api('letter.json'), api('invites.json').catch(() => ({ enabled: false, keys: [] }))]);
+  const k = q.get('k');
+  let me = null;
+  if (k) { const hk = await sha(k); me = inv.keys.find(x => x.h === hk); if (me) store.set(hk); }
+  else { const s = store.get(); me = s && inv.keys.find(x => x.h === s); }
+  if (inv.enabled && !me) return viewGate(main, k ? '초대 코드가 맞지 않습니다. 받으신 링크를 그대로 열어 주십시오.' : '');
+  main.innerHTML = `<div class="letter-wrap">${paper(me?.to, me?.note, L, '<div class="lt-go"><a class="btn on" href="#/">AURUM에 들어가기</a></div>')}</div>`;
+  if (k) history.replaceState(null, '', '#/invite'); // 주소창에 코드를 남기지 않는다
+}
+
+export function viewGate(main, msg = '') {
+  document.body.classList.add('gated');
+  main.innerHTML = `<div class="letter-wrap"><article class="letter gate">
+    <header class="lt-head">${MARK}<div><div class="lt-word">AURUM</div><div class="lt-sub">BY INVITATION ONLY</div></div></header>
+    <p class="lt-to">초대장으로만 들어올 수 있는 곳입니다.</p>
+    <p>받으신 초대 링크를 열거나, 초대 코드를 입력해 주십시오.</p>
+    <form id="gf" class="gate-form"><input id="gc" class="search-in" autocomplete="off" placeholder="초대 코드" aria-label="초대 코드"><button class="btn on">들어가기</button></form>
+    ${msg ? `<p class="small" style="color:#a33c32">${esc(msg)}</p>` : ''}
+  </article></div>`;
+  main.querySelector('#gf').onsubmit = e => { e.preventDefault(); const v = main.querySelector('#gc').value.trim(); if (v) location.hash = `#/invite?k=${encodeURIComponent(v)}`; };
+}
+
+// 이용 가이드: 흩어져 있던 설명을 여기 한 곳에 모은다. 꼭 필요한 것만
+export function viewGuide(main) {
+  const row = (t, d) => `<li><b>${t}</b><span>${d}</span></li>`;
+  main.innerHTML = `<div class="eyebrow">GUIDE</div><h1 class="title">이용 가이드</h1>
+    <ul class="guide">
+      ${row('표시 두 가지', '<span class="tag green">실제</span> 파이프라인이 실제로 한 일(시세 수집, 예측, 채점, 리포트 발행). <span class="tag demo">시뮬레이션</span> 직원 에이전트가 성격·관계·그날의 실제 시장 자료로 정한 행동(보고, 회의, 커피챗, 식사, 메신저, 게시판).')}
+      ${row('직원의 판단', '직원은 Claude 에이전트입니다. 매일 아침 팀별 상황(성격, 기분, 성과, 관계, 일정, 회사 규율, 그날의 실제 소식)을 받고, 각자 커피·점심 상대, 회의 입장, 메신저, 게시글, 휴식을 스스로 정합니다. 시간과 장소 같은 물리 규칙만 코드가 맡습니다.')}
+      ${row('예측과의 관계', '예측 원장의 숫자는 퀀트 기준 산식에서만 나옵니다. 직원의 성격·관계·평판은 숫자에 들어가지 않습니다.')}
+      ${row('실시간', '지나간 시각의 일만 보입니다. 장면 버튼이 아직 오지 않은 시각이면 어제의 같은 시각을 보여 줍니다.')}
+      ${row('빌딩과 층', '층을 누르면 들어가고, 층 안에서는 엘리베이터를 누르면 다른 층으로 갑니다. 오른쪽 위 지구본은 해외 지사로 갑니다.')}
+      ${row('사람', '캐릭터를 누르면 프로필, 관계·평판, 행적이 나옵니다. 행적을 누르면 그 일이 어떻게 진행됐는지 보입니다.')}
+      ${row('날씨', '서울과 지사 도시의 실제 관측 날씨(Open-Meteo)가 하늘과 출퇴근 옷차림에 반영됩니다.')}
+    </ul>
+    <p class="small faint">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 직원은 모두 가상의 AI 캐릭터입니다.</p>`;
+}

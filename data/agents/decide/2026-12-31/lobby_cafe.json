@@ -1,0 +1,32 @@
+{
+ "team": "lobby_cafe",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "cafe_0",
+   "intent": "올해 마지막 날, 단골들께 따뜻한 한 잔씩 정성껏 낸다",
+   "coffee_with": [
+    "hr_0",
+    "macro_6_ra"
+   ],
+   "lunch_with": [
+    "hr_0",
+    "tsm_biz"
+   ],
+   "talk": [
+    "올 한 해 커피 사랑해 주셔서 감사해요",
+    "오늘 원두는 연말 블렌드예요"
+   ],
+   "topic": "연말 블렌드",
+   "meeting_stance": "agree",
+   "meeting_line": "현장 의견 전달드리겠습니다",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "올해 마지막 커피",
+    "body": "올 한 해 로비 카페를 찾아주셔서 감사합니다. 오늘은 연말 블렌드로 준비했어요."
+   },
+   "rest": false
+  }
+ ]
+}

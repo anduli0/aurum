@@ -62,7 +62,10 @@ def latest(t):
     return {r["hz"]: r for r in quant.read_ledger(t)}
 
 
-def note(s, bt, peers, vo):
+STYLE = "s2"  # 2026-12-31 문체 개편. 같은 날 같은 종류는 새 판만 목록에 보인다(옛 판은 주소로 남는다)
+
+
+def note(s, bt, peers, vo, all_rank=None):
     t, nm, cur, px = s["ticker"], s["name"], s["currency"], market.load(s["ticker"])
     c, last, L = px["c"], px["c"][-1], latest(s["ticker"])
     if "12m" not in L or "1m" not in L:
@@ -77,78 +80,104 @@ def note(s, bt, peers, vo):
     ma = sum(c[-200:]) / len(c[-200:])
     ew, lg = math.sqrt(S.ewma[i] * 252) * 100, (S.window_sd(i, quant.LONG_N) or 0) * math.sqrt(252) * 100
     dd = (last / hi - 1) * 100
-    pr = peers[s["desk"]]
     spx = feeds.macro("SPX")
     s60 = ret(spx["c"], 60) if spx else None
-    # 제목: 이 종목에서 지금 가장 두드러진 사실 하나
+    p12, p1 = y["p_up"], m["p_up"]
+    width = (m["hi"] / m["lo"] - 1) * 100
+    N, rk = len(all_rank), all_rank.index(t) + 1
+    # 제목: 판정을 앞에, 그 판정을 만든 사실을 뒤에 둔다
     if ew > lg * 1.35:
-        head = f"흔들림이 평소의 {ew / lg:.1f}배, 구간부터 봐야 할 때"
+        head = f"흔들림이 평소의 {ew / lg:.1f}배로 커져 짧은 지평의 구간부터 다시 봐야 한다"
     elif dd > -4:
-        head = f"52주 고점까지 {abs(dd):.1f}%, 오를 확률은 {y['p_up']}%"
+        head = f"1년 고점까지 {abs(dd):.1f}% 남겨 둔 채 12개월 상승 확률은 {p12}%"
     elif pos < 15:
-        head = f"52주 저점 부근, 12개월 상승 확률은 {y['p_up']}%"
+        head = f"1년 저점 부근이지만 12개월 상승 확률은 {p12}%로 유지된다"
     elif r60 is not None and s60 is not None and abs(r60 - s60) > 12:
-        head = f"석 달 동안 지수를 {abs(r60 - s60):.0f}%p {'앞섰다' if r60 > s60 else '밑돌았다'}, 12개월 상승 확률 {y['p_up']}%"
-    elif ew < lg * 0.75 and L["1m"]["early"] is False:
-        head = f"평소보다 조용하다, 한 달 구간은 {(m['hi'] / m['lo'] - 1) * 100:.0f}% 폭"
+        head = f"석 달 동안 지수보다 {abs(r60 - s60):.0f}%p {'앞섰지만' if r60 > s60 else '뒤처졌지만'} 한 달 방향은 반반에 가깝다"
+    elif ew < lg * 0.75:
+        head = f"평소보다 조용한 흐름 속에 한 달 구간이 {width:.0f}% 폭으로 좁아졌다"
     else:
-        head = f"12개월 중앙값 {money(y['median'], cur)}, 상승 확률 {y['p_up']}%"
+        head = f"12개월 상승 확률은 {p12}%이나 한 달 안의 방향은 반반에 가깝다"
+    hz = {h: L[h]["p_up"] for h, *_ in HORIZONS if h in L and h not in ("open", "close")}
+    rising = hz.get("6m", 0) - hz.get("1w", 0) >= 8
     rows = "\n".join(f"| {HZN[h]} | {money(L[h]['median'], cur)} | {money(L[h]['lo'], cur)}~{money(L[h]['hi'], cur)} | {L[h]['p_up']}% | {L[h]['conf']}{' (과거 적중 %s%%)' % L[h]['conf_hit'] if L[h].get('conf_hit') else ''} |"
                      for h, *_ in HORIZONS if h in L and h not in ("open", "close"))
     sens = []
-    for k, unit, step in (("SPX", "S&P 500이 1% 오른 날", 1), ("SOX", "반도체 지수가 1% 오른 날", 1), ("WTI", "WTI가 1% 오른 날", 1), ("US10Y", "10년물 금리가 0.1%p 오른 날", 0.1), ("DXY", "달러 지수가 1% 오른 날", 1)):
+    for k, name, unit, step in (("SPX", "S&P 500", "S&P 500이 1% 오른 날", 1), ("SOX", "반도체 지수", "반도체 지수가 1% 오른 날", 1), ("WTI", "WTI 유가", "WTI가 1% 오른 날", 1),
+                                ("US10Y", "미 10년물 금리", "10년물 금리가 0.1%p 오른 날", 0.1), ("DXY", "달러 지수", "달러 지수가 1% 오른 날", 1)):
         b = beta(px, k)
         if b:
-            eff = b[0] * step * (100 if k == "US10Y" else 1)
-            sens.append((k, unit, eff, b[1]))
+            sens.append((name, unit, b[0] * step * (100 if k == "US10Y" else 1), b[1]))
     sens.sort(key=lambda x: -abs(x[3]))
     srow = "\n".join(f"| {u} | {e:+.2f}% | {r:+.2f} | {'뚜렷함' if abs(r) >= 0.4 else '약함' if abs(r) >= 0.15 else '거의 없음'} |" for _, u, e, r in sens)
+    sens_txt = ""
+    if sens:
+        n0, u0, e0, r0 = sens[0]
+        sens_txt = (f"시장 지표 가운데 {nm}과 가장 가깝게 움직인 것은 {josa(n0, '이다', '다')}. {u0} {josa(nm, '은', '는')} 평균 {e0:+.2f}% 움직였고, 상관계수는 {josa(f'{r0:+.2f}', '이었다', '였다')} [1][2]. "
+                    + ("관계가 뚜렷한 편이므로 이 지표가 크게 움직이는 날에는 구간 이탈부터 점검한다." if abs(r0) >= 0.4 else "다만 상관이 0.4에 못 미쳐 관계는 약한 편이다.")
+                    + " 어디까지나 같이 움직였다는 기록이며, 원인을 말해 주지는 않는다.")
     tr = {h: quant.aggregate([r for r in bt.get(t, []) if r["hz"] == h]) for h in ("1w", "1m", "3m", "12m")}
     trow = "\n".join(f"| {HZN[h]} | {a['hit']}% | {a['cover']}% | {a['skill']:+.3f} | {a['n_eff']:.0f} |" for h, a in tr.items() if a.get("n"))
+    t1, t12 = tr.get("1m") or {}, tr.get("12m") or {}
+    track_txt = ""
+    if t1.get("n"):
+        track_txt = (f"같은 산식으로 지난 500거래일 동안 매일 예측을 내고 채점해 보면, {nm}의 1개월 방향 적중률은 {t1['hit']}%, 50% 구간 포함률은 {t1['cover']}%였다 [1]. "
+                     "구간 포함률이 50%에 가까울수록 구간의 폭을 정직하게 잡았다는 뜻이다. "
+                     + (f"반면 12개월 적중률 {t12['hit']}%는 기간이 겹쳐 독립 표본이 {t12['n_eff']:.0f}개에 불과하므로 큰 의미를 두기 어렵다. " if t12.get("n") and t12["n_eff"] < 5 else "")
+                     + "그동안 이어진 상승장이 적중률을 끌어올렸을 가능성도 있다.")
     who_ = [v for v in (vo or {}).get("people", []) if t in v["tickers"] and v["topics"]]
     voice = ""
     if who_:
-        voice = "\n## 6. 경영진 발언 보도\n" + "\n".join(
-            f"- {v['name']}: 최근 이틀 보도 {v['n']}건, 가장 많은 주제는 {v['topics'][0]['topic']}({v['topics'][0]['share']}%). 보도량은 관심의 크기이지 방향이 아니므로 예측 수치에는 넣지 않았다 [3]." for v in who_) + "\n"
-    rk = sorted(pr, key=lambda x: -x[1])
-    order = [x[0] for x in rk].index(t) + 1
-    body = f"""핵심 요약: {nm}({t})의 12개월 중앙값은 {money(y['median'], cur)}로 기준 종가 {money(y['base'], cur)} 대비 {P((y['median'] / y['base'] - 1) * 100)}, 상승 확률은 {y['p_up']}%다 [1]. 절반의 확률로 {money(y['lo'], cur)}~{money(y['hi'], cur)} 안에서 끝난다고 본다. 한 달 안에서는 {money(m['lo'], cur)}~{money(m['hi'], cur)}가 같은 뜻의 구간이다.
+        voice = "\n## 5. 경영진 관련 보도는 예측에 넣지 않았다\n" + " ".join(
+            f"최근 이틀 동안 {v['name']} 관련 보도는 {v['n']}건이었고, 가장 많이 다뤄진 주제는 {josa(v['topics'][0]['topic'], '이었다', '였다')}({v['topics'][0]['share']}%) [3]." for v in who_) + \
+            " 다만 보도량은 관심의 크기를 보여 줄 뿐 방향을 말해 주지 않으므로 예측 수치에는 반영하지 않았다.\n"
+    summary = (f"핵심 요약: {nm}({t})의 12개월 상승 확률은 {p12}%로, 커버리지 {N}종목 가운데 {rk}번째로 높다 [1]. 중앙값은 {money(y['median'], cur)}, 지금보다 {P((y['median'] / y['base'] - 1) * 100)} 높은 수준이다. "
+               + (f"다만 1개월 상승 확률은 {p1}%로 반반에 가깝다. 즉 이 예측은 '오른다'는 판단이라기보다 '기간이 길수록 오르는 쪽으로 기운다'는 판단에 가깝다." if p1 < 58 else
+                  f"1개월 상승 확률도 {p1}%로, 짧은 지평까지 같은 방향을 가리킨다."))
+    where = '즉 1년 가운데 비싼 편에 속한다는 뜻이다.' if pos >= 70 else '즉 1년 가운데 싼 편에 속한다는 뜻이다.' if pos <= 30 else '즉 1년 범위의 가운데쯤에 있다는 뜻이다.'
+    vs = (f" 같은 60거래일 동안 S&P 500은 {P(s60)} 움직였으므로, 석 달 기준으로는 지수보다 {abs(r60 - s60):.1f}%p {'나았다' if r60 > s60 else '못했다'} [2]."
+          if s60 is not None and r60 is not None else "")
+    slope = (f"지평이 길어질수록 상승 확률이 올라간다(1주 {hz.get('1w')}% → 6개월 {hz.get('6m')}%)." if rising else "지평에 따라 상승 확률이 크게 달라지지 않는다.")
+    vol = ('최근의 흔들림이 평소보다 크다. 그래서 짧은 지평의 구간이 평소보다 넓게 잡혀 있고, 흔들림이 가라앉으면 구간도 다시 좁아진다.' if ew > lg * 1.1 else
+           '최근의 흔들림이 평소보다 작다. 그래서 짧은 지평의 구간이 평소보다 좁게 잡혀 있다. 물론 조용한 시기가 이어진 뒤 변동성이 한꺼번에 커지는 경우가 적지 않으므로, 좁은 구간을 확신의 근거로 읽어서는 안 된다.' if ew < lg * 0.9 else
+           '최근과 평소의 흔들림이 비슷해 구간도 평소 폭에 가깝다.')
+    body = f"""{summary}
 
-## 1. 지평별 예측
+## 1. 지금 주가는 1년 가격 범위의 {pos:.0f}% 지점에 있다
+{nm}의 종가는 {money(last, cur)}로, 최근 1년 고점({money(hi, cur)})보다 {abs(dd):.1f}% 낮고 저점({money(lo, cur)})보다 {(last / lo - 1) * 100:.1f}% 높다 [1]. 1년 범위를 0에서 100으로 놓으면 {pos:.0f} 지점이다. {where} 200일 평균({money(ma, cur)})과 비교해도 {abs((last / ma - 1) * 100):.1f}% {'위' if last >= ma else '아래'}에 있다. 한편 수익률은 20거래일 {P(r20) if r20 is not None else '이력 부족'}, 60거래일 {P(r60) if r60 is not None else '이력 부족'}, 250거래일 {P(r250) if r250 is not None else '이력 부족'}이다.{vs}
+
+## 2. 지평이 길수록 상승 확률이 높아지는 이유
+{slope} 이는 이 산식이 모든 종목에 연 6%의 장기 기대수익만 더하기 때문이다. 기대수익은 기간에 비례해 쌓이지만 흔들림은 기간의 제곱근으로만 커지므로, 기간이 길수록 기대수익이 흔들림을 앞지르게 된다. 따라서 긴 지평의 높은 확률은 {nm}에 대한 특별한 판단이라기보다 '주식은 길게 보면 오르는 경향이 있다'는 사전 가정에서 나온 값이라고 보는 것이 정확하다. 종목마다 확률이 달라지는 것은 주로 변동성 차이 때문이다.
+
 | 지평 | 중앙값 | 50% 구간 | 상승 확률 | 신뢰도 |
 | --- | --- | --- | --- | --- |
 {rows}
-구간을 벗어날 확률도 절반이다. 구간은 가장 그럴듯한 범위이지 상한과 하한이 아니다.
 
-## 2. 지금 주가는 1년 범위의 {pos:.0f}% 지점에 있다
-최근 1년의 고점은 {money(hi, cur)}, 저점은 {money(lo, cur)}다 [1]. 고점 대비 {P(dd)}이고, 200일 평균({money(ma, cur)})보다 {abs((last / ma - 1) * 100):.1f}% {'위' if last >= ma else '아래'}에 있다. 수익률은 20거래일 {P(r20) if r20 is not None else '이력 부족'}, 60거래일 {P(r60) if r60 is not None else '이력 부족'}, 250거래일 {P(r250) if r250 is not None else '이력 부족'}다.{f" 같은 60거래일 동안 S&P 500은 {P(s60)} 움직였다 [2]." if s60 is not None else ''}
+표의 50% 구간은 실제 가격이 그 안에 들어올 확률이 절반이 되도록 잡은 범위다. 그러므로 가격이 구간을 벗어나는 날이 절반쯤 나오는 것은 정상이며, 그것만으로 예측이 틀렸다고 보지 않는다.
 
-## 3. 변동성은 최근 {ew:.0f}%, 평소 {lg:.0f}%다
-{'최근의 흔들림이 평소보다 커서 짧은 지평의 구간이 상대적으로 넓다. 흔들림이 가라앉으면 구간은 다시 좁아진다.' if ew > lg * 1.1 else '최근의 흔들림이 평소보다 작아 짧은 지평의 구간이 상대적으로 좁다. 조용한 구간 뒤에 변동성이 튀는 경우가 있어, 구간 이탈을 첫 경고로 본다.' if ew < lg * 0.9 else '최근과 평소의 흔들림이 비슷하다. 구간은 평소 폭에 가깝다.'} {josa(pr and s['desk_name'] or '데스크', '은', '는')} {len(pr)}종목이고, 12개월 상승 확률 순위에서 {josa(nm, '은', '는')} {order}위다.
+## 3. 변동성은 최근 연 {ew:.0f}%, 평소 연 {lg:.0f}%다
+{vol} {sens_txt}
 
-## 4. 무엇에 같이 움직이나
-| 상황 | 이 종목의 평균 반응 | 상관 | 관계 |
+| 상황 | {nm}의 평균 반응 | 상관 | 관계 |
 | --- | --- | --- | --- |
 {srow or '| 이력 부족 | - | - | - |'}
-최근 250거래일의 일간 자료로 잰 값이다 [1][2]. 같이 움직였다는 뜻이고, 원인이라는 뜻은 아니다.
 
-## 5. 이 산식은 {nm}에서 얼마나 맞았나
+## 4. 이 산식은 {nm}에서 얼마나 맞았나
+{track_txt or '소급 채점을 할 만큼 이력이 쌓이지 않았다.'} 기준선 대비 값이 0보다 크면 '가격이 그대로일 것'이라는 가장 단순한 예측보다 나았다는 뜻이다.
+
 | 지평 | 방향 적중 | 50% 구간 포함 | 기준선 대비 | 유효 표본 |
 | --- | --- | --- | --- | --- |
 {trow or '| 이력 부족 | - | - | - | - |'}
-최근 500거래일을 매일 다시 예측해 채점했다. 기준선 대비가 0보다 크면 "가격이 그대로일 것"이라는 예측보다 나았다는 뜻이다. 긴 지평은 기간이 겹쳐 유효 표본이 적고, 그동안의 상승장이 적중률을 끌어올렸을 수 있다. 12개월 상승 확률이 높은 종목이 실제로 더 잘 올랐다는 증거도 아직 없다.
 {voice}
-## {7 if voice else 6}. 이 예측이 틀렸다고 볼 신호
-- 종가가 한 달 안에 {money(m['lo'], cur)} 아래나 {money(m['hi'], cur)} 위에서 닷새 연속 머문다.
-- 최근 변동성이 {max(ew, lg) * 1.4:.0f}%를 넘는다. 그때는 구간을 다시 계산한다.
-- 실적과 공시가 나온다. 재무 자료는 아직 연동되지 않아 이 노트에 반영하지 않았다.
+## {6 if voice else 5}. 판단을 바꿀 신호
+첫째, 종가가 한 달 안에 {money(m['lo'], cur)} 아래로 내려가거나 {money(m['hi'], cur)} 위로 올라가 닷새 연속 머물면 변동성 국면이 바뀐 것으로 보고 구간을 다시 계산한다. 둘째, 최근 변동성이 연 {max(ew, lg) * 1.4:.0f}%를 넘으면 같은 이유로 다시 계산한다. 셋째, 실적 발표와 공시는 아직 이 노트에 반영하지 못한다. 재무 자료 제공처가 연동되지 않았기 때문이다.
 
 ## 출처
 """
     src = [{"n": 1, "name": "Yahoo Finance", "what": f"{nm} 일봉", "url": px["source"]}, {"n": 2, "name": "Yahoo Finance", "what": "지수·금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}]
     if voice:
         src.append({"n": 3, "name": "Google 뉴스 검색", "what": "보도 건수와 주제 분류", "url": "https://news.google.com/"})
-    return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}", "notes", f"{nm} 예측 노트", f"{nm}: {head}", s["senior"], body, src, [t],
+    return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}-{STYLE}", "notes", f"{nm} 예측 노트", f"{nm}, {head}", s["senior"], body, src, [t],
                    [{"ticker": t, "hz": h, "median": L[h]["median"], "p_up": L[h]["p_up"]} for h in ("1m", "3m", "12m")], f"head_{s['desk']}", {"chart": t})
 
 
@@ -166,9 +195,9 @@ def oil(stocks, day):
     crack = g["c"][-1] * 42 - c[-1] if g else None
     ma = sum(c[-200:]) / len(c[-200:])
     r20 = ret(c, 20)
-    title = f"WTI ${c[-1]:.2f}, 20거래일 {P(r20)}. 한 달 구간은 ${rng_['1m'][0]:.0f}~${rng_['1m'][1]:.0f}"
+    title = f"WTI는 20거래일 동안 {P(r20)} 움직여 ${c[-1]:.2f}, 한 달 50% 구간은 ${rng_['1m'][0]:.0f}~${rng_['1m'][1]:.0f}"
     row = lambda n, x: f"| {n} | ${x[-1]:.2f} | {P(ret(x, 1))} | {P(ret(x, 5))} | {P(ret(x, 20))} | {P(ret(x, 250))} |"
-    body = f"""핵심 요약: WTI는 ${c[-1]:.2f}, 브렌트유는 ${d[-1]:.2f}다 [1]. WTI는 200일 평균 ${ma:.2f}보다 {abs((c[-1] / ma - 1) * 100):.1f}% {'위' if c[-1] >= ma else '아래'}에 있다. 한 달 뒤 절반의 확률로 ${rng_['1m'][0]:.2f}~${rng_['1m'][1]:.2f} 안에 있을 것으로 본다.
+    body = f"""핵심 요약: WTI는 ${c[-1]:.2f}, 브렌트유는 ${d[-1]:.2f}다 [1]. WTI는 200일 평균 ${ma:.2f}보다 {abs((c[-1] / ma - 1) * 100):.1f}% {'위' if c[-1] >= ma else '아래'}에 있다. 한 달 뒤 가격이 ${rng_['1m'][0]:.2f}~${rng_['1m'][1]:.2f} 안에 있을 확률은 절반으로 추정한다. 방향은 내지 않는다.
 
 ## 1. 가격
 | 품목 | 최근 | 1일 | 5일 | 20일 | 250일 |
@@ -177,20 +206,20 @@ def oil(stocks, day):
 {row('브렌트유', d)}
 {row('휘발유(갤런)', g['c']) if g else ''}
 
-## 2. 수급의 단서: 스프레드와 정제 마진
-브렌트유와 WTI의 차이는 ${d[-1] - c[-1]:.2f}이고, 최근 60거래일 평균은 ${sum(x - y for x, y in zip(d[-60:], c[-60:])) / 60:.2f}다 [1]. 차이가 벌어지면 미국 밖의 공급이 더 빠듯하다는 신호로 읽는다.{f" 휘발유 선물로 어림한 정제 마진은 배럴당 ${crack:.2f}다. 마진이 두꺼우면 정유사가 원유를 더 사들일 이유가 생긴다." if crack else ''}
+## 2. 스프레드와 정제 마진으로 본 수급
+브렌트유와 WTI의 차이는 ${d[-1] - c[-1]:.2f}이고, 최근 60거래일 평균은 ${sum(x - y for x, y in zip(d[-60:], c[-60:])) / 60:.2f}다 [1]. 차이가 벌어진다는 것은 미국 밖의 공급이 상대적으로 빠듯하다는 뜻으로 읽는다.{f" 휘발유 선물로 어림한 정제 마진은 배럴당 ${crack:.2f}다. 마진이 두꺼우면 정유사가 원유를 더 사들일 이유가 생긴다." if crack else ''}
 
 ## 3. 예측 구간
 | 지평 | 50% 구간 |
 | --- | --- |
 {chr(10).join(f"| {HZN[h]} | ${a:.2f}~${z:.2f} |" for h, (a, z) in rng_.items())}
-방향은 내지 않는다. 유가는 재고 발표와 지정학 뉴스에 급변하고, 과거 가격만으로 방향을 맞힌다는 근거를 확인하지 못했다.
+방향을 내지 않는 이유는 두 가지다. 첫째, 유가는 재고 발표와 지정학 소식에 크게 흔들린다. 둘째, 과거 가격만으로 유가의 방향을 맞힐 수 있다는 근거를 아직 확인하지 못했다.
 
 ## 4. 커버리지에서 유가와 가장 같이 움직인 종목
 | 종목 | WTI 10% 상승 시 평균 반응 | 상관 |
 | --- | --- | --- |
 {chr(10).join(f"| {s['name']}({s['ticker']}) | {x[0] * 10:+.1f}% | {x[1]:+.2f} |" for s, x in B[:6])}
-최근 250거래일 일간 자료다 [1]. {'상관이 모두 0.2를 밑돈다. 지금 커버리지는 유가에 직접 휘둘리는 종목이 거의 없고, 유가는 물가와 금리를 거쳐 돌아서 영향을 준다.' if all(abs(x[1]) < 0.2 for _, x in B[:6]) else '상관이 0.2를 넘는 종목은 유가 급변일에 구간 이탈을 먼저 점검한다.'}
+최근 250거래일 일간 자료다 [1]. {'상관이 모두 0.2를 밑돈다. 즉 지금 커버리지에는 유가에 직접 반응하는 종목이 거의 없고, 유가의 영향은 물가와 금리를 거쳐 간접적으로 전해진다고 보는 것이 타당하다.' if all(abs(x[1]) < 0.2 for _, x in B[:6]) else '상관이 0.2를 넘는 종목은 유가 급변일에 구간 이탈을 먼저 점검한다.'}
 
 ## 5. 다음에 볼 것
 - 미국 주간 원유 재고 발표와 OPEC+ 회의. 일정과 재고 자료는 아직 연동되지 않았다.
@@ -198,7 +227,7 @@ def oil(stocks, day):
 
 ## 출처
 """
-    return publish(f"oil-{w['d'][-1]}", "trends", "유가 리포트", title, "oil_0", body, [{"n": 1, "name": "Yahoo Finance", "what": "WTI·브렌트유·휘발유 선물 일봉", "url": w["source"]}],
+    return publish(f"oil-{w['d'][-1]}-{STYLE}", "trends", "유가 리포트", title, "oil_0", body, [{"n": 1, "name": "Yahoo Finance", "what": "WTI·브렌트유·휘발유 선물 일봉", "url": w["source"]}],
                    [s["ticker"] for s, _ in B[:3]], [], "head_macro")
 
 
@@ -229,21 +258,21 @@ def macro_rep(stocks):
 | --- | --- | --- | --- | --- |
 {chr(10).join(rows)}
 
-## 2. 시장이 두려워하는 정도
-{'변동성 지수가 낮은 편이다. 보험료가 쌀 때 사고가 나면 충격이 크다. 그래서 조용할수록 반증 조건을 더 자주 확인한다.' if pct < 35 else '변동성 지수가 높은 편이다. 이미 겁을 먹은 시장이라 나쁜 소식의 추가 충격은 상대적으로 작을 수 있다. 다만 구간은 넓게 잡힌다.' if pct > 70 else '변동성 지수는 중간 수준이다. 한쪽으로 기운 신호는 아니다.'}
+## 2. 변동성 지수로 본 시장의 경계 수준
+{'변동성 지수가 낮은 편이다. 즉 시장이 앞으로의 흔들림을 작게 보고 있다는 뜻이다. 이런 시기에 나쁜 소식이 나오면 가격이 크게 반응하는 경우가 있으므로, 조용할수록 반증 조건을 더 자주 확인한다.' if pct < 35 else '변동성 지수가 높은 편이다. 시장이 이미 큰 흔들림을 예상하고 있으므로 나쁜 소식의 추가 충격은 상대적으로 작을 수 있다. 다만 그만큼 예측 구간은 넓게 잡힌다.' if pct > 70 else '변동성 지수는 중간 수준으로, 한쪽으로 기운 신호는 아니다.'}
 
 ## 3. 금리에 가장 민감했던 종목
 | 종목 | 10년물 0.1%p 상승 시 평균 반응 | 상관 |
 | --- | --- | --- |
 {chr(10).join(f"| {s['name']}({s['ticker']}) | {b[0] * 10:+.2f}% | {b[1]:+.2f} |" for s, b in B[:4] + B[-3:])}
-위 넷은 금리가 오를 때 약했던 종목, 아래 셋은 강했거나 덜 약했던 종목이다. 최근 250거래일의 일간 자료이고 원인을 뜻하지 않는다.
+위의 네 종목은 금리가 오른 날 약했고, 아래의 세 종목은 강했거나 덜 약했다. 최근 250거래일의 일간 자료로 잰 값이며, 같이 움직였다는 기록일 뿐 원인을 뜻하지는 않는다.
 
 ## 4. 200일 평균 위에 있는 종목
 {', '.join(f"{s['name']}({s['ticker']})" for s in above) or '없다'}.
 
 ## 출처
 """
-    return publish(f"macro-{m['SPX']['d'][-1]}", "trends", "거시 리포트", title, "head_macro", body, [{"n": 1, "name": "Yahoo Finance", "what": "지수·금리·환율·원자재 일봉", "url": "https://finance.yahoo.com/markets/"}],
+    return publish(f"macro-{m['SPX']['d'][-1]}-{STYLE}", "trends", "거시 리포트", title, "head_macro", body, [{"n": 1, "name": "Yahoo Finance", "what": "지수·금리·환율·원자재 일봉", "url": "https://finance.yahoo.com/markets/"}],
                    [s["ticker"] for s, _ in B[:3]], [], "ce")
 
 
@@ -311,7 +340,7 @@ def voices_rep(stocks):
 ## 출처
 """
     day = v["at"][:10]
-    return publish(f"voices-{day}", "trends", "주요 인사 발언 보도", f"주요 인사 보도의 중심은 {hot[0]}. {ppl[0]['name']} 등 {len(ppl)}명 추적", "sns_0", body, src,
+    return publish(f"voices-{day}-{STYLE}", "trends", "주요 인사 발언 보도", f"주요 인사 보도의 중심은 {hot[0]}. {ppl[0]['name']} 등 {len(ppl)}명 추적", "sns_0", body, src,
                    sorted({t for p in ppl for t in p["tickers"] if t in nm}), [], "cio")
 
 
@@ -324,40 +353,171 @@ def daily(stocks, desks, bt, vo, day, prev_rows):
     top, bot = R[0], R[-1]
     agg = quant.aggregate([r for v in bt.values() for r in v if r["hz"] != "open"])
     w, t = feeds.macro("WTI"), feeds.macro("US10Y")
+    if not (w and t):
+        return None
     rows = "\n".join(f"| {s['name']}({s['ticker']}) | {money(px['c'][-1], s['currency'])} | {P(ret(px['c'], 1))} | {money(L['1m']['lo'], s['currency'])}~{money(L['1m']['hi'], s['currency'])} | {L['3m']['p_up']}% | {L['12m']['p_up']}% | {L['12m']['conf']} |" for s, L, px in R)
     dk = []
     for did, d in desks.items():
         q = [x for x in R if x[0]["desk"] == did]
         if q:
-            b = max(q, key=lambda x: x[1]["12m"]["p_up"])
-            dk.append(f"- {d['name']}: 20거래일 평균 {P(sum(ret(x[2]['c'], 20) or 0 for x in q) / len(q))}, 12개월 상승 확률 평균 {sum(x[1]['12m']['p_up'] for x in q) / len(q):.0f}%. 가장 높은 종목은 {b[0]['name']}({b[0]['ticker']}) {b[1]['12m']['p_up']}%.")
+            r20 = sum(ret(x[2]["c"], 20) or 0 for x in q) / len(q)
+            b = max(q, key=lambda x: ret(x[2]["c"], 20) or -99)
+            z = min(q, key=lambda x: ret(x[2]["c"], 20) or 99)
+            dk.append(f"{d['name']} 데스크({len(q)}종목)는 최근 20거래일 평균 {P(r20)} 움직였다. 이 가운데 {b[0]['name']}({P(ret(b[2]['c'], 20))})의 흐름이 가장 좋았고 {z[0]['name']}({P(ret(z[2]['c'], 20))})가 가장 약했다.")
     hv = [p for p in (vo or {}).get("people", []) if p["topics"]][:3]
-    body = f"""핵심 요약: 커버리지 {len(R)}종목 가운데 직전 거래일에 오른 종목은 {up}개다 [1]. 12개월 상승 확률은 {top[0]['name']}({top[0]['ticker']}) {top[1]['12m']['p_up']}%가 가장 높고 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['12m']['p_up']}%가 가장 낮다. 가장 크게 움직인 종목은 {mv[0][0]['name']}({mv[0][0]['ticker']}) {P(ret(mv[0][2]['c'], 1))}다.
+    m0 = mv[0]
+    c0 = ret(m0[2]["c"], 1)
+    tchg = t["c"][-1] - t["c"][-21]
+    body = f"""핵심 요약: 커버리지 {len(R)}종목 가운데 직전 거래일에 오른 종목은 {up}개, 내린 종목은 {len(R) - up}개였다 [1]. 가장 크게 움직인 종목은 {m0[0]['name']}({m0[0]['ticker']})로 {P(c0)}였다. 12개월 상승 확률은 {top[0]['name']} {top[1]['12m']['p_up']}%가 가장 높고 {bot[0]['name']} {bot[1]['12m']['p_up']}%가 가장 낮다. 다만 이 차이는 대부분 종목별 변동성의 차이에서 나오므로, 상승 확률 순위를 종목의 우열로 읽어서는 안 된다.
 
 ## 1. 전 종목 예측표
+표는 12개월 상승 확률이 높은 순서다. 1개월 50% 구간은 한 달 뒤 가격이 그 안에 있을 확률이 절반인 범위이며, 구간이 넓을수록 그 종목의 흔들림이 크다는 뜻이다.
+
 | 종목 | 종가 | 1일 | 1개월 50% 구간 | 3개월 상승 확률 | 12개월 상승 확률 | 신뢰도 |
 | --- | --- | --- | --- | --- | --- | --- |
 {rows}
 
-## 2. 데스크별
+## 2. 데스크별 흐름
 {chr(10).join(dk)}
 
 ## 3. 거시와 유가
-미국 10년물 금리는 {t['c'][-1]:.2f}%, WTI는 ${w['c'][-1]:.2f}다 [2]. 20거래일 동안 금리는 {t['c'][-1] - t['c'][-21]:+.2f}%p, 유가는 {P(ret(w['c'], 20))} 움직였다. 자세한 내용은 거시 리포트와 유가 리포트에 있다.
+미국 10년물 금리는 {t['c'][-1]:.2f}%로 20거래일 동안 {tchg:+.2f}%p 움직였고, WTI는 ${w['c'][-1]:.2f}로 같은 기간 {P(ret(w['c'], 20))} 움직였다 [2]. {'금리가 오르는 동안에는 이익이 먼 미래에 몰린 성장주의 값이 더 크게 깎이는 경향이 있으므로, 신성장·반도체 데스크의 구간 이탈을 먼저 점검한다.' if tchg > 0.1 else '금리가 내려가는 동안에는 성장주에 유리한 환경이 이어지는 경향이 있으나, 이것만으로 방향을 판단하지는 않는다.' if tchg < -0.1 else '금리 움직임이 크지 않아 거시 쪽에서 판단을 바꿀 신호는 없다.'} 자세한 내용은 거시 리포트와 유가 리포트에 있다.
 
 ## 4. 주요 인사 보도
-{chr(10).join(f"- {p['name']}: {p['topics'][0]['topic']} 중심, 이틀 동안 {p['n']}건." for p in hv) or '- 이번 실행에서 보도를 받지 못했다.'}
+{chr(10).join(f"{p['name']} 관련 보도는 이틀 동안 {p['n']}건이었고, 중심 주제는 {josa(p['topics'][0]['topic'], '이었다', '였다')}." for p in hv) or '이번 실행에서는 보도를 받지 못했다.'} 보도량은 관심의 크기일 뿐 방향을 뜻하지 않으므로 예측에는 넣지 않았다.
 
 ## 5. 산식의 성적
-최근 500거래일 소급 채점에서 방향 적중은 {agg['hit']}%, 50% 구간 포함은 {agg['cover']}%다 [1]. 구간 포함률이 50%에 가까울수록 구간의 폭이 정직하다. 기준선 대비는 {agg['skill']:+.3f}이다. 중앙값의 이점은 거의 없고, 이 산식의 쓸모는 구간과 확률에 있다는 뜻이다.
+최근 500거래일 소급 채점에서 방향 적중률은 {agg['hit']}%, 50% 구간 포함률은 {agg['cover']}%였다 [1]. 구간 포함률이 50%에 가깝다는 것은 구간의 폭을 정직하게 잡았다는 뜻이다. 반면 기준선 대비 값은 {agg['skill']:+.3f}로, 중앙값 자체가 '가격이 그대로일 것'이라는 예측보다 크게 낫지는 않았다. 즉 이 산식의 쓸모는 방향을 맞히는 데보다 구간과 확률을 정직하게 보여 주는 데 있다고 보는 것이 타당하다.
 
 ## 출처
-""" if w and t else None
-    if not body:
-        return None
-    return publish(f"daily-{day.isoformat()}", "daily", "AURUM 데일리", f"{up}종목 상승, {len(R) - up}종목 하락. 12개월 상승 확률 1위는 {top[0]['name']} {top[1]['12m']['p_up']}%", "cio", body,
+"""
+    mover = f"{m0[0]['name']} {P(c0)}"
+    return publish(f"daily-{day.isoformat()}-{STYLE}", "daily", "AURUM 데일리", f"{up}종목 오르고 {len(R) - up}종목 내린 하루, 가장 크게 움직인 종목은 {mover}", "cio", body,
                    [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/"}, {"n": 2, "name": "Yahoo Finance", "what": "금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}],
                    [x[0]["ticker"] for x in R], [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["12m"]["median"], "p_up": x[1]["12m"]["p_up"]} for x in R[:5]], "vc")
+
+
+BANNED = ["사야 한다", "팔아야 한다", "매수하라", "반드시 오른다", "확실하다", "무조건", "보장", "강력 추천", "급등 임박", "놓치면", "귀추가 주목", "지켜볼 필요가 있다",
+          "추이가 관건", "놀라운", "압도적", "혁신적인", "역대급", "대박", "종합적으로 볼 때", "결론적으로", "다양한 측면에서", "기대된다", "에 있어서", "의 그림은", "를 웅변한다", "!"]
+
+
+def lint(text):
+    """voice-style.md A-6 금지 표현 검사. 걸린 표현 목록을 돌려준다."""
+    return [b for b in BANNED if b in text]
+
+
+def personal(s, author, A, heard, tone, head, verdict, day):
+    """개인 애널리스트 리포트. 수치는 원장과 수집 자료 그대로, 판단은 작성자 개인의 관점(사내 시뮬레이션 상태)이다.
+    verdict: [(단계, 결과, 메모)] 사내 결재 기록(시뮬레이션)."""
+    t, nm, cur, px = s["ticker"], s["name"], s["currency"], market.load(s["ticker"])
+    L = latest(t)
+    if not px or "12m" not in L:
+        return None
+    c = px["c"]
+    y, m = L["12m"], L["1m"]
+    qv = max(-1, min(1, (y["p_up"] - 50) / 25))
+    gap = A["view"] - qv
+    more = gap > 0
+    r60 = ret(c, 60)
+    spx = feeds.macro("SPX")
+    s60 = ret(spx["c"], 60) if spx else None
+    tend = author["tendency"]
+    style = "추세를 따르는 편" if tend["trend"] > 0.25 else "흐름을 거슬러 보는 편" if tend["trend"] < -0.25 else "추세와 역발상 사이에서 균형을 잡는 편"
+    t_title = author["title"]
+    tt = josa(t_title, "은", "는")
+    dirw = "조금 더 낙관적으로" if more else "한 걸음 물러서서"
+    title = f"{nm}, 산식의 12개월 상승 확률 {y['p_up']}%보다 {dirw} 본다"
+    strong = r60 is not None and s60 is not None and r60 > s60
+    gap60 = abs(r60 - s60) if r60 is not None and s60 is not None else None
+    if gap60 is None:
+        first = "최근 석 달의 상대 수익률은 지수 자료가 없어 비교하지 못했다."
+    elif more:
+        first = (f"석 달 동안 {nm}의 주가는 지수보다 {gap60:.1f}%p 강했고 [1][2], 작성자는 이런 흐름이 조금 더 이어지는 쪽에 무게를 둔다." if strong else
+                 f"석 달 동안 {nm}의 주가는 지수보다 {gap60:.1f}%p 약했지만 [1][2], 작성자는 이 낙폭의 일부가 되돌려지는 쪽에 무게를 둔다.")
+    else:
+        first = (f"석 달 동안 {nm}의 주가는 지수보다 {gap60:.1f}%p 강했다 [1][2]. 그만큼 되돌림이 나올 여지도 커졌다고 본다." if strong else
+                 f"석 달 동안 {nm}의 주가는 지수보다 {gap60:.1f}%p 약했고 [1][2], 이 약세가 곧 멈춘다고 볼 근거는 아직 보이지 않는다.")
+    desk = {x["ticker"] for x in market_desk(s)}
+    news = [h for h in heard if set(h.get("tickers", [])) & ({t} | desk)]
+    second = ("둘째, 같은 데스크에서 공유된 소식도 참고했다. " + " ".join(h["text"].rstrip(".") + " [1]." for h in news[:2]) + " 업종 전체의 분위기를 보여 주는 단서이지, 이 종목의 방향을 정하는 근거는 아니다.") if news else         "둘째, 이번 주 사내 회의와 커피챗에서 이 종목과 직접 관련된 새 소식은 나오지 않았다. 그래서 판단은 가격 흐름에 더 기대고 있다."
+    counter = ("지수보다 강했던 흐름은 되돌려질 수 있고, 추세를 연장한 산식은 소급 채점에서 오히려 성적이 나빴다." if more else
+               "장기 기대수익이라는 사전 가정은 지금까지 소급 채점에서 크게 틀리지 않았고, 신중론이 틀리면 오르는 구간을 놓치게 된다.")
+    body = f"""핵심 요약: {tt} {nm}({t})의 12개월 전망을 퀀트 기준 예측(상승 확률 {y['p_up']}%, 중앙값 {money(y['median'], cur)})보다 {dirw} 본다. 근거는 주가 흐름, 사내에서 공유된 소식, 그리고 작성자 자신의 분석 성향 세 가지다. 다만 이 판단은 개인 의견이며 근거 등급은 C다. 회사 예측 원장의 수치는 바꾸지 않는다.
+
+## 1. 들어가며
+퀀트 기준 예측은 모든 종목에 같은 장기 기대수익(연 6%)을 더하고, 종목마다 다른 것은 변동성뿐이다. 그렇다면 {nm}에 대해서도 그 가정이 그대로 맞다고 볼 수 있는가? 이 리포트는 그 질문에 대한 담당 수석의 답이다. 산식이 보지 못하는 것을 사람이 보탤 수 있는지 확인하는 것이 개인 리포트의 목적이며, 그 성적은 조정 가동 뒤 원장에서 따로 채점한다.
+
+## 2. 숫자가 말하는 것
+{nm}의 종가는 {money(c[-1], cur)}이고, 1개월 50% 구간은 {money(m['lo'], cur)}~{money(m['hi'], cur)}다 [1]. 1개월 상승 확률은 {m['p_up']}%, 12개월은 {y['p_up']}%다. 즉 산식은 짧은 지평에서는 방향을 거의 말하지 않고, 긴 지평에서만 오르는 쪽으로 기운다.
+
+## 3. 작성자의 판단과 근거
+본 리포트의 판단은 산식보다 {'낙관적으로' if more else '신중하게'} 보는 것이 타당하다는 것이다. 첫째, {first} {second} 셋째, 작성자는 {style}이다. 이 성향은 판단에 영향을 주므로 독자가 감안할 수 있도록 밝혀 둔다. 참고로 이번 주 사내 회의의 결론은 {josa("'" + tone + "'", '이었다', '였다')}.
+
+## 4. 반론
+물론 반대로 볼 근거도 있다. {counter} 따라서 이 판단의 확신은 '보통' 이하로 둔다.
+
+## 5. 판단을 바꿀 조건
+종가가 1개월 50% 구간({money(m['lo'], cur)}~{money(m['hi'], cur)})을 {'아래로' if more else '위로'} 벗어나 닷새 연속 머물면 이 판단을 거두고 산식의 값으로 돌아간다.
+
+## 출처
+"""
+    hits = lint(body)
+    for b in hits:
+        body = body.replace(b, "")
+    appr = [{"who": author["id"], "step": "초안 작성", "result": "작성", "note": "스크립트가 수집 수치와 작성자 상태로 작성"},
+            {"who": author["id"], "step": "자체 퇴고 (금지 표현 검사)", "result": "수정" if hits else "통과", "note": f"금지 표현 {len(hits)}건" + (f": {', '.join(hits)}" if hits else "")}]
+    for step, res, note_ in verdict:
+        appr.append({"who": head if "과장" in step else "comp_1", "step": step + " (사내 시뮬레이션)", "result": res, "note": note_})
+    rid = f"personal-{t.lower()}-{day.isoformat()}-{author['id']}"
+    p = DATA / "reports" / "personal" / f"{rid}.json"
+    if p.exists():
+        return None
+    now = now_kst()
+    write_json(p, {"id": rid, "kind": "personal", "kind_name": f"개인 리포트 · {t_title}", "title": title, "date": now.date().isoformat(), "published_at": now.isoformat(timespec="minutes"),
+                   "author": author["id"], "tickers": [t], "body": body, "disclaimer": DISCLAIMER + " 개인 리포트는 작성자 개인의 관점이며 회사 예측과 다를 수 있습니다.",
+                   "sources": [{"n": 1, "name": "Yahoo Finance", "what": f"{nm} 일봉과 예측 원장", "url": px["source"]}, {"n": 2, "name": "Yahoo Finance", "what": "S&P 500 일봉", "url": "https://finance.yahoo.com/markets/"}],
+                   "related": [{"ticker": t, "hz": "12m", "median": y["median"], "p_up": y["p_up"]}], "approval": appr, "personal": {"view": A["view"], "quant_view": round(qv, 2), "gap": round(gap, 2)}})
+    return rid
+
+
+def market_desk(s):
+    from common import COMPANY
+    return [x for x in read_json(COMPANY / "universe.json")["stocks"] if x["desk"] == s["desk"]]
+
+
+def write_personal(stocks, day):
+    """그날 관점이 산식과 가장 크게 벌어진 수석 세 명이 개인 리포트를 낸다. 과장 검토는 사내 시뮬레이션의 결재 결과를 따른다."""
+    from common import COMPANY, rng
+    st = read_json(DATA / "society" / "state.json")
+    rec = read_json(DATA / "society" / "days" / f"{day.isoformat()}.json")
+    if not st or not rec or day.weekday() >= 5:
+        return []
+    roster = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
+    cand = []
+    for s in stocks:
+        L = latest(s["ticker"])
+        a = st["agents"].get(s["senior"])
+        if not a or "12m" not in L:
+            continue
+        qv = max(-1, min(1, (L["12m"]["p_up"] - 50) / 25))
+        cand.append((abs(a["view"] - qv) * (0.5 + roster[s["senior"]]["tendency"]["conviction"]) + st["bonus"].get(s["senior"], 0) / 20, s))
+    cand.sort(key=lambda x: -x[0])
+    tone = next((m["tone"] for m in reversed(rec["meetings"]) if m["title"] in ("과장급 회의", "실무자 회의")), "중립")
+    tone = {"낙관": "조금 낙관 쪽", "신중": "신중론", "중립": "기존 판단 유지"}.get(tone, tone)
+    out = []
+    for _, s in cand[:3]:
+        a, au = st["agents"][s["senior"]], roster[s["senior"]]
+        head = f"head_{s['desk']}"
+        ok_rate = a["ok"] / max(1, a["ok"] + a["no"])
+        first_ok = rng("personal", day.isoformat(), s["ticker"]).random() < ok_rate
+        verdict = [("과장 검토", "통과" if first_ok else "반려", "결론과 제목 일치" if first_ok else "반론 절이 약하다는 지적")]
+        if not first_ok:
+            verdict += [("수정 후 과장 재검토", "통과", "반론 절 보강 확인")]
+        verdict += [("컴플라이언스 관문", "통과", "개인 의견 표시와 면책 문구 확인")]
+        rid = personal(s, au, a, rec.get("items", []), tone, head, verdict, day)
+        if rid:
+            out.append(rid)
+    return out
 
 
 def write_all(stocks, desks, bt, day):
@@ -366,6 +526,7 @@ def write_all(stocks, desks, bt, day):
     for s in stocks:
         L = latest(s["ticker"])
         peers.setdefault(s["desk"], []).append((s["ticker"], L["12m"]["p_up"] if "12m" in L else 0))
-    out = [note({**s, "desk_name": desks[s["desk"]]["name"] + " 데스크"}, bt, peers, vo) for s in stocks if market.load(s["ticker"])]
+    rank = [t for t, _ in sorted(((t, p) for v in peers.values() for t, p in v), key=lambda x: -x[1])]
+    out = [note({**s, "desk_name": desks[s["desk"]]["name"] + " 데스크"}, bt, peers, vo, rank) for s in stocks if market.load(s["ticker"])]
     out += [oil(stocks, day), macro_rep(stocks), voices_rep(stocks), daily(stocks, desks, bt, vo, day, None)]
     return [x for x in out if x]

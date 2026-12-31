@@ -1,0 +1,28 @@
+{
+ "team": "lon_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_0",
+   "intent": "18:20 아침 회의 체크리스트를 하나씩 지우겠습니다",
+   "coffee_with": [
+    "office_0_ops"
+   ],
+   "lunch_with": [
+    "office_0_ops",
+    "office_0_l1",
+    "office_0_d"
+   ],
+   "talk": [
+    "이건 가설입니다",
+    "체크리스트 다 지우고 갑시다"
+   ],
+   "topic": "아침 회의",
+   "meeting_stance": "hold",
+   "meeting_line": "가설은 검증 후 확정합시다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

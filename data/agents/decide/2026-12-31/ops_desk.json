@@ -1,0 +1,54 @@
+{
+ "team": "ops_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "admin_1",
+   "intent": "연말 운영 점검을 옆자리와 확인하며 마친다",
+   "coffee_with": [
+    "admin_2"
+   ],
+   "lunch_with": [
+    "hr_0",
+    "admin_2",
+    "records_0"
+   ],
+   "talk": [
+    "확인하고 다시 올게요, 비품 점검이요",
+    "올해도 고생 많으셨어요"
+   ],
+   "topic": "연말 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "운영 점검 결과 확인 후 보고드릴게요",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "admin_2",
+   "intent": "연말 배포 일정을 화이트보드로 정리한다",
+   "coffee_with": [
+    "admin_1"
+   ],
+   "lunch_with": [
+    "hr_0",
+    "admin_1",
+    "records_1"
+   ],
+   "talk": [
+    "AURUM답게 갑시다, 배포 누락 없이요",
+    "연초 배포 일정 칠판에 적었어요"
+   ],
+   "topic": "배포 일정",
+   "meeting_stance": "agree",
+   "meeting_line": "연초 배포 일정 확정 부탁드립니다",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "연초 배포 일정 사전 공유",
+    "body": "연휴 직후 배포가 몰립니다. 팀별 일정을 미리 공유해 주세요."
+   },
+   "rest": false
+  }
+ ]
+}

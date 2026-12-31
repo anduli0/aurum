@@ -1,0 +1,31 @@
+{
+ "team": "nyc_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_3",
+   "intent": "뉴욕 아침 회의 숫자를 세 번 검산해 준비한다",
+   "coffee_with": [
+    "office_3_ops"
+   ],
+   "lunch_with": [
+    "office_3_ops",
+    "office_3_l1",
+    "office_3_l2"
+   ],
+   "talk": [
+    "유가 하락 반영했나요?",
+    "좋아요, 다음 건 보죠"
+   ],
+   "topic": "아침 회의 준비",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음 안건으로 가시죠",
+   "dm": {
+    "to": "office_3_l2",
+    "text": "유가 하락 현지 반응 정리해 주세요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "team": "compliance",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "comp_0",
+   "intent": "유가 하락이 리스크 지표에 미칠 영향을 냉정하게 점검한다",
+   "coffee_with": [
+    "comp_2"
+   ],
+   "lunch_with": [
+    "comp_2",
+    "audit_head"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다, 하방 먼저 봐야죠",
+    "WTI가 -1.2%라 노출을 점검했어요"
+   ],
+   "topic": "리스크 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단은 이렇습니다, 노출 점검 필요합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "comp_1",
+   "intent": "반려가 많았던 심의 건을 다시 보고 기준을 분명히 한다",
+   "coffee_with": [
+    "comp_4"
+   ],
+   "lunch_with": [
+    "comp_4",
+    "comp_2"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다, 기준이 흔들렸어요",
+    "반려 건 다시 같이 봐주실래요?"
+   ],
+   "topic": "심의 기준",
+   "meeting_stance": "hold",
+   "meeting_line": "제 판단은 이렇습니다, 기준 재정리 후 보죠",
+   "dm": {
+    "to": "comp_4",
+    "text": "반려 건 같이 한번 봐주실 수 있을까요?"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "comp_2",
+   "intent": "연말이라 지친 직원들 이야기를 들으러 돌아다닌다",
+   "coffee_with": [
+    "comp_0",
+    "comp_1"
+   ],
+   "lunch_with": [
+    "comp_0",
+    "comp_1",
+    "comp_4"
+   ],
+   "talk": [
+    "올해 고충 접수가 꽤 있었어요",
+    "반증 조건은요? 개선됐는지 봐야죠"
+   ],
+   "topic": "직원 고충",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건은요? 개선 여부도 확인하죠",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "연말 휴게 시간 안내",
+    "body": "연말 업무가 몰려 지친 분들이 많습니다. 휴게실 이용 눈치 보지 마시고 짧게라도 쉬세요."
+   },
+   "rest": false
+  },
+  {
+   "id": "comp_3",
+   "intent": "결론부터 정리한 올해 감사 결과를 본부장께 보고한다",
+   "coffee_with": [
+    "audit_sec1"
+   ],
+   "lunch_with": [
+    "comp_0",
+    "audit_head"
+   ],
+   "talk": [
+    "결론부터 말씀드리면, 올해 감사 마감이요",
+    "보고 일정 잡아주실 수 있을까요?"
+   ],
+   "topic": "감사 보고",
+   "meeting_stance": "agree",
+   "meeting_line": "결론부터 말씀드리면 이견 없습니다",
+   "dm": {
+    "to": "audit_sec1",
+    "text": "본부장님 보고 시간 잡아주실 수 있나요?"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "comp_4",
+   "intent": "효율성 감사 데이터를 엉뚱한 각도로도 다시 돌려본다",
+   "coffee_with": [
+    "comp_1"
+   ],
+   "lunch_with": [
+    "comp_1",
+    "comp_3"
+   ],
+   "talk": [
+    "AURUM답게 갑시다, 내년 감사는 새롭게요",
+    "데이터를 반대로 쪼개 보니 재밌어요"
+   ],
+   "topic": "효율성 분석",
+   "meeting_stance": "agree",
+   "meeting_line": "AURUM답게 데이터로 확인해 봅시다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

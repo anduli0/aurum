@@ -1,0 +1,100 @@
+{
+ "team": "dxb_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_10_d",
+   "intent": "피곤하지만 연말 파견 업무를 조용히 마무리한다",
+   "coffee_with": [
+    "office_10_ops"
+   ],
+   "lunch_with": [
+    "office_10",
+    "office_10_ops"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 유가 -1.2%네요",
+    "올해는 좀 쉬고 싶어요"
+   ],
+   "topic": "연말 피로",
+   "meeting_stance": "agree",
+   "meeting_line": "유가 흐름은 숫자 확인 후 말씀드릴게요",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "office_10_l1",
+   "intent": "유가 하락을 표로 정리해 회의에서 설득하겠다",
+   "coffee_with": [
+    "office_10_l2"
+   ],
+   "lunch_with": [
+    "office_10",
+    "office_10_d",
+    "office_10_l2"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 유가 -1.2% 영향이요",
+    "표로 보면 금방 보여요"
+   ],
+   "topic": "유가 하락",
+   "meeting_stance": "hold",
+   "meeting_line": "근거 등급 확인 전엔 결론 보류합니다",
+   "dm": {
+    "to": "office_10",
+    "text": "지사장님, 유가 표 회의 전에 드릴게요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_10_l2",
+   "intent": "유가 반응을 조심스럽게 정리해 마감 전에 낸다",
+   "coffee_with": [
+    "office_10_l1"
+   ],
+   "lunch_with": [
+    "office_10_l1",
+    "office_10_ops"
+   ],
+   "talk": [
+    "유가 -1.2%, 현지 반응 보고 있어요",
+    "좋아요, 다음은 연초 일정이죠"
+   ],
+   "topic": "현지 시장",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음 안건 가시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_10_ops",
+   "intent": "연말 지사 정리와 송년 커피를 챙기겠다",
+   "coffee_with": [
+    "office_10_d",
+    "office_10_l2"
+   ],
+   "lunch_with": [
+    "office_10_d",
+    "office_10_l1",
+    "office_10_l2"
+   ],
+   "talk": [
+    "일단 커피부터요, 올해 고생 많았어요",
+    "내년 운영 계획 한 장으로 드릴게요"
+   ],
+   "topic": "송년 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "운영 계획 한 장 요약 공유합니다",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "두바이 지사 송년 커피",
+    "body": "올해 마지막 날 커피 한잔 하시죠. 탕비실에 준비해 두겠습니다."
+   },
+   "rest": false
+  }
+ ]
+}

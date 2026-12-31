@@ -1,0 +1,32 @@
+{
+ "team": "cio_office",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "cio",
+   "intent": "한 해 리스크를 검산하고 과장들 의견을 듣는다",
+   "coffee_with": [
+    "head_health",
+    "head_semi"
+   ],
+   "lunch_with": [
+    "head_bigtech",
+    "head_consumer",
+    "head_growth"
+   ],
+   "talk": [
+    "유가가 -1.2% 움직였죠, 리스크부터요",
+    "올해 다들 고생 많으셨습니다"
+   ],
+   "topic": "연말 리스크",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 봅시다, 반증 조건도 함께요",
+   "dm": {
+    "to": "ta_0",
+    "text": "과장급 회의 전 차트 한 장 부탁드립니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

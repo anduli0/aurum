@@ -1,0 +1,334 @@
+{
+ "team": "labs_b",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "lab_4",
+   "intent": "연구실 연말 보고를 마감 전 집중해서 끝낸다",
+   "coffee_with": [
+    "lab_deputy"
+   ],
+   "lunch_with": [
+    "lab_deputy",
+    "lab_4_s"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 보고서 막바지예요",
+    "올해 연구실 다들 수고 많았습니다"
+   ],
+   "topic": "연말 보고",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 봅시다, 정리는 끝났습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_4_r",
+   "intent": "정책 리스크 판단을 한 장으로 줄여 실장께 낸다",
+   "coffee_with": [
+    "lab_8"
+   ],
+   "lunch_with": [
+    "lab_8",
+    "lab_7_r"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 한 장으로 줄였어요",
+    "철학 연구실장님 의견도 듣고 싶어요"
+   ],
+   "topic": "정책 리스크",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다, 근거가 아직 약합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_4_s",
+   "intent": "정책 자료를 세 번 검산하고 연말 노트를 정리한다",
+   "coffee_with": [
+    "lab_4_r"
+   ],
+   "lunch_with": [
+    "lab_4_r",
+    "lab_4"
+   ],
+   "talk": [
+    "AURUM답게 갑시다, 검산 끝났어요",
+    "내년엔 더 과감하게 가봐요"
+   ],
+   "topic": "연말 노트",
+   "meeting_stance": "agree",
+   "meeting_line": "AURUM답게 갑시다, 자료는 확실합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_5",
+   "intent": "헤드폰 끼고 국제기구 자료를 끝까지 파고든다",
+   "coffee_with": [
+    "lab_5_s"
+   ],
+   "lunch_with": [
+    "lab_5_s",
+    "lab_deputy"
+   ],
+   "talk": [
+    "반대로 생각해 보면요, 이것도 있어요",
+    "오늘은 조용히 마무리할게요"
+   ],
+   "topic": "국제기구 자료",
+   "meeting_stance": "agree",
+   "meeting_line": "반대로 생각해 보면요, 보완점이 있습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_5_r",
+   "intent": "국제기구 동향을 표로 만들어 선임께 보여드린다",
+   "coffee_with": [
+    "lab_5_s"
+   ],
+   "lunch_with": [
+    "lab_5_s",
+    "lab_7",
+    "lab_7_s"
+   ],
+   "talk": [
+    "좋아요, 다음. 표 하나 더 만들었어요",
+    "연말엔 엉뚱한 아이디어가 잘 나와요"
+   ],
+   "topic": "동향 표",
+   "meeting_stance": "agree",
+   "meeting_line": "좋아요, 다음. 표로 정리해 두겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_5_s",
+   "intent": "옆자리와 떠들며 연말 자료 출처를 하나씩 확인한다",
+   "coffee_with": [
+    "lab_7"
+   ],
+   "lunch_with": [
+    "lab_7",
+    "lab_5_r",
+    "lab_5"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 출처 같이 봐요",
+    "올해 마지막 점심은 다 같이 해요"
+   ],
+   "topic": "연말 점심",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급이 뭐죠? 출처는 확인했습니다",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "올해 마지막 점심 같이 해요",
+    "body": "연구실 다 같이 한 해 마무리 점심 어떠세요? 장소 추천 받습니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "lab_6",
+   "intent": "연구 노트 세미나에서 질문부터 던지며 토론을 연다",
+   "coffee_with": [
+    "lab_6_s"
+   ],
+   "lunch_with": [
+    "lab_6_s",
+    "lab_deputy",
+    "lab_5"
+   ],
+   "talk": [
+    "반증 조건은요? 세미나에서 물어볼게요",
+    "연말인데 다들 표정 좋네요"
+   ],
+   "topic": "연구 노트 세미나",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건은요? 그것만 짚고 가죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_6_r",
+   "intent": "미디어 자료를 꼼꼼히 표로 정리해 둔다",
+   "coffee_with": [
+    "lab_6_s"
+   ],
+   "lunch_with": [
+    "lab_6_s",
+    "lab_7_s"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 표로 정리했어요",
+    "오늘은 조용히 마무리할게요"
+   ],
+   "topic": "미디어 자료",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 봅시다, 표로 보완하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_6_s",
+   "intent": "원칙대로 미디어 분석을 한 줄로 정리해 실장께 드린다",
+   "coffee_with": [
+    "lab_6"
+   ],
+   "lunch_with": [
+    "lab_6",
+    "lab_6_r",
+    "lab_7_r"
+   ],
+   "talk": [
+    "한 줄로 정리하면요, 아직 결론은 일러요",
+    "내년엔 우리 연구실이 제일 앞서죠"
+   ],
+   "topic": "미디어 분석",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면요, 방향은 동의합니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_7",
+   "intent": "세미나 발표 체크리스트를 하나씩 지우며 준비한다",
+   "coffee_with": [
+    "lab_5_s"
+   ],
+   "lunch_with": [
+    "lab_5_s",
+    "lab_7_s",
+    "lab_deputy"
+   ],
+   "talk": [
+    "숫자로 말씀드리면요, 준비는 다 됐어요",
+    "올해 도와주셔서 감사했습니다"
+   ],
+   "topic": "연구 노트 세미나",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면 보완할 점이 있습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_7_r",
+   "intent": "옆자리와 얘기하며 연구 노트를 한 줄씩 다듬는다",
+   "coffee_with": [
+    "lab_7_s"
+   ],
+   "lunch_with": [
+    "lab_7_s",
+    "lab_4_r",
+    "lab_6_s"
+   ],
+   "talk": [
+    "한 줄로 정리하면요, 이건 원칙 문제예요",
+    "아, 또 회의실 예약을 깜빡했네요"
+   ],
+   "topic": "연구 노트",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면요, 원칙대로 가시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_7_s",
+   "intent": "예민해진 상태라 일정은 줄이고 화이트보드 정리만 한다",
+   "coffee_with": [
+    "lab_7"
+   ],
+   "lunch_with": [
+    "lab_7",
+    "lab_7_r"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다, 좀 지쳤어요",
+    "오늘은 조금 일찍 정리할게요"
+   ],
+   "topic": "컨디션",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단은 이렇습니다, 세부는 연초에요",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "lab_8",
+   "intent": "질문을 먼저 던지며 철학 연구실 연말 정리를 이끈다",
+   "coffee_with": [
+    "lab_4_r"
+   ],
+   "lunch_with": [
+    "lab_4_r",
+    "lab_8_s"
+   ],
+   "talk": [
+    "표본이 얼마예요? 그것부터 묻죠",
+    "내년엔 우리 연구실이 앞서야죠"
+   ],
+   "topic": "연구 방향",
+   "meeting_stance": "agree",
+   "meeting_line": "표본이 얼마예요? 근거 보완 바랍니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "lab_8_r",
+   "intent": "스트레스가 쌓여 헤드폰 끼고 조용히 쉬어간다",
+   "coffee_with": [
+    "lab_8_s"
+   ],
+   "lunch_with": [
+    "lab_8_s"
+   ],
+   "talk": [
+    "그래서 숫자가 뭐예요? 오늘은 쉬엄쉬엄요",
+    "연말이라 좀 지친 것 같아요"
+   ],
+   "topic": "컨디션",
+   "meeting_stance": "agree",
+   "meeting_line": "그래서 숫자가 뭐예요? 확인하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "lab_8_s",
+   "intent": "출처부터 확인하며 연구 노트의 논리 구멍을 짚는다",
+   "coffee_with": [
+    "lab_8_r"
+   ],
+   "lunch_with": [
+    "lab_8_r",
+    "lab_8",
+    "lab_4"
+   ],
+   "talk": [
+    "출처부터 볼게요, 이건 근거가 약해요",
+    "쉬엄쉬엄 하세요, 나머지 제가 볼게요"
+   ],
+   "topic": "출처 검증",
+   "meeting_stance": "hold",
+   "meeting_line": "출처부터 볼게요, 결론은 보류하겠습니다",
+   "dm": {
+    "to": "lab_8_r",
+    "text": "오늘은 쉬세요, 출처 확인은 제가 할게요"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

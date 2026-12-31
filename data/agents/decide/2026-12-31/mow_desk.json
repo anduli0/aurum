@@ -1,0 +1,94 @@
+{
+ "team": "mow_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_11_d",
+   "intent": "혼자 정리한 현지 동향을 아침 회의에 낸다",
+   "coffee_with": [
+    "office_11_l2"
+   ],
+   "lunch_with": [
+    "office_11",
+    "office_11_l1",
+    "office_11_l2"
+   ],
+   "talk": [
+    "결론부터 말씀드리면 무난해요",
+    "유가 -1.2%, 현지 반응이 궁금해요"
+   ],
+   "topic": "현지 동향",
+   "meeting_stance": "agree",
+   "meeting_line": "결론부터 말씀드리면 큰 변화 없습니다",
+   "dm": {
+    "to": "office_11",
+    "text": "회의 전 현지 메모 먼저 보내겠습니다"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_11_l1",
+   "intent": "마감 직전 몰아서 분석을 끝낼 생각이다",
+   "coffee_with": [
+    "office_11_ops"
+   ],
+   "lunch_with": [
+    "office_11_ops",
+    "office_11_d"
+   ],
+   "talk": [
+    "AURUM답게 갑시다, 오늘 끝내요",
+    "제 의견은 분명합니다"
+   ],
+   "topic": "분석 마감",
+   "meeting_stance": "agree",
+   "meeting_line": "오늘 안에 분석 마무리하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_11_l2",
+   "intent": "옆자리와 얘기하며 시장 반응을 정리한다",
+   "coffee_with": [
+    "office_11_d"
+   ],
+   "lunch_with": [
+    "office_11_d",
+    "office_11_l1"
+   ],
+   "talk": [
+    "반대로 생각해 보면요, 괜찮아요",
+    "연말이라 시장도 조용하네요"
+   ],
+   "topic": "시장 반응",
+   "meeting_stance": "agree",
+   "meeting_line": "반대 시각도 하나 덧붙이겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_11_ops",
+   "intent": "회의 준비 상황을 질문으로 먼저 점검한다",
+   "coffee_with": [
+    "office_11_l1"
+   ],
+   "lunch_with": [
+    "office_11",
+    "office_11_l2"
+   ],
+   "talk": [
+    "숫자로 말씀드리면 준비 끝났어요",
+    "회의실 세팅은 됐을까요?"
+   ],
+   "topic": "회의 준비",
+   "meeting_stance": "agree",
+   "meeting_line": "운영 준비는 끝났습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

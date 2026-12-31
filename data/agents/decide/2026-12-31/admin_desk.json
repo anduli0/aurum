@@ -1,0 +1,32 @@
+{
+ "team": "admin_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "admin_0",
+   "intent": "연말 마지막 날, 비품 정리 끝내고 다들 덕담 나누며 마무리하겠다",
+   "coffee_with": [
+    "hr_0",
+    "brief_2"
+   ],
+   "lunch_with": [
+    "cost_biz_ra",
+    "intc_sr",
+    "lab_6"
+   ],
+   "talk": [
+    "올해 마지막 날이네요, 좋아요, 다음 해로요",
+    "새해 첫 산행 같이 가실 분 계세요?"
+   ],
+   "topic": "연말 마무리",
+   "meeting_stance": "agree",
+   "meeting_line": "서무 쪽 연말 정리는 오늘 마칩니다",
+   "dm": {
+    "to": "hr_0",
+    "text": "CPO님, 올 한 해 감사했습니다"
+   },
+   "board": null,
+   "rest": false
+  }
+ ]
+}

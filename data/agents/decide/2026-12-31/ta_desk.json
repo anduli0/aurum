@@ -1,0 +1,69 @@
+{
+ "team": "ta_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "ta_0",
+   "intent": "혼자 차트를 파고든 뒤 과장급 회의에 낸다",
+   "coffee_with": [
+    "ta_1"
+   ],
+   "lunch_with": [
+    "ta_1",
+    "ta_1_ra"
+   ],
+   "talk": [
+    "출처부터 볼게요, 차트는 정직해요",
+    "유가 -1.2%도 차트에 넣었어요"
+   ],
+   "topic": "차트 분석",
+   "meeting_stance": "hold",
+   "meeting_line": "출처 확인 전엔 동의하기 어렵습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "ta_1",
+   "intent": "끈질기게 근거를 확인하고 한 번에 공유한다",
+   "coffee_with": [
+    "ta_1_ra"
+   ],
+   "lunch_with": [
+    "ta_1_ra",
+    "ta_0"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 차트로 보죠",
+    "올해 고생 많으셨어요"
+   ],
+   "topic": "근거 확인",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 확인 후 한 번에 공유하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "ta_1_ra",
+   "intent": "느긋하게 질문을 던지며 연말을 즐긴다",
+   "coffee_with": [
+    "ta_1"
+   ],
+   "lunch_with": [
+    "ta_1",
+    "quant_1_ra"
+   ],
+   "talk": [
+    "리스크부터 봅시다, 그다음 커피요",
+    "내년 차트는 어떨까요?"
+   ],
+   "topic": "내년 전망",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크 구간만 표시해 두었습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}

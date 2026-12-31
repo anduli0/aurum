@@ -1,0 +1,172 @@
+{
+ "date": "2026-12-31",
+ "team": "audit_sec",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "audit_sec1",
+   "title": "감사본부장 비서",
+   "rank": "비서",
+   "dept": "컴플라이언스",
+   "gender": "m",
+   "personality": [
+    "꼼꼼함",
+    "수줍음",
+    "직설적"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "피아노",
+    "새벽 러닝"
+   ],
+   "quirk": "\"AURUM답게 갑시다\"",
+   "tendency": {
+    "optimism": -0.1,
+    "trend": -0.94,
+    "risk": 0.39,
+    "conviction": 0.52
+   },
+   "mood": 0.646,
+   "stress": 0.3,
+   "reputation": 36.7,
+   "market_view": -0.033,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "comp_3",
+     "title": "합목적성 감사 담당",
+     "aff": 56.6
+    },
+    {
+     "id": "audit_sec2",
+     "title": "감사본부장 비서",
+     "aff": 44.4
+    },
+    {
+     "id": "comp_4",
+     "title": "효율성 감사 담당",
+     "aff": 37.8
+    },
+    {
+     "id": "comp_0",
+     "title": "Risk 관리 담당",
+     "aff": 37.6
+    },
+    {
+     "id": "audit_head",
+     "title": "감사본부장",
+     "aff": 36.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "comp_3": "합목적성 감사 담당",
+    "audit_sec2": "감사본부장 비서",
+    "comp_4": "효율성 감사 담당",
+    "comp_0": "Risk 관리 담당",
+    "audit_head": "감사본부장",
+    "kr_biz_ra": "크로거 사업 리서치 어시스턴트",
+    "cost_fin_ra": "코스트코 재무 리서치 어시스턴트",
+    "cost_biz_ra": "코스트코 사업 리서치 어시스턴트",
+    "mc_fin_ra": "LVMH 재무 리서치 어시스턴트",
+    "mc_biz_ra": "LVMH 사업 리서치 어시스턴트",
+    "ker_fin_ra": "케링 재무 리서치 어시스턴트"
+   }
+  },
+  {
+   "id": "audit_sec2",
+   "title": "감사본부장 비서",
+   "rank": "비서",
+   "dept": "컴플라이언스",
+   "gender": "f",
+   "personality": [
+    "낙천적",
+    "완벽주의",
+    "섬세함"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "서예",
+    "미술관 순례"
+   ],
+   "quirk": "\"근거 등급이 뭐죠?\"",
+   "tendency": {
+    "optimism": -0.69,
+    "trend": 0.51,
+    "risk": 0.63,
+    "conviction": 0.52
+   },
+   "mood": 0.652,
+   "stress": 0.289,
+   "reputation": 39.0,
+   "market_view": -0.186,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [
+    {
+     "id": "audit_sec1",
+     "title": "감사본부장 비서",
+     "aff": 44.4
+    },
+    {
+     "id": "comp_2",
+     "title": "직원 고충 담당",
+     "aff": 40.8
+    },
+    {
+     "id": "audit_head",
+     "title": "감사본부장",
+     "aff": 38.6
+    },
+    {
+     "id": "comp_0",
+     "title": "Risk 관리 담당",
+     "aff": 37.8
+    },
+    {
+     "id": "comp_1",
+     "title": "내부규칙 심의 담당",
+     "aff": 36.6
+    }
+   ],
+   "rivals": [],
+   "schedule_hint": [],
+   "branch": null,
+   "candidates": {
+    "audit_sec1": "감사본부장 비서",
+    "comp_2": "직원 고충 담당",
+    "audit_head": "감사본부장",
+    "comp_0": "Risk 관리 담당",
+    "comp_1": "내부규칙 심의 담당",
+    "or_fin_ra": "로레알 재무 리서치 어시스턴트",
+    "or_biz_ra": "로레알 사업 리서치 어시스턴트",
+    "pfe_fin_ra": "화이자 재무 리서치 어시스턴트",
+    "pfe_biz_ra": "화이자 사업 리서치 어시스턴트",
+    "jnj_fin_ra": "존슨앤존슨 재무 리서치 어시스턴트",
+    "jnj_biz_ra": "존슨앤존슨 사업 리서치 어시스턴트"
+   }
+  }
+ ]
+}

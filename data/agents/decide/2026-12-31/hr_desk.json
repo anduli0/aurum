@@ -1,0 +1,99 @@
+{
+ "team": "hr_desk",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "hr_1",
+   "intent": "연말 성과평가 자료를 반대 논리로 점검하겠습니다",
+   "coffee_with": [
+    "hr_2"
+   ],
+   "lunch_with": [
+    "hr_2",
+    "hr_0",
+    "hr_4"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠?",
+    "평가 기준 한 번 더 보죠"
+   ],
+   "topic": "성과평가",
+   "meeting_stance": "agree",
+   "meeting_line": "평가 근거 보완하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "hr_2",
+   "intent": "내년 교육 계획의 출처와 근거를 꼼꼼히 확인합니다",
+   "coffee_with": [
+    "hr_1",
+    "brief_2"
+   ],
+   "lunch_with": [
+    "hr_1",
+    "brief_2"
+   ],
+   "talk": [
+    "출처부터 볼게요",
+    "교육 개편안 기대하고 있어요"
+   ],
+   "topic": "교육 계획",
+   "meeting_stance": "agree",
+   "meeting_line": "교육 계획 근거 확인했습니다",
+   "dm": {
+    "to": "brief_2",
+    "text": "개편안 오후에 같이 보시죠"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "hr_3",
+   "intent": "내년 조직 배치안에 대해 질문부터 정리해 보겠습니다",
+   "coffee_with": [
+    "hr_0"
+   ],
+   "lunch_with": [
+    "hr_0",
+    "hr_1"
+   ],
+   "talk": [
+    "이 배치, 왜 이렇게 됐을까요?",
+    "AURUM답게 갑시다"
+   ],
+   "topic": "조직 배치",
+   "meeting_stance": "agree",
+   "meeting_line": "배치 기준 질문 드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "hr_4",
+   "intent": "조직문화 설문 결과를 표로 만들어 직설적으로 보고합니다",
+   "coffee_with": [
+    "hr_0"
+   ],
+   "lunch_with": [
+    "hr_0",
+    "hr_3"
+   ],
+   "talk": [
+    "표로 보면 바로 보입니다",
+    "근거 등급이 뭐죠?"
+   ],
+   "topic": "조직문화",
+   "meeting_stance": "hold",
+   "meeting_line": "이 결론은 설문과 안 맞습니다",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "연말 회고 시간을 가져요",
+    "body": "팀별로 짧은 연말 회고를 해 보면 좋겠습니다. 결과는 표로 정리해 드리겠습니다."
+   },
+   "rest": false
+  }
+ ]
+}

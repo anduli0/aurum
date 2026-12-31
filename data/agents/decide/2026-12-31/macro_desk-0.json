@@ -1,0 +1,381 @@
+{
+ "team": "macro_desk-0",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "macro_1",
+   "intent": "유가 하락의 리스크 함의를 아침 조율에서 꼼꼼히 짚는다",
+   "coffee_with": [
+    "macro_1_ra",
+    "macro_2"
+   ],
+   "lunch_with": [
+    "macro_1_ra",
+    "head_macro",
+    "macro_8_ra"
+   ],
+   "talk": [
+    "유가 하락, 리스크 쪽은 어때요?",
+    "AURUM답게 연말도 꼼꼼히 가죠"
+   ],
+   "topic": "유가 리스크",
+   "meeting_stance": "agree",
+   "meeting_line": "AURUM답게 리스크 시나리오 정리하겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_10",
+   "intent": "유가 하락이 환율에 주는 영향을 끝까지 확인한다",
+   "coffee_with": [
+    "macro_10_ra"
+   ],
+   "lunch_with": [
+    "macro_10_ra",
+    "macro_2",
+    "tsm_sr"
+   ],
+   "talk": [
+    "유가 하락, 환율엔 어떻게 보세요?",
+    "확인하고 다시 올게요"
+   ],
+   "topic": "유가와 환율",
+   "meeting_stance": "hold",
+   "meeting_line": "제 시각은 다릅니다, 확인 후 말씀드리죠",
+   "dm": {
+    "to": "macro_10_ra",
+    "text": "유가 하락 환율 영향 자료 부탁해요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_10_ra",
+   "intent": "외환 담당이 요청할 자료를 조용히 준비한다",
+   "coffee_with": [
+    "macro_4_ra"
+   ],
+   "lunch_with": [
+    "macro_10",
+    "macro_9",
+    "macro_4_ra"
+   ],
+   "talk": [
+    "반대로 생각해 보면요",
+    "자료는 금방 정리해 드릴게요"
+   ],
+   "topic": "외환 자료",
+   "meeting_stance": "agree",
+   "meeting_line": "반대 시나리오도 함께 정리했습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_11",
+   "intent": "유가 하락이 섹터별로 어떻게 번지는지 질문부터 던진다",
+   "coffee_with": [
+    "macro_9",
+    "macro_12"
+   ],
+   "lunch_with": [
+    "macro_12",
+    "macro_11_ra",
+    "oil_1"
+   ],
+   "talk": [
+    "유가 하락, 어느 섹터가 먼저죠?",
+    "반대로 생각해 보면요"
+   ],
+   "topic": "섹터 영향",
+   "meeting_stance": "agree",
+   "meeting_line": "섹터별 파급부터 확인해 보겠습니다",
+   "dm": {
+    "to": "oil_1",
+    "text": "유가 하락 업종 영향 의견 듣고 싶어요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_11_ra",
+   "intent": "섹터 자료의 반증 조건을 꼼꼼히 챙긴다",
+   "coffee_with": [
+    "macro_12_ra"
+   ],
+   "lunch_with": [
+    "macro_12_ra",
+    "macro_6_ra",
+    "macro_11"
+   ],
+   "talk": [
+    "반증 조건은요? 먼저 적어두죠",
+    "올해 마지막 날도 열심히요"
+   ],
+   "topic": "반증 조건",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건 정리해서 공유드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_12",
+   "intent": "숫자를 세 번 검산하고 연말 분위기를 가볍게 띄운다",
+   "coffee_with": [
+    "macro_11",
+    "macro_12_ra"
+   ],
+   "lunch_with": [
+    "macro_11",
+    "macro_5_ra",
+    "ant_sr"
+   ],
+   "talk": [
+    "숫자로 말씀드리면 올해도 끝이네요",
+    "검산은 세 번, 퇴근은 정시로요"
+   ],
+   "topic": "연말 마무리",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면 유가 영향은 제한적일 듯",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "올해 마지막 날입니다",
+    "body": "거시 데스크 모두 한 해 고생 많으셨습니다. 내년에도 숫자로 이야기하죠."
+   },
+   "rest": false
+  },
+  {
+   "id": "macro_12_ra",
+   "intent": "부동산 자료를 한 장으로 요약해 담당께 올린다",
+   "coffee_with": [
+    "macro_11_ra"
+   ],
+   "lunch_with": [
+    "macro_11_ra",
+    "macro_6_ra",
+    "macro_12"
+   ],
+   "talk": [
+    "표본이 얼마예요?",
+    "한 장 요약 거의 다 됐어요"
+   ],
+   "topic": "한 장 요약",
+   "meeting_stance": "agree",
+   "meeting_line": "한 장으로 요약해 두었습니다",
+   "dm": {
+    "to": "macro_12",
+    "text": "부동산 한 장 요약 오후에 드릴게요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_1_ra",
+   "intent": "출처를 먼저 확인하며 반대 논리를 세운다",
+   "coffee_with": [
+    "macro_1"
+   ],
+   "lunch_with": [
+    "macro_1",
+    "macro_2",
+    "macro_11_ra"
+   ],
+   "talk": [
+    "출처부터 볼게요",
+    "반대 논리도 하나 세워봤어요"
+   ],
+   "topic": "반대 논리",
+   "meeting_stance": "hold",
+   "meeting_line": "출처부터 보고 결론 내리시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_2",
+   "intent": "아침 조율 전 커피부터 마시고 연준 쪽 흐름을 정리한다",
+   "coffee_with": [
+    "macro_1_ra",
+    "macro_2_ra"
+   ],
+   "lunch_with": [
+    "macro_1",
+    "macro_5",
+    "macro_2_ra"
+   ],
+   "talk": [
+    "일단 커피부터요",
+    "올해 연준 정리 같이 보실래요?"
+   ],
+   "topic": "연준 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "일단 정리된 범위에서 동의합니다",
+   "dm": null,
+   "board": {
+    "cat": "칭찬",
+    "title": "FED 리서치 어시스턴트 감사",
+    "body": "한 해 동안 자료 정리 정말 꼼꼼했습니다. 덕분에 많이 배웠어요."
+   },
+   "rest": false
+  },
+  {
+   "id": "macro_2_ra",
+   "intent": "화이트보드에 연준 흐름을 그려 담당께 설명한다",
+   "coffee_with": [
+    "macro_2"
+   ],
+   "lunch_with": [
+    "macro_2",
+    "macro_6_ra",
+    "macro_8_ra"
+   ],
+   "talk": [
+    "화이트보드에 정리해 봤어요",
+    "궁금한 게 하나 더 있어요"
+   ],
+   "topic": "연준 흐름",
+   "meeting_stance": "agree",
+   "meeting_line": "보드에 정리한 내용 공유드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_3",
+   "intent": "체크리스트를 지우며 인수·합병 건을 연내 정리한다",
+   "coffee_with": [
+    "macro_9"
+   ],
+   "lunch_with": [
+    "macro_9",
+    "macro_4_ra",
+    "macro_3_ra"
+   ],
+   "talk": [
+    "한 줄로 정리하면 연내 마감이죠",
+    "체크리스트 세 개 남았어요"
+   ],
+   "topic": "연말 마감",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면 유가는 관망입니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_3_ra",
+   "intent": "출처를 꼼꼼히 확인하며 조용히 자료를 다듬는다",
+   "coffee_with": [
+    "macro_6_ra"
+   ],
+   "lunch_with": [
+    "macro_3",
+    "macro_2",
+    "macro_6_ra"
+   ],
+   "talk": [
+    "출처부터 볼게요",
+    "반대 논리도 있어요"
+   ],
+   "topic": "자료 검증",
+   "meeting_stance": "agree",
+   "meeting_line": "출처 확인된 부분만 반영했습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_4",
+   "intent": "밸류에이션 가설을 화이트보드에 정리해 검증한다",
+   "coffee_with": [
+    "macro_4_ra",
+    "macro_12_ra"
+   ],
+   "lunch_with": [
+    "macro_4_ra",
+    "goog_sr",
+    "kr_sr"
+   ],
+   "talk": [
+    "이건 가설입니다, 검증해 보죠",
+    "보드에 다시 그려볼게요"
+   ],
+   "topic": "밸류 가설",
+   "meeting_stance": "agree",
+   "meeting_line": "이건 가설입니다, 검증 후 확정하죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_4_ra",
+   "intent": "반대 논리로 밸류에이션 가설을 시험한다",
+   "coffee_with": [
+    "macro_4",
+    "macro_3"
+   ],
+   "lunch_with": [
+    "macro_4",
+    "macro_11",
+    "macro_12"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다",
+    "반대 논리부터 세워봤어요"
+   ],
+   "topic": "가설 검증",
+   "meeting_stance": "agree",
+   "meeting_line": "반대 논리도 함께 검토하시죠",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_5",
+   "intent": "배당 체크리스트를 조용히 지워나간다",
+   "coffee_with": [
+    "macro_5_ra"
+   ],
+   "lunch_with": [
+    "macro_5_ra",
+    "macro_2",
+    "cost_sr"
+   ],
+   "talk": [
+    "일단 커피부터요",
+    "배당 정리 거의 끝났어요"
+   ],
+   "topic": "배당 정리",
+   "meeting_stance": "agree",
+   "meeting_line": "배당 쪽은 특이사항 없습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "macro_5_ra",
+   "intent": "배당 자료의 반증 조건을 신중히 따져본다",
+   "coffee_with": [
+    "macro_12"
+   ],
+   "lunch_with": [
+    "macro_5",
+    "macro_12",
+    "macro_9"
+   ],
+   "talk": [
+    "반증 조건은요?",
+    "연말 배당 자료 다시 볼게요"
+   ],
+   "topic": "배당 검증",
+   "meeting_stance": "agree",
+   "meeting_line": "반증 조건 확인 후 보고드리겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": false
+  }
+ ]
+}
