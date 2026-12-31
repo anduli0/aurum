@@ -1,5 +1,5 @@
 {
- "partial": true,
+ "partial": false,
  "d": [
   "2024-03-20",
   "2024-03-21",
@@ -2797,11 +2797,11 @@
   197.75
  ],
  "quote": {
-  "price": 197.85,
-  "time": "2026-12-31T01:01+09:00",
+  "price": 195.03,
+  "time": "2026-12-31T06:00+09:00",
   "currency": "USD",
   "name": "Astera Labs, Inc."
  },
  "source": "https://finance.yahoo.com/quote/ALAB/history",
- "fetched_at": "2026-12-31T01:01:45+09:00"
+ "fetched_at": "2026-12-31T10:29:52+09:00"
 }

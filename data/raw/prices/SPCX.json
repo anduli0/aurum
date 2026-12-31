@@ -1,5 +1,5 @@
 {
- "partial": true,
+ "partial": false,
  "d": [
   "2026-06-12",
   "2026-06-15",
@@ -561,11 +561,11 @@
   154.5
  ],
  "quote": {
-  "price": 150.085,
-  "time": "2026-12-31T01:01+09:00",
+  "price": 151.0,
+  "time": "2026-12-31T06:00+09:00",
   "currency": "USD",
   "name": "Space Exploration Technologies Corp."
  },
  "source": "https://finance.yahoo.com/quote/SPCX/history",
- "fetched_at": "2026-12-31T01:01:45+09:00"
+ "fetched_at": "2026-12-31T10:29:52+09:00"
 }

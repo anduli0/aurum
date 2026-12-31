@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "11:36",
+ "as_of": "11:38",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -985,6 +985,38 @@
    "ch": "grp:점심-amzn_sr",
    "from": "amzn_biz",
    "text": "갈게요."
+  },
+  {
+   "t": "2026-12-31T11:37+09:00",
+   "ch": "grp:점심-tsla_biz_ra",
+   "from": "tsla_biz",
+   "text": "저요!"
+  },
+  {
+   "t": "2026-12-31T11:37+09:00",
+   "ch": "grp:점심-macro_4",
+   "from": "kr_sr",
+   "text": "저도 껴 주세요."
+  },
+  {
+   "t": "2026-12-31T11:37+09:00",
+   "ch": "dm:chair_sec1|chairman",
+   "from": "chair_sec1",
+   "text": "회장님, 신년 일정안 오후에 올리겠습니다",
+   "to": "chairman"
+  },
+  {
+   "t": "2026-12-31T11:38+09:00",
+   "ch": "grp:점심-tsla_biz_ra",
+   "from": "ant_fin",
+   "text": "갈게요."
+  },
+  {
+   "t": "2026-12-31T11:38+09:00",
+   "ch": "dm:head_semi|nvda_sr",
+   "from": "nvda_sr",
+   "text": "연간 정리 한 장 오후에 드리겠습니다",
+   "to": "head_semi"
   }
  ],
  "board": [
