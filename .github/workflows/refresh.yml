@@ -34,6 +34,7 @@ jobs:
             git push -q origin HEAD:main
           fi
           git push -q -f origin "$(git commit-tree "$(git write-tree)" -m live):refs/heads/live"
+      - run: git fetch -q origin main && git checkout -q origin/main -- site/js site/css site/index.html site/sw.js   # 실행하는 사이에 화면 코드가 새로 올라왔으면 그것으로 배포한다 (옛 코드로 되돌리지 않게)
       - run: cat site/js/*.js site/css/*.css site/index.html | sha256sum > site/version.txt   # 열려 있는 화면이 새 코드를 알아채는 표시
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

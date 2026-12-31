@@ -38,8 +38,9 @@ export async function viewBuilding(main) {
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1>
     <div class="bld-wrap">
       <div><div class="stage-date" id="sdate"></div><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
-        <div class="scene-bar"><span class="num" id="bt"></span><div class="chips" id="bs"><button data-t="" class="on">실시간</button><button data-t="350">출근길</button><button data-t="640">한낮</button><button data-t="1112">퇴근길</button><button data-t="1312">야간조 교대</button></div><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
+        <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
+        <details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l"><li><button data-t=""><span class="num">지금</span><b>실시간</b><span></span></button></li><li><button data-t="350"><span class="num">05:50</span><b>출근길</b><span></span></button></li><li><button data-t="640"><span class="num">10:40</span><b>한낮</b><span></span></button></li><li><button data-t="1112"><span class="num">18:32</span><b>퇴근길</b><span></span></button></li><li><button data-t="1312"><span class="num">21:52</span><b>야간조 교대</b><span></span></button></li></ul></details>
         <div class="directory" id="dir"></div>
         <div class="panel headline" id="headline"></div>
       </div>
@@ -53,7 +54,7 @@ export async function viewBuilding(main) {
   const now = () => {
     if (!shift) return real();
     const T = Math.min(1439, shift.t + (performance.now() - shift.p) / 4000);
-    if (cur.day === today && T >= real()) { shift = null; cur = live; main.querySelectorAll('#bs button').forEach(x => x.classList.toggle('on', !x.dataset.t)); return real(); } // 지금을 따라잡으면 실시간으로
+    if (cur.day === today && T >= real()) { shift = null; cur = live; main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', !x.dataset.t)); main.querySelector('#bsn').textContent = '실시간'; return real(); } // 지금을 따라잡으면 실시간으로
     return T;
   };
   const draw = () => {
@@ -63,12 +64,12 @@ export async function viewBuilding(main) {
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
   const cv = main.querySelector('#street'), c = cv.getContext('2d');
-  main.querySelectorAll('#bs button').forEach(b => b.onclick = async () => {
+  main.querySelectorAll('#bsa button').forEach(b => b.onclick = async () => {
     const t = b.dataset.t ? +b.dataset.t : null;
     cur = live;
     if (t != null && t > real()) { const prev = days.filter(d => d < today).pop(); if (prev) cur = await load(prev); } // 아직 오지 않은 시각은 보여 주지 않는다
     shift = t != null ? { t, p: performance.now() } : null;
-    main.querySelectorAll('#bs button').forEach(x => x.classList.toggle('on', x === b)); draw();
+    main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', x === b)); main.querySelector('#bsn').textContent = b.querySelector('b').textContent; main.querySelector('#bsa').open = false; draw();
   });
   function street() { // 정문 앞 보도: 왼쪽·오른쪽 길 끝과 정문 사이를 걷는다
     if (!document.body.contains(cv)) return;

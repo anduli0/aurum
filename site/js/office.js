@@ -16,6 +16,7 @@ const FLOOR_FILL = {
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
+let VIEW = null; // 지금 화면에 보이는 범위 [x0, y0, x1, y1]
 let NOTEAM = null; // 들어가 있는 팀 구획: 팀 이름도 문 위에 적는다
 let NOPLATE = null; // 들어가 있는 방: 방 이름은 문 위에 따로 적는다
 let LOOK = null; // 지사 인테리어 (없으면 본사 기본)
@@ -279,9 +280,10 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where) {
 }
 
 function bubble(c, x, y, text, tone, fw, taken) {
+  const V = VIEW || [0, 0, fw, 1e4];
   c.font = '500 11.6px "Pretendard Variable"';
   const lines = []; let cur = '';
-  for (const wd of text.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > (text.length > 70 ? 250 : text.length > 36 ? 200 : 150)) { lines.push(cur); cur = wd; } else cur = nx; }
+  for (const wd of text.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > Math.min(V[2] - V[0] - 30, text.length > 70 ? 250 : text.length > 36 ? 200 : 150)) { lines.push(cur); cur = wd; } else cur = nx; }
   lines.push(cur);
   const w = Math.max(...lines.map(l => c.measureText(l).width)) + 16, hh = lines.length * 14 + 9;
   // 말하는 사람 바로 위부터 위아래·좌우로 비켜 가며 빈 자리를 찾는다. 멀어지면 꼬리가 길어져 화자를 가리킨다
@@ -291,8 +293,9 @@ function bubble(c, x, y, text, tone, fw, taken) {
   for (const dy of [0, -17, -34, -51, -68, -85, 30, 48]) for (const dx of [0, -0.55, 0.55, -1.05, 1.05]) cands.push([dx, dy]);
   cands.sort((p, q) => (Math.abs(p[0]) * 40 + Math.abs(p[1])) - (Math.abs(q[0]) * 40 + Math.abs(q[1])));
   for (const [dx, dy] of cands) {
-    bx = Math.max(4, Math.min(fw - 4 - w, x - w / 2 + dx * w)); by = Math.max(3, y - hh - 8 + dy);
+    bx = Math.max(V[0] + 4, Math.min(V[2] - 4 - w, x - w / 2 + dx * w)); by = Math.max(V[1] + 3, y - hh - 8 + dy);
     if (dy > 0) by = y + dy; // 머리 위가 다 찼으면 발밑 쪽
+    by = Math.min(by, V[3] - hh - 3);
     if (!hitAt(bx, by)) { found = true; break; }
   }
   if (!found) return; taken.push([bx, by, w, hh]);
@@ -398,7 +401,7 @@ export async function viewFloor(main, fid, q) {
     </div>`;
   const cv = main.querySelector('#cv'), c = cv.getContext('2d'), stage = main.querySelector('#stage');
   let focus = fl.rooms.find(r => r.id === q?.get?.('room')) || null, ox = 0, oy = 0; // 방 확대: 누른 방 하나만 크게 (ox, oy는 그 방의 왼쪽 위)
-  NOPLATE = NOTEAM = null;
+  NOPLATE = NOTEAM = VIEW = null;
   let WK = { products: [] }; // 그날의 업무 산출물
   let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
   const books = 0;
@@ -406,6 +409,7 @@ export async function viewFloor(main, fid, q) {
   const fit = () => {
     const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 47), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 55)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
+    VIEW = [rx, ry, rx + rw, ry + rh];
     ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
@@ -433,7 +437,7 @@ export async function viewFloor(main, fid, q) {
     main.querySelector('#cats').innerHTML = CAT.map(([name, types]) => {
       const L = onFloor.filter(e => types.includes(e.type)); if (types.length && !L.length) return '';
       const rows = types.length ? L.map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span>${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('')
-        : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span>그 시각부터 다시 본다</span></button></li>`).join('');
+        : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span></span></button></li>`).join('');
       return `<details class="acc"><summary><span><b>${name}</b></span><span class="tag">${types.length ? L.length + '건' : '하루 흐름'}</span></summary><ul class="cat-l">${rows}</ul></details>`; }).join('');
     main.querySelectorAll('#cats [data-flow]').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.flow); setMode('replay'); st.T = T; lastT = null; stage.scrollIntoView({ block: 'nearest' }); });
     main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
