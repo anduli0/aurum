@@ -657,3 +657,4 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
   .tree > ul > li > ul > li:has(> ul > li:nth-child(4)) { flex-basis: 100%; } .tree > ul > li > ul > li:has(> ul > li:nth-child(4)) > ul { margin-inline: auto; }
 }
 @media (min-width: 1000px) { .tree > ul > li > ul > li > ul > li > ul { display: block; width: fit-content; margin: 6px auto 0; text-align: left; } }
+.send-f small { color: var(--faint); }

@@ -51,15 +51,19 @@ export async function sendInvite(ny = true) {
   const y = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })).getFullYear();
   openModal(`<div class="sheet-body"><div class="eyebrow">초대 서한</div><h2 class="title" style="font-size:22px">${ny ? '새해 인사와 함께 ' : ''}서한 보내기</h2>
     <form id="sf" class="send-f"><label>받는 분<input name="to" required maxlength="30" placeholder="예: 김OO" autocomplete="off"></label>
+      <label>받는 분 메일 주소 <small>(메일로 보낼 때만)</small><input name="mail" type="email" maxlength="120" placeholder="name@example.com" autocomplete="off" inputmode="email"></label>
       <label>보내는 글<textarea name="msg" rows="8" maxlength="600"></textarea></label>
       <label class="chk"><input type="checkbox" name="ny" ${ny ? 'checked' : ''}> 서한 첫머리에 새해 인사를 넣는다</label>
-      <div class="send-act"><button class="btn on">보내기</button><button class="btn" type="button" id="scopy">글과 주소 복사</button></div><p class="small muted" id="smsg">보내기를 누르면 휴대폰의 공유 창이 열립니다. 메신저나 메일을 골라 직접 보내시면 됩니다.</p></form></div>`, sh => {
+      <div class="send-act"><button class="btn on" type="button" id="smail">메일로 보내기</button><button class="btn">공유 창으로 보내기</button><button class="btn" type="button" id="scopy">글과 주소 복사</button></div><p class="small muted" id="smsg">메일로 보내기를 누르면 이 기기의 메일 앱(Gmail)에 받는 분, 제목, 글이 채워진 새 편지가 열립니다. 확인하고 보내기만 누르시면 됩니다. 주소는 이 사이트에 저장되지 않습니다.</p></form></div>`, sh => {
     const f = sh.querySelector('#sf'), link = () => location.origin + location.pathname + '#/invite' + (f.ny.checked ? '?ny=1' : '');
     const fill = () => { f.msg.value = [`${f.to.value.trim() || '○○'} 님께,`, f.ny.checked ? `새해 복 많이 받으십시오. ${y}년에도 건강과 평안이 함께하시기를 바랍니다.` : '', '제가 만든 AI 리서치 회사 AURUM에 초대합니다. 고른 종목의 주가를 예측하고, 맞힌 것과 틀린 것을 모두 적어 두는 곳입니다. 서한을 함께 보냅니다. 천천히 둘러봐 주십시오.', 'Minkyu An 드림'].filter(Boolean).join(String.fromCharCode(10, 10)); };
     let touched = false; f.msg.oninput = () => { touched = true; }; f.to.oninput = f.ny.onchange = () => { if (!touched) fill(); }; fill();
     const text = () => f.msg.value + String.fromCharCode(10, 10) + link(), say = t => { sh.querySelector('#smsg').textContent = t; };
     const copy = async () => { try { await navigator.clipboard.writeText(text()); say('글과 주소를 복사했습니다. 메신저나 메일에 붙여 넣어 보내시면 됩니다.'); } catch { say('복사하지 못했습니다. 아래 글을 길게 눌러 복사해 주십시오.'); f.msg.value = text(); f.msg.select(); } };
     sh.querySelector('#scopy').onclick = copy;
+    // 메일 앱에 새 편지를 채워서 연다 (보내는 것은 쓰는 사람의 메일 계정이다. 이 사이트는 주소를 받아 두지 않는다)
+    sh.querySelector('#smail').onclick = () => { if (!f.mail.value.trim() || !f.mail.checkValidity()) { say('받는 분의 메일 주소를 적어 주십시오.'); f.mail.focus(); return; }
+      location.href = 'mailto:' + encodeURIComponent(f.mail.value.trim()) + '?subject=' + encodeURIComponent((f.ny.checked ? '새해 인사와 함께, ' : '') + 'AURUM 초대 서한') + '&body=' + encodeURIComponent(text()); say('메일 앱을 열었습니다. 내용을 확인하고 보내 주십시오.'); };
     f.onsubmit = async e => { e.preventDefault(); if (navigator.share) { try { await navigator.share({ title: 'AURUM 초대 서한', text: f.msg.value, url: link() }); say('공유 창으로 넘겼습니다.'); } catch (er) { if (er.name !== 'AbortError') copy(); } } else copy(); };
   });
 }
