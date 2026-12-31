@@ -594,3 +594,4 @@ h1.title[lang="en"] { white-space: nowrap; } @media (max-width: 760px) { h1.titl
 @media (max-width: 760px) { .credo li { flex-basis: calc(50% - 5px); font-size: 14.5px; padding: 12px 8px; } .credo li:nth-child(-n+3) { flex-basis: calc(33.33% - 7px); font-size: 13.5px; }
   .cal-g button { min-height: 62px; } .cal-g i { height: 5px; padding: 0; font-size: 0; } }
 @media (max-width: 760px) { .minimap { background: rgba(255,255,255,.55); opacity: .78; } .minimap canvas { opacity: .82; } }
+@media (max-width: 760px) { .floor-wrap.all .minimap { bottom: calc(6px + env(safe-area-inset-bottom)); right: 6px; } }

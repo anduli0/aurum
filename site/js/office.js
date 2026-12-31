@@ -136,7 +136,7 @@ function paintRoom(c, r, fl, books) {
   // 명판
   c.font = `600 ${10.5 * PK}px "Pretendard Variable"`; c.textAlign = 'center';
   const nm = r.type === 'wc' && PK > 1.2 ? (r.gender === 'm' ? '남자' : '여자') : r.name, tw = c.measureText(nm).width + 14 * PK, ph = 14 * PK;
-  if (r.id !== NOPLATE) { const px = Math.max(x + tw / 2 - 4, Math.min(x + w - tw / 2 + 4, r.side ? x + w / 2 : dx)), py = r.side ? y + 8 : top ? dy + 10 : dy - 10 - ph; // 옆문 방은 명판을 방 안 위쪽에
+  if (r.id !== NOPLATE && r.type !== 'wc') { const px = Math.max(x + tw / 2 - 4, Math.min(x + w - tw / 2 + 4, r.side ? x + w / 2 : dx)), py = r.side ? y + 8 : top ? dy + 10 : dy - 10 - ph; // 옆문 방은 명판을 방 안 위쪽에
     BLOCK.push([px - tw / 2, py, tw, ph]);
     c.fillStyle = '#17140f'; rr(c, px - tw / 2, py, tw, ph, 2 * PK); c.fill();
     c.strokeStyle = '#c9a24b'; c.lineWidth = 0.7 * PK; c.stroke();
@@ -246,7 +246,7 @@ function paintRoom(c, r, fl, books) {
       break;
     }
     case 'wc': { // 칸막이와 세면대. 사람은 문이 닫히면 보이지 않는다. 남녀 표지
-      const male = r.gender === 'm', px = x + w / 2, py = y + 12; // 픽토그램
+      const male = r.gender === 'm', px = r.door[0], py = r.row === 'top' ? r.door[1] + 14 : r.door[1] - 40; BLOCK.push([px - 11, py - 4, 22, 28]); // 픽토그램: 화장실 밖, 문 옆 복도 쪽에 건다
       if (r.pad > 0) { c.fillStyle = '#ddd5c6'; c.fillRect(x - 6, y + hh + 3, w + 12, r.pad - 3); if (r.pad > 40) plant(px, y + hh + r.pad - 10); } // 줄에서 남는 자리는 복도
       c.fillStyle = male ? '#2f5f9a' : '#b54a5f'; rr(c, px - 11, py - 4, 22, 28, 3); c.fill();
       c.fillStyle = '#fff'; c.beginPath(); c.arc(px, py + 2, 3, 0, 7); c.fill();
@@ -586,7 +586,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   }
   if (days.includes(q.get('d'))) st.day = q.get('d');
   await loadDay();
-  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 10; setTimeout(playLabel); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
+  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 10; setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
