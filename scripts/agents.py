@@ -31,7 +31,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "coffee_with": ["같이 커피 마시고 싶은 직원 id", ...최대 2], "lunch_with": ["점심 같이 할 id", ...최대 3],
  "chats": [{"with": "coffee_with 또는 lunch_with 의 id", "topic": "주제 한 단어구", "lines": [["me", "내 말(40자 이내)"], ["you", "상대가 그 말을 받아 하는 말"], ["me", "그 답에 대한 반응"], ... 6~10줄]}, ...최대 2편],
  "topic": "대화 주제 한 단어구",
- "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 할 한마디(40자 이내)",
+ "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 낼 판단 그 자체(60자 이내). 무엇을 어떻게 하자는지 들어 있어야 한다. '제 판단은 이렇습니다'처럼 내용 없는 말은 쓰지 않는다", "meeting_why": "그 판단의 이유. brief 에 있는 숫자나 사실(90자 이내)", "meeting_flip": "내 판단이 틀렸다고 볼 조건(70자 이내)",
  "dm": null 또는 {"to": "id", "lines": [["me", "메신저 대화창에 보낼 말"], ["you", "상대 답"], ... 2~8줄]},
  "memo": null 또는 {"to": "id", "title": "쪽지 제목(20자 이내)", "body": "쪽지 본문. 대화창보다 조금 격식 있게 한두 문장"},
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
@@ -143,11 +143,11 @@ def check(day=None):
             clean = {"intent": str(p.get("intent", ""))[:80], "topic": str(p.get("topic", ""))[:20],
                      "coffee_with": [c for c in p.get("coffee_with", []) if c in ok and c in roster][:2],
                      "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
-                                          "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:40],
+                                          "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:70], "meeting_why": str(p.get("meeting_why", ""))[:110], "meeting_flip": str(p.get("meeting_flip", ""))[:90],
                      "rest": bool(p.get("rest"))}
             dm = p.get("dm")
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
-                clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 1)}
+                clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 2)}
             mm = p.get("memo")
             if isinstance(mm, dict) and mm.get("to") in ok and mm.get("to") in roster and mm.get("body"):
                 clean["memo"] = {"to": mm["to"], "title": str(mm.get("title") or "쪽지")[:24], "body": str(mm["body"])[:160]}

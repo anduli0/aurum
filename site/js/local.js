@@ -193,3 +193,33 @@ export function floorPattern(c, kind, x, y, w, h, [a, b]) {
   else if (kind === 'plankDark' || kind === 'plank') { for (let j = 0, k = 0; j < h; j += 12, k++) { c.fillRect(x, y + j, w, 1); for (let i = (k % 2) * 34; i < w; i += 68) c.fillRect(x + i, y + j, 1, 12); } }
   c.restore();
 }
+
+// 용도가 비슷한 방도 건물·층마다 다르게: 기록보관소(철제 서가와 보관 상자), 연구 자료실(열람 책상과 낮은 서가), 연구소 로비와 라운지(전시)
+export const ROOMLOOK = {
+  archive: { pat: 'concrete', pal: ['#a9adb1', '#7d8288'] }, lab_library: { pat: 'herring', pal: ['#d9c39c', '#b99a6c'] },
+  lab_lobby: { pat: 'terrazzo', pal: ['#dfe8e2', '#7fa08e'] }, lab_lounge: { pat: 'plank', pal: ['#c8b28c', '#a78d64'], sofa: ['#2f5f55', '#417a6e'], rug: '#7fa08e' },
+};
+export const ROOMART = {
+  archive(c, x, y, w, h) {
+    for (let k = 0; k < 2; k++) { const Y = y + 14 + k * 92, W = w - 40; // 철제 서가 두 줄에 라벨 붙은 보관 상자
+      c.fillStyle = '#5b636b'; c.fillRect(x + 20, Y, W, 74); c.fillStyle = '#3f464d'; c.fillRect(x + 24, Y + 4, W - 8, 66);
+      for (let j = 0; j < 2; j++) for (let i = 0; i * 31 < W - 38; i++) { const X = x + 28 + i * 31, V = Y + 8 + j * 32, r = rnd(i, j, k + 3) % 10; if (r === 0) continue;
+        c.fillStyle = ['#c9a274', '#b98f60', '#8d9aa6', '#d3b48a'][r % 4]; c.fillRect(X, V, 27, 24); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(X, V, 27, 5); c.fillStyle = '#f6f2e8'; c.fillRect(X + 6, V + 10, 15, 8); c.fillStyle = r % 3 ? '#a8432f' : '#1b4f9c'; c.fillRect(X + 8, V + 13, 11, 1.6); }
+      c.fillStyle = '#8b939b'; c.fillRect(x + 20, Y + 36, W, 3); for (let i = 0; i <= 4; i++) c.fillRect(x + 20 + i * (W - 3) / 4, Y, 3, 74);
+      c.fillStyle = '#e8a317'; c.fillRect(x + 24, Y - 9, 58, 11); c.fillStyle = '#17140f'; c.font = '700 8px "Pretendard Variable"'; c.textAlign = 'left'; c.fillText(k ? '리포트 · 회의록' : '예측 원장 · 시세', x + 26, Y - .6); }
+    c.fillStyle = '#6b737b'; c.fillRect(x + w - 74, y + h - 26, 40, 5); c.fillStyle = '#c9a274'; c.fillRect(x + w - 70, y + h - 44, 32, 18); c.fillStyle = '#222'; for (const d of [-68, -42]) { c.beginPath(); c.arc(x + w + d, y + h - 18, 3.4, 0, 7); c.fill(); } // 운반 수레
+  },
+  lab_library(c, x, y, w, h) {
+    c.fillStyle = '#e9dcc2'; c.fillRect(x + 20, y + 12, w - 40, 50); c.fillStyle = '#8a6a44'; c.fillRect(x + 20, y + 58, w - 40, 5); // 밝은 벽 서가: 학술지는 표지가 보이게 세운다
+    for (let i = 0; i * 26 < w - 66; i++) { const r = rnd(i, 5); c.fillStyle = ['#4f7f74', '#d9a441', '#5a7fa8', '#b5564a', '#e9e2d3', '#7a6a9a'][r % 6]; c.fillRect(x + 28 + i * 26, y + 20, 19, 34); c.fillStyle = 'rgba(255,255,255,.75)'; c.fillRect(x + 31 + i * 26, y + 25, 13, 3); c.fillRect(x + 31 + i * 26, y + 31, 9, 1.6); }
+    for (let k = 0; k < 2; k++) { const X = x + 46 + k * (w / 2 - 18), Y = y + 116, W = w / 2 - 74; // 열람 책상과 초록 갓 등
+      c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(X + 3, Y + 5, W, 40); c.fillStyle = '#a97f4e'; c.fillRect(X, Y, W, 38); c.fillStyle = '#8d673c'; c.fillRect(X, Y + 34, W, 6);
+      for (let j = 0; j < 2; j++) { const lx = X + W * (.28 + j * .44); c.fillStyle = '#c9a24b'; c.fillRect(lx - 1, Y - 8, 2, 16); c.fillStyle = '#2f7a5a'; c.beginPath(); c.ellipse(lx, Y - 9, 12, 5, 0, Math.PI, 0); c.fill(); c.fillStyle = '#fff'; c.fillRect(lx - 11, Y + 14, 10, 13); c.fillRect(lx + 1, Y + 14, 10, 13); c.fillStyle = '#6e4a30'; for (const V of [-24, 50]) { c.beginPath(); c.roundRect(lx - 9, Y + V, 18, 12, 4); c.fill(); } } }
+  },
+  lab_lobby(c, x, y, w, h) {
+    c.fillStyle = '#2f4a42'; c.fillRect(x + 20, y + 10, w - 40, 48); c.fillStyle = '#cfe3d6'; c.font = '700 15px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText('AURUM 연구소', x + w / 2, y + 32); c.font = '500 9.5px "Pretendard Variable"'; c.fillText('독립된 연구, 공개된 근거', x + w / 2, y + 48);
+    c.fillStyle = 'rgba(0,0,0,.16)'; c.beginPath(); c.ellipse(x + w / 2 + 2, y + 132, 104, 25, 0, 0, 7); c.fill(); c.fillStyle = '#b98f60'; c.beginPath(); c.ellipse(x + w / 2, y + 126, 104, 25, 0, 0, 7); c.fill(); c.fillStyle = '#e9e2d3'; c.beginPath(); c.ellipse(x + w / 2, y + 120, 100, 20, 0, 0, 7); c.fill(); // 둥근 안내대
+    c.fillStyle = '#1d2a33'; c.fillRect(x + w / 2 - 12, y + 104, 24, 15); c.fillStyle = '#7fd4b0'; c.fillRect(x + w / 2 - 10, y + 106, 20, 10);
+    for (const X of [x + 46, x + w - 46]) { c.fillStyle = '#f7f6f2'; c.fillRect(X - 13, y + 118, 26, 52); c.fillStyle = '#4f7f74'; c.fillRect(X - 13, y + 118, 26, 4); c.strokeStyle = '#4f7f74'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(X - 8, y + 154); c.lineTo(X - 2, y + 142); c.lineTo(X + 3, y + 148); c.lineTo(X + 9, y + 134); c.stroke(); } // 연구 소개 배너
+  },
+};

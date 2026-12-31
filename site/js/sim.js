@@ -139,7 +139,7 @@ function buildBreaks(W, TL) {
       const r = rand('social', f.id, TL.day, slot), base = slot * 10, night = base < 340 || base > 1260, busy = base > 510 && base < 1150;
       if (pantry?.spots && !TL.soc && r() < (night ? 0.3 : busy ? 0.85 : 0.25)) { // 시뮬레이션 날에는 커피타임을 에이전트가 정한다
         const s = base + r() * 6, d = 6 + r() * 4, g = pick(r, ids, s, s + d, r() < 0.35 ? 3 : 2), T = night ? NIGHT : COFFEE, L = T[Math.floor(r() * T.length)], at = Math.floor(r() * 4);
-        if (g.length > 1) g.forEach((id, i) => { const p = pantry.spots.stand[at]; put(id, { s, e: s + d, kind: 'coffee', me: String(i), dlg: L.map((t, k) => [String(k % 2), tint(W.staff.get(g[k % 2]), t, !k)]), x: p[0] + [-19, 19, 0][i], y: p[1] + (i > 1 ? 34 : 0), face: i % 2 ? 'left' : 'right' }); });
+        if (g.length > 1) g.forEach((id, i) => { const p = pantry.spots.stand[at]; put(id, { s, e: s + d, kind: 'coffee', me: String(i), dlg: L.map((t, k) => [String(k % 2), tint(W.staff.get(g[k % 2]), t)]), x: p[0] + [-19, 19, 0][i], y: p[1] + (i > 1 ? 34 : 0), face: i % 2 ? 'left' : 'right' }); });
       }
       for (const rm of f.rooms) {
         if (rm.type !== 'team' && rm.type !== 'board') continue;
@@ -150,7 +150,7 @@ function buildBreaks(W, TL) {
           if (!i || !j || !free(i.id, s, s + d) || !free(j.id, s, s + d)) continue;
           const own = v.lines.length && r() < 0.6;
           const L = own ? [v.lines[Math.floor(r() * v.lines.length)], REPLY[Math.floor(r() * REPLY.length)]] : (night ? NIGHT : SMALL)[Math.floor(r() * (night ? NIGHT : SMALL).length)];
-          const dlg = L.map((t, k) => [String(k % 2), tint(W.staff.get((k % 2 ? j : i).id), t, !k)]);
+          const dlg = L.map((t, k) => [String(k % 2), tint(W.staff.get((k % 2 ? j : i).id), t)]);
           put(i.id, { s, e: s + d, kind: 'chat', me: '0', dlg, x: j.x + (j.x > i.x ? -26 : 26), y: j.y + 9, face: j.x > i.x ? 'right' : 'left' });
           put(j.id, { s, e: s + d, kind: 'chatted', me: '1', dlg });
         }

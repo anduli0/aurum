@@ -7,6 +7,7 @@ import datetime as dt
 import math
 
 import feeds
+import flow
 import market
 import quant
 from common import DATA, DISCLAIMER, HORIZONS, now_kst, read_json, write_json
@@ -45,62 +46,20 @@ def beta(px, k, n=250):
     return (sxy / sxx, sxy / math.sqrt(sxx * syy), len(x)) if sxx and syy else None
 
 
-NL = chr(10)
-DUE = {"daily": (9, 45), "quant": (9, 50), "trends": (10, 0), "notes": (10, 30)}  # 결재 끝나는 시각 (KST). 09:00 간부회의 뒤
+COMMON = [["하루의 움직임을 추세로 읽을 위험을 적었습니까?", "하루의 움직임이다. 같은 방향이 이어지는지는 다음 거래일 자료로 다시 확인한다.", "하루의 움직임이다"]]
 
 
-def review(author, body, sources, reviewer, approver):
-    """회사 입장 리포트의 결재선: 기안 → 검토 → 협조(컴플라이언스) → 결재. 단계마다 실제 검사를 하고,
-    고칠 수 있는 것은 고쳐 최종본을 만든다(수정 후 승인). 고칠 수 없는 결함(출처 없는 각주)은 반려해 발행하지 않는다.
-    돌려주는 것: (최종 본문, 결재 기록, 통과 여부)"""
-    steps = [{"who": author, "step": "기안", "result": "기안"}]
-    # 1) 데스크 검토: 금지 표현이 든 문장은 빼고 다시 쓴다
-    bad = lint(body)
-    if bad:
-        keep = [ln for ln in body.split(NL) if not any(b in ln for b in bad)]
-        body = NL.join(keep)
-        steps.append({"who": reviewer, "step": "검토", "result": "수정 후 승인", "note": f"금지 표현 {', '.join(bad)} 든 문장 {len(bad)}곳 삭제"})
-    else:
-        steps.append({"who": reviewer, "step": "검토", "result": "승인", "note": "금지 표현 0건"})
-    # 2) 컴플라이언스: 본문의 각주 번호마다 출처가 있어야 한다
-    import re
-    cited = {int(n) for n in re.findall(r"\[(\d+)\]", body)}
-    have = {x["n"] for x in sources}
-    missing = sorted(cited - have)
-    if missing:
-        steps.append({"who": "comp_1", "step": "협조 (컴플라이언스)", "result": "반려", "note": f"출처 없는 각주 {missing}"})
-        return body, steps, False
-    steps.append({"who": "comp_1", "step": "협조 (컴플라이언스)", "result": "승인", "note": f"각주 {len(cited)}개 모두 출처 확인, 면책 문구 첨부"})
-    steps.append({"who": approver, "step": "결재", "result": "결재", "note": "최종본 발행"})
-    return body, steps, True
-
-
-def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), related=(), approver="qh", extra=None, reviewer=None):
-    p = DATA / "reports" / kind / f"{rid}.json"
-    if p.exists():
-        return None
-    now = now_kst()
-    body, steps, ok = review(author, body, sources, reviewer or approver, approver)
-    # 기안은 지금(스크립트), 검토·협조·결재는 근무 시간에 보고 라인에서 하고 결재가 끝난 시각에 최종본을 낸다
-    due = now.replace(hour=DUE[kind][0], minute=DUE[kind][1], second=0, microsecond=0)
-    if due < now + dt.timedelta(minutes=40):
-        due = now + dt.timedelta(minutes=40)
-    rec = {"id": rid, "kind": kind, "kind_name": kind_name, "title": title, "date": now.date().isoformat(), "drafted_at": now.isoformat(timespec="minutes"),
-           "published_at": due.isoformat(timespec="minutes"),
-           "author": author, "tickers": list(tickers), "body": body, "disclaimer": DISCLAIMER, "sources": sources, "related": list(related),
-           "approval": steps, **(extra or {})}
-    if not ok:  # 반려: 발행하지 않고 보류함에 남긴다
-        write_json(DATA / "reports" / "_held" / f"{rid}.json", rec)
-        return None
-    write_json(p, rec)
-    return rid
+def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), related=(), approver="qh", extra=None, reviewer=None, facts=COMMON):
+    """기안. 회사 이름으로 나가는 리포트는 여기서 바로 발행되지 않고 결재선(flow.py)에 오른다.
+    facts: 검토자가 물을 만한 것과 작성자가 확인해 둔 답 [(질문, 보강할 문장, 이미 들어 있는지 볼 말)]"""
+    return flow.start(rid, kind, kind_name, title, author, body, sources, tickers, related, reviewer or approver, approver, facts, extra)
 
 
 def latest(t):
     return {r["hz"]: r for r in quant.read_ledger(t)}
 
 
-STYLE = "s3"  # 2026-12-31 문체 개편(s2), 결재선 가동·기간/분석 종목 표기(s3). 같은 날 같은 종류는 새 판만 목록에 보인다(옛 판은 주소로 남는다)
+STYLE = "s4"  # 2026-12-31 문체 개편(s2), 결재선 가동·기간/분석 종목 표기(s3), 단계별 보고 절차(s4). 같은 날 같은 종류는 새 판만 목록에 보인다(옛 판은 주소로 남는다)
 
 
 def note(s, bt, peers, vo, all_rank=None):
@@ -215,8 +174,14 @@ def note(s, bt, peers, vo, all_rank=None):
     src = [{"n": 1, "name": "Yahoo Finance", "what": f"{nm} 일봉", "url": px["source"]}, {"n": 2, "name": "Yahoo Finance", "what": "지수·금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}]
     if voice:
         src.append({"n": 3, "name": "Google 뉴스 검색", "what": "보도 건수와 주제 분류", "url": "https://news.google.com/"})
+    w, p1, p12 = (m["hi"] - m["lo"]) / m["base"] * 100, m["p_up"], y["p_up"]
+    facts = [["1개월 50% 구간이 얼마나 넓은지 독자가 가늠할 수 있습니까?", f"1개월 50% 구간의 폭은 현재가의 {w:.1f}%다. 한 달 뒤 가격이 이 안에 들 확률과 벗어날 확률이 같다는 뜻이다.", "구간의 폭은 현재가의"],
+             ["12개월 확률이 1개월보다 높은 이유를 적었습니까?", f"12개월 상승 확률({p12}%)이 1개월({p1}%)보다 높은 것은 모든 종목에 같은 장기 기대수익(연 6%)을 두기 때문이며, 이 종목만의 호재를 본 결과가 아니다.", "이 종목만의 호재를 본 결과가 아니다"],
+             ["이 판단이 틀렸다고 볼 조건이 본문에 있습니까?", f"종가가 1개월 구간({money(m['lo'], cur)}~{money(m['hi'], cur)})을 벗어나면 이 노트의 전제를 다시 본다.", "이 노트의 전제를 다시 본다"]]
+    k = sum(map(ord, t)) % 3
+    facts = facts[k:] + facts[:k]  # 종목마다 검토자가 먼저 묻는 것이 다르다
     return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}-{STYLE}", "notes", f"{nm} 예측 노트", f"{nm}, {head}", s["senior"], body, src, [t],
-                   [{"ticker": t, "hz": h, "median": L[h]["median"], "p_up": L[h]["p_up"]} for h in ("1m", "3m", "12m")], "cio", {"chart": t}, reviewer=f"head_{s['desk']}")
+                   [{"ticker": t, "hz": h, "median": L[h]["median"], "p_up": L[h]["p_up"]} for h in ("1m", "3m", "12m")], "cio", {"chart": t}, reviewer=f"head_{s['desk']}", facts=facts)
 
 
 def oil(stocks, day):
@@ -266,7 +231,7 @@ def oil(stocks, day):
 ## 출처
 """
     return publish(f"oil-{w['d'][-1]}-{STYLE}", "trends", "유가 리포트", title, "oil_0", body, [{"n": 1, "name": "Yahoo Finance", "what": "WTI·브렌트유·휘발유 선물 일봉", "url": w["source"]}],
-                   [s["ticker"] for s, _ in B[:3]], [], "head_macro")
+                   [s["ticker"] for s, _ in B[:3]], [], "ce", reviewer="head_macro")
 
 
 def macro_rep(stocks):
@@ -311,7 +276,7 @@ def macro_rep(stocks):
 ## 출처
 """
     return publish(f"macro-{m['SPX']['d'][-1]}-{STYLE}", "trends", "거시 리포트", title, "head_macro", body, [{"n": 1, "name": "Yahoo Finance", "what": "지수·금리·환율·원자재 일봉", "url": "https://finance.yahoo.com/markets/"}],
-                   [s["ticker"] for s, _ in B[:3]], [], "ce")
+                   [s["ticker"] for s, _ in B[:3]], [], "cio", reviewer="ce")
 
 
 READ = {  # 주제별로 '무엇을 노린 말인가'를 볼 때 던지는 질문과 확인 신호. 해석은 모두 가설(등급 C)
@@ -379,7 +344,7 @@ def voices_rep(stocks):
 """
     day = v["at"][:10]
     return publish(f"voices-{day}-{STYLE}", "trends", "주요 인사 발언 보도", f"주요 인사 보도의 중심은 {hot[0]}. {ppl[0]['name']} 등 {len(ppl)}명 추적", "sns_0", body, src,
-                   sorted({t for p in ppl for t in p["tickers"] if t in nm}), [], "cio")
+                   sorted({t for p in ppl for t in p["tickers"] if t in nm}), [], "cio", reviewer="reg_0")
 
 
 def daily(stocks, desks, bt, vo, day, prev_rows):

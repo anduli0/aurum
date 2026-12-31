@@ -24,11 +24,11 @@ export const REPLY = ['맞아요. 저도 그거 보고 있었어요.', '좋은�
 export const SOLO = { window: ['…결론이 보인다.', '잠깐 머리 좀 식히고.', '날씨 좋네.'], stretch: ['으쌰!', '어깨가 뭉쳤네.', '다시 집중!'] };
 
 // 같은 대본도 사람마다 다르게 말한다 (scripts/voice.py 가 정한 말투)
-export function tint(s, x, first = true) {
+export function tint(s, x) {
   const v = s?.voice; if (!v || !x) return x;
   let h = 7; for (const ch of s.id + x) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   if (s.speech) return x.endsWith('?') && !x.startsWith('혹시') ? '혹시... ' + x : /^네[,. ]/.test(x) ? '넵! ' + x.slice(2).trim() : x;
   if (v.reg === '격식') x = x.replace(/했어요\.$/, '했습니다.').replace(/있어요\.$/, '있습니다.').replace(/할게요\.$/, '하겠습니다.').replace(/볼게요\.$/, '보겠습니다.').replace(/이에요\.$/, '입니다.');
   else if (v.reg === '밝게' && h % 2) x = x.replace(/요\.$/, '요!'); else if (v.reg === '조심' && h % 2) x = x.replace(/요\.$/, '요…');
-  const os = v.open.filter(w => /[,…]$/.test(w) && w.length > 1), o = os[h % (os.length || 1)]; return first && o && h % 10 < 4 && x.length < 26 && !x.startsWith('…') ? o + ' ' + x : x;
+  return x; // 말문 여는 버릇은 자동으로 붙이지 않는다 (뜻이 안 맞는 말이 된다)
 }

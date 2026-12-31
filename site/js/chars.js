@@ -209,7 +209,7 @@ function sideArm(c, L, p) { limb(c, L, 0.5, -16.4, p.cheerR || (p.swing != null 
 
 function head(c, L, dir, mood, t) {
   const side = dir === 'side', back = dir === 'back', rx = L.face === 'long' ? 13.2 : 14.2, ry = L.face === 'long' ? 13 : 12.4;
-  if (!back) for (const x of side ? [-rx + 5] : [-rx, rx]) { ell(c, x, HY + 3, 2.4, 2.8); ink(c, L.skin, -0.35, 0.8); }
+  if (!back && !L.fore) for (const x of side ? [-rx + 5] : [-rx, rx]) { ell(c, x, HY + 3, 2.4, 2.8); ink(c, L.skin, -0.35, 0.8); }
   // 볼이 아래쪽에서 통통한 얼굴
   c.beginPath(); c.moveTo(-rx, HY + 1); c.bezierCurveTo(-rx, HY - ry * 1.3, rx, HY - ry * 1.3, rx, HY + 1);
   c.bezierCurveTo(rx + 0.4, HY + ry * 0.78, rx * 0.5, HY + ry, 0, HY + ry); c.bezierCurveTo(-rx * 0.5, HY + ry, -rx - 0.4, HY + ry * 0.78, -rx, HY + 1); c.closePath();
@@ -295,21 +295,21 @@ const LONG = ['long', 'wave', 'hime', 'half', 'curl'];
 // 중단발(fore): 가르마에서 양쪽으로 부드럽게 넘긴 앞머리로 이마가 보이고, 옆머리가 귀를 덮고 턱 아래에서 안으로 살짝 말린다
 function lobBack(c, L, side) {
   const r = side ? 7 : 15.6;
-  c.beginPath(); c.moveTo(-15.2, HY - 2); c.bezierCurveTo(-18.2, HY + 6, -17.2, HY + 13, -11.5, HY + 14.6);
-  c.quadraticCurveTo((r - 11.5) / 2, HY + 16, side ? 3 : 11.5, HY + 14.6); c.bezierCurveTo(side ? 7 : 17.2, HY + 13, side ? 8 : 18.2, HY + 6, side ? 8 : 15.2, HY - 2); c.closePath(); ink(c, L.hair, -0.5, 1);
+  c.beginPath(); c.moveTo(-15.2, HY - 2); c.bezierCurveTo(-15.8, HY + 5, -15, HY + 11, -11, HY + 12.6);
+  c.quadraticCurveTo((r - 11.5) / 2, HY + 13.4, side ? 3 : 11, HY + 12.6); c.bezierCurveTo(side ? 7 : 15, HY + 11, side ? 8 : 15.8, HY + 5, side ? 8 : 15.2, HY - 2); c.closePath(); ink(c, L.hair, -0.5, 1);
 }
 function lobFront(c, L, dir) {
-  const H = L.hair, top = HY - 21;
+  const H = L.hair, top = HY - 17.6;
   c.beginPath();
-  if (dir === 'back') { c.moveTo(-15.4, HY + 9); c.bezierCurveTo(-18, HY - 4, -16.6, top, 0, top + .4); c.bezierCurveTo(16.6, top, 18, HY - 4, 15.4, HY + 9); c.quadraticCurveTo(13, HY + 14.4, 0, HY + 14.6); c.quadraticCurveTo(-13, HY + 14.4, -15.4, HY + 9); }
-  else if (dir === 'side') { c.moveTo(-12.6, HY + 13.4); c.bezierCurveTo(-18.4, HY + 8, -18, top, 0, top + .4); c.bezierCurveTo(11, top + .4, 16.4, HY - 10, 14.6, HY - 1.4); c.quadraticCurveTo(12.6, HY - 7.4, 7.4, HY - 9);
-    c.quadraticCurveTo(3, HY - 5, 1.6, HY + 1); c.bezierCurveTo(.6, HY + 5, 1.8, HY + 9.4, -1.4, HY + 13); c.quadraticCurveTo(-7, HY + 14.8, -12.6, HY + 13.4); }
-  else { c.moveTo(-13.2, HY + 13.2); c.bezierCurveTo(-18.8, HY + 8, -18.4, top, 0, top + .4); c.bezierCurveTo(18.4, top, 18.8, HY + 8, 13.2, HY + 13.2);
-    c.bezierCurveTo(11, HY + 11, 12.8, HY + 5, 12.2, HY + .4); c.bezierCurveTo(11.2, HY - 4.6, 7.6, HY - 7.6, 3.4, HY - 10.6);
-    c.bezierCurveTo(-.6, HY - 6.2, -8.6, HY - 5.4, -12, HY + 1); c.bezierCurveTo(-12.8, HY + 5, -11, HY + 11, -13.2, HY + 13.2); }
+  if (dir === 'back') { c.moveTo(-14.6, HY + 9); c.bezierCurveTo(-15.8, HY - 4, -15.6, top, 0, top + .4); c.bezierCurveTo(15.6, top, 15.8, HY - 4, 14.6, HY + 9); c.quadraticCurveTo(12.6, HY + 12.8, 0, HY + 13); c.quadraticCurveTo(-12.6, HY + 12.8, -14.6, HY + 9); }
+  else if (dir === 'side') { c.moveTo(-12, HY + 12.2); c.bezierCurveTo(-16, HY + 7, -16, top, 0, top + .4); c.bezierCurveTo(11, top + .4, 16.4, HY - 10, 14.6, HY - 1.4); c.quadraticCurveTo(12.6, HY - 7.4, 7.4, HY - 9);
+    c.quadraticCurveTo(3, HY - 5, 1.6, HY + 1); c.bezierCurveTo(.6, HY + 5, 1.8, HY + 9.4, -1.4, HY + 13); c.quadraticCurveTo(-7, HY + 13.2, -12, HY + 12.2); }
+  else { c.moveTo(-13, HY + 12.4); c.bezierCurveTo(-16.6, HY + 6, -16.2, top, 0, top + .4); c.bezierCurveTo(16.2, top, 16.6, HY + 6, 13, HY + 12.4);
+    c.bezierCurveTo(12, HY + 9, 13, HY + 4, 12.5, HY + .2); c.bezierCurveTo(11.2, HY - 4.6, 7.6, HY - 7.6, 3.4, HY - 10.6);
+    c.bezierCurveTo(-.6, HY - 6.2, -8.6, HY - 5.4, -12, HY + 1); c.bezierCurveTo(-13, HY + 4, -12, HY + 9, -13, HY + 12.4); }
   c.closePath(); ink(c, H, -0.45, 1);
   c.strokeStyle = shade(H, 0.28); c.lineWidth = .55; c.lineCap = 'round'; c.beginPath(); // 머릿결
-  if (dir === 'front') { c.moveTo(3.2, HY - 11.6); c.quadraticCurveTo(5, HY - 14.6, 4.4, HY - 17); c.moveTo(1.4, HY - 11); c.quadraticCurveTo(-7, HY - 9.4, -13.4, HY - 1); c.moveTo(5.4, HY - 11); c.quadraticCurveTo(11.6, HY - 7.4, 14, HY - .4); c.moveTo(-14.4, HY + 2); c.quadraticCurveTo(-14.8, HY + 8, -13.6, HY + 11); c.moveTo(14.4, HY + 2); c.quadraticCurveTo(14.8, HY + 8, 13.6, HY + 11); }
+  if (dir === 'front') { c.moveTo(3.2, HY - 11.6); c.quadraticCurveTo(5, HY - 14.6, 4.2, HY - 15.4); c.moveTo(1.4, HY - 11); c.quadraticCurveTo(-7, HY - 9.4, -13.4, HY - 1); c.moveTo(5.4, HY - 11); c.quadraticCurveTo(11.6, HY - 7.4, 14, HY - .4); c.moveTo(-14.4, HY + 2); c.quadraticCurveTo(-14.8, HY + 8, -13.6, HY + 11); c.moveTo(14.4, HY + 2); c.quadraticCurveTo(14.8, HY + 8, 13.6, HY + 11); }
   else if (dir === 'side') { c.moveTo(6, HY - 10); c.quadraticCurveTo(-2, HY - 6, -3, HY + 9); c.moveTo(3, HY - 13); c.quadraticCurveTo(-8, HY - 9, -8.6, HY + 9); }
   else { c.moveTo(-6, HY - 13); c.quadraticCurveTo(-9, HY, -7, HY + 11); c.moveTo(6, HY - 13); c.quadraticCurveTo(9, HY, 7, HY + 11); }
   c.stroke(); c.lineCap = 'butt'; gloss(c);

@@ -151,7 +151,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
         <text x="${lx + 42}" y="${y + fh / 2 + 4.5}" font-family="Pretendard Variable, sans-serif" font-size="12.5" fill="#f4eee2">${esc(short)}${f.present ? ` <tspan fill="#a39a86" font-size="10.5">${f.present}명</tspan>` : ''}</text>`;
     }
     const t = f.tasks[0];
-    if (t && y < GROUND - 290 && kind !== 'annex') {
+    if (t && y < GROUND - 330 && kind !== 'annex') {
       const line = `${esc(byId[id].name)} · ${esc(t.iv.ev.text)}`;
       s += `<g opacity=".95"><line x1="${x + w}" y1="${y + fh / 2}" x2="${x + w + 16}" y2="${y + fh / 2}" stroke="#c9a24b" stroke-width=".8"/><circle cx="${x + w + 18}" cy="${y + fh / 2}" r="2" fill="${t.iv.demo ? '#b6a6e0' : '#5fd39a'}"/>
         <text x="${x + w + 26}" y="${y + fh / 2 + 4}" font-size="12" fill="#efe7d6" font-family="Pretendard Variable, sans-serif">${line.length > 30 ? line.slice(0, 30) + '…' : line}</text></g>`;
@@ -184,7 +184,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   for (const id of ABOVE) out.push(floorG(id, pos[id]));
   // 별관과 구름다리
   out.push(`<rect x="${AX - 4}" y="${pos.A4[1] - 8}" width="${AW + 8}" height="8" fill="url(#gold)"/>
-    <text x="${AX + AW / 2}" y="${pos.A4[1] - 14}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="3" fill="#e2c27a">RESEARCH ANNEX</text>
+    <g transform="translate(${AX + AW / 2} ${pos.A4[1] - 8}) scale(.76)">${logoSign(0, 0, night, true)}</g>
     ${skyBridge(TX + TW, AX, pos.A3[1] + 6, night)}`);
   out.push(floorG('A4', pos.A4, 'annex'), floorG('A3', pos.A3, 'annex'), floorG('A2', pos.A2, 'annex'), floorG('A1', pos.A1, 'annex'));
   out.push(`<text x="${AX + AW * .68}" y="${GROUND + 17}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" font-weight="700" fill="#cfe3d6">연구소 정문</text>`);
@@ -239,7 +239,7 @@ const MARK = c => `<circle cx="20" cy="20" r="18.2" fill="none" stroke="${c}" st
   <path d="M20 8.2 L11.6 30.4 M20 8.2 L28.4 30.4" stroke="${c}" stroke-width="1.15" fill="none" stroke-linecap="square"/><path d="M14.3 23.2 H25.7" stroke="${c}" stroke-width=".6"/>
   <path d="M9.4 30.4 H13.8 M26.2 30.4 H30.6" stroke="${c}" stroke-width=".6"/><path d="M20 4.6 l1 1.4 l-1 1.4 l-1 -1.4z" fill="${c}"/>`;
 export function logoTile(x, y, k = 1, c = '#d6b86f') { return `<g transform="translate(${x} ${y}) scale(${k})">${MARK(c)}</g>`; }
-function logoSign(cx, base, night) {
+function logoSign(cx, base, night, lab = false) { // lab: 연구소 간판. 같은 로고에 '연구소'를 크게 단다
   const w = 236, h = 50, x = cx - w / 2, y = base - h - 12, gold = night ? '#f0d79a' : '#d6b86f';
   return `<g class="logo-sign">${[x + 30, x + w - 30].map(px => `<rect x="${px - 1.5}" y="${y + h}" width="3" height="12" fill="#2a241d"/>`).join('')}
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="#0d0b09" stroke="${gold}" stroke-width=".8" ${night ? 'filter="url(#glow)"' : ''}/>
@@ -247,7 +247,7 @@ function logoSign(cx, base, night) {
     ${logoTile(x + 12, y + 6, 0.95, gold)}
     <text x="${x + 146}" y="${y + 29}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="25" font-weight="500" letter-spacing="9" fill="${gold}">AURUM</text>
     <path d="M${x + 76} ${y + 36} H${x + 120} M${x + 172} ${y + 36} H${x + 216}" stroke="${gold}" stroke-width=".4" opacity=".7"/>
-    <text x="${x + 146}" y="${y + 39}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="5.6" letter-spacing="2.6" fill="#a39a86">EST. MMXXVI</text></g>`;
+    <text x="${x + 146}" y="${y + 39}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="5.6" letter-spacing="2.6" fill="#a39a86">${lab ? '' : 'EST. MMXXVI'}</text>${lab ? `<text x="${x + 148}" y="${y + 42}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="700" letter-spacing="7" fill="#e9f3ec">연구소</text>` : ''}</g>`;
 }
 
 function renderDir(el, floors, sum) {

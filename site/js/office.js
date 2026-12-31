@@ -3,7 +3,7 @@ import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
-import { THEME, localize, FLOORPAT, floorPattern } from './local.js';
+import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART } from './local.js';
 
 const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
@@ -75,8 +75,8 @@ function plank(c, x, y, w, hh, [a, b], vertical) {
 }
 
 function paintRoom(c, r, fl, books) {
-  const [x, y, w, hh] = r.rect, pal = THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
-  const fp = FLOORPAT[fl.id]?.[r.type];
+  const [x, y, w, hh] = r.rect, RL = ROOMLOOK[r.id], pal = RL?.pal || THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
+  const fp = RL?.pat || FLOORPAT[fl.id]?.[r.type];
   if (fp) floorPattern(c, fp, x, y, w, hh, pal); // 지사: 나라마다 다른 바닥재
   else if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc' || r.type === 'canteen' || r.type === 'cafe') {
     for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < hh; j++) { c.fillStyle = (i + j) % 2 ? pal[0] : pal[1]; c.fillRect(x + i * 20, y + j * 20, Math.min(20, w - i * 20), Math.min(20, hh - j * 20)); }
@@ -129,9 +129,9 @@ function paintRoom(c, r, fl, books) {
     }
     case 'lounge': {
       for (const [sx, sy] of [[x + 30, y + 40], [x + w / 2 - 40, y + 40], [x + w - 110, y + 40]]) {
-        c.fillStyle = LOOK?.sofa[0] || '#7a2a2f'; rr(c, sx, sy, 80, 26, 8); c.fill(); c.fillStyle = LOOK?.sofa[1] || '#93373d'; rr(c, sx + 4, sy + 4, 72, 12, 5); c.fill();
+        c.fillStyle = RL?.sofa?.[0] || LOOK?.sofa[0] || '#7a2a2f'; rr(c, sx, sy, 80, 26, 8); c.fill(); c.fillStyle = RL?.sofa?.[1] || LOOK?.sofa[1] || '#93373d'; rr(c, sx + 4, sy + 4, 72, 12, 5); c.fill();
       }
-      c.fillStyle = LOOK?.rug || '#c9a24b'; c.beginPath(); c.ellipse(cx, cyy + 30, 40, 14, 0, 0, 7); c.fill(); c.fillStyle = '#efe8da'; c.beginPath(); c.ellipse(cx, cyy + 28, 36, 11, 0, 0, 7); c.fill();
+      c.fillStyle = RL?.rug || LOOK?.rug || '#c9a24b'; c.beginPath(); c.ellipse(cx, cyy + 30, 40, 14, 0, 0, 7); c.fill(); c.fillStyle = '#efe8da'; c.beginPath(); c.ellipse(cx, cyy + 28, 36, 11, 0, 0, 7); c.fill();
       plant(x + 16, y + hh - 12); plant(x + w - 16, y + hh - 12);
       break;
     }
@@ -144,6 +144,7 @@ function paintRoom(c, r, fl, books) {
       break;
     }
     case 'library': {
+      if (ROOMART[r.id]) { ROOMART[r.id](c, x, y, w, hh); break; }
       for (let s = 0; s < 3; s++) {
         const sy = y + 20 + s * 52; c.fillStyle = '#4b3424'; c.fillRect(x + 20, sy, w - 40, 36);
         for (let i = x + 24; i < x + w - 24; i += 7) { c.fillStyle = ['#7a2a2f', '#244a3c', '#2c3a55', '#d8cdb5', '#5a4636'][hash(i + 's' + s) % 5]; c.fillRect(i, sy + 6 + hash(i + 'h' + s) % 6, 5, 30 - hash(i + 'h' + s) % 6); }
@@ -152,8 +153,9 @@ function paintRoom(c, r, fl, books) {
       break;
     }
     case 'reception': {
+      if (ROOMART[r.id]) { ROOMART[r.id](c, x, y, w, hh); plant(x + 18, y + hh - 12); plant(x + w - 18, y + hh - 12); break; }
       c.fillStyle = '#17140f'; rr(c, cx - 80, cyy - 10, 160, 34, 16); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
-      c.fillStyle = '#e2c27a'; c.font = '500 11px "Pretendard Variable"'; c.fillText(r.id === 'lab_lobby' ? 'AURUM 연구소' : 'A U R U M', cx, cyy + 11);
+      c.fillStyle = '#e2c27a'; c.font = '500 11px "Pretendard Variable"'; c.fillText('A U R U M', cx, cyy + 11);
       c.fillStyle = '#f3c3c8'; c.beginPath(); c.arc(cx + 60, cyy - 18, 7, 0, 7); c.fill();
       plant(x + 18, y + 30); plant(x + w - 18, y + 30);
       break;
@@ -357,7 +359,7 @@ export async function viewFloor(main, fid, q) {
   const near = k => ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
-  const st = { day: days.includes(today) ? today : days[days.length - 1], demo: true, mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
+  const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
       ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${THEME[fid] ? ` · 인테리어: ${THEME[fid].note}` : ''}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
@@ -377,7 +379,6 @@ export async function viewFloor(main, fid, q) {
           <div class="chips" id="scene">${[['출근', 351], ['아침 구호', 374.6], ['보고', 392], ['커피', 640], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]].map(([l, m]) => `<button data-t="${m}">${l}</button>`).join('')}</div>
           <select id="jump" aria-label="이벤트로 건너뛰기"></select>
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
-          <label><input type="checkbox" id="demo" checked> 사내 시뮬레이션</label>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
           <span class="replay-badge" id="badge" style="display:flex;gap:6px;margin-left:auto"></span>
         </div>
@@ -396,6 +397,7 @@ export async function viewFloor(main, fid, q) {
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
     cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px';
     c.setTransform(scale * dpr, 0, 0, scale * dpr, -ox * scale * dpr, -oy * scale * dpr);
+    main.querySelector('#sdate')?.classList.toggle('up', !!focus && focus.row === 'top'); // 방문이 아래에 있으면 시각은 위로 비킨다
     const fb = main.querySelector('#unfocus'); if (fb) { fb.hidden = !focus; fb.textContent = focus ? `층 전체 (${focus.name})` : ''; }
   };
   fit(); window.addEventListener('resize', fit);
@@ -404,13 +406,13 @@ export async function viewFloor(main, fid, q) {
 
   async function loadDay() {
     const f = await api(`events/${st.day}.json`).catch(() => ({ real: [], demo: [] }));
-    evs = [...f.real, ...(st.demo ? f.demo : [])].sort((a, b) => a.t.localeCompare(b.t));
+    evs = [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t));
     TL = timeline(W, evs, st.day);
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
     main.querySelector('#jump').innerHTML = `<option value="">이벤트로 건너뛰기 (${onFloor.length})</option>` +
       onFloor.map(e => `<option value="${mins(e.t)}">${kstTime(e.t)} ${esc(S.get(e.actor)?.title.slice(0, 12) || '')} · ${esc(e.text.slice(0, 18))}${e.demo ? ' (시뮬레이션)' : ''}</option>`).join('');
-    main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${st.demo && f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
+    main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
   }
   await loadDay();
 
@@ -432,7 +434,6 @@ export async function viewFloor(main, fid, q) {
   main.querySelector('#jump').onchange = e => { if (e.target.value) { setMode('scrub'); st.T = +e.target.value - 1; lastT = null; st.mode = 'replay'; st.speed = 10; } }; // 목록에는 이미 일어난 일만 있다
   main.querySelectorAll('#scene button').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.t); setMode('replay'); st.T = T; lastT = null; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); st.speed = 10; });
   main.querySelector('#day').onchange = async e => { st.day = e.target.value; await loadDay(); if (st.day !== today) setMode('replay'); };
-  main.querySelector('#demo').onchange = async e => { st.demo = e.target.checked; await loadDay(); };
   main.querySelector('#lab').onchange = e => st.labels = e.target.checked;
 
   // 이 층에 나타날 수 있는 직원
@@ -498,7 +499,7 @@ export async function viewFloor(main, fid, q) {
         const on = Math.sin(t * 3 + i * 1.7 + j * 2.3 + k) > 0.2;
         c.fillStyle = on ? ((i + k) % 5 ? '#5fd39a' : '#e9b85a') : '#2b3a33'; c.fillRect(x + 50 + i * 46, y + 37 + j * 100 + k * 9, 2, 2);
       }
-      if (r.type === 'library') {
+      if (r.id === 'library') { // 발행된 리포트의 금색 책등은 1F 리포트 라이브러리에만 꽂힌다
         const pub = TL.marks.filter(m => m.kind === 'report_publish' && m.s <= T);
         const cap = Math.max(1, Math.floor((w - 56) / 8)); // 책장 폭만큼만 꽂고 넘치면 아래 칸으로, 세 칸이 차면 최근 것만
         pub.slice(-cap * 3).forEach((m, i) => { c.fillStyle = T - m.s < 10 ? `rgba(255,220,140,${0.6 + Math.sin(t * 5) * 0.3})` : '#c9a24b'; c.fillRect(x + 28 + (i % cap) * 8, y + 22 + Math.floor(i / cap) * 52, 6, 32); });

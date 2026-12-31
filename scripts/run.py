@@ -96,15 +96,19 @@ def main(offline=False):
 
     step("만기 예측 채점·백테스트", "quant_1", "quant_room", do_score)
     report = step("퀀트 일보 작성", "quant_2", "quant_room", lambda: quant_report(t0, stocks, bt))
-    if report:
-        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
-                              "퀀트 일보를 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"),
-                              ref=f"#/report/{report['id']}"))
     desks = {d["id"]: d for d in uni["desks"]}
     made = step("예측 리포트 작성", "quant_2", "quant_room", lambda: reports.write_all([s for s in stocks if market.load(s["ticker"])], desks, bt, t0.date()))
-    if made:
+    drafts = len(made) + bool(report)
+    if drafts:
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "admin_2", "library",
+                              f"리포트 초안 {drafts}건을 결재선에 올렸습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/company?tab=sign"))
+    import flow
+    before = {f["id"] for f in flow.open_flows()}
+    step("보고 절차 진행 (검토·수정·협조·결재)", "comp_1", "compliance", flow.advance)
+    out = [i for i in before if i not in {f["id"] for f in flow.open_flows()} and not (DATA / "reports" / "_held" / f"{i}.json").exists()]
+    if out:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
-                              f"예측 리포트 {len(made)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
+                              f"결재가 끝난 리포트 {len(out)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
     today = t0.date()
     step("예측 오차 진단 (모델 검증팀)", "valid_1", "valid_desk", lambda: len(diagnose.run(stocks)["groups"]))
     import stress
@@ -178,22 +182,10 @@ def quant_report(t0, stocks, bt):
 ## 출처
 [1] Yahoo Finance, 종목별 일봉(종가·시가·수정종가), https://finance.yahoo.com/quote/NVDA/history 외 22종목. 수집 시각 {kst(t0)} KST.
 """
-    body_, steps_, _ = reports.review("quant_2", body, [{"n": 1}], "quant_1", "qh")  # 결재선: 작성 → 퀀트 검토 → 컴플라이언스 → 퀀트 총괄 확정
-    rep = {
-        "id": rid, "kind": "quant", "kind_name": "퀀트 일보", "title": title, "date": day.isoformat(),
-        "drafted_at": now_kst().isoformat(timespec="minutes"), "published_at": max(now_kst().replace(hour=9, minute=50, second=0, microsecond=0),
-                                                                                   now_kst() + dt.timedelta(minutes=40)).isoformat(timespec="minutes"), "author": "quant_2",
-        "tickers": [top[0]["ticker"], bot[0]["ticker"], vol[0][0]["ticker"]],
-        "approval": steps_,
-        "body": body_, "disclaimer": DISCLAIMER,
-        "sources": [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/quote/NVDA/history"}],
-        "related": [{"ticker": top[0]["ticker"], "hz": "12m", "median": top[1]["median"], "p_up": top[1]["p_up"]},
-                    {"ticker": bot[0]["ticker"], "hz": "12m", "median": bot[1]["median"], "p_up": bot[1]["p_up"]}],
-    }
-    p = DATA / "reports" / "quant" / f"{rid}.json"
-    if not p.exists():  # 발행된 리포트는 고치지 않는다
-        write_json(p, rep)
-    return read_json(p)
+    return reports.publish(rid, "quant", "퀀트 일보", title, "quant_2", body, [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/quote/NVDA/history"}],
+                           [top[0]["ticker"], bot[0]["ticker"], vol[0][0]["ticker"]],
+                           [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["median"], "p_up": x[1]["p_up"]} for x in (top, bot)], "qh", reviewer="quant_0",
+                           facts=[["소급 산출을 실제 성적으로 오해하지 않게 적었습니까?", "소급 산출은 같은 산식으로 과거를 다시 계산한 값이며, 실제 원장의 성적은 만기가 온 예측만으로 따로 센다.", "만기가 온 예측만으로"]])
 
 
 def export(t0, uni, scores, bt, notes, log, col, real):
@@ -343,7 +335,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
 def export_reports():
     """리포트 목록. 같은 날 같은 종류·작성자의 리포트가 여럿이면(문체 개편 전후) 가장 늦게 낸 것만 목록에 싣는다. 옛 판도 주소로는 열린다."""
     now = now_kst().isoformat(timespec="minutes")  # 결재가 끝난 시각(published_at)이 지난 최종본만 싣는다. 반려·보류(_held)는 싣지 않는다
-    reps = sorted((r for r in (read_json(p) for p in (DATA / "reports").rglob("*.json") if "_held" not in p.parts) if r["published_at"] <= now),
+    reps = sorted((r for r in (read_json(p) for p in (DATA / "reports").rglob("*.json") if not {"_held", "_flow"} & set(p.parts)) if r["published_at"] <= now),
                   key=lambda r: r["published_at"], reverse=True)
     seen, idx = set(), []
     for r in reps:
@@ -356,6 +348,8 @@ def export_reports():
                                                for r in idx[:600]])
     for r in reps:
         write_json(API / "reports" / f"{r['id']}.json", r)
+    import flow
+    flow.export()
     d = read_json(DATA / "diagnostics" / "latest.json")
     if d:
         write_json(API / "track" / "diagnostics.json", {**d, "narrative": diagnose.narrative(d)})

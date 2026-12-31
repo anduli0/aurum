@@ -304,3 +304,18 @@ export function reactions(root) {
     draw();
   });
 }
+
+// 결재 도장에 새길 글자: 각자 맡은 역할. 개인 리포트는 과장이 전결한다. 예전 리포트의 단계 이름도 같은 역할로 읽는다
+export const roleOf = (step, kind) => /전결/.test(step) ? '전결' : /퇴고/.test(step) ? '퇴고' : /수정/.test(step) && !/과장/.test(step) ? '수정' : /협조|컴플라이언스/.test(step) ? '협조' : /과장/.test(step) && kind === 'personal' ? '전결'
+  : /결재|최종|총괄 확정|상급자 확정/.test(step) ? '결재' : /검토/.test(step) ? '검토' : '기안';
+// 보고 절차 기록: 단계마다 누가 언제 처리했고, 어떤 말과 의견이 오갔고, 문장이 어떻게 바뀌었는지
+export function signLog(d, S) {
+  const st = d.steps || d.approval || [], au = d.author, name = i => S.get(i)?.title || i, rv = d.reviewer || st.find(x => /검토/.test(x.step))?.who;
+  const said = (w, s) => name({ author: au, reviewer: rv, partner: 'comp_1', approver: s.who }[w] || s.who);
+  return `<ol class="sl">${st.map(s => `<li><div class="sl-h"><b class="sl-r ${s.result === '반려' ? 'no' : ''}">${roleOf(s.step, d.kind)}</b>${who(S.get(s.who))}<span class="muted small">${s.at ? kstTime(s.at) : ''} ${esc(s.result === roleOf(s.step, d.kind) ? '' : s.result)}</span></div>
+    ${s.talk?.length ? `<ul class="sl-t">${s.talk.map(([w, x]) => `<li><b>${esc(said(w, s))}</b> ${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${s.opinions?.length ? `<div class="sl-b"><h5>검토 의견</h5><ol>${s.opinions.map(o => `<li>${esc(o.text)}${o.target ? `<q>${esc(o.target)}</q>` : ''}</li>`).join('')}</ol></div>` : ''}
+    ${s.changes?.length ? `<div class="sl-b"><h5>고친 곳</h5>${s.changes.map(c => `<div class="sl-c">${c.before ? `<del>${esc(c.before)}</del>` : ''}${c.after ? `<ins>${esc(c.after)}</ins>` : ''}<small>${esc(c.why)}</small></div>`).join('')}</div>` : ''}
+    ${s.note ? `<p class="sl-n">${esc(s.note)}</p>` : ''}</li>`).join('')}
+    ${d.stage && d.stage !== '반려' ? `<li class="wait"><div class="sl-h"><b class="sl-r off">${esc(d.stage)}</b>${who(S.get(d.next))}<span class="muted small">차례를 기다리는 중 (예정 ${kstTime(d.plan[d.stage])})</span></div></li>` : ''}</ol>`;
+}

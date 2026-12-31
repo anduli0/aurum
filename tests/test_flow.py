@@ -1,0 +1,64 @@
+"""보고 절차: 단계를 건너뛰지 않고, 앞 단계의 결과물이 다음 단계의 입력이 되는지."""
+import datetime as dt
+import pathlib
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+import flow
+from common import KST, read_json
+
+
+class FlowTest(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory()
+        flow.ROOT = pathlib.Path(self.t.name)
+        flow.FLOW = flow.ROOT / "_flow"
+
+    def tearDown(self):
+        self.t.cleanup()
+
+    def draft(self, body, facts=()):
+        flow.start("r1", "notes", "노트", "제목", "a", body, [{"n": 1}], [], [], "rv", "ap", facts)
+        return flow.open_flows()[0]
+
+    def test_steps_run_in_order_and_build_on_each_other(self):
+        f = self.draft("가격은 100이다 [1]. 이 종목은 역대급 기회다.\n\n## 출처\n[1] 야후", [["폭을 적었습니까?", "구간 폭은 7%다.", "구간 폭"]])
+        seen = []
+        while f["stage"] in flow.STEP:
+            seen.append(flow.act(f))
+            if seen[-1] == "검토":
+                self.assertIn("역대급", f["body"])  # 검토는 의견만 낸다. 본문은 작성자가 고친다
+                self.assertFalse((flow.ROOT / "notes" / "r1.json").exists())
+        self.assertEqual(seen, ["검토", "수정", "협조", "결재"])
+        r = read_json(flow.ROOT / "notes" / "r1.json")
+        self.assertNotIn("역대급", r["body"])
+        self.assertLess(r["body"].index("구간 폭은 7%다."), r["body"].index("## 출처"))
+        self.assertIn("역대급", r["draft"])
+        self.assertEqual([s["step"] for s in r["approval"]], ["기안", *seen])
+
+    def test_missing_source_is_held(self):
+        f = self.draft("근거는 여기다 [2].")
+        while f["stage"] in flow.STEP:
+            flow.act(f)
+        self.assertEqual(f["stage"], "반려")
+        self.assertFalse((flow.ROOT / "notes" / "r1.json").exists())
+        self.assertTrue((flow.ROOT / "_held" / "r1.json").exists())
+
+    def test_agent_cannot_invent_numbers(self):
+        f = self.draft("가격은 100이다 [1].", [["폭?", "폭은 7%다.", "폭은"]])
+        flow.act(f, {"opinions": [{"text": "폭을 적을 것"}], "talk": [["reviewer", "폭이 없네요."]]})
+        flow.act(f, {"changes": [{"before": "", "after": "내년에 250까지 간다."}]})
+        self.assertNotIn("250", f["body"])
+
+    def test_one_step_per_morning_run(self):
+        self.draft("가격은 100이다 [1].")
+        f = flow.open_flows()[0]
+        f["plan"] = {k: "2027-01-04T08:00+09:00" for k in flow.STEP}
+        flow.write_json(flow.FLOW / "r1.json", f)
+        self.assertEqual(flow.advance(dt.datetime(2027, 1, 4, 9, 15, tzinfo=KST)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -15,8 +15,10 @@ import events as evmod
 import feeds
 import market
 import quant
+import threads
 import voice
 import chatter as talk
+import council
 from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
 
@@ -214,8 +216,13 @@ class Day:
     def dm(self, m, a, b, lines, ch=None):
         """사내 메신저. lines 는 [(보낸 사람, 말)]. ch 가 있으면 단체방."""
         lines = [(w, habit(self.S.get(w), x)) for w, x in lines]
+        pw = lambda i: self.S[i]["power"] if i in self.S else 0
+        t = m
         for k, (w, x) in enumerate(lines):
-            self.msgs.append({"t": at(self.day, m + k * 1.3), "ch": ch or "dm:" + key(a, b), "from": w, "text": x,
+            if k:  # 답장 간격은 파워 차이를 따른다: 윗사람이 말을 걸면 바로, 동료에게는 곧, 아랫사람에게는 하던 일을 마치고
+                gap = pw(lines[k - 1][0]) - pw(w)
+                t += .3 if gap >= 12 else 1.3 if gap > -12 else 3 + hash_id(w + x) % 5
+            self.msgs.append({"t": at(self.day, t), "ch": ch or "dm:" + key(a, b), "from": w, "text": x,
                               **({} if ch else {"to": b if w == a else a})})
 
     # ---------- 정보 ----------
@@ -840,7 +847,7 @@ def gossip(D):
         dm = D.ai[i].get("dm")
         if dm:
             D.dm(r.randint(9 * 60, 18 * 60), i, dm["to"], [(i if w == "me" else dm["to"], x) for w, x in dm["lines"]] if dm.get("lines") else
-                 [(i, dm["text"]), (dm["to"], r.choice(["좋아요. 언제가 편하세요?", "지금 자료 보던 중이라, 끝나고 바로 답할게요."] if dm["text"].rstrip().endswith("?") else ["고마워요. 잘 받았어요.", "네, 확인했어요. 이따 얘기해요."]))])
+                 [(i, dm["text"])] + [(i if k % 2 else dm["to"], x) for k, x in enumerate(threads.answer(r, dm["text"]))])  # 대화방에는 늘 두 사람의 말이 다 있다
         mm = D.ai[i].get("memo")
         if mm and mm["to"] in S:
             D.memo(r.randint(9 * 60, 18 * 60), i, mm["to"], mm["title"], mm["body"])
@@ -992,7 +999,7 @@ def exec_people(D):
             continue
         Tb, Tx = S[b]["title"], S[x]["title"]
         D.memo(m - 20, b, x, "면담 요청", f"{Tx}님, {m // 60}시 {m % 60:02d}분에 제 방에서 잠깐 뵙겠습니다. " + ("최근 반려 건을 같이 보려고 합니다. 자료는 따로 준비하지 않으셔도 됩니다." if talk else "지난 분석 이야기를 나누고 싶습니다. 편하게 오세요."))
-        D.memo(m - 14, x, b, "Re: 면담 요청", habit(S[x], "네, 시간 맞춰 가겠습니다."))
+        D.memo(m - 19, x, b, "Re: 면담 요청", habit(S[x], "네, 시간 맞춰 가겠습니다."))
         dlg = ([["B", "요즘 반려가 잦네요. 어디서 막히는지 같이 봅시다."], ["A", "근거 등급에서 자주 걸립니다."], ["B", "출처부터 먼저 확인하고 올리세요."]] if talk else
                [["B", "지난번 분석 좋았어요. 그 방식대로 계속 갑시다."], ["A", "감사합니다. 다음 건도 그렇게 하겠습니다."]])
         D.add(m, "consult", x, b, dlg[0][1], dur=10, dlg=dlg, tag="호출")
@@ -1000,73 +1007,58 @@ def exec_people(D):
         D.say(m, "보고", f"{josa(Tb, '이', '가')} {josa(Tx, '을', '를')} 방으로 불러 {'반려가 잦은 이유를 함께 짚었다' if talk else '최근 분석을 격려했다'}.", [b, x])
 
 
-QUESTIONS = ["근거 수치 출처가 어디죠?", "50% 구간이 왜 이 폭이에요?", "반증 조건 한 줄 더 넣읍시다.", "전일 대비 변화부터 앞에 두죠.", "이 문장은 원장 수치랑 맞습니까?"]
-
-
 def report_line(D):
-    """회사 리포트의 보고 라인: 기안(스크립트가 새벽에 씀) → 검토 → 협조(컴플라이언스) → 결재.
-    실제 결재 기록(reports.review 의 검사 결과)을 따라 사람들이 근무 시간에 묻고 답하고, 고치라 하거나 칭찬하고, 결재한다.
-    수정 여부는 실제 검사 결과에서 나온다. 결재가 끝나는 시각이 최종본 발행 시각이다."""
-    S, A, r = D.S, D.A, D.r
+    """회사 리포트의 보고 라인. flow.py 가 실제로 처리한 단계(처리 시각, 오간 말, 의견, 고친 곳)를 그 시각에 그대로 보여 준다.
+    아직 처리되지 않은 단계는 아무 일도 일어나지 않는다."""
+    S, A = D.S, D.A
     iso = D.day.isoformat()
-    reps = []
-    for kind in ("daily", "quant", "trends", "notes"):
-        for p in sorted((DATA / "reports" / kind).glob("*.json")):
-            x = read_json(p)
-            if x and x.get("date") == iso and x.get("drafted_at") and len(x.get("approval", [])) >= 4:
-                reps.append(x)
-    batch = {}
-    for k, x in enumerate(reps):
-        due = int(x["published_at"][11:13]) * 60 + int(x["published_at"][14:16])
-        a, rv, cp, ap = (st["who"] for st in x["approval"][:4])
-        res = x["approval"][1]["result"]
-        if a not in S or rv not in S:
-            continue
-        t0 = max(8 * 60 + 35, due - 70) + (k % 6) * 2
-        title = x["title"][:24]
-        if D.free(a, t0, t0 + 4) and D.free(rv, t0, t0 + 4):
-            D.add(t0, "report", a, rv, f"초안 올립니다: {title}", dur=4, dlg=[["A", "초안 올립니다. 검토 부탁드립니다."], ["B", "보고 갈게요."]])
-        q = QUESTIONS[(k + D.day.day) % len(QUESTIONS)]
-        t1 = t0 + 10
-        if res == "수정 후 승인":
-            note = x["approval"][1].get("note", "")
-            harsh = D.tr[rv]["A"] < 0.5
-            dlg = [["B", q], ["A", "확인해서 말씀드리겠습니다."], ["B", "금지 표현이 있어요. 사규대로 고쳐서 다시 올리세요." if harsh else "이 표현은 빼고 다시 써 볼까요?"], ["A", "네, 고치겠습니다."]]
-            if D.free(a, t1, t1 + 6) and D.free(rv, t1, t1 + 6):
-                D.add(t1, "consult", a, rv, dlg[0][1], dur=6, dlg=dlg, tag="검토")
-                D.memo(t1 + 6, rv, a, "초안 수정 요청", f"'{title}' 초안 검토 의견입니다. {note}. 고친 뒤 다시 올려 주세요.")
-                D.add(t1 + 8, "work_start", a, None, f"검토 의견 반영해 수정 중: {title}", dur=10, tag="수정 중")
-                A[a]["stress"] = min(1, A[a]["stress"] + (.04 if harsh else .02))
-                D.soc.bump(D.st, a, rv, aff=-1.5 if harsh else 0, riv=1 if harsh else 0, why="리포트 검토 지적", day=D.day)
-                D.say(t1, "보고", f"{josa(S[rv]['title'], '이', '가')} {josa(S[a]['title'], '의', '의')} '{title}' 초안을 검토하며 {'혼을 내고 ' if harsh else ''}수정을 요청했다 ({note}).", [rv, a])
-        else:
-            praise = D.tr[rv]["A"] > 0.55 or r.random() < 0.3
-            dlg = [["B", q], ["A", "원장 수치 그대로입니다."], ["B", "좋네요. 이대로 올립시다." if praise else "알겠습니다. 넘기세요."]]
-            if D.free(a, t1, t1 + 5) and D.free(rv, t1, t1 + 5):
-                D.add(t1, "consult", a, rv, dlg[0][1], dur=5, dlg=dlg, tag="검토")
-                if praise:
-                    A[a]["mood"] = min(1, A[a]["mood"] + .03)
-                    D.soc.bump(D.st, a, rv, aff=2, why="리포트 검토 칭찬", day=D.day)
-                D.say(t1, "보고", f"{josa(S[rv]['title'], '이', '가')} '{title}' 초안을 검토했다{' — 칭찬' if praise else ''}.", [rv, a])
-        t2 = due - 22 + (k % 6)
-        if cp in S and D.free(a, t2, t2 + 4) and D.free(cp, t2, t2 + 4):
-            D.add(t2, "consult", a, cp, "출처 확인 부탁드립니다.", dur=4, dlg=[["A", "출처 확인 부탁드립니다."], ["B", x["approval"][2].get("note", "확인했습니다.")]], tag="협조")
-        if x["kind"] == "notes":  # 종목 노트는 CIO가 데스크 과장들과 한자리에서 결재한다
-            batch.setdefault((ap, due), []).append((a, rv, title))
-        elif ap in S:
-            m = next((m for m in (due - 8, due - 15, due - 30, due - 45) if D.free(a, m, m + 6) and D.free(ap, m, m + 6)), None)
-            if m is not None:
-                D.add(m, "report", a, ap, f"결재 올립니다: {title}", dur=6, dlg=[["A", "최종본 결재 올립니다."], ["B", "수고했어요. 결재합니다."]])
-                D.memo(m + 7, ap, a, "결재 완료", f"'{title}' 최종본을 결재했습니다. 예정된 시각에 발행하세요. 수고했습니다.")
-                D.say(m + 6, "보고", f"{josa(S[ap]['title'], '이', '가')} '{title}' 최종본을 결재했다. 발행.", [ap, a])
-    for (ap, due), items in batch.items():
-        heads = sorted({rv for _, rv, _ in items if rv in S})
-        m = due - 18
-        if ap in S and D.free(ap, m, m + 15):
-            att = [h for h in heads if D.free(h, m, m + 15)]
-            D.add(m, "meeting", ap, "exec_meeting", f"종목 노트 {len(items)}건 결재합니다.", dur=15, with_=att, title="종목 노트 결재 회의", kind="정기",
-                  dlg=[["A", f"오늘 종목 노트 {len(items)}건 결재합니다."], ["0", "검토 의견은 모두 반영했습니다."], ["A", "좋습니다. 결재하겠습니다."]])
-            D.say(m + 15, "보고", f"{josa(S[ap]['title'], '이', '가')} 종목 노트 결재 회의를 열어 {len(items)}건을 결재했다. 최종본 발행.", [ap] + att)
+    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x and x.get("date") == iso]
+    signed = {}
+    for k, x in enumerate(docs):
+        steps, title = x.get("steps") or x.get("approval") or [], x["title"][:28]
+        people = {}
+        for n, st in enumerate(steps):
+            if not st.get("at") or st["at"][:10] != iso or st["who"] not in S or st["step"] == "기안":
+                continue
+            who, au, m = st["who"], x["author"], int(st["at"][11:13]) * 60 + int(st["at"][14:16])
+            people = {"author": au, "reviewer": x.get("reviewer") or next((z["who"] for z in steps if z["step"] == "검토"), who), "partner": "comp_1", "approver": who}
+            t = m - 2 * (k % 4)
+            if st["step"] == "결재" and x["kind"] == "notes":
+                signed.setdefault((who, m), []).append((au, people["reviewer"], title))
+                D.memo(m, who, au, "결재 완료", f"'{title}' 노트를 결재했습니다. {st.get('note', '')}.")
+                continue
+            a, b = (au, who) if who != au else (au, people["reviewer"])
+            dlg = [["A" if people.get(w) == a else "B", y] for w, y in st.get("talk", []) if people.get(w) in (a, b)]
+            tag = {"검토": "검토", "수정": "수정 중", "협조": "협조", "결재": "결재"}[st["step"]]
+            if a in S and b in S and a != b and dlg and D.free(a, t, t + 5) and D.free(b, t, t + 5):
+                D.add(t, "report" if st["step"] == "결재" else "consult", a, b, dlg[0][1], dur=5, dlg=dlg, tag=tag)
+            ops, ch, TT = st.get("opinions", []), st.get("changes", []), S[who]["title"]
+            if st["step"] == "검토":
+                harsh = ops and D.tr[who]["A"] < .5
+                D.say(m, "보고", f"[검토] {josa(TT, '이', '가')} '{title}' 1안을 읽고 " + (f"{'꾸짖으며 ' if harsh else ''}의견 {len(ops)}건을 달아 돌려보냈다: " + " / ".join(o["text"] for o in ops) if ops else "의견 없이 협조로 넘겼다."), [who, au])
+                if ops:
+                    D.memo(m, who, au, "검토 의견", f"'{title}' 1안에 대한 의견입니다. " + " ".join(f"{i + 1}) {o['text']}" for i, o in enumerate(ops)))
+                    A[au]["stress"] = min(1, A[au]["stress"] + (.03 if harsh else .01))
+                    D.soc.bump(D.st, au, who, aff=-1 if harsh else 0, why="리포트 검토 지적", day=D.day)
+                else:
+                    A[au]["mood"] = min(1, A[au]["mood"] + .03)
+                    D.soc.bump(D.st, au, who, aff=2, why="리포트 검토 칭찬", day=D.day)
+            elif st["step"] == "수정":
+                D.memo(m, au, people["reviewer"], "Re: 검토 의견", f"'{title}' 2안을 올립니다. {len(ch)}곳을 고쳤습니다. " + " ".join(f"{i + 1}) {('추가: ' + c['after']) if c['after'] and not c['before'] else '삭제' if not c['after'] else '교체: ' + c['after']}" for i, c in enumerate(ch)))
+                D.say(m, "보고", f"[수정] {josa(TT, '이', '가')} '{title}'의 의견을 반영해 {len(ch)}곳을 고친 2안을 올렸다.", [au, people["reviewer"]])
+            else:
+                D.say(m, "보고", f"[{st['step']}] {TT}: '{title}' {st.get('note', '')}.", [who, au])
+                if st["step"] == "결재":
+                    D.memo(m, who, au, "결재 완료", f"'{title}' 최종본을 결재했습니다. {st.get('note', '')}.")
+    for (ap, m), items in signed.items():  # 종목 노트는 데스크 과장들이 모인 자리에서 한 번에 결재한다
+        heads = [h for h in dict.fromkeys(rv for _, rv, _ in items) if h in S]
+        t = m - 8
+        att = [h for h in heads if D.free(h, t, t + 8)]
+        if D.free(ap, t, t + 8) and len(att) > 1:
+            D.add(t, "meeting", ap, "exec_meeting", f"종목 노트 {len(items)}건, 고친 곳부터 보겠습니다.", dur=8, with_=att, title="종목 노트 결재 회의", kind="정기", v=2,
+                  dlg=[["A", f"종목 노트 {len(items)}건입니다. 검토에서 고친 곳부터 말씀해 주세요."]] + [z for n, h in enumerate(att[:4]) for z in ([[str(n), f"{next(t_ for _, rv, t_ in items if rv == h)}. 구간 폭과 틀렸다고 볼 조건을 보강했습니다."]])] +
+                      [["A", "보강한 문장이 원장 수치와 맞는지 확인했습니까?"], ["0", "네. 컴플라이언스가 각주와 함께 대조했습니다."], ["A", f"그럼 {len(items)}건 모두 결재합니다. 발행하세요."]])
+        D.say(m, "보고", f"[결재] {josa(S[ap]['title'], '이', '가')} 종목 노트 {len(items)}건을 결재했다. 최종본이 발행됐다.", [ap] + heads[:3])
 
 
 RECORD_WORK = {"records_0": ["보존 기준 점검과 보관 목록 결재", "이번 주 정리 결과 검토"], "records_1": ["원장·리포트 보관본 대조", "보관 상자 색인 다시 붙이기"],
@@ -1300,10 +1292,11 @@ def simulate(day, roster, stocks, cut=None):
     for e in D.E:
         if "with_" in e:
             e["with_"] = [x for x in e["with_"] if x in soc.S]
+    council.apply(D, work + D.E, D.meetings)  # 회의마다 실제 자료로 판단과 이유가 오가는 대본
     past = (lambda x: x["t"][11:16] <= f"{cut // 60:02d}:{cut % 60:02d}") if cut is not None else (lambda x: True)
     events = sorted((e for e in work + D.E if past(e)), key=lambda e: e["t"])
     pick = lambda xs: sorted((x for x in xs if past(x)), key=lambda x: x["t"])
-    own = {t for d in D.ai.values() for t in [d.get("meeting_line"), (d.get("dm") or {}).get("text"), *(x for _, x in (d.get("dm") or {}).get("lines") or []), *(x for c in d.get("chats", []) for _, x in c["lines"])] if t}
+    own = {t for d in D.ai.values() for t in [d.get("meeting_line"), (d.get("dm") or {}).get("text"), *(x for _, x in (d.get("dm") or {}).get("lines") or []), *(x for c in d.get("chats", []) for _, x in c["lines"]), d.get("meeting_why")] if t} | {x for e in events if e.get("v") == 2 for _, x in e["dlg"]}
     events, D.msgs = voice.dress(events, D.msgs, soc.S, own, iso)  # 대본에서 나온 말에 사람마다 다른 말투를 입힌다
     rec = {"date": iso, "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료", "live": cut is not None,
            "as_of": f"{cut // 60:02d}:{cut % 60:02d}" if cut is not None else "24:00",
@@ -1321,6 +1314,7 @@ def simulate(day, roster, stocks, cut=None):
         t0 = f"{iso}T{old['as_of']}"
         for k in ("log", "messenger", "board", "meetings", "notices", "trainings", "events"):
             rec[k] = sorted([x for x in old.get(k, []) if x["t"] <= t0] + [x for x in rec[k] if x["t"] > t0], key=lambda x: x["t"])
+        council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
     if dec:
         rec["ai"]["from"] = (old or {}).get("ai", {}).get("from") or dec["decided_at"]

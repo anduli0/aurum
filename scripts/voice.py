@@ -58,7 +58,7 @@ def assign(staff):
         s["quirk"] = f'"{opens[0].rstrip(",")}", "{QUIRK[n % len(QUIRK)]}"'
 
 
-def say(s, x, seed="", first=True):
+def say(s, x, seed=""):
     """대본의 말 x 를 이 사람의 말투로. 수치와 뜻은 바꾸지 않는다."""
     v = s.get("voice")
     if not v or not x or s.get("speech"):
@@ -76,10 +76,7 @@ def say(s, x, seed="", first=True):
         x = re.sub(r"요\.$", "요!", x)
     elif v["reg"] == "조심" and h % 3 == 0:
         x = re.sub(r"요\.$", "요…", x)
-    o = [w for w in v["open"] if w.endswith((",", "…")) and len(w) > 1]  # 짧게 여는 말만, 말을 꺼내는 첫마디에만
-    if first and o and h % 10 < 4 and len(x) < 30 and not x.startswith(tuple("…음아오와(")):
-        x = o[h // 10 % len(o)] + " " + x
-    return x[:48]
+    return x  # 말문 여는 버릇은 뜻을 모르면 어색해져서 자동으로 붙이지 않는다. 에이전트가 문맥에 맞을 때만 쓴다
 
 
 def dress(events, msgs, S, keep, seed):
@@ -97,14 +94,14 @@ def dress(events, msgs, S, keep, seed):
             return e["actor"] if k == "A" else e.get("target") if k == "B" else W[int(k)] if k.isdigit() and int(k) < len(W) else None
         first = (e.get("dlg") or [[None, None]])[0][1]
         if e.get("dlg"):
-            e["dlg"] = [[k, say(S[who(k)], x, seed, n == 0) if who(k) in S and x not in keep else x] for n, (k, x) in enumerate(e["dlg"])]
+            e["dlg"] = [[k, say(S[who(k)], x, seed) if who(k) in S and x not in keep else x] for k, x in e["dlg"]]
         if e.get("text"):
             if e["text"] == first:
                 e["text"] = e["dlg"][0][1]
             elif e.get("demo") and e["actor"] in S and e["text"] not in keep and e["type"] in ("report", "approve", "reject", "work_start", "work_done", "leave", "praise", "scold", "consult"):
                 e["text"] = say(S[e["actor"]], e["text"], seed)
         out.append(e)
-    ms = [{**m, "text": say(S[m["from"]], m["text"], seed, False)} if m.get("kind") != "memo" and m["from"] in S and m["text"] not in keep else m for m in msgs]
+    ms = [{**m, "text": say(S[m["from"]], m["text"], seed)} if m.get("kind") != "memo" and m["from"] in S and m["text"] not in keep else m for m in msgs]
     return out, ms
 
 

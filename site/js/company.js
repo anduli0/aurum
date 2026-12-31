@@ -1,8 +1,10 @@
 import { tower } from './local.js';
+import { globe } from './globe.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, messenger, reactions, fav } from './util.js';
+import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, messenger, reactions, fav, signLog } from './util.js';
 import { playMeeting } from './meeting.js';
+import { playReport, playTalk } from './report.js';
 
 const SIM = '<span class="tag demo">시뮬레이션</span>';
 const CAT = { 회의: '#3b6fd8', 커피챗: '#a8742a', 점심: '#2f9e6e', 저녁: '#d0645a', 티타임: '#9b6bc4', 보고: '#c48a1a', 교육: '#2a9fc4', 게시판: '#7a68c9', 포상: '#d4a017', 지사: '#22a36b', 일정: '#8b95a1', 휴게: '#5f8f7a' };
@@ -18,7 +20,7 @@ export async function viewCompany(main, q) {
   const tab = q.get('tab') || 'log';
   const D = await api(`society/${day}.json`);
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
-  const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['minutes', '회의록'], ['people', '포상·평판']];
+  const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['minutes', '회의록'], ['people', '포상·평판']];
   main.innerHTML = `
     <div class="eyebrow">사내망 · ${esc(day)}${live ? ' · 실시간' : ''}</div>
     <h1 class="title">사내</h1>
@@ -31,7 +33,7 @@ export async function viewCompany(main, q) {
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value);
   const body = main.querySelector('#co-body');
   const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
-  const R = { log, msg, board, notice: both, brief: both, minutes, people }[tab] || log;
+  const R = { log, msg, board, notice: both, brief: both, sign, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
 }
 
@@ -41,6 +43,7 @@ async function replay(D, S, x, cx, cy) {
   const E = (await api(`events/${D.date}.json`).catch(() => ({ demo: [] }))).demo || [];
   const ev = E.find(e => e.t === x.t && e.dlg && (x.who || []).includes(e.actor)) || E.find(e => e.t === x.t && e.dlg);
   if (!ev) return popover(`<b>${esc(x.cat)}</b><p>${esc(x.text)}</p><p class="small muted">이 일은 대화 기록 없이 진행됐습니다.</p>`, cx, cy);
+  if (ev.type === 'report' && S.get(ev.target)) return playTalk(ev, S);
   if (ev.type === 'meeting') return watch(ev, S, D.meetings.find(m => m.title === ev.title && m.chair === ev.actor));
   const W = ev.with || ev.with_ || [];
   const who = k => GATHER.includes(ev.type) ? [ev.actor, ...W][+k] : k === 'A' ? ev.actor : k === 'B' ? ev.target : W[+k];
@@ -129,8 +132,20 @@ function brief(el, D) {
     ` : '<div class="empty">이날 브리핑 없음</div>';
 }
 
+// 결재 기록: 지금 결재선에 있는 문서와, 그날 결재가 끝난 리포트가 어떤 의견과 수정을 거쳤는지
+async function sign(el, D, P, S) {
+  const [flow, idx] = await Promise.all([api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => [])]);
+  const run = flow.filter(f => f.date === D.date), done = idx.filter(r => r.date === D.date && r.approval.some(a => a.talk || a.changes));
+  const seq = ['검토', '수정', '협조', '결재'], one = (d, open) => { const ch = (d.steps || d.approval).reduce((n, a) => n + (a.changes?.length || 0), 0);
+    return `<details class="acc" ${open ? 'open' : ''}><summary><span><b>${esc(d.title)}</b><br><span class="muted small">${esc(d.kind_name)} · 기안 ${esc(t2(S.get(d.author)))}</span></span><span class="tag ${d.stage ? 'gold' : 'green'}">${d.stage ? `${esc(d.stage)} 차례` : `발행 · 고친 곳 ${ch}`}</span></summary>${(d.steps || d.approval).some(a => a.talk?.length) ? `<p style="padding:14px 16px 0;margin:0"><button class="btn on" data-rep="${esc(d.id)}">▶ 보고 녹화 보기</button></p>` : ''}${signLog(d, S)}</details>`; };
+  el.innerHTML = `${run.length ? `<h2 class="sec">결재 진행 중 ${run.length}건</h2><div class="sl-sum">${seq.map(s => `<div><b>${run.filter(f => f.stage === s).length}</b><span>${s} 차례</span></div>`).join('')}</div>${run.map((d, i) => one(d, !i)).join('')}` : ''}
+    ${done.length ? `<h2 class="sec" style="margin-top:22px">결재가 끝난 리포트 ${done.length}건</h2>${done.map((d, i) => one(d, !i && !run.length)).join('')}` : ''}
+    ${run.length || done.length ? '' : '<div class="empty"><b>이날 결재 기록이 없습니다</b></div>'}`;
+  el.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => playReport([...run, ...done].find(d => d.id === b.dataset.rep), S));
+}
+
 const roomName = async id => { const f = await api('org/floors.json').catch(() => null); for (const x of f?.floors || []) for (const r of x.rooms) if (r.id === id) return `${x.id} ${r.name}`; return ''; };
-const watch = async (ev, S, m) => playMeeting(ev, S, { title: m?.title, minutes: m?.minutes, room: await roomName(ev.target) });
+const watch = async (ev, S, m) => playMeeting(ev, S, { title: m?.title, minutes: m?.minutes || ev.minutes, room: await roomName(ev.target) });
 
 async function minutes(el, D, P, S, seen, live) {
   const M = D.meetings.filter(seen), E = ((await api(`events/${D.date}.json`).catch(() => ({}))).demo || []).filter(e => e.type === 'meeting' && e.dlg?.length && seen(e));
@@ -189,9 +204,8 @@ export async function viewWorld(main, q) {
   const el = main.querySelector('#gs');
   let G;
   try { G = await geo(); } catch { el.innerHTML = '<div class="empty"><b>지도 자료를 불러오지 못했습니다</b>오른쪽 목록에서 지사로 바로 들어갈 수 있습니다.</div>'; return; }
-  const { d3, land } = G, W = 640, H = 560;
+  const { d3, land } = G, W = 640, H = sel ? 560 : 600;
   const svg = d3.select(el).html('').append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', sel ? `${sel.branch.country} 지도` : '해외 지사 지구본');
-  const hasBranch = new Set(B.map(f => f.branch.iso));
   if (sel) { // 나라 지도와 그 경제 중심지의 AURUM 지사 빌딩
     const ft = land.features.find(f => String(f.id).padStart(3, '0') === sel.branch.iso);
     const pr = d3.geoMercator();
@@ -204,27 +218,8 @@ export async function viewWorld(main, q) {
     const lh = (new Date().getUTCHours() + 9 + sel.branch.off + 48) % 24;
     g.html(`${tower(sel.id, lh < 6 || lh >= 19)}
       <text y="22" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="13" fill="#fff">${esc(sel.branch.city)} 지사 · 누르면 들어갑니다</text>`);
+    svg.style('cursor', 'pointer').on('click', () => { location.hash = `#/floor/${sel.id}`; }); // 지도 어디를 눌러도 그 지사로 들어간다
     return;
   }
-  const pr = d3.geoOrthographic().scale(250).translate([W / 2, H / 2]).rotate([-60, -25]).clipAngle(90);
-  const path = d3.geoPath(pr);
-  svg.append('circle').attr('cx', W / 2).attr('cy', H / 2).attr('r', 250).attr('fill', '#123a5a').attr('stroke', '#c9a24b');
-  const grat = svg.append('path').datum(d3.geoGraticule10()).attr('fill', 'none').attr('stroke', 'rgba(226,194,122,.18)');
-  const cs = svg.append('g').selectAll('path').data(land.features).join('path').attr('fill', d => hasBranch.has(String(d.id).padStart(3, '0')) ? '#4f8a5e' : '#2f5544').attr('stroke', '#123a5a').attr('stroke-width', .5)
-    .style('cursor', d => hasBranch.has(String(d.id).padStart(3, '0')) ? 'pointer' : 'default')
-    .on('click', (e, d) => { const iso = String(d.id).padStart(3, '0'); if (hasBranch.has(iso)) location.hash = `#/world?c=${iso}`; });
-  cs.append('title').text(d => d.properties.name);
-  const mk = svg.append('g').selectAll('g').data(B).join('g').style('cursor', 'pointer').on('click', (e, f) => location.hash = `#/world?c=${f.id}`);
-  mk.append('circle').attr('r', 6).attr('fill', '#ffd27a').attr('stroke', '#17140f');
-  mk.append('text').attr('x', 9).attr('y', 4).attr('font-size', 12).attr('fill', '#fff').attr('font-family', 'Pretendard Variable, sans-serif').text(f => f.branch.city);
-  const draw = () => {
-    cs.attr('d', path); grat.attr('d', path);
-    mk.attr('transform', f => `translate(${pr([f.branch.lon, f.branch.lat])})`).style('display', f => d3.geoDistance([f.branch.lon, f.branch.lat], [-pr.rotate()[0], -pr.rotate()[1]]) < Math.PI / 2 ? null : 'none');
-  };
-  draw();
-  let spin = true;
-  svg.call(d3.drag().on('start', () => spin = false).on('drag', e => { const r = pr.rotate(); pr.rotate([r[0] + e.dx * .35, Math.max(-60, Math.min(60, r[1] - e.dy * .35))]); draw(); }));
-  const t0 = performance.now();
-  const turn = () => { if (!document.body.contains(el)) return; if (spin) { const r = pr.rotate(); pr.rotate([r[0] + .12, r[1]]); draw(); } requestAnimationFrame(turn); };
-  requestAnimationFrame(turn);
+  globe(el, svg, d3, land, B, W, H);
 }
