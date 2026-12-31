@@ -800,18 +800,7 @@ export async function viewFloor(main, fid, q) {
       return;
     }
     if (!focus.parent) { const tm = teamsOf(focus).find(k => x >= k.rect[0] && x <= k.rect[0] + k.rect[2] && y >= k.rect[1] && y <= k.rect[1] + k.rect[3]); if (tm) return enter(tm); } // 팀이 여럿인 방에서는 팀 구획으로 한 번 더
-    if (r.id === 'client_desk') { // 1F 창구: 종목을 적어 분석을 지시한다
-      api('requests.json').catch(() => ({ items: [] })).then(req => {
-        openModal(`<div class="sheet-body"><div class="eyebrow">1F · 클라이언트팀 창구</div><h2 class="title" style="font-size:22px">종목 분석 지시</h2>
-          <form id="rq" style="display:flex;gap:8px;margin:12px 0"><input name="q" required maxlength="40" placeholder="종목명 또는 티커 (예: Netflix, NFLX)" aria-label="종목명 또는 티커" style="flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit"><button class="btn on">접수</button></form>
-          <p class="small muted">접수를 누르면 저장소의 종목 요청 양식이 채워져 열립니다. 거기서 올리면 다음 갱신 때 클라이언트팀이 종목을 확인하고, HR이 담당 팀을 신설합니다. 자리가 모자라면 방을 새로 냅니다. 미국과 파리 상장 종목을 받습니다.</p>
-          ${req.items.length ? `<h3 class="ph">최근 접수</h3><ul class="nl">${req.items.slice(0, 8).map(x => `<li><span class="tag ${x.status === '편입' ? 'green' : x.status === '보류' ? 'gold' : 'red'}">${esc(x.status)}</span> <b>${esc(x.name || x.q)}</b> <span class="num faint small">${kstTime(x.at)}</span><br><span class="small">${esc(x.reason)}</span></li>`).join('')}</ul>` : ''}</div>`, sh => {
-          sh.querySelector('#rq').onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (!q) return;
-            window.open(`https://github.com/anduli0/aurum/issues/new?${new URLSearchParams({ template: 'stock-request.yml', title: `[종목 요청] ${q}`, kind: '편입', name: q, ticker: q, exchange: '자동', reason: '오너 지시' })}`, '_blank', 'noopener'); };
-        });
-      });
-      return;
-    }
+    if (r.id === 'client_desk') { import('./views.js').then(m => m.openDesk()); return; } // 1F 민원 데스크: 질의와 종목 분석 지시
     if (r.type === 'canteen' || r.type === 'cafe' || r.type === 'kitchen') { // 메뉴판
       api(`society/${st.day}.json`).catch(() => ({ notices: [] })).then(D0 => {
         const n = (D0.notices || []).filter(x => x.cat === '식당').pop(), lunch = n ? n.body.split(' / ').slice(0, 3) : [];

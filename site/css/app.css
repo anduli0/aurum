@@ -542,3 +542,10 @@ h1.title[lang="en"] { font: 400 46px/1.15 "Pinyon Script", "Cormorant Garamond",
 @media (max-width: 760px) { .tabbar { position: sticky; bottom: 0; backdrop-filter: none; background: #fff; margin-top: auto; } body { padding-bottom: 0; min-height: 100dvh; } }
 .menu-board ul { list-style: none; margin: 10px 0; padding: 0; } .menu-board li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 1px dashed var(--line2); font-size: 17px; }
 .rx { display: flex; gap: 12px; margin-top: 8px; color: var(--dim); font: 600 14px var(--num); } .rx span { background: var(--panel2); border-radius: 99px; padding: 4px 11px; }
+/* 사내 인트라넷 */
+.intra-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #14213d; color: #fff; border-radius: var(--r); padding: 14px 18px; margin: 0 0 12px; }
+.intra-logo { font: 500 19px "Cormorant Garamond", serif; letter-spacing: .14em; color: #e2c27a; } .intra-logo b { font: 700 16px var(--sans); letter-spacing: 0; color: #fff; margin-left: 8px; } .intra-day { font: 13.5px var(--num); color: #b9c7dd; }
+.intra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; } .ic { padding: 14px 16px; } .ic h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 8px; font-size: 16.5px; border-bottom: 2px solid #14213d; padding-bottom: 6px; }
+.ic .more { font: 500 13.5px var(--sans); color: var(--acc); text-decoration: none; } .ic p { margin: 6px 0; font-size: 15px; } .ic .big b { font: 700 24px var(--num); color: var(--acc2); } .ic .links { display: flex; flex-wrap: wrap; gap: 6px; }
+.menu-l { margin: 0; padding-left: 18px; } .menu-l li { padding: 3px 0; font-size: 15.5px; }
+.desk-f { display: flex; gap: 8px; margin: 8px 0; align-items: stretch; } .desk-f input, .desk-f textarea { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid var(--line2); border-radius: 8px; font: inherit; resize: vertical; }

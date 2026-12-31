@@ -17,13 +17,12 @@ export async function viewCompany(main, q) {
   try { [days, P, S] = await Promise.all([api('society/index.json'), api('society/people.json'), staff()]); }
   catch (e) { return loadErr(main, e.message); }
   const today = todayKst(), day = q.get('d') && days.includes(q.get('d')) ? q.get('d') : days.includes(today) ? today : days[days.length - 1];
-  const tab = q.get('tab') || 'log';
+  const tab = q.get('tab') || 'home';
   const D = await api(`society/${day}.json`);
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
-  const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['work', '업무 산출물'], ['minutes', '회의록'], ['people', '포상·평판']];
+  const TABS = [['home', '홈'], ['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['work', '업무 산출물'], ['minutes', '회의록'], ['people', '포상·평판']];
   main.innerHTML = `
-    <div class="eyebrow">사내망 · ${esc(day)}${live ? ' · 실시간' : ''}</div>
-    <h1 class="title">사내</h1>
+    <div class="intra-top"><span class="intra-logo">AURUM <b>인트라넷</b></span><span class="intra-day">${esc(day)}${live ? ' · 실시간' : ''}</span></div>
     
     <div class="co-bar"><div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button data-t="${k}" class="${k === tab || (k === 'notice' && tab === 'brief') ? 'on' : ''}">${l}</button>`).join('')}</div>
       <select id="co-day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
@@ -33,7 +32,7 @@ export async function viewCompany(main, q) {
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value);
   const body = main.querySelector('#co-body');
   const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
-  const R = { log, msg, board, notice: both, brief: both, sign, work, minutes, people }[tab] || log;
+  const R = { home, log, msg, board, notice: both, brief: both, sign, work, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
 }
 
@@ -58,6 +57,24 @@ async function replay(D, S, x, cx, cy) {
 }
 
 function pending() { return ''; }
+
+// 인트라넷 첫 화면: 오늘 회사에서 벌어지는 일을 한눈에
+async function home(el, D, P, S, seen, live) {
+  const [flow, idx, inq, wk] = await Promise.all([api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => []), api('inquiries.json').catch(() => []), api(`work/${D.date}.json`).catch(() => ({ products: [], orders: [] }))]);
+  const N = D.notices.filter(seen).slice().reverse(), B = D.board.filter(seen).slice().sort((a, b) => b.likes - a.likes), M = D.meetings.filter(seen).slice().reverse();
+  const menu = N.find(n => n.cat === '식당'), go = (t, l) => `<a class="more" href="#/company?tab=${t}&d=${D.date}">${l} →</a>`;
+  const card = (t, body, more = '') => `<section class="panel ic"><h3>${t}${more}</h3>${body}</section>`;
+  const none = '<p class="small muted">아직 없습니다.</p>';
+  el.innerHTML = `<div class="intra-grid">
+    ${card('공지', N.filter(n => n.cat !== '식당').slice(0, 4).map(n => `<p><span class="tag gold">${esc(n.cat)}</span> ${esc(n.title)}</p>`).join('') || none, go('notice', '모두'))}
+    ${card('오늘의 식단', menu ? `<ul class="menu-l">${menu.body.split(' / ').slice(0, 3).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : none)}
+    ${card('결재', `<p class="big"><b>${flow.filter(f => f.date === D.date).length}</b>건 진행 중 · <b>${idx.filter(r => r.date === D.date).length}</b>건 발행</p><p class="small muted">보고한 산출물 ${wk.products.length}건, 회의에서 맡은 일 ${wk.orders.length}건</p>`, go('sign', '결재 기록'))}
+    ${card('익명 게시판', B.slice(0, 3).map(p => `<p><span class="tag">${esc(p.cat)}</span> ${esc(p.title)} <span class="faint small">공감 ${p.likes}</span></p>`).join('') || none, go('board', '모두'))}
+    ${card('회의', M.slice(0, 3).map(m => `<p><span class="num faint small">${kstTime(m.t).slice(-5)}</span> ${esc(m.title)}</p>`).join('') || none, go('minutes', '회의록'))}
+    ${card('오너 질의 회신', inq.slice(0, 3).map(x => `<p><a href="#/inquiry/${x.id}" style="color:var(--acc)">${esc(x.q)}</a></p>`).join('') || '<p class="small muted">1F 민원 데스크에서 질의하면 이곳에 회신이 쌓입니다.</p>')}
+    ${card('바로 가기', `<p class="links">${[['msg', '메신저'], ['log', '활동 일지'], ['work', '업무 산출물'], ['people', '포상·평판']].map(([t, l]) => `<a class="btn" href="#/company?tab=${t}&d=${D.date}">${l}</a>`).join('')}<a class="btn" href="#/org">조직도</a><a class="btn" href="#/floor/1F?room=client_desk">민원 데스크</a></p>`)}
+  </div>`;
+}
 
 function log(el, D, P, S, seen, live) {
   const L = D.log.filter(seen), cats = [...new Set(D.log.map(x => x.cat))];

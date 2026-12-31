@@ -1,0 +1,9 @@
+name: 질의
+description: 1F 민원 데스크에 묻습니다. 맞는 부서의 담당자가 보고서 형식으로 회신합니다.
+title: "[질의] "
+labels: [inquiry]
+body:
+  - type: textarea
+    id: question
+    attributes: { label: 질문, description: "종목 이름이나 지표 이름을 넣으면 담당 전문가에게 바로 갑니다. 예: 엔비디아 현금흐름은 믿을 만한가" }
+    validations: { required: true }

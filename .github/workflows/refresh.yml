@@ -5,7 +5,7 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
-  push: { branches: [main], paths: ["data/agents/decide/**"] }   # 에이전트 판단이 올라오면 바로 반영 (봇 커밋은 다시 부르지 않는다)
+  push: { branches: [main], paths: ["data/agents/decide/**", "data/inquiries/decide/**"] }   # 에이전트 판단이 올라오면 바로 반영 (봇 커밋은 다시 부르지 않는다)
 concurrency: { group: refresh, cancel-in-progress: false }
 permissions: { contents: write, pages: write, id-token: write, actions: write, issues: write }
 jobs:

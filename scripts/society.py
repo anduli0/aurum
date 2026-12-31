@@ -1021,6 +1021,24 @@ def intake(D):
         D.notices.append({"t": at(D.day, m + 20), "cat": "인사", "title": f"[인사] {q} 팀 신설", "body": f"오너 지시로 {q}({x['ticker']})를 분석 종목에 넣고 {x['desk_name']} 데스크에 {len(team)}명 팀을 신설했다. 다음 갱신부터 예측과 리포트가 나온다.", "ref": f"#/stock/{x['ticker']}"})
 
 
+def inquiries(D):
+    """오너 질의가 민원 데스크에 들어와 회신이 나가기까지 (inquiry.py 가 실제로 처리한 건)."""
+    for p in sorted((DATA / "inquiries").glob("*.json")) if (DATA / "inquiries").exists() else []:
+        x = read_json(p)
+        if x["at"][:10] != D.day.isoformat() or any(s["who"] not in D.S for s in x["steps"]):
+            continue
+        m = int(x["at"][11:13]) * 60 + int(x["at"][14:16])
+        rec, ra, ex, head = x["steps"]
+        D.add(m, "client_request", "client_1", "client_desk", f"오너 질의 접수: {x['q'][:30]}", dur=3)
+        D.memo(m + 1, "client_1", ra["who"], "오너 질의 배정", f"오너 질의입니다: {x['q']} 초안을 바로 써 주세요.")
+        D.add(m + 1, "work_start", ra["who"], None, "오너 질의 회신을 기안합니다.", dur=2, tag="질의 회신")
+        if ra["who"] != ex["who"]:
+            D.add(m + 2, "consult", ra["who"], ex["who"], "질의 회신 초안입니다. 검토 부탁드립니다.", dur=2, dlg=[["A", "오너 질의 회신 초안입니다. 수치는 원자료에서 옮겼습니다."], ["B", x["summary"][:70]], ["A", "그 읽기를 첫 문단에 넣겠습니다."]])
+        if ex["who"] != head["who"]:
+            D.add(m + 3, "report", ex["who"], head["who"], "오너 질의 회신, 전결 부탁드립니다.", dur=2, dlg=[["A", "오너 질의 회신입니다. " + x["summary"][:60]], ["B", head["note"]]])
+        D.say(m + 4, "보고", f"[질의 회신] 오너 질의 '{x['q'][:30]}'에 {D.S[ex['who']]['title']}의 검토와 {D.S[head['who']]['title']}의 전결로 회신했다.", [ra["who"], ex["who"], head["who"]], ref=f"#/inquiry/{x['id']}")
+
+
 def facility(D):
     """건물관리본부: 날마다 시설을 점검하고, 새 방이 생기면 공사와 자리 배치를 맡는다."""
     S = D.S
@@ -1419,6 +1437,7 @@ def simulate(day, roster, stocks, cut=None):
         exec_people(D)
         hires(D)
         intake(D)
+        inquiries(D)
         facility(D)
         requests(D)
         miru(D)

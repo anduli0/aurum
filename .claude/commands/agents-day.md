@@ -24,3 +24,5 @@ AURUM 직원 에이전트의 판단을 돌린다. API가 아니라 Claude Code �
 7. `git add data/agents data/reports/_flow/decide` 하고 커밋한다(메시지 `agents <오늘> <HH:MM KST>`). 나머지 부산물은 `git checkout -- . && git clean -fdq data site company` 로 버린다. `git pull --rebase origin main` 뒤 push, 실패하면 2·4·8·16초 간격으로 다시 시도한다.
 8. `gh workflow run refresh.yml -R anduli0/aurum` 으로 사이트 갱신을 바로 돌린다(실패해도 30분마다 도는 갱신이 반영한다).
 9. 결정한 직원 수, 문제 건수, 커밋 해시를 한두 줄로 보고한다. 질문으로 멈추지 말고 끝까지 한다.
+
+8. 오너 질의 보완: `data/inquiries/*.json` 가운데 `deep` 이 없는 것이 있으면, 그 `expert`(담당 전문가)가 되어 자기 전공·경력·성향으로 더 깊은 답을 쓴다. 파일의 `basis`, `flip` 과 그 종목의 자료(`site/api/forecast/<티커>.json` 의 dossier·horizons)에 있는 숫자만 쓰고, 질문에 바로 답하는 결론부터 6~10문장으로. `data/inquiries/decide/<번호>.json` 에 {"answer": "..."} 로 쓰고 7단계 커밋에 함께 넣는다(`git add data/inquiries/decide`).

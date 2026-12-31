@@ -391,6 +391,41 @@ export async function viewStatus(main) {
     ${s.failures.length ? `<table class="t">${s.failures.map(f => `<tr><td class="num small">${esc(f.start?.slice(0, 16).replace('T', ' '))}</td><td>${esc(f.step)}</td><td class="small faint">${esc(f.detail || '')}</td></tr>`).join('')}</table>` : '<div class="empty">최근 7일 실패 기록 없음</div>'}`;
 }
 
+// ---------------- 1F 민원 데스크 ----------------
+const ISSUE = 'https://github.com/anduli0/aurum/issues/new?';
+export async function openDesk() {
+  const [req, inq] = await Promise.all([api('requests.json').catch(() => ({ items: [] })), api('inquiries.json').catch(() => [])]);
+  const tag = s => `<span class="tag ${s === '편입' ? 'green' : s === '보류' ? 'gold' : 'red'}">${esc(s)}</span>`;
+  openModal(`<div class="sheet-body"><div class="eyebrow">1F · 민원 데스크</div><h2 class="title" style="font-size:22px">무엇을 도와드릴까요</h2>
+    <h3 class="ph">질의</h3><form id="iq" class="desk-f"><textarea name="q" required maxlength="200" rows="2" placeholder="예: 엔비디아 현금흐름은 믿을 만한가 / 금리가 더 오르면 어떤 종목이 힘든가" aria-label="질문"></textarea><button class="btn on">질의 접수</button></form>
+    <p class="small muted">맞는 부서로 보내, 담당 어시스턴트가 기안하고 전문가가 검토해 과장 전결로 회신합니다. 다음 갱신(약 5분) 때 나옵니다.</p>
+    ${inq.length ? `<ul class="nl">${inq.slice(0, 6).map(x => `<li><a data-close href="#/inquiry/${x.id}"><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)}</span></a></li>`).join('')}</ul>` : ''}
+    <h3 class="ph" style="margin-top:22px">종목 분석 지시</h3><form id="rq" class="desk-f"><input name="q" required maxlength="40" placeholder="종목명 또는 티커 (예: Netflix, NFLX)" aria-label="종목명 또는 티커"><button class="btn on">접수</button></form>
+    <p class="small muted">종목을 확인하면 HR이 담당 팀을 신설하고, 자리가 모자라면 건물관리본부가 방을 새로 냅니다. 미국과 파리 상장 종목을 받습니다.</p>
+    ${req.items.length ? `<ul class="nl">${req.items.slice(0, 6).map(x => `<li>${tag(x.status)} <b>${esc(x.name || x.q)}</b> <span class="num faint small">${kstTime(x.at)}</span><br><span class="small">${esc(x.reason)}</span></li>`).join('')}</ul>` : ''}
+    <p class="small faint" style="margin-top:14px">접수를 누르면 저장소의 양식이 채워져 열립니다. 거기서 올려야 접수됩니다 (이 사이트는 글을 직접 저장하지 못합니다).</p></div>`, sh => {
+    sh.querySelector('#iq').onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q) window.open(ISSUE + new URLSearchParams({ template: 'inquiry.yml', title: `[질의] ${q.slice(0, 60)}`, question: q }), '_blank', 'noopener'); };
+    sh.querySelector('#rq').onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q) window.open(ISSUE + new URLSearchParams({ template: 'stock-request.yml', title: `[종목 요청] ${q}`, kind: '편입', name: q, ticker: q, exchange: '자동', reason: '오너 지시' }), '_blank', 'noopener'); };
+  });
+}
+
+// 질의 회신: 보고서 형식
+export async function viewInquiry(main, id) {
+  const S = await staff(), all = await api('inquiries.json').catch(() => []), x = all.find(r => String(r.id) === String(id));
+  if (!x) { main.innerHTML = '<div class="empty"><b>회신을 찾지 못했습니다</b><a href="#/" style="color:var(--acc)">빌딩으로</a></div>'; return; }
+  const p = i => S.get(i), li = a => a.map(t => `<li>${esc(t)}</li>`).join('');
+  main.innerHTML = `<a class="back-tl" href="#/floor/1F?room=client_desk" aria-label="민원 데스크로">BACK</a><div class="eyebrow">질의 회신 · ${esc(x.kind)}${x.subject ? ' · ' + esc(x.subject) : ''} · ${esc(x.level)}</div>
+    <h1 class="title" style="font-size:25px">${esc(x.q)}</h1>
+    <div class="stamps">${x.steps.map(s => `<div class="stamp"><div class="seal ok">${esc(s.step)}${face(p(s.who))}</div>${esc(p(s.who)?.title || '')}</div>`).join('')}</div>
+    <div class="reader"><article class="prose"><p style="font-size:18.5px"><b>핵심 답변.</b> ${esc(x.summary)}</p>${(x.more || []).map(t => `<p>${esc(t)}</p>`).join('')}
+      ${x.basis?.length ? `<h2>근거</h2><ul>${li(x.basis)}</ul>` : ''}${x.flip?.length ? `<h2>생각을 바꿀 조건</h2><ul>${li(x.flip)}</ul>` : ''}
+      ${x.deep ? `<h2>담당 전문가의 보완 답변</h2><p>${esc(x.deep)}</p>` : ''}${x.gaps ? `<h2>확인하지 못한 것</h2><p>${esc(x.gaps)}</p>` : ''}
+      <h2>누가 답했나</h2><p><button class="facebtn" data-staff="${x.expert}">${face(p(x.expert))}<span>${esc(p(x.expert)?.title)}</span></button> ${esc(x.expert_note)}. ${x.stance ? `이 사안을 ${esc(x.stance)}.` : ''}</p>
+      <ol class="small">${x.steps.map(s => `<li><b>${esc(s.step)}</b> ${esc(p(s.who)?.title || '')} · ${kstTime(s.at)} · ${esc(s.note)}</li>`).join('')}</ol>
+      <p class="small muted">출처: ${esc((x.sources || []).join(', '))}${x.ticker ? ` · <a href="#/stock/${x.ticker}" style="color:var(--acc)">종목 화면</a>` : ''}</p>
+      <p style="border-left:2px solid var(--acc);padding-left:14px" class="small">AURUM의 회신은 AI가 만든 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></article></div>`;
+}
+
 // ---------------- 소개 ----------------
 export async function viewAbout(main) {
   const S = await staff(), cul = await api('org/culture.json');
