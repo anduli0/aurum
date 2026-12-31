@@ -148,14 +148,14 @@
   104027100,
   96159700,
   112696300,
-  112338100
+  113123600
  ],
  "quote": {
-  "price": 143.855,
-  "time": "2027-01-01T04:30+09:00",
+  "price": 143.108,
+  "time": "2027-01-01T05:30+09:00",
   "currency": "USD",
   "name": "Anthropic, PBC"
  },
  "source": "https://finance.yahoo.com/quote/ANT/history",
- "fetched_at": "2027-01-01T04:30:25+09:00"
+ "fetched_at": "2027-01-01T05:30:36+09:00"
 }

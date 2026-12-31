@@ -13,11 +13,11 @@
   "cost_biz"
  ],
  "head": "head_consumer",
- "price": 1049.98,
+ "price": 1049.835,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T04:29+09:00",
+ "quote_time": "2027-01-01T05:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [

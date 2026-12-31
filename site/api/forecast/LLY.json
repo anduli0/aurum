@@ -13,11 +13,11 @@
   "lly_biz"
  ],
  "head": "head_health",
- "price": 1324.39,
+ "price": 1325.005,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T04:30+09:00",
+ "quote_time": "2027-01-01T05:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -72,7 +72,7 @@
    "prev_median": 1357.16,
    "band": 50,
    "conf_hit": 57.1,
-   "chg": 2.5,
+   "chg": 2.4,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 1391.52,
    "band": 50,
    "conf_hit": 72.0,
-   "chg": 5.1,
+   "chg": 5.0,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 1433.89,
    "band": 50,
    "conf_hit": 79.0,
-   "chg": 8.3,
+   "chg": 8.2,
    "status": "진행 중",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 1623.27,
    "band": 50,
    "conf_hit": 79.0,
-   "chg": 22.6,
+   "chg": 22.5,
    "status": "미성숙",
    "actual": null
   },
@@ -198,7 +198,7 @@
    "prev_median": 1837.65,
    "band": 50,
    "conf_hit": 79.0,
-   "chg": 38.8,
+   "chg": 38.7,
    "status": "미성숙",
    "actual": null
   }

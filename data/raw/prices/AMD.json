@@ -12568,14 +12568,14 @@
   9152000,
   14774800,
   10910400,
-  13001000
+  13033900
  ],
  "quote": {
-  "price": 462.23,
-  "time": "2027-01-01T04:30+09:00",
+  "price": 464.9,
+  "time": "2027-01-01T05:30+09:00",
   "currency": "USD",
   "name": "Advanced Micro Devices, Inc."
  },
  "source": "https://finance.yahoo.com/quote/AMD/history",
- "fetched_at": "2027-01-01T04:30:24+09:00"
+ "fetched_at": "2027-01-01T05:30:35+09:00"
 }

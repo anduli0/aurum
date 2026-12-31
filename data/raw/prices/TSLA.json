@@ -12568,14 +12568,14 @@
   13762900,
   21959000,
   15702400,
-  19676000
+  19722800
  ],
  "quote": {
-  "price": 386.965,
-  "time": "2027-01-01T04:30+09:00",
+  "price": 391.34,
+  "time": "2027-01-01T05:30+09:00",
   "currency": "USD",
   "name": "Tesla, Inc."
  },
  "source": "https://finance.yahoo.com/quote/TSLA/history",
- "fetched_at": "2027-01-01T04:30:25+09:00"
+ "fetched_at": "2027-01-01T05:30:37+09:00"
 }

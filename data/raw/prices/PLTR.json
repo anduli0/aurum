@@ -7858,14 +7858,14 @@
   7639900,
   13038200,
   11413500,
-  21601500
+  21654500
  ],
  "quote": {
-  "price": 209.04,
-  "time": "2027-01-01T04:30+09:00",
+  "price": 210.69,
+  "time": "2027-01-01T05:30+09:00",
   "currency": "USD",
   "name": "Palantir Technologies Inc."
  },
  "source": "https://finance.yahoo.com/quote/PLTR/history",
- "fetched_at": "2027-01-01T04:30:25+09:00"
+ "fetched_at": "2027-01-01T05:30:36+09:00"
 }

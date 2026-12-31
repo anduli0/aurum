@@ -13,11 +13,11 @@
   "pfe_biz"
  ],
  "head": "head_health",
- "price": 26.29,
+ "price": 26.31,
  "price_date": "2026-12-30",
  "live": true,
  "band": 50,
- "quote_time": "2027-01-01T04:30+09:00",
+ "quote_time": "2027-01-01T05:30+09:00",
  "early": false,
  "obs": 2512,
  "tags": [
@@ -51,7 +51,7 @@
    "prev_median": 26.7,
    "band": 50,
    "conf_hit": 52.1,
-   "chg": 1.1,
+   "chg": 1.0,
    "status": "진행 중",
    "actual": null
   },
@@ -93,7 +93,7 @@
    "prev_median": 27.07,
    "band": 50,
    "conf_hit": 59.6,
-   "chg": 3.0,
+   "chg": 2.9,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 27.48,
    "band": 50,
    "conf_hit": 68.4,
-   "chg": 4.5,
+   "chg": 4.4,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 28.32,
    "band": 50,
    "conf_hit": 77.8,
-   "chg": 7.7,
+   "chg": 7.6,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 30.13,
    "band": 50,
    "conf_hit": 77.8,
-   "chg": 14.6,
+   "chg": 14.5,
    "status": "미성숙",
    "actual": null
   },
@@ -198,7 +198,7 @@
    "prev_median": 36.29,
    "band": 50,
    "conf_hit": 77.8,
-   "chg": 38.0,
+   "chg": 37.9,
    "status": "미성숙",
    "actual": null
   }

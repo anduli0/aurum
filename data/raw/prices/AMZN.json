@@ -12568,14 +12568,14 @@
   13949800,
   21316400,
   18779100,
-  25236700
+  25279100
  ],
  "quote": {
-  "price": 269.165,
-  "time": "2027-01-01T04:30+09:00",
+  "price": 269.82,
+  "time": "2027-01-01T05:30+09:00",
   "currency": "USD",
   "name": "Amazon.com, Inc."
  },
  "source": "https://finance.yahoo.com/quote/AMZN/history",
- "fetched_at": "2027-01-01T04:30:23+09:00"
+ "fetched_at": "2027-01-01T05:30:33+09:00"
 }
