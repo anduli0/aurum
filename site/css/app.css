@@ -659,3 +659,6 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 @media (min-width: 1000px) { .tree > ul > li > ul > li > ul > li > ul { display: block; width: fit-content; margin: 6px auto 0; text-align: left; } }
 .send-f small { color: var(--faint); }
 .invite-btn { padding: 3px 9px; margin: 0 0 8px; border-color: var(--line2); background: none; color: var(--dim); font: 500 12.5px var(--sans); gap: 5px; } .invite-btn svg { width: 14px; height: 14px; stroke: var(--faint); }
+/* 뒤로 가기: 머리줄이 아니라 본문 맨 위에 둔다 */
+.goback, .goback:not([hidden]) { display: none; }
+@media (max-width: 760px) { .goback:not([hidden]) { display: inline-flex; align-items: center; gap: 2px; width: auto; height: auto; margin: 10px 0 -4px 12px; padding: 6px 12px 6px 6px; border-radius: 99px; background: #eef1f5; color: #14213d; font: 600 14.5px var(--sans); align-self: flex-start; } .goback svg { width: 18px; height: 18px; } body:has(.back-tl) .goback { display: none; } }
