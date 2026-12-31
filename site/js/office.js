@@ -369,7 +369,7 @@ export async function viewFloor(main, fid, q) {
   const books = 0;
 
   const fit = () => {
-    const w = stage.clientWidth; scale = Math.max(0.28, Math.min(1.35, w / fl.w)); // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    const w = stage.clientWidth; scale = Math.max(0.28, Math.min(1.35, (w / fl.w) * (window.innerWidth <= 760 ? 1.3 : 1))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = fl.w * scale * dpr; cv.height = fl.h * scale * dpr;
     cv.style.width = fl.w * scale + 'px'; cv.style.height = fl.h * scale + 'px';

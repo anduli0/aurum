@@ -88,6 +88,7 @@ export async function viewBuilding(main) {
   }
   const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
   draw(); requestAnimationFrame(street); tick();
+  { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = (sg.scrollWidth - sg.clientWidth) / 2; } // 휴대폰: 본관이 가운데
 }
 
 function renderTower(el, floors, sum, hour, roster, T, w) {
@@ -214,9 +215,6 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
   el.querySelector('#clocks').innerHTML = `<div><b>${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
-  const bridge = el.querySelector('.bridge'); // 구름다리를 누르면 연구소(A1)로 건너간다
-  if (bridge) { bridge.onclick = () => location.hash = '#/floor/A1'; bridge.onkeydown = e => { if (e.key === 'Enter') location.hash = '#/floor/A1'; };
-    bridge.onmousemove = e => tip('<b>구름다리</b><br><span class="small muted">누르면 연구소로 건너갑니다</span>', e.clientX, e.clientY); bridge.onmouseleave = () => tip(null); }
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     g.onclick = () => location.hash = `#/floor/${id}`;
@@ -231,7 +229,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
 // 본관과 연구소 별관을 잇는 유리 구름다리: 금색 트러스, 아치 지붕, 밤에는 불이 켜진다
 function skyBridge(x0, x1, y, night) {
   const w = x1 - x0, h = 34, glass = night ? '#f2cf86' : '#bcd6e6';
-  return `<g class="bridge" role="link" tabindex="0" aria-label="구름다리: 연구소로 건너가기" style="cursor:pointer"><path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6} V${y + h} H${x0}z" fill="${glass}" opacity="${night ? .85 : .7}"/>
+  return `<g class="bridge"><path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6} V${y + h} H${x0}z" fill="${glass}" opacity="${night ? .85 : .7}"/>
     <path d="M${x0} ${y + 6} Q${x0 + w / 2} ${y - 10} ${x1} ${y + 6}" fill="none" stroke="#c9a24b" stroke-width="2"/>
     <rect x="${x0}" y="${y + h - 4}" width="${w}" height="5" fill="#3a3128"/><rect x="${x0}" y="${y + h + 1}" width="${w}" height="2" fill="#c9a24b"/>
     ${Array.from({ length: 5 }, (_, i) => { const xx = x0 + (i + 1) * w / 6; return `<line x1="${xx}" y1="${y + 3 - Math.sin((i + 1) / 6 * Math.PI) * 8}" x2="${xx}" y2="${y + h - 4}" stroke="#c9a24b" stroke-width=".9"/>`; }).join('')}

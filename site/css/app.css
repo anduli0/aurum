@@ -437,8 +437,9 @@ body.gated .top .menu, body.gated .tabbar, body.gated .tape, body.gated #find { 
 .guide { list-style: none; margin: 18px 0; padding: 0; max-width: 820px; } .guide li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .guide b { color: var(--acc2); font-weight: 500; } @media (max-width: 760px) { .guide li { grid-template-columns: 1fr; gap: 4px; } }
 #hub > .eyebrow:first-child, #hub > h1.title { display: none; } /* 회사 탭 이름과 겹치는 제목은 숨긴다 */
-@media (max-width: 760px) { /* 휴대폰: 빌딩과 층을 화면 폭 끝까지(옆 여백 없이) 채운다. 화면 밖으로 넘기지 않는다 */
+@media (max-width: 760px) { /* 휴대폰: 화면 폭 끝까지 채우고 조금(1.25배) 키운다. 본관을 가운데 두고 양옆만 살짝 밀어 본다 */
   .bld-stage, .office-stage { margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; }
+  .bld-stage { overflow-x: auto; } .bld-stage #stage { width: 125%; } .bld-stage svg { max-width: none; }
 }
 .back { position: relative; } .back-tl { display: inline-flex; align-items: center; gap: 6px; font: 700 14px var(--num); color: var(--ink); padding: 6px 12px 6px 8px; border: 1px solid var(--line2); border-radius: 6px; background: var(--panel); margin-bottom: 10px; }
 .back-tl::before { content: '◀'; font-size: 11px; color: var(--acc); }
