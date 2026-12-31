@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T16:35+09:00",
+ "at": "2026-12-31T16:40+09:00",
  "people": [
   {
    "name": "도널드 트럼프",
@@ -19,8 +19,8 @@
     },
     {
      "topic": "자금·상장·지분",
-     "n": 11,
-     "share": 20
+     "n": 10,
+     "share": 18
     },
     {
      "topic": "금리·연준",
@@ -38,6 +38,15 @@
       "관세·무역"
      ],
      "tone": 0
+    },
+    {
+     "at": "2026-12-31T16:03+09:00",
+     "source": "PrimeXBT",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOU3lzNTdRbTM4cDV2TDVjTzNyNmxlTzdvdmphVXJlQThxaGFtRDhxR3k5eUtPRTRtSzVoWmw5SDZ4ZHNINHFNc0hMUXRrRUY5bnU5MWZpTE1IZFVoZXp4LWJyTkxudDVtYjlMeU95NmpTSUhieWVlU1NwT2xpaFo5WUh2dEVLNU95dWNFT3ExQWxEQ0ptWm9QUWZnX3pqb1hC?oc=5",
+     "topics": [
+      "관세·무역"
+     ],
+     "tone": 1
     },
     {
      "at": "2026-12-31T15:24+09:00",
@@ -68,15 +77,6 @@
       "중국"
      ],
      "tone": 0
-    },
-    {
-     "at": "2026-12-31T15:05+09:00",
-     "source": "Forbes Middle East",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZGxaQ1JibnNtdDNFVllnYW4xVFlkOXF0SFZOVVU0eDB5NV9SNHJfcWNSWlFnUU5mR1VKeGhCSDBqRW1SVU5YeHhRSmhqcUQwZW85bExURE9KUVdkVW1NN0ZPQUhSaGtDcnVGRV9TaEROUFdYMjZtaDRETDdZSXNmY3oxdXp4Vlp5dXFWRWJROHowTmx1V1ZUTFB5OENTOURla2c?oc=5",
-     "topics": [
-      "관세·무역"
-     ],
-     "tone": 1
     }
    ]
   },
@@ -109,6 +109,15 @@
    ],
    "tone": -0.18,
    "links": [
+    {
+     "at": "2026-12-31T15:20+09:00",
+     "source": "Il Politico Web",
+     "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1zMXQyUVVrR21Sdng2ZTZFVkl6UjFzMEZ2aWRINGRWUkphMF9fanNkOVZYd09xdjdSMV81bDFiNGduTDlkWEpHeXJSeloySjR0VmNWN2puQ3NNdzZtLTRQY3lCOExrQkd4RDg2YWdRX3lLc2s?oc=5",
+     "topics": [
+      "금리·연준"
+     ],
+     "tone": 0
+    },
     {
      "at": "2026-12-31T13:18+09:00",
      "source": "Lokmat Times",
@@ -144,16 +153,6 @@
       "금리·연준"
      ],
      "tone": 0
-    },
-    {
-     "at": "2026-12-31T07:28+09:00",
-     "source": "Financial Sense",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV2drMkttbjJXcTNFTDBPZUd4bFJiSVFsREx0MHUta2pkdHJUUXVLVGtmU1A2U2htMjdkZkZDZ1dTNnlUNzJQY0pmR20tcU52RUFKVTFOdkEtU1lWMTY2Z1BsUnNtZWFiaVJJLWtOcVhrYXJicTdKRllaUlJaZGhIQ3ZyNV83TGp5dGtKX3RrZk50cm9KYzJTNDZJNmk2Y3hQWmlCV3dxRFhCcDNt?oc=5",
-     "topics": [
-      "금리·연준",
-      "자금·상장·지분"
-     ],
-     "tone": -1
     }
    ]
   },
@@ -173,8 +172,8 @@
     },
     {
      "topic": "제품·기술",
-     "n": 28,
-     "share": 28
+     "n": 29,
+     "share": 29
     },
     {
      "topic": "자금·상장·지분",
@@ -187,7 +186,7 @@
      "share": 10
     }
    ],
-   "tone": -0.15,
+   "tone": -0.17,
    "links": [
     {
      "at": "2026-12-31T16:12+09:00",
@@ -248,8 +247,8 @@
    "topics": [
     {
      "topic": "규제·소송·청문회",
-     "n": 42,
-     "share": 42
+     "n": 41,
+     "share": 41
     },
     {
      "topic": "AI 안전",
@@ -387,17 +386,17 @@
     "MSFT",
     "ANT"
    ],
-   "n": 49,
+   "n": 50,
    "topics": [
     {
      "topic": "규제·소송·청문회",
-     "n": 8,
-     "share": 16
+     "n": 9,
+     "share": 18
     },
     {
      "topic": "AI 안전",
-     "n": 5,
-     "share": 10
+     "n": 6,
+     "share": 12
     },
     {
      "topic": "자금·상장·지분",
@@ -410,7 +409,7 @@
      "share": 6
     }
    ],
-   "tone": -0.16,
+   "tone": -0.18,
    "links": [
     {
      "at": "2026-12-31T15:50+09:00",
@@ -431,6 +430,16 @@
      "tone": -1
     },
     {
+     "at": "2026-12-31T05:22+09:00",
+     "source": "India's News.Net",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ09MT1JmelVuRzJTQUtHSFpKeWJjRVFwOW1CclNBbnJfWG9lRTNNblVHbmNrMHV0YU45WlJkcW1aVEVrR0tyZE5FTkswT1huUTU2YnEtb0dIaHFtbHRsZEplX1V6aDQwRXdLRHpfalh5Z2VtVlF1QXFHN0xzckxxcWU3aS1pSzlqd1pzd3ZKYWdYZkdrLXQ1Z3VpSE8?oc=5",
+     "topics": [
+      "AI 안전",
+      "규제·소송·청문회"
+     ],
+     "tone": -1
+    },
+    {
      "at": "2026-12-31T05:19+09:00",
      "source": "NBC Palm Springs",
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPY2lfN0o4b2RiRXYySXR1S3RNcDNoaHNoWUVxQ0xFT0dBSzlmYUE1SFV4THFtMk5IeldTcDI1ZE9kYW5IOTNVbVM0dDN4V2dLQ0hTaDJ5djNxN1AwamdPN2FhMTNWVmNFZl9yRTRxbFdQdlo5Z0o4ZHdwalFHRVZvNzh5bTVQa1dDYkZGMkFwSjliTlAzQnNhV0pZQmRxNjAyTGFLNHhoMHVHeDZ5YTJfVHoxVmdTRExUVENoRnZNMW95MldlUEpQdg?oc=5",
@@ -447,17 +456,6 @@
       "제품·기술"
      ],
      "tone": 0
-    },
-    {
-     "at": "2026-12-30T20:48+09:00",
-     "source": "Billionaires.Africa",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWm15aU9ZV1pXRElHTHZuYnpqVmduQ1JOcThWTVVoZFQ0UHAxWHNVOUNOU2RjelRzZThnaTI3bDVnUl9VcC1QcklSNkNDXzdPRVU5WGI3amN5enlwenR3aGJKeW0taUEzcEswSTZ2aTByS2FvNXMxdzZNUG5rbU9MUG9sWTdxUzJBX1kzZWZDaXhiSDZHc0kteHlqazhPQjZRMWpRY2NtYkNIajViTXVKdExQTS1xNGVNS2FWZUljaw?oc=5",
-     "topics": [
-      "AI 안전",
-      "규제·소송·청문회",
-      "자금·상장·지분"
-     ],
-     "tone": 0
     }
    ]
   },
@@ -467,12 +465,12 @@
    "tickers": [
     "NVDA"
    ],
-   "n": 41,
+   "n": 40,
    "topics": [
     {
      "topic": "반도체·수출통제",
-     "n": 30,
-     "share": 73
+     "n": 29,
+     "share": 72
     },
     {
      "topic": "중국",

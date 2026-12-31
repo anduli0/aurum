@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T16:35+09:00",
+ "generated_at": "2026-12-31T16:40+09:00",
  "publish": {
   "state": "green",
-  "label": "16:35 기준 예측 게시",
+  "label": "16:41 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,85 +85,75 @@
  ],
  "notes": [
   {
-   "id": "voices-2026-12-31-s4",
-   "kind": "trends",
-   "kind_name": "주요 인사 발언 보도",
-   "title": "주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적",
+   "id": "note-goog-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "알파벳 C 예측 노트",
+   "title": "알파벳 C, 1년 저점 부근이지만 12개월 상승 확률은 68%로 유지된다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T16:24+09:00",
-   "author": "sns_0",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "goog_sr",
    "tickers": [
-    "AMD",
-    "ANT",
-    "META",
-    "MSFT",
-    "NVDA",
-    "SPCX",
-    "TSLA"
+    "GOOG"
    ]
   },
   {
-   "id": "macro-2026-12-30-s4",
-   "kind": "trends",
-   "kind_name": "거시 리포트",
-   "title": "금리 5.06%, 변동성 지수 16.8. 분석 종목 23개 가운데 14종목이 200일선 위",
+   "id": "note-or-2026-12-29-b50-s4",
+   "kind": "notes",
+   "kind_name": "로레알 예측 노트",
+   "title": "로레알, 1년 고점까지 2.9% 남겨 둔 채 12개월 상승 확률은 67%",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T16:24+09:00",
-   "author": "head_macro",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "or_sr",
    "tickers": [
-    "MC",
-    "KER",
     "OR"
    ]
   },
   {
-   "id": "oil-2026-12-30-s4",
-   "kind": "trends",
-   "kind_name": "유가 리포트",
-   "title": "WTI는 20거래일 동안 -8.4% 움직여 $79.18, 한 달 50% 구간은 $73~$86",
+   "id": "note-kr-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "크로거 예측 노트",
+   "title": "크로거, 석 달 동안 지수보다 22%p 앞섰지만 한 달 방향은 반반에 가깝다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T16:24+09:00",
-   "author": "oil_0",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "kr_sr",
    "tickers": [
-    "MC",
-    "KER",
-    "META"
+    "KR"
    ]
   },
   {
-   "id": "note-pltr-2026-12-30-b50-s3",
+   "id": "note-pltr-2026-12-30-b50-s4",
    "kind": "notes",
    "kind_name": "팔란티어 예측 노트",
    "title": "팔란티어, 1년 고점까지 0.0% 남겨 둔 채 12개월 상승 확률은 58%",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T14:12+09:00",
+   "published_at": "2026-12-31T16:41+09:00",
    "author": "pltr_sr",
    "tickers": [
     "PLTR"
    ]
   },
   {
-   "id": "note-amd-2026-12-30-b50-s3",
+   "id": "note-jnj-2026-12-30-b50-s4",
    "kind": "notes",
-   "kind_name": "AMD 예측 노트",
-   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "kind_name": "존슨앤존슨 예측 노트",
+   "title": "존슨앤존슨, 12개월 상승 확률은 66%이나 한 달 안의 방향은 반반에 가깝다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T14:12+09:00",
-   "author": "amd_sr",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "jnj_sr",
    "tickers": [
-    "AMD"
+    "JNJ"
    ]
   },
   {
-   "id": "note-mu-2026-12-30-b50-s3",
+   "id": "note-ker-2026-12-29-b50-s4",
    "kind": "notes",
-   "kind_name": "마이크론 예측 노트",
-   "title": "마이크론, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "kind_name": "케링 예측 노트",
+   "title": "케링, 1년 저점 부근이지만 12개월 상승 확률은 55%로 유지된다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T14:12+09:00",
-   "author": "mu_sr",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "ker_sr",
    "tickers": [
-    "MU"
+    "KER"
    ]
   }
  ],
