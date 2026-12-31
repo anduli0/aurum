@@ -1,18 +1,44 @@
 """예측 오차 진단. 기준 예측이 어떤 조건에서 틀리는지 찾고, 고칠 후보를 표본 밖에서 검증한다.
 
-- 조건: RSI(14), 20거래일 모멘텀, 변동성 국면(최근/평소), 200일 평균과의 거리.
+- 조건: RSI(14), 20거래일 모멘텀, 변동성 국면(최근/평소), 200일 평균과의 거리, 유가·거시(WTI, VIX, 미 10년물 금리, 달러 지수).
 - 오차는 표준화 잔차 z = ln(실제/중앙값) / 시그마로 잰다. 산식이 맞다면 어느 조건에서든 평균 0, |z| < 0.674 비율 50%다.
 - 후보: 앞쪽 절반 표본에서 잰 치우침으로 뒤쪽 절반의 중앙값을 옮겼을 때 오차(핀볼 손실)가 줄면 '개선 후보'다.
 - 예측 산식 변경은 방법 계약 변경이므로 오너 승인 전에는 원장에 반영하지 않는다(CLAUDE.md).
 """
+import bisect
 import math
 
 import market
 import quant
-from common import DATA, write_json
+from common import DATA, read_json, write_json
 
 HZ = [("1w", 5), ("1m", 21)]
 DAYS = 750
+FEATURES = ["RSI(14)", "20일 모멘텀", "변동성 국면", "200일선 거리"]
+
+# 유가·거시 조건 (2026-12-31 오너 지시). (이름, 수집 키, 재는 법, 경계와 이름표, 마지막 이름표)
+MACRO = [("유가(WTI) 20일 변화", "WTI", "chg", [(-.08, "-8% 미만"), (0, "-8~0%"), (.08, "0~8%")], "8% 이상"),
+         ("VIX 수준", "VIX", "lvl", [(15, "15 미만"), (20, "15~20"), (30, "20~30")], "30 이상"),
+         ("미 10년물 금리 20일 변화", "US10Y", "diff", [(-.2, "-0.2%p 미만"), (0, "-0.2~0%p"), (.2, "0~0.2%p")], "0.2%p 이상"),
+         ("달러 지수 20일 변화", "DXY", "chg", [(-.02, "-2% 미만"), (0, "-2~0%"), (.02, "0~2%")], "2% 이상")]
+_macro = {}
+
+
+def macro_buckets(day):
+    """종목 봉 날짜의 전날까지 나온 유가·거시 값으로만 나눈다. 같은 날 값은 그 종목 장이 끝난 뒤에 정해질 수 있어 쓰지 않는다."""
+    out = {}
+    for name, key, how, cuts, last in MACRO:
+        if key not in _macro:
+            m = read_json(DATA / "raw" / "macro" / f"{key}.json", {"d": [], "c": []})
+            _macro[key] = (m["d"], m["c"])
+        d, c = _macro[key]
+        j = bisect.bisect_left(d, day) - 1
+        if j < 20 or not c[j] or not c[j - 20]:
+            out[name] = None  # 자료가 없으면 메우지 않는다
+            continue
+        v = c[j] if how == "lvl" else c[j] - c[j - 20] if how == "diff" else c[j] / c[j - 20] - 1
+        out[name] = next((lab for cut, lab in cuts if v < cut), last)
+    return out
 
 
 def rsi(c, i, n=14):
@@ -46,7 +72,7 @@ def rows_for(stock):
     s = quant.Series(px)
     c, n, out = s.c, len(s.d), []
     for i in range(max(260, n - 1 - DAYS), n - 1):
-        b = buckets(c, s, i)
+        b = {**buckets(c, s, i), **macro_buckets(s.d[i])}
         for hz, h in HZ:
             if i + h >= n:
                 continue
@@ -81,7 +107,7 @@ def run(stocks):
     for hz, h in HZ:
         R = [r for r in allr if r["hz"] == hz]
         cut = sorted(r["i"] for r in R)[len(R) // 2] if R else 0
-        for feat in ("RSI(14)", "20일 모멘텀", "변동성 국면", "200일선 거리"):
+        for feat in FEATURES + [m[0] for m in MACRO]:
             vals = sorted({r["b"][feat] for r in R if r["b"][feat]})
             for v in vals:
                 g = [r for r in R if r["b"][feat] == v]

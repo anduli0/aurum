@@ -85,6 +85,17 @@ class QuantTest(unittest.TestCase):
         self.assertEqual(feeds.classify("Fed holds interest rates as inflation cools")[0][0], "금리·연준")
         self.assertLess(feeds.classify("CEO warns of dangerous risk")[1], 0)
 
+    def test_macro_buckets_use_only_prior_days(self):
+        import diagnose
+        d = [f"2026-01-{i:02d}" for i in range(1, 31)]
+        diagnose._macro.update({k: (d, [100.0] * 29 + [200.0]) for k in ("WTI", "VIX", "US10Y", "DXY")})
+        try:
+            self.assertEqual(diagnose.macro_buckets("2026-01-30")["유가(WTI) 20일 변화"], "0~8%")   # 30일 값(200)은 아직 모른다
+            self.assertEqual(diagnose.macro_buckets("2026-01-31")["유가(WTI) 20일 변화"], "8% 이상")
+            self.assertIsNone(diagnose.macro_buckets("2026-01-10")["VIX 수준"])                     # 이력이 모자라면 메우지 않는다
+        finally:
+            diagnose._macro.clear()
+
     def test_calendar(self):
         self.assertFalse(is_trading_day("US", dt.date(2026, 12, 25)))
         self.assertTrue(is_trading_day("PA", dt.date(2026, 7, 14)))  # 파리는 혁명기념일에도 연다
