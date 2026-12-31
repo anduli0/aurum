@@ -996,8 +996,9 @@ def awards(D):
     reason = lambda i: ", ".join(f"{k} {v}회" for k, v in (("결재 통과", A[i]["ok"]), ("칭찬", A[i]["praise"]), ("사내 정보 공유", A[i]["shared"])) if v) or "꾸준한 성과"
     rec = {"month": D.day.strftime("%Y-%m"), "date": D.day.isoformat(), "winners": [{"medal": m, "id": i, "bonus": b, "reason": reason(i)} for m, i, b in medals]}
     D.st["awards"].append(rec)
-    att = [i for i in ["vc", "cio", "ce", "qh", "lab_head", "audit_head"] + top if D.free(i, 960, 990)]
-    D.add(960, "meeting", "chairman", "board_room", f"{D.day.month}월 우수 직원을 정하겠습니다.", dur=25, with_=att, title=f"{D.day.month}월 우수 직원 선정 회의", kind="정기",
+    pick_m, pick_room = next(((m_, rm) for m_ in (960, 1005, 930, 900, 1030) for rm in ("board_room", "exec_meeting") if D.free("chairman", m_, m_ + 25) and not room_busy(D, rm, m_, 25)), (1005, "exec_meeting"))
+    att = [i for i in ["vc", "cio", "ce", "qh", "lab_head", "audit_head"] + top if D.free(i, pick_m, pick_m + 25)]
+    D.add(pick_m, "meeting", "chairman", pick_room, f"{D.day.month}월 우수 직원을 정하겠습니다.", dur=25, with_=att, title=f"{D.day.month}월 우수 직원 선정 회의", kind="정기",
           dlg=[["A", f"{D.day.month}월 우수 직원을 정하겠습니다. 이달 기록부터 봅시다."]] + [["A", f"{m}은 {S[i]['title']}. {reason(i)}."] for m, i, _ in medals] + [["A", "저녁에 AURUM 홀에서 시상하겠습니다."]])
     # 시상식: 일과를 마치고 10F AURUM 홀에 모인다. 동상부터 부르고, 수상자가 단상에 올라 한마디 한다
     m0, hall = 18 * 60 + 20, "event_hall"
@@ -1015,7 +1016,7 @@ def awards(D):
     for i in A:
         A[i]["month"] = 0
     D.notices.append({"t": at(D.day, 1000), "cat": "포상", "title": f"[포상] {D.day.month}월 우수 직원 금·은·동상", "body": " / ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ". 수상자에게 파워 가산점이 붙어 다음 달 회의 발언 순서와 리포트 게재 순서에 반영된다."})
-    D.say(960, "포상", f"{D.day.month}월 시상식: " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ".", top)
+    D.say(pick_m, "포상", f"{D.day.month}월 시상식: " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ".", top)
     return rec
 
 

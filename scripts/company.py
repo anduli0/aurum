@@ -31,9 +31,9 @@ FLOORS = [
         ("bot", "qh_office", "퀀트 총괄실", "office", 260),
         ("bot", "exec_meeting", "임원 회의실", "meeting", 320)]),
     ("10F", "대회의실 · AURUM 홀", "통합 리포트 보고 회의실, 행사장", [
+        ("bot", "event_hall", "AURUM 홀", "hall", 480),  # 시상식과 사내 행사를 여는 곳. 사람이 많이 모이는 방을 앞에 둔다 (세로 배치에서 맨 위)
         ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 720),
-        ("top", "board_pantry", "탕비실", "pantry", 260),
-        ("bot", "event_hall", "AURUM 홀", "hall", 480)]),  # 시상식과 사내 행사를 여는 곳
+        ("top", "board_pantry", "탕비실", "pantry", 260)]),  # 시상식과 사내 행사를 여는 곳
     ("9F", "컴플라이언스", "감사본부장실, Risk 관리, 내부규칙 심의, 고충, 감사", [
         ("top", "audit_office", "감사본부장실", "office", 320),
         ("top", "audit_sec", "비서실", "team", 260),

@@ -344,7 +344,7 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이�
 
 }
 
-function bubble(c, x, y, text, tone, fw, taken, soft = []) {
+function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
   const V = ROOMBOX || VIEW || [0, 0, fw, 1e4];
   c.font = '500 11.6px "Pretendard Variable"';
   const lines = []; let cur = '';
@@ -357,22 +357,24 @@ function bubble(c, x, y, text, tone, fw, taken, soft = []) {
   const cands = [];
   for (const dy of [0, -17, -34, -51, -68, -85, -102, -119, 30, 48, 66]) for (const dx of [0, -0.3, 0.3, -0.55, 0.55, -1.05, 1.05]) cands.push([dx, dy]);
   cands.sort((p, q) => (Math.abs(p[0]) * 40 + Math.abs(p[1])) - (Math.abs(q[0]) * 40 + Math.abs(q[1])));
-  for (const L of [[...taken, ...soft], taken]) { if (found) break; for (const [dx, dy] of cands) { // 얼굴까지 피할 자리가 없으면 글자끼리만이라도 겹치지 않게
+  // 빈 자리를 찾는 순서: 머리 둘레(얼굴·이름표까지 피해서) → 방 전체(얼굴까지 피해서) → 머리 둘레(글자만 피해서) → 방 전체(글자만 피해서)
+  const near = L => { for (const [dx, dy] of cands) {
     bx = Math.max(V[0] + 4, Math.min(V[2] - 4 - w, x - w / 2 + dx * w)); if (w > V[2] - V[0] - 8) bx = V[0] + 4; by = Math.max(V[1] + 3, y - hh - 8 + dy);
     if (dy > 0) by = y + dy; // 머리 위가 다 찼으면 발밑 쪽
     by = Math.min(by, V[3] - hh - 3);
-    if (!hitAt(L, bx, by)) { found = true; break; }
-  } }
-  if (!found && ROOMBOX) { // 방 안에서 머리 둘레가 다 찼으면 방 전체에서 빈 곳을 훑는다
-    let best = 1e9; for (let yy = V[1] + 4; yy < V[3] - hh - 4; yy += 9) for (let xx = V[0] + 4; xx < V[2] - w - 4; xx += 14) { const d = Math.hypot(xx + w / 2 - x, yy + hh / 2 - y); if (d < best && !hitAt(taken, xx, yy)) { best = d; bx = xx; by = yy; found = true; } } }
+    if (!hitAt(L, bx, by)) return true; } return false; };
+  const wide = L => { let best = 1e9, X, Y; for (let yy = V[1] + 4; yy < V[3] - hh - 4; yy += 9) for (let xx = V[0] + 4; xx <= V[2] - w - 4; xx += 14) { const d = Math.hypot(xx + w / 2 - x, yy + hh / 2 - y); if (d < best && !hitAt(L, xx, yy)) { best = d; X = xx; Y = yy; } } if (X == null) return false; bx = X; by = Y; return true; };
+  const all = [...taken, ...soft];
+  found = near(all) || (!!ROOMBOX && wide(all)) || near(taken) || (!!ROOMBOX && wide(taken));
   if (!found) return; taken.push([bx, by, w, hh]);
   const [bg, line] = { stern: ['#fff0ec', '#c9524a'], sad: ['#eef4fb', '#7f9fc4'], cheer: ['#fff3cf', '#c9a24b'] }[tone] || ['#fffdf8', '#b59a62'];
   c.fillStyle = 'rgba(20,12,6,.18)'; rr(c, bx + 1.5, by + 2, w, hh, 8); c.fill();
   c.fillStyle = bg; c.strokeStyle = line; c.lineWidth = 1.1; rr(c, bx, by, w, hh, 8); c.fill(); c.stroke();
-  const tx = Math.max(bx + 9, Math.min(bx + w - 9, x)), below = by > y; // 꼬리는 언제나 화자의 머리까지 닿는다
-  const ey = below ? by + 0.7 : by + hh - 0.7, tipY = below ? y + 4 : y;
-  c.beginPath(); c.moveTo(tx - 4.5, ey); c.lineTo(x, tipY); c.lineTo(tx + 4.5, ey); c.fill(); c.stroke();
-  c.fillStyle = bg; c.fillRect(tx - 4, below ? by - 0.2 : by + hh - 1.6, 8, 1.8);
+  const tx = Math.max(bx + 9, Math.min(bx + w - 9, x)), below = by > y, ey = below ? by + 0.7 : by + hh - 0.7, tipY = below ? y + 4 : y;
+  if (Math.abs(ey - tipY) <= 30 && Math.abs(tx - x) <= 14) { // 가까우면 꼬리로 화자를 가리킨다
+    c.beginPath(); c.moveTo(tx - 4.5, ey); c.lineTo(x, tipY); c.lineTo(tx + 4.5, ey); c.fill(); c.stroke(); c.fillStyle = bg; c.fillRect(tx - 4, below ? by - 0.2 : by + hh - 1.6, 8, 1.8);
+  } else if (who) { // 멀리 띄운 말풍선은 긴 꼬리로 남의 얼굴과 이름표를 가로지르지 않고, 누구 말인지 이름을 단다
+    c.font = '700 9.6px "Pretendard Variable"'; const nw = c.measureText(who).width + 10; c.fillStyle = line; rr(c, bx + 8, by - 8, nw, 13, 4); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(who, bx + 13, by + 1.6); c.font = '500 11.6px "Pretendard Variable"'; }
   c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));
 }
 
@@ -769,10 +771,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       if (a.moving) continue;
       const y = (ly ?? topY) - 2 - (S0.tag ? 15 : 0);
       if (focus && VIEW && (a.x < VIEW[0] || a.x > VIEW[2] || a.y < VIEW[1] || a.y > VIEW[3] + 30)) continue; // 방에 들어가 있으면 다른 방의 말은 띄우지 않는다
-      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood]);
-      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood]);
+      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title]);
+      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, s.title]);
     }
-    talks.sort((p, q) => p[0] - q[0]).forEach(([, x, y, tx, tone]) => bubble(c, x, y, tx, tone, fl.w, tags, soft));
+    talks.sort((p, q) => p[0] - q[0]).forEach(([, x, y, tx, tone, who]) => bubble(c, x, y, tx, tone, fl.w, tags, soft, who));
     // 밤
     const present = [...actors.values()].filter(a => a.vis).length;
     if (hour < 6 || hour >= 20) {
