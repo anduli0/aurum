@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T17:53+09:00",
+ "generated_at": "2026-12-31T17:55+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 17:53 기준 예측 게시",
+  "label": "12.31 17:55 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,6 +85,30 @@
  ],
  "notes": [
   {
+   "id": "note-nvda-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "엔비디아 예측 노트",
+   "title": "엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "nvda_sr",
+   "tickers": [
+    "NVDA"
+   ]
+  },
+  {
+   "id": "note-tsm-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "TSMC 예측 노트",
+   "title": "TSMC, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "tsm_sr",
+   "tickers": [
+    "TSM"
+   ]
+  },
+  {
    "id": "note-aapl-2026-12-30-b50-s4",
    "kind": "notes",
    "kind_name": "애플 예측 노트",
@@ -97,51 +121,15 @@
    ]
   },
   {
-   "id": "note-alab-2026-12-30-b50-s4",
+   "id": "note-spcx-2026-12-30-b50-s4",
    "kind": "notes",
-   "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스, 석 달 동안 지수보다 40%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "kind_name": "스페이스X 예측 노트",
+   "title": "스페이스X, 평소보다 조용한 흐름 속에 한 달 구간이 40% 폭으로 좁아졌다",
    "date": "2026-12-31",
    "published_at": "2026-12-31T16:41+09:00",
-   "author": "alab_sr",
+   "author": "spcx_sr",
    "tickers": [
-    "ALAB"
-   ]
-  },
-  {
-   "id": "note-amd-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "AMD 예측 노트",
-   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "amd_sr",
-   "tickers": [
-    "AMD"
-   ]
-  },
-  {
-   "id": "note-amzn-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "아마존 예측 노트",
-   "title": "아마존, 석 달 동안 지수보다 14%p 앞섰지만 한 달 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "amzn_sr",
-   "tickers": [
-    "AMZN"
-   ]
-  },
-  {
-   "id": "note-ant-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "앤트로픽 예측 노트",
-   "title": "앤트로픽, 1년 고점까지 2.3% 남겨 둔 채 12개월 상승 확률은 52%",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "ant_sr",
-   "tickers": [
-    "ANT"
+    "SPCX"
    ]
   },
   {
@@ -154,6 +142,18 @@
    "author": "cost_sr",
    "tickers": [
     "COST"
+   ]
+  },
+  {
+   "id": "note-pfe-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "화이자 예측 노트",
+   "title": "화이자, 12개월 상승 확률은 55%이나 한 달 안의 방향은 반반에 가깝다",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "pfe_sr",
+   "tickers": [
+    "PFE"
    ]
   }
  ],
@@ -1427,8 +1427,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 365.7,
-   "chg": -1.36,
+   "price": 365.4,
+   "chg": -1.44,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1447,7 +1447,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 2.0,
+    "chg": 2.1,
     "status": "채점 완료",
     "actual": 370.75
    },
@@ -1468,7 +1468,7 @@
     "prev_median": 395.32,
     "band": 50,
     "conf_hit": 71.7,
-    "chg": 8.1,
+    "chg": 8.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1489,7 +1489,7 @@
     "prev_median": 374.17,
     "band": 50,
     "conf_hit": 44.5,
-    "chg": 2.3,
+    "chg": 2.4,
     "status": "진행 중",
     "actual": null
    }
@@ -1501,8 +1501,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 145.1,
-   "chg": -1.33,
+   "price": 144.76,
+   "chg": -1.56,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1521,7 +1521,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 3.5,
+    "chg": 3.7,
     "status": "채점 완료",
     "actual": 147.06
    },
@@ -1542,7 +1542,7 @@
     "prev_median": 159.47,
     "band": 50,
     "conf_hit": 75.9,
-    "chg": 7.6,
+    "chg": 7.9,
     "status": "진행 중",
     "actual": null
    },
@@ -1563,7 +1563,7 @@
     "prev_median": 150.93,
     "band": 50,
     "conf_hit": 50.6,
-    "chg": 1.9,
+    "chg": 2.1,
     "status": "진행 중",
     "actual": null
    }
@@ -1575,8 +1575,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 449.6,
-   "chg": -0.86,
+   "price": 449.5,
+   "chg": -0.88,
    "tags": [],
    "close": {
     "hz": "close",
