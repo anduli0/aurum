@@ -25,6 +25,7 @@ export async function poll() {
 // 사람 하나의 대화: 그 사람이 있는 대화방의 말을 모두 (단체방에서 자기 말만 남으면 답장이 없는 것처럼 보인다)
 export function roomsOf(ms, id) {
   const k = m => m.t.slice(0, 10) + m.ch, mine = new Set(ms.filter(m => m.from === id || m.to === id || (m.ch.startsWith('dm:') && m.ch.slice(3).split('|').includes(id))).map(k));
+  for (const m of ms) if (m.members?.includes(id)) mine.add(k(m));
   return ms.filter(m => mine.has(k(m)));
 }
 
@@ -286,8 +287,10 @@ export function messenger(el, M, S, me = null) {
   const sorted = M.slice().sort((a, b) => a.t.localeCompare(b.t)), memos = sorted.filter(m => m.kind === 'memo').reverse();
   const rooms = new Map(); for (const m of sorted) if (m.kind !== 'memo') { if (!rooms.has(m.ch)) rooms.set(m.ch, []); rooms.get(m.ch).push(m); }
   const list = [...rooms.entries()].sort((a, b) => b[1].at(-1).t.localeCompare(a[1].at(-1).t));
-  const title = (ch, ms) => ch.startsWith('grp:') ? `${ch.slice(4).split('-')[0]} 약속방 ${new Set(ms.map(m => m.from)).size}명` : ch.slice(3).split('|').filter(i => i !== me).map(i => call(i, me)).join(', ');
-  const pics = (ch, ms) => (ch.startsWith('grp:') ? [...new Set(ms.map(m => m.from))] : ch.slice(3).split('|').filter(i => i !== me)).slice(0, 2).map(i => face(S.get(i))).join('');
+  const mem = ms => ms.find(m => m.members)?.members || [...new Set(ms.map(m => m.from))]; // 단체방 참여자 (말하지 않은 사람도)
+  const title = (ch, ms) => { if (!ch.startsWith('grp:')) return ch.slice(3).split('|').filter(i => i !== me).map(i => call(i, me)).join(', '); const [kind, host] = ch.slice(4).split(/-(.+)/); return `${S.get(host) ? `${call(host)}의 ${kind} 약속` : kind} · ${mem(ms).length}명`; };
+  const _old = (ch, ms) => ch.startsWith('grp:') ? '' : ch.slice(3).split('|').filter(i => i !== me).map(i => call(i, me)).join(', ');
+  const pics = (ch, ms) => (ch.startsWith('grp:') ? mem(ms) : ch.slice(3).split('|').filter(i => i !== me)).slice(0, 2).map(i => face(S.get(i))).join('');
   const draw = () => {
     const memo = st.mode === 'memo';
     const left = memo ? memos.map((m, i) => `<li><button data-r="${i}" class="${st.room === String(i) ? 'on' : ''}"><span class="ms-pic">${face(S.get(m.from))}</span><span class="ms-row"><b>${esc(m.title)}</b><time>${day(m.t)}</time><em>${esc(call(m.from))} → ${esc(call(m.to))}</em></span></button></li>`)
@@ -296,7 +299,7 @@ export function messenger(el, M, S, me = null) {
     if (memo && st.room != null) { const m = memos[+st.room];
       right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>쪽지</b></header><article class="memo"><h4>${esc(m.title)}</h4><dl><dt>보낸 사람</dt><dd><button class="facebtn" data-staff="${m.from}">${face(S.get(m.from))}<span>${esc(call(m.from))}</span></button></dd><dt>받는 사람</dt><dd><button class="facebtn" data-staff="${m.to}">${face(S.get(m.to))}<span>${esc(call(m.to))}</span></button></dd><dt>보낸 때</dt><dd>${day(m.t)} ${kstTime(m.t)}</dd></dl><p>${esc(m.text)}</p></article>`; }
     else if (!memo && rooms.has(st.room)) { const ms = rooms.get(st.room), right_ = me || (st.room.startsWith('dm:') ? st.room.slice(3).split('|')[1] : ms[0].from); let d = '', who_ = '';
-      right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>${esc(title(st.room, ms))}</b></header><div class="ms-log">${ms.map(m => { const nd = day(m.t), brk = nd !== d, same = !brk && who_ === m.from, mine = m.from === right_; d = nd; who_ = m.from;
+      right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>${esc(title(st.room, ms))}</b></header>${st.room.startsWith('grp:') ? `<div class="ms-mem"><span class="faint">참여자</span>${mem(ms).filter(i => S.get(i)).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(call(i))}</span></button>`).join('')}</div>` : ''}<div class="ms-log">${ms.map(m => { const nd = day(m.t), brk = nd !== d, same = !brk && who_ === m.from, mine = m.from === right_; d = nd; who_ = m.from;
         return `${brk ? `<div class="ms-day"><span>${nd}</span></div>` : ''}<div class="ms-b ${mine ? 'r' : 'l'} ${same ? 'same' : ''}">${mine ? '' : same ? '<span class="ms-gap"></span>' : `<button class="facebtn" data-staff="${m.from}" aria-label="${esc(call(m.from))} 프로필">${face(S.get(m.from))}</button>`}<div>${same || (mine && me) ? '' : `<small>${esc(call(m.from, me))}</small>`}<p>${esc(m.text)}</p><time>${kstTime(m.t)}</time></div></div>`; }).join('')}</div>`; }
     el.innerHTML = `<div class="ms ${st.room != null ? 'open' : ''}"><div class="ms-side"><div class="ms-tabs"><button data-m="dm" class="${memo ? '' : 'on'}">대화 ${list.length}</button><button data-m="memo" class="${memo ? 'on' : ''}">쪽지 ${memos.length}</button></div><ul>${left.join('') || `<li class="ms-none">${memo ? '오간 쪽지가 없습니다.' : '나눈 대화가 없습니다.'}</li>`}</ul></div><section class="ms-main">${right}</section></div>`;
     el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; st.room = null; draw(); });

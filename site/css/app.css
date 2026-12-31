@@ -494,3 +494,4 @@ body.gated .top .menu, body.gated .tabbar, body.gated .tape, body.gated #find { 
 .gl-r { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 0 10px 12px; } .gl-r button { background: rgba(255,255,255,.12); color: #fff; border-radius: 99px; padding: 8px 14px; font-size: 13.5px; } .gl-r button:hover { background: rgba(255,255,255,.24); }
 @media (max-width: 760px) { .globe-stage { margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; } }
 .stage-date.up { bottom: auto; top: 6px; }
+.ms-mem { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; max-height: 96px; overflow: auto; } .ms-mem .facebtn span { font-size: 12.5px; }

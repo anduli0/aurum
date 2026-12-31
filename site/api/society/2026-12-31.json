@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "16:41",
+ "as_of": "16:49",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -3191,229 +3191,427 @@
    "t": "2026-12-31T10:50+09:00",
    "ch": "grp:점심-goog_sr",
    "from": "goog_sr",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "goog_sr",
+    "oil_2",
+    "meta_fin_ra",
+    "chairman"
+   ]
   },
   {
    "t": "2026-12-31T10:51+09:00",
    "ch": "grp:점심-goog_sr",
    "from": "oil_2",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "goog_sr",
+    "oil_2",
+    "meta_fin_ra",
+    "chairman"
+   ]
   },
   {
    "t": "2026-12-31T10:51+09:00",
    "ch": "grp:점심-brief_1",
    "from": "brief_1",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "brief_1",
+    "hr_3",
+    "lab_head"
+   ]
   },
   {
    "t": "2026-12-31T10:51+09:00",
    "ch": "grp:점심-comp_1",
    "from": "comp_1",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "comp_1",
+    "comp_4",
+    "macro_12_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:51+09:00",
    "ch": "grp:점심-spcx_biz_ra",
    "from": "spcx_biz_ra",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "spcx_biz_ra",
+    "tsla_biz",
+    "ant_fin_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:51+09:00",
    "ch": "grp:점심-chair_sec2",
    "from": "chair_sec2",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "chair_sec2",
+    "records_3",
+    "comp_2"
+   ]
   },
   {
    "t": "2026-12-31T10:51+09:00",
    "ch": "grp:점심-lab_1_r",
    "from": "lab_1_r",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "lab_1_r",
+    "lab_2_s",
+    "sns_3"
+   ]
   },
   {
    "t": "2026-12-31T10:52+09:00",
    "ch": "grp:점심-goog_sr",
    "from": "meta_fin_ra",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "goog_sr",
+    "oil_2",
+    "meta_fin_ra",
+    "chairman"
+   ]
   },
   {
    "t": "2026-12-31T10:52+09:00",
    "ch": "grp:점심-brief_1",
    "from": "hr_3",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "brief_1",
+    "hr_3",
+    "lab_head"
+   ]
   },
   {
    "t": "2026-12-31T10:52+09:00",
    "ch": "grp:점심-comp_1",
    "from": "comp_4",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "comp_1",
+    "comp_4",
+    "macro_12_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:52+09:00",
    "ch": "grp:점심-spcx_biz_ra",
    "from": "tsla_biz",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "spcx_biz_ra",
+    "tsla_biz",
+    "ant_fin_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:52+09:00",
    "ch": "grp:점심-chair_sec2",
    "from": "records_3",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "chair_sec2",
+    "records_3",
+    "comp_2"
+   ]
   },
   {
    "t": "2026-12-31T10:52+09:00",
    "ch": "grp:점심-lab_1_r",
    "from": "lab_2_s",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "lab_1_r",
+    "lab_2_s",
+    "sns_3"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-goog_sr",
    "from": "chairman",
-   "text": "갈게요."
+   "text": "좋습니다. 나도 함께하지요.",
+   "members": [
+    "goog_sr",
+    "oil_2",
+    "meta_fin_ra",
+    "chairman"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-brief_1",
    "from": "lab_head",
-   "text": "저도 껴 주세요."
+   "text": "시간 됩니다. 같이 합시다.",
+   "members": [
+    "brief_1",
+    "hr_3",
+    "lab_head"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-comp_1",
    "from": "macro_12_ra",
-   "text": "좋아요!"
+   "text": "좋아요!",
+   "members": [
+    "comp_1",
+    "comp_4",
+    "macro_12_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-macro_8_ra",
    "from": "macro_8_ra",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "macro_8_ra",
+    "macro_11_ra",
+    "macro_3_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-spcx_biz_ra",
    "from": "ant_fin_ra",
-   "text": "좋아요!"
+   "text": "좋아요!",
+   "members": [
+    "spcx_biz_ra",
+    "tsla_biz",
+    "ant_fin_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-cafe_0",
    "from": "cafe_0",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "cafe_0",
+    "client_2",
+    "vc"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-chair_sec2",
    "from": "comp_2",
-   "text": "좋아요!"
+   "text": "좋아요!",
+   "members": [
+    "chair_sec2",
+    "records_3",
+    "comp_2"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-alab_fin_ra",
    "from": "alab_fin_ra",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "alab_fin_ra",
+    "mu_sr",
+    "mu_fin"
+   ]
   },
   {
    "t": "2026-12-31T10:53+09:00",
    "ch": "grp:점심-lab_1_r",
    "from": "sns_3",
-   "text": "좋아요!"
+   "text": "좋아요!",
+   "members": [
+    "lab_1_r",
+    "lab_2_s",
+    "sns_3"
+   ]
   },
   {
    "t": "2026-12-31T10:54+09:00",
    "ch": "grp:점심-macro_8_ra",
    "from": "macro_11_ra",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "macro_8_ra",
+    "macro_11_ra",
+    "macro_3_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:54+09:00",
    "ch": "grp:점심-cafe_0",
    "from": "client_2",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "cafe_0",
+    "client_2",
+    "vc"
+   ]
   },
   {
    "t": "2026-12-31T10:54+09:00",
    "ch": "grp:점심-macro_2_ra",
    "from": "macro_2_ra",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "macro_2_ra",
+    "macro_11",
+    "macro_9",
+    "macro_6"
+   ]
   },
   {
    "t": "2026-12-31T10:54+09:00",
    "ch": "grp:점심-alab_fin_ra",
    "from": "mu_sr",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "alab_fin_ra",
+    "mu_sr",
+    "mu_fin"
+   ]
   },
   {
    "t": "2026-12-31T10:55+09:00",
    "ch": "grp:점심-macro_8_ra",
    "from": "macro_3_ra",
-   "text": "좋아요!"
+   "text": "좋아요!",
+   "members": [
+    "macro_8_ra",
+    "macro_11_ra",
+    "macro_3_ra"
+   ]
   },
   {
    "t": "2026-12-31T10:55+09:00",
    "ch": "grp:점심-cost_biz",
    "from": "cost_biz",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "cost_biz",
+    "cost_fin",
+    "macro_7"
+   ]
   },
   {
    "t": "2026-12-31T10:55+09:00",
    "ch": "grp:점심-cafe_0",
    "from": "vc",
-   "text": "좋아요!"
+   "text": "좋습니다. 나도 함께하지요.",
+   "members": [
+    "cafe_0",
+    "client_2",
+    "vc"
+   ]
   },
   {
    "t": "2026-12-31T10:55+09:00",
    "ch": "grp:점심-ce",
    "from": "ce",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "ce",
+    "audit_sec1",
+    "lab_1_s"
+   ]
   },
   {
    "t": "2026-12-31T10:55+09:00",
    "ch": "grp:점심-macro_2_ra",
    "from": "macro_11",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "macro_2_ra",
+    "macro_11",
+    "macro_9",
+    "macro_6"
+   ]
   },
   {
    "t": "2026-12-31T10:55+09:00",
    "ch": "grp:점심-alab_fin_ra",
    "from": "mu_fin",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "alab_fin_ra",
+    "mu_sr",
+    "mu_fin"
+   ]
   },
   {
    "t": "2026-12-31T10:56+09:00",
    "ch": "grp:점심-cost_biz",
    "from": "cost_fin",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "cost_biz",
+    "cost_fin",
+    "macro_7"
+   ]
   },
   {
    "t": "2026-12-31T10:56+09:00",
    "ch": "grp:점심-ce",
    "from": "audit_sec1",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "ce",
+    "audit_sec1",
+    "lab_1_s"
+   ]
   },
   {
    "t": "2026-12-31T10:56+09:00",
    "ch": "grp:점심-macro_2_ra",
    "from": "macro_9",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "macro_2_ra",
+    "macro_11",
+    "macro_9",
+    "macro_6"
+   ]
   },
   {
    "t": "2026-12-31T10:57+09:00",
    "ch": "grp:점심-cost_biz",
    "from": "macro_7",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "cost_biz",
+    "cost_fin",
+    "macro_7"
+   ]
   },
   {
    "t": "2026-12-31T10:57+09:00",
    "ch": "grp:점심-ce",
    "from": "lab_1_s",
-   "text": "좋아요!"
+   "text": "좋아요!",
+   "members": [
+    "ce",
+    "audit_sec1",
+    "lab_1_s"
+   ]
   },
   {
    "t": "2026-12-31T10:57+09:00",
    "ch": "grp:점심-macro_2_ra",
    "from": "macro_6",
-   "text": "저도 껴 주세요."
+   "text": "저도 껴 주세요.",
+   "members": [
+    "macro_2_ra",
+    "macro_11",
+    "macro_9",
+    "macro_6"
+   ]
   },
   {
    "t": "2026-12-31T11:28+09:00",
@@ -3440,7 +3638,12 @@
    "t": "2026-12-31T11:33+09:00",
    "ch": "grp:점심-records_3",
    "from": "records_3",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "records_3",
+    "records_0",
+    "records_2"
+   ]
   },
   {
    "t": "2026-12-31T11:34+09:00",
@@ -3453,31 +3656,57 @@
    "t": "2026-12-31T11:34+09:00",
    "ch": "grp:점심-lab_4_r",
    "from": "lab_4_r",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "lab_4_r",
+    "lab_8",
+    "lab_7_r"
+   ]
   },
   {
    "t": "2026-12-31T11:34+09:00",
    "ch": "grp:점심-or_biz",
    "from": "or_biz",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "or_biz",
+    "or_biz_ra",
+    "or_fin_ra"
+   ]
   },
   {
    "t": "2026-12-31T11:34+09:00",
    "ch": "grp:점심-macro_4",
    "from": "macro_4",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "macro_4",
+    "macro_4_ra",
+    "goog_sr",
+    "kr_sr"
+   ]
   },
   {
    "t": "2026-12-31T11:34+09:00",
    "ch": "grp:점심-amzn_sr",
    "from": "amzn_sr",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "amzn_sr",
+    "head_bigtech",
+    "amzn_biz"
+   ]
   },
   {
    "t": "2026-12-31T11:34+09:00",
    "ch": "grp:점심-records_3",
    "from": "records_0",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "records_3",
+    "records_0",
+    "records_2"
+   ]
   },
   {
    "t": "2026-12-31T11:35+09:00",
@@ -3490,73 +3719,136 @@
    "t": "2026-12-31T11:35+09:00",
    "ch": "grp:점심-lab_4_r",
    "from": "lab_8",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "lab_4_r",
+    "lab_8",
+    "lab_7_r"
+   ]
   },
   {
    "t": "2026-12-31T11:35+09:00",
    "ch": "grp:점심-or_biz",
    "from": "or_biz_ra",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "or_biz",
+    "or_biz_ra",
+    "or_fin_ra"
+   ]
   },
   {
    "t": "2026-12-31T11:35+09:00",
    "ch": "grp:점심-macro_4",
    "from": "macro_4_ra",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "macro_4",
+    "macro_4_ra",
+    "goog_sr",
+    "kr_sr"
+   ]
   },
   {
    "t": "2026-12-31T11:35+09:00",
    "ch": "grp:점심-amzn_sr",
    "from": "head_bigtech",
-   "text": "저요!"
+   "text": "시간 됩니다. 같이 합시다.",
+   "members": [
+    "amzn_sr",
+    "head_bigtech",
+    "amzn_biz"
+   ]
   },
   {
    "t": "2026-12-31T11:35+09:00",
    "ch": "grp:점심-records_3",
    "from": "records_2",
-   "text": "좋아요!"
+   "text": "좋아요!",
+   "members": [
+    "records_3",
+    "records_0",
+    "records_2"
+   ]
   },
   {
    "t": "2026-12-31T11:36+09:00",
    "ch": "grp:점심-tsla_biz_ra",
    "from": "tsla_biz_ra",
-   "text": "오늘 점심 같이 하실 분! 12층에서 봬요."
+   "text": "오늘 점심 같이 하실 분! 12층에서 봬요.",
+   "members": [
+    "tsla_biz_ra",
+    "tsla_biz",
+    "ant_fin"
+   ]
   },
   {
    "t": "2026-12-31T11:36+09:00",
    "ch": "grp:점심-lab_4_r",
    "from": "lab_7_r",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "lab_4_r",
+    "lab_8",
+    "lab_7_r"
+   ]
   },
   {
    "t": "2026-12-31T11:36+09:00",
    "ch": "grp:점심-or_biz",
    "from": "or_fin_ra",
-   "text": "저도 껴 주세요."
+   "text": "저도 껴 주세요.",
+   "members": [
+    "or_biz",
+    "or_biz_ra",
+    "or_fin_ra"
+   ]
   },
   {
    "t": "2026-12-31T11:36+09:00",
    "ch": "grp:점심-macro_4",
    "from": "goog_sr",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "macro_4",
+    "macro_4_ra",
+    "goog_sr",
+    "kr_sr"
+   ]
   },
   {
    "t": "2026-12-31T11:36+09:00",
    "ch": "grp:점심-amzn_sr",
    "from": "amzn_biz",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "amzn_sr",
+    "head_bigtech",
+    "amzn_biz"
+   ]
   },
   {
    "t": "2026-12-31T11:37+09:00",
    "ch": "grp:점심-tsla_biz_ra",
    "from": "tsla_biz",
-   "text": "저요!"
+   "text": "저요!",
+   "members": [
+    "tsla_biz_ra",
+    "tsla_biz",
+    "ant_fin"
+   ]
   },
   {
    "t": "2026-12-31T11:37+09:00",
    "ch": "grp:점심-macro_4",
    "from": "kr_sr",
-   "text": "저도 껴 주세요."
+   "text": "저도 껴 주세요.",
+   "members": [
+    "macro_4",
+    "macro_4_ra",
+    "goog_sr",
+    "kr_sr"
+   ]
   },
   {
    "t": "2026-12-31T11:37+09:00",
@@ -3569,7 +3861,12 @@
    "t": "2026-12-31T11:38+09:00",
    "ch": "grp:점심-tsla_biz_ra",
    "from": "ant_fin",
-   "text": "갈게요."
+   "text": "갈게요.",
+   "members": [
+    "tsla_biz_ra",
+    "tsla_biz",
+    "ant_fin"
+   ]
   },
   {
    "t": "2026-12-31T11:38+09:00",
@@ -6417,6 +6714,55 @@
    "text": "'TSMC, 흔들림이 평소의 1.4배로 커져 짧은 기' 노트를 결재했습니다. 고친 곳 4건과 답변을 확인하고 결재했다.",
    "title": "결재 완료",
    "kind": "memo"
+  },
+  {
+   "t": "2026-12-31T16:43+09:00",
+   "ch": "dm:lab_1|lab_deputy",
+   "from": "lab_deputy",
+   "text": "방금 연구소 공동 간부회의 끝났어요.",
+   "th": "2026-12-31T16:43+09:00",
+   "to": "lab_1"
+  },
+  {
+   "t": "2026-12-31T16:43+09:00",
+   "ch": "dm:comp_1|comp_4",
+   "from": "comp_4",
+   "to": "comp_1",
+   "text": "규칙집에서 같은 확인을 반복하는 조항을 표시해 두었습니다. 심의 때 하나로 합칠 수 있는지 봐 주세요.",
+   "title": "중복 확인 절차 건",
+   "kind": "memo"
+  },
+  {
+   "t": "2026-12-31T16:44+09:00",
+   "ch": "dm:lab_1|lab_deputy",
+   "from": "lab_1",
+   "text": "분위기 어땠어요?",
+   "th": "2026-12-31T16:43+09:00",
+   "to": "lab_deputy"
+  },
+  {
+   "t": "2026-12-31T16:45+09:00",
+   "ch": "dm:lab_1|lab_deputy",
+   "from": "lab_deputy",
+   "text": "CIO가 끝까지 버텼어요.",
+   "th": "2026-12-31T16:43+09:00",
+   "to": "lab_1"
+  },
+  {
+   "t": "2026-12-31T16:47+09:00",
+   "ch": "dm:lab_0_r|lab_0_s",
+   "from": "lab_0_r",
+   "text": "재현 코드 돌려 놨어요! 부탁받은 김에요",
+   "th": "2026-12-31T16:47+09:00",
+   "to": "lab_0_s"
+  },
+  {
+   "t": "2026-12-31T16:48+09:00",
+   "ch": "dm:lab_0_r|lab_0_s",
+   "from": "lab_0_s",
+   "text": "부탁은 안 드렸는데… 고마워요",
+   "th": "2026-12-31T16:47+09:00",
+   "to": "lab_0_r"
   }
  ],
  "board": [
@@ -6624,7 +6970,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 57
+   "reach": 60
   }
  ],
  "relations": [],
@@ -6636,7 +6982,7 @@
     "medal": "금상",
     "id": "pfe_sr",
     "bonus": 6,
-    "reason": "결재 통과 19회, 칭찬 10회"
+    "reason": "결재 통과 19회, 칭찬 10회, 사내 정보 공유 1회"
    },
    {
     "medal": "은상",

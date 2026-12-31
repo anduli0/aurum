@@ -16763,7 +16763,9 @@
    "power": 36,
    "rel": {
     "mentor": "hr_0",
-    "mentees": [],
+    "mentees": [
+     "lab_front_0"
+    ],
     "rival": null,
     "collab": []
    },
@@ -40510,6 +40512,240 @@
    "seat": [
     "sns_desk",
     4
+   ]
+  },
+  {
+   "id": "lab_front_0",
+   "name": "Ophelia Pembroke",
+   "title": "연구소 안내 데스크 매니저",
+   "rank": "매니저",
+   "dept": "행정/서무",
+   "room": "lab_lobby",
+   "new": true,
+   "edu": [
+    {
+     "school": "예일대",
+     "degree": "학사",
+     "major": "재무·금융",
+     "year": 2021
+    }
+   ],
+   "career_list": [
+    {
+     "org": "글로벌 전략 컨설팅펌 비즈니스 애널리스트",
+     "years": "2021~2023"
+    },
+    {
+     "org": "글로벌 전략 컨설팅펌 인게이지먼트 매니저",
+     "years": "2023~2026"
+    }
+   ],
+   "career": "전략 컨설팅 출신",
+   "awards": [
+    "CFA",
+    "학부 수석 졸업 (숨마 쿰 라우데)",
+    "사내 최우수 리포트상"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "모범생",
+    "열정적",
+    "자유분방"
+   ],
+   "work_style": "혼자 깊게 파고든 뒤 한 번에 공유한다",
+   "hobby": [
+    "드립 커피",
+    "고양이 집사"
+   ],
+   "strength": "한 번 맡은 종목은 끝까지 판다",
+   "weakness": "경쟁 상대의 성적표를 자꾸 확인한다",
+   "quirk": "\"정리하면\", \"말이 되네요\"",
+   "pride": "이 팀에서 일한다는 게 제 가장 큰 자랑입니다.",
+   "bio": "예일대에서 재무·금융 전공. 직전 경력은 글로벌 전략 컨설팅펌 인게이지먼트 매니저. AURUM에서는 연구소 안내 데스크 매니저 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": -0.61,
+    "trend": -0.93,
+    "risk": 0.72,
+    "conviction": 0.97
+   },
+   "look": {
+    "g": "f",
+    "skin": "#f2c9a8",
+    "hair": "#3a3a44",
+    "style": "twin",
+    "eyes": "#3e6b52",
+    "eye": "sharp",
+    "brow": "arched",
+    "mouth": "cat",
+    "face": "round",
+    "h": 1.03,
+    "suit": "#6b2e35",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#7a1f2b",
+    "tie_kind": "none",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f7b0a0",
+    "hairpin": "pin",
+    "glasses": null,
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": "admin_0",
+    "mentees": [
+     "lab_front_1"
+    ],
+    "rival": null,
+    "collab": []
+   },
+   "duties": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "age": 28,
+   "voice": {
+    "reg": "밝게",
+    "open": [
+     "정리하면,"
+    ]
+   },
+   "seat": [
+    "lab_lobby",
+    0
+   ]
+  },
+  {
+   "id": "lab_front_1",
+   "name": "Hugo Castellano",
+   "title": "연구소 방문객 안내 담당",
+   "rank": "매니저",
+   "dept": "행정/서무",
+   "room": "lab_lobby",
+   "new": true,
+   "edu": [
+    {
+     "school": "프린스턴대",
+     "degree": "학사",
+     "major": "경제학",
+     "year": 2010
+    },
+    {
+     "school": "예일대",
+     "degree": "MBA",
+     "major": "",
+     "year": 2015
+    }
+   ],
+   "career_list": [
+    {
+     "org": "글로벌 투자은행 주식리서치부 어소시에이트",
+     "years": "2015~2020"
+    },
+    {
+     "org": "글로벌 투자은행 섹터 애널리스트",
+     "years": "2020~2026"
+    }
+   ],
+   "career": "셀사이드 리서치 출신",
+   "awards": [
+    "CFA",
+    "국제수학올림피아드 은메달"
+   ],
+   "keywords": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "joined": "2026-12-31",
+   "personality": [
+    "대담함",
+    "호기심 많음",
+    "엉뚱함"
+   ],
+   "work_style": "체크리스트를 만들고 하나씩 지운다",
+   "hobby": [
+    "테니스",
+    "서예"
+   ],
+   "strength": "한 번 맡은 종목은 끝까지 판다",
+   "weakness": "완벽주의라 마감이 아슬아슬하다",
+   "quirk": "\"그냥 말할게요.\", \"끝까지 읽어 봤어요?\"",
+   "pride": "최고가 모인 곳에서 최고 기준으로 일합니다. 그게 AURUM입니다.",
+   "bio": "프린스턴대에서 경제학 전공. 직전 경력은 글로벌 투자은행 섹터 애널리스트. AURUM에서는 연구소 방문객 안내 담당 자리에서 투자 판단 · 결재 · 경영 업무를 맡는다.",
+   "tendency": {
+    "optimism": -0.84,
+    "trend": 0.01,
+    "risk": 0.63,
+    "conviction": 0.05
+   },
+   "look": {
+    "g": "m",
+    "skin": "#cf976c",
+    "hair": "#e3cfa0",
+    "style": "curly",
+    "eyes": "#2f4a6b",
+    "eye": "round",
+    "brow": "arched",
+    "mouth": "smile",
+    "face": "round",
+    "h": 0.95,
+    "suit": "#17181c",
+    "pattern": "pinstripe",
+    "vest": false,
+    "tie": "#1f3a68",
+    "tie_kind": "tie",
+    "shoes": "#3a2418",
+    "bottom": "pants",
+    "beard": "goatee",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f4a39a",
+    "hairpin": null,
+    "glasses": null,
+    "acc": [
+     "cuff",
+     "square"
+    ]
+   },
+   "cover": [],
+   "power": 37,
+   "rel": {
+    "mentor": "lab_front_0",
+    "mentees": [],
+    "rival": null,
+    "collab": []
+   },
+   "duties": [
+    "결재",
+    "경영",
+    "투자 판단"
+   ],
+   "age": 40,
+   "voice": {
+    "reg": "담백",
+    "open": [
+     "그냥 말할게요.",
+     "갑자기 생각났는데,"
+    ]
+   },
+   "seat": [
+    "lab_lobby",
+    1
    ]
   }
  ]

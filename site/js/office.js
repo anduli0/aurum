@@ -16,6 +16,7 @@ const FLOOR_FILL = {
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
+let NOTEAM = null; // 들어가 있는 팀 구획: 팀 이름도 문 위에 적는다
 let NOPLATE = null; // 들어가 있는 방: 방 이름은 문 위에 따로 적는다
 let LOOK = null; // 지사 인테리어 (없으면 본사 기본)
 function paintBackground(fl, hour, books, w) {
@@ -225,6 +226,7 @@ function paintRoom(c, r, fl, books) {
     }
   }
   for (const g of G) {
+    if (g.name === NOTEAM) continue;
     const { x0, y1 } = g;
     // 팻말: 칸막이 모서리에 세운 표지판 (종목팀은 티커와 종목명, 연구실은 연구실 이름)
     const tk = g.tk, nm = tk ? g.name.replace(' 팀', '') : g.name; // 한 줄 팻말: 티커 · 종목명 (연구실은 이름만)
@@ -394,14 +396,14 @@ export async function viewFloor(main, fid, q) {
     </div>`;
   const cv = main.querySelector('#cv'), c = cv.getContext('2d'), stage = main.querySelector('#stage');
   let focus = fl.rooms.find(r => r.id === q?.get?.('room')) || null, ox = 0, oy = 0; // 방 확대: 누른 방 하나만 크게 (ox, oy는 그 방의 왼쪽 위)
-  NOPLATE = null;
+  NOPLATE = NOTEAM = null;
   let WK = { products: [] }; // 그날의 업무 산출물
   let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
   const books = 0;
 
   const fit = () => {
     const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 54), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 62)] : [0, 0, fl.w, fl.h];
-    { const np = focus ? (focus.parent || focus).id : null; if (np !== NOPLATE) { NOPLATE = np; bg = null; } }
+    { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
     ox = rx; oy = ry; scale = focus ? Math.min(2.6, w / rw) : Math.max(0.28, Math.min(1.35, (w / fl.w) * (window.innerWidth <= 760 ? 1.3 : 1))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
@@ -671,17 +673,18 @@ export async function viewFloor(main, fid, q) {
     const { a, x, y } = pick(e);
     if (!a && (fid === '3F' || fid === 'A3') && x > fl.w - 40 && Math.abs(y - CORR_MID) < 50) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if (!a && x < 80 && Math.abs(y - CORR_MID) < 80) { // 엘리베이터: 층 버튼 창
-      const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id)).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
-      popover(`<div class="eyebrow">${br ? '해외 지사 이동' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
-        ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);
+      const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
+      popover(`<div class="eyebrow">${br ? '해외 지사 이동' : fid[0] === 'A' ? '연구소 엘리베이터' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
+        ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : fid[0] === 'A' ? '<p class="small muted" style="margin:8px 0 0">본사는 A3의 구름다리 문으로 건너갑니다.</p>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);
       return;
     }
     if (focus && atDoor(x, y)) { focus = focus.parent || null; fit(); tip(null); return; } // 방문을 누르면 층 전체로 나간다
-    if (a) { tip(null); import('./util.js').then(m => m.openProfile(a.id)); return; }
-    const r = roomAt(fl, x, y); if (!r) return;
+    const r = roomAt(fl, x, y);
     const enter = f => { focus = f; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'nearest' }); };
-    if (!focus) return enter(r); // 처음 누르면 그 방으로 들어간다
-    const seat = r.seats.find(s => !s.screen && Math.abs(s.x - x) < 22 && y > s.y - 24 && y < s.y + 16), sa = seat && actors.get(seat.id);
+    if (!focus && r) { tip(null); return enter(r); } // 층 전체를 볼 때는 무엇을 눌러도 먼저 그 방으로 들어간다 (사람은 방 안에서 누른다)
+    if (a) { tip(null); import('./util.js').then(m => m.openProfile(a.id)); return; }
+    if (!r) return;
+    const seat = r.seats.find(s => !s.screen && Math.abs(s.x - x) < 22 && y > s.y - 36 && y < s.y + 16), sa = seat && actors.get(seat.id);
     if (seat && !(sa?.vis && Math.hypot(sa.x - seat.x, sa.y - seat.y) < 12)) { // 빈자리: 그 사람이 지금 있는 곳으로 간다
       const S0 = stateAt(W, TL, seat.id, st.T);
       if (!S0 || S0.away || !S0.floor) { import('./util.js').then(m => m.openProfile(seat.id)); return; } // 퇴근했거나 출근 전

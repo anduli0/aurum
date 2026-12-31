@@ -208,7 +208,7 @@ class Day:
         """쪽지: 메신저의 대화창보다 조금 격식 있는 글. 제목과 본문이 있다."""
         self.msgs.append({"t": at(self.day, m), "ch": "dm:" + key(a, b), "from": a, "to": b, "text": body, "title": title, "kind": "memo"})
 
-    def dm(self, m, a, b, lines, ch=None):
+    def dm(self, m, a, b, lines, ch=None, members=None):
         """사내 메신저. lines 는 [(보낸 사람, 말)]. ch 가 있으면 단체방."""
         lines = [(w, habit(self.S.get(w), x)) for w, x in lines]
         pw = lambda i: self.S[i]["power"] if i in self.S else 0
@@ -217,7 +217,7 @@ class Day:
             if k:  # 답장 간격은 파워 차이를 따른다: 윗사람이 말을 걸면 바로, 동료에게는 곧, 아랫사람에게는 하던 일을 마치고
                 gap = pw(lines[k - 1][0]) - pw(w)
                 t += .3 if gap >= 12 else 1.3 if gap > -12 else 3 + hash_id(w + x) % 5
-            self.msgs.append({"t": at(self.day, t), "ch": ch or "dm:" + key(a, b), "from": w, "text": x, "th": at(self.day, m),
+            self.msgs.append({"t": at(self.day, t), "ch": ch or "dm:" + key(a, b), "from": w, "text": x, "th": at(self.day, m), **({"members": list(members)} if members else {}),
                               **({} if ch else {"to": b if w == a else a})})
 
     # ---------- 정보 ----------
@@ -564,7 +564,7 @@ def socials(D):
                 if not chat(g, m, 40, "canteen", "lunch"):
                     continue
                 D.dm(m - 40, a, g[1], talk.invite(r, "점심", S, a, g[1])) if len(g) == 2 else \
-                    D.dm(m - 40, a, None, talk.invite(r, "점심", S, a, g[1], group=g), ch=f"grp:점심-{a}")
+                    D.dm(m - 40, a, None, talk.invite(r, "점심", S, a, g[1], group=g), ch=f"grp:점심-{a}", members=g)
     # 저녁: 친밀도를 더 쌓고 싶거나 위로가 필요한 사람이 청한다 (주 3회 정도)
     if D.wd in (1, 3, 4):
         for _ in range(4):
@@ -847,10 +847,11 @@ def gossip(D):
         if mm and mm["to"] in S:
             D.memo(r.randint(9 * 60, 18 * 60), i, mm["to"], mm["title"], mm["body"])
     # 부서 단체방 공지
+    mem = lambda ch: [i for i, s in S.items() if not s.get("branch") and (s["dept"] == "연구소" if "연구소" in ch else s["room"] in ("semi_desk", "semi_head") if "반도체" in ch else s.get("new") and not i.endswith("_ra"))]
     for ch, who, txt, re_ in (("grp:연구소 전체", "lab_sec1", "내일 세미나실 예약 현황 공유드립니다.", [("lab_deputy", "확인했습니다. 오후 두 시는 비워 주세요."), ("lab_3_s", "저희는 그 뒤 시간으로 옮기겠습니다."), ("lab_sec1", "네, 그렇게 바꿔 두겠습니다.")]), ("grp:반도체 데스크", "head_semi", "내일 아침 보고 순서는 어제와 같습니다.", [("nvda_sr", "네, 첫 번째로 준비하겠습니다."), ("amd_sr", "확인했습니다. 저는 두 번째죠?"), ("head_semi", "맞습니다. 한 건에 삼 분입니다.")]),
                          ("grp:신규 입사자 동기방", "brief_3", "인트라넷 교육 일정 올라왔어요. 확인해 주세요!", [(x, y) for x, y in zip([i for i in S if S[i].get("new") and i != "brief_3"], ["확인했어요. 이번엔 몇 층이에요?", "저도 신청했습니다."])])):
         if D.wd < 5:
-            D.dm(r.randint(17 * 60, 18 * 60), who, None, [(who, txt)] + [(w, x) for w, x in re_ if w in S], ch=ch)
+            D.dm(r.randint(17 * 60, 18 * 60), who, None, [(who, txt)] + [(w, x) for w, x in re_ if w in S], ch=ch, members=mem(ch))
 
 
 def rivalry(D):
@@ -939,6 +940,24 @@ def reputation(soc, st, i):
 EXECS = ("chairman", "vc", "cio", "ce", "qh", "hr_0", "lab_head")
 
 
+HIRES = {"2026-12-31": (17 * 60 + 20, "lab_head", ["lab_front_0", "lab_front_1"], "연구소 로비 안내 데스크", "로비를 연 뒤로 안내 데스크가 비어 있습니다. 방문객 접수와 출입 확인, 자료실 열람 안내를 맡을 사람이 필요합니다.")}
+
+
+def hires(D):
+    """인력 요청과 채용: 부서장이 HR에 요청하고, CPO가 승인해 뽑는다."""
+    h = HIRES.get(D.day.isoformat())
+    if not h or any(i not in D.S for i in h[2]):
+        return
+    m, boss, new, where, why = h
+    T = D.S[boss]["title"]
+    D.memo(m, boss, "hr_0", f"인력 요청: {where}", f"{why} {len(new)}명을 요청드립니다.")
+    D.dm(m + 3, "hr_0", boss, [("hr_0", "요청 확인했습니다. 늦어져 죄송합니다. 오늘 안으로 채용 절차를 마치겠습니다."), (boss, "고맙습니다. 방문객이 그냥 돌아가는 일이 없게 서둘러 주세요."), ("hr_0", "네, 배치까지 제가 직접 챙기겠습니다.")])
+    D.memo(m + 12, "hr_0", "hr_5", "채용 일정", f"{where} {len(new)}명 채용 건입니다. 면접 일정과 입사 안내를 맡아 주세요.")
+    D.memo(m + 18, "hr_5", "hr_0", "Re: 채용 일정", "넵! 면접 일정 잡고 입사 안내 자료 준비해 두겠습니다.")
+    D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(D.S[i]['title'] for i in new)}.", ["hr_0", boss] + new)
+    D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청을 CPO가 승인했다. {', '.join(D.S[i]['title'] + ' ' + D.S[i]['name'] for i in new)}. {why.split('. ')[-1]}"})
+
+
 def exec_people(D):
     """임원이 직원과 점심을 하거나 커피를 사며 회사 돌아가는 얘기를 듣고 힘을 북돋운다. 하는지와 방식은 성격이 정한다:
     외향적이고 다정할수록 자주, 외향적이면 점심, 아니면 오후 커피. 과장·CIO는 직원을 방으로 부르기도 한다
@@ -973,7 +992,7 @@ def exec_people(D):
                  ["A", "그건 제가 챙기겠습니다. 다들 잘하고 있어요." if warm else "알겠습니다. 다음 주까지 방법을 찾죠."],
                  ["1", "감사합니다. 힘이 나네요."]]
         ask, bye = ("오늘 점심 제가 살게요. 12층에서 같이 먹어요.", f"좋아요. {m // 60}시 {m % 60}분에 봐요.") if lunch else ("잠깐 커피 한잔해요. 1층 카페로 오세요.", "네, 먼저 가 있을게요.")
-        D.dm(m - 30, x, None, [(x, ask)] + list(zip(g, ["좋습니다. 시간 맞춰 가겠습니다.", "감사합니다. 저도 가겠습니다.", "네, 하던 것만 마치고 바로 가겠습니다."])) + [(x, bye)], ch=f"grp:{'점심' if lunch else '커피'}-{x}")
+        D.dm(m - 30, x, None, [(x, ask)] + list(zip(g, ["좋습니다. 시간 맞춰 가겠습니다.", "감사합니다. 저도 가겠습니다.", "네, 하던 것만 마치고 바로 가겠습니다."])) + [(x, bye)], ch=f"grp:{'점심' if lunch else '커피'}-{x}", members=[x] + g)
         D.add(m, "lunch" if lunch else "coffee", x, place, lines[0][1], dur=dur, with_=g, dlg=lines, topic="회사 이야기")
         for i in g:
             A[i]["mood"] = min(1, A[i]["mood"] + .04)
@@ -1272,6 +1291,7 @@ def simulate(day, roster, stocks, cut=None):
         report_line(D)
         records_routine(D)
         exec_people(D)
+        hires(D)
         socials(D)
         rest(D)
         secretaries(D)

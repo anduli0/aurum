@@ -390,6 +390,11 @@ def build():
         link("brief_0", f"brief_{i}")
     by["brief_2"]["rel"]["collab"].append("hr_2")
 
+    # 2026-12-31: 연구소장의 인력 요청으로 HR이 연구소 로비 안내 데스크 직원 2명을 뽑았다 (society.hires). 기존 직원의 이름과 얼굴이 바뀌지 않게 맨 뒤에 더한다
+    add("lab_front_0", "연구소 안내 데스크 매니저", "매니저", "행정/서무", "lab_lobby", gender="f", new_hire=True)
+    add("lab_front_1", "연구소 방문객 안내 담당", "매니저", "행정/서무", "lab_lobby", new_hire=True)
+    by.update({s["id"]: s for s in staff[-2:]})
+    link("admin_0", "lab_front_0"), link("lab_front_0", "lab_front_1")
     for sid, tone in (("chairman", "#f9d9c2"), ("vc", "#fde6d6")):  # 오너 지시: 회장·부회장은 백인
         by[sid]["look"]["skin"] = tone
     unique_faces(staff)
@@ -431,6 +436,7 @@ def build():
             {"date": staffing.HIRED, "title": "연구소 확대 개편", "text": "부소장직을 새로 두고, 연구실 9곳에 선임연구원과 연구원을 한 명씩 더 배치했다. 해외협력실을 신설해 연구소 별관을 3개 층으로 늘렸다."},
             {"date": staffing.HIRED, "title": "해외 지사 12곳 개소", "text": "런던, 싱가포르, 파리, 뉴욕, 프랑크푸르트, 호찌민, 상하이, 도쿄, 홍콩, 뭄바이, 두바이, 모스크바 지사에 지사장과 파견 선임연구원, 현지 채용 인력을 배치했다."},
             {"date": "2026-12-31", "title": "스트레스테스트 시나리오팀·모델 검증팀 신설", "text": "8F에 두 팀을 새로 뒀다. 시나리오팀은 종목마다 과거 최악의 한 달과 꼬리 충격을 계산해 예측 구간이 견디는지 본다. 검증팀은 예측 쪽과 독립되게 감사본부장에게 보고하며, 예측 오차를 진단하고 결과를 다시 계산해 확인한다."},
+            {"date": "2026-12-31", "title": "연구소 로비 안내 직원 2명 채용", "text": "연구소 로비를 연 뒤 안내 데스크가 비어 있어 연구소장이 HR에 인력을 요청했다. CPO가 승인해 안내 데스크 매니저와 방문객 안내 담당을 뽑았다. 방문객 접수, 출입 확인, 연구 자료실 열람 안내를 맡는다."},
             {"date": "2026-12-31", "title": "HR 신입 채용: Miru", "text": "HR팀에 막내 코디네이터 Miru를 뽑았다. 고려대 국제학부, LSE 인사·조직 석사, 부쉐론 HR 경력. 회사가 가장 기대하는 유망주다."},
             {"date": "2026-12-31", "title": "샌프란시스코 지사 개소", "text": "AI 산업과 연구 동향을 가장 먼저 파악하려고 미국 서부 샌프란시스코에 지사를 열었다. 지사장, 파견 선임연구원, AI 산업 애널리스트, AI 연구·모델 동향 담당, 운영 매니저 5명을 배치했다."},
             {"date": staffing.HIRED, "title": "HR 조직개편: 거시 데스크 3개 팀", "text": "HR이 업무 묶음을 검토해 거시 데스크를 통화·금리팀(FED·지표통계·외환), 자본시장팀(M&A·밸류에이션·배당·지수·펀드), 리스크·실물팀(거시 Risk·선물·섹터·부동산)으로 나누고 낮은 칸막이로 구획했다. 연구소 경제학 연구실의 의견을 받았다."},
@@ -514,6 +520,12 @@ def seats(room, members, by):
         sid = members[0]
         by[sid]["seat"] = [room["id"], 0]
         return [{"id": sid, "x": x + w // 2, "y": y + h // 2 - 12, "big": True}]
+    if room["type"] == "reception":  # 안내 데스크 뒤에 나란히 앉는다
+        out = []
+        for i, sid in enumerate(members):
+            by[sid]["seat"] = [room["id"], i]
+            out.append({"id": sid, "x": x + w // 2 + (i * 2 - len(members) + 1) * 34, "y": y + 96})
+        return out
     if room["type"] == "video":  # 해외 사무소장은 화상 벽의 화면에 나온다
         out = []
         for i, sid in enumerate(members):
