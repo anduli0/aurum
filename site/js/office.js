@@ -294,9 +294,9 @@ function paintRoom(c, r, fl, books) {
     // 팻말: 칸막이 모서리에 세운 표지판 (종목팀은 티커와 종목명, 연구실은 연구실 이름)
     const tk = g.tk, nm = tk ? g.name.replace(' 팀', '') : g.name; // 한 줄 팻말: 티커 · 종목명 (연구실은 이름만)
     c.font = '700 11.4px "Pretendard Variable"'; const w1 = tk ? c.measureText(tk).width + 6 : 0; c.font = '600 10.4px "Pretendard Variable"'; const w2 = c.measureText(nm).width;
-    const pw = w1 + w2 + 14, ph = 16, px = Math.max(x + 8, Math.min(x + w - pw - 8, x0 + 2)), py = Math.min(y1 + 2, y + hh - ph - 4);
+    const pw = w1 + w2 + 14, ph = 16, px = Math.max(x + 8, Math.min(x + w - pw - 8, x0 - 2)), py = Math.max(y + 6, g.y0 - ph - 7); // 팀 바로 위 왼쪽 모서리에 건다 (아래에 달면 아랫줄 팀 것으로 보인다)
     BLOCK.push([px, py, pw, ph]);
-    c.fillStyle = '#3a2a1c'; c.fillRect(px + 4, py - 3, 2, 3); c.fillRect(px + pw - 6, py - 3, 2, 3);
+    c.fillStyle = '#3a2a1c'; c.fillRect(px + 4, py + ph, 2, 4); c.fillRect(px + pw - 6, py + ph, 2, 4);
     c.fillStyle = '#17140f'; rr(c, px, py, pw, ph, 2.5); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = .9; c.stroke();
     c.textAlign = 'left';
     if (tk) { c.fillStyle = '#e2c27a'; c.font = '700 11.4px "Pretendard Variable"'; c.fillText(tk, px + 7, py + 12); }
