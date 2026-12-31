@@ -923,6 +923,49 @@ def newyear(D):
         A[i]["mood"] = min(1, A[i]["mood"] + .02)
 
 
+# 명절과 절기 인사를 돌리는 날 (그 전의 마지막 근무일). shortcut: 음력 명절은 표로 적는다. 2028년 것은 그해가 오기 전에 더한다
+OCCASIONS = {"2027-02-05": ("설", "설 연휴"), "2027-04-30": ("근로자의 날", "근로자의 날"), "2027-09-14": ("추석", "한가위 연휴"), "2027-12-24": ("성탄절", "성탄절"), "2027-12-31": ("연말", "한 해의 마지막 날")}
+
+
+def occasions(D):
+    """명절과 분기 초에 임원이 글을 돌린다. 챙기는 사람만 챙긴다: 다정하고 사교적인 임원은 긴 인사를, 무뚝뚝한 임원은 한 줄을 쓰거나 아무것도 보내지 않는다.
+    분기 첫 근무일에는 회장이 성적표의 숫자로 서한을 낸다 (1월은 신년사가 대신한다)."""
+    S, A, day, r = D.S, D.A, D.day, rng("occasion", D.day.isoformat())
+    execs = [i for i in ("chairman", "vc", "cio", "ce", "qh", "lab_head", "lab_deputy", "audit_head", "hr_0") if i in S]
+    oc = OCCASIONS.get(day.isoformat())
+    if oc:
+        name, rest = oc
+        said = []
+        for i in execs:
+            warm, kind = D.tr[i]["E"], D.tr[i]["A"]
+            if i != "chairman" and warm + kind < 1.08:  # 인사를 잘 챙기지 않는 사람은 보내지 않는다
+                continue
+            k = sum(map(ord, i + name)) % 3
+            line = ([f"{rest} 잘 보내세요! 가족과 맛있는 것 많이 드시고, 일 생각은 두고 가세요.", f"모두 {rest} 즐겁게 보내세요! 돌아오면 제가 커피 한 잔씩 사겠습니다.", f"{rest}이네요. 오랜만에 푹 쉬시고, 좋은 얘기 많이 들고 오세요!"][k] if warm > .58 else
+                    [f"{rest}입니다. 한 해 동안 애쓴 만큼 푹 쉬십시오. 자리를 지키는 야간조에게는 따로 고맙다는 말을 전합니다.", f"{rest} 동안은 숫자를 잊고 쉬십시오. 급한 일은 제가 받겠습니다.", f"다들 고생 많았습니다. {rest}에는 가족 곁에 계십시오."][k] if kind > .55 else
+                    [f"{rest} 잘 보내십시오.", "쉬고 오십시오. 돌아오면 다시 숫자로 봅시다.", f"{rest}입니다. 건강들 챙기십시오."][k])
+            said.append((i, line))
+        if said:
+            D.dm(16 * 60 + 30, said[0][0], None, said, ch=f"grp:{name}-{said[0][0]}", members=execs)
+            lead = max(said, key=lambda x: len(x[1]))
+            D.notices.append({"t": at(day, 16 * 60 + 40), "cat": "인사말", "title": f"[{name} 인사] {S[lead[0]]['title']}", "body": lead[1]})
+            D.say(16 * 60 + 40, "행사", f"{name}을 앞두고 임원 {len(said)}명이 인사를 돌렸다. {len(execs) - len(said)}명은 따로 글을 남기지 않았다.", [i for i, _ in said])
+            for i in A:
+                A[i]["mood"] = min(1, A[i]["mood"] + .02)
+    q1 = next(d for d in (dt.date(day.year, day.month, k) for k in range(1, 8)) if d.weekday() < 5)
+    if day.month in (4, 7, 10) and day == q1:
+        o = ((read_json(DATA.parent / "site" / "api" / "track" / "summary.json") or {}).get("backtest") or {}).get("overall") or {}
+        if o.get("hit"):
+            q = (day.month - 1) // 3
+            body = (f"회장입니다. {q}분기를 닫고 적습니다. 같은 산식으로 되짚어 채점한 방향 적중률은 {o['hit']}%, 예상 범위에 든 비율은 {o['cover']}%입니다. "
+                    + ("범위에 든 비율이 절반에 가까운 것은 우리가 폭을 정직하게 잡고 있다는 뜻입니다. " if abs(o["cover"] - 50) <= 5 else "범위에 든 비율이 절반에서 멀어졌습니다. 폭을 다시 봐야 합니다. ")
+                    + "잘 맞힌 분기보다 틀린 이유를 적어 둔 분기가 오래 남습니다. 이번 분기에도 틀리면 틀렸다고 적읍시다.")
+            D.notices.append({"t": at(day, 9 * 60), "cat": "서한", "title": f"[회장 서한] {day.year}년 {q}분기를 닫으며", "body": body})
+            if D.tr["vc"]["E"] + D.tr["vc"]["A"] > .9:
+                D.dm(9 * 60 + 20, "vc", "chairman", [("vc", "서한 읽었습니다. 틀린 이유를 적자는 말, 본부 회의에서 한 번 더 하겠습니다."), ("chairman", "그렇게 하세요. 길게 말할 것 없습니다.")])
+            D.say(9 * 60, "행사", f"회장이 {q}분기를 닫는 서한을 냈다.", ["chairman"])
+
+
 HOT = {"직설적", "고집 셈", "카리스마", "승부욕 강함", "경쟁적", "대담함", "열정적"}
 COLD = {"과묵함", "냉철함", "쿨함", "예민함", "수줍음", "조용함", "츤데레"}
 
@@ -1590,6 +1633,8 @@ def simulate(day, roster, stocks, cut=None):
     import night
     night.run(D)
     newyear(D)
+    if D.wd < 5:
+        occasions(D)
     aw = awards(D)
     moved = []
     for k, v in st["rel"].items():

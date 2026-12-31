@@ -213,14 +213,14 @@ function people(el, D, P, S) {
   const ids = Object.keys(P.people);
   const top = k => ids.slice().sort((a, b) => P.people[b][k] - P.people[a][k]).slice(0, 8);
   const who = i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${t2(S.get(i))}</span></button>`;
-  const rank = (ttl, col, k, f) => `<div class="panel co-card"><div class="eyebrow">${ttl}</div><table class="t rk"><thead><tr><th>순위</th><th>직원</th><th class="n">${col}</th></tr></thead><tbody>${top(k).map((i, n) => `<tr><td class="num">${n + 1}</td><td>${who(i)}</td><td class="n">${f(P.people[i][k])}</td></tr>`).join('')}</tbody></table></div>`;
+  const thru = P.through ? `${+P.through.slice(5, 7)}.${+P.through.slice(8)}` : '', rank = (ttl, col, k, f, per) => `<div class="panel co-card"><div class="eyebrow">${ttl}</div><p class="small faint" style="margin:2px 0 6px">${per}</p><table class="t rk"><thead><tr><th>순위</th><th>직원</th><th class="n">${col}</th></tr></thead><tbody>${top(k).map((i, n) => `<tr><td class="num">${n + 1}</td><td>${who(i)}</td><td class="n">${f(P.people[i][k])}</td></tr>`).join('')}</tbody></table></div>`;
   el.innerHTML = `<div class="co-grid"><div>
-    <div class="eyebrow" style="margin-bottom:8px">월간 포상 이력</div>
+    <div class="eyebrow" style="margin-bottom:2px">월간 포상 이력</div><p class="small faint" style="margin:0 0 8px">받은 이유의 횟수는 그 달 1일부터 시상일까지 센 것</p>
     ${(P.awards = P.awards.length ? P.awards : D.awards ? [D.awards] : []).length ? `<div class="panel co-card scroll-x"><table class="t rk"><thead><tr><th>달</th><th>상</th><th>직원</th><th>받은 이유</th><th class="n">파워 가점</th></tr></thead><tbody>${P.awards.slice().reverse().flatMap(a => a.winners.map((w, n) => `<tr><td class="num">${n ? '' : esc(a.month)}</td><td><b class="medal m-${w.medal}">${w.medal}</b></td><td>${who(w.id)}</td><td>${esc(w.reason)}</td><td class="n">+${w.bonus}점</td></tr>`)).join('')}</tbody></table></div>` : '<div class="empty">아직 포상이 없습니다. 매달 마지막 영업일에 시상합니다.</div>'}
     </div>
-    <aside>${rank('평판 상위', '평판 (100점 만점)', 'rep', v => v.toFixed(0) + '점')}
-      ${rank('사내 정보통', '소식 전달 횟수', 'shared', v => v + '회')}
-      ${rank('요즘 지친 사람', '스트레스 (100점 만점)', 'stress', v => Math.round(v * 100) + '점')}</aside></div>`;
+    <aside>${rank('평판 상위', '평판 (100점 만점)', 'rep', v => v.toFixed(0) + '점', `${thru} 저녁 기준 · 결재와 칭찬, 포상이 쌓인 값`)}
+      ${rank('사내 정보통', '소식 전달 횟수', 'shared', v => v + '회', `집계 기간 12.14~${thru} · 회의와 대화에서 소식을 전한 횟수`)}
+      ${rank('요즘 지친 사람', '스트레스 (100점 만점)', 'stress', v => Math.round(v * 100) + '점', `${thru} 저녁 기준`)}</aside></div>`;
 }
 
 // ---------- 해외 지사 지구본 ----------

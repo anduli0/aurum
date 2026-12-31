@@ -60,6 +60,9 @@ def day_plan(day, stocks):
         out.append(row(8 * 60 + 40, "주간 채점 집계", 18, "quant_0", "quant_room", 3))
     if day == next(d for d in (dt.date(day.year, 1, k) for k in range(2, 9)) if d.weekday() < 5):
         out.append(row(9 * 60 + 10, f"{day.year}년 시무식", 18, "chairman", "event_hall", 0, "행사"))
+    import society
+    if day.isoformat() in society.OCCASIONS:
+        out.append(row(16 * 60 + 30, f"{society.OCCASIONS[day.isoformat()][0]} 인사", 0, None, None, 0, "행사"))
     if last_business_day(day):
         out.append(row(18 * 60 + 20, "이달의 직원 시상식", 20, "chairman", "event_hall", 0, "행사"))
     for mk, nm in (("PA", "파리"), ("US", "미국")):
