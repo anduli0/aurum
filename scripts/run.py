@@ -33,6 +33,9 @@ def main(offline=False):
         uni = read_json(COMPANY / "universe.json")
     stocks = uni["stocks"]
     log, real = [], []
+    last = max((p.stem for p in (DATA / "runs").glob("*.json")), default="")
+    # 5분마다 도는 실행의 시작·끝을 모두 적으면 하루 수천 건이 된다. 25분에 한 번만 기록하고, 실패와 발행은 늘 기록한다
+    quiet = bool(last) and t0.strftime("%Y%m%d-%H%M%S") < (dt.datetime.strptime(last, "%Y%m%d-%H%M%S") + dt.timedelta(minutes=25)).strftime("%Y%m%d-%H%M%S")
 
     def step(name, actor, room, fn, kind="work"):
         s = now_kst()
@@ -44,6 +47,8 @@ def main(offline=False):
         e_ = now_kst()
         log.append({"step": name, "start": s.isoformat(timespec="seconds"), "end": e_.isoformat(timespec="seconds"), "ok": ok,
                     "detail": res if not ok else None})
+        if quiet and ok:
+            return res
         real.append(events.ev(s.isoformat(timespec="minutes"), "work_start", actor, room, f"{name} 시작합니다.",
                               run_t=s.isoformat(timespec="seconds"), dur=3))
         real.append(events.ev(e_.isoformat(timespec="minutes"), "work_done" if ok else "alert", actor, room,
@@ -101,7 +106,7 @@ def main(offline=False):
     drafts = len(made) + bool(report)
     if drafts:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "admin_2", "library",
-                              f"리포트 초안 {drafts}건을 결재선에 올렸습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/company?tab=sign"))
+                              f"리포트 {drafts}건의 자료를 작성자들에게 넘겼습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/company?tab=sign"))
     import flow
     before = {f["id"] for f in flow.open_flows()}
     step("보고 절차 진행 (검토·수정·협조·결재)", "comp_1", "compliance", flow.advance)
@@ -124,7 +129,7 @@ def main(offline=False):
     society.export(API, read_json(COMPANY / "roster.json"), stocks)
     import records
     rec_ = step("기록 정리 (기록연구팀)", "records_2", "records_desk", records.run)
-    if rec_:
+    if rec_ and not quiet:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "records_2", "records_desk",
                               f"기록 정리: 임시 자료 {rec_['removed']}건 삭제, 겹친 기록 {rec_['slimmed']}건 정리. {(rec_['bytes_before'] - rec_['bytes_after']) / 1024:.0f}KB 줄였습니다.",
                               run_t=now_kst().isoformat(timespec="seconds")))
@@ -132,7 +137,8 @@ def main(offline=False):
         write_json(API / "records.json", rec_)
     write_status(t0, stocks, log, col, notes, extra)
     copy_events()
-    write_json(DATA / "runs" / f"{t0.strftime('%Y%m%d-%H%M%S')}.json", log)
+    if not quiet or any(not l["ok"] for l in log):
+        write_json(DATA / "runs" / f"{t0.strftime('%Y%m%d-%H%M%S')}.json", log)
     return log
 
 
@@ -379,7 +385,7 @@ def write_status(t0, stocks, log, col, notes, extra):
         {"name": "파리 장전", "plan": pa[0].strftime("%H:%M") + " 개장 15분 전" if pa else "-", "status": "휴장" if not pa else (
             "완료" if any(published_tickers(stocks, "PA", day)) else "예정"), "ai": True},
         {"name": "미국 장전", "plan": us[0].strftime("%H:%M") + " 개장 15분 전" if us else "-", "status": "휴장" if not us else "예정", "ai": True},
-        {"name": "장중 갱신", "plan": "30~60분 간격", "start": hm("시세 수집"), "status": st("시세 수집") if "시세 수집" in done else "건너뜀", "ai": False},
+        {"name": "장중 갱신", "plan": "약 5분 간격", "start": hm("시세 수집"), "status": st("시세 수집") if "시세 수집" in done else "건너뜀", "ai": False},
     ]
     if t0.weekday() == 5:
         blocks.append({"name": "주간", "plan": "토요일 오전", "start": hm("만기 예측 채점·백테스트"), "status": "진행",

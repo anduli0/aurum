@@ -31,12 +31,12 @@ class FlowTest(unittest.TestCase):
             if seen[-1] == "검토":
                 self.assertIn("역대급", f["body"])  # 검토는 의견만 낸다. 본문은 작성자가 고친다
                 self.assertFalse((flow.ROOT / "notes" / "r1.json").exists())
-        self.assertEqual(seen, ["검토", "수정", "협조", "결재"])
+        self.assertEqual(seen, ["기안", "검토", "수정", "협조", "결재"])
         r = read_json(flow.ROOT / "notes" / "r1.json")
         self.assertNotIn("역대급", r["body"])
         self.assertLess(r["body"].index("구간 폭은 7%다."), r["body"].index("## 출처"))
         self.assertIn("역대급", r["draft"])
-        self.assertEqual([s["step"] for s in r["approval"]], ["기안", *seen])
+        self.assertEqual([s["step"] for s in r["approval"]], seen)
 
     def test_missing_source_is_held(self):
         f = self.draft("근거는 여기다 [2].")
@@ -48,9 +48,23 @@ class FlowTest(unittest.TestCase):
 
     def test_agent_cannot_invent_numbers(self):
         f = self.draft("가격은 100이다 [1].", [["폭?", "폭은 7%다.", "폭은"]])
+        flow.act(f)
         flow.act(f, {"opinions": [{"text": "폭을 적을 것"}], "talk": [["reviewer", "폭이 없네요."]]})
         flow.act(f, {"changes": [{"before": "", "after": "내년에 250까지 간다."}]})
         self.assertNotIn("250", f["body"])
+
+    def test_author_writes_the_draft(self):
+        src = "핵심 요약: 가격은 100이다 [1].\n\n## 출처\n[1] 야후"
+        mine = "핵심 요약: 지금 가격 100은 구간의 가운데다 [1]. " + "저는 이 자리에서 방향보다 폭을 먼저 봅니다. " * 14
+        f = self.draft(src)
+        flow.act(f, {"title": "가운데에 선 가격 100", "body": mine})
+        self.assertIn("폭을 먼저 봅니다", f["body"])
+        self.assertTrue(f["body"].endswith("[1] 야후") and f["title"] == "가운데에 선 가격 100" and f["stage"] == "검토")
+        for bad in (mine + "목표는 250이다.", mine.replace("[1]", "[3]"), "짧다"):
+            self.tearDown(), self.setUp()
+            f = self.draft(src)
+            flow.act(f, {"body": bad})
+            self.assertEqual(f["body"], src)  # 자료에 없는 숫자·출처, 너무 짧은 글은 받지 않는다
 
     def test_one_step_per_morning_run(self):
         self.draft("가격은 100이다 [1].")

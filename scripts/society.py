@@ -4,7 +4,7 @@
 다음 날의 선택(누구와 커피를 마시고 점심을 먹는지, 결재가 통과되는지, 회의에서 누가 버티는지)이 그 상태에서 나온다.
 
 - 시장 수치(등락률, 예측 확률)는 실제 수집 자료다. 사람 사이의 일(대화, 결재, 회의, 게시글)은 시뮬레이션이며 화면에 그렇게 표시한다.
-- 성격과 관계는 연출과 사내 의견(개인 리포트의 관점)에만 쓰고, 예측 원장의 수치에는 들어가지 않는다(my-company.md §9 한계선).
+- 성격과 관계는 회사 판단의 비계량 요소로 들어간다(house.factors, my-company.md §9 한계선). 퀀트 기준 예측에는 들어가지 않는다.
 - 성별로 판단 성향을 정하지 않는다. 관점의 차이는 개인의 성향 값에서만 나온다.
 - 같은 날을 다시 돌리면 전날 상태에서 다시 계산하므로 두 번 쌓이지 않는다.
 """
@@ -222,7 +222,7 @@ class Day:
             if k:  # 답장 간격은 파워 차이를 따른다: 윗사람이 말을 걸면 바로, 동료에게는 곧, 아랫사람에게는 하던 일을 마치고
                 gap = pw(lines[k - 1][0]) - pw(w)
                 t += .3 if gap >= 12 else 1.3 if gap > -12 else 3 + hash_id(w + x) % 5
-            self.msgs.append({"t": at(self.day, t), "ch": ch or "dm:" + key(a, b), "from": w, "text": x,
+            self.msgs.append({"t": at(self.day, t), "ch": ch or "dm:" + key(a, b), "from": w, "text": x, "th": at(self.day, m),
                               **({} if ch else {"to": b if w == a else a})})
 
     # ---------- 정보 ----------
@@ -852,10 +852,10 @@ def gossip(D):
         if mm and mm["to"] in S:
             D.memo(r.randint(9 * 60, 18 * 60), i, mm["to"], mm["title"], mm["body"])
     # 부서 단체방 공지
-    for ch, who, txt in (("grp:연구소 전체", "lab_sec1", "내일 세미나실 예약 현황 공유드립니다."), ("grp:반도체 데스크", "head_semi", "내일 아침 보고 순서는 어제와 같습니다."),
-                         ("grp:신규 입사자 동기방", "brief_3", "인트라넷 교육 일정 올라왔어요. 확인해 주세요!")):
+    for ch, who, txt, re_ in (("grp:연구소 전체", "lab_sec1", "내일 세미나실 예약 현황 공유드립니다.", [("lab_deputy", "확인했습니다. 오후 두 시는 비워 주세요."), ("lab_3_s", "저희는 그 뒤 시간으로 옮기겠습니다."), ("lab_sec1", "네, 그렇게 바꿔 두겠습니다.")]), ("grp:반도체 데스크", "head_semi", "내일 아침 보고 순서는 어제와 같습니다.", [("nvda_sr", "네, 첫 번째로 준비하겠습니다."), ("amd_sr", "확인했습니다. 저는 두 번째죠?"), ("head_semi", "맞습니다. 한 건에 삼 분입니다.")]),
+                         ("grp:신규 입사자 동기방", "brief_3", "인트라넷 교육 일정 올라왔어요. 확인해 주세요!", [(x, y) for x, y in zip([i for i in S if S[i].get("new") and i != "brief_3"], ["확인했어요. 이번엔 몇 층이에요?", "저도 신청했습니다."])])):
         if D.wd < 5:
-            D.msgs.append({"t": at(D.day, r.randint(17 * 60, 18 * 60)), "ch": ch, "from": who, "text": txt})
+            D.dm(r.randint(17 * 60, 18 * 60), who, None, [(who, txt)] + [(w, x) for w, x in re_ if w in S], ch=ch)
 
 
 def rivalry(D):
@@ -977,6 +977,8 @@ def exec_people(D):
                  ["0", "자료 정리가 늦어지는 게 제일 힘듭니다."],
                  ["A", "그건 제가 챙기겠습니다. 다들 잘하고 있어요." if warm else "알겠습니다. 다음 주까지 방법을 찾죠."],
                  ["1", "감사합니다. 힘이 나네요."]]
+        ask, bye = ("오늘 점심 제가 살게요. 12층에서 같이 먹어요.", f"좋아요. {m // 60}시 {m % 60}분에 봐요.") if lunch else ("잠깐 커피 한잔해요. 1층 카페로 오세요.", "네, 먼저 가 있을게요.")
+        D.dm(m - 30, x, None, [(x, ask)] + list(zip(g, ["좋습니다. 시간 맞춰 가겠습니다.", "감사합니다. 저도 가겠습니다.", "네, 하던 것만 마치고 바로 가겠습니다."])) + [(x, bye)], ch=f"grp:{'점심' if lunch else '커피'}-{x}")
         D.add(m, "lunch" if lunch else "coffee", x, place, lines[0][1], dur=dur, with_=g, dlg=lines, topic="회사 이야기")
         for i in g:
             A[i]["mood"] = min(1, A[i]["mood"] + .04)
@@ -1018,10 +1020,13 @@ def report_line(D):
         steps, title = x.get("steps") or x.get("approval") or [], x["title"][:28]
         people = {}
         for n, st in enumerate(steps):
-            if not st.get("at") or st["at"][:10] != iso or st["who"] not in S or st["step"] == "기안":
+            if not st.get("at") or st["at"][:10] != iso or st["who"] not in S :
                 continue
             who, au, m = st["who"], x["author"], int(st["at"][11:13]) * 60 + int(st["at"][14:16])
             people = {"author": au, "reviewer": x.get("reviewer") or next((z["who"] for z in steps if z["step"] == "검토"), who), "partner": "comp_1", "approver": who}
+            if st["step"] == "기안":
+                D.say(m, "보고", f"[기안] {josa(S[au]['title'], '이', '가')} '{title}' 1안을 써서 {S[x['reviewer']]['title'] if x.get('reviewer') in S else '검토자'}에게 올렸다.", [au])
+                continue
             t = m - 2 * (k % 4)
             if st["step"] == "결재" and x["kind"] == "notes":
                 signed.setdefault((who, m), []).append((au, people["reviewer"], title))
@@ -1306,6 +1311,8 @@ def simulate(day, roster, stocks, cut=None):
            "dissent": D.mk.get("dissent"), "events": events,
            "ai": {"decided": len(D.ai), "used": D.ai_used, "by": "Claude Code agents" if D.ai else None},
            "intents": {i: d["intent"] for i, d in D.ai.items() if d.get("intent")}}
+    began = lambda m: m.get("th", m["t"])  # 대화가 시작된 시각. 시작한 대화는 답장까지 끝을 본다
+    rec["pending"] = [m for m in D.msgs if not past(m) and past({"t": began(m)})]
     # 오늘 중간에 에이전트 결정이 (몇 번이든) 새로 들어와도, 이미 공개한 과거는 그대로 두고 그 뒤부터 새 결정을 따른다
     old = read_json(ROOT / "days" / f"{iso}.json")
     import agents
@@ -1314,6 +1321,10 @@ def simulate(day, roster, stocks, cut=None):
         t0 = f"{iso}T{old['as_of']}"
         for k in ("log", "messenger", "board", "meetings", "notices", "trainings", "events"):
             rec[k] = sorted([x for x in old.get(k, []) if x["t"] <= t0] + [x for x in rec[k] if x["t"] > t0], key=lambda x: x["t"])
+        # 이미 시작한 대화의 남은 답장은 이어서 내보내고, 새 일정에서 앞부분이 이미 지나간 대화는 토막이 되므로 뺀다
+        flow_on = old.get("pending", []) + [m for m in D.msgs if m["t"] > t0 and began(m) > t0]
+        rec["messenger"] = sorted([m for m in old["messenger"] if m["t"] <= t0] + [m for m in flow_on if past(m)], key=lambda x: x["t"])
+        rec["pending"] = [m for m in flow_on if not past(m) and past({"t": began(m)})]
         council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
     if dec:
@@ -1363,9 +1374,10 @@ def export(api, roster, stocks):
         if i in people:
             people[i]["intent"] = t
     write_json(api / "society" / "people.json", {"through": st["through"], "people": people, "awards": st["awards"][-12:], "ai": last.get("ai"),
-                                                 "note": "성격·관계·평판은 사내 시뮬레이션의 상태다. 예측 원장 수치에는 들어가지 않는다."})
+                                                 "note": "성격·관계·평판은 사내 시뮬레이션의 상태이며 회사 판단의 가중에 들어간다. 퀀트 기준 예측에는 들어가지 않는다."})
     write_json(api / "society" / "index.json", days)
     for d in days:
         rec = read_json(ROOT / "days" / f"{d}.json")
         rec.pop("events", None)
+        rec.pop("pending", None)  # 아직 오지 않은 답장은 공개하지 않는다
         write_json(api / "society" / f"{d}.json", rec)

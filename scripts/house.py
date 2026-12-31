@@ -3,7 +3,10 @@
 흐름
   1. 종목팀 직원(Claude 에이전트)이 agents brief 의 forecast_task 를 보고 담당 종목의 1개월·3개월·12개월 방향 의견을 낸다
      (tilt -2~+2, 이유 한 줄). 실제 자료만 근거로 쓴다.
-  2. collect(): 그날 의견을 파워로 가중해 합친다. 파워 = 직급 기본값 + 포상 + 평판, 성격(외향·성실)이 목소리 크기에 조금 더해진다.
+  2. collect(): 그날 의견을 파워 × 비계량 요소(성격·관계)로 가중해 합친다. 파워 = 직급 기본값 + 포상 + 평판.
+     성격: 외향·성실은 목소리 크기, 예민한 사람이 지쳐 있으면 확신을 낮춘다. 늘 낙관적인 사람의 상향은 조금 깎고, 신중한 사람의 상향은 조금 높게 친다(하향은 반대).
+     관계: 친한 사이가 같은 방향이면 겹친 의견으로 보아 낮추고, 경쟁 상대가 같은 결론이거나 친한데도 다르게 말하면 높인다.
+     성격·관계의 영향은 가중치 ±30% 안으로 묶는다. 사람마다 무엇이 얼마나 반영됐는지 원장에 함께 적는다(q, adj, why).
   3. 합친 점수 s(-2~+2)만큼 기대수익을 옮긴다: 연 ±2%p × s (최대 ±4%p). 구간 폭은 기준 예측 그대로.
   4. 원장 data/forecasts/house/<티커>.jsonl 에 추가 전용으로 기록한다. 기준 예측 줄은 그대로 두어 둘을 따로 채점한다.
   5. settle(): 만기가 온 회사 판단 줄마다 의견을 낸 사람의 방향 적중을 정산해 평판·파워를 올리고 내린다.
@@ -23,26 +26,56 @@ HZ = ("1m", "3m", "12m")
 PER_TILT = 0.02  # tilt 1 = 기대수익 연 2%p
 
 
-def weight(s, a, bonus):
-    """의견 가중치: 파워(직급·포상) × 평판, 성격은 목소리 크기에만 약간."""
-    t = s.get("traits") or {}
-    voice = 1 + 0.1 * (t.get("E", .5) - .5) + 0.1 * (t.get("C", .5) - .5)
-    return round(max(1, s["power"] + bonus) * (0.5 + a.get("rep", 50) / 100) * voice, 2)
+def factors(vs, S, traits, stress, rel):
+    """비계량 요소. 같은 종목·기간의 의견 묶음 vs 에 q(가중 배수), adj(성향을 덜어 낸 의견), why(반영한 이유)를 붙인다."""
+    for v in vs:
+        i, t = v["id"], traits.get(v["id"]) or {}
+        opt, why = (S[i].get("tendency") or {}).get("optimism", 0), []
+        q = 1 + 0.2 * (t.get("E", .5) - .5) + 0.2 * (t.get("C", .5) - .5)
+        if t.get("N", 0) * stress.get(i, 0) > .2:
+            q *= 1 - 0.3 * t["N"] * stress[i]
+            why.append("예민한 편인데 지쳐 있어 확신을 낮춰 봄")
+        for o in vs:
+            x = rel.get("|".join(sorted((i, o["id"])))) if o is not v else None
+            if not x or not v["tilt"] or not o["tilt"]:
+                continue
+            same, name = v["tilt"] * o["tilt"] > 0, S[o["id"]]["title"]
+            if same and x["riv"] >= 12:
+                q *= 1.08
+                why.append(f"경쟁 상대({name})와 같은 결론이라 높여 봄")
+            elif same and x["aff"] >= 50:
+                q *= 0.92
+                why.append(f"친한 사이({name})와 같은 방향이라 낮춰 봄")
+            elif not same and x["aff"] >= 50:
+                q *= 1.05
+                why.append(f"친한 사이({name})인데도 다르게 말해 높여 봄")
+        v["q"] = round(max(.7, min(1.3, q)), 3)
+        v["adj"] = round(max(-2, min(2, v["tilt"] - 0.3 * opt)), 2) if v["tilt"] else 0
+        if v["tilt"] and abs(opt) >= .3:
+            more = (v["tilt"] > 0) != (opt > 0)
+            why.append(f"평소 {'낙관적' if opt > 0 else '신중한 편'}이라 {'상향' if v['tilt'] > 0 else '하향'}을 {'더 무겁게' if more else '덜어'} 봄")
+        v["why"] = why
+    return vs
 
 
 def collect(day=None):
-    """그날 결정 파일의 의견을 종목·기간별로 모은다. {(ticker, hz): [{id, tilt, reason, w}]}"""
+    """그날 결정 파일의 의견을 종목·기간별로 모은다. {(ticker, hz): [{id, tilt, reason, w, q, adj, why}]}"""
     import agents
     day = day or now_kst().date()
     dec = agents.load(day) or {}
     S = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
     P = (read_json(REPO / "site" / "api" / "society" / "people.json") or {}).get("people", {})  # 평판·성격·포상 (사내 상태 내보내기)
+    rel = (read_json(DATA / "society" / "state.json") or {}).get("rel", {})  # 어제까지 확정된 관계
     out = {}
     for i, d in (dec.get("people") or {}).items():
         for v in d.get("views", []):
             if i in S:
-                p = P.get(i, {})
-                out.setdefault((v["ticker"], v["hz"]), []).append({"id": i, "tilt": v["tilt"], "reason": v["reason"], "w": weight({**S[i], "traits": p.get("traits")}, p, p.get("bonus", 0))})
+                out.setdefault((v["ticker"], v["hz"]), []).append({"id": i, "tilt": v["tilt"], "reason": v["reason"]})
+    for vs in out.values():
+        factors(vs, S, {i: p.get("traits") for i, p in P.items()}, {i: p.get("stress", 0) for i, p in P.items()}, rel)
+        for v in vs:
+            p = P.get(v["id"], {})
+            v["w"] = round(max(1, S[v["id"]]["power"] + p.get("bonus", 0)) * (0.5 + p.get("rep", 50) / 100) * v["q"], 2)
     return out
 
 
@@ -64,7 +97,7 @@ def issue(stock, views, now=None):
         if key in have:
             continue
         W = sum(v["w"] for v in vs)
-        s = sum(v["w"] * v["tilt"] for v in vs) / W
+        s = sum(v["w"] * v["adj"] for v in vs) / W
         h = quant.trading_days_between(stock["market"], dt.date.fromisoformat(b["as_of"]), dt.date.fromisoformat(b["target"]))
         shift = max(-2 * PER_TILT, min(2 * PER_TILT, s * PER_TILT)) * h / 252  # 기간에 맞춘 로그수익 이동
         m0, sig = math.log(b["median"] / b["base"]), b["sigma"]
@@ -76,7 +109,7 @@ def issue(stock, views, now=None):
                      "issued_at": now.isoformat(timespec="seconds"), "as_of": b["as_of"], "target": b["target"], "base": b["base"],
                      "median": round(b["median"] * f, 2), "lo": round(b["lo"] * f, 2), "hi": round(b["hi"] * f, 2), "band": b["band"], "p_up": p_up,
                      "sigma": sig, "score": round(s, 2), "baseline": {"median": b["median"], "p_up": b["p_up"]},
-                     "views": [{k: v[k] for k in ("id", "tilt", "w", "reason")} for v in sorted(vs, key=lambda v: -v["w"])]})
+                     "views": [{k: v[k] for k in ("id", "tilt", "adj", "w", "q", "why", "reason")} for v in sorted(vs, key=lambda v: -v["w"])]})
     if rows:
         ROOT.mkdir(parents=True, exist_ok=True)
         with p.open("a", encoding="utf-8") as fh:

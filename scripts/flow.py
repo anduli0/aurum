@@ -1,4 +1,4 @@
-"""회사 리포트의 보고 절차. 문서 한 건이 단계를 하나씩 거친다: 기안(1안) → 검토 → 수정(2안) → 협조 → 결재 → 발행.
+"""회사 리포트의 보고 절차. 문서 한 건이 단계를 하나씩 거친다: 기안(작성자가 자료를 받아 1안을 쓴다) → 검토 → 수정(2안) → 협조 → 결재 → 발행.
 
 - 앞 단계의 결과물(그때의 본문과 의견)이 다음 단계의 입력이다. 앞 단계가 끝나지 않으면 다음 단계는 열리지 않는다.
 - 단계마다 처리한 사람, 실제 처리 시각, 오간 말, 의견, 고친 문장(전/후)을 기록한다. 결재가 끝나야 최종본이 발행된다.
@@ -16,15 +16,15 @@ from common import API, DATA, DISCLAIMER, now_kst, read_json, write_json
 
 ROOT = DATA / "reports"
 FLOW = ROOT / "_flow"
-PLAN = {"검토": (9, 0), "수정": (9, 30), "협조": (10, 0), "결재": (10, 30)}  # 근무 시간의 예정 시각 (KST)
-STEP = ["검토", "수정", "협조", "결재"]
+PLAN = {"기안": (8, 30), "검토": (9, 0), "수정": (9, 30), "협조": (10, 0), "결재": (10, 30)}  # 근무 시간의 예정 시각 (KST)
+STEP = ["기안", "검토", "수정", "협조", "결재"]
 NL = chr(10)
 nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", s or ""))
 sents = lambda body: [x.strip() for ln in body.split(NL) if ln.strip() and not ln.startswith(("#", "|", "-", "[")) for x in re.split(r"(?<=다\.)\s+", ln.strip()) if x.strip()]
 
 
 def start(rid, kind, kind_name, title, author, body, sources, tickers, related, reviewer, approver, facts=(), extra=None):
-    """기안. 1안을 결재선에 올린다. 이미 올렸거나 끝난 문서면 None."""
+    """작성자에게 자료(실제 수치로 정리한 초고)를 넘긴다. 작성자가 이 자료로 1안을 쓰는 것이 첫 단계(기안)다. 이미 넘겼거나 끝난 문서면 None."""
     if (ROOT / kind / f"{rid}.json").exists() or (FLOW / f"{rid}.json").exists() or (ROOT / "_held" / f"{rid}.json").exists():
         return None
     now = now_kst()
@@ -35,13 +35,16 @@ def start(rid, kind, kind_name, title, author, body, sources, tickers, related, 
         plan[s] = last.isoformat(timespec="minutes")
     write_json(FLOW / f"{rid}.json", {
         "id": rid, "kind": kind, "kind_name": kind_name, "title": title, "author": author, "reviewer": reviewer, "partner": "comp_1", "approver": approver,
-        "date": now.date().isoformat(), "drafted_at": now.isoformat(timespec="minutes"), "stage": "검토", "plan": plan, "tickers": list(tickers), "related": list(related),
-        "sources": sources, "facts": [list(f) for f in facts], "extra": extra or {}, "body": body, "versions": [{"v": 1, "by": author, "at": now.isoformat(timespec="minutes"), "body": body}],
-        "steps": [{"who": author, "step": "기안", "result": "기안", "at": now.isoformat(timespec="minutes"), "talk": [], "note": "1안을 올렸다"}]})
+        "date": now.date().isoformat(), "drafted_at": now.isoformat(timespec="minutes"), "stage": "기안", "plan": plan, "tickers": list(tickers), "related": list(related),
+        "sources": sources, "facts": [list(f) for f in facts], "extra": extra or {}, "body": body, "versions": [], "steps": []})
     return rid
 
 
 # ---------- 단계마다의 스크립트 처리 (에이전트 결정이 없을 때) ----------
+def _draft(f, banned):
+    return {"result": "기안", "note": "자료를 정리한 초고를 1안으로 올렸다", "talk": []}
+
+
 def _review(f, banned):
     """검토자가 1안을 읽고 의견을 낸다. 의견은 모두 본문에서 실제로 찾은 것이다."""
     ops, talk = [], []
@@ -91,14 +94,22 @@ def _sign(f, banned):
                      ["author", next((c["after"] or "쓰지 않는 표현을 뺐습니다." for s in f["steps"] for c in s.get("changes", [])), "막히는 곳이 없다고 했습니다.")[:60]], ["approver", "좋습니다. 결재합니다."]]}
 
 
-AUTO = {"검토": _review, "수정": _revise, "협조": _comply, "결재": _sign}
-WHO = {"검토": "reviewer", "수정": "author", "협조": "partner", "결재": "approver"}
+AUTO = {"기안": _draft, "검토": _review, "수정": _revise, "협조": _comply, "결재": _sign}
+WHO = {"기안": "author", "검토": "reviewer", "수정": "author", "협조": "partner", "결재": "approver"}
 
 
 def _clean(f, stage, d, banned):
     """에이전트 결정 검사: 형식, 본문에 있는 문장인지, 새 숫자를 지어내지 않았는지."""
     talk = [[w, str(x)[:90]] for w, x in (t for t in d.get("talk", []) if isinstance(t, list) and len(t) == 2) if w in ("author", "reviewer", "partner", "approver")][:8]
     out = {"talk": talk, "by": "agent", "note": str(d.get("note", ""))[:160]}
+    if stage == "기안":  # 작성자가 직접 쓴 본문. 숫자는 받은 자료에 있는 것만, 각주는 자료의 출처만. 주석·출처는 자료의 것을 그대로 붙인다
+        body, title = re.split(r"\n## (?:주석|출처)", str(d.get("body", "")).strip())[0].rstrip(), str(d.get("title") or f["title"]).strip()[:80]
+        ok = nums(f["body"]) | nums(f["title"]) | nums(" ".join(a for _, a, _ in f["facts"]))
+        cited = {int(n) for n in re.findall(r"\[(\d+)\]", body)}
+        if len(body) < 300 or not body.startswith("핵심 요약:") or not cited or not cited <= {x["n"] for x in f["sources"]} or not nums(body) | nums(title) <= ok or banned(body + title):
+            return None
+        tail = re.search(r"\n## (주석|출처)", f["body"])
+        return {**out, "result": "기안", "title": title, "body": body + (NL + f["body"][tail.start():] if tail else ""), "note": out["note"] or "자료를 읽고 1안을 썼다"}
     if stage == "검토":
         ops = [{"kind": str(o.get("kind", "의견"))[:6], "target": str(o.get("target", ""))[:300], "text": str(o["text"])[:200]} for o in d.get("opinions", []) if isinstance(o, dict) and o.get("text")][:6]
         ops = [o for o in ops if not o["target"] or o["target"] in f["body"]]
@@ -120,7 +131,10 @@ def act(f, decision=None, now=None):
     now, stage = now or now_kst(), f["stage"]
     d = (_clean(f, stage, decision, lint) if decision else None) or AUTO[stage](f, lint)
     at = now.isoformat(timespec="minutes")
-    s = {"who": f[WHO[stage]], "step": stage, "at": at, **d}
+    s = {"who": f[WHO[stage]], "step": stage, "at": at, **{k: v for k, v in d.items() if k not in ("title", "body")}}
+    if stage == "기안":
+        f["title"], f["body"], f["drafted_at"] = d.get("title", f["title"]), d.get("body", f["body"]), at
+        f["versions"].append({"v": 1, "by": f["author"], "at": at, "body": f["body"]})
     if stage == "수정":
         body, add = f["body"], []
         for c in d["changes"]:
@@ -145,7 +159,7 @@ def act(f, decision=None, now=None):
         write_json(ROOT / "_held" / f"{f['id']}.json", f)
         p.unlink(missing_ok=True)
         return stage
-    f["stage"] = {"검토": "수정" if s["result"] == "수정 요청" else "협조", "수정": "협조", "협조": "결재", "결재": "발행"}[stage]
+    f["stage"] = {"기안": "검토", "검토": "수정" if s["result"] == "수정 요청" else "협조", "수정": "협조", "협조": "결재", "결재": "발행"}[stage]
     if f["stage"] == "발행":
         write_json(ROOT / f["kind"] / f"{f['id']}.json", {
             **{k: f[k] for k in ("id", "kind", "kind_name", "title", "date", "drafted_at", "author", "tickers", "sources", "related", "body")},
@@ -165,6 +179,10 @@ def open_flows():
 def advance(now=None):
     """예정 시각이 된 문서를 다음 단계로 넘긴다. 오전에는 한 번 실행에 한 단계씩만, 늦어진 날(12시 이후)은 밀린 단계를 순서대로."""
     now, n = now or now_kst(), 0
+    live = {f["id"] for f in open_flows()}
+    for d in (FLOW / "decide").glob("*.json"):  # 이미 끝난 문서의 결정 파일은 치운다
+        if d.stem.rsplit(".", 1)[0] not in live:
+            d.unlink()
     for f in open_flows():
         while f["stage"] in STEP and f["plan"][f["stage"]] <= now.isoformat(timespec="minutes"):
             dec = read_json(FLOW / "decide" / f"{f['id']}.{f['stage']}.json")

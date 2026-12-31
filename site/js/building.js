@@ -1,4 +1,4 @@
-import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, nowLabel } from './util.js';
+import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, nowLabel, onFresh } from './util.js';
 import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
@@ -30,7 +30,7 @@ export async function viewBuilding(main) {
   const today = todayKst(), day = days.includes(today) ? today : null;
   const load = async d => { const f = d ? await api(`events/${d}.json`).catch(() => ({ real: [], demo: [] })) : { real: [], demo: [] }; return { evf: f, TL: timeline(W, [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t)), d || today), day: d || today }; };
   await loadWeather();
-  const live = await load(day);
+  let live = await load(day);
   let cur = live;
 
   main.innerHTML = h`
@@ -88,6 +88,7 @@ export async function viewBuilding(main) {
   }
   const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
   draw(); requestAnimationFrame(street); tick();
+  onFresh(cv, async () => { const was = cur === live; live = await load(day); if (was) { cur = live; draw(); } });
   { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = (sg.scrollWidth - sg.clientWidth) / 2; } // 휴대폰: 본관이 가운데
 }
 

@@ -68,7 +68,7 @@ def info_lines(r, it):
 
 def invite(r, kind, S, a, b, group=None):
     if group:
-        return [(a, f"오늘 {kind} 같이 하실 분! 12층에서 봬요."), (group[1], "저요!")] + [(x, r.choice(["갈게요.", "저도 껴 주세요.", "좋아요!"])) for x in group[2:]]
+        return [(a, f"오늘 {kind} 같이 하실 분! 12층에서 봬요."), (group[1], "저요!")] + [(x, r.choice(["갈게요.", "저도 껴 주세요.", "좋아요!"])) for x in group[2:]] + [(a, f"{len(group)}명이네요. 제가 자리 잡아 둘게요.")]
     if kind == "저녁":
         return [(a, r.choice(["오늘 저녁 시간 돼요? 한잔 살게요.", "퇴근하고 저녁 어때요? 할 얘기도 있고요."])), (b, r.choice(["좋아요. 일곱 시쯤?", "오늘 딱 그게 필요했어요."]))]
     return [(a, r.choice([f"오늘 {kind} 같이 해요?", "12층 식당 같이 가요?", "점심 약속 있어요?"])), (b, r.choice(["좋아요! 11시 반?", "콜이요.", "네, 거기서 봬요."]))]

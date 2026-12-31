@@ -1,4 +1,4 @@
-import { api, esc, kstTime, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, REPO_URL } from './util.js';
+import { api, esc, kstTime, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, poll, REPO_URL } from './util.js';
 import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewCompany, viewWorld } from './company.js';
@@ -32,8 +32,9 @@ const routes = [
   [/^\/about$/, 'about', () => hub('about')],
 ];
 
-async function route() {
-  closeModal(); tip(null);
+async function route(again) {
+  const keep = again === true; // 새 자료로 같은 화면을 다시 그릴 때: 보던 위치를 지킨다
+  if (!keep) { closeModal(); tip(null); }
   const raw = location.hash.slice(1) || '/';
   const [path, qs] = raw.split('?');
   const q = new URLSearchParams(qs || '');
@@ -46,9 +47,9 @@ async function route() {
     const m = path.match(re);
     if (!m) continue;
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
-    main.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중</p>';
-    window.scrollTo(0, 0);
-    try { await fn(m, q); } catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
+    const y = window.scrollY;
+    if (!keep) { main.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중</p>'; window.scrollTo(0, 0); }
+    try { await fn(m, q); if (keep) window.scrollTo(0, y); } catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
     return;
   }
   main.innerHTML = '<div class="empty"><b>없는 화면입니다</b><a href="#/" style="color:var(--acc)">빌딩으로 돌아가기</a></div>';
@@ -84,3 +85,9 @@ document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|
 window.addEventListener('hashchange', route);
 chrome();
 route();
+// 1분마다 새 자료 확인. 시세 띠는 바로, 종목·사내 화면은 20초 넘게 만지지 않았을 때 다시 그린다 (빌딩과 층은 각자 이어 그린다)
+let touched = Date.now();
+for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) window.addEventListener(e, () => { touched = Date.now(); }, { passive: true });
+window.addEventListener('aurum:fresh', () => { chrome(); if (Date.now() - touched > 20000 && /^#\/(stocks|company)/.test(location.hash) && !document.querySelector('.sheet')) route(true); });
+poll(); setInterval(poll, 60000);
+document.addEventListener('visibilitychange', poll);

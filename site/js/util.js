@@ -9,6 +9,22 @@ export async function api(path) {
   return cache.get(path);
 }
 
+// 새 자료가 올라왔는지 1분마다 확인한다. 바뀌었으면 받아 둔 것을 비우고 화면에 알린다
+export const onFresh = (el, fn) => { const on = () => el.isConnected ? fn() : window.removeEventListener('aurum:fresh', on); window.addEventListener('aurum:fresh', on); };
+let stamp = null;
+export async function poll() {
+  if (document.hidden) return;
+  const sm = await fetch('api/summary.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null); if (!sm) return;
+  if (stamp && sm.generated_at !== stamp) { cache.clear(); window.dispatchEvent(new Event('aurum:fresh')); }
+  stamp = sm.generated_at;
+}
+
+// 사람 하나의 대화: 그 사람이 있는 대화방의 말을 모두 (단체방에서 자기 말만 남으면 답장이 없는 것처럼 보인다)
+export function roomsOf(ms, id) {
+  const k = m => m.t.slice(0, 10) + m.ch, mine = new Set(ms.filter(m => m.from === id || m.to === id || (m.ch.startsWith('dm:') && m.ch.slice(3).split('|').includes(id))).map(k));
+  return ms.filter(m => mine.has(k(m)));
+}
+
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -240,8 +256,8 @@ export async function openProfile(id) {
         const days = (await api('society/index.json').catch(() => [])).slice(-7).reverse(), out = [];
         for (const d of days) { const X = await api(`society/${d}.json`).catch(() => null); if (!X) continue;
           const cut = X.live ? `${d}T${X.as_of}` : '9999';
-          out.push(...X.messenger.filter(m => m.t.slice(0, 16) <= cut && (m.from === id || m.to === id || m.ch.slice(3).split('|').includes(id)))); }
-        messenger(body, out, S, id);
+          out.push(...X.messenger.filter(m => m.t.slice(0, 16) <= cut)); }
+        messenger(body, roomsOf(out, id), S, id);
       }
       if (b.dataset.t === 'log') {
         const ev = await history(id);

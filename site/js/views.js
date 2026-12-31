@@ -65,7 +65,7 @@ function houseView(f, S) {
   const tilt = t => t > 0 ? `<span class="up">상향 ${t}</span>` : t < 0 ? `<span class="down">하향 ${-t}</span>` : '동의';
   return `<div class="panel" style="margin-top:22px"><h2 class="sec">회사 판단</h2><div class="scroll-x"><table class="t"><tr><th>기간</th><th class="n">상승 확률</th><th class="n">퀀트 기준</th><th class="n">중앙값</th><th>의견 (가중치 순)</th></tr>
     ${H.map(r => `<tr><td>${esc(r.label)}</td><td class="n"><b>${r.p_up}%</b></td><td class="n">${r.baseline.p_up}%</td><td class="n">${price(r.median, f.currency)}</td>
-      <td>${r.views.slice(0, 4).map(v => `<div class="small"><button class="facebtn" data-staff="${v.id}">${face(S.get(v.id))}<span>${esc(S.get(v.id)?.title || v.id)}</span></button> ${tilt(v.tilt)} · ${esc(v.reason)}</div>`).join('')}</td></tr>`).join('')}</table></div>
+      <td>${r.views.slice(0, 4).map(v => `<div class="small"><button class="facebtn" data-staff="${v.id}">${face(S.get(v.id))}<span>${esc(S.get(v.id)?.title || v.id)}</span></button> ${tilt(v.tilt)} · ${esc(v.reason)}${v.why?.length ? `<br><span class="muted">성격·관계 ×${v.q.toFixed(2)}: ${v.why.map(esc).join(', ')}</span>` : ''}</div>`).join('')}</td></tr>`).join('')}</table></div>
     <p class="small muted">맞히면 평판과 파워가 오르고, 틀리면 깎입니다.</p></div>`;
 }
 
@@ -332,7 +332,7 @@ export async function viewOrg(main) {
           ${group('행정/서무', by(s => s.dept === '행정/서무'), 'ops_desk')}
           ${group('정보공유팀 (시사 브리핑·사내 교육)', by(s => s.dept === '정보공유'), 'brief_desk')}
         </ul></li>
-        <li>${node(S.get('lab_head'), ' <small>연구소</small>')}<ul>${S.get('lab_deputy') ? `<li>${node(S.get('lab_deputy'))}</li>` : ''}${group('연구실 9개 (실장·선임연구원·연구원)', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs')}${group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room')}${group('해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳', by(s => !!s.branch), null)}${group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')}</ul></li>
+        <li>${node(S.get('lab_head'), ' <small>연구소</small>')}<ul>${S.get('lab_deputy') ? `<li>${node(S.get('lab_deputy'))}</li>` : ''}${group('연구실 9개 (실장·선임연구원·연구원)', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs')}${group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room')}${group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)}${group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')}</ul></li>
         <li>${node(S.get('audit_head'), ' <small>컴플라이언스 · 서열 밖 거부권</small>')}<ul>${group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance')}${group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')}</ul></li>
       </ul></li></ul></div>`;
     }
@@ -393,14 +393,15 @@ export async function viewAbout(main) {
       <ul class="credo">${cul.credo.map(c => `<li>${esc(c)}</li>`).join('')}</ul><p class="muted">${cul.ritual.map(esc).join(' · ')}</p></div></section>
     <section class="about-sec"><div class="lab">B<b>일하는 방식</b></div><div><p>리서치 하우스, 전략 컨설팅, 사모펀드의 운영 관행을 정리해 부서마다 맞는 것을 가져왔습니다.</p>
       ${cul.practice.map(p => `<h3 class="ph">${esc(p.from)} → ${esc(p.to)}</h3><ul class="muted">${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`).join('')}</div></section>
-    <section class="about-sec"><div class="lab">I<b>회사 소개</b></div><div><p>직원 ${S.size}명은 모두 AI 캐릭터입니다. 애널리스트부터 회장까지 각자 성격과 분석 성향이 다르고, 성과에 따라 영향력이 달라집니다. 성격과 관계는 화면 연출과 토론 상대를 정할 뿐, 예측 수치의 가중에는 성적만 들어갑니다.</p>
+    <section class="about-sec"><div class="lab">I<b>회사 소개</b></div><div><p>직원 ${S.size}명은 모두 AI 캐릭터입니다. 애널리스트부터 회장까지 각자 성격과 분석 성향이 다르고, 성과에 따라 영향력이 달라집니다. 성격과 관계는 회사 판단에 비계량 요소로 들어갑니다. 늘 낙관적인 사람의 상향은 조금 덜어 보고, 친한 사이의 같은 의견은 낮춰 보며, 경쟁 상대가 같은 결론을 내면 높여 봅니다. 누구의 의견이 왜 더 무겁게 반영됐는지는 종목 화면에 그대로 적습니다.</p>
+      <p>리포트는 직원들이 씁니다. 담당자가 기안하고, 상사가 검토해 돌려보내고, 고쳐서 다시 올리고, 협조와 결재를 거쳐 발행합니다. 오간 의견과 고친 문장은 사내의 결재 기록에 남습니다.</p>
       <p class="muted">분석 종목 23개 · 5개 섹터 데스크 · 미국과 파리 두 거래소 · 오늘 시가부터 5년까지 10개 기간</p></div></section>
     <section class="about-sec"><div class="lab">II<b>예측 방법</b></div><div><div class="flow">
-      ${[['8F', '1 · 스크립트', '퀀트 기준 예측', '과거 수익률과 변동성으로 기간별 분포. "의견 없는 상태"의 기준선.'],
-        ['5F', '2 · AI', '애널리스트 조정', '수석이 근거 등급(A·B·C)을 붙여 중앙값을 옮긴다. 등급이 낮을수록 폭이 작다.'],
-        ['8F', '3 · 스크립트', '위원회 집계', '종목팀·기술적분석·거시·연구소를 과거 성적 가중(0.5~2배)으로 합친다.'],
-        ['8F', '4 · 스크립트', '안정화', '작은 흔들림은 버리고, 큰 변경에는 사유를 요구한다.']].map(([f, k, b, s]) => `<button onclick="location.hash='#/floor/${f}'"><span class="k">${k}</span><b>${b}</b><span>${s}</span></button>`).join('')}
-      </div><p class="small muted">지금 가동 중인 것은 1단계(퀀트 기준 예측)입니다. 장기 기대수익은 연 6%로 두고, 최근 변동성(EWMA)과 장기 변동성을 기간에 따라 섞어 50% 구간을 정합니다. 6개월 이상 기간의 상승 확률에는 그 종목이 과거 같은 기간에 실제로 오른 빈도를 섞습니다. 상장 후 250거래일 미만이면 구간을 1.5배 넓힙니다.</p></div></section>
+      ${[['8F', '1 · Quant', '기준 예측', '과거 수익률과 변동성으로 기간별 분포를 낸다. "의견 없는 상태"의 기준선.'],
+        ['5F', '2 · 종목팀', '직원 의견', '수석과 담당 애널리스트가 1·3·12개월 방향과 이유를 낸다.'],
+        ['9F', '3 · 위원회', '회사 판단', '직급·평판·성적에 성격과 관계를 더해 의견을 합치고 기준 예측을 옮긴다.'],
+        ['8F', '4 · Quant', '나란히 채점', '기준 예측과 회사 판단을 따로 채점한다. 맞힌 사람은 평판과 파워가 오른다.']].map(([f, k, b, s]) => `<button onclick="location.hash='#/floor/${f}'"><span class="k">${k}</span><b>${b}</b><span>${s}</span></button>`).join('')}
+      </div><p class="small muted">회사 판단은 1·3·12개월에 내며, 의견이 기대수익을 옮기는 폭은 연 4%p까지, 성격과 관계가 한 사람의 가중치를 바꾸는 폭은 30%까지입니다. 장기 기대수익은 연 6%로 두고, 최근 변동성(EWMA)과 장기 변동성을 기간에 따라 섞어 50% 구간을 정합니다. 6개월 이상 기간의 상승 확률에는 그 종목이 과거 같은 기간에 실제로 오른 빈도를 섞습니다. 상장 후 250거래일 미만이면 구간을 1.5배 넓힙니다.</p></div></section>
     <section class="about-sec"><div class="lab">III<b>채점 방법</b></div><div><p>모든 예측은 발행 시각과 함께 추가 전용 원장에 기록하고 고치지 않습니다. 만기가 되면 절대 오차율, 방향 적중, 50% 구간 포함, 분위수 손실로 자동 채점합니다. 대표 성적은 기준선(어제 종가 그대로) 대비 스킬 점수입니다.</p>
       <p>긴 기간은 매일 낸 예측의 기간이 겹쳐 독립된 표본이 아닙니다. 그래서 겹침을 감안한 유효 표본 수를 함께 적고, 표본이 30 미만이면 색을 입히지 않습니다. 개장 15분 전 이후에 기록된 오늘 예측은 지각으로 표시하고 채점에서 뺍니다.</p></div></section>
     <section class="about-sec"><div class="lab">IV<b>한계와 면책</b></div><div><p>예측은 적중을 보장하지 않습니다. 단기 기간에서 기준선을 이기기는 매우 어렵고, 기준선을 못 이기는 기간은 성적표에 그대로 보입니다. 시세는 무료 제공처의 지연 시세이며, 모든 시각은 KST입니다. 빌딩 화면의 업무 연출은 이벤트 기록의 재연이고, AI 부서 가동 전의 장면은 시연으로 표시합니다.</p>

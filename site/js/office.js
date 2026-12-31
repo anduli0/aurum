@@ -1,9 +1,9 @@
-import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel, temperOf, liveMood, fav } from './util.js';
+import { api, esc, h, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel, temperOf, liveMood, fav } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
-import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART } from './local.js';
+import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART, PANTRYLOOK, drawPantry } from './local.js';
 
 const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
@@ -75,7 +75,7 @@ function plank(c, x, y, w, hh, [a, b], vertical) {
 }
 
 function paintRoom(c, r, fl, books) {
-  const [x, y, w, hh] = r.rect, RL = ROOMLOOK[r.id], pal = RL?.pal || THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
+  const [x, y, w, hh] = r.rect, RL = ROOMLOOK[r.id], pal = RL?.pal || (r.type === 'pantry' && PANTRYLOOK[fl.id]) || THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
   const fp = RL?.pat || FLOORPAT[fl.id]?.[r.type];
   if (fp) floorPattern(c, fp, x, y, w, hh, pal); // 지사: 나라마다 다른 바닥재
   else if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc' || r.type === 'canteen' || r.type === 'cafe') {
@@ -120,6 +120,7 @@ function paintRoom(c, r, fl, books) {
       break;
     }
     case 'pantry': {
+      if (PANTRYLOOK[fl.id]) { drawPantry(c, fl.id, r.rect); break; } // 지사는 나라마다 다른 탕비실
       c.fillStyle = LOOK?.table[0] || '#5a4636'; c.fillRect(x + 10, y + 10, w - 20, 22); // 조리대: 지사 목재색 c.fillStyle = '#efe8da'; c.fillRect(x + 10, y + 10, w - 20, 4);
       c.fillStyle = '#2b2b2b'; rr(c, x + 24, y + 2, 20, 24, 3); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(x + 30, y + 16, 8, 2); // 커피 머신
       c.fillStyle = '#d6d6d6'; rr(c, x + w - 40, y + 2, 24, 30, 2); c.fill();
@@ -362,7 +363,7 @@ export async function viewFloor(main, fid, q) {
   const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
-      ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${THEME[fid] ? ` · 인테리어: ${THEME[fid].note}` : ''}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
+      ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
       <div class="nav">${br ? '' : '<a class="btn ghost" href="#/">빌딩으로</a>'}
         ${near(idx - 1) ? `<a class="btn ghost" href="#/floor/${near(idx - 1)}" aria-label="위층">▲ ${near(idx - 1)}</a>` : ''}
         ${idx >= 0 && near(idx + 1) ? `<a class="btn ghost" href="#/floor/${near(idx + 1)}" aria-label="아래층">▼ ${near(idx + 1)}</a>` : ''}</div>
@@ -415,6 +416,7 @@ export async function viewFloor(main, fid, q) {
     main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
   }
   await loadDay();
+  onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
   const prevDay = () => days.filter(d => d < today).pop();

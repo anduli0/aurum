@@ -313,7 +313,7 @@ def build():
     for sid, n in (("quant_0_ra", [0, 3]), ("quant_1_ra", [1, 4]), ("quant_2_ra", [2])):
         by[sid]["nights"] = n
 
-    # 관계: 사수·부사수, 경쟁, 협력 (화면 연출에만 쓰고 수치 가중에는 쓰지 않는다)
+    # 관계: 사수·부사수, 경쟁, 협력 (회사 판단의 비계량 요소로도 쓴다: house.factors)
     def link(mentor, mentee):
         by[mentee]["rel"]["mentor"] = mentor
         by[mentor]["rel"]["mentees"].append(mentee)
