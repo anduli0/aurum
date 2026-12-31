@@ -388,12 +388,11 @@ export async function viewFloor(main, fid, q) {
           <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
           <div class="chips" id="spd">${[1, 10, 30, 60].map(s => `<button data-s="${s}" class="${s === 30 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="300" max="1439" step="1" id="rng" aria-label="시각 선택">
-          <div class="chips" id="scene">${[['출근', 351], ['아침 구호', 374.6], ['보고', 392], ['커피', 640], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]].map(([l, m]) => `<button data-t="${m}">${l}</button>`).join('')}</div>
-          <select id="jump" aria-label="이벤트로 건너뛰기"></select>
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
           <span class="replay-badge" id="badge" style="display:flex;gap:6px;margin-left:auto"></span>
         </div>
+        <div id="cats" class="cats"></div>
       </div>
       <aside class="panel info-panel" id="info"></aside>
     </div>`;
@@ -407,7 +406,7 @@ export async function viewFloor(main, fid, q) {
   const fit = () => {
     const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 8, focus.rect[1] - (focus.row === 'top' ? 8 : 47), focus.rect[2] + 16, focus.rect[3] + (focus.row === 'top' ? 46 : 55)] : [0, 0, fl.w, fl.h];
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
-    ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw) : Math.max(0.5, Math.min(1.7, (w / fl.w) * (window.innerWidth <= 760 ? 2 : 1.15))); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     cv.width = rw * scale * dpr; cv.height = rh * scale * dpr;
     cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px';
@@ -425,11 +424,28 @@ export async function viewFloor(main, fid, q) {
     TL = timeline(W, evs, st.day);
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
-    main.querySelector('#jump').innerHTML = `<option value="">이벤트로 건너뛰기 (${onFloor.length})</option>` +
-      onFloor.map(e => `<option value="${mins(e.t)}">${kstTime(e.t)} ${esc(S.get(e.actor)?.title.slice(0, 12) || '')} · ${esc(e.text.slice(0, 18))}${e.demo ? ' (시뮬레이션)' : ''}</option>`).join('');
+    // 이 층에서 있었던 일을 분류별로. 누르면 그 시각, 그 일이 벌어지는 자리로 간다
+    const CAT = [['출퇴근', []], ['아침 구호', ['rally']], ['보고·결재', ['report', 'approve', 'reject', 'report_queue']], ['회의', ['meeting']], ['커피챗', ['coffee']], ['점심·저녁', ['lunch', 'dinner']], ['협의', ['consult']],
+      ['칭찬·질책', ['praise', 'reprimand']], ['업무', ['work_start', 'work_done']], ['휴게', ['rest']], ['발행·접수', ['forecast_publish', 'report_publish', 'client_request']]];
+    const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');
+    const flow = [['출근', 351], ['아침 구호', 374.6], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
+    onFloor.forEach((e, i) => e._i = i);
+    main.querySelector('#cats').innerHTML = CAT.map(([name, types]) => {
+      const L = onFloor.filter(e => types.includes(e.type)); if (types.length && !L.length) return '';
+      const rows = types.length ? L.map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span>${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('')
+        : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span>그 시각부터 다시 본다</span></button></li>`).join('');
+      return `<details class="acc"><summary><span><b>${name}</b></span><span class="tag">${types.length ? L.length + '건' : '하루 흐름'}</span></summary><ul class="cat-l">${rows}</ul></details>`; }).join('');
+    main.querySelectorAll('#cats [data-flow]').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.flow); setMode('replay'); st.T = T; lastT = null; stage.scrollIntoView({ block: 'nearest' }); });
+    main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
+      setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; st.speed = 1; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '1')); // 그 장면은 제 속도로 본다
+      const S0 = stateAt(W, TL, e.actor, T + 1); st.hl = e.actor;
+      if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); location.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
+      const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'center' }); });
     main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
   }
+  if (days.includes(q.get('d'))) st.day = q.get('d');
   await loadDay();
+  if (q.get('t')) { st.mode = 'replay'; st.T = +q.get('t') + .2; st.speed = 1; }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
@@ -447,8 +463,6 @@ export async function viewFloor(main, fid, q) {
   main.querySelectorAll('#spd button').forEach(b => b.onclick = () => { st.speed = +b.dataset.s; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); });
   const rng = main.querySelector('#rng');
   rng.oninput = () => { setMode('scrub'); st.T = st.day === today ? Math.min(+rng.value, realT()) : +rng.value; lastT = null; };
-  main.querySelector('#jump').onchange = e => { if (e.target.value) { setMode('scrub'); st.T = +e.target.value - 1; lastT = null; st.mode = 'replay'; st.speed = 30; } }; // 목록에는 이미 일어난 일만 있다
-  main.querySelectorAll('#scene button').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.t); setMode('replay'); st.T = T; lastT = null; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '30')); st.speed = 30; });
   main.querySelector('#day').onchange = async e => { st.day = e.target.value; await loadDay(); if (st.day !== today) setMode('replay'); };
   main.querySelector('#lab').onchange = e => st.labels = e.target.checked;
 

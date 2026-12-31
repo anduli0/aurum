@@ -495,3 +495,8 @@ body.gated .top .menu, body.gated .tabbar, body.gated .tape, body.gated #find { 
 @media (max-width: 760px) { .globe-stage { margin: 0 -16px; border-radius: 0; border-left: 0; border-right: 0; } }
 .stage-date.up { bottom: auto; top: 6px; }
 .ms-mem { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; max-height: 96px; overflow: auto; } .ms-mem .facebtn span { font-size: 12.5px; }
+body.stage-view main { max-width: 1720px; }
+@media (max-width: 760px) { body.stage-view .office-stage { margin-inline: -14px; border-radius: 0; border-inline: 0; } }
+.cats { margin-top: 12px; } .cat-l { list-style: none; margin: 0; padding: 4px 8px 8px; max-height: 320px; overflow: auto; }
+.cat-l button { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 8px; font: inherit; color: var(--ink); cursor: pointer; }
+.cat-l button:hover { background: var(--panel2); } .cat-l .num { grid-row: span 2; color: var(--acc); font-weight: 600; } .cat-l span:last-child { color: var(--dim); font-size: 13.5px; }

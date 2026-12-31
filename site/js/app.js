@@ -46,6 +46,7 @@ async function route(again) {
   for (const [re, nav, fn] of routes) {
     const m = path.match(re);
     if (!m) continue;
+    document.body.classList.toggle('stage-view', /^\/(floor\/|$)/.test(path)); // 빌딩과 층 화면은 넓게 쓴다
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     const y = window.scrollY;
     if (!keep) { main.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중</p>'; window.scrollTo(0, 0); }
