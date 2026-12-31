@@ -187,8 +187,9 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   // 해외 지사 지구본: 누르면 세계 지도로 간다
   const gx = 836, gy = 58; // 오른쪽 맨 위
   out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 12곳, 지구본 열기"><g class="globe-g">
+    <clipPath id="globe-clip"><circle cx="${gx}" cy="${gy}" r="39"/></clipPath>
     <circle cx="${gx}" cy="${gy}" r="40" fill="#123a5a" stroke="#c9a24b" stroke-width="2"/>
-    <path d="M${gx - 30} ${gy - 18} q14 -10 26 -2 t18 8 q-6 12 -20 10 t-24 -16z M${gx + 4} ${gy + 6} q16 -4 24 6 q-2 16 -14 22 q-12 -8 -10 -28z M${gx - 36} ${gy + 8} q10 2 12 12 q-8 10 -16 4z" fill="#3e7a5a" opacity=".9"/>
+    <path clip-path="url(#globe-clip)" d="M${gx - 30} ${gy - 18} q14 -10 26 -2 t18 8 q-6 12 -20 10 t-24 -16z M${gx + 4} ${gy + 6} q16 -4 24 6 q-2 16 -14 22 q-12 -8 -10 -28z M${gx - 36} ${gy + 8} q10 2 12 12 q-8 10 -16 4z" fill="#3e7a5a" opacity=".9"/>
     <ellipse cx="${gx}" cy="${gy}" rx="40" ry="14" fill="none" stroke="rgba(226,194,122,.45)"/><ellipse cx="${gx}" cy="${gy}" rx="16" ry="40" fill="none" stroke="rgba(226,194,122,.45)"/>
     ${[[-22, -20], [-4, -24], [10, -8], [24, 4], [-30, 0], [30, -16], [14, 18], [-12, 14]].map(([dx, dy]) => `<circle class="beacon" cx="${gx + dx}" cy="${gy + dy}" r="2.4" fill="#ffd27a"/>`).join('')}
     <text x="${gx}" y="${gy + 56}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" letter-spacing="2.5" fill="#e2c27a">GLOBAL OFFICES</text>
