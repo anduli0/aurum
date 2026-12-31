@@ -3,7 +3,7 @@ import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewCompany, viewWorld } from './company.js';
 import { viewInvite, viewGate, allowed, viewGuide } from './letter.js';
-import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout, viewInquiry, viewRules } from './views.js';
+import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout, viewInquiry, viewRules, viewInbox, checkInbox } from './views.js';
 
 const main = document.getElementById('main');
 
@@ -28,6 +28,7 @@ const routes = [
   [/^\/report\/([\w-]+)$/, 'reports', m => viewReport(main, m[1])],
   [/^\/track$/, 'track', (m, q) => viewTrack(main, q)],
   [/^\/rules$/, 'company', () => viewRules(main)],
+  [/^\/inbox$/, 'building', () => viewInbox(main)],
   [/^\/inquiry\/(\d+)$/, 'building', m => viewInquiry(main, m[1])],
   [/^\/org$/, 'about', () => hub('org')],
   [/^\/status$/, 'about', () => hub('status')],
@@ -97,6 +98,7 @@ let touched = Date.now();
 for (const e of ['pointerdown', 'keydown', 'wheel', 'touchmove']) window.addEventListener(e, () => { touched = Date.now(); }, { passive: true });
 window.addEventListener('aurum:fresh', () => { chrome(); if (Date.now() - touched > 20000 && /^#\/(stocks|company)/.test(location.hash) && !document.querySelector('.sheet')) route(true); });
 poll(); setInterval(poll, 60000);
+setTimeout(checkInbox, 2500); window.addEventListener('aurum:fresh', () => setTimeout(checkInbox, 800)); // 새 회신이 오면 봉투가 뜬다
 document.addEventListener('visibilitychange', poll);
 // 펼친 목록은 다른 곳을 누르면 닫힌다
 document.addEventListener('click', e => { for (const d of document.querySelectorAll('details#bsa[open]')) if (!d.contains(e.target)) d.open = false; });

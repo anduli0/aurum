@@ -87,8 +87,8 @@ FLOORS = [
         ("bot", "cpo_office", "CPO실", "office", 240),  # CPO는 HR 층에 있는다 (오너 지시)
         ("bot", "edu_room", "교육실", "meeting", 340),
         ("bot", "f2_pantry", "탕비실", "pantry", 240)]),
-    ("1F", "로비 · 클라이언트", "안내 데스크, 민원 창구, 클라이언트팀, 리포트 라이브러리, 고객 라운지", [
-        ("top", "info_desk", "안내 데스크", "reception", 280),
+    ("1F", "로비 · 클라이언트", "로비 겸 안내 데스크, 민원 창구, 클라이언트팀, 리포트 라이브러리, 고객 라운지", [
+        ("top", "info_desk", "로비 · 안내 데스크", "reception", 280),  # 정문으로 들어오면 바로 닿는 로비가 곧 안내 데스크다
         ("top", "window_desk", "민원 창구", "reception", 230),  # 오너의 질의와 지시를 창구 직원이 받는다
         ("top", "client_desk", "클라이언트팀", "team", 330),
         ("top", "lobby_cafe", "AURUM 카페", "cafe", 300),
@@ -111,7 +111,7 @@ FLOORS = [
         ("bot", "a2_meeting", "토론실", "meeting", 360),
         ("bot", "a2_pantry", "탕비실", "pantry", 260)]),
     ("A1", "연구소 로비", "안내 데스크, 연구 자료실, 방문객 라운지, 연구소 정문", [
-        ("top", "lab_lobby", "연구소 안내 데스크", "reception", 380),
+        ("top", "lab_lobby", "연구소 로비 · 안내 데스크", "reception", 380),
         ("top", "lab_cafe", "연구소 카페", "cafe", 260),  # 연구소는 본사와 따로 카페를 둔다
         ("top", "lab_lounge", "방문객 라운지", "lounge", 400),
         ("bot", "lab_library", "연구 자료실", "library", 400),

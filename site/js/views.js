@@ -407,7 +407,7 @@ export async function openDesk() {
   openModal(`<div class="sheet-body"><div class="eyebrow">1F · 민원 창구</div><h2 class="title" style="font-size:22px">무엇을 도와드릴까요</h2>
     <h3 class="ph">질의</h3><form id="iq" class="desk-f"><textarea name="q" required maxlength="200" rows="2" placeholder="예: 엔비디아 현금흐름은 믿을 만한가 / 금리가 더 오르면 어떤 종목이 힘든가" aria-label="질문"></textarea><button class="btn on">질의 접수</button></form>
     <p class="small muted">맞는 부서로 보내, 담당 어시스턴트가 기안하고 전문가가 검토해 과장 전결로 회신합니다. 다음 갱신(약 5분) 때 나옵니다.</p>
-    ${inq.length ? `<ul class="nl">${inq.slice(0, 6).map(x => `<li><a data-close href="#/inquiry/${x.id}"><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)}</span></a></li>`).join('')}</ul>` : ''}
+    <p><a class="btn" data-close href="#/inbox">답신함 ${inq.length}통</a></p>${inq.length ? `<ul class="nl">${inq.slice(0, 3).map(x => `<li><a data-close href="#/inquiry/${x.id}"><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)}</span></a></li>`).join('')}</ul>` : ''}
     <h3 class="ph" style="margin-top:22px">종목 분석 지시</h3><form id="rq" class="desk-f"><input name="q" required maxlength="40" placeholder="종목명 또는 티커 (예: Netflix, NFLX)" aria-label="종목명 또는 티커"><button class="btn on">접수</button></form>
     <p class="small muted">종목을 확인하면 HR이 담당 팀을 신설하고, 자리가 모자라면 건물관리본부가 방을 새로 냅니다. 미국과 파리 상장 종목을 받습니다.</p>
     ${req.items.length ? `<ul class="nl">${req.items.slice(0, 6).map(x => `<li>${tag(x.status)} <b>${esc(x.name || x.q)}</b> <span class="num faint small">${kstTime(x.at)}</span><br><span class="small">${esc(x.reason)}</span></li>`).join('')}</ul>` : ''}
@@ -415,6 +415,39 @@ export async function openDesk() {
     sh.querySelector('#iq').onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q) window.open(ISSUE + new URLSearchParams({ template: 'inquiry.yml', title: `[질의] ${q.slice(0, 60)}`, question: q }), '_blank', 'noopener'); };
     sh.querySelector('#rq').onsubmit = e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q) window.open(ISSUE + new URLSearchParams({ template: 'stock-request.yml', title: `[종목 요청] ${q}`, kind: '편입', name: q, ticker: q, exchange: '자동', reason: '오너 지시' }), '_blank', 'noopener'); };
   });
+}
+
+// ---------------- 회신 봉투와 답신함 ----------------
+const SEEN = 'aurum_inq_seen';
+const seen = () => { try { return JSON.parse(localStorage.getItem(SEEN)) || []; } catch { return []; } }; // 이 기기에서 열어 본 회신 (없어도 화면은 그대로 돈다)
+const mark = id => { try { localStorage.setItem(SEEN, JSON.stringify([...new Set([...seen(), id])].slice(-300))); } catch { } };
+const letter = (x, S) => { const p = S.get(x.expert), li = a => a.map(t => `<li>${esc(t)}</li>`).join('');
+  return `<article class="letter"><header><div class="lh-mark">A</div><div class="lh-name">AURUM</div><div class="lh-sub">RESEARCH · SEOUL</div></header>
+    <p class="lt-date">${kstTime(x.at)}</p><p class="lt-to">오너께</p><p class="lt-re">물으신 것 · ${esc(x.q)}</p>
+    <p class="lt-main">${esc(x.summary)}</p>${(x.more || []).map(t => `<p>${esc(t)}</p>`).join('')}
+    ${x.basis?.length ? `<h3>근거</h3><ul>${li(x.basis)}</ul>` : ''}${x.flip?.length ? `<h3>생각을 바꿀 조건</h3><ul>${li(x.flip)}</ul>` : ''}${x.deep ? `<h3>덧붙이는 말</h3><p>${esc(x.deep)}</p>` : ''}${x.gaps ? `<h3>확인하지 못한 것</h3><p>${esc(x.gaps)}</p>` : ''}
+    <footer><div><p>${esc(p?.title || '')} 드림</p><p class="lt-name">${esc(p?.name || '')}</p><p class="small">${x.steps.map(s => `${esc(s.step)} ${esc(S.get(s.who)?.title || '')}`).join(' · ')}</p></div><div class="lt-seal">A</div></footer>
+    <p class="lt-fine">AURUM의 회신은 AI가 만든 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></article>`; };
+export async function openLetter(x) { const S = await staff(); mark(x.id); openModal(`<div class="letter-wrap">${letter(x, S)}<p class="letter-act"><a class="btn" href="#/inbox" data-close>답신함</a><a class="btn ghost" href="#/inquiry/${x.id}" data-close>결재 과정 보기</a></p></div>`, sh => sh.classList.add('paper')); }
+// 봉투: 화면 가운데에 뜨고, 누르면 열려 답신이 나온다
+export function showEnvelope(x, more = 0) {
+  document.getElementById('env')?.remove();
+  const d = document.createElement('div'); d.id = 'env'; d.className = 'env-back';
+  d.innerHTML = `<button class="env" aria-label="도착한 회신 열기"><span class="env-flap"></span><span class="env-seal">A</span><span class="env-to">오너께</span><span class="env-from">AURUM 민원 창구</span></button><p class="env-hint">회신이 도착했습니다${more ? ` (외 ${more}통)` : ''}<br><small>봉투를 눌러 여세요</small></p><button class="env-later">나중에</button>`;
+  document.body.appendChild(d);
+  d.querySelector('.env').onclick = () => { d.classList.add('open'); setTimeout(() => { d.remove(); openLetter(x); }, 620); };
+  d.querySelector('.env-later').onclick = () => d.remove(); // 닫기만 한다. 다음에 다시 뜬다
+}
+export async function checkInbox() {
+  if (document.getElementById('env') || document.querySelector('.sheet')) return;
+  const all = await api('inquiries.json').catch(() => []), s = seen(), n = all.filter(x => !s.includes(x.id));
+  if (n.length) showEnvelope(n[n.length - 1], n.length - 1); // 가장 오래 기다린 것부터
+}
+export async function viewInbox(main) {
+  const S = await staff(), all = await api('inquiries.json').catch(() => []), s = seen();
+  main.innerHTML = `<div class="eyebrow">1F 민원 창구</div><h1 class="title">답신함</h1><p class="small muted">받은 회신 ${all.length}통${all.some(x => !s.includes(x.id)) ? ` · 안 읽은 것 ${all.filter(x => !s.includes(x.id)).length}통` : ''}</p>
+    <div class="inbox">${all.map(x => `<button class="inb ${s.includes(x.id) ? '' : 'new'}" data-i="${x.id}"><span class="inb-env"><i></i></span><span class="inb-t"><b>${esc(x.q)}</b><em>${esc(S.get(x.expert)?.title || '')} · ${esc(x.kind)} · ${kstTime(x.at)}</em></span>${s.includes(x.id) ? '' : '<span class="tag red">새 회신</span>'}</button>`).join('') || '<div class="empty"><b>아직 받은 회신이 없습니다</b><a class="btn" href="#/floor/1F?room=window_desk">민원 창구에서 질의하기</a></div>'}</div>`;
+  main.querySelectorAll('.inb').forEach(b => b.onclick = () => { b.classList.remove('new'); b.querySelector('.tag')?.remove(); openLetter(all.find(x => String(x.id) === b.dataset.i)); });
 }
 
 // 질의 회신: 보고서 형식
