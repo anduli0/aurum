@@ -25629,6 +25629,17 @@
    "sim": true,
    "dur": 30,
    "tag": "막판 집중"
+  },
+  {
+   "t": "2026-12-31T17:53+09:00",
+   "type": "work_start",
+   "actor": "ant_sr",
+   "target": null,
+   "text": "지금부터가 제일 잘 됩니다. 남은 것 끝내고 갑니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "tag": "막판 집중"
   }
  ]
 }

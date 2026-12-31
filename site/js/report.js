@@ -14,7 +14,7 @@ function script(d) {
     const who = w => ({ author: au, reviewer: rv, partner: 'comp_1', approver: s.who })[w] || s.who, sc = { role, step: s, host: role === '수정' ? au : s.who, guest: role === '수정' ? null : au, s: t, marks: [] }; t += role === '수정' ? 1 : IN;
     const say = (id, text, mark) => { const l = { id, text, s: t, e: t + read(text), sc }; if (mark) { l.mark = mark; sc.marks.push(l); l.e += 1.4; } lines.push(l); t = l.e + .4; };
     for (const c of s.changes || []) say(au, c.before && c.after ? `이 문장을 고칩니다. ${c.why}` : c.before ? `이 문장은 뺍니다. ${c.why}` : `설명을 보탭니다. ${c.why}`, c);
-    for (const [w, x] of s.talk || []) say(who(w), x);
+    for (const [w, x] of s.talk || []) { if (role === '수정' && who(w) !== au && !sc.guest) { sc.guest = who(w); sc.gin = t; t += IN; } say(who(w), x); } // 고친 뒤에는 상대가 와서 받는다
     if (/결재|협조/.test(role) && s.result !== '보완 요청') { sc.stamp = t; t += 1.8; }
     sc.out = t; t += OUT; sc.e = t; t += .3; scenes.push(sc);
   }
@@ -38,7 +38,7 @@ function play(d, S, scenes, P, head) {
   player({ ...head, P, W, H, name: l => nm(l.id), scene });
 
   function scene(c, t, now, line) {
-    const sc = scenes.find(s => t < s.e) || scenes.at(-1), edit = sc.role === '수정', p = Math.max(0, Math.min(1, (t - sc.s) / (IN - .4))), q = t > sc.out ? Math.min(1, (t - sc.out) / OUT) : 0;
+    const sc = scenes.find(s => t < s.e) || scenes.at(-1), edit = sc.role === '수정' && (sc.gin == null || t < sc.gin), p = Math.max(0, Math.min(1, (t - (sc.gin ?? sc.s)) / (IN - .4))), q = t > sc.out ? Math.min(1, (t - sc.out) / OUT) : 0;
     // 방
     c.fillStyle = WALL[sc.role] || '#e4dfd2'; c.fillRect(0, 0, W, FY - 190); c.fillStyle = FLOOR[sc.role] || '#8a6f52'; c.fillRect(0, FY - 190, W, H); c.fillStyle = 'rgba(0,0,0,.12)'; c.fillRect(0, FY - 190, W, 6);
     c.strokeStyle = 'rgba(0,0,0,.1)'; c.lineWidth = 1.5; for (let y = FY - 160; y < H; y += 28) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
@@ -50,19 +50,19 @@ function play(d, S, scenes, P, head) {
     // 사람과 책상
     const tag = (id, x, y) => { c.font = `600 ${small ? 17 : 16}px "Pretendard Variable"`; const l = nm(id).slice(0, 16), w = c.measureText(l).width + 18; c.textAlign = 'center'; c.fillStyle = line?.id === id ? '#1b4f9c' : 'rgba(23,20,15,.78)'; c.beginPath(); c.roundRect(x - w / 2, y, w, 26, 6); c.fill(); c.fillStyle = '#fff'; c.fillText(l, x, y + 18.5); };
     const person = (id, x, y, o) => { const s = S.get(id); if (!s) return; c.save(); c.translate(x, y); c.scale(K, K); drawChar(c, s.look, { t: now, mood: line?.id === id ? 'talk' : null, ...o }); c.restore(); };
-    const HX = edit ? (small ? 170 : 300) : DX;
+    const HX = DX;
     person(sc.host, HX, FY - 46, { dir: 'front', sit: true });
     c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(HX - 122, FY - 22, 250, 14); c.fillStyle = '#6b4a32'; c.beginPath(); c.roundRect(HX - 126, FY - 66, 252, 30, 5); c.fill(); c.fillStyle = '#4f3524'; c.fillRect(HX - 126, FY - 42, 252, 46);
     if (!edit) { c.fillStyle = '#fbfaf6'; if (p >= 1 && !q) { c.save(); c.translate(HX - 66, FY - 54); c.rotate(-.08); c.fillRect(-22, -9, 44, 20); c.fillStyle = '#b9c2cc'; for (let i = 0; i < 3; i++) c.fillRect(-16, -4 + i * 5, 30 - i * 5, 1.8); c.restore(); } }
     tag(sc.host, HX, FY + 12);
-    if (sc.guest) { const e = p * p * (3 - 2 * p), x = q ? GX - (GX - 62) * q : 62 + (GX - 62) * e, mv = p < 1 || q > 0; if (q < 1) { person(sc.guest, x, FY + 6, { dir: 'side', flip: q > 0, walk: mv ? now * 6 : null, hold: !q && p < 1 }); if (!mv) tag(sc.guest, x, FY + 12); } }
+    if (sc.guest && t >= (sc.gin ?? sc.s)) { const e = p * p * (3 - 2 * p), x = q ? GX - (GX - 62) * q : 62 + (GX - 62) * e, mv = p < 1 || q > 0; if (q < 1) { person(sc.guest, x, FY + 6, { dir: 'side', flip: q > 0, walk: mv ? now * 6 : null, hold: !q && p < 1 }); if (!mv) tag(sc.guest, x, FY + 12); } }
     if (edit) { // 고치는 종이: 뺀 문장은 줄이 그어지고 새 문장이 한 글자씩 적힌다
-      const px = small ? 290 : 500, pw = small ? 290 : 430, py = small ? 150 : 76, ph = small ? 330 : 300; c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(px + 6, py + 8, pw, ph); c.fillStyle = '#fffef9'; c.fillRect(px, py, pw, ph); c.fillStyle = '#1b4f9c'; c.fillRect(px, py, pw, 5);
+      const px = small ? 12 : 40, pw = small ? 268 : 440, py = small ? 150 : 76, ph = small ? 330 : 300; c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(px + 6, py + 8, pw, ph); c.fillStyle = '#fffef9'; c.fillRect(px, py, pw, ph); c.fillStyle = '#1b4f9c'; c.fillRect(px, py, pw, 5);
       const m = sc.marks.filter(l => t >= l.s).at(-1), k = m ? sc.marks.indexOf(m) + 1 : 0, f = m ? Math.min(1, (t - m.s) / Math.max(1, m.e - m.s - 1)) : 0; c.textAlign = 'left'; c.fillStyle = '#8b95a1'; c.font = '700 15px "Pretendard Variable"'; c.fillText(m ? `2안 고치는 중 ${k}/${sc.marks.length}` : '2안', px + 18, py + 32);
       if (m) { let y = py + 62; c.font = `500 ${small ? 17 : 18}px "Pretendard Variable"`; if (m.mark.before) for (const l of wrap(c, m.mark.before, pw - 36).slice(0, 4)) { c.fillStyle = '#a1261d'; c.fillText(l, px + 18, y); c.fillRect(px + 18, y - 6, c.measureText(l).width * Math.min(1, f * 2.2), 2); y += 27; }
         if (m.mark.after) { y += m.mark.before ? 8 : 0; const all = wrap(c, m.mark.after, pw - 36); let left = Math.floor(m.mark.after.length * Math.min(1, f * 1.15)); for (const l of all.slice(0, 9)) { if (left <= 0) break; c.fillStyle = '#0f5f3a'; c.fillText(l.slice(0, left), px + 18, y); left -= l.length + 1; y += 27; } } }
     }
     if (sc.stamp && t >= sc.stamp && !q) { const z = Math.min(1, (t - sc.stamp) / .28), r = 1 + (1 - z) * 1.4, no = sc.step.result === '반려'; c.save(); c.translate(W / 2 - (small ? 0 : 10), FY - 250); c.rotate(-.14); c.scale(r, r); c.globalAlpha = z; c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(0, 0, 58, 0, 7); c.fill(); c.strokeStyle = c.fillStyle = '#c0362c'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 54, 0, 7); c.stroke(); c.font = '800 34px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(no ? '반려' : sc.role, 0, 12); c.restore(); }
-    if (line && !line.mark) bubble(c, line.id === sc.host ? HX : edit ? HX + 40 : GX, FY - 46 - 50 * K - (line.id === sc.host ? -8 : -36), line.text, small, W);
+    if (line && !line.mark) bubble(c, line.id === sc.host ? HX : GX, FY - 46 - 50 * K - (line.id === sc.host ? -8 : -36), line.text, small, W);
   }
 }

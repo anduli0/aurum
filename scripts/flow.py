@@ -115,6 +115,8 @@ def _revise(f, banned):
             ch.append({"before": o["target"], "after": o.get("answer", ""), "why": o["text"]})
         elif o.get("answer"):
             ch.append({"before": "", "after": o["answer"], "why": o["text"]})
+    if f["steps"][-1]["result"] == "보완 요청":  # 컴플라이언스가 돌려보낸 것: 고친 것을 컴플라이언스에 다시 보낸다
+        return {"changes": ch, "talk": [["author", "재무 근거를 넣었습니다. 다시 확인 부탁드립니다."], ["partner", "받았습니다. 출처부터 대조하겠습니다."]]}
     return {"changes": ch, "talk": [["author", f"의견 {len(ch)}건을 반영했습니다. 바뀐 문장에 표시해 두었습니다."], ["reviewer", "확인했습니다. 협조로 넘기세요."]]}
 
 
