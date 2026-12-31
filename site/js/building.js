@@ -87,6 +87,7 @@ export async function viewBuilding(main) {
     requestAnimationFrame(street);
   }
   draw(); requestAnimationFrame(street);
+  { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = (sg.scrollWidth - sg.clientWidth) * 0.3; } // 휴대폰: 본관이 가운데 오게
 }
 
 function renderTower(el, floors, sum, hour, roster, T, w) {

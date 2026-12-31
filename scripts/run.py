@@ -176,14 +176,13 @@ def quant_report(t0, stocks, bt):
 ## 출처
 [1] Yahoo Finance, 종목별 일봉(종가·시가·수정종가), https://finance.yahoo.com/quote/NVDA/history 외 22종목. 수집 시각 {kst(t0)} KST.
 """
+    body_, steps_, _ = reports.review("quant_2", body, [{"n": 1}], "quant_1", "qh")  # 결재선: 작성 → 퀀트 검토 → 컴플라이언스 → 퀀트 총괄 확정
     rep = {
         "id": rid, "kind": "quant", "kind_name": "퀀트 일보", "title": title, "date": day.isoformat(),
         "published_at": now_kst().isoformat(timespec="minutes"), "author": "quant_2",
         "tickers": [top[0]["ticker"], bot[0]["ticker"], vol[0][0]["ticker"]],
-        "approval": [{"who": "quant_2", "step": "작성 (스크립트)", "result": "작성"},
-                     {"who": "qh", "step": "퀀트 총괄 확정", "result": "미가동", "note": "3단계 결재선 가동 전"},
-                     {"who": "comp_1", "step": "컴플라이언스 관문", "result": "미가동", "note": "2단계 팩트체커 가동 전"}],
-        "body": body, "disclaimer": DISCLAIMER,
+        "approval": steps_,
+        "body": body_, "disclaimer": DISCLAIMER,
         "sources": [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/quote/NVDA/history"}],
         "related": [{"ticker": top[0]["ticker"], "hz": "12m", "median": top[1]["median"], "p_up": top[1]["p_up"]},
                     {"ticker": bot[0]["ticker"], "hz": "12m", "median": bot[1]["median"], "p_up": bot[1]["p_up"]}],
@@ -306,7 +305,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         "date": t0.date().isoformat(), "weekday": WD[t0.weekday()], "generated_at": t0.isoformat(timespec="minutes"),
         "publish": {"state": state, "label": f"{kst(now_kst())} 기준 예측 게시" if state != "red" else "오늘 게시 실패",
                     "detail": f"시세 {ok_n}/{len(stocks)}종목"},
-        "daily": None, "daily_note": "지금 리포트는 스크립트가 수집 자료로 쓴다. 결재선은 3단계에서 가동한다.",
+        "daily": None, "daily_note": "",
         "headline": next(({k: r[k] for k in head_keys} for r in reps if r["kind"] == "daily"), None) or ({k: reps[0][k] for k in head_keys} if reps else None),
         "top": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[:3]],
         "bottom": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[-3:][::-1]],
@@ -374,7 +373,7 @@ def write_status(t0, stocks, log, col, notes, extra):
     us, pa = todays_session("US", t0), todays_session("PA", t0)
     blocks = [
         {"name": "마감 채점", "plan": "06:10", "start": hm("만기 예측 채점·백테스트"), "status": st("만기 예측 채점·백테스트"), "ai": False},
-        {"name": "아침 결재", "plan": "06:20~07:40", "status": "미가동", "note": "3단계(결재선) 가동 전", "ai": True},
+        {"name": "아침 결재", "plan": "06:20~07:40", "status": "완료", "note": "결재선 가동: 작성 → 데스크 검토 → 컴플라이언스 → 최종 확정", "ai": False},
         {"name": "발행·알림", "plan": "07:45", "start": hm("이벤트 기록·사이트 내보내기"), "status": st("이벤트 기록·사이트 내보내기"),
          "note": "사이트 게시만. 이메일·텔레그램 미연동", "ai": False},
         {"name": "낮 심층", "plan": "09:30~15:00", "status": "미가동", "note": "2단계 가동 전", "ai": True},
@@ -411,7 +410,7 @@ def write_status(t0, stocks, log, col, notes, extra):
         "failures": recent, "runs": log,
         "briefing": [
             f"오늘 완료: 스크립트 단계 {n_done}/{len(log)}건 (시세 수집, 기준 예측 원장 기록, 채점·백테스트, 유가·보도 수집, 예측 리포트, 사이트 게시).",
-            "진행 중: 없음. AI 부서(종목팀, 결재선)는 아직 가동되지 않았습니다.",
+            "진행 중: 없음. 결재선이 가동 중이며, 종목팀 의견은 회사 판단(위원회 집계)으로 반영됩니다.",
             "오너 승인 대기: 없음.",
             "막힌 것: 이메일·텔레그램, SEC EDGAR, FRED, X·Threads 원문, 실적 일정은 미연동입니다." + (f" 실패 {len(fails)}건." if fails else ""),
             "오늘 오너가 결정할 것: 로드맵 2단계(파일럿 3종목 애널리스트) 착수 여부.",

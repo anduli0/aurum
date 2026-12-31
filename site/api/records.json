@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "by": "records_2",
- "files_before": 401,
- "files_after": 401,
- "bytes_before": 11105788,
- "bytes_after": 11105788,
+ "files_before": 430,
+ "files_after": 430,
+ "bytes_before": 11329241,
+ "bytes_after": 11329241,
  "removed": 0,
  "slimmed": 0,
  "kept": [

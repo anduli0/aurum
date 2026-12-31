@@ -29,21 +29,75 @@ const ART = {
     c.strokeStyle = '#c0432f'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y + 18); c.quadraticCurveTo(x + 17, y + 22, x + 36, y + 5); c.quadraticCurveTo(x + 67, y + 24, x + 98, y + 5); c.quadraticCurveTo(x + 115, y + 22, x + 130, y + 18); c.stroke(); },
 };
 
-// 지사별 팔레트: 바닥(리서치 오피스·지사장실·회의실), 복도 러너, 벽 무늬
+// 지사별 인테리어 전체: 방마다 바닥, 벽, 책상·회의 탁자 목재, 라운지 소파·러그, 복도 러너, 벽 무늬, 기후와 전통에 맞춘 소품
+const W2 = (a, b) => [a, b];
 export const THEME = {
-  LON: { team: ['#7d5135', '#704830'], office: ['#5a3a28', '#503323'], runner: '#1d3557', motif: 'tartan', note: '짙은 오크 바닥, 체크무늬 러너' },
-  PAR: { team: ['#cdb08a', '#bf9f78'], office: ['#b99a74', '#ab8c66'], runner: '#2d4a7a', motif: 'herring', note: '헤링본 마루, 몰딩' },
-  NYC: { team: ['#9c9a95', '#908e89'], office: ['#7a5a44', '#6e503c'], runner: '#2a2a2e', motif: 'brick', note: '로프트 콘크리트, 노출 벽돌' },
-  FRA: { team: ['#b9a58a', '#ab977c'], office: ['#8a6a4a', '#7e6042'], runner: '#3b4a56', motif: 'grid', note: '밝은 원목, 정돈된 격자' },
-  SIN: { team: ['#d2bf9a', '#c4b18c'], office: ['#a88a62', '#9b7e58'], runner: '#2f7a5a', motif: 'leaf', note: '열대 원목, 초록 러너' },
-  HCM: { team: ['#a8733f', '#9a6838'], office: ['#7a4a2a', '#6e4226'], runner: '#b5302a', motif: 'tile', note: '자단목 바닥, 시멘트 타일' },
-  SHA: { team: ['#9b6a4a', '#8f6043'], office: ['#7a2e26', '#6e2822'], runner: '#9e2a2a', motif: 'lattice', note: '붉은 칠기, 창살 무늬' },
-  TYO: { team: ['#c9c08a', '#bdb37d'], office: ['#a89c6c', '#9c905f'], runner: '#3f5f86', motif: 'shoji', note: '다다미 빛 바닥, 미닫이 창살' },
-  HKG: { team: ['#7c6a5a', '#705f50'], office: ['#4a3a30', '#42332a'], runner: '#c2185b', motif: 'neon', note: '짙은 바닥, 네온 띠' },
-  MUM: { team: ['#c58b4f', '#b77f46'], office: ['#9a5a30', '#8e522c'], runner: '#d97a1f', motif: 'jali', note: '사암 빛 바닥, 잘리 무늬' },
-  DXB: { team: ['#e3cfa6', '#d6c196'], office: ['#c9ae7c', '#bba06f'], runner: '#1f5f5a', motif: 'mashrabiya', note: '모래빛 대리석, 마슈라비야' },
-  MOW: { team: ['#9b6b4a', '#8e6143'], office: ['#6e3a2a', '#633425'], runner: '#8f1f2a', motif: 'ornament', note: '파케이 마루, 붉은 러너' },
-  SFO: { team: ['#c9b48e', '#bba680'], office: ['#a08a68', '#937e5e'], runner: '#4a5a6a', motif: 'circuit', note: '밝은 원목, 화이트보드 벽' },
+  LON: { note: '짙은 녹색 판벽, 마호가니 책상, 체스터필드 소파, 벽난로', wall: '#3b4a3f', desk: '#5a3a28', table: ['#4a2e1e', '#5e3b27'], sofa: ['#6e2228', '#86303a'], rug: '#8a1c2b',
+    team: W2('#7d5135', '#704830'), office: W2('#5a3a28', '#503323'), meeting: W2('#3b4a3f', '#35423a'), lounge: W2('#5a3a28', '#503323'), pantry: W2('#f1efe8', '#2a2a2a'), wc: W2('#e9ece9', '#cfd6d2'),
+    runner: '#1d3557', motif: 'tartan', props: ['fireplace', 'umbrella', 'radiator'] },
+  PAR: { note: '크림색 몰딩 벽, 헤링본 마루, 파란 벨벳 소파, 샹들리에', wall: '#efe6d6', desk: '#e8dfcf', table: ['#cbb89a', '#ddd0b8'], sofa: ['#3f5a86', '#5470a0'], rug: '#c9b48a',
+    team: W2('#cdb08a', '#bf9f78'), office: W2('#b99a74', '#ab8c66'), meeting: W2('#cdb08a', '#bf9f78'), lounge: W2('#e9dccb', '#dccdb8'), pantry: W2('#f4f1ea', '#d7cdbb'), wc: W2('#f1ede6', '#ddd6ca'),
+    runner: '#2d4a7a', motif: 'herring', props: ['chandelier', 'espresso', 'mirror'] },
+  NYC: { note: '노출 벽돌, 콘크리트 바닥, 검은 철제 책상, 가죽 소파', wall: '#8a3f32', desk: '#2f2f33', table: ['#2a2a2e', '#3a3a40'], sofa: ['#5a4636', '#6e5644'], rug: '#3a3a40',
+    team: W2('#9c9a95', '#908e89'), office: W2('#7a5a44', '#6e503c'), meeting: W2('#9c9a95', '#908e89'), lounge: W2('#7a5a44', '#6e503c'), pantry: W2('#ecece9', '#d5d5d1'), wc: W2('#e6e6e3', '#cfcfcb'),
+    runner: '#2a2a2e', motif: 'brick', props: ['radiator', 'neon', 'bike'] },
+  FRA: { note: '밝은 자작나무, 흰 벽과 회색 격자, 자전거 출근', wall: '#e8ebee', desk: '#d8d3c8', table: ['#bfb9ad', '#d2ccc0'], sofa: ['#3b4a56', '#4f6070'], rug: '#6b7a86',
+    team: W2('#c9c4b9', '#bdb8ad'), office: W2('#b9a58a', '#ab977c'), meeting: W2('#c9c4b9', '#bdb8ad'), lounge: W2('#b9a58a', '#ab977c'), pantry: W2('#eef0f2', '#d9dde1'), wc: W2('#eef0f2', '#d9dde1'),
+    runner: '#3b4a56', motif: 'grid', props: ['bike', 'radiator', 'shelf'] },
+  SIN: { note: '티크 책상, 라탄 러그, 천장 선풍기와 야자수(더운 날씨)', wall: '#e4ede1', desk: '#a8834f', table: ['#8f6a3c', '#a47c4a'], sofa: ['#2f7a5a', '#3f9270'], rug: '#d9c39a',
+    team: W2('#d2bf9a', '#c4b18c'), office: W2('#a88a62', '#9b7e58'), meeting: W2('#d2bf9a', '#c4b18c'), lounge: W2('#c8b28c', '#bba57f'), pantry: W2('#f2f2ee', '#dfe7da'), wc: W2('#eef3ec', '#d6e2d3'),
+    runner: '#2f7a5a', motif: 'leaf', props: ['fan', 'palm', 'orchid'] },
+  HCM: { note: '자단목 책상, 엔코스틱 타일, 등불과 천장 선풍기', wall: '#f3e2c4', desk: '#6e3f22', table: ['#5a3018', '#70401f'], sofa: ['#a82a24', '#c03a30'], rug: '#c9a24b',
+    team: W2('#a8733f', '#9a6838'), office: W2('#7a4a2a', '#6e4226'), meeting: W2('#d9cbb0', '#b98a5a'), lounge: W2('#a8733f', '#9a6838'), pantry: W2('#e8d9bc', '#c9b48e'), wc: W2('#ece3d0', '#d3c6ac'),
+    runner: '#b5302a', motif: 'tile', props: ['lantern', 'fan', 'palm'] },
+  SHA: { note: '검붉은 칠기 책상, 붉은 기둥과 창살, 홍등과 다기', wall: '#e9d7b8', desk: '#3a1f18', table: ['#2e1712', '#4a241b'], sofa: ['#8e2420', '#a8302a'], rug: '#c9a24b',
+    team: W2('#9b6a4a', '#8f6043'), office: W2('#7a2e26', '#6e2822'), meeting: W2('#6e2822', '#632420'), lounge: W2('#9b6a4a', '#8f6043'), pantry: W2('#efe2cf', '#d9c7ad'), wc: W2('#efe6d6', '#d9cdb8'),
+    runner: '#9e2a2a', motif: 'lattice', props: ['lantern', 'teaset', 'screen'] },
+  TYO: { note: '와시 벽, 히노키 책상, 다다미 회의실, 분재', wall: '#f4efe2', desk: '#c9b48e', table: ['#b39b70', '#c7b088'], sofa: ['#5f6b5a', '#76836f'], rug: '#c9c08a',
+    team: W2('#d8d0b8', '#ccc4ab'), office: W2('#c9c08a', '#bdb37d'), meeting: W2('#c9c08a', '#bdb37d'), lounge: W2('#d8d0b8', '#ccc4ab'), pantry: W2('#eeeae0', '#d8d2c4'), wc: W2('#eeeae0', '#d8d2c4'),
+    runner: '#3f5f86', motif: 'shoji', props: ['bonsai', 'ikebana', 'umbrella'] },
+  HKG: { note: '짙은 벽과 네온 띠, 검은 책상, 딤섬 찻상', wall: '#2a2e3a', desk: '#3a3a40', table: ['#2a2a30', '#3a3a42'], sofa: ['#4a5a7a', '#5e7094'], rug: '#2a2a2e',
+    team: W2('#7c6a5a', '#705f50'), office: W2('#4a3a30', '#42332a'), meeting: W2('#2a2f3a', '#262b35'), lounge: W2('#4a3a30', '#42332a'), pantry: W2('#e9e6e0', '#cfcac0'), wc: W2('#e3e1dc', '#cbc7bf'),
+    runner: '#c2185b', motif: 'neon', props: ['neon', 'teaset', 'lantern'] },
+  MUM: { note: '사암 빛 벽, 셰샴 책상, 사프란 소파, 놋쇠 등잔과 천장 선풍기', wall: '#f3d9a8', desk: '#8a5a30', table: ['#74481f', '#8a5a30'], sofa: ['#d06a18', '#e2832e'], rug: '#a8322a',
+    team: W2('#c58b4f', '#b77f46'), office: W2('#9a5a30', '#8e522c'), meeting: W2('#c58b4f', '#b77f46'), lounge: W2('#d9a066', '#cc935a'), pantry: W2('#f1e6d0', '#d9c39a'), wc: W2('#f0e7d6', '#dccfb5'),
+    runner: '#d97a1f', motif: 'jali', props: ['fan', 'diya', 'palm'] },
+  DXB: { note: '흰 대리석과 금장, 페르시아 러그, 다라 커피 주전자, 야자수', wall: '#f5ead6', desk: '#e9e2d3', table: ['#d9cdb5', '#ece4d2'], sofa: ['#1f5f5a', '#2f7a73'], rug: '#8a2a2a',
+    team: W2('#e3cfa6', '#d6c196'), office: W2('#c9ae7c', '#bba06f'), meeting: W2('#ece6da', '#ddd5c6'), lounge: W2('#e3cfa6', '#d6c196'), pantry: W2('#f4efe6', '#e0d6c4'), wc: W2('#f4efe6', '#e0d6c4'),
+    runner: '#1f5f5a', motif: 'mashrabiya', props: ['persian', 'dallah', 'palm'] },
+  MOW: { note: '호두나무 책상, 파케이 마루, 붉은 러너, 사모바르와 라디에이터(추운 날씨)', wall: '#efe5d2', desk: '#4a2a1e', table: ['#3a2016', '#52301f'], sofa: ['#7e1a24', '#962634'], rug: '#8f1f2a',
+    team: W2('#9b6b4a', '#8e6143'), office: W2('#6e3a2a', '#633425'), meeting: W2('#9b6b4a', '#8e6143'), lounge: W2('#6e3a2a', '#633425'), pantry: W2('#f0ebe2', '#d8cfbf'), wc: W2('#ece7de', '#d6cdbd'),
+    runner: '#8f1f2a', motif: 'ornament', props: ['samovar', 'radiator', 'fireplace'] },
+  SFO: { note: '스탠딩 책상과 밝은 오크, 화이트보드 벽, 빈백과 자전거', wall: '#f6f6f4', desk: '#e3ddd0', table: ['#cfc6b4', '#e0d8c8'], sofa: ['#4a5a6a', '#5e7084'], rug: '#6a8a7a',
+    team: W2('#c9b48e', '#bba680'), office: W2('#a08a68', '#937e5e'), meeting: W2('#c9b48e', '#bba680'), lounge: W2('#d8cfbf', '#ccc2b0'), pantry: W2('#f4f4f1', '#e1e3e0'), wc: W2('#f1f2f0', '#dcdfdc'),
+    runner: '#4a5a6a', motif: 'circuit', props: ['beanbag', 'bike', 'whiteboard'] },
+};
+
+// 기후와 전통 소품 (x, y는 바닥 기준점)
+const P = {
+  fireplace(c, x, y) { c.fillStyle = '#6e5a4a'; c.fillRect(x - 18, y - 26, 36, 26); c.fillStyle = '#efe8da'; c.fillRect(x - 21, y - 29, 42, 4); c.fillStyle = '#1e1612'; c.fillRect(x - 11, y - 18, 22, 18); c.fillStyle = '#ff9a3c'; c.beginPath(); c.moveTo(x - 6, y); c.quadraticCurveTo(x, y - 16, x + 6, y); c.fill(); c.fillStyle = '#ffd36a'; c.beginPath(); c.moveTo(x - 3, y); c.quadraticCurveTo(x, y - 9, x + 3, y); c.fill(); },
+  umbrella(c, x, y) { c.fillStyle = '#5a5f66'; c.fillRect(x - 6, y - 14, 12, 14); for (const [d, col] of [[-3, '#1d3557'], [0, '#8a1c2b'], [3, '#2b2b2b']]) { c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x + d, y - 12); c.lineTo(x + d * 1.4, y - 30); c.stroke(); } },
+  radiator(c, x, y) { c.fillStyle = '#e9e6de'; c.fillRect(x - 16, y - 16, 32, 14); c.fillStyle = '#c9c4b8'; for (let i = 0; i < 7; i++) c.fillRect(x - 15 + i * 4.6, y - 16, 1.2, 14); },
+  chandelier(c, x, y) { y -= 60; c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 14); c.lineTo(x, y); c.stroke(); c.beginPath(); c.ellipse(x, y + 2, 14, 4, 0, 0, 7); c.stroke(); c.fillStyle = '#fff1c2'; for (const d of [-12, -6, 0, 6, 12]) { c.beginPath(); c.arc(x + d, y + 1, 1.8, 0, 7); c.fill(); } },
+  espresso(c, x, y) { c.fillStyle = '#b9b9b9'; c.fillRect(x - 10, y - 18, 20, 16); c.fillStyle = '#7a2a2f'; c.fillRect(x - 10, y - 20, 20, 3); c.fillStyle = '#2b2b2b'; c.fillRect(x - 5, y - 8, 10, 2); },
+  mirror(c, x, y) { c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y - 30, 10, 14, 0, 0, 7); c.stroke(); c.fillStyle = 'rgba(200,220,235,.6)'; c.fill(); },
+  neon(c, x, y) { c.font = '700 9px "Pretendard Variable"'; c.textAlign = 'center'; c.shadowColor = '#ff4f7a'; c.shadowBlur = 6; c.fillStyle = '#ff7aa0'; c.fillText('OPEN DATA', x, y - 40); c.shadowBlur = 0; },
+  bike(c, x, y) { c.strokeStyle = '#2f3a48'; c.lineWidth = 1.4; for (const d of [-9, 9]) { c.beginPath(); c.arc(x + d, y - 6, 6, 0, 7); c.stroke(); } c.beginPath(); c.moveTo(x - 9, y - 6); c.lineTo(x - 2, y - 14); c.lineTo(x + 6, y - 14); c.lineTo(x + 9, y - 6); c.moveTo(x - 2, y - 14); c.lineTo(x + 1, y - 6); c.stroke(); },
+  shelf(c, x, y) { c.fillStyle = '#d8d3c8'; c.fillRect(x - 18, y - 30, 36, 30); c.fillStyle = '#9aa3ab'; for (let i = 0; i < 3; i++) c.fillRect(x - 16, y - 27 + i * 9, 32, 1.4); },
+  fan(c, x, y) { y -= 70; c.fillStyle = '#5a3a28'; c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); c.fillStyle = 'rgba(90,58,40,.55)'; for (let i = 0; i < 4; i++) { c.save(); c.translate(x, y); c.rotate(i * Math.PI / 2 + .3); c.beginPath(); c.ellipse(11, 0, 10, 2.6, 0, 0, 7); c.fill(); c.restore(); } },
+  palm(c, x, y) { c.fillStyle = '#b5683f'; c.fillRect(x - 6, y - 10, 12, 10); c.strokeStyle = '#6b4a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - 10); c.lineTo(x + 1, y - 34); c.stroke(); c.fillStyle = '#2f7a4a'; for (const a of [-2.6, -2, -1.2, -.4, .2]) { c.save(); c.translate(x + 1, y - 34); c.rotate(a); c.beginPath(); c.ellipse(10, 0, 11, 2.6, 0, 0, 7); c.fill(); c.restore(); } },
+  orchid(c, x, y) { c.fillStyle = '#f1ede4'; c.fillRect(x - 5, y - 8, 10, 8); c.strokeStyle = '#3f6b3a'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 8); c.quadraticCurveTo(x + 4, y - 20, x + 8, y - 22); c.stroke(); c.fillStyle = '#d97ab8'; for (const [dx, dy] of [[3, -16], [6, -20], [8, -23]]) { c.beginPath(); c.arc(x + dx, y + dy, 2.4, 0, 7); c.fill(); } },
+  lantern(c, x, y) { y -= 64; for (const d of [-14, 0, 14]) { c.strokeStyle = '#5a3a20'; c.lineWidth = .6; c.beginPath(); c.moveTo(x + d, y - 8); c.lineTo(x + d, y - 3); c.stroke(); c.fillStyle = '#d7322b'; c.beginPath(); c.ellipse(x + d, y + 3, 5, 6, 0, 0, 7); c.fill(); c.fillStyle = '#f2b322'; c.fillRect(x + d - 2.5, y - 3.5, 5, 1.5); c.fillRect(x + d - 2.5, y + 8, 5, 1.5); } },
+  teaset(c, x, y) { c.fillStyle = '#4a2a1e'; c.fillRect(x - 14, y - 6, 28, 6); c.fillStyle = '#e9e2d3'; c.beginPath(); c.ellipse(x - 4, y - 9, 5, 4, 0, 0, 7); c.fill(); for (const d of [5, 10]) { c.beginPath(); c.arc(x + d, y - 8, 2, 0, 7); c.fill(); } },
+  screen(c, x, y) { for (let i = 0; i < 3; i++) { c.fillStyle = i % 2 ? '#8e2420' : '#a8302a'; c.fillRect(x - 18 + i * 12, y - 34, 11, 34); c.strokeStyle = '#c9a24b'; c.lineWidth = .6; c.strokeRect(x - 16 + i * 12, y - 31, 7, 28); } },
+  bonsai(c, x, y) { c.fillStyle = '#3f5f86'; c.fillRect(x - 9, y - 6, 18, 6); c.strokeStyle = '#5a3f2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y - 6); c.quadraticCurveTo(x - 6, y - 14, x + 2, y - 20); c.stroke(); c.fillStyle = '#3d7448'; for (const [dx, dy, r] of [[-6, -18, 5], [4, -22, 6], [8, -15, 4]]) { c.beginPath(); c.ellipse(x + dx, y + dy, r, r * .6, 0, 0, 7); c.fill(); } },
+  ikebana(c, x, y) { c.fillStyle = '#2b2b2e'; c.fillRect(x - 6, y - 7, 12, 7); c.strokeStyle = '#3f6b3a'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y - 7); c.lineTo(x - 6, y - 26); c.moveTo(x, y - 7); c.lineTo(x + 5, y - 20); c.stroke(); c.fillStyle = '#e66a7a'; c.beginPath(); c.arc(x - 6, y - 26, 2.6, 0, 7); c.fill(); },
+  diya(c, x, y) { c.fillStyle = '#c9a24b'; c.beginPath(); c.ellipse(x, y - 4, 7, 3, 0, 0, Math.PI); c.fill(); c.fillStyle = '#ffb347'; c.beginPath(); c.moveTo(x - 1.5, y - 5); c.quadraticCurveTo(x, y - 12, x + 1.5, y - 5); c.fill(); c.fillStyle = '#f2a51a'; for (const d of [-16, 16]) { c.beginPath(); c.arc(x + d, y - 3, 3, 0, 7); c.fill(); } },
+  persian(c, x, y) { c.fillStyle = '#8a2a2a'; c.fillRect(x - 34, y - 20, 68, 20); c.strokeStyle = '#d9b57a'; c.lineWidth = 1.2; c.strokeRect(x - 31, y - 17, 62, 14); c.fillStyle = '#1f3f6a'; c.beginPath(); c.moveTo(x, y - 16); c.lineTo(x + 8, y - 10); c.lineTo(x, y - 4); c.lineTo(x - 8, y - 10); c.closePath(); c.fill(); },
+  dallah(c, x, y) { c.fillStyle = '#c9a24b'; c.beginPath(); c.moveTo(x - 6, y); c.lineTo(x - 4, y - 12); c.lineTo(x + 4, y - 12); c.lineTo(x + 6, y); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x - 2, y - 12); c.lineTo(x, y - 18); c.lineTo(x + 2, y - 12); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x - 5, y - 8); c.quadraticCurveTo(x - 12, y - 14, x - 10, y - 16); c.stroke(); },
+  samovar(c, x, y) { c.fillStyle = '#c9a24b'; c.beginPath(); c.ellipse(x, y - 12, 8, 10, 0, 0, 7); c.fill(); c.fillRect(x - 5, y - 3, 10, 3); c.fillStyle = '#e9e2d3'; c.beginPath(); c.arc(x, y - 25, 3.5, 0, 7); c.fill(); c.fillStyle = '#7a5a26'; c.fillRect(x + 7, y - 10, 4, 1.6); },
+  beanbag(c, x, y) { for (const [d, col] of [[-12, '#e2832e'], [12, '#4a7a9a']]) { c.fillStyle = col; c.beginPath(); c.ellipse(x + d, y - 7, 10, 7, 0, 0, 7); c.fill(); } },
+  whiteboard(c, x, y) { c.fillStyle = '#fafafa'; c.fillRect(x - 24, y - 40, 48, 26); c.strokeStyle = '#9aa3ab'; c.lineWidth = 1; c.strokeRect(x - 24, y - 40, 48, 26); c.strokeStyle = '#3b6fd8'; c.beginPath(); c.moveTo(x - 18, y - 22); c.lineTo(x - 6, y - 32); c.lineTo(x + 4, y - 26); c.lineTo(x + 16, y - 36); c.stroke(); c.fillStyle = '#4a4a4a'; c.fillRect(x - 2, y - 14, 4, 14); },
 };
 
 // 벽 위쪽 띠 무늬 (x, y, 폭)
@@ -71,5 +125,9 @@ export function localize(c, fl) {
     const [x, y, w] = r.rect;
     if (['team', 'meeting', 'office'].includes(r.type)) motif(c, T.motif, x, y + 4, w);
     if (r.type === 'team' && ART[fl.id]) ART[fl.id](c, x + w - 150, y + 12);
+    const [, , , h] = r.rect, pr = T.props || [];
+    if (r.type === 'team') { if (P[pr[0]]) P[pr[0]](c, x + w - 30, y + h - 14); if (P[pr[1]]) P[pr[1]](c, x + w / 2, y + h - 10); }
+    if (r.type === 'lounge') { if (P[pr[2]]) P[pr[2]](c, x + w - 34, y + h - 14); if (P[pr[0]]) P[pr[0]](c, x + 40, y + h - 14); }
+    if (r.type === 'office' && P[pr[1]]) P[pr[1]](c, x + w - 30, y + h - 14);
   }
 }

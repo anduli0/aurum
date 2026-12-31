@@ -44,17 +44,48 @@ def beta(px, k, n=250):
     return (sxy / sxx, sxy / math.sqrt(sxx * syy), len(x)) if sxx and syy else None
 
 
-def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), related=(), approver="qh", extra=None):
+NL = chr(10)
+
+
+def review(author, body, sources, reviewer, approver):
+    """회사 입장 리포트의 결재선: 작성 → 데스크 검토 → 컴플라이언스 → 최종 확정. 단계마다 실제 검사를 하고,
+    고칠 수 있는 것은 고쳐 최종본을 만든다(수정 후 승인). 고칠 수 없는 결함(출처 없는 각주)은 반려해 발행하지 않는다.
+    돌려주는 것: (최종 본문, 결재 기록, 통과 여부)"""
+    steps = [{"who": author, "step": "작성", "result": "작성"}]
+    # 1) 데스크 검토: 금지 표현이 든 문장은 빼고 다시 쓴다
+    bad = lint(body)
+    if bad:
+        keep = [ln for ln in body.split(NL) if not any(b in ln for b in bad)]
+        body = NL.join(keep)
+        steps.append({"who": reviewer, "step": "데스크 검토", "result": "수정 후 승인", "note": f"금지 표현 {', '.join(bad)} 든 문장 {len(bad)}곳 삭제"})
+    else:
+        steps.append({"who": reviewer, "step": "데스크 검토", "result": "승인", "note": "금지 표현 0건"})
+    # 2) 컴플라이언스: 본문의 각주 번호마다 출처가 있어야 한다
+    import re
+    cited = {int(n) for n in re.findall(r"\[(\d+)\]", body)}
+    have = {x["n"] for x in sources}
+    missing = sorted(cited - have)
+    if missing:
+        steps.append({"who": "comp_1", "step": "컴플라이언스", "result": "반려", "note": f"출처 없는 각주 {missing}"})
+        return body, steps, False
+    steps.append({"who": "comp_1", "step": "컴플라이언스", "result": "승인", "note": f"각주 {len(cited)}개 모두 출처 확인, 면책 문구 첨부"})
+    steps.append({"who": approver, "step": "최종 확정", "result": "승인", "note": "최종본 발행"})
+    return body, steps, True
+
+
+def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), related=(), approver="qh", extra=None, reviewer=None):
     p = DATA / "reports" / kind / f"{rid}.json"
     if p.exists():
         return None
     now = now_kst()
-    write_json(p, {
-        "id": rid, "kind": kind, "kind_name": kind_name, "title": title, "date": now.date().isoformat(), "published_at": now.isoformat(timespec="minutes"),
-        "author": author, "tickers": list(tickers), "body": body, "disclaimer": DISCLAIMER, "sources": sources, "related": list(related),
-        "approval": [{"who": author, "step": "작성 (스크립트 자동 작성, 담당자 명의)", "result": "작성"},
-                     {"who": approver, "step": "상급자 확정", "result": "미가동", "note": "3단계 결재선 가동 전"},
-                     {"who": "comp_1", "step": "컴플라이언스 관문", "result": "미가동", "note": "2단계 팩트체커 가동 전"}], **(extra or {})})
+    body, steps, ok = review(author, body, sources, reviewer or approver, approver)
+    rec = {"id": rid, "kind": kind, "kind_name": kind_name, "title": title, "date": now.date().isoformat(), "published_at": now.isoformat(timespec="minutes"),
+           "author": author, "tickers": list(tickers), "body": body, "disclaimer": DISCLAIMER, "sources": sources, "related": list(related),
+           "approval": steps, **(extra or {})}
+    if not ok:  # 반려: 발행하지 않고 보류함에 남긴다
+        write_json(DATA / "reports" / "_held" / f"{rid}.json", rec)
+        return None
+    write_json(p, rec)
     return rid
 
 
@@ -62,7 +93,7 @@ def latest(t):
     return {r["hz"]: r for r in quant.read_ledger(t)}
 
 
-STYLE = "s2"  # 2026-12-31 문체 개편. 같은 날 같은 종류는 새 판만 목록에 보인다(옛 판은 주소로 남는다)
+STYLE = "s3"  # 2026-12-31 문체 개편(s2), 결재선 가동·기간/분석 종목 표기(s3). 같은 날 같은 종류는 새 판만 목록에 보인다(옛 판은 주소로 남는다)
 
 
 def note(s, bt, peers, vo, all_rank=None):
@@ -178,7 +209,7 @@ def note(s, bt, peers, vo, all_rank=None):
     if voice:
         src.append({"n": 3, "name": "Google 뉴스 검색", "what": "보도 건수와 주제 분류", "url": "https://news.google.com/"})
     return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}-{STYLE}", "notes", f"{nm} 예측 노트", f"{nm}, {head}", s["senior"], body, src, [t],
-                   [{"ticker": t, "hz": h, "median": L[h]["median"], "p_up": L[h]["p_up"]} for h in ("1m", "3m", "12m")], f"head_{s['desk']}", {"chart": t})
+                   [{"ticker": t, "hz": h, "median": L[h]["median"], "p_up": L[h]["p_up"]} for h in ("1m", "3m", "12m")], "cio", {"chart": t}, reviewer=f"head_{s['desk']}")
 
 
 def oil(stocks, day):
@@ -394,7 +425,7 @@ def daily(stocks, desks, bt, vo, day, prev_rows):
     mover = f"{m0[0]['name']} {P(c0)}"
     return publish(f"daily-{day.isoformat()}-{STYLE}", "daily", "AURUM 데일리", f"{up}종목 오르고 {len(R) - up}종목 내린 하루, 가장 크게 움직인 종목은 {mover}", "cio", body,
                    [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/"}, {"n": 2, "name": "Yahoo Finance", "what": "금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}],
-                   [x[0]["ticker"] for x in R], [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["12m"]["median"], "p_up": x[1]["12m"]["p_up"]} for x in R[:5]], "vc")
+                   [x[0]["ticker"] for x in R], [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["12m"]["median"], "p_up": x[1]["12m"]["p_up"]} for x in R[:5]], "vc", reviewer="ce")
 
 
 BANNED = ["사야 한다", "팔아야 한다", "매수하라", "반드시 오른다", "확실하다", "무조건", "보장", "강력 추천", "급등 임박", "놓치면", "귀추가 주목", "지켜볼 필요가 있다",

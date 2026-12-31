@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "13:55",
+ "as_of": "14:12",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -978,6 +978,103 @@
    "ref": null,
    "info": false,
    "cross": false
+  },
+  {
+   "t": "2026-12-31T13:56+09:00",
+   "cat": "커피챗",
+   "text": "AMD 사업 담당 애널리스트, 마이크론 사업 담당 애널리스트의 커피챗. 끝내기의 중요성 이야기로 가까워졌다.",
+   "who": [
+    "amd_biz",
+    "mu_biz"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:56+09:00",
+   "cat": "커피챗",
+   "text": "케링 재무 리서치 어시스턴트, 케링 재무 담당 애널리스트의 커피챗. 연휴 화분 물주기 이야기로 가까워졌다.",
+   "who": [
+    "ker_fin_ra",
+    "ker_fin"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:56+09:00",
+   "cat": "커피챗",
+   "text": "지수 담당, 거시 Risk 리서치 어시스턴트의 커피챗. 한 해의 뒷면 이야기로 가까워졌다.",
+   "who": [
+    "macro_6",
+    "macro_1_ra"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:58+09:00",
+   "cat": "커피챗",
+   "text": "LVMH 사업 리서치 어시스턴트, LVMH 사업 담당 애널리스트의 커피챗. 고양이의 결재 이야기로 가까워졌다.",
+   "who": [
+    "mc_biz_ra",
+    "mc_biz"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:58+09:00",
+   "cat": "커피챗",
+   "text": "펀드 담당, 펀드 리서치 어시스턴트의 커피챗. 한 장짜리 한 해 이야기로 가까워졌다.",
+   "who": [
+    "macro_7",
+    "macro_7_ra"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:59+09:00",
+   "cat": "커피챗",
+   "text": "알파벳 C 재무 담당 애널리스트, 알파벳 C 재무 리서치 어시스턴트의 커피챗. 연말의 피로 이야기로 가까워졌다.",
+   "who": [
+    "goog_fin",
+    "goog_fin_ra"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:59+09:00",
+   "cat": "커피챗",
+   "text": "케링 사업 담당 애널리스트, 케링 수석, 로레알 사업 리서치 어시스턴트의 커피챗. 연휴 계획 이야기로 가까워졌다.",
+   "who": [
+    "ker_biz",
+    "ker_sr",
+    "or_biz_ra"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
+  },
+  {
+   "t": "2026-12-31T13:59+09:00",
+   "cat": "커피챗",
+   "text": "정기 간행물 담당, 기록연구팀장의 커피챗. 새해 첫 호 이야기로 가까워졌다.",
+   "who": [
+    "records_3",
+    "records_0"
+   ],
+   "ref": null,
+   "info": false,
+   "cross": false
   }
  ],
  "messenger": [
@@ -1567,6 +1664,55 @@
    "from": "office_6_l2",
    "text": "저녁 약속 없으시면 저희와 드시죠.",
    "to": "office_6_d"
+  },
+  {
+   "t": "2026-12-31T13:58+09:00",
+   "ch": "dm:admin_2|records_3",
+   "from": "admin_2",
+   "text": "새해 첫 호 순서, 미리 맞춰 두시죠.",
+   "to": "records_3"
+  },
+  {
+   "t": "2026-12-31T13:58+09:00",
+   "ch": "dm:quant_2|spcx_sr",
+   "from": "quant_2",
+   "text": "연휴에 볼 만한 전시 하나 추천해 주세요.",
+   "to": "spcx_sr"
+  },
+  {
+   "t": "2026-12-31T13:59+09:00",
+   "ch": "dm:office_3|office_3_ops",
+   "from": "office_3",
+   "text": "아침 회의는 짧게, 마감 후 바로 귀가요.",
+   "to": "office_3_ops"
+  },
+  {
+   "t": "2026-12-31T14:00+09:00",
+   "ch": "dm:amzn_biz_ra|msft_biz",
+   "from": "msft_biz",
+   "text": "오후에 간식 돌립니다. 잠깐 들러 주세요.",
+   "to": "amzn_biz_ra"
+  },
+  {
+   "t": "2026-12-31T14:01+09:00",
+   "ch": "dm:lab_5_r|lab_5_s",
+   "from": "lab_5_r",
+   "text": "표로 바꾸니 빈칸이 보여요. 같이 봐 주세요",
+   "to": "lab_5_s"
+  },
+  {
+   "t": "2026-12-31T14:06+09:00",
+   "ch": "dm:macro_10|macro_10_ra",
+   "from": "macro_10_ra",
+   "text": "폴더 정리했어요. 뭐, 하는 김에요.",
+   "to": "macro_10"
+  },
+  {
+   "t": "2026-12-31T14:10+09:00",
+   "ch": "dm:spcx_biz|spcx_sr",
+   "from": "spcx_biz",
+   "text": "예상 질문을 모아 뒀습니다. 봐 주세요.",
+   "to": "spcx_sr"
   }
  ],
  "board": [

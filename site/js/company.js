@@ -155,7 +155,7 @@ export async function viewWorld(main, q) {
   const sel = q.get('c') && (B.find(f => f.id === q.get('c')) || B.find(f => f.branch.iso === q.get('c'))); // 지사 id 우선, 나라 번호도 받는다
   main.innerHTML = `<div class="eyebrow">해외 · 해외 지사 ${B.length}곳</div>
     <h1 class="title">${sel ? `${esc(sel.branch.country)} · AURUM ${esc(sel.branch.city)} 지사` : '해외 지사'}</h1>
-    ${sel ? '<p><a class="btn" href="#/world">← 지구본으로 돌아가기</a></p>' : ''}
+    <p><a class="btn back" href="${sel ? '#/world' : '#/'}" aria-label="${sel ? '지구본으로 돌아가기' : '빌딩으로 돌아가기'}">← BACK <span class="small muted">${sel ? '지구본' : '빌딩'}</span></a></p>
     
     <div class="world-wrap"><div class="globe-stage" id="gs"><p class="muted small" style="padding:20px">지도를 불러오는 중</p></div>
       <aside class="panel"><div class="eyebrow">지사 목록 · 현지 시각</div><ul class="br-list">${B.map(f => { const [t, on] = lt(f.branch.off); return `<li><a href="#/world?c=${f.id}" class="${sel === f ? 'on' : ''}"><b>${esc(f.branch.city)}</b> <span class="small faint">${esc(f.branch.country)}</span><span class="num small">${t} ${on ? '<span class="tag green">근무 중</span>' : '<span class="tag">업무 외</span>'}</span></a>

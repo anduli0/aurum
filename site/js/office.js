@@ -16,7 +16,9 @@ const FLOOR_FILL = {
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
+let LOOK = null; // 지사 인테리어 (없으면 본사 기본)
 function paintBackground(fl, hour, books, w) {
+  LOOK = THEME[fl.id] || null;
   const cv = document.createElement('canvas'), dpr = 2;
   cv.width = fl.w * dpr; cv.height = fl.h * dpr;
   const c = cv.getContext('2d'); c.scale(dpr, dpr);
@@ -77,7 +79,7 @@ function paintRoom(c, r, fl, books) {
   } else plank(c, x, y, w, hh, pal);
   decorate(c, r);
   // 벽
-  c.strokeStyle = '#efe8da'; c.lineWidth = 6; c.strokeRect(x, y, w, hh);
+  c.strokeStyle = LOOK?.wall || '#efe8da'; c.lineWidth = 6; c.strokeRect(x, y, w, hh);
   c.strokeStyle = '#b9ad97'; c.lineWidth = 1; c.strokeRect(x - 3, y - 3, w + 6, hh + 6);
   // 문
   const [dx, dy] = r.door, top = r.row === 'top';
@@ -104,7 +106,7 @@ function paintRoom(c, r, fl, books) {
       const sp = r.spots; if (!sp) break;
       const [tx, ty, tw2, th] = sp.table;
       c.fillStyle = 'rgba(0,0,0,.25)'; rr(c, tx + 3, ty + 5, tw2, th, 18); c.fill();
-      c.fillStyle = '#5a3c27'; rr(c, tx, ty, tw2, th, 18); c.fill(); c.fillStyle = '#6e4a30'; rr(c, tx + 4, ty + 3, tw2 - 8, th - 10, 14); c.fill();
+      c.fillStyle = LOOK?.table[0] || '#5a3c27'; rr(c, tx, ty, tw2, th, 18); c.fill(); c.fillStyle = LOOK?.table[1] || '#6e4a30'; rr(c, tx + 4, ty + 3, tw2 - 8, th - 10, 14); c.fill();
       c.strokeStyle = '#c9a24b'; c.lineWidth = 0.6; rr(c, tx + 4, ty + 3, tw2 - 8, th - 10, 14); c.stroke();
       const [sx, sy, sw, sh] = sp.screen; c.fillStyle = '#111'; c.fillRect(sx, sy, sw, sh);
       plant(x + w - 16, y + 24);
@@ -120,9 +122,9 @@ function paintRoom(c, r, fl, books) {
     }
     case 'lounge': {
       for (const [sx, sy] of [[x + 30, y + 40], [x + w / 2 - 40, y + 40], [x + w - 110, y + 40]]) {
-        c.fillStyle = '#7a2a2f'; rr(c, sx, sy, 80, 26, 8); c.fill(); c.fillStyle = '#93373d'; rr(c, sx + 4, sy + 4, 72, 12, 5); c.fill();
+        c.fillStyle = LOOK?.sofa[0] || '#7a2a2f'; rr(c, sx, sy, 80, 26, 8); c.fill(); c.fillStyle = LOOK?.sofa[1] || '#93373d'; rr(c, sx + 4, sy + 4, 72, 12, 5); c.fill();
       }
-      c.fillStyle = '#c9a24b'; c.beginPath(); c.ellipse(cx, cyy + 30, 40, 14, 0, 0, 7); c.fill(); c.fillStyle = '#efe8da'; c.beginPath(); c.ellipse(cx, cyy + 28, 36, 11, 0, 0, 7); c.fill();
+      c.fillStyle = LOOK?.rug || '#c9a24b'; c.beginPath(); c.ellipse(cx, cyy + 30, 40, 14, 0, 0, 7); c.fill(); c.fillStyle = '#efe8da'; c.beginPath(); c.ellipse(cx, cyy + 28, 36, 11, 0, 0, 7); c.fill();
       plant(x + 16, y + hh - 12); plant(x + w - 16, y + hh - 12);
       break;
     }
@@ -232,7 +234,7 @@ const DOLLS = ['#e8c39e', '#f2b8c6', '#b9d7f0', '#f6e08a', '#cfe8c2'];
 function drawDesk(c, s, on, t, big, why, plate, doll) {
   const w = big ? 76 : 40, x = s.x - w / 2, y = s.y - 8;
   c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x + 2, y + 18, w, 4);
-  c.fillStyle = big ? '#3e2a1c' : '#6b4a32'; rr(c, x, y, w, 14, 2); c.fill();
+  c.fillStyle = big ? '#3e2a1c' : LOOK?.desk || '#6b4a32'; rr(c, x, y, w, 14, 2); c.fill();
   c.fillStyle = big ? '#2e1f15' : '#553a27'; c.fillRect(x, y + 12, w, 8);
   c.fillStyle = big ? '#c9a24b' : 'rgba(255,255,255,.08)'; c.fillRect(x, y, w, big ? 1.2 : 1);
   // 모니터 (뒷면): 켜져 있으면 테두리가 빛난다
@@ -363,7 +365,8 @@ export async function viewFloor(main, fid, q) {
     cv.style.width = fl.w * scale + 'px'; cv.style.height = fl.h * scale + 'px';
     c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
   };
-  let zoomIn = false;
+  let zoomIn = window.innerWidth <= 760; // 휴대폰은 크게 시작한다
+  main.querySelectorAll('[data-z]').forEach(x => { const on = (x.dataset.z === 'in') === zoomIn; x.classList.toggle('on', on); x.classList.toggle('ghost', !on); });
   fit(); window.addEventListener('resize', fit);
   main.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { zoomIn = b.dataset.z === 'in'; main.querySelectorAll('[data-z]').forEach(x => { x.classList.toggle('on', x === b); x.classList.toggle('ghost', x !== b); }); bg = null; fit(); });
 
