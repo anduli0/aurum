@@ -140,7 +140,7 @@ def process(now=None):
             if not s:
                 rec |= {"status": "반려", "reason": why}
             elif any(x["ticker"] == s["ticker"] for x in uni["stocks"]):
-                rec |= {"status": "반려", "reason": f"{s['name']}({s['ticker']})은 이미 분석 종목이다", "ticker": s["ticker"]}
+                rec |= {"status": "반려", "reason": f"{s['name']}({s['ticker']})은 이미 분석 대상 종목이다", "ticker": s["ticker"]}
             else:
                 desk = desk_for(s.pop("sector"), s.pop("industry"))
                 room, new, why = place(desk, uni["stocks"], desks)

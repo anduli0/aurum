@@ -3,7 +3,7 @@ import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewCompany, viewWorld } from './company.js';
 import { viewInvite, viewGate, allowed, viewGuide } from './letter.js';
-import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout, viewInquiry } from './views.js';
+import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout, viewInquiry, viewRules } from './views.js';
 
 const main = document.getElementById('main');
 
@@ -27,6 +27,7 @@ const routes = [
   [/^\/reports$/, 'reports', () => viewReports(main)],
   [/^\/report\/([\w-]+)$/, 'reports', m => viewReport(main, m[1])],
   [/^\/track$/, 'track', (m, q) => viewTrack(main, q)],
+  [/^\/rules$/, 'company', () => viewRules(main)],
   [/^\/inquiry\/(\d+)$/, 'building', m => viewInquiry(main, m[1])],
   [/^\/org$/, 'about', () => hub('org')],
   [/^\/status$/, 'about', () => hub('status')],

@@ -10,6 +10,7 @@ import time
 import urllib.request
 
 import feeds
+import sources
 import market
 from common import DATA, now_kst, read_json, write_json
 
@@ -147,7 +148,16 @@ def build(s):
             row("오너 활동", "일부 확인", (f"한 해 자사주 매입 {won(m['buyback'], c)}. " if "buyback" in m else "") + rep("오너 활동") + " 내부자 거래 신고 원문은 보지 못했다.", "오너 활동"),
             row("신기술·산업", "확인" if "rd" in m else "일부 확인", (f"연구개발비 {won(m['rd'], c)}, 매출의 {m['rd_r']:.1f}%. " if "rd" in m else "연구개발비를 따로 밝히지 않는다. ") + rep("신기술·산업"), "신기술·산업"),
             row("가이던스와 실적", "일부 확인", q + " " + rep("실적·가이던스") + " 회사가 낸 전망 원문은 보지 못했다.", "실적·가이던스"),
-            row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다.")]
+            next((row("공시·트렌드", "확인", x["fact"]) | {"links": [link(x)]} for x in sources.load(t) if x["id"] == "sec"), row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다."))] + more(t)
+
+
+def link(x):
+    return {"at": "", "source": f"{x['name']} · {x['publisher']}", "url": x["url"]}
+
+
+def more(t):
+    """담당자가 스스로 고른 자료 (sources.py)."""
+    return [{"item": x["name"], "state": "확인", "note": x["fact"], "links": [link(x)]} for x in sources.load(t) if x["id"] != "sec"]
 
 
 def paragraph(s, n):
@@ -159,7 +169,12 @@ def paragraph(s, n):
     lo = [k for k, x in d.items() if x["state"] != "확인"]
     text = (f"{d['재무']['note']} [{n}] {q} [{n}] {d['회계']['note']} [{n}] "
             f"다만 {', '.join(lo)}에 관한 내용은 원문까지 확인하지 못했으므로 이 노트의 근거로 쓰지 않았다.")
-    return text, {"n": n, "name": "Yahoo Finance", "what": f"{s['name']} 재무제표 수치", "url": f"https://finance.yahoo.com/quote/{s['yahoo']}/financials"}
+    src = [{"n": n, "name": "Yahoo Finance", "what": f"{s['name']} 재무제표 수치", "url": f"https://finance.yahoo.com/quote/{s['yahoo']}/financials"}]
+    for x in sources.load(s["ticker"])[:4]:  # 담당자가 더 찾아본 자료. 저마다 각주를 단다
+        k = n + len(src)
+        src.append({"n": k, "name": f"{x['publisher']} {x['name']}", "what": x["why"], "url": x["url"]})
+        text += f" {x['fact']} [{k}]"
+    return text, src
 
 
 def insights(s):

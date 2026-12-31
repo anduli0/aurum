@@ -7,6 +7,8 @@
 import datetime as dt
 
 import dialogue as talk
+import habits
+import plan
 import work
 from common import COMPANY, DATA, KST, is_trading_day, read_json, rng, write_json
 
@@ -48,7 +50,7 @@ def demo_day(day, D=None):
         sc = D and work.scene(D, a, b, late(t), late(t) + (again or t + 19) - t)  # 실제 산출물로 하는 보고
         if sc:
             say, q = sc[0], [sc[0][-1][1]]
-        add(raw(day, "00:00", d0 + t), "report", a, b, what, dur=5, dlg=say)
+        add(raw(day, "00:00", d0 + t), "report", a, b, what, dur=5, dlg=habits.receive(roster[b], say))
         if D and not ok:
             D.note(a, b, True, what + " 재보고")  # 고쳐 와서 통과한다
         if ok:
@@ -126,13 +128,14 @@ def demo_day(day, D=None):
     add(at(day, "08:47"), "report", "chair_sec3", "chairman", "오너 브리핑 다섯 줄 올렸습니다.", dur=3)
 
     # 낮 심층: 순번 4종목
-    picks = r.sample(stocks, 4)
+    r.sample(stocks, 4)  # 난수열을 전과 같게 둔다
+    picks = plan.deep(day, stocks)  # 일정표와 같은 네 종목
     for k, s in enumerate(picks):
         sr, a1, a2 = s["team"]
         head = f"head_{s['desk']}"
         room = {"bigtech": "f5_meeting", "growth": "f5_meeting", "consumer": "f4_meeting", "health": "f4_meeting",
                 "semi": "semi_meeting"}[s["desk"]]
-        t0 = (10 * 60 + 50, 11 * 60 + 25, 13 * 60 + 10, 15 * 60)[k]
+        t0 = plan.DEEP_AT[k]
         hm = f"{t0 // 60:02d}:{t0 % 60:02d}"
         add(at(day, hm), "meeting", sr, room, f"{s['name']} 심층 점검 회의 시작합시다.", dur=25,
             with_=[a1, a2, head, a1 + "_ra", a2 + "_ra"], title=f"{s['name']} 심층 분석",

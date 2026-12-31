@@ -215,7 +215,12 @@ export function stateAt(W, TL, id, T) {
       case 'hold': return at(seat.x, seat.y, true, null, { hold: true });
       case 'listen': return at(seat.x, seat.y, true);
       case 'cheer': return at(seat.x, seat.y, false, null, { cheer: !!(say && say.all) });
-      case 'stage': if (r) { const cx = r.rect[0] + r.rect[2] / 2; return at(cx + (iv.k < 0 ? 0 : [-70, 70, 118, -118][iv.k % 4]), r.rect[1] + 78, false, W.roomFloor.get(r.id), { face: 'front', talk: !!say && !say.all, cheer: !!(say && say.all) && iv.k >= 0, why: '시상식', mood: 'smile' }); } break;
+      case 'stage': if (r) { const cx = r.rect[0] + r.rect[2] / 2, slot = [-70, 70, 118, -118], ev = iv.ev, D = ev.dlg || [], n = ev.winners ?? 3;
+        // 대본에서 '금상, 아무개' 하고 부르는 줄이 그 사람 차례다. 회장은 그 사람 앞으로 가서 상을 건넨다
+        const calls = D.map((d, i) => /^(금상|은상|동상),/.test(d[1]) ? [i, ['금상', '은상', '동상'].indexOf(d[1].slice(0, 2))] : null).filter(Boolean), i0 = say ? D.findIndex(d => d[1] === say.text) : -1; if (i0 >= 0) ev._cur = i0;
+        const cur = calls.filter(([i]) => i <= (ev._cur ?? -1)).at(-1), last = calls.at(-1), busy = cur && !((ev._cur ?? 0) > last[0] + 2) ? cur[1] : null;
+        if (iv.k < 0) return at(busy != null && busy < n ? cx + slot[busy % 4] + (slot[busy % 4] < 0 ? 30 : -30) : cx, r.rect[1] + (busy != null ? 84 : 78), false, W.roomFloor.get(r.id), { face: busy == null ? 'front' : slot[busy % 4] < 0 ? 'left' : 'right', award: busy != null && ev._cur === cur[0], talk: !!say && !say.all, why: '시상식', mood: 'smile' });
+        return at(cx + slot[iv.k % 4], r.rect[1] + 78, false, W.roomFloor.get(r.id), { face: 'front', award: calls.some(([i, w]) => w === iv.k && i < (ev._cur ?? -1)), talk: !!say && !say.all, cheer: !!(say && say.all) && iv.k !== busy, why: '시상식', mood: 'smile' }); } break;
       case 'crowd': if (r) { const cols = Math.max(4, Math.floor((r.rect[2] - 56) / 30)), row = Math.floor(iv.k / cols); return at(r.rect[0] + 34 + (iv.k % cols) * 30 + (row % 2) * 12, r.rect[1] + 132 + row * 30, false, W.roomFloor.get(r.id), { face: 'back', cheer: !!(say && say.all), why: '시상식', mood: 'smile' }); } break;
       case 'podium': if (r) return at(r.rect[0] + r.rect[2] / 2, r.rect[1] + r.rect[3] - 8, false, W.roomFloor.get(r.id), { talk: true, cheer: !say }); break;
       case 'visit': {

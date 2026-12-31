@@ -5,7 +5,7 @@ export const REPO_URL = 'https://github.com/anduli0/aurum';
 
 const cache = new Map();
 export async function api(path) {
-  if (!cache.has(path)) cache.set(path, fetch(`api/${path}`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${path} ${r.status}`); return r.json(); }).catch(e => { cache.delete(path); throw e; }));
+  if (!cache.has(path)) cache.set(path, fetch(`api/${path}`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${path} ${r.status}`); return /^(reports|society|events)\//.test(path) ? r.text().then(t => JSON.parse(t.replace(/(?<![\d.])2안(?=[을이의에입 ])/g, '수정본').replace(/(?<![\d.])1안(?=[을이의에으 ])/g, '초안'))) : r.json(); }).catch(e => { cache.delete(path); throw e; }));
   return cache.get(path);
 }
 
@@ -26,8 +26,18 @@ export async function poll() {
 export function roomsOf(ms, id) {
   const k = m => m.t.slice(0, 10) + m.ch, mine = new Set(ms.filter(m => m.from === id || m.to === id || (m.ch.startsWith('dm:') && m.ch.slice(3).split('|').includes(id))).map(k));
   for (const m of ms) if (m.members?.includes(id)) mine.add(k(m));
-  return ms.filter(m => mine.has(k(m)));
+  return ms.filter(m => m.kind === 'memo' ? [m.from, m.to, ...(m.cc || [])].includes(id) : mine.has(k(m)));
 }
+
+// 확률 표기: 오를 쪽이면 빨간 ▲, 내릴 쪽이면 파란 ▼. hit 은 같은 산식이 과거에 방향을 맞힌 비율
+export const prob = (p, hit) => p == null ? '—' : `<span class="pb ${p >= 50 ? 'up' : 'down'}">${p >= 50 ? '▲ 오를' : '▼ 내릴'} 확률 ${p >= 50 ? p : 100 - p}%</span>${hit != null ? `<small class="ph-hit">과거 적중률 ${hit}%</small>` : ''}`;
+export const after = l => /^\d+(주|개월|년)$/.test(l) ? l + ' 후' : l;
+// 사람 카드: 컴퓨터에서는 마우스를 올리면, 휴대폰에서는 한 번 누르면 뜬다
+export const personCard = (s, now, p, more) => { const mood = p ? (p.stress > .6 ? '지쳐 보임' : p.mood > .72 ? '기분 좋음' : p.mood < .4 ? '가라앉음' : '평소와 같음') : '';
+  return `<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}${s.age ? ` · ${s.age}세` : ''}</span></div></div>
+    ${now ? `<p class="pc-now">${esc(now)}</p>` : ''}${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
+    <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>${more ? `<button class="btn on pc-go" data-staff="${s.id}">프로필 상세보기</button>` : ''}`; };
+export const touch = () => matchMedia('(hover: none)').matches;
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -90,7 +100,7 @@ export function closeModal() { const m = modal(); m.hidden = true; m.innerHTML =
 document.addEventListener('click', e => {
   if (e.target.closest('[data-close]') || e.target.id === 'modal') closeModal();
   const sb = e.target.closest('[data-staff]');
-  if (sb) { e.preventDefault(); openProfile(sb.dataset.staff); }
+  if (sb) { e.preventDefault(); const pp = document.getElementById('pop'); if (pp) pp.hidden = true; openProfile(sb.dataset.staff); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal().hidden) closeModal(); });
 
@@ -232,8 +242,8 @@ export async function openProfile(id) {
         <div class="tend"><span>기분</span><div class="pbar"><i style="width:${Math.round(P.mood * 100)}%"></i></div><span class="num">${Math.round(P.mood * 100)}</span></div>
         <div class="tend"><span>스트레스</span><div class="pbar warn"><i style="width:${Math.round(P.stress * 100)}%"></i></div><span class="num">${Math.round(P.stress * 100)}</span></div>
         <div class="tend"><span>시장 관점</span><div class="pbar"><i style="width:${Math.round((P.view + 1) * 50)}%"></i></div><span class="num">${P.view > .15 ? '낙관' : P.view < -.15 ? '신중' : '중립'}</span></div>
-        <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}<span class="small faint">${esc(c.why || '')}</span></li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
-        <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}<span class="small faint">${esc(c.why || '')}</span></li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
+        <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}${c.why ? `<button class="why" data-pair="${c.id}">${esc(c.why)}</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
+        <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}${c.why ? `<button class="why" data-pair="${c.id}">${esc(c.why)}</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
       return `${sim}<h3 class="ph">조직상 관계</h3><dl class="kv2">${line('사수', [rel.mentor])}${line('부사수·어시스턴트', rel.mentees)}${line('지정 경쟁 상대', [rel.rival])}${line('협의 동료', rel.collab)}</dl>`;
     })(),
     log: '<div class="empty">불러오는 중</div>',
@@ -249,6 +259,13 @@ export async function openProfile(id) {
     <div class="sheet-body" id="prof-body">${tabs.intro}</div>
     <div class="actions">${s.cover.length ? `<a class="btn" href="#/stock/${s.cover[0]}" data-close>담당 종목 보기</a>` : ''}${fl ? `<a class="btn ghost" href="#/floor/${fl.id}?hl=${s.id}" data-close>자리로 가기</a>` : ''}</div>
     <p class="fine">가상의 AI 직원입니다. 실존 인물과 무관합니다.</p>`, sheet => {
+    sheet.addEventListener('click', async e => { const b = e.target.closest('[data-pair]'); if (!b) return; // 두 사람 사이에 있었던 일과 결재 성과
+      const o = b.dataset.pair, days = (await api('events/index.json').catch(() => [])).slice(-7), cnt = { [id]: [0, 0], [o]: [0, 0] }, met = [];
+      for (const d of days) { const X = await api(`events/${d}.json`).catch(() => null); if (!X) continue;
+        for (const v of [...X.real, ...X.demo]) { if (v.type === 'approve' && cnt[v.target]) cnt[v.target][0]++; if (v.type === 'reject' && cnt[v.target]) cnt[v.target][1]++; const g = [v.actor, v.target, ...(v.with || [])]; if (g.includes(id) && g.includes(o) && ['consult', 'coffee', 'lunch', 'dinner', 'report', 'praise', 'reprimand'].includes(v.type)) met.push(v); } }
+      const row = i => { const [a, z] = cnt[i], t = a + z; return `<tr><td>${esc(n(i)?.title)}</td><td class="n">${a}</td><td class="n">${z}</td><td class="n">${t ? Math.round(a / t * 100) + '%' : '—'}</td></tr>`; };
+      popover(`<div class="eyebrow">최근 7일 · ${esc(b.textContent)}</div><table class="t"><tr><th>직원</th><th class="n">결재 통과</th><th class="n">반려</th><th class="n">통과율</th></tr>${row(id)}${row(o)}</table>
+        <h3 class="ph">둘 사이에 있었던 일</h3>${met.length ? `<ul class="nl">${met.slice(-6).reverse().map(v => `<li><span class="num faint small">${kstTime(v.t)}</span> <b class="small">${KIND[v.type] || ''}</b> ${esc(v.text)}</li>`).join('')}</ul>` : '<p class="small muted">최근 7일 동안 직접 마주한 기록이 없습니다.</p>'}`, e.clientX, e.clientY); });
     sheet.addEventListener('click', e => { const k = e.target.closest('[data-kw]'); if (k) openSearch(k.dataset.kw); });
     sheet.querySelector('#fav').onclick = e => { const on = fav.toggle(id), b = e.currentTarget; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; };
     const img = sheet.querySelector('#prof-img'); let last = moodNow(id); // 열어 둔 사이 표정이 바뀌면 프로필도 따라 바뀐다
@@ -293,7 +310,7 @@ export function messenger(el, M, S, me = null) {
   const pics = (ch, ms) => (ch.startsWith('grp:') ? mem(ms) : ch.slice(3).split('|').filter(i => i !== me)).slice(0, 2).map(i => face(S.get(i))).join('');
   const draw = () => {
     const memo = st.mode === 'memo';
-    const left = memo ? memos.map((m, i) => `<li><button data-r="${i}" class="${st.room === String(i) ? 'on' : ''}"><span class="ms-pic">${face(S.get(m.from))}</span><span class="ms-row"><b>${esc(m.title)}</b><time>${day(m.t)}</time><em>${esc(call(m.from))} → ${esc(call(m.to))}</em></span></button></li>`)
+    const left = memo ? memos.map((m, i) => `<li><button data-r="${i}" class="${st.room === String(i) ? 'on' : ''}"><span class="ms-pic">${face(S.get(m.from))}</span><span class="ms-row"><b>${esc(m.title)}</b><time>${day(m.t)}</time><em>${esc(call(m.from))} → ${esc(call(m.to))}${m.cc ? ` 외 참조 ${m.cc.length}` : ''}${m.att ? ' · 첨부' : ''}</em></span></button></li>`)
       : list.map(([ch, ms]) => `<li><button data-r="${esc(ch)}" class="${st.room === ch ? 'on' : ''}"><span class="ms-pic">${pics(ch, ms)}</span><span class="ms-row"><b>${esc(title(ch, ms))}</b><time>${day(ms.at(-1).t)}</time><em>${esc(ms.at(-1).text)}</em></span></button></li>`);
     let right = `<p class="ms-none">${memo ? '쪽지를' : '대화방을'} 고르세요.</p>`;
     if (memo && st.room != null) { const m = memos[+st.room];
@@ -301,7 +318,9 @@ export function messenger(el, M, S, me = null) {
       const base = t => t.replace(/^(Re: )+/, ''), pair = x => [x.from, x.to].sort().join('|');
       const prev = memos.filter(x => x !== m && x.t < m.t && pair(x) === pair(m) && base(x.title) === base(m.title) && Date.parse(m.t) - Date.parse(x.t) < 3 * 864e5);
       const who = i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(call(i))}</span></button>`;
-      right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>쪽지</b></header><article class="memo"><h4>${esc(m.title)}</h4><dl><dt>보낸 사람</dt><dd>${who(m.from)}</dd><dt>받는 사람</dt><dd>${who(m.to)}</dd><dt>보낸 때</dt><dd>${day(m.t)} ${kstTime(m.t).slice(-5)}</dd></dl><p>${esc(m.text)}</p>
+      right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>쪽지</b></header><article class="memo"><h4>${esc(m.title)}</h4><dl><dt>보낸 사람</dt><dd>${who(m.from)}</dd><dt>받는 사람</dt><dd>${who(m.to)}</dd>${m.cc ? `<dt>참조</dt><dd>${m.cc.map(who).join(' ')}</dd>` : ''}<dt>보낸 때</dt><dd>${day(m.t)} ${kstTime(m.t).slice(-5)}</dd></dl><p>${esc(m.text)}</p>
+        ${m.att ? `<div class="memo-att">${m.att.map(a => `<a href="${esc(a.href)}" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l6.5-6.5a3 3 0 0 1 4.2 4.2l-8.6 8.6a5 5 0 0 1-7-7l8.2-8.2"/></svg><span>${esc(a.name)}</span></a>`).join('')}</div>` : ''}
+        ${m.fw ? `<div class="memo-q"><div class="memo-sep">──────── 전달된 쪽지 ────────</div><dl><dt>보낸 사람</dt><dd>${esc(call(m.fw.from))}</dd><dt>받는 사람</dt><dd>${esc(call(m.fw.to))}</dd><dt>보낸 때</dt><dd>${day(m.fw.t)} ${kstTime(m.fw.t).slice(-5)}</dd><dt>제목</dt><dd>${esc(m.fw.title)}</dd></dl><p>${esc(m.fw.text)}</p></div>` : ''}
         ${prev.map(x => `<div class="memo-q"><div class="memo-sep">──────── 앞선 쪽지 ────────</div><dl><dt>보낸 사람</dt><dd>${esc(call(x.from))}</dd><dt>받는 사람</dt><dd>${esc(call(x.to))}</dd><dt>보낸 때</dt><dd>${day(x.t)} ${kstTime(x.t).slice(-5)}</dd><dt>제목</dt><dd>${esc(x.title)}</dd></dl><p>${esc(x.text)}</p></div>`).join('')}</article>`; }
     else if (!memo && rooms.has(st.room)) { const ms = rooms.get(st.room), right_ = me || (st.room.startsWith('dm:') ? st.room.slice(3).split('|')[1] : ms[0].from); let d = '', who_ = '';
       right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>${esc(title(st.room, ms))}</b></header>${st.room.startsWith('grp:') ? `<div class="ms-mem"><span class="faint">참여자</span>${mem(ms).filter(i => S.get(i)).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(call(i))}</span></button>`).join('')}</div>` : ''}<div class="ms-log">${ms.map(m => { const nd = day(m.t), brk = nd !== d, same = !brk && who_ === m.from, mine = m.from === right_; d = nd; who_ = m.from;

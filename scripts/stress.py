@@ -1,5 +1,5 @@
 """스트레스테스트 시나리오팀: 종목마다 과거 최악의 한 달(21거래일)과 1% 꼬리 충격을 실제 종가로 계산하고,
-지금 1개월 50% 구간 하단이 그 충격 앞에서 얼마나 얕은지 본다. 결과는 data/stress/<날짜>.json 과 사이트의 api/stress.json.
+지금 1개월 절반 확률 범위의 아래쪽이 그 충격 앞에서 얼마나 얕은지 본다. 결과는 data/stress/<날짜>.json 과 사이트의 api/stress.json.
 수치는 모두 이 스크립트가 계산한다. 예측 원장은 건드리지 않는다."""
 import market
 import quant
@@ -24,7 +24,7 @@ def run(stocks):
     rows = [x for x in (scenario(s) for s in stocks) if x]
     rows.sort(key=lambda x: x["tail1_1m"])
     out = {"date": now_kst().date().isoformat(), "by": "스트레스테스트 시나리오팀 (scripts/stress.py)", "rows": rows,
-           "note": "과거 21거래일 수익률 분포의 최저값과 하위 1%. 1개월 50% 구간 하단은 절반 확률 구간이라 꼬리 충격보다 얕은 것이 정상이며, 그 거리가 클수록 급락 위험이 구간 밖에 크게 남아 있다는 뜻이다."}
+           "note": "과거 21거래일 수익률 분포의 최저값과 하위 1%. 1개월 절반 확률 범위의 아래쪽은 절반 확률 구간이라 꼬리 충격보다 얕은 것이 정상이며, 그 거리가 클수록 급락 위험이 구간 밖에 크게 남아 있다는 뜻이다."}
     write_json(DATA / "stress" / f"{out['date']}.json", out)
     write_json(API / "stress.json", out)
     return len(rows)

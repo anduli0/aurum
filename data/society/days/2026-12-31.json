@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "22:02",
+ "as_of": "22:03",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -12079,7 +12079,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 37
+   "reach": 41
   }
  ],
  "relations": [],
@@ -12097,7 +12097,7 @@
     "medal": "은상",
     "id": "sns_0",
     "bonus": 4,
-    "reason": "결재 통과 14회, 사내 정보 공유 10회"
+    "reason": "결재 통과 14회, 사내 정보 공유 11회"
    },
    {
     "medal": "동상",
@@ -40244,11 +40244,47 @@
    "dur": 8,
    "ref": "#/stock/SPCX",
    "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:03+09:00",
+   "type": "work_start",
+   "actor": "intc_fin",
+   "target": null,
+   "text": "인텔 개장 전 점검. 지난 종가 $56.57, $49.41 아래나 $65.42 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/INTC",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:03+09:00",
+   "type": "work_start",
+   "actor": "amzn_biz_ra",
+   "target": null,
+   "text": "아마존 개장 전 점검. 지난 종가 $271.84, $258.42 아래나 $293.42 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/AMZN",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:03+09:00",
+   "type": "work_start",
+   "actor": "pfe_biz_ra",
+   "target": null,
+   "text": "화이자 개장 전 점검. 지난 종가 $26.55, $25.51 아래나 $28.17 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/PFE",
+   "tag": "개장 전 점검"
   }
  ],
  "ai": {
   "decided": 325,
-  "used": 258,
+  "used": 251,
   "by": "Claude Code agents",
   "from": "17:46",
   "last": "19:46"

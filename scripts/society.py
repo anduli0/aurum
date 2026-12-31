@@ -206,9 +206,13 @@ class Day:
     def say(self, m, cat, text, who=(), ref=None, **kw):
         self.log.append({"t": at(self.day, m), "cat": cat, "text": text, "who": [w for w in who if w], "ref": ref, **kw})
 
-    def memo(self, m, a, b, title, body):
-        """쪽지: 메신저의 대화창보다 조금 격식 있는 글. 제목과 본문이 있다."""
-        self.msgs.append({"t": at(self.day, m), "ch": "dm:" + key(a, b), "from": a, "to": b, "text": body, "title": title, "kind": "memo"})
+    def memo(self, m, a, b, title, body, cc=(), att=(), fw=None):
+        """쪽지: 메신저의 대화창보다 조금 격식 있는 글. 제목과 본문이 있다. cc: 참조, att: 첨부 [(이름, 주소)], fw: 전달하는 원래 쪽지"""
+        cc = [i for i in dict.fromkeys(cc) if i in self.S and i not in (a, b)]
+        x = {"t": at(self.day, m), "ch": "dm:" + key(a, b), "from": a, "to": b, "text": body, "title": title, "kind": "memo", **({"cc": cc} if cc else {}),
+             **({"att": [{"name": n, "href": h} for n, h in att]} if att else {}), **({"fw": {k: fw[k] for k in ("from", "to", "t", "title", "text")}} if fw else {})}
+        self.msgs.append(x)
+        return x
 
     def dm(self, m, a, b, lines, ch=None, members=None):
         """사내 메신저. lines 는 [(보낸 사람, 말)]. ch 가 있으면 단체방."""
@@ -323,20 +327,13 @@ def meetings(D):
     srs = [s["senior"] for s in D.soc.stocks]
     first_mon = wd == 0 and day.day <= 7
     plan = []
-    if wd == 0:
-        plan.append(("정기 간부회의", "정기", "chairman", "exec_meeting", 10 * 60 + 55, 30, ["vc", "cio", "ce", "qh", "hr_0", "audit_head", "lab_head"]))
-        plan.append(("연구소 정례 회의", "정기", "lab_head", "lab_meeting", 10 * 60 + 30, 30, ["lab_deputy"] + labs))
-    if first_mon or (wd == 3 and day.day > 21):
-        plan.append(("연구소 공동 간부회의", "정기", "vc", "board_room", 16 * 60, 40, ["cio", "ce", "qh", "lab_head", "lab_deputy", "lab_0", "lab_2"]))
-    if wd in (1, 3):
-        plan.append(("과장급 회의", "정기", "cio", "exec_meeting", 11 * 60, 30, heads + leads[:4]))
+    import plan as plans
+    plan += [(t, "정기", w, r_, m_, d_, a_) for t, m_, d_, w, r_, a_ in plans.regular(day)]
     if wd == 2:
         pick = D.r.sample(srs, 9) + D.r.sample([f"macro_{i}" for i in range(1, 13)], 3)
         plan.append(("실무자 회의", "정기", "head_semi" if D.r.random() < .5 else "head_bigtech", "board_room", 13 * 60 + 30, 35, pick))
         topic_labs = D.r.sample([f"lab_{i}_s" for i in range(9)], 4) + ["lab_intl_0"]
         plan.append(("연구소 공동 실무자회의", "정기", "lab_deputy", "lab_meeting", 15 * 60 + 30, 35, topic_labs + D.r.sample(srs, 5)))
-    if wd == 1:
-        plan.append(("해외 지사 화상 회의", "정기", "lab_deputy", "a3_video", 17 * 60, 30, [f"lab_intl_{i}" for i in range(5)] + ["lab_0", "lab_5"]))
     # 수시 소집: 담당 종목이 크게 움직인 데스크, 반려가 몰린 데스크, 연구소와 본부의 관점 차이
     chg = D.mk.get("chg", {})
     for did, room in DESK_ROOM.items():
@@ -745,7 +742,7 @@ def training_and_notices(D):
 
 BRIEF_CONCEPTS = [
     ("변동성", "가격이 하루에 얼마나 흔들리는지를 연 단위로 환산한 값이다. 즉 숫자가 클수록 예측 구간이 넓어진다는 뜻이다."),
-    ("50% 구간", "실제 가격이 이 안에 들어올 확률이 절반이 되도록 잡은 범위다. 벗어나는 날도 절반이므로 틀렸다는 신호로 바로 읽지 않는다."),
+    ("절반 확률 범위", "실제 가격이 이 안에 들어올 확률이 절반이 되도록 잡은 범위다. 벗어나는 날도 절반이므로 틀렸다는 신호로 바로 읽지 않는다."),
     ("베타", "시장이 1% 움직일 때 그 종목이 평균적으로 몇 % 움직였는지를 나타낸다. 같이 움직였다는 뜻일 뿐 원인을 말해 주지는 않는다."),
     ("기준선 대비 스킬", "'가격이 그대로일 것'이라는 가장 단순한 예측보다 얼마나 나았는지를 잰 값이다. 0보다 크면 산식이 밥값을 했다는 뜻이다."),
     ("금리와 성장주", "먼 미래의 이익을 오늘 가치로 바꿀 때 금리로 할인하므로, 금리가 오르면 이익이 먼 성장주의 값이 더 크게 깎이는 경향이 있다."),
@@ -773,7 +770,7 @@ def briefing(D):
     c, d = BRIEF_CONCEPTS[D.day.toordinal() % len(BRIEF_CONCEPTS)]
     lines = []
     if chg:
-        lines.append(f"분석 종목 {len(chg)}개 가운데 직전 거래일에 가장 많이 오른 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in up) +
+        lines.append(f"분석 대상 종목 {len(chg)}개 가운데 직전 거래일에 가장 많이 오른 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in up) +
                      "이고, 가장 많이 내린 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in dn) + "이다.")
     if mac:
         lines.append("거시 쪽에서는 " + ", ".join(f"{ {'WTI': 'WTI 유가', 'SPX': 'S&P 500', 'DXY': '달러 지수'}.get(k, k)} {v:+.1f}%" for k, v in mac.items()) + " 움직임이 있었다.")
@@ -888,6 +885,76 @@ def gossip(D):
             D.dm(r.randint(17 * 60, 18 * 60), who, None, [(who, txt)] + [(w, x) for w, x in re_ if w in S], ch=ch, members=mem(ch))
 
 
+HOT = {"직설적", "고집 셈", "카리스마", "승부욕 강함", "경쟁적", "대담함", "열정적"}
+COLD = {"과묵함", "냉철함", "쿨함", "예민함", "수줍음", "조용함", "츤데레"}
+
+
+def friction(D):
+    """의견이 부딪치면 다투기도 한다. 누가 누구와 부딪칠지는 성격과 그날의 일, 쌓인 관계가 정한다. 화해할지도 본인 성격대로이고, 끝내 안 풀리는 사이도 있다."""
+    if D.wd >= 5:
+        return
+    S, A, r = D.S, D.A, rng("friction", D.day.isoformat())
+    by = {}
+    for p in D.products:
+        by.setdefault(p["by"], p)
+    room, heat = {}, []
+    for i in by:
+        if not S[i].get("branch"):
+            room.setdefault(S[i]["dept"], []).append(i)
+    for ids in room.values():
+        for x, a in enumerate(ids):
+            for b in ids[x + 1:]:
+                rel = D.st["rel"].get(key(a, b), {"aff": 32, "riv": 5})
+                gap = abs(A[a]["view"] - A[b]["view"])
+                h = (1 - D.tr[a]["A"]) + (1 - D.tr[b]["A"]) + gap + (A[a]["stress"] + A[b]["stress"]) * .8 + rel["riv"] / 60 - rel["aff"] / 60 + r.random() * .6
+                heat.append((h, a, b))
+    n = 0
+    for h, a, b in sorted(heat, reverse=True)[:12]:
+        if h < 1.9 or n >= 3:
+            break
+        last = D.st["rel"].get(key(a, b), {}).get("last") or [None, ""]
+        if last[0] and "충돌" in last[1] and (D.day - dt.date.fromisoformat(last[0])).days < 4:  # 방금 다툰 사이는 한동안 말을 섞지 않는다
+            continue
+        if A[a]["view"] < A[b]["view"]:
+            a, b = b, a
+        m = next((m for m in (13 * 60 + 45, 14 * 60 + 35, 15 * 60 + 20, 16 * 60 + 20, 17 * 60) if D.free(a, m, m + 6) and D.free(b, m, m + 6)), None)
+        if m is None:
+            continue
+        n += 1
+        p, q = by[a], by[b]
+        ha, hb = (sum(x in HOT for x in S[i]["personality"]) - sum(x in COLD for x in S[i]["personality"]) for i in (a, b))
+        talk_ = [["A", f"{p['subj']} 건, 그렇게 보시면 곤란합니다. {p['claim']}"], ["B", "저는 동의 못 하겠습니다. " + (f"반대 신호도 있습니다. {p['flip']}" if p.get("flip") else "근거가 약합니다.")]]
+        if ha > 0 and hb > 0:
+            talk_ += [["A", "그 얘기는 지난번에도 하셨잖아요."], ["B", "지난번에도 안 들으셨으니까요."], ["A", "그럼 과장님 앞에서 가립시다."], ["B", "좋습니다. 숫자 들고 오세요."]]
+            how, d_aff, d_riv = "언성이 높아졌다", -9, 9
+        elif ha > 0:
+            talk_ += [["A", "말씀을 하실 거면 끝까지 하세요."], ["B", "...됐습니다. 제 의견은 적어서 올리겠습니다."]]
+            how, d_aff, d_riv = "한쪽이 말을 끊고 자리로 돌아갔다", -7, 5
+        elif hb > 0:
+            talk_ += [["A", "...그렇게까지 말씀하실 일인가요."], ["B", "일 얘기입니다. 기분 상하실 것 없습니다."], ["A", "네, 알겠습니다."]]
+            how, d_aff, d_riv = "분위기가 싸늘해졌다", -8, 4
+        else:
+            talk_ += [["A", "그럼 각자 쓰시죠."], ["B", "네. 그러시죠."]]
+            how, d_aff, d_riv = "서로 더 말하지 않았다", -5, 3
+        D.add(m, "consult", a, b, f"{p['subj']} 이견", dur=6, dlg=talk_, tag="의견 충돌")
+        D.soc.bump(D.st, a, b, aff=d_aff, riv=d_riv, why=f"{p['subj']} 의견 충돌", day=D.day)
+        for i in (a, b):
+            A[i]["mood"] = max(0, A[i]["mood"] - .08 - D.tr[i]["N"] * .06)
+            A[i]["stress"] = min(1, A[i]["stress"] + .06)
+        D.say(m + 6, "갈등", f"{josa(S[a]['title'], '과', '와')} {josa(S[b]['title'], '이', '가')} {p['subj']} 건으로 부딪쳤다. {how}.", [a, b])
+        # 뒤끝: 먼저 풀지, 묻어 둘지, 다른 사람에게 털어놓을지는 성격이 정한다
+        soft = max((a, b), key=lambda i: D.tr[i]["A"])
+        hard = b if soft == a else a
+        if r.random() < (D.tr[soft]["A"] - .35) * 1.2:
+            ok = r.random() < D.tr[hard]["A"] + .1
+            D.dm(m + r.randint(50, 110), soft, hard, [(soft, "아까는 제가 말이 셌습니다. 기분 상하셨으면 미안합니다."), (hard, "저도 잘한 건 없습니다. 자료는 내일 같이 보시죠." if ok else "일 얘기였으니 됐습니다. 의견은 그대로입니다.")])
+            D.soc.bump(D.st, a, b, aff=5 if ok else 0, why="다툰 뒤의 대화", day=D.day)
+        elif D.tr[soft]["E"] > .5:
+            pal = max((j for j in S if j not in (a, b) and not S[j].get("branch") and key(soft, j) in D.st["rel"]), key=lambda j: D.st["rel"][key(soft, j)]["aff"], default=None)
+            if pal:
+                D.dm(m + r.randint(20, 60), soft, pal, [(soft, f"방금 {S[hard]['title']}하고 한바탕 했어요. 아직도 손이 떨리네요."), (pal, "들었어요. 커피 한잔하면서 얘기해요."), (soft, "당분간 그쪽하고는 메일로만 하려고요.")])
+
+
 def rivalry(D):
     """같은 자리를 두고 경쟁하는 사람끼리: 그날 성과 차이가 클수록 경쟁심이 오른다."""
     for s in D.soc.stocks:
@@ -994,7 +1061,7 @@ def hires(D):
             G.setdefault((h["by"], h["room"]), []).append(h)
     for (boss, _), hs in G.items():
         m, new, where, why, T = hs[0]["at"], [h["id"] for h in hs], hs[0]["where"], hs[0]["why"], D.S[boss]["title"]
-        D.memo(m, boss, "hr_0", f"인력 요청: {where}", f"{why} {len(new)}명을 요청드립니다.")
+        D.memo(m, boss, "hr_0", f"인력 요청: {where}", f"{why} {len(new)}명을 요청드립니다.", cc=["vc", "hr_3"], att=[("조직도와 현재 인원", "#/org")])
         D.dm(m + 3, "hr_0", boss, [("hr_0", "요청 확인했습니다. 오늘 안으로 채용 절차를 마치겠습니다."), (boss, "고맙습니다. 자리가 비어 있는 동안 불편이 없게 서둘러 주세요."), ("hr_0", "네, 배치까지 제가 직접 챙기겠습니다.")])
         D.memo(m + 12, "hr_0", "hr_5", "채용 일정", f"{where} {len(new)}명 채용 건입니다. 면접 일정과 입사 안내를 맡아 주세요.")
         D.memo(m + 18, "hr_5", "hr_0", "Re: 채용 일정", "넵! 면접 일정 잡고 입사 안내 자료 준비해 두겠습니다.")
@@ -1014,11 +1081,11 @@ def intake(D):
             D.say(m + 6, "신종목", f"[오너 지시] {q}: {x['status']}. {x['reason']}.", ["client_1", "client_head"])
             continue
         team, head, nr = [i for i in D.S if i.startswith(x["ticker"].lower() + "_")], f"head_{x['desk']}", x.get("new_room")
-        D.memo(m + 6, "client_head", "hr_0", f"팀 신설 요청: {q}", f"오너 지시로 {josa(q, '을', '를')} 분석 종목에 넣습니다. {x['desk_name']} 데스크에 담당 팀을 꾸려 주십시오.")
+        D.memo(m + 6, "client_head", "hr_0", f"팀 신설 요청: {q}", f"오너 지시로 {josa(q, '을', '를')} 분석 대상 종목에 넣습니다. {x['desk_name']} 데스크에 담당 팀을 꾸려 주십시오.")
         D.dm(m + 9, "hr_0", head, [("hr_0", f"{q} 팀을 과장님 데스크에 신설합니다. 수석 한 명, 애널리스트 둘, 어시스턴트 둘입니다."), (head, "받겠습니다. 지금 방에는 자리가 없습니다만." if nr else "받겠습니다. 자리는 어디로 잡습니까?"),
                                    ("hr_0", f"{nr['floor']}에 '{nr['name']}' 방을 새로 냈습니다." if nr else "지금 데스크 방 빈 구획에 앉힙니다.")])
         D.say(m + 15, "인사", f"[CPO 결정] 팀 신설: 오너 지시로 {q}({x['ticker']}) 팀 {len(team)}명을 {x['desk_name']} 데스크에 꾸렸다." + (f" 자리가 모자라 {nr['floor']}에 '{nr['name']}' 방을 새로 냈다." if nr else ""), ["hr_0", head] + team[:3])
-        D.notices.append({"t": at(D.day, m + 20), "cat": "인사", "title": f"[인사] {q} 팀 신설", "body": f"오너 지시로 {q}({x['ticker']})를 분석 종목에 넣고 {x['desk_name']} 데스크에 {len(team)}명 팀을 신설했다. 다음 갱신부터 예측과 리포트가 나온다.", "ref": f"#/stock/{x['ticker']}"})
+        D.notices.append({"t": at(D.day, m + 20), "cat": "인사", "title": f"[인사] {q} 팀 신설", "body": f"오너 지시로 {q}({x['ticker']})를 분석 대상 종목에 넣고 {x['desk_name']} 데스크에 {len(team)}명 팀을 신설했다. 다음 갱신부터 예측과 리포트가 나온다.", "ref": f"#/stock/{x['ticker']}"})
 
 
 def inquiries(D):
@@ -1037,6 +1104,32 @@ def inquiries(D):
         if ex["who"] != head["who"]:
             D.add(m + 3, "report", ex["who"], head["who"], "오너 질의 회신, 전결 부탁드립니다.", dur=2, dlg=[["A", "오너 질의 회신입니다. " + x["summary"][:60]], ["B", head["note"]]])
         D.say(m + 4, "보고", f"[질의 회신] 오너 질의 '{x['q'][:30]}'에 {D.S[ex['who']]['title']}의 검토와 {D.S[head['who']]['title']}의 전결로 회신했다.", [ra["who"], ex["who"], head["who"]], ref=f"#/inquiry/{x['id']}")
+
+
+def material(D):
+    """자료 요청: 다른 팀의 산출물이 필요한 사람이 쪽지로 청하고, 만든 사람이 파일을 붙여 답한다. 받은 사람은 자기 상사에게 전달하기도 한다."""
+    tm = lambda p: p["t"] if isinstance(p["t"], (int, float)) else int(p["t"][:2]) * 60 + int(p["t"][3:5])
+    S, r, P = D.S, rng("material", D.day.isoformat()), [p for p in D.products if p.get("ok") and 9 * 60 <= tm(p) < 16 * 60]
+    r.shuffle(P)
+    done = set()
+    for p in P:
+        j = p["by"]
+        ask = [i for i in S if i != j and not S[i].get("branch") and S[i]["dept"] != S[j]["dept"] and S[i]["rank"] in ("애널리스트", "수석 애널리스트", "선임연구원", "연구실장", "팀장") and (set(S[i]["cover"]) & set(S[j]["cover"]) or D.st["rel"].get(key(i, j), {}).get("aff", 0) >= 30)]
+        if not ask or j in done:
+            continue
+        i, m = r.choice(ask), max(tm(p) + r.randint(25, 80), S[j]["hours"][0] + 60)
+        if i in done or m > 17 * 60 or not D.free(j, m, m + 1):
+            continue
+        done |= {i, j}
+        file = [(f"{p['subj']} 검토 자료", f"#/company?tab=work&d={D.day.isoformat()}")]
+        D.memo(m, i, j, f"자료 요청: {p['subj']}", f"{S[j]['title']}님, 오늘 보고하신 {p['subj']} 자료를 받아 볼 수 있을까요. 제 쪽 판단에 같이 놓고 보려고 합니다.", cc=[S[j]["rel"]["mentor"]] if r.random() < .5 else [])
+        back = D.memo(m + r.randint(8, 25), j, i, f"Re: 자료 요청: {p['subj']}", f"첨부합니다. 요지는 이렇습니다. {p['claim']} {p['flip']}", cc=[S[j]["rel"]["mentor"]] if r.random() < .5 else [], att=file)
+        boss = S[i]["rel"]["mentor"]
+        if boss in S and boss != j and r.random() < .3 + D.tr[i]["C"] * .4:
+            D.memo(m + 34, i, boss, f"Fw: {p['subj']} 검토 자료", f"{S[j]['title']}에게 받은 자료입니다. 우리 쪽 보고에도 닿는 내용이라 전달드립니다.", att=file, fw=back)
+        D.soc.bump(D.st, i, j, aff=1, why="자료 공유", day=D.day)
+        if len(done) >= 12:
+            break
 
 
 def facility(D):
@@ -1182,12 +1275,12 @@ def report_line(D):
             who, au, m = st["who"], x["author"], int(st["at"][11:13]) * 60 + int(st["at"][14:16])
             people = {"author": au, "reviewer": x.get("reviewer") or next((z["who"] for z in steps if z["step"] == "검토"), who), "partner": "comp_1", "approver": who}
             if st["step"] == "기안":
-                D.say(m, "보고", f"[기안] {josa(S[au]['title'], '이', '가')} '{title}' 1안을 써서 {S[x['reviewer']]['title'] if x.get('reviewer') in S else '검토자'}에게 올렸다.", [au])
+                D.say(m, "보고", f"[기안] {josa(S[au]['title'], '이', '가')} '{title}' 초안을 써서 {S[x['reviewer']]['title'] if x.get('reviewer') in S else '검토자'}에게 올렸다.", [au])
                 continue
-            t = m - 2 * (k % 4)
+            t, DOC = m - 2 * (k % 4), f"#/company?tab=sign&d={iso}"
             if st["step"] == "결재" and x["kind"] == "notes":
                 signed.setdefault((who, m), []).append((au, people["reviewer"], title))
-                D.memo(m, who, au, "결재 완료", f"'{title}' 노트를 결재했습니다. {st.get('note', '')}.")
+                D.memo(m, who, au, "결재 완료", f"'{title}' 노트를 결재했습니다. {st.get('note', '')}.", cc=[people["reviewer"], "comp_1"], att=[(f"{title} (최종본)", f"#/report/{x['id']}")])
                 continue
             back = n and steps[n - 1].get("result") == "보완 요청"  # 컴플라이언스가 돌려보낸 것을 고쳤으면 컴플라이언스로 들고 간다
             a, b = (au, who) if who != au else (au, people["partner"] if back else people["reviewer"])
@@ -1198,21 +1291,21 @@ def report_line(D):
             ops, ch, TT = st.get("opinions", []), st.get("changes", []), S[who]["title"]
             if st["step"] == "검토":
                 harsh = ops and D.tr[who]["A"] < .5
-                D.say(m, "보고", f"[검토] {josa(TT, '이', '가')} '{title}' 1안을 읽고 " + (f"{'꾸짖으며 ' if harsh else ''}의견 {len(ops)}건을 달아 돌려보냈다: " + " / ".join(o["text"] for o in ops) if ops else "의견 없이 협조로 넘겼다."), [who, au])
+                D.say(m, "보고", f"[검토] {josa(TT, '이', '가')} '{title}' 초안을 읽고 " + (f"{'꾸짖으며 ' if harsh else ''}의견 {len(ops)}건을 달아 돌려보냈다: " + " / ".join(o["text"] for o in ops) if ops else "의견 없이 협조로 넘겼다."), [who, au])
                 if ops:
-                    D.memo(m, who, au, "검토 의견", f"'{title}' 1안에 대한 의견입니다. " + " ".join(f"{i + 1}) {o['text']}" for i, o in enumerate(ops)))
+                    D.memo(m, who, au, "검토 의견", f"'{title}' 초안에 대한 의견입니다. " + " ".join(f"{i + 1}) {o['text']}" for i, o in enumerate(ops)), cc=[x.get("approver")] if x.get("approver") else [], att=[(f"{title} (초안, 의견 표시)", DOC)])
                     A[au]["stress"] = min(1, A[au]["stress"] + (.03 if harsh else .01))
                     D.soc.bump(D.st, au, who, aff=-1 if harsh else 0, why="리포트 검토 지적", day=D.day)
                 else:
                     A[au]["mood"] = min(1, A[au]["mood"] + .03)
                     D.soc.bump(D.st, au, who, aff=2, why="리포트 검토 칭찬", day=D.day)
             elif st["step"] == "수정":
-                D.memo(m, au, people["reviewer"], "Re: 검토 의견", f"'{title}' 2안을 올립니다. {len(ch)}곳을 고쳤습니다. " + " ".join(f"{i + 1}) {('추가: ' + c['after']) if c['after'] and not c['before'] else '삭제' if not c['after'] else '교체: ' + c['after']}" for i, c in enumerate(ch)))
-                D.say(m, "보고", f"[수정] {josa(TT, '이', '가')} '{title}'의 의견을 반영해 {len(ch)}곳을 고친 2안을 올렸다.", [au, people["reviewer"]])
+                D.memo(m, au, people["reviewer"], "Re: 검토 의견", f"'{title}' 수정본을 올립니다. {len(ch)}곳을 고쳤습니다. " + " ".join(f"{i + 1}) {('추가: ' + c['after']) if c['after'] and not c['before'] else '삭제' if not c['after'] else '교체: ' + c['after']}" for i, c in enumerate(ch)), cc=["comp_1"], att=[(f"{title} (수정본)", DOC)])
+                D.say(m, "보고", f"[수정] {josa(TT, '이', '가')} '{title}'의 의견을 반영해 {len(ch)}곳을 고친 수정본을 올렸다.", [au, people["reviewer"]])
             else:
                 D.say(m, "보고", f"[{st['step']}] {TT}: '{title}' {st.get('note', '')}.", [who, au])
                 if st["step"] == "결재":
-                    D.memo(m, who, au, "결재 완료", f"'{title}' 최종본을 결재했습니다. {st.get('note', '')}.")
+                    D.memo(m, who, au, "결재 완료", f"'{title}' 최종본을 결재했습니다. {st.get('note', '')}.", cc=[people["reviewer"], "comp_1"], att=[(f"{title} (최종본)", f"#/report/{x['id']}")])
     for (ap, m), items in signed.items():  # 종목 노트는 데스크 과장들이 모인 자리에서 한 번에 결재한다
         heads = [h for h in dict.fromkeys(rv for _, rv, _ in items) if h in S]
         t = m - 8
@@ -1305,7 +1398,7 @@ def secretaries(D):
         D.say(ask, "보고", f"{josa(S[a]['title'], '이', '가')} {S[boss]['title']} 보고를 앞두고 비서실에 {({'visit': '직접 찾아가', 'messenger': '메신저로', 'phone': '전화로'})[how]} 일정을 잡고 대기 후 들어갔다.", [a, sec, boss])
 
 
-PROPOSALS = [  # 신종목발굴팀 후보군: 지금 분석 종목에 없는 업종 (티커는 상장 거래소 기준)
+PROPOSALS = [  # 신종목발굴팀 후보군: 지금 분석 대상 종목에 없는 업종 (티커는 상장 거래소 기준)
     ("ASML", "ASML", "반도체 장비", "semi"), ("AVGO", "브로드컴", "통신 반도체·소프트웨어", "semi"), ("NFLX", "넷플릭스", "미디어 플랫폼", "bigtech"),
     ("JPM", "JP모건", "금융", None), ("UNH", "유나이티드헬스", "헬스케어 서비스", "health"), ("V", "비자", "결제 네트워크", None),
     ("ORCL", "오라클", "클라우드 데이터베이스", "bigtech"), ("NVO", "노보 노디스크", "비만·당뇨 치료제", "health")]
@@ -1440,6 +1533,7 @@ def simulate(day, roster, stocks, cut=None):
         intake(D)
         inquiries(D)
         facility(D)
+        material(D)
         requests(D)
         miru(D)
         habits.daily(D)
@@ -1452,6 +1546,7 @@ def simulate(day, roster, stocks, cut=None):
         training_and_notices(D)
         gossip(D)
         board(D)
+        friction(D)
         rivalry(D)
     import night
     night.run(D)

@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -20,6 +20,7 @@ let BLOCK = []; // 말풍선과 이름표가 가리면 안 되는 자리 [x, y, 
 let PK = 1; // 방 명판의 배율: 화면에서 13px쯤으로 읽히게 한다
 let ZS = 1; // 방 안을 볼 때의 배율. 1보다 작으면 글씨를 그만큼 키워 그린다
 let VIEW = null; // 지금 화면에 보이는 범위 [x0, y0, x1, y1]
+let ROOMBOX = null; // 들어가 있는 방의 안쪽 [왼쪽, 위, 오른쪽, 아래]
 let NOTEAM = null; // 들어가 있는 팀 구획: 팀 이름도 문 위에 적는다
 let NOPLATE = null; // 들어가 있는 방: 방 이름은 문 위에 따로 적는다
 let LOOK = null; // 지사 인테리어 (없으면 본사 기본)
@@ -253,7 +254,7 @@ function paintRoom(c, r, fl, books) {
       else { c.beginPath(); c.moveTo(px - 2.6, py + 6); c.lineTo(px + 2.6, py + 6); c.lineTo(px + 5.5, py + 16); c.lineTo(px - 5.5, py + 16); c.closePath(); c.fill(); c.fillRect(px - 2.8, py + 16, 2.2, 5); c.fillRect(px + .6, py + 16, 2.2, 5); }
       for (const [px, py] of r.spots.stand) { c.fillStyle = '#9fb3bb'; rr(c, px - 19, py - 56, 38, 58, 2); c.fill(); c.fillStyle = '#6f8791'; rr(c, px - 15, py - 52, 30, 52, 2); c.fill(); c.fillStyle = '#e9b85a'; c.beginPath(); c.arc(px + 11, py - 24, 1.8, 0, 7); c.fill(); }
       for (const [ux, uy] of r.spots.urinal || []) { c.fillStyle = '#b8c8cf'; c.fillRect(ux - 13, uy - 52, 26, 40); c.fillStyle = '#fff'; rr(c, ux - 8, uy - 44, 16, 26, 6); c.fill(); c.strokeStyle = '#8fa3ab'; c.lineWidth = 1; c.stroke(); c.fillStyle = '#dbe6ea'; c.beginPath(); c.ellipse(ux, uy - 25, 5, 5.5, 0, 0, 7); c.fill(); c.fillStyle = '#8fa3ab'; c.fillRect(ux - 1.5, uy - 49, 3, 5); } // 소변기
-      c.fillStyle = '#fff'; rr(c, x + w - 32, y + hh - 28, 25, 14, 6); c.fill(); c.strokeStyle = '#9fb3bb'; c.stroke();
+      c.fillStyle = '#fff'; rr(c, x + w / 2 - 13, y + hh - 18, 26, 12, 6); c.fill(); c.strokeStyle = '#9fb3bb'; c.stroke();
       break;
     }
     case 'video': {
@@ -271,9 +272,8 @@ function paintRoom(c, r, fl, books) {
   const G = [...groups.values()].map(g => ({ ...g, x0: Math.min(...g.xs) - 26, x1: Math.max(...g.xs) + 26, y0: Math.min(...g.ys) - 31, y1: Math.max(...g.ys) + (r.narrow ? 27 : 14) }));
   // 낮은 칸막이 벽: 팀과 팀 사이에만 세운다 (위에서 본 얇은 패널)
   const wall = (ax, ay, bx, by) => { c.strokeStyle = 'rgba(60,44,30,.55)'; c.lineWidth = 4.2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.strokeStyle = '#d9cdb3'; c.lineWidth = 2.4; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .7; c.stroke(); };
-  for (const g of G) if (g.box) { // 네모난 팀 구획: 사방을 낮은 칸막이로 두르고 아래쪽 가운데를 출입구로 비운다
-    const L = g.x0 - 4, R = g.x1 + 4, T = g.y0 - 6, B = g.y1 + 10, mid = (L + R) / 2;
-    wall(L, T, R, T); wall(L, T, L, B); wall(R, T, R, B); wall(L, B, mid - 16, B); wall(mid + 16, B, R, B);
+  for (const g of G) if (g.box) { // 팀 구획: 벽을 세우지 않고 바닥에 옅은 깔개와 가는 테두리만 둔다
+    c.fillStyle = 'rgba(255,255,255,.09)'; rr(c, g.x0 - 5, g.y0 - 7, g.x1 - g.x0 + 10, g.y1 - g.y0 + 16, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 1; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
   }
   for (const s of r.seats) if (s.lead) { c.strokeStyle = 'rgba(120,150,170,.95)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(s.x - 10, s.y + 34); c.lineTo(s.x - 30, s.y + 34); c.lineTo(s.x - 30, s.y - 32); c.lineTo(s.x + 30, s.y - 32); c.lineTo(s.x + 30, s.y + 34); c.lineTo(s.x + 10, s.y + 34); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = .5; c.stroke(); } // 유리 칸막이
   for (const a of G) for (const b of G) {
@@ -348,7 +348,7 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이�
 }
 
 function bubble(c, x, y, text, tone, fw, taken, soft = []) {
-  const V = VIEW || [0, 0, fw, 1e4];
+  const V = ROOMBOX || VIEW || [0, 0, fw, 1e4];
   c.font = '500 11.6px "Pretendard Variable"';
   const lines = []; let cur = '';
   for (const wd of text.split(' ')) { const nx = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(nx).width > Math.min(V[2] - V[0] - 30, text.length > 70 ? 250 : text.length > 36 ? 200 : 150)) { lines.push(cur); cur = wd; } else cur = nx; }
@@ -361,11 +361,13 @@ function bubble(c, x, y, text, tone, fw, taken, soft = []) {
   for (const dy of [0, -17, -34, -51, -68, -85, -102, -119, 30, 48, 66]) for (const dx of [0, -0.3, 0.3, -0.55, 0.55, -1.05, 1.05]) cands.push([dx, dy]);
   cands.sort((p, q) => (Math.abs(p[0]) * 40 + Math.abs(p[1])) - (Math.abs(q[0]) * 40 + Math.abs(q[1])));
   for (const L of [[...taken, ...soft], taken]) { if (found) break; for (const [dx, dy] of cands) { // 얼굴까지 피할 자리가 없으면 글자끼리만이라도 겹치지 않게
-    bx = Math.max(V[0] + 4, Math.min(V[2] - 4 - w, x - w / 2 + dx * w)); by = Math.max(V[1] + 3, y - hh - 8 + dy);
+    bx = Math.max(V[0] + 4, Math.min(V[2] - 4 - w, x - w / 2 + dx * w)); if (w > V[2] - V[0] - 8) bx = V[0] + 4; by = Math.max(V[1] + 3, y - hh - 8 + dy);
     if (dy > 0) by = y + dy; // 머리 위가 다 찼으면 발밑 쪽
     by = Math.min(by, V[3] - hh - 3);
     if (!hitAt(L, bx, by)) { found = true; break; }
   } }
+  if (!found && ROOMBOX) { // 방 안에서 머리 둘레가 다 찼으면 방 전체에서 빈 곳을 훑는다
+    let best = 1e9; for (let yy = V[1] + 4; yy < V[3] - hh - 4; yy += 9) for (let xx = V[0] + 4; xx < V[2] - w - 4; xx += 14) { const d = Math.hypot(xx + w / 2 - x, yy + hh / 2 - y); if (d < best && !hitAt(taken, xx, yy)) { best = d; bx = xx; by = yy; found = true; } } }
   if (!found) return; taken.push([bx, by, w, hh]);
   const [bg, line] = { stern: ['#fff0ec', '#c9524a'], sad: ['#eef4fb', '#7f9fc4'], cheer: ['#fff3cf', '#c9a24b'] }[tone] || ['#fffdf8', '#b59a62'];
   c.fillStyle = 'rgba(20,12,6,.18)'; rr(c, bx + 1.5, by + 2, w, hh, 8); c.fill();
@@ -465,9 +467,9 @@ export async function viewFloor(main, fid, q) {
 
         <div class="timebar">
           <span class="clock num" id="clk">--:--</span>
-          <button class="btn on" data-m="live">실시간</button><button class="btn ghost" data-m="replay">오늘 처음부터</button>
+          <button class="btn" id="play" hidden></button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">오늘 처음부터</button>
           <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
-          <input type="range" min="300" max="1439" step="1" id="rng" aria-label="시각 선택">
+          <input type="range" min="300" max="1439" step="0.25" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
           <span class="replay-badge" id="badge" style="display:flex;gap:6px;margin-left:auto"></span>
@@ -478,7 +480,7 @@ export async function viewFloor(main, fid, q) {
     </div>`;
   const cv = main.querySelector('#cv'), c = cv.getContext('2d'), stage = main.querySelector('#stage');
   let focus = fl.rooms.find(r => r.id === q?.get?.('room')) || null, ox = 0, oy = 0; // 방 확대: 누른 방 하나만 크게 (ox, oy는 그 방의 왼쪽 위)
-  NOPLATE = NOTEAM = VIEW = null;
+  NOPLATE = NOTEAM = VIEW = ROOMBOX = null;
   let WK = { products: [] }; // 그날의 업무 산출물
   let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
   const books = 0;
@@ -486,10 +488,13 @@ export async function viewFloor(main, fid, q) {
   let setTab = () => {};
   // 미니맵: 층 전체에서 지금 보는 곳 (휴대폰). 누르면 그곳으로 간다
   const mini = main.querySelector('#mini'), mc = mini.getContext('2d');
+  const mbox = main.querySelector('#mbox'); let miniBox = null;
   const drawMini = () => {
     if (innerWidth > 760 || !bg) return;
+    { const s0 = stage.getBoundingClientRect(), b0 = mbox.getBoundingClientRect(), on = s0.bottom > b0.top + 40 && s0.top < b0.bottom - 40; mbox.style.opacity = on ? 1 : 0; mbox.style.pointerEvents = on ? '' : 'none';
+      const c0 = cv.getBoundingClientRect(); miniBox = on ? [ox + (b0.left - c0.left) / scale - 4, oy + (b0.top - c0.top) / scale - 4, b0.width / scale + 8, b0.height / scale + 8] : null; }
     const r = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    const m = Math.min(52 / fl.w, innerHeight * .5 / fl.h), d = devicePixelRatio || 1, W2 = Math.round(fl.w * m), H2 = Math.round(fl.h * m), on = focus?.parent || focus;
+    const m = Math.min(64 / fl.w, innerHeight * .3 / fl.h), d = devicePixelRatio || 1, W2 = Math.round(fl.w * m), H2 = Math.round(fl.h * m), on = focus?.parent || focus;
     if (mini.width !== W2 * d) { mini.width = W2 * d; mini.height = H2 * d; mini.style.width = W2 + 'px'; mini.style.height = H2 + 'px'; }
     mc.setTransform(m * d, 0, 0, m * d, 0, 0); mc.drawImage(bg, 0, 0, fl.w, fl.h);
     if (on) { mc.fillStyle = 'rgba(226,194,122,.55)'; mc.fillRect(...on.rect); }
@@ -497,16 +502,20 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const x0 = ox + Math.max(0, sr.left - r.left) / scale, x1 = ox + Math.min(r.width, sr.right - r.left) / scale, y0 = oy + Math.max(0, 110 - r.top) / scale, y1 = oy + Math.min(r.height, innerHeight - 64 - r.top) / scale;
     mc.strokeStyle = '#1b4f9c'; mc.lineWidth = 2 / m; mc.strokeRect(x0, y0, x1 - x0, y1 - y0);
   };
-  mini.onclick = e => { if (focus) return; const b = mini.getBoundingClientRect(), wx = (e.clientX - b.left) / b.width * fl.w, wy = (e.clientY - b.top) / b.height * fl.h;
-    stage.scrollLeft = wx * scale - stage.clientWidth / 2; scrollTo({ top: scrollY + cv.getBoundingClientRect().top + wy * scale - innerHeight / 2, behavior: 'smooth' }); };
+  const goMini = e => { const b = mini.getBoundingClientRect(), wx = (e.clientX - b.left) / b.width * fl.w, wy = (e.clientY - b.top) / b.height * fl.h;
+    if (focus) { focus = null; fit(); }
+    stage.scrollLeft = wx * scale - stage.clientWidth / 2; window.scrollTo(0, scrollY + cv.getBoundingClientRect().top + wy * scale - (innerHeight + 46) / 2); };
+  mini.onpointerdown = e => { mini.setPointerCapture(e.pointerId); goMini(e); }; mini.onpointermove = e => { if (mini.hasPointerCapture(e.pointerId)) goMini(e); };
   let panes = null; const GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위
   const fit = () => {
-    const w = stage.clientWidth, [rx, ry, rw, rh] = focus ? [focus.rect[0] - 4, focus.rect[1] - (focus.row === 'top' ? 4 : 47), focus.rect[2] + 8, focus.rect[3] + (focus.row === 'top' ? 42 : 51)] : [0, 0, fl.w, fl.h];
+    const w = stage.clientWidth; let [rx, ry, rw, rh] = focus ? [focus.rect[0] - 4, focus.rect[1] - (focus.row === 'top' ? 4 : 47), focus.rect[2] + 8, focus.rect[3] + (focus.row === 'top' ? 42 : 51)] : [0, 0, fl.w, fl.h];
+    if (focus && !focus.parent && w < 760 && focus.seats.length > 1 && focus.seats.length <= 8) { const X = focus.seats.map(s => s.x), a = Math.max(rx, Math.min(...X, focus.door[0]) - 62), b = Math.min(rx + rw, Math.max(...X, focus.door[0]) + 62); rx = a; rw = b - a; } // 사람이 적은 방은 자리 둘레만
     { const np = focus ? (focus.parent || focus).id : null, nt = focus?.parent ? focus.name : null; if (np !== NOPLATE || nt !== NOTEAM) { NOPLATE = np; NOTEAM = nt; bg = null; } }
     VIEW = [rx, ry, rx + rw, ry + rh];
-    ox = rx; oy = ry; scale = focus ? Math.min(focus.parent ? 6 : 4.6, Math.max(w / rw, w < 760 ? 1.5 : 0), Math.max(340, window.innerHeight * .76) / rh) : Math.min(1.9, w / fl.w * (fl.spine && w < 760 ? 1.45 : 1)); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
-    if (st.all) scale = Math.min((innerWidth - 12) / fl.w, (innerHeight - 24) / fl.h); // 한눈에 보기: 층 전체가 화면에 들어오게
-    const dpr = window.devicePixelRatio || 1;
+    ROOMBOX = focus ? [Math.max(rx, focus.rect[0]), focus.rect[1], Math.min(rx + rw, focus.rect[0] + focus.rect[2]), focus.rect[1] + focus.rect[3]] : null;
+    ox = rx; oy = ry; scale = focus ? Math.min(focus.parent ? 6 : 4.6, w < 760 && w / rw < 1.05 ? 1.5 : w / rw, Math.max(340, window.innerHeight * (w < 760 ? .62 : .76)) / rh * (w < 760 && w / rw < 1.05 ? 1.4 : 1)) : Math.min(1.9, w / fl.w * (fl.spine && w < 760 ? 1.45 : 1)); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
+    if (st.all) scale = Math.min((innerWidth - 12) / fl.w, (innerHeight - 24) / fl.h) * (st.z || 1); // 한눈에 보기: 층 전체가 화면에 들어오게
+    const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt(14e6 / Math.max(1, rw * rh * scale * scale))); // 휴대폰 캔버스 넓이 한도
     panes = null;
     const stack = (src, cap) => { scale = Math.min(cap, w / Math.max(...src.map(s => s[2]))); let y = 0; panes = src.map(([sx, sy, sw, sh, cover]) => { const p = [sx, sy, sw, sh, (w - sw * scale) / 2, y, cover || []]; y += sh * scale + GAP; return p; });
       cv.width = w * dpr; cv.height = (y - GAP) * dpr; cv.style.width = w + 'px'; cv.style.height = y - GAP + 'px'; cv.style.margin = '0'; };
@@ -527,7 +536,13 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   };
   fit(); window.addEventListener('resize', fit);
   let sw = 0; new ResizeObserver(() => { if (stage.clientWidth !== sw) { sw = stage.clientWidth; fit(); } }).observe(stage); // 스크롤바가 생기거나 없어져도 다시 맞춘다
-  const showAll = on => { st.all = on; if (on) focus = null; main.querySelector('#fwrap').classList.toggle('all', on); document.body.classList.toggle('noscroll', on); fit(); };
+  { let d0 = 0, z0 = 1; const dist = e => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    stage.addEventListener('touchstart', e => { if (st.all && e.touches.length === 2) { d0 = dist(e); z0 = st.z || 1; } }, { passive: true });
+    stage.addEventListener('touchmove', e => { if (!st.all || e.touches.length !== 2 || !d0) return; e.preventDefault();
+      const z = Math.max(1, Math.min(4, z0 * dist(e) / d0)), b = stage.getBoundingClientRect(), mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - b.left, my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - b.top, q = z / (st.z || 1), sx = (stage.scrollLeft + mx) * q - mx, sy = (stage.scrollTop + my) * q - my;
+      st.z = z; fit(); stage.scrollLeft = sx; stage.scrollTop = sy; }, { passive: false });
+    stage.addEventListener('touchend', () => { d0 = 0; }); }
+  const showAll = on => { st.all = on; st.z = 1; if (on) focus = null; main.querySelector('#fwrap').classList.toggle('all', on); document.body.classList.toggle('noscroll', on); fit(); };
   main.querySelector('#allv').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll');
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 
@@ -539,16 +554,18 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
     // 이 층에서 있었던 일을 분류별로. 누르면 그 시각, 그 일이 벌어지는 자리로 간다
-    const CAT = [['하루 흐름', []], ['보고·회의', ['report', 'approve', 'reject', 'report_queue', 'meeting', 'consult', 'praise', 'reprimand', 'rally', 'ceremony']], ['커피챗·식사', ['coffee', 'lunch', 'dinner', 'rest']],
+    const CAT = [['하루 흐름', []], ['보고·회의', ['report', 'approve', 'reject', 'report_queue', 'meeting', 'consult', 'praise', 'reprimand', 'rally']], ['이벤트', ['ceremony']], ['커피챗·식사', ['coffee', 'lunch', 'dinner', 'rest']],
       ['업무·발행', ['work_start', 'work_done', 'forecast_publish', 'report_publish', 'client_request']]];
-    const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', ceremony: '시상식', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
+    const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', ceremony: '행사', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
     const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');
     const rl = evs.find(e => e.type === 'rally'), rm = rl ? +rl.t.slice(11, 13) * 60 + +rl.t.slice(14, 16) : 495;
     const flow = [['출근', rm - 24], ['아침 구호', rm - .4], ['아침 보고', rm + 17], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
+    const isEvent = e => e.type === 'ceremony' || /시상|선정 회의|사내 교육|행사/.test(e.title || ''), EVT = evs.filter(isEvent); // 수상·행사·교육은 어느 층에서 열려도 이벤트 탭에 모은다
+    for (const e of EVT) if (!onFloor.includes(e)) onFloor.push(e);
     onFloor.forEach((e, i) => e._i = i);
-    const rowsOf = types => types.length ? onFloor.filter(e => types.includes(e.type)).map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span><i class="tag">${KIND[e.type]}</i> ${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('') || '<li class="small muted" style="padding:10px">이 층에서는 아직 없습니다.</li>'
+    const rowsOf = types => types.length ? (types[0] === 'ceremony' ? EVT : onFloor.filter(e => types.includes(e.type))).map(e => `<li><button data-ev="${e._i}"><span class="num">${kstTime(e.t).slice(-5)}</span><b>${esc(nm(e.actor).slice(0, 18))}${(e.with || []).length ? ` 외 ${e.with.length}` : ''}</b><span><i class="tag">${KIND[e.type]}</i> ${esc([where(e), e.title || e.text].filter(Boolean).join(' · ').slice(0, 60))}</span></button></li>`).join('') || '<li class="small muted" style="padding:10px">이 층에서는 아직 없습니다.</li>'
       : flow.map(([l, m]) => `<li><button data-flow="${m}"><span class="num">${hm(m)}</span><b>${l}</b><span></span></button></li>`).join('');
-    const TABS = [...CAT.map(([name, types], i) => ['c' + i, name, types.length ? onFloor.filter(e => types.includes(e.type)).length : null]), ['rooms', '부서와 방', fl.rooms.length], ['now', '진행 중 업무', null], ['done', '산출물·결재', null]];
+    const TABS = [...CAT.map(([name, types], i) => ['c' + i, name, types[0] === 'ceremony' ? EVT.length : types.length ? onFloor.filter(e => types.includes(e.type)).length : null]), ['rooms', '부서와 방', fl.rooms.length], ['now', '진행 중 업무', null], ['done', '산출물·결재', null]];
     main.querySelector('#cats').innerHTML = `<div class="ctabs" role="tablist">${TABS.map(([k, name, n]) => `<button role="tab" data-ct="${k}">${name}${n != null ? `<small>${n}</small>` : ''}</button>`).join('')}</div><ul class="cat-l cpanel" id="cpanel" hidden></ul>`;
     const panel = main.querySelector('#cpanel');
     setTab = k => { st.ct = st.ct === k ? null : k; // 같은 탭을 다시 누르거나 다른 곳을 누르면 닫힌다
@@ -575,10 +592,12 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
   const prevDay = () => days.filter(d => d < today).pop();
   let scrubbed = false;
+  const playLabel = () => { const p = main.querySelector('#play'); p.hidden = st.mode === 'live'; p.textContent = scrubbed ? '▶ 여기서부터 재생' : st.paused ? '▶ 이어서 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !scrubbed && !st.paused); };
+  main.querySelector('#play').onclick = () => { if (scrubbed) setMode('replay'); else { st.paused = !st.paused; playLabel(); } };
   const setMode = m => {
     st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.classList.toggle('ghost', b.dataset.m !== m); });
     if (m === 'replay' && !scrubbed) { st.T = 5 * 60 + 50; lastT = null; } // 게이지를 옮겨 둔 자리에서는 거기서부터 이어 본다
-    scrubbed = m === 'scrub'; main.querySelector('[data-m=replay]').textContent = scrubbed ? '▶ 여기서부터 재생' : '오늘 처음부터';
+    scrubbed = m === 'scrub'; st.paused = false; playLabel();
     main.querySelector('#spd').hidden = m === 'live'; // 실시간에는 재생 속도가 없다
   };
   // 지나간 시각만 보여 준다. 오늘 아직 오지 않은 시각을 고르면 어제의 같은 시각으로 간다
@@ -586,7 +605,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     if (st.day === today && T > realT() && prevDay()) { st.day = prevDay(); main.querySelector('#day').value = st.day; await loadDay(); }
     return st.day === today ? Math.min(T, realT()) : T;
   };
-  main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m === 'replay') scrubbed = false; setMode(b.dataset.m); });
   main.querySelectorAll('#spd button').forEach(b => b.onclick = () => { st.speed = +b.dataset.s; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); });
   const rng = main.querySelector('#rng');
   rng.oninput = () => { setMode('scrub'); st.T = st.day === today ? Math.min(+rng.value, realT()) : +rng.value; lastT = null; };
@@ -721,6 +740,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
             mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : liveMood.get(a.id) });
           if (still && !S0.fx && temper(a.id) === 'sad' && soc.people[a.id].stress > .62 && Math.sin(t * 0.7 + hash(a.id)) > 0.6) drawEmote(c, 'sweat', t); // 많이 지친 사람은 가끔 진땀
           if (still && S0.fx) drawEmote(c, S0.fx.fx, t);
+          if (S0.award && !a.moving) { const X = S0.face === 'left' ? -13 : S0.face === 'right' ? 13 : 0; c.fillStyle = '#e8b84a'; c.beginPath(); c.moveTo(X - 6, -24); c.lineTo(X + 6, -24); c.quadraticCurveTo(X + 5, -15, X + 1.5, -14); c.lineTo(X + 1.5, -11); c.lineTo(X + 4.5, -9); c.lineTo(X - 4.5, -9); c.lineTo(X - 1.5, -11); c.lineTo(X - 1.5, -14); c.quadraticCurveTo(X - 5, -15, X - 6, -24); c.fill(); c.strokeStyle = '#8a6413'; c.lineWidth = .9; c.stroke(); c.fillStyle = 'rgba(255,255,255,.65)'; c.fillRect(X - 3.6, -22, 1.6, 5); } // 상패
           else if (still && S0.iv?.role === 'listen' && S0.iv.ev.type === 'consult' && !S0.say) drawEmote(c, 'dots', t);
           else if (still && S0.filler === 'stretch') drawEmote(c, 'note', t);
           c.restore();
@@ -734,7 +754,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       c.fillStyle = use ? '#d05555' : '#5fd39a'; c.beginPath(); c.arc(px, py - 45, 2.6, 0, 7); c.fill();
     }
     // 이름표와 말풍선은 맨 위에. 업무 대화가 잡담보다 먼저 자리를 잡는다
-    const win = Math.max(1.6, st.speed * 5 / 60), tags = [...BLOCK], talks = [], soft = []; // soft: 사람 얼굴과 팻말. 자리가 있으면 피한다
+    const win = Math.max(1.6, st.speed * 5 / 60), tags = [...BLOCK, ...(miniBox ? [miniBox] : [])], talks = [], soft = []; // soft: 사람 얼굴과 팻말. 자리가 있으면 피한다
     for (const r of fl.rooms) { if (r.id === 'quant_room' || r.id === 'macro_desk') soft.push([r.rect[0], r.rect[1], r.rect[2], 46]); if (fl.spine) for (const s of r.seats) if (!s.screen) soft.push([s.x - 28, s.y + 3, 56, 23]); } // 벽 화면과 책상 이름표
     if (focus) { const [ex, ey] = focus.door; tags.push([ex - 32, ey - 54, 64, 108]); }
     for (const r of fl.rooms) if (r.seats.length && !focus) tags.push([r.rect[0] + 28, r.rect[1] + r.rect[3] - 26, 110, 24]);
@@ -815,21 +835,21 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     if (a) {
       const s = W.staff.get(a.id), S0 = a.state || {}, p = soc?.people?.[a.id], r = cv.getBoundingClientRect();
       const now = S0.iv?.ev?.text || S0.why || ({ coffee: '커피 마시는 중', window: '창밖 보는 중', chat: '잠깐 잡담', wc: '화장실 가는 길', stretch: '기지개' })[S0.filler] || ''; // 자리에 앉아 있으면 일하는 중이라 따로 적지 않는다
-      const mood = p ? (p.stress > .6 ? '지쳐 보임' : p.mood > .72 ? '기분 좋음' : p.mood < .4 ? '가라앉음' : '평소와 같음') : '';
-      tip(`<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}${s.age ? ` · ${s.age}세` : ''}</span></div></div>
-        ${now ? `<p class="pc-now">${esc(now)}</p>` : ''}${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
-        <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>`, r.left + (a.x - ox) * scale, r.top + (a.y - 50 - oy) * scale, true);
+      tip(personCard(s, now, p), r.left + (a.x - ox) * scale, r.top + (a.y - 50 - oy) * scale, true);
     }
     else {
       if (atDoor(x, y)) { cv.style.cursor = 'pointer'; tip('<b>방문</b><br><span class="small muted">누르면 밖으로 나갑니다</span>', e.clientX, e.clientY); return; }
       const r = roomAt(fl, x, y);
-      if ((r && r.type === 'meeting') || atLift(x, y) || (atBridge(x, y))) cv.style.cursor = 'pointer';
+      if ((r && r.type === 'meeting') || r?.seats.some(s => !s.screen && Math.abs(s.x - x) < 26 && y > s.y - 38 && y < s.y + 28) || atLift(x, y) || (atBridge(x, y))) cv.style.cursor = 'pointer';
       tip(null);
     }
   };
   cv.onmouseleave = () => { st.hover = null; tip(null); };
+  const doing = S0 => S0.iv?.ev?.text || S0.why || ({ coffee: '커피 마시는 중', window: '창밖 보는 중', chat: '잠깐 잡담', wc: '화장실 가는 길', stretch: '기지개' })[S0.filler] || '';
+  const showPerson = (a, e) => { tip(null); if (!touch()) return openProfile(a.id); popover(personCard(W.staff.get(a.id), doing(a.state || {}), soc?.people?.[a.id], true), e.clientX, e.clientY); };
   cv.onclick = e => {
     const { a, x, y, pi } = pick(e);
+    if (a && !focus && (a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
     if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if (!a && atLift(x, y)) { // 엘리베이터: 층 버튼 창
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
@@ -842,7 +862,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const enter = f => { focus = f; fit(); stage.scrollIntoView({ block: 'nearest' }); };
     if (!focus && panes && panes[pi] && panes[pi][6].some(([cx, cy2, cw, ch2]) => x >= cx && x <= cx + cw && y >= cy2 && y <= cy2 + ch2)) return; // 복도로 채운 자리
     if (!focus && r) { tip(null); if (st.all) showAll(false); if (r.id === 'window_desk') import('./views.js').then(m => m.openDesk()); return enter(r); } // 층 전체를 볼 때는 무엇을 눌러도 먼저 그 방으로 들어간다 (사람은 방 안에서 누른다)
-    if (a) { tip(null); openProfile(a.id); return; }
+    if (a) return showPerson(a, e);
     if (!r) return;
     const seat = r.seats.find(s => !s.screen && Math.abs(s.x - x) < 22 && y > s.y - 36 && y < s.y + 16), sa = seat && actors.get(seat.id);
     if (seat && !(sa?.vis && Math.hypot(sa.x - seat.x, sa.y - seat.y) < 12)) { // 빈자리: 그 사람이 지금 있는 곳으로 간다
@@ -902,7 +922,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
     if (st.mode === 'live' && st.day === today) { const n = nowKst(); st.T = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; }
     else if (st.mode === 'live') st.mode = 'replay';
-    else if (st.mode === 'replay') { st.T = Math.min(1439, st.T + dt * st.speed / 60); if (st.day === today && st.T >= realT()) setMode('live'); } // 지금을 따라잡으면 실시간으로
+    else if (st.mode === 'replay') { if (!st.paused) st.T = Math.min(1439, st.T + dt * st.speed / 60); if (st.day === today && st.T >= realT()) setMode('live'); } // 지금을 따라잡으면 실시간으로
     update(st.T, dt); lastT = st.T;
     const drawAll = () => {
     render(st.T, now);
@@ -923,7 +943,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     main.querySelector('#clk').textContent = `${md(st.day)} ${hm(st.T)}` + (br ? ' KST' : '');
     { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
     if (br) main.querySelector('#lclk').textContent = (() => { const m = st.T + br.off * 60, d = new Date(st.day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + Math.floor(m / 1440)); return `${d.getUTCMonth() + 1}.${d.getUTCDate()} ${hm(local(st.T))}`; })(); // 현지 날짜는 서울과 다를 수 있다
-    if (document.activeElement !== rng) rng.value = Math.floor(st.T);
+    if (document.activeElement !== rng) rng.value = st.T;
     renderInfo(st.T);
     requestAnimationFrame(frame);
   }

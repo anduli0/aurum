@@ -103,7 +103,7 @@ def stats(rs, h):
 
 def run(stocks):
     allr = [r for s in stocks for r in rows_for(s)]
-    out = {"method": "표준화 잔차 z = ln(실제/중앙값)/시그마. 산식이 맞으면 평균 0, 50% 구간 포함률 50%.", "days": DAYS, "groups": [], "candidates": []}
+    out = {"method": "표준화 잔차 z = ln(실제/중앙값)/시그마. 산식이 맞으면 평균 0, 예상 범위에 든 비율 50%.", "days": DAYS, "groups": [], "candidates": []}
     for hz, h in HZ:
         R = [r for r in allr if r["hz"] == hz]
         cut = sorted(r["i"] for r in R)[len(R) // 2] if R else 0
@@ -142,7 +142,7 @@ def narrative(d):
         lines.append(f"RSI가 70 이상이던 날의 1개월 예측은 실제보다 평균 {abs(hot['bias']):.2f} 시그마 {'높았다' if hot['bias'] < 0 else '낮았다'}(유효 표본 {hot['n_eff']:.0f}, t={hot['t']}). "
                      + ("즉 과매수 뒤에는 산식이 기대한 만큼 오르지 않는 경향이 있었다는 뜻이다." if hot["bias"] < 0 else "즉 과매수 뒤에도 흐름이 이어지는 경향이 있었다는 뜻이다."))
     if cold:
-        lines.append(f"RSI가 30 미만이던 날은 평균 {cold['bias']:+.2f} 시그마였고, 50% 구간 포함률은 {cold['cover']}%였다.")
+        lines.append(f"RSI가 30 미만이던 날은 평균 {cold['bias']:+.2f} 시그마였고, 예상 범위에 든 비율은 {cold['cover']}%였다.")
     if d["candidates"]:
         c = d["candidates"][0]
         lines.append(f"표본 밖 검증을 통과한 개선 후보는 {len(d['candidates'])}개다. 가장 효과가 큰 것은 {c['hz']} 기간의 '{c['feature']} {c['bucket']}' 조건에서 중앙값을 {c['shift_sigma']:+.2f} 시그마 옮기는 것으로, 뒤쪽 절반 표본의 오차가 {c['oos_gain_pct']:.1f}% 줄었다. 방법 계약 변경이므로 오너 승인 전에는 원장에 반영하지 않는다.")

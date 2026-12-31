@@ -1,0 +1,227 @@
+"""담당자가 스스로 고르는 자료 출처. 출처는 정해 두지 않는다.
+
+- 목록(CATALOG)에는 열쇠 없이 바로 읽을 수 있는 공신력 있는 기관 자료가 있다. 종목 담당자가 자기 데스크, 관심사, 성격에 따라 무엇을 볼지 고르고 이유를 남긴다.
+- 직원 에이전트는 목록 밖의 자료도 웹에서 직접 찾아 쓴다: data/sources/decide/<티커>.json
+  {"pick": ["fred", ...], "web": [{"name": "자료 이름", "publisher": "낸 곳", "url": "https://...", "fact": "그 자료에서 읽은 사실 한 문장", "why": "고른 이유"}]}
+  웹 자료는 원문을 다시 열어 fact 의 숫자가 실제로 있는지 대조하고, 맞지 않으면 버린다.
+- SEC EDGAR 는 연락처를 밝힌 요청만 받는다. GitHub Secrets 의 SEC_CONTACT 가 있을 때만 연결하고, 없으면 미연동으로 둔다.
+기록: data/raw/sources/<티커>.json"""
+import csv
+import datetime as dt
+import html
+import io
+import ipaddress
+import json
+import os
+import re
+import socket
+import urllib.parse
+import urllib.request
+
+from common import COMPANY, DATA, now_kst, read_json, write_json
+
+ROOT, DECIDE = DATA / "raw" / "sources", DATA / "sources" / "decide"
+UA = {"User-Agent": "AURUM-research/1.0 (+https://github.com/anduli0/aurum)", "Accept-Encoding": "identity"}
+MAX_PER_RUN = 3  # 5분 실행이 늦어지지 않게 나눠 받는다
+FRED = {"bigtech": ("DGS10", "미국 10년 국채 금리", "%"), "growth": ("BAMLH0A0HYM2", "미국 하이일드 회사채 가산금리", "%"), "semi": ("IPG3344S", "미국 반도체·전자부품 산업생산지수", ""),
+        "consumer": ("RSAFS", "미국 소매판매(백만 달러)", ""), "health": ("CPIMEDSL", "미국 의료비 물가지수", "")}
+TERM = {"semi": ("semiconductor export controls", "반도체 수출통제"), "bigtech": ("artificial intelligence digital platforms", "인공지능·디지털 플랫폼"), "growth": ("artificial intelligence safety", "인공지능 안전"),
+        "consumer": ("tariff imported consumer goods", "소비재 관세"), "health": ("prescription drug pricing", "처방약 가격")}
+SPONSOR = {"PFE": "Pfizer", "JNJ": "Janssen", "LLY": "Eli Lilly and Company"}
+
+
+def get(url, limit=3_000_000, headers=None):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(headers or {})}), timeout=20) as r:
+        return r.read(limit).decode("utf-8", "replace")
+
+
+def fred(s):
+    sid, name, unit = FRED[s["desk"]]
+    rows = [r for r in csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={now_kst().year - 1}-01-01")))][1:]
+    v = [(d, float(x)) for d, x in rows if x not in ("", ".")]
+    (d0, a), (d1, b) = v[-2], v[-1]
+    return f"{name}는 {d1} 기준 {b:,.2f}{unit}다. 직전 값({d0})은 {a:,.2f}{unit}였다.", f"https://fred.stlouisfed.org/series/{sid}"
+
+
+def fedreg(s):
+    term, ko = TERM[s["desk"]]
+    since = (now_kst().date() - dt.timedelta(days=60)).isoformat()
+    q = urllib.parse.urlencode({"conditions[term]": term, "conditions[publication_date][gte]": since, "order": "newest", "per_page": 1})
+    j = json.loads(get("https://www.federalregister.gov/api/v1/documents.json?" + q))
+    n, last = j.get("count", 0), (j.get("results") or [None])[0]
+    if not last:
+        return f"최근 60일 미국 연방관보에 {ko} 관련 문서는 없다.", "https://www.federalregister.gov/"
+    return f"최근 60일 미국 연방관보에 {ko} 관련 문서가 {n}건 실렸다. 가장 최근 것은 {last['publication_date']}자다.", last["html_url"]
+
+
+def finra(s):
+    """하루 공매도 거래 비중. 공매도 잔고가 아니라 그날 거래량 가운데 공매도로 나온 몫이다."""
+    d = now_kst().date()
+    for _ in range(7):
+        d -= dt.timedelta(days=1)
+        if d.weekday() >= 5:
+            continue
+        p = ROOT / "_finra" / f"{d.isoformat()}.json"
+        T = read_json(p)
+        if not T:
+            try:
+                txt = get(f"https://cdn.finra.org/equity/regsho/daily/CNMSshvol{d:%Y%m%d}.txt")
+            except Exception:
+                continue
+            want = {x["ticker"] for x in read_json(COMPANY / "universe.json")["stocks"]}
+            T = {r[1]: [float(r[2]), float(r[4])] for r in (x.strip().split("|") for x in txt.splitlines()) if len(r) > 4 and r[1] in want}
+            for old in (ROOT / "_finra").glob("*.json") if (ROOT / "_finra").exists() else []:
+                old.unlink()
+            write_json(p, T)
+        if s["ticker"] in T:
+            a, b = T[s["ticker"]]
+            return f"{d.month}월 {d.day}일 장외·시설 거래 가운데 공매도로 나온 몫은 {a / b * 100:.1f}%다.", "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+        return None
+    return None
+
+
+def clinical(s):
+    sp = SPONSOR[s["ticker"]]
+    j = json.loads(get("https://clinicaltrials.gov/api/v2/studies?" + urllib.parse.urlencode({"query.lead": sp, "filter.overallStatus": "RECRUITING", "countTotal": "true", "pageSize": 1, "fields": "NCTId"})))
+    return f"지금 참가자를 모집 중인 {s['name']} 주관 임상시험은 {j['totalCount']}건이다.", "https://clinicaltrials.gov/search?" + urllib.parse.urlencode({"lead": sp, "aggFilters": "status:rec"})
+
+
+def openfda(s):
+    y = now_kst().year
+    q = f'recalling_firm:"{SPONSOR[s["ticker"]].split(" and ")[0]}" AND report_date:[{y - 1}0101 TO {y}1231]'
+    try:
+        n = json.loads(get("https://api.fda.gov/drug/enforcement.json?" + urllib.parse.urlencode({"search": q, "limit": 1})))["meta"]["results"]["total"]
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        n = 0
+    return f"{y - 1}년부터 지금까지 FDA에 등록된 의약품 회수는 {n}건이다.", "https://www.accessdata.fda.gov/scripts/ires/index.cfm"
+
+
+def sec(s):
+    h = {"User-Agent": f"AURUM research {os.environ['SEC_CONTACT']}"}
+    M = read_json(ROOT / "_cik.json")
+    if not M:
+        M = {x["ticker"]: x["cik_str"] for x in json.loads(get("https://www.sec.gov/files/company_tickers.json", headers=h)).values()}
+        write_json(ROOT / "_cik.json", {x["ticker"]: M[x["ticker"]] for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] in M})
+    cik = M.get(s["ticker"])
+    if not cik:
+        return None
+    r = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", 12_000_000, h))["filings"]["recent"]
+    since = (now_kst().date() - dt.timedelta(days=90)).isoformat()
+    F = [f for f, d in zip(r["form"], r["filingDate"]) if d >= since]
+    last = next(((f, d) for f, d in zip(r["form"], r["filingDate"]) if f in ("10-K", "10-Q", "8-K", "20-F", "6-K")), None)
+    return (f"최근 90일 SEC 공시는 {len(F)}건이고, 그 가운데 내부자 거래 신고(Form 4)가 {F.count('4')}건이다." + (f" 가장 최근 주요 공시는 {last[1]}자 {last[0]}다." if last else ""),
+            f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}")
+
+
+# id: (자료 이름, 낸 곳, 무엇을 보려고, 읽는 함수, 쓸 수 있는 종목인가, 어떤 관심사에 맞는가)
+CATALOG = {
+    "sec": ("EDGAR 공시", "미국 증권거래위원회(SEC)", "회사가 직접 낸 공시와 내부자 거래 신고", sec, lambda s: s["market"] == "US" and bool(os.environ.get("SEC_CONTACT")), "fin"),
+    "fred": ("FRED 경제통계", "세인트루이스 연방준비은행", "이 업종에 먼저 닿는 경제지표", fred, lambda s: s["desk"] in FRED, "macro"),
+    "fedreg": ("연방관보", "미국 연방정부", "아직 가격에 덜 비친 규제 변화", fedreg, lambda s: s["desk"] in TERM, "biz"),
+    "finra": ("일별 공매도 거래량", "미국 금융산업규제국(FINRA)", "하락에 거는 거래가 늘었는지", finra, lambda s: s["market"] == "US", "risk"),
+    "clinical": ("ClinicalTrials.gov", "미국 국립보건원(NIH)", "다음 약이 어디까지 왔는지", clinical, lambda s: s["ticker"] in SPONSOR, "biz"),
+    "openfda": ("의약품 회수 기록", "미국 식품의약국(FDA)", "품질 문제로 돈이 새는 곳이 있는지", openfda, lambda s: s["ticker"] in SPONSOR, "risk"),
+}
+MORE = {"호기심 많음", "분석적", "꼼꼼함", "완벽주의", "끈질김", "모범생"}
+
+
+def choose(s, p):
+    """담당자 p 가 이 종목에 볼 자료를 고른다. 관심사가 맞는 것부터, 꼼꼼하고 호기심 많은 사람일수록 여러 곳을 본다."""
+    d = read_json(DECIDE / f"{s['ticker']}.json") or {}
+    can = [k for k, v in CATALOG.items() if v[4](s)]
+    own = [k for k in d.get("pick", []) if k in can]
+    if own:
+        return own, "agent"
+    t = p.get("tendency") or {}
+    like = {"fin": 1.0 if "_fin" in p["id"] else .5, "biz": 1.0 if "_biz" in p["id"] else .6, "risk": .4 + (1 - t.get("risk", .5)) * .7, "macro": .5 + t.get("trend", 0) * .3}
+    order = sorted(can, key=lambda k: (-like[CATALOG[k][5]] - (sum(map(ord, p["id"] + k)) % 10) / 50, k))
+    return order[: 2 + sum(x in MORE for x in p.get("personality", []))], "self"
+
+
+def _open_public(url):
+    """웹 자료를 연다. https 이고 공개 주소일 때만. 다른 곳으로 넘기면 그 주소도 같은 검사를 거친다."""
+    def ok(u):
+        h = urllib.parse.urlparse(u)
+        if h.scheme != "https" or not h.hostname or h.port not in (None, 443):
+            return False
+        return all(ipaddress.ip_address(a[4][0]).is_global for a in socket.getaddrinfo(h.hostname, 443))
+
+    class Same(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            if not ok(newurl):
+                raise ValueError("공개 주소가 아닌 곳으로 넘어감")
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    if not ok(url):
+        raise ValueError("공개 https 주소가 아님")
+    with urllib.request.build_opener(Same).open(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        return r.read(3_000_000).decode("utf-8", "replace")
+
+
+def numbers(t):
+    return {x.replace(",", "").rstrip(".") for x in re.findall(r"\d[\d,]*\.?\d*", t)}
+
+
+def verify(w):
+    """에이전트가 찾아온 웹 자료를 원문과 대조한다. 통과하면 정리한 자료를, 아니면 이유를 돌려준다."""
+    if not isinstance(w, dict) or not all(str(w.get(k, "")).strip() for k in ("name", "publisher", "url", "fact")):
+        return None, "형식이 맞지 않음"
+    fact = str(w["fact"])[:300]
+    try:
+        page = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", _open_public(str(w["url"])))))
+    except Exception as e:
+        return None, f"원문을 열지 못함: {str(e)[:80]}"
+    miss = numbers(fact) - numbers(page)
+    if not numbers(fact) or miss:
+        return None, f"원문에 없는 숫자 {sorted(miss)}" if miss else "대조할 숫자가 없음"
+    return {"id": "web", "name": str(w["name"])[:60], "publisher": str(w["publisher"])[:60], "fact": fact, "url": str(w["url"]), "why": str(w.get("why", ""))[:120]}, None
+
+
+def collect(stocks):
+    now, S = now_kst(), {x["id"]: x for x in read_json(COMPANY / "roster.json")["staff"]}
+    at = lambda s: (read_json(ROOT / f"{s['ticker']}.json") or {}).get("at", "")
+    due = lambda s: at(s) < (now - dt.timedelta(hours=20)).isoformat(timespec="minutes") or ((DECIDE / f"{s['ticker']}.json").exists() and (read_json(DECIDE / f"{s['ticker']}.json") or {}) != (read_json(ROOT / f"{s['ticker']}.json") or {}).get("decision", {}))
+    ok = []
+    for s in sorted(filter(due, stocks), key=at)[:MAX_PER_RUN]:
+        # 날마다 다른 담당자가 자료를 찾는다: 재무 담당과 사업 담당이 번갈아
+        p = S.get(s["team"][1 + now.toordinal() % 2])
+        if not p:
+            continue
+        ids, how = choose(s, p)
+        got, miss = [], []
+        for k in ids:
+            name, pub, why, fn, *_ = CATALOG[k]
+            try:
+                x = fn(s)
+                if x:
+                    got.append({"id": k, "name": name, "publisher": pub, "fact": x[0], "url": x[1], "why": why})
+            except Exception as e:  # 못 읽은 자료는 못 읽었다고 남긴다
+                miss.append({"id": k, "name": name, "error": str(e)[:100]})
+        d = read_json(DECIDE / f"{s['ticker']}.json") or {}
+        for w in d.get("web", [])[:5]:
+            x, err = verify(w)
+            if x:
+                got.append(x)
+            else:
+                miss.append({"id": "web", "name": str((w or {}).get("name", ""))[:60] if isinstance(w, dict) else "", "error": err})
+        write_json(ROOT / f"{s['ticker']}.json", {"at": now.isoformat(timespec="minutes"), "by": p["id"], "how": how, "got": got, "miss": miss, "decision": d})
+        ok.append(s["ticker"])
+    return {"ok": ok}
+
+
+def load(ticker):
+    return (read_json(ROOT / f"{ticker}.json") or {}).get("got", [])
+
+
+def linked():
+    """상태 화면에 적을 연결 목록."""
+    seen = {}
+    for p in ROOT.glob("*.json") if ROOT.exists() else []:
+        if p.name[0] != "_":
+            d = read_json(p)
+            for x in d["got"]:
+                k = (x["name"], x["publisher"])
+                seen[k] = max(seen.get(k, ""), d["at"])
+    return seen

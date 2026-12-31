@@ -20,7 +20,7 @@ export async function viewCompany(main, q) {
   const tab = q.get('tab') || 'home';
   const D = await api(`society/${day}.json`);
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
-  const TABS = [['home', '홈'], ['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['work', '업무 산출물'], ['minutes', '회의록'], ['people', '포상·평판']];
+  const TABS = [['home', '홈'], ['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['work', '업무 산출물'], ['minutes', '회의록'], ['plan', '일정·업무 계획'], ['people', '포상·평판']];
   main.innerHTML = `
     <div class="intra-top"><span class="intra-logo">AURUM <b>인트라넷</b></span><span class="intra-day">${esc(day)}${live ? ' · 실시간' : ''}</span></div>
     
@@ -33,7 +33,7 @@ export async function viewCompany(main, q) {
   { const on = main.querySelector('.tabs .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 40; } // 고른 탭이 줄 밖으로 밀려나지 않게
   const body = main.querySelector('#co-body');
   const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
-  const R = { home, log, msg, board, notice: both, brief: both, sign, work, minutes, people }[tab] || log;
+  const R = { home, plan, log, msg, board, notice: both, brief: both, sign, work, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
 }
 
@@ -59,6 +59,17 @@ async function replay(D, S, x, cx, cy) {
 
 function pending() { return ''; }
 
+// 일정표와 주간 업무 계획
+async function plan(el, D, P, S) {
+  const X = await api('plan.json').catch(() => null); if (!X) { el.innerHTML = '<div class="empty">일정표를 불러오지 못했습니다</div>'; return; }
+  const F = await api('org/floors.json'), U = await api('universe.json'), room = id => { for (const f of F.floors) { const r = f.rooms.find(r => r.id === id); if (r) return `${f.id} ${r.name}`; } return ''; };
+  const wdn = d => '일월화수목금토'[new Date(d + 'T12:00:00+09:00').getDay()], hhm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const day = (x, k) => `<details class="acc" ${k < 2 ? 'open' : ''}><summary><span><b>${+x.date.slice(5, 7)}월 ${+x.date.slice(8)}일 (${wdn(x.date)})</b></span><span class="tag">${x.items.length}건</span></summary><ul class="sched">${x.items.map(i => `<li><time>${hhm(i.m)}${i.dur ? `<small>${i.dur}분</small>` : ''}</time><div><span class="tag ${{ 시장: 'gold', 행사: 'green', 교육: 'green', 야간: 'red' }[i.kind] || ''}">${esc(i.kind)}</span> <b>${esc(i.title)}</b><p class="small muted">${[i.room && room(i.room), i.who && S.get(i.who) && '주재 ' + S.get(i.who).title, i.n && i.n + '명'].filter(Boolean).map(esc).join(' · ')}</p></div></li>`).join('') || '<li class="muted">일정 없음</li>'}</ul></details>`;
+  const w = X.week, end = new Date(Date.parse(w.week) + 4 * 864e5).toISOString().slice(0, 10);
+  el.innerHTML = `<div class="co-grid"><div><div class="eyebrow">일정표</div>${X.days.map(day).join('')}</div>
+    <aside><div class="eyebrow">주간 업무 계획 · ${+w.week.slice(5, 7)}.${+w.week.slice(8)}~${+end.slice(5, 7)}.${+end.slice(8)}</div>${U.desks.map(d => { const l = w.rows.filter(r => r.desk === d.id); return l.length ? `<details class="acc"><summary><span><b>${esc(d.name)}</b></span><span class="tag">${l.length}건</span></summary><ul class="sched">${l.map(r => `<li><time>${r.due}요일<small>까지</small></time><div><b>${esc(r.name)}</b> <button class="facebtn" data-staff="${r.who}">${face(S.get(r.who))}<span>${t2(S.get(r.who))}</span></button><p class="small">${esc(r.what)}</p></div></li>`).join('')}</ul></details>` : ''; }).join('')}<p class="small faint">과장이 ${kstTime(w.at)}에 정리</p></aside></div>`;
+}
+
 // 인트라넷 첫 화면: 오늘 회사에서 벌어지는 일을 한눈에
 async function home(el, D, P, S, seen, live) {
   const [flow, idx, inq, wk] = await Promise.all([api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => []), api('inquiries.json').catch(() => []), api(`work/${D.date}.json`).catch(() => ({ products: [], orders: [] }))]);
@@ -73,7 +84,7 @@ async function home(el, D, P, S, seen, live) {
     ${card('익명 게시판', B.slice(0, 3).map(p => `<p><span class="tag">${esc(p.cat)}</span> ${esc(p.title)} <span class="faint small">공감 ${p.likes}</span></p>`).join('') || none, go('board', '모두'))}
     ${card('회의', M.slice(0, 3).map(m => `<p><span class="num faint small">${kstTime(m.t).slice(-5)}</span> ${esc(m.title)}</p>`).join('') || none, go('minutes', '회의록'))}
     ${card('오너 질의 회신', inq.slice(0, 3).map(x => `<p><a href="#/inquiry/${x.id}" style="color:var(--acc)">${esc(x.q)}</a></p>`).join('') || '<p class="small muted">1F 민원 데스크에서 질의하면 이곳에 회신이 쌓입니다.</p>')}
-    ${card('바로 가기', `<p class="links">${[['msg', '메신저'], ['log', '활동 일지'], ['work', '업무 산출물'], ['people', '포상·평판']].map(([t, l]) => `<a class="btn" href="#/company?tab=${t}&d=${D.date}">${l}</a>`).join('')}<a class="btn" href="#/org">조직도</a><a class="btn" href="#/floor/1F?room=window_desk">민원 데스크</a></p>`)}
+    ${card('바로 가기', `<p class="links">${[['msg', '메신저'], ['log', '활동 일지'], ['plan', '일정·계획'], ['work', '업무 산출물'], ['people', '포상·평판']].map(([t, l]) => `<a class="btn" href="#/company?tab=${t}&d=${D.date}">${l}</a>`).join('')}<a class="btn" href="#/org">조직도</a><a class="btn" href="#/rules">정관·내규</a><a class="btn" href="#/floor/1F?room=window_desk">민원 데스크</a></p>`)}
   </div>`;
 }
 

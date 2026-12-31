@@ -38,7 +38,7 @@ def close_line(s, session):
     avg = sum(abs(c[k] / c[k - 1] - 1) for k in range(-21, -1)) / 20 * 100
     L = next((r for r in reversed(quant.read_ledger(s["ticker"])) if r["hz"] == "1m"), None)
     out = bool(L) and not L["lo"] <= c[-1] <= L["hi"]
-    band = "" if not L else f" 1개월 50% 구간 {usd(L['lo'])}~{usd(L['hi'])}{'를 벗어났습니다' if out else ' 안입니다'}."
+    band = "" if not L else f" 1개월 절반 확률 범위 {usd(L['lo'])}~{usd(L['hi'])}{'를 벗어났습니다' if out else ' 안입니다'}."
     big = avg > 0 and abs(chg) >= 2 * avg
     return {"s": s, "chg": chg, "out": out, "big": big, "text": f"{s['name']} 종가 {usd(c[-1])} ({chg:+.1f}%).{band}" + (f" 최근 20일 평균 움직임의 {abs(chg) / avg:.1f}배입니다." if big else "")}
 
@@ -63,7 +63,7 @@ def run(D):
             rows += got
             for x in got:
                 to = x["s"]["senior"]
-                D.memo(end + 28 + k % 6, i, to, f"야간 인수인계: {x['s']['name']}", x["text"] + (" 아침 보고에서 먼저 다뤄 주십시오." if x["out"] or x["big"] else " 밤사이 따로 손댈 것은 없었습니다."))
+                D.memo(end + 28 + k % 6, i, to, f"야간 인수인계: {x['s']['name']}", x["text"] + (" 아침 보고에서 먼저 다뤄 주십시오." if x["out"] or x["big"] else " 밤사이 따로 손댈 것은 없었습니다."), cc=[f"head_{x['s']['desk']}"] if x["out"] or x["big"] else [], att=[(f"{x['s']['name']} 예측과 시세", f"#/stock/{x['s']['ticker']}")])
                 if x["out"] or x["big"]:
                     D.memo(arrive(to, end + 40), to, i, f"Re: 야간 인수인계: {x['s']['name']}", "받았습니다. 아침 보고 첫 항목으로 올리겠습니다. 들어가서 쉬세요.")
         if rows:
@@ -71,8 +71,10 @@ def run(D):
             top, flag = max(rows, key=lambda x: abs(x["chg"])), [x["s"]["name"] for x in rows if x["out"] or x["big"]]
             up = sum(x["chg"] > 0 for x in rows)
             body = f"미국 {len(rows)}종목 가운데 {up}개가 올랐고 {sum(x['chg'] < 0 for x in rows)}개가 내렸습니다. 가장 크게 움직인 것은 {top['s']['name']}({top['chg']:+.1f}%)입니다. " + (f"아침에 먼저 볼 종목: {', '.join(flag)}." if flag else "구간을 벗어난 종목은 없습니다.")
-            D.memo(end + 40, lead, "cio", "야간 마감 요약", body)
+            memo = D.memo(end + 40, lead, "cio", "야간 마감 요약", body, cc=["ce", "qh"], att=[("종목별 예측표", "#/stocks")])
             D.memo(arrive("cio", end + 50), "cio", lead, "Re: 야간 마감 요약", "확인했습니다. 과장들 요약 보고 받을 때 이 순서로 묻겠습니다." if flag else "확인했습니다. 밤새 수고했습니다.")
+            for h in dict.fromkeys(f"head_{x['s']['desk']}" for x in rows if x["out"] or x["big"]):  # 해당 과장에게 그대로 전달한다
+                D.memo(arrive("cio", end + 50) + 3, "cio", h, "Fw: 야간 마감 요약", "요약 보고 때 이 건부터 듣겠습니다.", fw=memo)
             D.say(end + 41, "업무", f"[야간 마감] {josa(S[lead]['title'], '이', '가')} 정리했다. {body}", [lead, "cio"])
     # 저녁: 오늘 밤 여는 장
     if is_trading_day("US", D.day):

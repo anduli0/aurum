@@ -42460,6 +42460,42 @@
    "dur": 8,
    "ref": "#/stock/SPCX",
    "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:03+09:00",
+   "type": "work_start",
+   "actor": "intc_fin",
+   "target": null,
+   "text": "인텔 개장 전 점검. 지난 종가 $56.57, $49.41 아래나 $65.42 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/INTC",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:03+09:00",
+   "type": "work_start",
+   "actor": "amzn_biz_ra",
+   "target": null,
+   "text": "아마존 개장 전 점검. 지난 종가 $271.84, $258.42 아래나 $293.42 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/AMZN",
+   "tag": "개장 전 점검"
+  },
+  {
+   "t": "2026-12-31T22:03+09:00",
+   "type": "work_start",
+   "actor": "pfe_biz_ra",
+   "target": null,
+   "text": "화이자 개장 전 점검. 지난 종가 $26.55, $25.51 아래나 $28.17 위로 가면 바로 알립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "ref": "#/stock/PFE",
+   "tag": "개장 전 점검"
   }
  ]
 }

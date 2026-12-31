@@ -1,0 +1,25 @@
+{
+ "at": "2026-12-31T21:53+09:00",
+ "by": "mc_biz",
+ "how": "self",
+ "got": [
+  {
+   "id": "fedreg",
+   "name": "연방관보",
+   "publisher": "미국 연방정부",
+   "fact": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 24건 실렸다. 가장 최근 것은 2026-12-09자다.",
+   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
+   "why": "아직 가격에 덜 비친 규제 변화"
+  },
+  {
+   "id": "fred",
+   "name": "FRED 경제통계",
+   "publisher": "세인트루이스 연방준비은행",
+   "fact": "미국 소매판매(백만 달러)는 2026-11-01 기준 748,738.00다. 직전 값(2026-10-01)은 748,693.00였다.",
+   "url": "https://fred.stlouisfed.org/series/RSAFS",
+   "why": "이 업종에 먼저 닿는 경제지표"
+  }
+ ],
+ "miss": [],
+ "decision": {}
+}

@@ -73,6 +73,8 @@ def main(offline=False):
         voi = step("주요 인사 보도 수집", "sns_3", "sns_desk", feeds.collect_voices)
         import evidence
         step("재무제표·종목 보도 수집", "nvda_fin", "semi_desk", lambda: evidence.collect(stocks))
+        import sources
+        step("담당자별 자료 조사", "nvda_biz", "semi_desk", lambda: sources.collect(stocks))
         step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
         extra = {"macro": mac, "voices": voi}
     published, notes = {}, {}
@@ -189,7 +191,7 @@ def quant_report(t0, stocks, bt):
     body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목에 대한 의견은 아직 들어가지 않았다.
 
 ## 1. 구간이 가장 넓은 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
-1개월 기간의 50% 구간 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
+1개월 기간의 절반 확률 범위의 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
 
 ## 2. 소급 산출 기준으로 기준선을 이긴 기간은 {', '.join(win) or '없다'}
 과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 기간은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 기간에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
@@ -198,7 +200,7 @@ def quant_report(t0, stocks, bt):
 {('미국 정규장은 오늘 휴장이다. 이에 미국 종목의 오늘 시가·종가 예측은 내지 않았다.' if us_open is None else '미국 20종목의 오늘 시가·종가 예측을 원장에 기록했다. 개장 15분 전 이후에 기록된 것은 지각으로 표시하고 채점에서 뺀다.')}
 
 ## 주석
-- 50% 구간: 하위 25%와 상위 25% 지점 사이. 실제 가격이 이 안에 들 비율이 절반이 되도록 잡는다.
+- 절반 확률 범위: 하위 25%와 상위 25% 지점 사이. 실제 가격이 이 안에 들 비율이 절반이 되도록 잡는다.
 - EWMA 변동성: 최근 수익률에 큰 가중을 두는 변동성 추정(감쇠 0.94).
 - 스킬 점수: 1 − (AURUM 오차 ÷ 기준선 오차). 0보다 크면 기준선보다 낫다.
 
@@ -250,7 +252,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         one_m = next((h for h in hz_out if h["hz"] == "1m" and "median" in h), None)
         counter = []
         if one_m:
-            counter.append(f"종가가 1개월 50% 구간({fmt_price(one_m['lo'], s['currency'])}~{fmt_price(one_m['hi'], s['currency'])})을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.")
+            counter.append(f"종가가 1개월 절반 확률 범위({fmt_price(one_m['lo'], s['currency'])}~{fmt_price(one_m['hi'], s['currency'])})을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.")
         counter.append("실적 발표일이 기간 안에 들어오면 구간을 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함).")
         btr = bt.get(s["ticker"], [])
         track = {hz: quant.aggregate([r for r in btr if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
@@ -333,6 +335,9 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     write_json(API / "universe.json", uni)
     import inquiry
     inquiry.export()
+    import plan
+    plan.export(t0)
+    write_json(API / "org" / "rules.json", read_json(COMPANY / "rules.json"))
     import invite
     invite.export()  # 초대장 목록(해시)과 서한 본문
     w = read_json(DATA / "raw" / "weather.json")
@@ -411,6 +416,8 @@ def write_status(t0, stocks, log, col, notes, extra):
         blocks.append({"name": "주간", "plan": "토요일 오전", "start": hm("만기 예측 채점·백테스트"), "status": "진행",
                        "note": "주간 채점 완료. 파워·인사 갱신은 6단계 가동 전 (초기값 유지)", "ai": True})
     ylast = col["at"] if col else None
+    import sources
+    SRC = sources.linked()
     providers = [
         {"name": "시세 · Yahoo Finance 차트", "state": "연동" if col and col["ok"] else ("실패" if col else "이번 실행 건너뜀"),
          "last": ylast, "detail": f"성공 {len(col['ok'])}, 실패 {len(col['fail'])}" if col else None},
@@ -418,7 +425,7 @@ def write_status(t0, stocks, log, col, notes, extra):
            "detail": f"성공 {len(x['ok'])}, 실패 {len(x['fail'])}" if (x := extra.get(k)) else None}
           for k, n in (("macro", "유가·금리·환율 · Yahoo Finance"), ("voices", "주요 인사 보도 · Google 뉴스 RSS"))],
         {"name": "재무제표 · Yahoo Finance 재무 시계열", "state": "연동", "last": max((read_json(p)["at"] for p in (DATA / "raw" / "evidence").glob("*.json")), default=None), "detail": f"{len(list((DATA / 'raw' / 'evidence').glob('*.json')))}종목"},
-        {"name": "X·Threads 원문", "state": "미연동"}, {"name": "공시 원문 · SEC EDGAR", "state": "미연동"}, {"name": "거시 · FRED", "state": "미연동"}, {"name": "실적 일정", "state": "미연동"},
+        {"name": "X·Threads 원문", "state": "미연동"}, *([] if any(a == "EDGAR 공시" for a, _ in SRC) else [{"name": "공시 원문 · SEC EDGAR", "state": "미연동", "detail": "SEC는 연락처를 밝힌 요청만 받는다"}]), *[{"name": f"{a} · {b}", "state": "연동", "last": at, "detail": "담당자가 고른 자료"} for (a, b), at in SRC.items()], {"name": "실적 일정", "state": "미연동"},
         {"name": "알림 · 이메일", "state": "미연동"}, {"name": "알림 · 텔레그램", "state": "미연동"},
     ]
     hist_p = DATA / "status_log.jsonl"

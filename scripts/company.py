@@ -581,7 +581,7 @@ def gate_rooms(rs):
         s["gate_of"] = oid
 
 
-WC = 74, 160  # 화장실의 폭과 높이. 줄의 남는 높이는 복도로 비워 둔다
+WC = 74, 178  # 화장실의 폭과 높이. 줄의 남는 높이는 복도로 비워 둔다
 LOBBY = 200  # 1층 홀의 높이
 PW, SPX, SPW, AISLE = 430, 8, 50, 46  # 세로 배치: 방 줄의 폭, 세로 복도의 위치와 폭, 방 줄 앞 통로의 높이
 
@@ -840,8 +840,8 @@ def spots(room):
         return {"table": [cx - tw // 2, cy - 18, tw, 40], "chairs": [p for ab in zip(top, bot) for p in ab],
                 "presenter": [x + 40, cy + 8], "screen": [x + 12, cy - 40, 10, 80]}
     if room["type"] == "wc":
-        if room["id"].startswith("wc_m"):  # 남자 화장실: 소변기 둘과 칸막이 하나
-            return {"stand": [[x + 22, y + 144]], "urinal": [[x + 18, y + 70], [x + w - 18, y + 70]]}
+        if room["id"].startswith("wc_m"):  # 남자 화장실: 소변기 둘과 칸막이 둘
+            return {"stand": [[x + 20, y + 146], [x + w - 20, y + 146]], "urinal": [[x + 18, y + 70], [x + w - 18, y + 70]]}
         return {"stand": [[x + 20, y + 84], [x + w - 20, y + 84], [x + 20, y + 146]]}
     if room["type"] == "canteen":  # 4인 식탁을 두 줄로. 식사 약속은 한 식탁에 둘러앉는다
         cols, rows = max(1, (w - 40) // 112), max(1, (h - 30) // 80)

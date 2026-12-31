@@ -15,6 +15,7 @@ import evidence
 import intake
 import market
 import quant
+import sources
 from chatter import josa
 from common import API, COMPANY, DATA, now_kst, read_json, write_json
 
@@ -70,15 +71,17 @@ def answer_stock(q, s, expert, deep):
     head = [evidence.answer(x, expert) for x in pick]
     basis = [x["fact"] for x in pick]
     if "12m" in L and "1m" in L:
-        basis.append(f"예측 원장: 12개월 상승 확률 {L['12m']['p_up']}%, 중앙값 {money(L['12m']['median'], cur)}. 1개월 상승 확률 {L['1m']['p_up']}%, 50% 구간 {money(L['1m']['lo'], cur)}~{money(L['1m']['hi'], cur)}.")
+        basis.append(f"예측 원장: 12개월 상승 확률 {L['12m']['p_up']}%, 중앙값 {money(L['12m']['median'], cur)}. 1개월 상승 확률 {L['1m']['p_up']}%, 절반 확률 범위 {money(L['1m']['lo'], cur)}~{money(L['1m']['hi'], cur)}.")
         if re.search(r"전망|의견|목표|오를|내릴", q):  # 전망을 물으면 원장의 예측부터 답한다
             head.insert(0, f"12개월 뒤 지금보다 오를 확률을 {L['12m']['p_up']}%, 중앙값을 {money(L['12m']['median'], cur)}로 봅니다. 1개월은 상승 확률 {L['1m']['p_up']}%입니다.")
     d = evidence.build(s)
     if deep:
         basis += [f"{x['item']}: {x['note']}" for x in d if x["state"] == "확인"][:2]
+    EX = sources.load(s["ticker"]) if deep else []
+    basis += [x["fact"] for x in EX if x["fact"] not in " ".join(basis)]
     gaps = [x["item"] for x in d if x["state"] != "확인"]
     return {"summary": head[0], "more": head[1:], "basis": basis, "flip": [x["flip"] for x in pick], "gaps": f"{', '.join(gaps)}은 원문을 보지 못해 이 회신의 근거로 쓰지 않았다." if gaps else "",
-            "stance": "긍정적으로 읽음" if up else "조심스럽게 읽음", "sources": ["Yahoo Finance 일봉·재무제표", "AURUM 예측 원장"], "ticker": s["ticker"]}
+            "stance": "긍정적으로 읽음" if up else "조심스럽게 읽음", "sources": ["Yahoo Finance 일봉·재무제표", "AURUM 예측 원장"] + [f"{x['publisher']} {x['name']}" for x in EX], "ticker": s["ticker"]}
 
 
 def answer_macro(key, expert, deep):
@@ -94,8 +97,8 @@ def answer_quant(deep):
     t = read_json(API / "track" / "summary.json") or {}
     o, hz = (t.get("backtest") or {}).get("overall") or {}, (t.get("backtest") or {}).get("by_hz") or []
     imp = read_json(API / "improve.json") or {}
-    basis = [f"소급 채점 전체: 방향 적중 {o.get('hit')}%, 50% 구간 포함 {o.get('cover')}%, 스킬 {o.get('skill')}."] + [f"{h['label']}: 적중 {h.get('hit')}%, 구간 포함 {h.get('cover')}%, 스킬 {h.get('skill')}." for h in hz if h.get("n")][: 6 if deep else 2]
-    return {"summary": f"같은 산식으로 과거를 다시 채점하면 방향을 맞힌 비율은 {o.get('hit')}%, 50% 구간에 실제 가격이 든 비율은 {o.get('cover')}%입니다. 구간 포함률이 50%에 가까울수록 구간을 정직하게 잡았다는 뜻입니다.",
+    basis = [f"소급 채점 전체: 방향 적중 {o.get('hit')}%, 예상 범위에 듦 {o.get('cover')}%, 스킬 {o.get('skill')}."] + [f"{h['label']}: 적중 {h.get('hit')}%, 구간 포함 {h.get('cover')}%, 스킬 {h.get('skill')}." for h in hz if h.get("n")][: 6 if deep else 2]
+    return {"summary": f"같은 산식으로 과거를 다시 채점하면 방향을 맞힌 비율은 {o.get('hit')}%, 절반 확률 범위에 실제 가격이 든 비율은 {o.get('cover')}%입니다. 예상 범위에 든 비율이 50%에 가까울수록 구간을 정직하게 잡았다는 뜻입니다.",
             "more": [f"지금 반영 중인 자체 보정은 {len(imp.get('active', []))}개, 검증 중인 후보는 {len(imp.get('watch', []))}개입니다."], "basis": basis, "flip": ["실제 원장의 만기 성적이 소급 성적과 크게 벌어지면 산식부터 다시 봅니다."],
             "gaps": "소급 산출은 실제 발행 성적이 아니다. 실제 원장은 만기가 온 예측만으로 따로 센다.", "stance": "숫자 그대로", "sources": ["AURUM 성적표(소급 산출)", "자체 개선 기록"]}
 

@@ -60,6 +60,27 @@ def shape(s, p, lines):
     return L
 
 
+READ = {"과묵함", "조용함", "분석적", "꼼꼼함", "신중함", "완벽주의", "냉철함", "원칙주의", "섬세함"}
+HEAR = {"열정적", "사교적", "수다쟁이", "직설적", "카리스마", "대담함", "자유분방", "유머러스", "느긋함"}
+
+
+def takes(s):
+    """보고를 받는 방식. read: 먼저 읽고 묻는다, hear: 설명을 듣고 묻는다, along: 읽으면서 듣는다. 성격이 정한다."""
+    n = sum(x in READ for x in s["personality"]) - sum(x in HEAR for x in s["personality"])
+    return "read" if n > 0 else "hear" if n < 0 else "along"
+
+
+def receive(boss, lines):
+    """보고 대사 앞부분에 보고서를 건네고, 읽거나 듣는 순서를 넣는다."""
+    how = takes(boss)
+    if how == "read":
+        return [["A", "보고서 가져왔습니다."], ["B", "이리 주세요. 먼저 읽고 묻겠습니다."]] + lines
+    if how == "hear":
+        return [["A", "보고서 여기 있습니다. 요점부터 말씀드리겠습니다."]] + lines
+    k = next((i + 1 for i, x in enumerate(lines) if x[0] == "A"), 0)
+    return lines[:k] + [["B", "네, 읽으면서 듣고 있습니다. 계속하세요."]] + lines[k:]
+
+
 def feel(D, i, kind):
     """칭찬·반려 뒤의 기분: (기분 변화 배수, 스트레스 변화 배수)"""
     s = D.S[i]

@@ -1,4 +1,4 @@
-"""회사 리포트의 보고 절차. 문서 한 건이 단계를 하나씩 거친다: 기안(작성자가 자료를 받아 1안을 쓴다) → 검토 → 수정(2안) → 협조 → 결재 → 발행.
+"""회사 리포트의 보고 절차. 문서 한 건이 단계를 하나씩 거친다: 기안(작성자가 자료를 받아 초안을 쓴다) → 검토 → 수정(수정본) → 협조 → 결재 → 발행.
 
 - 앞 단계의 결과물(그때의 본문과 의견)이 다음 단계의 입력이다. 앞 단계가 끝나지 않으면 다음 단계는 열리지 않는다.
 - 단계마다 처리한 사람, 실제 처리 시각, 오간 말, 의견, 고친 문장(전/후)을 기록한다. 결재가 끝나야 최종본이 발행된다.
@@ -24,7 +24,7 @@ sents = lambda body: [x.strip() for ln in body.split(NL) if ln.strip() and not l
 
 
 def start(rid, kind, kind_name, title, author, body, sources, tickers, related, reviewer, approver, facts=(), extra=None):
-    """작성자에게 자료(실제 수치로 정리한 초고)를 넘긴다. 작성자가 이 자료로 1안을 쓰는 것이 첫 단계(기안)다. 이미 넘겼거나 끝난 문서면 None."""
+    """작성자에게 자료(실제 수치로 정리한 초고)를 넘긴다. 작성자가 이 자료로 초안을 쓰는 것이 첫 단계(기안)다. 이미 넘겼거나 끝난 문서면 None."""
     if (ROOT / kind / f"{rid}.json").exists() or (FLOW / f"{rid}.json").exists() or (ROOT / "_held" / f"{rid}.json").exists():
         return None
     now = now_kst()
@@ -50,7 +50,7 @@ def _enrich(f):
         s = next((x for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] == f["tickers"][0]), None)
         x = s and evidence.paragraph(s, max([y["n"] for y in f["sources"]] + [0]) + 1)
         if x:  # 아직 재무 자료를 받지 못했으면 다음 실행에서 다시 본다
-            f["evidence"], f["ask"] = [x[0], x[1]], evidence.insights(s)
+            f["evidence"], f["ask"] = [x[0], x[1][0], x[1]], evidence.insights(s)
 
 
 def _question(f, boss):
@@ -78,14 +78,14 @@ def _draft(f, banned):
     import coach
     add = [a for q, a, has in f["facts"] if has not in f["body"] and coach.learned(f["reviewer"], f["author"], q, f["id"])]
     if not add:
-        return {"result": "기안", "note": "자료를 정리한 초고를 1안으로 올렸다", "talk": []}
+        return {"result": "기안", "note": "자료를 정리한 자료를 초안으로 올렸다", "talk": []}
     cut = re.search(r"\n## (주석|출처|면책)", f["body"])
     sec = NL + NL + "## 미리 확인한 것" + NL + (NL + NL).join(add) + NL
-    return {"result": "기안", "body": f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec, "talk": [], "note": f"전에 같은 상사에게 지적받은 {len(add)}가지를 미리 넣어 1안을 올렸다"}
+    return {"result": "기안", "body": f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec, "talk": [], "note": f"전에 같은 상사에게 지적받은 {len(add)}가지를 미리 넣어 초안을 올렸다"}
 
 
 def _review(f, banned):
-    """검토자가 1안을 읽고 의견을 낸다. 의견은 모두 본문에서 실제로 찾은 것이다."""
+    """검토자가 초안을 읽고 의견을 낸다. 의견은 모두 본문에서 실제로 찾은 것이다."""
     ops, talk = [], []
     for b in banned(f["body"]):
         s = next((x for x in sents(f["body"]) if b in x), b)
@@ -108,7 +108,7 @@ def _review(f, banned):
 
 
 def _revise(f, banned):
-    """작성자가 의견마다 본문을 고친다. 2안이 나온다."""
+    """작성자가 의견마다 본문을 고친다. 수정본이 나온다."""
     ch = []
     for o in f["steps"][-1].get("opinions", []):
         if o["target"] and o["target"] in f["body"] and (o["kind"] == "표현" or o.get("answer")):
@@ -121,7 +121,7 @@ def _revise(f, banned):
 
 
 def _comply(f, banned):
-    """컴플라이언스가 2안의 각주와 출처, 표현을 확인한다."""
+    """컴플라이언스가 수정본의 각주와 출처, 표현을 확인한다."""
     gap = _gap(f)
     if gap:
         if any(s["result"] == "보완 요청" for s in f["steps"]):
@@ -134,7 +134,7 @@ def _comply(f, banned):
         why = f"출처 없는 각주 {miss}" if miss else f"금지 표현 {bad}"
         return {"result": "반려", "note": why, "talk": [["partner", f"{why}가 남아 있어 통과시킬 수 없습니다."]]}
     return {"result": "협조", "note": f"각주 {len(cited)}개를 출처 {len(have)}건과 대조했다. 면책 문구를 붙였다.",
-            "talk": [["author", "2안입니다. 출처 확인 부탁드립니다."], ["partner", f"각주 {len(cited)}개 모두 출처가 있습니다. 투자 권유로 읽힐 문장도 없습니다."]]}
+            "talk": [["author", "수정본입니다. 출처 확인 부탁드립니다."], ["partner", f"각주 {len(cited)}개 모두 출처가 있습니다. 투자 권유로 읽힐 문장도 없습니다."]]}
 
 
 def _sign(f, banned):
@@ -170,7 +170,7 @@ def _clean(f, stage, d, banned):
         if len(body) < 300 or not body.startswith("핵심 요약:") or not cited or not cited <= {x["n"] for x in f["sources"]} or not nums(body) | nums(title) <= ok or banned(body + title):
             return None
         tail = re.search(r"\n## (주석|출처)", f["body"])
-        return {**out, "result": "기안", "title": title, "body": body + (NL + f["body"][tail.start():] if tail else ""), "note": out["note"] or "자료를 읽고 1안을 썼다"}
+        return {**out, "result": "기안", "title": title, "body": body + (NL + f["body"][tail.start():] if tail else ""), "note": out["note"] or "자료를 읽고 초안을 썼다"}
     if stage == "검토":
         ops = [{"kind": str(o.get("kind", "의견"))[:6], "target": str(o.get("target", ""))[:300], "text": str(o["text"])[:200]} for o in d.get("opinions", []) if isinstance(o, dict) and o.get("text")][:6]
         ops = [o for o in ops if not o["target"] or o["target"] in f["body"]]
@@ -218,8 +218,8 @@ def act(f, decision=None, now=None):
         s["result"] = "수정"
         e = f.get("evidence")
         if e and f"[{e[1]['n']}]" in " ".join(c["after"] for c in d["changes"]):
-            f["sources"].append(e[1])
-        s["note"] = s.get("note") or f"의견을 반영해 {len(d['changes'])}곳을 고친 2안을 올렸다"
+            f["sources"] += e[2] if len(e) > 2 else [e[1]]
+        s["note"] = s.get("note") or f"의견을 반영해 {len(d['changes'])}곳을 고친 수정본을 올렸다"
         f["body"] = re.sub(r"\n{3,}", NL + NL, body)
         f["versions"].append({"v": len(f["versions"]) + 1, "by": f["author"], "at": at, "body": f["body"]})
     elif stage == "검토":

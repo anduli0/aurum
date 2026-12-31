@@ -1,4 +1,4 @@
-import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh } from './util.js';
+import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob } from './util.js';
 import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
@@ -90,6 +90,12 @@ export async function viewBuilding(main) {
   const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
   draw(); requestAnimationFrame(street); tick();
   onFresh(cv, async () => { const was = cur === live; live = await load(day); if (was) { cur = live; draw(); } });
+  // 거리에서 출퇴근하는 사람을 누르면 그 사람이 뜬다 (뒤의 로비로 들어가지 않는다)
+  const hitWalker = e => { const b = S_.svg.getBoundingClientRect(), k = b.width / 900, x = (e.clientX - b.left) / k, y = (e.clientY - b.top) / k; let best = null;
+    for (const p of commuters(W, cur.TL, now())) { const h = hash(p.id), far = h % 2 ? -20 : 920, px = far + (TX + TW / 2 - far) * p.f, py = GROUND - 1 + h % 9, d = Math.abs(px - x); if (d < 30 && y > py - 62 && y < py + 16 && (!best || d < best.d)) best = { id: p.id, d, dir: p.dir }; } return best; };
+  const stg = main.querySelector('.bld-stage');
+  stg.addEventListener('click', e => { const p = hitWalker(e); if (!p) return; e.stopPropagation(); e.preventDefault(); const s = W.staff.get(p.id); if (touch()) popover(personCard(s, p.dir === 'in' ? '출근하는 길' : '퇴근하는 길', null, true), e.clientX, e.clientY); else openProfile(p.id); }, true);
+  stg.addEventListener('mousemove', e => stg.classList.toggle('on-walker', !!hitWalker(e)));
   { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = sg.scrollWidth; } // 휴대폰: 본관부터 오른쪽 위 지구본과 연구소까지 보이게
 }
 
@@ -274,12 +280,12 @@ function renderDir(el, floors, sum) {
 
 function renderHeadline(el, sm, S) {
   const hl = sm.headline;
-  const li = x => `<li><a href="#/stock/${x.ticker}">${esc(x.name)}</a><span class="num">${x.p_up}%</span></li>`;
+  const li = x => `<li><a href="#/stock/${x.ticker}">${esc(x.name)}</a><span class="num">${prob(x.p_up)}</span></li>`;
   el.innerHTML = `<div class="eyebrow">오늘의 헤드라인 · ${esc(sm.date)} (${esc(sm.weekday)})</div>
     ${hl ? `<a class="ttl" href="#/report/${hl.id}">${esc(hl.title)}</a><div class="small muted" style="margin:-8px 0 14px">${esc(hl.kind_name)} · ${kstTime(hl.published_at)} 발행 · ${esc(S.get(hl.author)?.title || '')}</div>` : '<p class="muted">오늘 발행된 리포트 없음</p>'}
     
-    <div class="mini-rank"><div><div class="eyebrow" style="color:var(--up)">12개월 상승 확률 상위</div><ol>${sm.top.map(li).join('')}</ol></div>
-    <div><div class="eyebrow" style="color:var(--down)">12개월 상승 확률 하위</div><ol>${sm.bottom.map(li).join('')}</ol></div></div>
+    <div class="mini-rank"><div><div class="eyebrow" style="color:var(--up)">12개월 후 오를 확률이 높은 종목</div><ol>${sm.top.map(li).join('')}</ol></div>
+    <div><div class="eyebrow" style="color:var(--down)">12개월 후 오를 확률이 낮은 종목</div><ol>${sm.bottom.map(li).join('')}</ol></div></div>
     <hr class="rule" style="margin:18px 0 12px"><div class="eyebrow">새로 나온 리포트</div>
     ${sm.notes.length ? `<ul class="nl">${sm.notes.map(r => `<li><a href="#/report/${r.id}">${esc(r.title)}</a></li>`).join('')}</ul>` : '<p class="small muted" style="margin:8px 0 0">아직 없습니다. 다음 실행 때 발행됩니다.</p>'}`;
 }
