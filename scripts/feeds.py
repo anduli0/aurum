@@ -16,7 +16,8 @@ from common import DATA, KST, now_kst, read_json, write_json
 
 MACRO = {"WTI": ("CL=F", "WTI 원유"), "BRENT": ("BZ=F", "브렌트유"), "RBOB": ("RB=F", "휘발유 선물"), "GAS": ("NG=F", "천연가스"),
          "US10Y": ("^TNX", "미국 10년물 금리"), "DXY": ("DX-Y.NYB", "달러 지수"), "VIX": ("^VIX", "변동성 지수"),
-         "SPX": ("^GSPC", "S&P 500"), "SOX": ("^SOX", "필라델피아 반도체 지수"), "KRW": ("KRW=X", "원/달러"), "GOLD": ("GC=F", "금")}
+         "SPX": ("^GSPC", "S&P 500"), "SOX": ("^SOX", "필라델피아 반도체 지수"), "KRW": ("KRW=X", "원/달러"), "GOLD": ("GC=F", "금"),
+         "SILVER": ("SI=F", "은"), "BTC": ("BTC-USD", "비트코인"), "ETH": ("ETH-USD", "이더리움"), "SOL": ("SOL-USD", "솔라나")}
 
 
 def collect_macro():

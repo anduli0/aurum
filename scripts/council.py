@@ -9,8 +9,8 @@ import quant
 from chatter import josa
 from common import API, DATA, read_json, rng
 
-NAME = {"US10Y": "미국 10년 금리", "DXY": "달러지수", "SPX": "S&P 500", "VIX": "VIX", "SOX": "반도체지수", "WTI": "WTI 유가", "BRENT": "브렌트유", "GAS": "천연가스", "GOLD": "금 가격", "KRW": "원/달러 환율"}
-MOVE = {"US10Y": .15, "VIX": 15}  # 20거래일 변화가 이만큼이면 '움직였다'고 본다 (금리는 %p, 나머지는 %)
+NAME = {"US10Y": "미국 10년 금리", "DXY": "달러지수", "SPX": "S&P 500", "VIX": "VIX", "SOX": "반도체지수", "WTI": "WTI 유가", "BRENT": "브렌트유", "GAS": "천연가스", "GOLD": "금 가격", "SILVER": "은 가격", "BTC": "비트코인", "ETH": "이더리움", "SOL": "솔라나", "KRW": "원/달러 환율"}
+MOVE = {"US10Y": .15, "VIX": 15, "BTC": 10, "ETH": 12, "SOL": 15, "SILVER": 6}  # 20거래일 변화가 이만큼이면 '움직였다'고 본다 (금리는 %p, 나머지는 %)
 MACRO = {"거시 Risk": "VIX", "FED": "US10Y", "외환": "DXY", "지수": "SPX", "선물": "VIX", "섹터·산업": "SOX", "주식·밸류에이션": "SPX", "부동산": "US10Y", "배당": "US10Y", "펀드": "SPX", "인수·합병": "US10Y", "지표통계": "US10Y"}
 CITY = {"LON": "BRENT", "SIN": "BRENT", "PAR": "DXY", "NYC": "SPX", "FRA": "DXY", "HCM": "KRW", "SHA": "SOX", "TYO": "SOX", "HKG": "SPX", "MUM": "GOLD", "DXB": "WTI", "MOW": "GAS", "SFO": "SOX"}
 LAB = {"0": "track", "1": "SOX", "2": "US10Y", "3": "SPX", "4": "gate", "5": "DXY", "6": "voice", "7": "VIX", "8": "track"}
@@ -24,6 +24,10 @@ MEAN = {  # 오르면 / 내리면 / 그대로면 우리 종목에 무엇을 뜻�
     "BRENT": ("유럽 소비재의 비용 쪽을 확인해야 합니다", "유럽 쪽 비용 부담이 줄어듭니다", "유럽 비용 가정은 그대로 둬도 됩니다"),
     "GAS": ("데이터센터 전력비가 화제가 될 수 있습니다", "전력비 걱정은 한 걸음 물러납니다", "전력비 이야기는 꺼낼 때가 아닙니다"),
     "GOLD": ("안전자산으로 돈이 옮겨 갔는지 봐야 합니다", "불안 심리가 가라앉는 쪽입니다", "불안 심리의 신호로 읽을 수준이 아닙니다"),
+    "SILVER": ("산업 수요와 안전자산 수요가 함께 붙었는지 나눠 봐야 합니다", "산업용 수요가 식는 쪽일 수 있습니다", "따로 반영할 움직임은 아닙니다"),
+    "BTC": ("위험을 지려는 돈이 늘었다는 신호입니다. 신성장주와 같이 움직이는지 확인합니다", "위험자산에서 돈이 빠지는 신호일 수 있습니다. 신성장주로 번지는지 봅니다", "위험 선호가 달라졌다고 볼 정도는 아닙니다"),
+    "ETH": ("비트코인을 넘어 알트코인까지 돈이 번지는지 봐야 합니다", "알트코인에서 먼저 돈이 빠지고 있습니다. 위험 회피가 시작됐는지 봅니다", "코인 안에서 돈이 옮겨 간 흔적은 없습니다"),
+    "SOL": ("투기 수요가 붙는 구간입니다. 과열 신호로 따로 적어 둡니다", "투기 수요가 식고 있습니다", "투기 수요의 변화로 읽을 수준이 아닙니다"),
     "KRW": ("원화로 보는 독자의 수익률이 달라집니다", "원화 환산 수익이 줄어듭니다", "원화 독자에게 따로 알릴 정도는 아닙니다")}
 _cache = {}
 
@@ -171,6 +175,9 @@ def judge(D, i, used, focus=None, want=None):
         cand = [insight(D, i, t) for t in ts[:3]] + [stock(D, t, k) for t in ts] + [stock(D, t) for t in ts]
     elif i.startswith("macro_"):
         cand = [macro(MACRO.get(s["title"].split(" 담당")[0].split(" 리서치")[0], "SPX")), *(macro(k) for k in ("GOLD", "KRW", "SOX", "VIX"))]
+    elif i.startswith("alt_desk"):  # 금·가상자산 분석팀: 맡은 자산부터
+        first = "GOLD" if "금" in s["title"] and "가상" not in s["title"] else "BTC" if "비트코인" in s["title"] else "ETH" if "알트" in s["title"] else "SOL" if "온체인" in s["title"] else ("GOLD", "BTC")[sum(map(ord, D.day.isoformat())) % 2]
+        cand = [macro(k) for k in dict.fromkeys([first, "BTC", "GOLD", "ETH", "SILVER", "SOL"])]
     elif i.startswith("oil_"):
         cand = [macro(k) for k in ("WTI", "BRENT", "GAS")]
     elif i.startswith("lab_") and i[4:5] in LAB:

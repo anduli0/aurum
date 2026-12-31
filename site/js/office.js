@@ -475,7 +475,7 @@ export async function viewFloor(main, fid, q) {
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
           <button class="btn" id="play" hidden></button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">오늘 처음부터</button>
           <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
-          <input type="range" min="300" max="1439" step="0.25" id="rng" aria-label="시각 선택">
+          <input type="range" min="0" max="1439" step="0.25" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
           <span class="replay-badge" id="badge" style="display:flex;gap:6px;margin-left:auto"></span>
@@ -605,7 +605,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   main.querySelector('#play').onclick = () => { if (scrubbed) setMode('replay'); else { st.paused = !st.paused; playLabel(); } };
   const setMode = m => {
     st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.classList.toggle('ghost', b.dataset.m !== m); });
-    if (m === 'replay' && !scrubbed) { st.T = 5 * 60 + 50; lastT = null; } // 게이지를 옮겨 둔 자리에서는 거기서부터 이어 본다
+    if (m === 'replay' && !scrubbed) { st.T = st.day === today && realT() < 6 * 60 + 20 ? 0 : 5 * 60 + 50; lastT = null; } // 새벽에는 자정부터 (05:50부터 돌리면 아직 오지 않은 시각이라 곧바로 실시간으로 돌아간다) // 게이지를 옮겨 둔 자리에서는 거기서부터 이어 본다
     scrubbed = m === 'scrub'; st.paused = false; playLabel();
     main.querySelector('#spd').hidden = m === 'live'; // 실시간에는 재생 속도가 없다
   };

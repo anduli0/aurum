@@ -331,7 +331,7 @@ export async function viewOrg(main) {
             ${group('감독·규제·정치·법률·뉴스 데스크', by(s => s.dept === '규제·뉴스'), 'reg_desk')}
             ${group('신종목발굴', by(s => s.dept === '신종목발굴'), 'scout_desk')}
           </ul></li>
-          <li>${node(S.get('ce'))}<ul><li>${node(S.get('head_macro'))}<ul>${group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk')}${group('유가 분석팀', by(s => s.dept === '유가 분석'), 'oil_desk')}</ul></li></ul></li>
+          <li>${node(S.get('ce'))}<ul><li>${node(S.get('head_macro'))}<ul>${group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk')}${group('유가 분석팀', by(s => s.dept === '유가 분석'), 'oil_desk')}${by(s => s.dept === '금·가상자산 분석').length ? group('금·가상자산 분석팀', by(s => s.dept === '금·가상자산 분석'), 'alt_desk') : ''}</ul></li></ul></li>
           <li>${node(S.get('qh'))}<ul>${group('Quant', by(s => s.dept === 'Quant'), 'quant_room')}${group('기술적분석', by(s => s.dept === '기술적분석'), 'ta_desk')}</ul></li>
           ${group('클라이언트', by(s => s.dept === '클라이언트'), 'client_desk')}
           <li>${node(S.get('hr_0'))}<ul>${group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk')}</ul></li>

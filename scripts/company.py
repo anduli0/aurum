@@ -47,12 +47,13 @@ FLOORS = [
         ("bot", "score_room", "채점실", "meeting", 320),
         ("bot", "valid_desk", "모델 검증팀", "team", 280),
         ("bot", "q8_pantry", "탕비실", "pantry", 200)]),
-    ("7F", "RA 거시 · 유가", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀", [
+    ("7F", "RA 거시 · 유가 · 금·가상자산", "거시 Risk, FED, 자본시장, 지표통계, 선물, 외환, 섹터·산업, 부동산, 유가 분석팀, 금·가상자산 분석팀", [
         ("top", "macro_desk", "거시 데스크", "team", 760),
         ("top", "macro_head", "거시과장실", "office", 260),
-        ("bot", "oil_desk", "유가 분석팀", "team", 400),
-        ("bot", "macro_meeting", "거시 회의실", "meeting", 340),
-        ("bot", "m7_pantry", "탕비실", "pantry", 240)]),
+        ("bot", "oil_desk", "유가 분석팀", "team", 270),
+        ("bot", "alt_desk", "금·가상자산 분석팀", "team", 270),  # 금과 비트코인을 비롯한 코인을 본다 (거시과장 소관)
+        ("bot", "macro_meeting", "거시 회의실", "meeting", 250),
+        ("bot", "m7_pantry", "탕비실", "pantry", 200)]),
     ("6F", "RA 미시 Ⅲ", "반도체 데스크 (6종목)", [
         ("top", "semi_desk", "반도체 데스크", "team", 660),
         ("top", "semi_head", "반도체과장실", "office", 260),
@@ -421,7 +422,10 @@ def build():
             y = 2013 + sum(map(ord, h["id"])) % 8
             for key, major, c1, c2, cert in (("바리스타", "바리스타·커피", "스페셜티 카페 바리스타", "특급 호텔 라운지 바리스타", "SCA 바리스타 스킬 프로페셔널"), ("주방장", "조리", "특급 호텔 한식당 조리사", "대기업 구내식당 조리장", "조리기능장"),
                                               ("조리사", "조리", "호텔 주방 조리사", "단체급식 조리사", "한식조리기능사"), ("건물관리", "건축공학", "건설사 공무팀", "대기업 총무·시설팀장", "건축기사"),
-                                              ("공간 계획", "실내건축", "인테리어 설계사무소", "대기업 공간기획 담당", "실내건축기사"), ("시설", "기계설비", "빌딩 시설관리 회사", "대형 오피스 시설 담당", "공조냉동기계기사")):
+                                              ("공간 계획", "실내건축", "인테리어 설계사무소", "대기업 공간기획 담당", "실내건축기사"),
+                                              ("금·가상자산 분석팀장", "경제학", "원자재 헤지펀드 귀금속 트레이더", "디지털자산 운용사 리서치 헤드", "CFA"), ("금·귀금속", "경제학", "귀금속 거래소 시장분석", "투자은행 원자재 리서치 귀금속 담당", "CFA"),
+                                              ("비트코인", "금융공학", "가상자산 거래소 리서치", "디지털자산 운용사 비트코인 전략 담당", "FRM"), ("알트코인", "컴퓨터공학", "블록체인 개발사 프로토콜 엔지니어", "가상자산 리서치 회사 토큰 분석", "CFA"),
+                                              ("온체인", "통계학", "블록체인 데이터 분석 회사", "가상자산 거래소 온체인 분석", "ADsP"), ("시설", "기계설비", "빌딩 시설관리 회사", "대형 오피스 시설 담당", "공조냉동기계기사")):
                 if key in h["title"]:  # 직무에 맞는 채용: 그 일을 해 본 사람을 뽑는다
                     school = "호텔외식조리 전문학교" if major in ("바리스타·커피", "조리") else ["한양대학교", "홍익대학교", "서울과학기술대학교"][y % 3]
                     staff[-1].update(edu=[{"school": school, "degree": "전문학사" if "전문학교" in school else "학사", "major": major, "year": y}], career=c2.split(" ")[0] + " 출신", awards=[cert],
@@ -600,9 +604,9 @@ def room_size(rtype, w, h0, members):
             return w2, max(LOW, 70 + rows * 150)
         if n > 8 and all(m.startswith("macro_") for m in members):  # 거시 데스크: 세 팀을 두 칸 폭 네모로 쌓는다 (seats 와 같은 셈)
             return w2, 352 + (-(-n // 2) - 2) * 76
-        if not (stock or lab) and 2 < n <= 8:  # 작은 팀: 네모나게 두 줄, 방도 그만큼만
-            per = min(per, -(-n // 2))
-            return min(w2, 50 + per * unit_w), max(LOW, 70 + -(-n // per) * 92)
+        if not (stock or lab) and 2 < n <= 8:  # 작은 팀: 네모나게 두 줄. 자리 사이를 넉넉히 둬 이름표와 말풍선이 포개지지 않게 한다
+            per = min(max(1, (PW - 30) // unit_w), -(-n // 2))
+            return min(PW, 60 + per * unit_w), max(LOW, 80 + -(-n // per) * 112)
         rows = -(-n // per)
         return w2, max(LOW, 54 + rows * (158 if stock else 112) + (0 if stock else 40))
     if w > PW:
@@ -765,7 +769,7 @@ def seats(room, members, by):
         paired = any(m.endswith("_ra") for m in members)
         units = [[m] + ([m + "_ra"] if m + "_ra" in members else []) for m in leads]
         step = 62 if room.get("narrow") else 54
-        unit_w = 2 * step + 20 if paired else 92 if room.get("narrow") and not lab_room else 74
+        unit_w = 2 * step + (20 if room.get("narrow") else 10) if paired else 92 if room.get("narrow") and not lab_room else 74
         if lab_room:  # 연구실 하나가 한 묶음: 실장이 앞에, 선임과 연구원이 그 뒤에 나란히 (한 줄이 아니라 네모)
             units, unit_w = [leads[i:i + 3] for i in range(0, len(leads), 3)], 2 * step + 40
     per_row = max(1, (w - 30) // unit_w)

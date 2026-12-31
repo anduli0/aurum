@@ -21,7 +21,7 @@ from common import API, COMPANY, DATA, now_kst, read_json, write_json
 
 ROOT = DATA / "inquiries"
 MACRO = [(r"금리|연준|fed|fomc|국채", "US10Y", "FED"), (r"환율|달러|원화|외환", "DXY", "외환"), (r"유가|원유|wti|브렌트|석유", "WTI", None), (r"변동성|vix|공포", "VIX", "거시 Risk"),
-         (r"s&p|지수|시장 전체|증시", "SPX", "지수"), (r"반도체 지수|sox|반도체 업종", "SOX", "섹터·산업"), (r"금값|금 가격|골드", "GOLD", "선물")]
+         (r"s&p|지수|시장 전체|증시", "SPX", "지수"), (r"반도체 지수|sox|반도체 업종", "SOX", "섹터·산업"), (r"금값|금 가격|골드|은값", "GOLD", "금·귀금속"), (r"비트코인|코인|가상자산|가상화폐|암호화폐|이더리움|크립토|crypto|btc|eth", "BTC", "비트코인")]
 LENS = [("cash", r"현금|이익의 질|회계|분식"), ("margin", r"마진|이익률|수익성"), ("invest", r"투자|연구개발|r&d|설비|capex"), ("debt", r"부채|빚|차입|재무 건전|금리"), ("tail", r"위험|리스크|하락|최악|폭락|손실"), ("price", r"주가|실적|매출|성장|왜 (떨어|올|내)|고평가|저평가")]
 FIN, BIZ = r"재무|현금|이익|마진|부채|밸류|회계|실적|매출", r"사업|경쟁|공급|산업|제품|규제|점유|전략"
 DEEP = r"왜|어떻게|전망|비교|분석|평가|영향|이유|설명|봐야|생각"
@@ -43,6 +43,9 @@ def route(q, uni, S):
         if re.search(rx, t):
             if key == "WTI":
                 return "macro", key, "oil_1_ra", "oil_1", "head_macro"
+            alt = next((i for i, p in S.items() if p["room"] == "alt_desk" and p["title"].startswith(who)), None)
+            if alt:  # 금과 코인은 금·가상자산 분석팀이 맡는다
+                return "macro", key, alt, alt, "head_macro"
             ex = next((i for i, p in S.items() if i.startswith("macro_") and not i.endswith("_ra") and p["title"].startswith(who)), "macro_1")
             return "macro", key, ex + "_ra" if ex + "_ra" in S else ex, ex, "head_macro"
     if re.search(r"예측|확률|구간|적중|성적|스킬|백테스트|산식|모델", t):

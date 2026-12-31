@@ -1191,7 +1191,7 @@ def inquiries(D):
 def material(D):
     """자료 요청: 다른 팀의 산출물이 필요한 사람이 쪽지로 청하고, 만든 사람이 파일을 붙여 답한다. 받은 사람은 자기 상사에게 전달하기도 한다."""
     tm = lambda p: p["t"] if isinstance(p["t"], (int, float)) else int(p["t"][:2]) * 60 + int(p["t"][3:5])
-    S, r, P = D.S, rng("material", D.day.isoformat()), [p for p in D.products if p.get("ok") and 9 * 60 <= tm(p) < 16 * 60]
+    S, r, P = D.S, rng("material", D.day.isoformat()), [p for p in D.products if p.get("ok") and p.get("t") is not None and 9 * 60 <= tm(p) < 16 * 60]
     r.shuffle(P)
     done = set()
     for p in P:
@@ -1212,6 +1212,26 @@ def material(D):
         D.soc.bump(D.st, i, j, aff=1, why="자료 공유", day=D.day)
         if len(done) >= 12:
             break
+
+
+def altdesk(D):
+    """금·가상자산 분석팀의 하루: 맡은 자산을 실제 시세로 점검하고 팀장이 거시과장에게 보고한다."""
+    S = D.S
+    team = [i for i in S if S[i]["room"] == "alt_desk"]
+    if not team or D.wd >= 5:
+        return
+    lead = next((i for i in team if S[i]["rank"] == "팀장"), team[0])
+    for k, i in enumerate(x for x in team if x != lead):
+        j = council.judge(D, i, set())
+        m = S[i]["hours"][0] + 20 + k * 6
+        if j and D.free(i, m, m + 30):
+            D.add(m, "work_start", i, None, j["why"], dur=30, tag="시세 점검")
+    j = council.judge(D, lead, set())
+    m = 11 * 60 + 40
+    if j and "head_macro" in S and D.free(lead, m, m + 6) and D.free("head_macro", m, m + 6):
+        ok = D.ok(lead, "head_macro", "금·가상자산 보고")
+        pos = j["pos"] if isinstance(j["pos"], str) else j["pos"][0]
+        D.add(m, "report", lead, "head_macro", "금·가상자산 동향 보고", dur=6, dlg=habits.receive(S["head_macro"], [["A", j["why"]], ["A", pos], ["B", "그 판단을 바꿀 조건은 뭡니까?"], ["A", j["flip"]], ["B", "알겠습니다. 데일리에 한 줄 넣읍시다." if ok else "근거가 한 줄 모자랍니다. 보강해서 다시 오세요."]]))
 
 
 def facility(D):
@@ -1615,6 +1635,7 @@ def simulate(day, roster, stocks, cut=None):
         intake(D)
         inquiries(D)
         facility(D)
+        altdesk(D)
         material(D)
         requests(D)
         miru(D)
