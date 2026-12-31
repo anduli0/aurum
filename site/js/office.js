@@ -272,12 +272,9 @@ function paintRoom(c, r, fl, books) {
   const G = [...groups.values()].map(g => ({ ...g, x0: Math.min(...g.xs) - 26, x1: Math.max(...g.xs) + 26, y0: Math.min(...g.ys) - 31, y1: Math.max(...g.ys) + (r.narrow ? 27 : 14) }));
   // 낮은 칸막이 벽: 팀과 팀 사이에만 세운다 (위에서 본 얇은 패널)
   const wall = (ax, ay, bx, by) => { c.strokeStyle = 'rgba(60,44,30,.55)'; c.lineWidth = 4.2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.strokeStyle = '#d9cdb3'; c.lineWidth = 2.4; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .7; c.stroke(); };
-  for (const g of G) if (g.box) { // 팀 구획: 벽을 세우지 않고 바닥에 옅은 깔개와 가는 테두리만 둔다
-    c.fillStyle = 'rgba(255,255,255,.09)'; rr(c, g.x0 - 5, g.y0 - 7, g.x1 - g.x0 + 10, g.y1 - g.y0 + 16, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 1; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
-  }
   for (const s of r.seats) if (s.lead) { c.strokeStyle = 'rgba(120,150,170,.95)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(s.x - 10, s.y + 34); c.lineTo(s.x - 30, s.y + 34); c.lineTo(s.x - 30, s.y - 32); c.lineTo(s.x + 30, s.y - 32); c.lineTo(s.x + 30, s.y + 34); c.lineTo(s.x + 10, s.y + 34); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = .5; c.stroke(); } // 유리 칸막이
   for (const a of G) for (const b of G) {
-    if (a === b || (a.box && b.box)) continue;
+    if (a === b) continue; // 팀을 네모로 두르지 않고, 팀과 팀 사이에만 낮은 칸막이를 세운다
     const sameRow = a.y0 < b.y1 && b.y0 < a.y1;
     if (sameRow && a.x1 <= b.x0 + 4 && b.x0 - a.x1 < 60 && !G.some(g => g !== a && g !== b && g.x0 > a.x1 - 2 && g.x1 < b.x0 + 2 && g.y0 < a.y1 && a.y0 < g.y1)) {
       const mx = (a.x1 + b.x0) / 2; wall(mx, Math.max(a.y0, b.y0) - 4, mx, Math.min(a.y1, b.y1) + 2);
