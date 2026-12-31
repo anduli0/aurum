@@ -549,3 +549,5 @@ h1.title[lang="en"] { font: 400 46px/1.15 "Pinyon Script", "Cormorant Garamond",
 .ic .more { font: 500 13.5px var(--sans); color: var(--acc); text-decoration: none; } .ic p { margin: 6px 0; font-size: 15px; } .ic .big b { font: 700 24px var(--num); color: var(--acc2); } .ic .links { display: flex; flex-wrap: wrap; gap: 6px; }
 .menu-l { margin: 0; padding-left: 18px; } .menu-l li { padding: 3px 0; font-size: 15.5px; }
 .desk-f { display: flex; gap: 8px; margin: 8px 0; align-items: stretch; } .desk-f input, .desk-f textarea { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid var(--line2); border-radius: 8px; font: inherit; resize: vertical; }
+h1.title[lang="en"] { white-space: nowrap; } @media (max-width: 760px) { h1.title[lang="en"] { font-size: min(36px, 7.3vw); } }
+.medal, .t.rk td:nth-child(2), .t.rk th { white-space: nowrap; }
