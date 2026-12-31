@@ -208,6 +208,7 @@ class Day:
 
     def dm(self, m, a, b, lines, ch=None):
         """사내 메신저. lines 는 [(보낸 사람, 말)]. ch 가 있으면 단체방."""
+        lines = [(w, habit(self.S.get(w), x)) for w, x in lines]
         for k, (w, x) in enumerate(lines):
             self.msgs.append({"t": at(self.day, m + k * 1.3), "ch": ch or "dm:" + key(a, b), "from": w, "text": x,
                               **({} if ch else {"to": b if w == a else a})})
@@ -481,6 +482,7 @@ def socials(D):
             ch = [(k, pick(x)) for k, x in enumerate(g[:3])]
             ml = [(ch[0][0], f"저는 {josa(ch[0][1], '으로', '로')} 할게요.")] + ([(ch[1][0], f"{ch[1][1]}도 괜찮아 보여요. 저는 그걸로요." if ch[1][1] != ch[0][1] else "저도 같은 걸로요. 오늘 그게 제일 나아 보이네요.")] if len(ch) > 1 else [])
             lines = ml + lines
+        lines = [(k, habit(S.get(g[k]) if isinstance(k, int) and k < len(g) else None, x)) for k, x in lines]
         for j in g[1:]:
             if it:
                 D.learn(j, it, a)
@@ -1068,6 +1070,18 @@ def canteen_menu(D):
     n = D.day.toordinal()
     D.menu = [MENUS[k][(n + k * 3) % len(MENUS[k])] for k in range(3)]
     D.notices.append({"t": at(D.day, 10 * 60 + 30), "cat": "식당", "title": "[식당] 오늘의 점심 세 가지", "body": f"A 한식 {D.menu[0]} / B 일품 {D.menu[1]} / C 샐러드 {D.menu[2]}"})
+
+
+def habit(s, x):
+    """말버릇: speech 가 있는 사람은 그 버릇대로 말한다 (예: Miru는 대답을 '넵!', 질문·부탁은 '혹시..'로)."""
+    if not s or not s.get("speech") or "넵" not in s["speech"]:
+        return x
+    if x.rstrip().endswith("?") and not x.startswith("혹시"):
+        return "혹시.. " + x
+    for a in ("네, ", "네. ", "네 ", "알겠습니다"):
+        if x.startswith(a):
+            return "넵! " + x[len(a):].lstrip() if a != "알겠습니다" else "넵! " + x
+    return x
 
 SECRETARY = {"chairman": "chair_sec1", "vc": "vc_sec1", "lab_head": "lab_sec1", "audit_head": "audit_sec1",
              "cio": "vc_sec2", "ce": "vc_sec2", "qh": "vc_sec2", "hr_0": "vc_sec2"}

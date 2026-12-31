@@ -210,7 +210,7 @@ export async function openProfile(id) {
         <h2 class="ttl">${esc(s.title)}</h2><div class="nm">${esc(s.name)}${s.new ? ' <span class="tag green">신규 채용</span>' : ''}</div>
         <dl class="kv2">${s.age ? `<dt>나이</dt><dd>${s.age}세</dd>` : ''}<dt>자리</dt><dd>${fl ? `${fl.id} ${esc(room?.name || '')}` : '—'}</dd><dt>출신</dt><dd>${esc(s.edu[0].school)} · ${esc(s.career)}</dd></dl></div>
     </div>
-    <div class="tabs" role="tablist">${[['intro', '이력'], ['person', '성격'], ['score', '성적'], ['rel', '관계·평판'], ['log', '행적']].map(([k, l], i) => `<button data-t="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${[['intro', '이력'], ['person', '성격'], ['score', '성적'], ['rel', '관계·평판'], ['msg', '메신저'], ['log', '행적']].map(([k, l], i) => `<button data-t="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
     <div class="sheet-body" id="prof-body">${tabs.intro}</div>
     <div class="actions">${s.cover.length ? `<a class="btn" href="#/stock/${s.cover[0]}" data-close>담당 종목 보기</a>` : ''}${fl ? `<a class="btn ghost" href="#/floor/${fl.id}?hl=${s.id}" data-close>자리로 가기</a>` : ''}</div>
     <p class="fine">가상의 AI 직원입니다. 실존 인물과 무관합니다.</p>`, sheet => {
@@ -219,6 +219,15 @@ export async function openProfile(id) {
       sheet.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('on', x === b));
       const body = sheet.querySelector('#prof-body');
       body.innerHTML = tabs[b.dataset.t];
+      if (b.dataset.t === 'msg') { // 이 사람이 최근 7일 사내 메신저에서 나눈 대화 (지나간 시각만)
+        body.innerHTML = '<p class="muted">불러오는 중</p>';
+        const days = (await api('society/index.json').catch(() => [])).slice(-7).reverse(), out = [];
+        for (const d of days) { const X = await api(`society/${d}.json`).catch(() => null); if (!X) continue;
+          const cut = X.live ? `${d}T${X.as_of}` : '9999';
+          out.push(...X.messenger.filter(m => m.t.slice(0, 16) <= cut && (m.from === id || m.to === id || m.ch.slice(3).split('|').includes(id))).reverse()); }
+        const nm = m => m.ch.startsWith('grp:') ? '단체방' : m.ch.slice(3).split('|').filter(x => x !== id).map(x => S.get(x)?.title || x).join(', ');
+        body.innerHTML = out.length ? `<ul class="dlg">${out.slice(0, 80).map(m => `<li style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="small faint">${m.t.slice(5, 10)} ${kstTime(m.t)} · ${esc(nm(m))}</span><br><b>${esc(S.get(m.from)?.title || '')}</b> ${esc(m.text)}</li>`).join('')}</ul>` : '<p class="muted">최근 7일 동안 나눈 메신저가 없습니다.</p>';
+      }
       if (b.dataset.t === 'log') {
         const ev = await history(id);
         body.innerHTML = ev.length ? `<table class="t">${ev.map(({ e }, k) => `<tr class="click" data-k="${k}"><td class="num faint" style="white-space:nowrap">${e.t.slice(5, 10)} ${kstTime(e.t)}</td><td><b class="small">${KIND[e.type] || ''}</b> ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}</td></tr>`).join('')}</table>` : '<div class="empty">최근 행적 없음</div>';
