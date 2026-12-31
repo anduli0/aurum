@@ -525,3 +525,4 @@ button, .btn, a, summary, input, select, label, canvas, .sheet, .mt-play, .tabs,
 @keyframes gfring { from { transform: scale(.92); opacity: .9; } to { transform: scale(1.45); opacity: 0; } }
 @media (max-width: 760px) { .globe-fab { top: 78px; right: 8px; } .globe-fab svg, .gf-ring { width: 88px; height: 88px; } .gf-ring { margin-left: -44px; } }
 @media (prefers-reduced-motion: reduce) { .gf-ring { animation: none; opacity: 0; } }
+.memo-q { margin-top: 14px; color: var(--dim); } .memo-sep { color: var(--faint); font: 13.5px var(--num); text-align: center; margin: 0 0 10px; white-space: nowrap; overflow: hidden; } .memo-q dl { font-size: 14px; } .memo-q p { border-left: 3px solid var(--line2); padding-left: 10px; }

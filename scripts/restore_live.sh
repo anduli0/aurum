@@ -3,6 +3,8 @@
 set -e
 at() { python3 -c 'import json,sys; print(json.load(sys.stdin)["generated_at"])'; }
 git fetch -q --depth=1 origin live 2>/dev/null || exit 0
+# 사람이 main 에 올린 커밋이 live 보다 새것이면 main 의 자료를 쓴다 (직접 고친 기록이 덮이지 않게)
+if [ "$(git log -1 --format=%an HEAD)" != "aurum-bot" ] && [ "$(git log -1 --format=%ct HEAD)" -gt "$(git log -1 --format=%ct FETCH_HEAD)" ]; then echo "main 이 더 새것"; exit 0; fi
 new=$(git show FETCH_HEAD:site/api/summary.json | at); old=$(at < site/api/summary.json)
 [[ "$new" > "$old" ]] || exit 0
 rm -rf data site/api
