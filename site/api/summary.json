@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T21:00+09:00",
+ "generated_at": "2026-12-31T22:00+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 21:00 기준 예측 게시",
+  "label": "12.31 22:02 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,18 +85,6 @@
  ],
  "notes": [
   {
-   "id": "note-ker-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "케링 예측 노트",
-   "title": "케링, 1년 저점 부근이지만 12개월 상승 확률은 55%로 유지된다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T18:26+09:00",
-   "author": "ker_sr",
-   "tickers": [
-    "KER"
-   ]
-  },
-  {
    "id": "note-mc-2026-12-30-b50-s4",
    "kind": "notes",
    "kind_name": "LVMH 예측 노트",
@@ -121,39 +109,51 @@
    ]
   },
   {
-   "id": "note-aapl-2026-12-30-b50-s4",
+   "id": "note-ker-2026-12-30-b50-s4",
    "kind": "notes",
-   "kind_name": "애플 예측 노트",
-   "title": "애플, 평소보다 조용한 흐름 속에 한 달 구간이 10% 폭으로 좁아졌다",
+   "kind_name": "케링 예측 노트",
+   "title": "케링, 1년 저점 부근이지만 12개월 상승 확률은 55%로 유지된다",
    "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "aapl_sr",
+   "published_at": "2026-12-31T18:26+09:00",
+   "author": "ker_sr",
    "tickers": [
-    "AAPL"
+    "KER"
    ]
   },
   {
-   "id": "note-alab-2026-12-30-b50-s4",
+   "id": "note-goog-2026-12-30-b50-s4",
    "kind": "notes",
-   "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스, 석 달 동안 지수보다 40%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "kind_name": "알파벳 C 예측 노트",
+   "title": "알파벳 C, 1년 저점 부근이지만 12개월 상승 확률은 68%로 유지된다",
    "date": "2026-12-31",
    "published_at": "2026-12-31T16:41+09:00",
-   "author": "alab_sr",
+   "author": "goog_sr",
    "tickers": [
-    "ALAB"
+    "GOOG"
    ]
   },
   {
-   "id": "note-amd-2026-12-30-b50-s4",
+   "id": "note-kr-2026-12-30-b50-s4",
    "kind": "notes",
-   "kind_name": "AMD 예측 노트",
-   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "kind_name": "크로거 예측 노트",
+   "title": "크로거, 석 달 동안 지수보다 22%p 앞섰지만 한 달 방향은 반반에 가깝다",
    "date": "2026-12-31",
    "published_at": "2026-12-31T16:41+09:00",
-   "author": "amd_sr",
+   "author": "kr_sr",
    "tickers": [
-    "AMD"
+    "KR"
+   ]
+  },
+  {
+   "id": "note-pltr-2026-12-30-b50-s4",
+   "kind": "notes",
+   "kind_name": "팔란티어 예측 노트",
+   "title": "팔란티어, 1년 고점까지 0.0% 남겨 둔 채 12개월 상승 확률은 58%",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T16:41+09:00",
+   "author": "pltr_sr",
+   "tickers": [
+    "PLTR"
    ]
   }
  ],
@@ -1427,8 +1427,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 365.15,
-   "chg": -1.51,
+   "price": 366.425,
+   "chg": -1.17,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1447,7 +1447,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 2.2,
+    "chg": 1.8,
     "status": "채점 완료",
     "actual": 370.75
    },
@@ -1468,7 +1468,7 @@
     "prev_median": 395.32,
     "band": 50,
     "conf_hit": 71.7,
-    "chg": 8.3,
+    "chg": 7.9,
     "status": "진행 중",
     "actual": null
    },
@@ -1489,7 +1489,7 @@
     "prev_median": 374.17,
     "band": 50,
     "conf_hit": 44.5,
-    "chg": 2.5,
+    "chg": 2.1,
     "status": "진행 중",
     "actual": null
    }
@@ -1501,8 +1501,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 144.82,
-   "chg": -1.52,
+   "price": 145.46,
+   "chg": -1.09,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1521,7 +1521,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 3.7,
+    "chg": 3.2,
     "status": "채점 완료",
     "actual": 147.06
    },
@@ -1542,7 +1542,7 @@
     "prev_median": 159.47,
     "band": 50,
     "conf_hit": 75.9,
-    "chg": 7.8,
+    "chg": 7.3,
     "status": "진행 중",
     "actual": null
    },
@@ -1563,7 +1563,7 @@
     "prev_median": 150.93,
     "band": 50,
     "conf_hit": 50.6,
-    "chg": 2.1,
+    "chg": 1.6,
     "status": "진행 중",
     "actual": null
    }
@@ -1575,8 +1575,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 451.5,
-   "chg": -0.44,
+   "price": 451.85,
+   "chg": -0.36,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1616,7 +1616,7 @@
     "prev_median": 479.37,
     "band": 50,
     "conf_hit": 76.4,
-    "chg": 6.2,
+    "chg": 6.1,
     "status": "진행 중",
     "actual": null
    },
@@ -1637,7 +1637,7 @@
     "prev_median": 453.71,
     "band": 50,
     "conf_hit": 57.1,
-    "chg": 0.5,
+    "chg": 0.4,
     "status": "진행 중",
     "actual": null
    }
