@@ -334,6 +334,11 @@ def build():
         link("lab_deputy", f"lab_{i}"), link(f"lab_{i}", f"lab_{i}_s"), link(f"lab_{i}_s", f"lab_{i}_r")
     for i in range(5):
         link("lab_deputy", f"lab_intl_{i}")
+    TOP_UNI = {"LON": "옥스퍼드 대학교", "SIN": "싱가포르 국립대학교(NUS)", "PAR": "에콜 폴리테크니크", "NYC": "하버드 대학교", "FRA": "뮌헨 대학교(LMU)",
+               "HCM": "베트남 국립대학교 하노이", "SHA": "칭화대학교", "TYO": "도쿄대학교", "HKG": "홍콩대학교(HKU)", "MUM": "인도공과대학교 봄베이(IIT Bombay)",
+               "DXB": "칼리파 대학교", "MOW": "모스크바 국립대학교", "SFO": "스탠퍼드 대학교"}
+    for i, b in enumerate(BRANCHES):  # 지사마다 현지 사정을 잘 아는 그 나라 최고 대학 출신을 한 명 이상 둔다
+        by[f"office_{i}_l1"]["edu"][0]["school"] = TOP_UNI[b[0]]
     for i, b in enumerate(BRANCHES):
         link("lab_deputy", f"office_{i}")
         for x in ("_d", "_l1", "_l2", "_ops"):

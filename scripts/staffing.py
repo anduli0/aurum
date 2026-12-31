@@ -97,7 +97,7 @@ CULTURE = {
 PRACTICE = [
     {"from": "셀사이드 리서치", "to": "RA 미시 · 거시 · 규제·뉴스",
      "rules": ["개장 전 모닝 미팅: 데스크별로 밤사이 변화와 오늘의 결론을 3분씩 보고한다",
-               "커버리지 5인 체제: 수석이 의견을, 재무 담당이 모델을, 사업 담당이 산업 점검을 맡고 어시스턴트 둘이 자료와 기초 분석을 받친다",
+               "분석 종목 5인 체제: 수석이 의견을, 재무 담당이 모델을, 사업 담당이 산업 점검을 맡고 어시스턴트 둘이 자료와 기초 분석을 받친다",
                "발간 전 감독 애널리스트(과장) 승인과 컴플라이언스 검토를 반드시 거친다",
                "실적 발표 전 프리뷰, 발표 뒤 리뷰와 모델 갱신을 정해진 날짜에 낸다",
                "정보 차단벽: 미공개 정보는 쓰지 않고, 모든 문장에 공개 출처를 단다"]},
@@ -149,7 +149,7 @@ def spec(sid, title, dept, desk):
         b, m, k = DESK_SPEC[desk]
         return b, m, ["MBA", "공학 석사"], ["사업 구조", "경쟁사", "공급망", "산업 점검"] + k, "cert_fin"
     if sid.endswith("_sr"):
-        return ["sellside", "buyside", "pe"], DESK_SPEC[desk][1] + ["fin"], ["MBA", "금융공학 석사"], ["투자 의견", "커버리지", "시나리오", "반증 조건"] + DESK_SPEC[desk][2], "cert_fin"
+        return ["sellside", "buyside", "pe"], DESK_SPEC[desk][1] + ["fin"], ["MBA", "금융공학 석사"], ["투자 의견", "분석 종목", "시나리오", "반증 조건"] + DESK_SPEC[desk][2], "cert_fin"
     if sid.startswith("head_") and desk:
         return ["sellside", "buyside"], DESK_SPEC[desk][1] + ["econ"], ["MBA"], ["데스크 총괄", "감독 애널리스트", "결재"] + DESK_SPEC[desk][2], "cert_fin"
     if sid.startswith("macro_") or sid == "head_macro":

@@ -119,7 +119,7 @@ def narrative(d):
         lines.append(f"RSI가 30 미만이던 날은 평균 {cold['bias']:+.2f} 시그마였고, 50% 구간 포함률은 {cold['cover']}%였다.")
     if d["candidates"]:
         c = d["candidates"][0]
-        lines.append(f"표본 밖 검증을 통과한 개선 후보는 {len(d['candidates'])}개다. 가장 효과가 큰 것은 {c['hz']} 지평의 '{c['feature']} {c['bucket']}' 조건에서 중앙값을 {c['shift_sigma']:+.2f} 시그마 옮기는 것으로, 뒤쪽 절반 표본의 오차가 {c['oos_gain_pct']:.1f}% 줄었다. 방법 계약 변경이므로 오너 승인 전에는 원장에 반영하지 않는다.")
+        lines.append(f"표본 밖 검증을 통과한 개선 후보는 {len(d['candidates'])}개다. 가장 효과가 큰 것은 {c['hz']} 기간의 '{c['feature']} {c['bucket']}' 조건에서 중앙값을 {c['shift_sigma']:+.2f} 시그마 옮기는 것으로, 뒤쪽 절반 표본의 오차가 {c['oos_gain_pct']:.1f}% 줄었다. 방법 계약 변경이므로 오너 승인 전에는 원장에 반영하지 않는다.")
     else:
         lines.append("표본 밖 검증을 통과한 개선 후보는 아직 없다. 즉 지금 조건들로는 산식을 고쳐도 나아진다는 증거가 없다.")
     return lines

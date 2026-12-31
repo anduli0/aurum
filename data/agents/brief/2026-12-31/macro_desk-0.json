@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "now": "13:40",
  "team": "macro_desk-0",
- "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n다시 판단할 때: brief 의 now 는 지금 시각이다. 이미 지난 일(today_so_far)은 바꿀 수 없고, 그 일을 보고 남은 하루를 다시 정한다(오전에 반려됐으면 기분, 점심 상대가 달라질 수 있다).\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n다시 판단할 때: brief 의 now 는 지금 시각이다. 이미 지난 일(today_so_far)은 바꿀 수 없고, 그 일을 보고 남은 하루를 다시 정한다(오전에 반려됐으면 기분, 점심 상대가 달라질 수 있다).\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false,\n \"views\": brief 에 forecast_task 가 있는 사람만. [{\"ticker\": 티커, \"hz\": \"1m|3m|12m\", \"tilt\": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), \"reason\": \"근거 한 줄(60자 이내, forecast_task 의 실제 수치만)\"}]}\n예측 의견은 회사 판단(하우스 뷰)에 파워로 가중돼 들어가고, 만기에 맞으면 평판·파워가 오르고 틀리면 깎인다. 근거 없이 세게 걸지 않는다.\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
  "news_today": [
   "WTI 유가가 -1.2% 움직였다."
  ],
@@ -86,6 +86,7 @@
     "07:15 보완 자료를 찾아 왔습니다.",
     "11:36 출처부터 볼게요"
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_1_ra": "거시 Risk 리서치 어시스턴트",
@@ -174,6 +175,7 @@
     "06:46 거시 판단 하나로 묶읍시다.",
     "10:32 어제 바둑 중계 보셨어요?"
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_10_ra": "외환 리서치 어시스턴트",
@@ -258,6 +260,7 @@
    "today_so_far": [
     "06:20 지표 원자료 내려받습니다."
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_10": "외환 담당",
@@ -346,6 +349,7 @@
     "06:46 거시 판단 하나로 묶읍시다.",
     "12:14 숫자로 말씀드리면 올해도 끝이네요"
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_9": "선물 담당",
@@ -433,6 +437,7 @@
     "10:32 어제 바둑 중계 보셨어요?",
     "11:32 표본이 얼마예요?"
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_12_ra": "부동산 리서치 어시스턴트",
@@ -521,6 +526,7 @@
     "06:46 거시 판단 하나로 묶읍시다.",
     "12:14 숫자로 말씀드리면 올해도 끝이네요"
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_11": "섹터·산업 담당",
@@ -607,6 +613,7 @@
     "06:21 지표 원자료 내려받습니다.",
     "11:32 표본이 얼마예요?"
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_6_ra": "지수 리서치 어시스턴트",
@@ -691,6 +698,7 @@
     "06:25 지표 원자료 내려받습니다.",
     "11:36 출처부터 볼게요"
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_1": "거시 Risk 담당",
@@ -778,6 +786,7 @@
     "10:25 보고 때 제일 중요한 게 뭐예요?",
     "11:36 출처부터 볼게요"
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_1_ra": "거시 Risk 리서치 어시스턴트",
@@ -862,6 +871,7 @@
     "06:20 지표 원자료 내려받습니다.",
     "10:25 보고 때 제일 중요한 게 뭐예요?"
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_2": "FED 담당",
@@ -949,6 +959,7 @@
     "06:46 거시 판단 하나로 묶읍시다.",
     "10:34 주말에 요리하셨어요?"
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_4_ra": "주식·밸류에이션 리서치 어시스턴트",
@@ -1034,6 +1045,7 @@
    "today_so_far": [
     "06:25 지표 원자료 내려받습니다."
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_2": "FED 담당",
@@ -1121,6 +1133,7 @@
     "10:25 보고 때 제일 중요한 게 뭐예요?",
     "12:14 이건 가설입니다, 검증해 보죠"
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_4_ra": "주식·밸류에이션 리서치 어시스턴트",
@@ -1208,6 +1221,7 @@
     "10:34 주말에 요리하셨어요?",
     "12:14 이건 가설입니다, 검증해 보죠"
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_3": "인수·합병 담당",
@@ -1294,6 +1308,7 @@
     "06:21 담당 지표 점검 시작합니다.",
     "06:46 거시 판단 하나로 묶읍시다."
    ],
+   "forecast_task": {},
    "branch": null,
    "candidates": {
     "macro_2": "FED 담당",
@@ -1378,6 +1393,7 @@
    "today_so_far": [
     "06:21 지표 원자료 내려받습니다."
    ],
+   "forecast_task": null,
    "branch": null,
    "candidates": {
     "macro_12": "부동산 담당",

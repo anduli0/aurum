@@ -28,7 +28,9 @@ PROMPT = """너는 AURUM이라는 주식 리서치 회사의 직원들이다. �
  "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 할 한마디(40자 이내)",
  "dm": null 또는 {"to": "id", "text": "메신저(40자 이내)"},
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
- "rest": true 또는 false}
+ "rest": true 또는 false,
+ "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치만)"}]}
+예측 의견은 회사 판단(하우스 뷰)에 파워로 가중돼 들어가고, 만기에 맞으면 평판·파워가 오르고 틀리면 깎인다. 근거 없이 세게 걸지 않는다.
 coffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다."""
 
 
@@ -69,6 +71,14 @@ def brief(day=None):
         for i in {e.get("actor"), e.get("target"), *(e.get("with_") or e.get("with") or [])}:
             if i in S:
                 done.setdefault(i, []).append(f"{e['t'][11:16]} {e.get('text', '')}"[:70])
+    import quant
+    task = {}  # 종목팀 직원에게 담당 종목의 퀀트 기준 예측과 최근 실제 수치를 준다
+    for t in {x for st_ in roster["staff"] for x in st_.get("cover") or []}:
+        last = {}
+        for r in quant.read_ledger(t):
+            last[r["hz"]] = r
+        if last:
+            task[t] = {hz: {k: last[hz][k] for k in ("base", "median", "lo", "hi", "p_up")} for hz in ("1m", "3m", "12m") if hz in last}
     out = ROOT / "brief" / day.isoformat()
     n = 0
     for g, ss in groups(roster).items():
@@ -87,7 +97,7 @@ def brief(day=None):
                            "personality": s["personality"], "work_style": s["work_style"], "hobby": s["hobby"], "quirk": s["quirk"],
                            "tendency": s["tendency"], "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
                            "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
-                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "branch": s.get("branch"),
+                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "forecast_task": {t: task[t] for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") else None, "branch": s.get("branch"),
                            "candidates": cand})
         write_json(out / f"{g}.json", {"date": day.isoformat(), "now": now_kst().strftime("%H:%M") if day == now_kst().date() else "07:00", "team": g, "instructions": PROMPT, "news_today": news,
                                        "culture": {"motto": culture.get("motto"), "credo": culture.get("credo")}, "people": people})
@@ -129,6 +139,10 @@ def check(day=None):
             bd = p.get("board")
             if isinstance(bd, dict) and bd.get("cat") in ("칭찬", "불만", "제안", "질문", "잡담"):
                 clean["board"] = {"cat": bd["cat"], "title": str(bd.get("title", ""))[:40], "body": str(bd.get("body", ""))[:160]}
+            mine = set(roster[i].get("cover") or [])
+            clean["views"] = [{"ticker": v["ticker"], "hz": v["hz"], "tilt": max(-2, min(2, int(v["tilt"]))), "reason": str(v.get("reason", ""))[:80]}
+                              for v in p.get("views") or [] if isinstance(v, dict) and v.get("ticker") in mine and v.get("hz") in ("1m", "3m", "12m")
+                              and isinstance(v.get("tilt"), (int, float)) and v.get("reason")][:6]
             merged[i] = clean
     out = {"date": day.isoformat(), "decided_at": now_kst().strftime("%H:%M"), "by": "Claude Code agents", "people": merged, "problems": bad,
            "coverage": f"{len(merged)}/{len(roster)}"}

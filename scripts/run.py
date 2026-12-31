@@ -69,6 +69,18 @@ def main(offline=False):
         return sum(len(v) for v in published.values())
 
     n_rows = step("기준 예측 산출", "quant_0", "quant_room", do_forecast)
+    import house
+
+    def do_house():  # 종목팀 의견을 파워로 가중해 회사 판단을 낸다. 의견이 없는 날은 0건
+        v = house.collect(t0.date())
+        n = sum(len(house.issue(s, v, t0)) for s in stocks if market.load(s["ticker"]))
+        house.settle(stocks)
+        return n
+
+    n_house = step("회사 판단 (위원회 집계)", "cio", "cio_office", do_house)
+    if n_house:
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "forecast_publish", "cio", "cio_office",
+                              f"종목팀 의견을 모아 회사 판단 {n_house}건을 원장에 기록했습니다.", run_t=now_kst().isoformat(timespec="seconds")))
     if n_rows:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "forecast_publish", "quant_0", "quant_room",
                               f"기준 예측 {n_rows}건 원장에 기록했습니다.", run_t=now_kst().isoformat(timespec="seconds")))
@@ -148,10 +160,10 @@ def quant_report(t0, stocks, bt):
     body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목에 대한 의견은 아직 들어가지 않았다.
 
 ## 1. 구간이 가장 넓은 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
-1개월 지평의 50% 구간 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
+1개월 기간의 50% 구간 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
 
-## 2. 소급 산출 기준으로 기준선을 이긴 지평은 {', '.join(win) or '없다'}
-과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 지평은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 지평에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
+## 2. 소급 산출 기준으로 기준선을 이긴 기간은 {', '.join(win) or '없다'}
+과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 기간은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 기간에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
 
 ## 3. 오늘 시가·종가
 {('미국 정규장은 오늘 휴장이다. 이에 미국 종목의 오늘 시가·종가 예측은 내지 않았다.' if us_open is None else '미국 20종목의 오늘 시가·종가 예측을 원장에 기록했다. 개장 15분 전 이후에 기록된 것은 지각으로 표시하고 채점에서 뺀다.')}
@@ -222,18 +234,21 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         counter = []
         if one_m:
             counter.append(f"종가가 1개월 50% 구간({fmt_price(one_m['lo'], s['currency'])}~{fmt_price(one_m['hi'], s['currency'])})을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.")
-        counter.append("실적 발표일이 지평 안에 들어오면 구간을 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함).")
+        counter.append("실적 발표일이 기간 안에 들어오면 구간을 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함).")
         btr = bt.get(s["ticker"], [])
         track = {hz: quant.aggregate([r for r in btr if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
         tags = (["상장 초기"] if early else []) + (["휴장"] if notes.get(s["ticker"], {}).get("close") == "휴장" else [])
+        import house
+        house_rows = house.read(s["ticker"])
         fc = {
             "ticker": s["ticker"], "name": s["name"], "en": s["en"], "exchange": s["exchange"], "currency": s["currency"],
             "desk": s["desk"], "desk_name": desks[s["desk"]]["name"], "senior": s["senior"], "team": s["team"],
             "head": f"head_{s['desk']}", "price": price, "price_date": px["d"][-1], "live": bool(px.get("partial")), "band": quant.BAND, "quote_time": px["quote"]["time"],
             "early": early, "obs": i + 1, "tags": tags, "horizons": hz_out,
             "facts": quant.facts(s_obj, i, early), "counter": counter,
+            "house": {r["hz"]: r for r in house_rows},
             "composition": [{"part": "퀀트 기준", "share": 100, "state": "가동"},
-                            {"part": "애널리스트 조정", "share": 0, "state": "2단계 가동 전"},
+                            {"part": "애널리스트 조정 (회사 판단)", "share": 0, "state": "가동" if house_rows else "의견 대기"},
                             {"part": "거시 반영", "share": 0, "state": "3단계 가동 전"},
                             {"part": "기술적분석", "share": 0, "state": "3단계 가동 전"}],
             "dossier": [{"item": k, "state": "미확인", "note": "종목팀 가동 전 (2단계)"} for k in

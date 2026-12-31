@@ -729,7 +729,7 @@ def briefing(D):
     c, d = BRIEF_CONCEPTS[D.day.toordinal() % len(BRIEF_CONCEPTS)]
     lines = []
     if chg:
-        lines.append(f"커버리지 {len(chg)}종목 가운데 직전 거래일에 가장 많이 오른 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in up) +
+        lines.append(f"분석 종목 {len(chg)}개 가운데 직전 거래일에 가장 많이 오른 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in up) +
                      "이고, 가장 많이 내린 종목은 " + ", ".join(f"{nm[t]}({v:+.1f}%)" for t, v in dn) + "이다.")
     if mac:
         lines.append("거시 쪽에서는 " + ", ".join(f"{ {'WTI': 'WTI 유가', 'SPX': 'S&P 500', 'DXY': '달러 지수'}.get(k, k)} {v:+.1f}%" for k, v in mac.items()) + " 움직임이 있었다.")
@@ -937,7 +937,7 @@ def secretaries(D):
         D.say(ask, "보고", f"{josa(S[a]['title'], '이', '가')} {S[boss]['title']} 보고를 앞두고 비서실에 {({'visit': '직접 찾아가', 'messenger': '메신저로', 'phone': '전화로'})[how]} 일정을 잡고 대기 후 들어갔다.", [a, sec, boss])
 
 
-PROPOSALS = [  # 신종목발굴팀 후보군: 지금 커버리지에 없는 업종 (티커는 상장 거래소 기준)
+PROPOSALS = [  # 신종목발굴팀 후보군: 지금 분석 종목에 없는 업종 (티커는 상장 거래소 기준)
     ("ASML", "ASML", "반도체 장비", "semi"), ("AVGO", "브로드컴", "통신 반도체·소프트웨어", "semi"), ("NFLX", "넷플릭스", "미디어 플랫폼", "bigtech"),
     ("JPM", "JP모건", "금융", None), ("UNH", "유나이티드헬스", "헬스케어 서비스", "health"), ("V", "비자", "결제 네트워크", None),
     ("ORCL", "오라클", "클라우드 데이터베이스", "bigtech"), ("NVO", "노보 노디스크", "비만·당뇨 치료제", "health")]
