@@ -17,12 +17,13 @@ export async function allowed() {
 
 const MARK = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="#9c7a34" stroke-width=".7"/><circle cx="20" cy="20" r="16.4" fill="none" stroke="#9c7a34" stroke-width=".35"/><path d="M20 8.2 L11.6 30.4 M20 8.2 L28.4 30.4" stroke="#9c7a34" stroke-width="1.15" fill="none"/><path d="M14.3 23.2 H25.7 M9.4 30.4 H13.8 M26.2 30.4 H30.6" stroke="#9c7a34" stroke-width=".6"/></svg>';
 
-function paper(to, note, L, foot) {
+function paper(to, note, L, foot, ny) {
   const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
   return `<article class="letter">
     <header class="lt-head">${MARK}<div><div class="lt-word">AURUM</div><div class="lt-sub">EQUITY RESEARCH HOUSE · SEOUL</div></div></header>
     <div class="lt-date">${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일</div>
     <p class="lt-to">${esc(to || 'AURUM에 초대받은 분')}께</p>
+    ${ny ? `<p class="lt-ny">새해 복 많이 받으십시오. ${d.getFullYear()}년 한 해도 건강과 평안이 함께하시기를 바랍니다.</p>` : ''}
     ${L.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
     ${note ? `<p class="lt-note">${esc(note)}</p>` : ''}
     <div class="lt-sign"><div><div class="lt-name">${esc(L.signer)} 드림</div><div class="lt-role">${esc(L.role)}</div></div><img src="${esc(L.signature)}" alt="${esc(L.signer)} 서명"></div>
@@ -38,8 +39,29 @@ export async function viewInvite(main, q) {
   if (k) { const hk = await sha(k); me = inv.keys.find(x => x.h === hk); if (me) store.set(hk); }
   else { const s = store.get(); me = s && inv.keys.find(x => x.h === s); }
   if (inv.enabled && !me) return viewGate(main, k ? '초대 코드가 맞지 않습니다. 받으신 링크를 그대로 열어 주십시오.' : '');
-  main.innerHTML = `<div class="letter-wrap">${paper(me?.to, me?.note, L, '<div class="lt-go"><a class="btn on" href="#/">AURUM에 들어가기</a></div>')}</div>`;
+  main.innerHTML = `<div class="letter-wrap">${paper(me?.to, me?.note, L, '<div class="lt-go"><a class="btn on" href="#/">AURUM에 들어가기</a><button class="btn" id="lt-send">이 서한 보내기</button></div>', q.get('ny'))}</div>`;
+  main.querySelector('#lt-send').onclick = () => sendInvite(!!q.get('ny'));
   if (k) history.replaceState(null, '', '#/invite'); // 주소창에 코드를 남기지 않는다
+}
+
+// 초대 서한 보내기: 받는 분 이름과 한마디를 적으면 인사말과 서한 주소를 묶어, 쓰는 사람의 메신저나 메일 앱으로 넘긴다.
+// 이름은 주소에 넣지 않고 보내는 글에만 적는다. 이 사이트가 대신 보내지는 않는다
+export async function sendInvite(ny = true) {
+  const { openModal } = await import('./util.js');
+  const y = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })).getFullYear();
+  openModal(`<div class="sheet-body"><div class="eyebrow">초대 서한</div><h2 class="title" style="font-size:22px">${ny ? '새해 인사와 함께 ' : ''}서한 보내기</h2>
+    <form id="sf" class="send-f"><label>받는 분<input name="to" required maxlength="30" placeholder="예: 김OO" autocomplete="off"></label>
+      <label>보내는 글<textarea name="msg" rows="8" maxlength="600"></textarea></label>
+      <label class="chk"><input type="checkbox" name="ny" ${ny ? 'checked' : ''}> 서한 첫머리에 새해 인사를 넣는다</label>
+      <div class="send-act"><button class="btn on">보내기</button><button class="btn" type="button" id="scopy">글과 주소 복사</button></div><p class="small muted" id="smsg">보내기를 누르면 휴대폰의 공유 창이 열립니다. 메신저나 메일을 골라 직접 보내시면 됩니다.</p></form></div>`, sh => {
+    const f = sh.querySelector('#sf'), link = () => location.origin + location.pathname + '#/invite' + (f.ny.checked ? '?ny=1' : '');
+    const fill = () => { f.msg.value = [`${f.to.value.trim() || '○○'} 님께,`, f.ny.checked ? `새해 복 많이 받으십시오. ${y}년에도 건강과 평안이 함께하시기를 바랍니다.` : '', '제가 만든 AI 리서치 회사 AURUM에 초대합니다. 고른 종목의 주가를 예측하고, 맞힌 것과 틀린 것을 모두 적어 두는 곳입니다. 서한을 함께 보냅니다. 천천히 둘러봐 주십시오.', 'Minkyu An 드림'].filter(Boolean).join(String.fromCharCode(10, 10)); };
+    let touched = false; f.msg.oninput = () => { touched = true; }; f.to.oninput = f.ny.onchange = () => { if (!touched) fill(); }; fill();
+    const text = () => f.msg.value + String.fromCharCode(10, 10) + link(), say = t => { sh.querySelector('#smsg').textContent = t; };
+    const copy = async () => { try { await navigator.clipboard.writeText(text()); say('글과 주소를 복사했습니다. 메신저나 메일에 붙여 넣어 보내시면 됩니다.'); } catch { say('복사하지 못했습니다. 아래 글을 길게 눌러 복사해 주십시오.'); f.msg.value = text(); f.msg.select(); } };
+    sh.querySelector('#scopy').onclick = copy;
+    f.onsubmit = async e => { e.preventDefault(); if (navigator.share) { try { await navigator.share({ title: 'AURUM 초대 서한', text: f.msg.value, url: link() }); say('공유 창으로 넘겼습니다.'); } catch (er) { if (er.name !== 'AbortError') copy(); } } else copy(); };
+  });
 }
 
 export function viewGate(main, msg = '') {

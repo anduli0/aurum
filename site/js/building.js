@@ -35,7 +35,7 @@ export async function viewBuilding(main) {
 
   main.innerHTML = h`
     <div class="eyebrow">본사 · 서울</div>
-    <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1>
+    <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1><button class="invite-btn" id="invb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>새해 인사와 함께 초대 서한 보내기</button>
     <div class="bld-wrap">
       <div><div class="bld-top"><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
@@ -63,6 +63,7 @@ export async function viewBuilding(main) {
     renderDir(main.querySelector('#dir'), floors, sum);
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
+  main.querySelector('#invb').onclick = () => import('./letter.js').then(m => m.sendInvite(true));
   const cv = main.querySelector('#street'), c = cv.getContext('2d');
   main.querySelectorAll('#bsa button').forEach(b => b.onclick = async () => {
     const t = b.dataset.t ? +b.dataset.t : null;

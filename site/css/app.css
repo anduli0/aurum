@@ -633,3 +633,18 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 .co-grid aside .t.rk { width: 100%; table-layout: fixed; } .co-grid aside .t.rk th { white-space: normal; } .co-grid aside .t.rk th:first-child, .co-grid aside .t.rk td:first-child { width: 44px; } .co-grid aside .t.rk th.n, .co-grid aside .t.rk td.n { width: 92px; } .co-grid aside .co-card { overflow: hidden; }
 .sheet { scrollbar-width: none; } .sheet::-webkit-scrollbar { display: none; }
 .sbar { position: fixed; width: 4px; border-radius: 4px; background: linear-gradient(#e2c27a, #b08a34); box-shadow: 0 0 0 1px rgba(20,33,61,.18); pointer-events: none; z-index: 61; display: none; }
+.invite-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; margin: 0 0 10px; border: 1px solid #c9a24b; border-radius: 99px; background: linear-gradient(#fffaf0, #f6ecd2); color: #14213d; font: 600 15px var(--sans); } .invite-btn svg { width: 19px; height: 19px; fill: none; stroke: #9c7a34; stroke-width: 1.6; }
+.send-f { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; } .send-f label { display: flex; flex-direction: column; gap: 5px; font-size: 14.5px; color: var(--dim); } .send-f input:not([type=checkbox]), .send-f textarea { padding: 11px 12px; border: 1px solid var(--line2); border-radius: 8px; font: 16px/1.6 var(--sans); color: var(--ink); } .send-f .chk { flex-direction: row; align-items: center; gap: 8px; } .send-act { display: flex; gap: 8px; flex-wrap: wrap; }
+.lt-ny { font-weight: 600; } .lt-go { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+/* 조직도: 넓은 화면에서는 위에서 아래로, 가지를 가로로 펼친다 */
+@media (min-width: 1000px) {
+  .tree { overflow-x: auto; padding-bottom: 12px; } .tree > ul { width: max-content; min-width: 100%; }
+  .tree > ul > li { text-align: center; padding: 0; }
+  .tree > ul > li > ul, .tree > ul > li > ul > li > ul { display: flex; align-items: flex-start; justify-content: center; gap: 14px; border-left: 0; padding: 22px 0 0; margin: 0; position: relative; }
+  .tree > ul > li > ul::before, .tree > ul > li > ul > li > ul::before { content: ''; position: absolute; left: 50%; top: 0; height: 11px; border-left: 1px solid var(--line2); }
+  .tree > ul > li > ul > li, .tree > ul > li > ul > li > ul > li { padding: 11px 0 0; text-align: center; border-top: 1px solid var(--line2); position: relative; }
+  .tree > ul > li > ul > li::before, .tree > ul > li > ul > li > ul > li::before { left: 50%; top: 0; width: 0; height: 11px; border-top: 0; border-left: 1px solid var(--line2); }
+  .tree > ul > li > ul > li:first-child, .tree > ul > li > ul > li > ul > li:first-child { border-image: linear-gradient(90deg, transparent 50%, var(--line2) 50%) 1; } .tree > ul > li > ul > li:last-child, .tree > ul > li > ul > li > ul > li:last-child { border-image: linear-gradient(90deg, var(--line2) 50%, transparent 50%) 1; } .tree > ul > li > ul > li:only-child, .tree > ul > li > ul > li > ul > li:only-child { border-top-color: transparent; border-image: none; }
+  .tree > ul > li > ul > li > ul > li > ul, .tree > ul > li > ul > li > ul > li details ul { text-align: left; margin-top: 6px; }
+  .tree > ul > li > ul > li > ul > li > ul { display: inline-block; }
+}
