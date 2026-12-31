@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T15:28+09:00",
+ "generated_at": "2026-12-31T15:47+09:00",
  "publish": {
   "state": "green",
-  "label": "15:28 기준 예측 게시",
+  "label": "15:47 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,27 +85,61 @@
  ],
  "notes": [
   {
-   "id": "note-aapl-2026-12-30-b50-s3",
-   "kind": "notes",
-   "kind_name": "애플 예측 노트",
-   "title": "애플, 평소보다 조용한 흐름 속에 한 달 구간이 10% 폭으로 좁아졌다",
+   "id": "macro-2026-12-30-s3",
+   "kind": "trends",
+   "kind_name": "거시 리포트",
+   "title": "금리 5.06%, 변동성 지수 16.8. 분석 종목 23개 가운데 14종목이 200일선 위",
    "date": "2026-12-31",
    "published_at": "2026-12-31T14:12+09:00",
-   "author": "aapl_sr",
+   "author": "head_macro",
    "tickers": [
-    "AAPL"
+    "MC",
+    "KER",
+    "OR"
    ]
   },
   {
-   "id": "note-alab-2026-12-30-b50-s3",
-   "kind": "notes",
-   "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스, 석 달 동안 지수보다 40%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "id": "oil-2026-12-30-s3",
+   "kind": "trends",
+   "kind_name": "유가 리포트",
+   "title": "WTI는 20거래일 동안 -8.4% 움직여 $79.18, 한 달 50% 구간은 $73~$86",
    "date": "2026-12-31",
    "published_at": "2026-12-31T14:12+09:00",
-   "author": "alab_sr",
+   "author": "oil_0",
    "tickers": [
-    "ALAB"
+    "MC",
+    "KER",
+    "META"
+   ]
+  },
+  {
+   "id": "voices-2026-12-31-s3",
+   "kind": "trends",
+   "kind_name": "주요 인사 발언 보도",
+   "title": "주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T14:12+09:00",
+   "author": "sns_0",
+   "tickers": [
+    "AMD",
+    "ANT",
+    "META",
+    "MSFT",
+    "NVDA",
+    "SPCX",
+    "TSLA"
+   ]
+  },
+  {
+   "id": "note-pltr-2026-12-30-b50-s3",
+   "kind": "notes",
+   "kind_name": "팔란티어 예측 노트",
+   "title": "팔란티어, 1년 고점까지 0.0% 남겨 둔 채 12개월 상승 확률은 58%",
+   "date": "2026-12-31",
+   "published_at": "2026-12-31T14:12+09:00",
+   "author": "pltr_sr",
+   "tickers": [
+    "PLTR"
    ]
   },
   {
@@ -121,39 +155,15 @@
    ]
   },
   {
-   "id": "note-amzn-2026-12-30-b50-s3",
+   "id": "note-mu-2026-12-30-b50-s3",
    "kind": "notes",
-   "kind_name": "아마존 예측 노트",
-   "title": "아마존, 석 달 동안 지수보다 14%p 앞섰지만 한 달 방향은 반반에 가깝다",
+   "kind_name": "마이크론 예측 노트",
+   "title": "마이크론, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
    "date": "2026-12-31",
    "published_at": "2026-12-31T14:12+09:00",
-   "author": "amzn_sr",
+   "author": "mu_sr",
    "tickers": [
-    "AMZN"
-   ]
-  },
-  {
-   "id": "note-ant-2026-12-30-b50-s3",
-   "kind": "notes",
-   "kind_name": "앤트로픽 예측 노트",
-   "title": "앤트로픽, 1년 고점까지 2.3% 남겨 둔 채 12개월 상승 확률은 52%",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T14:12+09:00",
-   "author": "ant_sr",
-   "tickers": [
-    "ANT"
-   ]
-  },
-  {
-   "id": "note-cost-2026-12-30-b50-s3",
-   "kind": "notes",
-   "kind_name": "코스트코 예측 노트",
-   "title": "코스트코, 석 달 동안 지수보다 20%p 앞섰지만 한 달 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T14:12+09:00",
-   "author": "cost_sr",
-   "tickers": [
-    "COST"
+    "MU"
    ]
   }
  ],

@@ -1601,7 +1601,7 @@
   90.49,
   90.66,
   90.65,
-  0.0
+  88.95
  ],
  "c": [
   87.93,
@@ -2403,7 +2403,7 @@
   90.8,
   90.15,
   89.37,
-  87.32
+  87.03
  ],
  "a": [
   87.93,
@@ -3205,14 +3205,14 @@
   90.800003,
   90.150002,
   89.370003,
-  87.32
+  87.029999
  ],
  "quote": {
-  "price": 87.32,
-  "time": "2026-12-31T13:04+09:00",
+  "price": 87.54,
+  "time": "2026-12-31T15:04+09:00",
   "currency": "USD",
   "name": "Brent Crude Oil Last Day Financial Futures"
  },
- "partial": false,
+ "partial": true,
  "source": "https://finance.yahoo.com/quote/BZ%3DF/history"
 }
