@@ -117,7 +117,8 @@ if __name__ == "__main__":
 CITIES = {"SEL": (37.57, 126.98, "Asia/Seoul"), "LON": (51.51, -0.09, "Europe/London"), "SIN": (1.28, 103.85, "Asia/Singapore"),
           "PAR": (48.87, 2.33, "Europe/Paris"), "NYC": (40.71, -74.01, "America/New_York"), "FRA": (50.11, 8.68, "Europe/Berlin"),
           "HCM": (10.78, 106.70, "Asia/Ho_Chi_Minh"), "SHA": (31.24, 121.50, "Asia/Shanghai"), "TYO": (35.68, 139.77, "Asia/Tokyo"), "HKG": (22.28, 114.16, "Asia/Hong_Kong"),
-          "MUM": (18.93, 72.83, "Asia/Kolkata"), "DXB": (25.20, 55.27, "Asia/Dubai"), "MOW": (55.75, 37.62, "Europe/Moscow")}
+          "MUM": (18.93, 72.83, "Asia/Kolkata"), "DXB": (25.20, 55.27, "Asia/Dubai"), "MOW": (55.75, 37.62, "Europe/Moscow"),
+          "SFO": (37.79, -122.40, "America/Los_Angeles")}
 
 
 def collect_weather():

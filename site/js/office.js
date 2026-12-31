@@ -3,6 +3,7 @@ import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
+import { THEME, localize } from './local.js';
 
 const ORDER = ['12F', 'PH', '11F', '10F', '9F', '8F', '7F', '6F', '5F', '4F', '3F', '2F', '1F', 'B1', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
@@ -36,7 +37,7 @@ function paintBackground(fl, hour, books, w) {
   c.fillStyle = '#ddd5c6'; c.fillRect(80, cy, fl.w - 80, ch);
   c.strokeStyle = 'rgba(120,105,85,.18)'; c.lineWidth = 1;
   for (let x = 80; x < fl.w; x += 40) { c.beginPath(); c.moveTo(x, cy); c.lineTo(x, cy + ch); c.stroke(); }
-  c.fillStyle = '#7a2a2f'; c.fillRect(80, cy + ch / 2 - 9, fl.w - 80, 18);
+  c.fillStyle = THEME[fl.id]?.runner || '#7a2a2f'; c.fillRect(80, cy + ch / 2 - 9, fl.w - 80, 18);
   c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(80.5, cy + ch / 2 - 8.5, fl.w - 81, 17);
   // 엘리베이터
   c.fillStyle = '#3a3128'; c.fillRect(0, cy - 30, 80, ch + 60);
@@ -51,6 +52,7 @@ function paintBackground(fl, hour, books, w) {
   }
   for (const r of fl.rooms) paintRoom(c, r, fl, books);
   for (const r of fl.rooms) { props(c, r); banner(c, r, fl); }
+  localize(c, fl);
   return cv;
 }
 
@@ -61,7 +63,7 @@ function plank(c, x, y, w, hh, [a, b], vertical) {
 }
 
 function paintRoom(c, r, fl, books) {
-  const [x, y, w, hh] = r.rect, pal = FLOOR_FILL[r.type] || FLOOR_FILL.team;
+  const [x, y, w, hh] = r.rect, pal = THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
   if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc' || r.type === 'canteen' || r.type === 'cafe') {
     for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < hh; j++) { c.fillStyle = (i + j) % 2 ? pal[0] : pal[1]; c.fillRect(x + i * 20, y + j * 20, Math.min(20, w - i * 20), Math.min(20, hh - j * 20)); }
   } else if (r.type === 'meeting' || r.type === 'lounge') {
@@ -317,8 +319,8 @@ export async function viewFloor(main, fid, q) {
   const st = { day: days.includes(today) ? today : days[days.length - 1], demo: true, mode: 'live', speed: 10, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
-      <span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
-      <div class="nav">${br ? `<a class="btn ghost" href="#/world?c=${br.iso}">${esc(br.country)} 지도로</a><a class="btn ghost" href="#/world">지구본으로</a>` : '<a class="btn ghost" href="#/">빌딩으로</a>'}
+      <span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${THEME[fid] ? ` · 인테리어: ${THEME[fid].note}` : ''}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
+      <div class="nav">${br ? `<a class="btn ghost" href="#/world?c=${fid}">${esc(br.country)} 지도로</a><a class="btn ghost" href="#/world">지구본으로</a>` : '<a class="btn ghost" href="#/">빌딩으로</a>'}
         ${idx > 0 ? `<a class="btn ghost" href="#/floor/${ORDER[idx - 1]}" aria-label="위층">▲ ${ORDER[idx - 1]}</a>` : ''}
         ${idx >= 0 && idx < ORDER.length - 1 ? `<a class="btn ghost" href="#/floor/${ORDER[idx + 1]}" aria-label="아래층">▼ ${ORDER[idx + 1]}</a>` : ''}</div>
     </div>

@@ -93,7 +93,7 @@ FLOORS = [
         ("top", "records_desk", "기록연구팀", "team", 240),
         ("bot", "b1_store", "자재실", "pantry", 260),
         ("bot", "rest_b1", "휴게실·수면실", "lounge", 300)]),
-    ("A3", "연구소 해외협력", "해외협력실, 지사 화상 회의실 (해외 지사 12곳과 연결)", [
+    ("A3", "연구소 해외협력", "해외협력실, 지사 화상 회의실 (해외 지사 13곳과 연결)", [
         ("top", "situation_room", "해외협력실", "team", 560),
         ("top", "a3_video", "지사 화상 회의실", "meeting", 400),
         ("bot", "a3_pantry", "탕비실", "pantry", 300)]),
@@ -125,6 +125,7 @@ BRANCHES = [  # (층 id, 도시, 나라, world-atlas 나라 번호, 위도, 경�
     ("MUM", "뭄바이", "인도", "356", 18.93, 72.83, -3.5),
     ("DXB", "두바이", "아랍에미리트", "784", 25.20, 55.27, -5),
     ("MOW", "모스크바", "러시아", "643", 55.75, 37.62, -6),
+    ("SFO", "샌프란시스코", "미국", "840", 37.79, -122.40, -17),  # AI 동향 최전선 (실리콘밸리)
 ]
 MACRO_TEAM = {"FED": 0, "지표통계": 0, "외환": 0, "인수·합병": 1, "주식·밸류에이션": 1, "배당": 1, "지수": 1, "펀드": 1,
               "거시 Risk": 2, "선물": 2, "섹터·산업": 2, "부동산": 2}
@@ -248,7 +249,7 @@ def build():
     add("admin_2", "배포 매니저", "매니저", "행정/서무", "ops_desk")
     add("cafe_0", "바리스타", "매니저", "행정/서무", "lobby_cafe", new_hire=True)
 
-    # 연구소: 소장 · 부소장 · 비서 2, 연구실 9개(실장 · 선임연구원 · 연구원), 해외협력실, 해외 지사 12곳
+    # 연구소: 소장 · 부소장 · 비서 2, 연구실 9개(실장 · 선임연구원 · 연구원), 해외협력실, 해외 지사 13곳
     add("lab_head", "연구소장", "연구소장", "연구소", "lab_head", "Nora Ellison", "f")
     add("lab_deputy", "연구소 부소장", "부소장", "연구소", "lab_deputy_office", exec_=True)
     for i in range(2):
@@ -264,8 +265,9 @@ def build():
         k = fid.lower()
         add(f"office_{i}", f"{city} 지사장", "지사장", "연구소", f"{k}_head")
         add(f"office_{i}_d", f"{city} 파견 선임연구원", "선임연구원", "연구소", f"{k}_desk", new_hire=True)
-        add(f"office_{i}_l1", f"{city} 현지 애널리스트", "현지 애널리스트", "연구소", f"{k}_desk", new_hire=True)
-        add(f"office_{i}_l2", f"{city} 현지 시장 담당", "현지 애널리스트", "연구소", f"{k}_desk", new_hire=True)
+        ai = fid == "SFO"  # 샌프란시스코 지사는 AI 산업 동향을 맡는다
+        add(f"office_{i}_l1", f"{city} {'AI 산업' if ai else '현지'} 애널리스트", "현지 애널리스트", "연구소", f"{k}_desk", new_hire=True)
+        add(f"office_{i}_l2", f"{city} {'AI 연구·모델 동향 담당' if ai else '현지 시장 담당'}", "현지 애널리스트", "연구소", f"{k}_desk", new_hire=True)
         add(f"office_{i}_ops", f"{city} 지사 운영 매니저", "매니저", "연구소", f"{k}_desk", new_hire=True)
     # 기록연구팀: 기록 보존·보관, 불필요한 자료 정리, 정기 간행물. 실제 정리 작업은 scripts/records.py
     for i, k in enumerate(["기록연구팀장", "기록 보존 담당", "자료 정리·폐기 담당", "정기 간행물 담당"]):
@@ -338,7 +340,7 @@ def build():
             link(f"office_{i}", f"office_{i}{x}")
             by[f"office_{i}{x}"]["branch"], by[f"office_{i}{x}"]["tz_off"] = b[0], b[6]
         by[f"office_{i}"]["branch"], by[f"office_{i}"]["tz_off"] = b[0], b[6]
-        by[f"office_{i}_d"]["rel"]["collab"].append(f"lab_{[5, 1, 3, 2, 2, 7, 7, 1, 2, 2, 7, 7][i]}")  # 파견자는 본사 연구실과 짝을 이룬다
+        by[f"office_{i}_d"]["rel"]["collab"].append(f"lab_{[5, 1, 3, 2, 2, 7, 7, 1, 2, 2, 7, 7, 1][i]}")  # 파견자는 본사 연구실과 짝을 이룬다
     link("vc", "hr_0")
     for x in ("hr_1", "hr_2", "hr_3", "hr_4", "admin_0", "admin_1", "admin_2", "cafe_0"):
         link("hr_0", x)
@@ -368,6 +370,7 @@ def build():
             {"date": staffing.HIRED, "title": "여론 분석팀 신설", "text": "3F에 여론 분석팀 4명을 새로 뽑았다. 주요 인사의 공개 발언을 매일 모아 방향과 의도를 읽는다."},
             {"date": staffing.HIRED, "title": "연구소 확대 개편", "text": "부소장직을 새로 두고, 연구실 9곳에 선임연구원과 연구원을 한 명씩 더 배치했다. 해외협력실을 신설해 연구소 별관을 3개 층으로 늘렸다."},
             {"date": staffing.HIRED, "title": "해외 지사 12곳 개소", "text": "런던, 싱가포르, 파리, 뉴욕, 프랑크푸르트, 호찌민, 상하이, 도쿄, 홍콩, 뭄바이, 두바이, 모스크바 지사에 지사장과 파견 선임연구원, 현지 채용 인력을 배치했다."},
+            {"date": "2026-12-31", "title": "샌프란시스코 지사 개소", "text": "AI 산업과 연구 동향을 가장 먼저 파악하려고 미국 서부 샌프란시스코에 지사를 열었다. 지사장, 파견 선임연구원, AI 산업 애널리스트, AI 연구·모델 동향 담당, 운영 매니저 5명을 배치했다."},
             {"date": staffing.HIRED, "title": "HR 조직개편: 거시 데스크 3개 팀", "text": "HR이 업무 묶음을 검토해 거시 데스크를 통화·금리팀(FED·지표통계·외환), 자본시장팀(M&A·밸류에이션·배당·지수·펀드), 리스크·실물팀(거시 Risk·선물·섹터·부동산)으로 나누고 낮은 칸막이로 구획했다. 연구소 경제학 연구실의 의견을 받았다."},
             {"date": staffing.HIRED, "title": "기록연구팀 신설", "text": "B1에 기록연구팀 4명을 뽑았다. 기록을 보존하고, 그날만 필요한 임시 자료와 겹쳐 저장된 자료를 정리하며, 정리 결과를 매일 실제 수치로 보고한다. 예측 원장, 리포트, 이벤트 기록은 지우지 않는다."},
             {"date": staffing.HIRED, "title": "1F AURUM 카페 개장", "text": "로비에 카페를 열고 바리스타 한 명을 뽑았다. 층이 다른 직원끼리 만나는 커피챗은 주로 이곳에서 열린다."},

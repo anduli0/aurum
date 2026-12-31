@@ -7,22 +7,29 @@ import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, vie
 
 const main = document.getElementById('main');
 
+// 회사 소개·조직도·운영 현황·이용 가이드는 한 화면의 탭으로 모은다
+const HUB = [['about', '소개', viewAbout], ['org', '조직도', viewOrg], ['status', '운영 현황', viewStatus], ['guide', '이용 가이드', viewGuide]];
+async function hub(key) {
+  main.innerHTML = `<div class="tabs hub" role="tablist">${HUB.map(([k, l]) => `<a href="#/${k}" class="${k === key ? 'on' : ''}">${l}</a>`).join('')}</div><div id="hub"></div>`;
+  await HUB.find(x => x[0] === key)[2](main.querySelector('#hub'));
+}
+
 const routes = [
   [/^\/?$/, 'building', () => viewBuilding(main)],
   [/^\/floor\/([\w]+)$/, 'building', (m, q) => viewFloor(main, m[1], q)],
   [/^\/invite$/, 'invite', (m, q) => viewInvite(main, q)],
-  [/^\/guide$/, 'guide', () => viewGuide(main)],
+  [/^\/guide$/, 'about', () => hub('guide')],
   [/^\/letter$/, 'invite', (m, q) => viewInvite(main, q)],
   [/^\/company$/, 'company', (m, q) => viewCompany(main, q)],
-  [/^\/world$/, 'world', (m, q) => viewWorld(main, q)],
+  [/^\/world$/, 'building', (m, q) => viewWorld(main, q)],
   [/^\/stocks$/, 'stocks', () => viewStocks(main)],
   [/^\/stock\/([\w.]+)$/, 'stocks', m => viewStock(main, m[1].toUpperCase())],
   [/^\/reports$/, 'reports', () => viewReports(main)],
   [/^\/report\/([\w-]+)$/, 'reports', m => viewReport(main, m[1])],
   [/^\/track$/, 'track', (m, q) => viewTrack(main, q)],
-  [/^\/org$/, 'org', () => viewOrg(main)],
-  [/^\/status$/, 'status', () => viewStatus(main)],
-  [/^\/about$/, 'about', () => viewAbout(main)],
+  [/^\/org$/, 'about', () => hub('org')],
+  [/^\/status$/, 'about', () => hub('status')],
+  [/^\/about$/, 'about', () => hub('about')],
 ];
 
 async function route() {

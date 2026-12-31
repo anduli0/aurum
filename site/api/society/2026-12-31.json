@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "13:04",
+ "as_of": "13:24",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -1269,6 +1269,27 @@
    "from": "head_growth",
    "text": "긴급 점검 전 근거 자료 먼저 주세요",
    "to": "ant_sr"
+  },
+  {
+   "t": "2026-12-31T13:16+09:00",
+   "ch": "dm:office_9|office_9_l1",
+   "from": "office_9",
+   "text": "회의 전 요약 한 장 부탁드립니다",
+   "to": "office_9_l1"
+  },
+  {
+   "t": "2026-12-31T13:16+09:00",
+   "ch": "dm:pfe_biz|pfe_sr",
+   "from": "pfe_sr",
+   "text": "올해 수고 많았어요, 표 같이 봐요",
+   "to": "pfe_biz"
+  },
+  {
+   "t": "2026-12-31T13:18+09:00",
+   "ch": "dm:office_10|office_10_l1",
+   "from": "office_10_l1",
+   "text": "지사장님, 유가 표 회의 전에 드릴게요",
+   "to": "office_10"
   }
  ],
  "board": [
@@ -1392,7 +1413,7 @@
  "dissent": null,
  "ai": {
   "decided": 307,
-  "used": 225,
+  "used": 228,
   "by": "Claude Code agents",
   "from": "11:27",
   "last": "11:27"

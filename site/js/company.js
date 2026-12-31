@@ -16,19 +16,20 @@ export async function viewCompany(main, q) {
   const tab = q.get('tab') || 'log';
   const D = await api(`society/${day}.json`);
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
-  const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·교육'], ['brief', '시사 브리핑'], ['minutes', '회의록'], ['people', '포상·평판']];
+  const TABS = [['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['minutes', '회의록'], ['people', '포상·평판']];
   main.innerHTML = `
     <div class="eyebrow">사내망 · ${esc(day)}${live ? ' · 실시간' : ''}</div>
     <h1 class="title">사내</h1>${D.ai?.decided ? `<p class="small faint">오늘 직원 ${D.ai.decided}명이 Claude 에이전트로서 각자 하루를 정했습니다${D.ai.from ? ` (${D.ai.from}부터 반영${D.ai.last && D.ai.last !== D.ai.from ? `, ${D.ai.last}에 다시 판단` : ''})` : ''}.</p>` : ''}
     
-    <div class="co-bar"><div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="co-bar"><div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button data-t="${k}" class="${k === tab || (k === 'notice' && tab === 'brief') ? 'on' : ''}">${l}</button>`).join('')}</div>
       <select id="co-day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
     <div id="co-body"></div>`;
   const go = (t, d = day) => location.hash = `#/company?tab=${t}&d=${d}`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value);
   const body = main.querySelector('#co-body');
-  const R = { log, msg, board, notice, brief, minutes, people }[tab] || log;
+  const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
+  const R = { log, msg, board, notice: both, brief: both, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live);
 }
 
@@ -151,12 +152,13 @@ export async function viewWorld(main, q) {
   const B = floors.floors.filter(f => f.branch);
   const staffOf = fid => roster.staff.filter(s => s.branch === fid);
   const lt = off => { const n = nowKst(); const m = ((n.getHours() * 60 + n.getMinutes() + off * 60) % 1440 + 1440) % 1440; return [`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, m >= 520 && m < 1100]; };
-  const sel = q.get('c') && B.find(f => f.branch.iso === q.get('c'));
+  const sel = q.get('c') && (B.find(f => f.id === q.get('c')) || B.find(f => f.branch.iso === q.get('c'))); // 지사 id 우선, 나라 번호도 받는다
   main.innerHTML = `<div class="eyebrow">해외 · 해외 지사 ${B.length}곳</div>
     <h1 class="title">${sel ? `${esc(sel.branch.country)} · AURUM ${esc(sel.branch.city)} 지사` : '해외 지사'}</h1>
+    ${sel ? '<p><a class="btn" href="#/world">← 지구본으로 돌아가기</a></p>' : ''}
     
     <div class="world-wrap"><div class="globe-stage" id="gs"><p class="muted small" style="padding:20px">지도를 불러오는 중</p></div>
-      <aside class="panel"><div class="eyebrow">지사 목록 · 현지 시각</div><ul class="br-list">${B.map(f => { const [t, on] = lt(f.branch.off); return `<li><a href="#/world?c=${f.branch.iso}" class="${sel === f ? 'on' : ''}"><b>${esc(f.branch.city)}</b> <span class="small faint">${esc(f.branch.country)}</span><span class="num small">${t} ${on ? '<span class="tag green">근무 중</span>' : '<span class="tag">업무 외</span>'}</span></a>
+      <aside class="panel"><div class="eyebrow">지사 목록 · 현지 시각</div><ul class="br-list">${B.map(f => { const [t, on] = lt(f.branch.off); return `<li><a href="#/world?c=${f.id}" class="${sel === f ? 'on' : ''}"><b>${esc(f.branch.city)}</b> <span class="small faint">${esc(f.branch.country)}</span><span class="num small">${t} ${on ? '<span class="tag green">근무 중</span>' : '<span class="tag">업무 외</span>'}</span></a>
         <a class="small" style="color:var(--acc)" href="#/floor/${f.id}">지사 들어가기 →</a> <span class="small faint">${staffOf(f.id).length}명</span></li>`; }).join('')}</ul>
         ${sel ? `<div class="eyebrow" style="margin-top:16px">${esc(sel.branch.city)} 지사 직원</div><p>${staffOf(sel.id).map(s => `<button class="facebtn" data-staff="${s.id}">${face(s)}<span>${esc(s.title)}</span></button>`).join('<br>')}</p>` : ''}</aside></div>`;
   const el = main.querySelector('#gs');
@@ -191,7 +193,7 @@ export async function viewWorld(main, q) {
     .style('cursor', d => hasBranch.has(String(d.id).padStart(3, '0')) ? 'pointer' : 'default')
     .on('click', (e, d) => { const iso = String(d.id).padStart(3, '0'); if (hasBranch.has(iso)) location.hash = `#/world?c=${iso}`; });
   cs.append('title').text(d => d.properties.name);
-  const mk = svg.append('g').selectAll('g').data(B).join('g').style('cursor', 'pointer').on('click', (e, f) => location.hash = `#/world?c=${f.branch.iso}`);
+  const mk = svg.append('g').selectAll('g').data(B).join('g').style('cursor', 'pointer').on('click', (e, f) => location.hash = `#/world?c=${f.id}`);
   mk.append('circle').attr('r', 6).attr('fill', '#ffd27a').attr('stroke', '#17140f');
   mk.append('text').attr('x', 9).attr('y', 4).attr('font-size', 12).attr('fill', '#fff').attr('font-family', 'Pretendard Variable, sans-serif').text(f => f.branch.city);
   const draw = () => {
