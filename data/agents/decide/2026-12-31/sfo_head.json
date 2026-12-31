@@ -4,19 +4,21 @@
  "people": [
   {
    "id": "office_12",
-   "intent": "현지는 아직 30일 저녁이니 화이트보드에 내일 할 일만 적고 쉰다",
+   "intent": "어, 뭐였지. 보드에 적은 새해 할 일부터 사진 찍어 두자",
    "coffee_with": [],
    "lunch_with": [],
-   "talk": [
-    "본사는 31일인데 저는 아직 어제에 있네요",
-    "보드마카 뚜껑을 또 어디 뒀는지 모르겠어요"
-   ],
-   "topic": "하루 늦은 연말",
+   "chats": [],
+   "topic": "연말 인사",
    "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면요, 확인된 것만 쓰겠습니다",
+   "meeting_line": "고생했어요. 남은 건 보드에 적고 새해에 풀죠",
    "dm": null,
-   "board": null,
-   "rest": true
+   "memo": null,
+   "board": {
+    "cat": "잡담",
+    "title": "샌프란시스코에서 새해 인사",
+    "body": "올해도 다들 고생했어요. 천 조각 퍼즐을 맞추다 한 조각을 잃어버렸는데, 새해엔 그것부터 찾을게요."
+   },
+   "rest": false
   }
  ]
 }
