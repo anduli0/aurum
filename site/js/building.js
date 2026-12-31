@@ -37,16 +37,7 @@ export async function viewBuilding(main) {
     <div class="eyebrow">본사 · 서울</div>
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1>
     <div class="bld-wrap">
-      <div><div class="stage-date" id="sdate"></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div>
-        <a href="#/world" class="globe-fab" aria-label="해외 지사 ${floors.floors.filter(f => f.branch).length}곳, 지구본 열기"><span class="gf-ring"></span>
-          <svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="gfo" cx="35%" cy="30%"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#0f2f4f"/></radialGradient><clipPath id="gfc"><circle r="44"/></clipPath></defs>
-            <circle r="46" fill="url(#gfo)" stroke="#e2c27a" stroke-width="3"/>
-            <g clip-path="url(#gfc)"><g fill="#4f9a6c"><path d="M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z M92 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z"/><animateTransform attributeName="transform" type="translate" from="0 0" to="-162 0" dur="16s" repeatCount="indefinite"/></g>
-              <g fill="#4f9a6c" transform="translate(162 0)"><path d="M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z"/><animateTransform attributeName="transform" type="translate" from="162 0" to="0 0" dur="16s" repeatCount="indefinite"/></g></g>
-            <ellipse rx="46" ry="16" fill="none" stroke="rgba(255,255,255,.28)"/><ellipse rx="18" ry="46" fill="none" stroke="rgba(255,255,255,.28)"/><line x1="-46" x2="46" stroke="rgba(255,255,255,.28)"/>
-            ${[[-20, -18], [4, -24], [20, -6], [28, 10], [-30, 4], [-6, 16]].map(([x, y], i) => `<circle class="beacon" style="animation-delay:${i * .4}s" cx="${x}" cy="${y}" r="3.2" fill="#ffd27a"/>`).join('')}
-            <ellipse cx="-16" cy="-22" rx="16" ry="9" fill="rgba(255,255,255,.18)"/></svg>
-          <b>해외 지사 ${floors.floors.filter(f => f.branch).length}곳</b><small>눌러서 세계로</small></a></div>
+      <div><div class="stage-date" id="sdate"></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
         <details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l"><li><button data-t=""><span class="num">지금</span><b>실시간</b><span></span></button></li><li><button data-t="350"><span class="num">05:50</span><b>출근길</b><span></span></button></li><li><button data-t="640"><span class="num">10:40</span><b>한낮</b><span></span></button></li><li><button data-t="1112"><span class="num">18:32</span><b>퇴근길</b><span></span></button></li><li><button data-t="1312"><span class="num">21:52</span><b>야간조 교대</b><span></span></button></li></ul></details>
@@ -201,7 +192,18 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   out.push(`<text x="${AX + AW * .68}" y="${GROUND + 17}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="10" font-weight="700" fill="#cfe3d6">연구소 정문</text>`);
   // 해외 지사 지구본: 누르면 세계 지도로 간다
   const gx = 836, gy = 58; // 오른쪽 맨 위
-// (지구본 단추는 화면 위에 따로 얹는다: viewBuilding 의 .globe-fab)
+// 해외 지사 지구본: 연구소 위 하늘에 떠 있는 그림의 일부다 (화면을 밀면 건물과 함께 움직인다). 누르면 세계 지도로 간다
+  { const gx = AX + AW * .5, gy = 468, R = 62, land = 'M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z';
+    out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 ${floors.floors.filter(f => f.branch).length}곳, 지구본 열기"><g transform="translate(${gx} ${gy})">
+      <defs><radialGradient id="gfo" cx="35%" cy="30%"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#0f2f4f"/></radialGradient><clipPath id="gfc"><circle r="${R - 3}"/></clipPath></defs>
+      <circle r="${R}" fill="none" stroke="#e2c27a" stroke-width="3"><animate attributeName="r" values="${R - 2};${R + 26}" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle r="${R}" fill="url(#gfo)" stroke="#e2c27a" stroke-width="3.5"/>
+      <g clip-path="url(#gfc)"><g fill="#4f9a6c" transform="scale(1.32)"><g><path d="${land}"/><path d="${land}" transform="translate(162 0)"/><animateTransform attributeName="transform" type="translate" from="0 0" to="-162 0" dur="18s" repeatCount="indefinite"/></g></g></g>
+      <ellipse rx="${R}" ry="${R * .34}" fill="none" stroke="rgba(255,255,255,.28)"/><ellipse rx="${R * .4}" ry="${R}" fill="none" stroke="rgba(255,255,255,.28)"/><line x1="${-R}" x2="${R}" stroke="rgba(255,255,255,.28)"/>
+      ${[[-26, -24], [6, -32], [26, -8], [38, 14], [-40, 6], [-8, 22]].map(([x, y], i) => `<circle class="beacon" style="animation-delay:${i * .4}s" cx="${x}" cy="${y}" r="4" fill="#ffd27a"/>`).join('')}
+      <ellipse cx="-20" cy="-28" rx="22" ry="12" fill="rgba(255,255,255,.18)"/>
+      <rect x="-74" y="${R + 12}" width="148" height="30" rx="15" fill="#e2c27a"/><text y="${R + 33}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="18" font-weight="700" fill="#17140f">해외 지사 ${floors.floors.filter(f => f.branch).length}곳</text>
+      <text y="${R + 62}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="15" font-weight="600" fill="#fff" stroke="rgba(0,0,0,.55)" stroke-width="3" paint-order="stroke">눌러서 세계로</text></g></a>`); }
   out.push(`<text x="${AX + AW + 12}" y="${pos.A2[1] + 32}" font-family="Pretendard Variable, sans-serif" font-size="0"></text>`);
   // 지면
   out.push(`<rect x="0" y="${GROUND}" width="900" height="4" fill="#7b6a4f"/><rect x="0" y="${GROUND + 4}" width="900" height="120" fill="#16130f"/>

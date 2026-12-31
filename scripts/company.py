@@ -112,9 +112,9 @@ FLOORS = [
         ("bot", "lab_library", "연구 자료실", "library", 400),
         ("bot", "a1_pantry", "탕비실", "pantry", 220)]),
     ("A4", "연구소 본부 · 연구실 Ⅰ", "연구소장실, 부소장실, 세미나실, 통계·컴퓨터공학·경제학·경영학 연구실", [
+        ("top", "lab_sec", "비서실", "team", 220),
         ("top", "lab_head", "연구소장실", "office", 280),
         ("top", "lab_deputy_office", "부소장실", "office", 240),
-        ("top", "lab_sec", "비서실", "team", 220),
         ("top", "lab_meeting", "세미나실", "meeting", 320),
         ("bot", "labs", "연구실 Ⅰ", "team", 760),
         ("bot", "a4_pantry", "탕비실", "pantry", 200)]),
@@ -530,6 +530,7 @@ def layout(by):
             if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe"):
                 room["spots"] = spots(room)
             rs.append(room)
+        gate_rooms(rs)
         fw = max(r["rect"][0] + r["rect"][2] for r in rs) + (110 if fid in ("1F", "A1") else 16)  # 층마다 방 끝까지만 그린다. 1F(본사)와 A1(연구소)은 오른쪽 끝이 정문
         fl = {"id": fid, "name": name, "desc": desc, "w": fw, "h": H, "corridor": [CORR_Y, CORR_H],
               "elevator": [40, CORR_Y + CORR_H // 2], "rooms": rs}
@@ -538,6 +539,26 @@ def layout(by):
             fl["branch"] = {"city": b[1], "country": b[2], "iso": b[3], "lat": b[4], "lon": b[5], "off": b[6]}
         out.append(fl)
     return {"generated_from": "화면기획서.md 층 안내도 / scripts/company.py", "floors": out}
+
+
+GATED = {"chair_office": "chair_sec", "vc_office": "vc_sec", "audit_office": "audit_sec", "lab_head": "lab_sec"}  # 비서실을 지나야 들어가는 방
+
+
+def gate_rooms(rs):
+    """비서실은 관문이다: 집무실에는 복도로 난 문이 없고, 비서실과 맞닿은 벽의 문으로만 드나든다. 보고 대기 의자도 비서실 안에 둔다."""
+    by_id = {r["id"]: r for r in rs}
+    for oid, sid in GATED.items():
+        o, s = by_id.get(oid), by_id.get(sid)
+        if not o or not s or o["rect"][1] != s["rect"][1]:
+            continue
+        side = -1 if s["rect"][0] < o["rect"][0] else 1  # 비서실이 왼쪽이면 문은 집무실 왼쪽 벽
+        if abs((o["rect"][0] if side < 0 else o["rect"][0] + o["rect"][2]) - (s["rect"][0] + s["rect"][2] if side < 0 else s["rect"][0])) > 12:
+            continue  # 맞닿아 있지 않으면 그대로 둔다
+        y = o["rect"][1] + min(o["rect"][3], s["rect"][3]) - 46
+        o.update(via=sid, side=side, door=[o["rect"][0] if side < 0 else o["rect"][0] + o["rect"][2], y])
+        sx, sy, sw, sh = s["rect"]
+        o["wait"] = [[(sx + sw - 20 - i * 24) if side < 0 else (sx + 20 + i * 24), sy + sh - 18] for i in range(4) if 24 + i * 24 < sw - 20]
+        s["gate_of"] = oid
 
 
 PW, SPX, SPW, AISLE = 430, 8, 50, 46  # 세로 배치: 방 줄의 폭, 세로 복도의 위치와 폭, 방 줄 앞 통로의 높이
@@ -570,28 +591,70 @@ def layout_portrait(by):
     X0p, out = SPX + SPW + 8, []
     for fid, name, desc, rooms in FLOORS:
         rooms = rooms + [tuple(r) for r in extra.get(fid, [])] + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", 84), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", 84)]
-        rs, x, row_y, row_h = [], X0p, 76, 0
+        # 1) 방마다 필요한 크기. 비서실과 집무실은 한 묶음으로 한 줄을 다 쓴다. 남녀 화장실도 한 묶음
+        size, kind, nm = {}, {}, {}
         for row, rid, rname, rtype, w in rooms:
-            mem = members_of.get(rid, [])
-            w2, h2 = room_size(rtype, w, TALL if fid in (TALL_TOP if row == "top" else TALL_BOT) else LOW, mem)
-            if x + w2 > X0p + PW and x > X0p:  # 이 줄에 안 들어가면 다음 줄로
-                row_y, x, row_h = row_y + AISLE + row_h + 8, X0p, 0
-            rect = [x, row_y + AISLE, w2, h2]
-            room = {"id": rid, "name": rname, "type": rtype, "row": "bot", "rect": rect, "door": [x + w2 // 2, rect[1]], "cy": row_y + AISLE // 2, "narrow": True}
-            if rid in staffing.VIBE:
-                v = staffing.VIBE[rid]
-                room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}
-            room["seats"] = seats(room, mem, by)
-            if rtype == "office":
-                d = -1 if room["door"][0] > X0p + PW // 2 else 1
-                room["visit"] = [x + w2 // 2, min(rect[1] + h2 // 2 + 78, rect[1] + h2 - 16)]
-                room["wait"] = [[room["door"][0] + d * (48 + i * 26), room["door"][1] - 14] for i in range(4)]
-            if rid.startswith("wc_"):
-                room["gender"] = rid[3]
-            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe"):
-                room["spots"] = spots(room)
-            rs.append(room)
-            x, row_h = x + w2 + 10, max(row_h, h2)
+            size[rid] = list(room_size(rtype, w, TALL if fid in (TALL_TOP if row == "top" else TALL_BOT) else LOW, members_of.get(rid, [])))
+            kind[rid], nm[rid] = rtype, rname
+        units, used = [], set()
+        for row, rid, rname, rtype, w in rooms:
+            if rid in used:
+                continue
+            sec = GATED.get(rid) or next((s for o, s in GATED.items() if s == rid and o in size), None)
+            off = rid if rid in GATED else next((o for o, s in GATED.items() if s == rid), None)
+            if off and GATED[off] in size and off in size:
+                s_ = GATED[off]
+                sw = 180 if len(members_of.get(s_, [])) > 2 else 170
+                size[s_] = list(room_size("team", sw, LOW, members_of.get(s_, [])))
+                size[off][0] = PW - size[s_][0] - 10
+                units.append([s_, off])
+                used |= {s_, off}
+            elif rtype == "wc":
+                units.append([r_[1] for r_ in rooms if r_[3] == "wc"])
+                used |= set(units[-1])
+            else:
+                units.append([rid])
+                used.add(rid)
+        uw = lambda u: sum(size[i][0] for i in u) + 10 * (len(u) - 1)
+        # 2) 줄에 채워 넣는다: 넓은 묶음부터, 들어갈 수 있는 첫 줄에 (빈칸이 가장 적게 남는다)
+        lines = []
+        for u in sorted(units, key=lambda u: -uw(u)):
+            ln = next((l for l in lines if sum(uw(x) for x in l) + 10 * len(l) + uw(u) <= PW), None)
+            if ln is None:
+                lines.append([u])
+            else:
+                ln.append(u)
+        order = {r_[1]: k for k, r_ in enumerate(rooms)}
+        lines.sort(key=lambda l: min(order[i] for u in l for i in u))
+        rs, row_y = [], 76
+        for ln in lines:
+            ids = [i for u in ln for i in u]
+            spare = PW - (sum(size[i][0] for i in ids) + 10 * (len(ids) - 1))
+            grow = [i for i in ids if kind[i] != "wc" and i not in GATED.values()] or ids  # 3) 남는 폭은 방을 넓혀 채우고, 높이는 줄에서 가장 높은 방에 맞춘다
+            for k, i in enumerate(grow):
+                size[i][0] += spare // len(grow) + (spare % len(grow) if k == 0 else 0)
+            row_h, x = max(size[i][1] for i in ids), X0p
+            for rid in ids:
+                rtype, w2, h2, mem = kind[rid], size[rid][0], row_h, members_of.get(rid, [])
+                rect = [x, row_y + AISLE, w2, h2]
+                room = {"id": rid, "name": nm[rid], "type": rtype, "row": "bot", "rect": rect, "door": [x + w2 // 2, rect[1]], "cy": row_y + AISLE // 2, "narrow": True}
+                if rid in staffing.VIBE:
+                    v = staffing.VIBE[rid]
+                    room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}
+                room["seats"] = seats(room, mem, by)
+                if rtype == "office":
+                    d = -1 if room["door"][0] > X0p + PW // 2 else 1
+                    room["visit"] = [x + w2 // 2, min(rect[1] + h2 // 2 + 78, rect[1] + h2 - 16)]
+                    room["wait"] = [[room["door"][0] + d * (48 + i * 26), room["door"][1] - 14] for i in range(4)]
+                if rid.startswith("wc_"):
+                    room["gender"] = rid[3]
+                if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "hall"):
+                    room["spots"] = spots(room)
+                rs.append(room)
+                x += w2 + 10
+            row_y += AISLE + row_h + 8
+        gate_rooms(rs)
+        row_y, row_h = row_y - AISLE - 8 - row_h, row_h  # 마지막 줄의 위치 (아래 높이 계산에 쓴다)
         tail = fid in ("1F", "A1", "3F", "A3")  # 복도 끝에 정문이나 건너가는 문이 있는 층
         H = row_y + AISLE + row_h + (78 if tail else 16)
         fl = {"id": fid, "name": name, "desc": desc, "w": X0p + PW + 10, "h": H, "corridor": [76, AISLE], "elevator": [SPX + SPW // 2, 40], "spine": [SPX, SPW],

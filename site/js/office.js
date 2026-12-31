@@ -112,15 +112,16 @@ function paintRoom(c, r, fl, books) {
   c.strokeStyle = '#b9ad97'; c.lineWidth = 1; c.strokeRect(x - 3, y - 3, w + 6, hh + 6);
   // 문
   const [dx, dy] = r.door, top = r.row === 'top';
-  c.fillStyle = pal[0]; c.fillRect(dx - 18, dy - 5, 36, 10);
-  c.fillStyle = '#8b2c32'; c.fillRect(dx - 14, dy + (top ? 4 : -10), 28, 6);
+  if (r.side) { c.fillStyle = pal[0]; c.fillRect(dx + (r.side < 0 ? -14 : -4), dy - 18, 18, 36); c.fillStyle = '#8b2c32'; c.fillRect(dx + (r.side < 0 ? -9 : 3), dy - 14, 6, 28); } // 비서실과 통하는 옆문
+  else { c.fillStyle = pal[0]; c.fillRect(dx - 18, dy - 5, 36, 10);
+  c.fillStyle = '#8b2c32'; c.fillRect(dx - 14, dy + (top ? 4 : -10), 28, 6); }
   // 명판
   c.font = '600 10.5px "Pretendard Variable"'; c.textAlign = 'center';
   const tw = c.measureText(r.name).width + 14;
-  if (r.id !== NOPLATE) {
-    c.fillStyle = '#17140f'; rr(c, dx - tw / 2, top ? dy + 10 : dy - 24, tw, 14, 2); c.fill();
+  if (r.id !== NOPLATE) { const px = r.side ? x + w / 2 : dx, py = r.side ? y + 8 : top ? dy + 10 : dy - 24; // 옆문 방은 명판을 방 안 위쪽에
+    c.fillStyle = '#17140f'; rr(c, px - tw / 2, py, tw, 14, 2); c.fill();
     c.strokeStyle = '#c9a24b'; c.lineWidth = 0.7; c.stroke();
-    c.fillStyle = '#e2c27a'; c.fillText(r.name, dx, top ? dy + 20.5 : dy - 13.5);
+    c.fillStyle = '#e2c27a'; c.fillText(r.name, px, py + 10.5);
   }
   const cx = x + w / 2, cyy = y + hh / 2;
   // 화분
@@ -363,7 +364,7 @@ function teamsOf(r) {
 // 방에 들어가 있을 때의 방문: 층에서 문이 있던 바로 그 자리에 그린다
 function drawExit(c, r) {
   if (r.parent && VIEW) { const y0 = r.door[1] - 22; c.fillStyle = 'rgba(244,239,228,.96)'; c.fillRect(VIEW[0], y0, VIEW[2] - VIEW[0], VIEW[3] - y0); c.fillStyle = '#b9ad97'; c.fillRect(VIEW[0], y0, VIEW[2] - VIEW[0], 2); } // 팀 구획: 문 뒤를 비워 문이 잘 보이게
-  const [dx, dy] = r.door, top = r.row === 'top', y = top ? dy - 4 : dy - 32, h = 36;
+  const top = r.row === 'top', dx = r.side ? r.door[0] - r.side * 26 : r.door[0], dy = r.door[1], y = r.side ? dy - 14 : top ? dy - 4 : dy - 32, h = 36; // 옆문 방은 비서실 쪽 벽 앞에
   c.fillStyle = '#cdbb98'; rr(c, dx - 21, y - 2, 42, h + 3, 2.5); c.fill();
   c.fillStyle = '#6e4a30'; rr(c, dx - 18, y, 36, h, 1.5); c.fill(); c.strokeStyle = '#4a2f1d'; c.lineWidth = .8; c.stroke();
   c.fillStyle = 'rgba(190,220,235,.75)'; rr(c, dx - 12, y + 4, 24, 11, 1.5); c.fill();
@@ -377,6 +378,10 @@ function roomAt(fl, x, y) { return fl.rooms.find(r => x >= r.rect[0] - 2 && x <=
 function route(fl, a, b) {
   const ra = roomAt(fl, a[0], a[1]), rb = roomAt(fl, b[0], b[1]);
   if (ra && ra === rb) return [b];
+  // 비서실을 지나야 하는 방: 비서실 안의 문 앞(P)과 방 안의 문 앞(Q)을 거친다
+  const gate = r => r?.via ? [[r.door[0] + r.side * 24, r.door[1]], [r.door[0] - r.side * 18, r.door[1]]] : null, ga = gate(ra), gb = gate(rb);
+  if (gb) return [...(ra?.id === rb.via ? [] : route(fl, a, gb[0])), gb[0], gb[1], b];
+  if (ga) return [ga[1], ga[0], ...(rb?.id === ra.via ? [b] : route(fl, ga[0], b))];
   const pts = [], inside = r => r.row === 'top' ? r.door[1] - 16 : r.door[1] + 16;
   const lane = (r, p) => r ? (r.cy ?? CORR_MID) : fl.spine ? p[1] : CORR_MID, ya = lane(ra, a), yb = lane(rb, b); // 방 앞 통로의 높이
   if (ra) pts.push([a[0], inside(ra)], [ra.door[0], inside(ra)], [ra.door[0], ya]); else if (!fl.spine) pts.push([a[0], CORR_MID]);
@@ -729,7 +734,7 @@ export async function viewFloor(main, fid, q) {
   // 클릭 · 호버
   const atLift = (x, y) => fl.spine ? Math.abs(x - fl.elevator[0]) < 40 && y < 72 : x < 80 && Math.abs(y - CORR_MID) < 80;
   const atBridge = (x, y) => (fid === '3F' || fid === 'A3') && (fl.bridge ? Math.abs(x - fl.bridge[0]) < 34 && Math.abs(y - fl.bridge[1]) < 34 : x > fl.w - 40 && Math.abs(y - CORR_MID) < 50);
-  const atDoor = (x, y) => focus && Math.abs(x - focus.door[0]) < 30 && (focus.row === 'top' ? y > focus.door[1] - 14 : y < focus.door[1] + 14);
+  const atDoor = (x, y) => focus && (focus.side ? Math.abs(x - (focus.door[0] - focus.side * 26)) < 26 && Math.abs(y - focus.door[1]) < 30 : Math.abs(x - focus.door[0]) < 30 && (focus.row === 'top' ? y > focus.door[1] - 14 : y < focus.door[1] + 14));
   const pick = e => {
     const r = cv.getBoundingClientRect(), k = parseFloat(cv.style.width) / r.width || 1, cx = (e.clientX - r.left) * k, cy = (e.clientY - r.top) * k, pi = panes ? panes.findIndex(p => cy >= p[5] && cy <= p[5] + p[3] * scale && cx >= p[4] && cx <= p[4] + p[2] * scale) : 0, P = panes && panes[pi], x = panes ? (P ? (cx - P[4]) / scale + P[0] : -1e4) : cx / scale + ox, y = panes ? (P ? (cy - P[5]) / scale + P[1] : -1e4) : cy / scale + oy; // k: 화면에 실제로 그려진 크기와의 비. 두 줄로 나눠 그릴 때는 어느 줄인지 본다
     let best = null;
