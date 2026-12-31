@@ -804,7 +804,7 @@ def board(D):
         if n >= 6 or r.random() > .35:
             continue
         o = D.outcome.get(i, [0, 0])
-        wts = {"불만": A[i]["stress"] * 1.4 + (1 - A[i]["mood"]) * .6 + o[1] * .3, "칭찬": A[i]["mood"] * .7 + o[0] * .05,
+        wts = {"불만": A[i]["stress"] * 1.0 + (1 - A[i]["mood"]) * .5 + o[1] * .2, "고충": A[i]["stress"] * 1.3 + D.tr[i]["N"] * .4 + o[1] * .3, "지원 요청": A[i]["stress"] * .8 + .1, "칭찬": A[i]["mood"] * .7 + o[0] * .05,
                "제안": .3 + D.tr[i]["O"] * .3, "잡담": .25 + D.tr[i]["E"] * .3, "질문": .2}
         cat = r.choices(list(wts), weights=list(wts.values()))[0]
         mates = sorted((j for j in S if j != i and key(i, j) in D.st["rel"]), key=lambda j: -D.st["rel"][key(i, j)]["aff"])
@@ -812,8 +812,14 @@ def board(D):
         if not post:
             continue
         m = r.randint(9 * 60, 22 * 60)
-        likes = sum(1 for j in r.sample(list(S), 80) if r.random() < ({"불만": A[j]["stress"] * .7, "칭찬": .25 + A[j]["mood"] * .2}.get(cat, .12)))
-        cm = [talk.board_comment(r, cat) for _ in range(r.randint(0, 3))]
+        likes = sum(1 for j in r.sample(list(S), 80) if r.random() < ({"불만": A[j]["stress"] * .7, "고충": .15 + A[j]["stress"] * .6, "지원 요청": A[j]["stress"] * .6, "칭찬": .25 + A[j]["mood"] * .2}.get(cat, .12)))
+        cm = [talk.board_comment(r, cat) for _ in range(r.randint(1, 3) if cat in ("고충", "지원 요청") else r.randint(0, 3))]
+        if cat in ("고충", "지원 요청"):  # 털어놓고 공감을 받으면 마음이 가벼워진다. 공감이 많을수록 더
+            A[i]["stress"] = max(0, A[i]["stress"] - min(.1, likes / 300))
+            A[i]["mood"] = min(1, A[i]["mood"] + .03)
+            if likes >= 18:  # 공감이 모이면 그날 HR이 답한다
+                cm.append("HR입니다. 글 잘 읽었습니다. 누구인지 묻지 않겠습니다. 이번 주 업무 배정과 보고 횟수를 다시 보고, 고충 담당 쪽지 창구도 열어 두겠습니다.")
+                D.say(m + 40, "게시판", f"익명 게시판의 '{post['title']}' 글에 공감 {likes}개가 모여 HR이 댓글로 답했다.", ["hr_4", "comp_2"])
         D.board.append({"t": at(D.day, m), "cat": cat, "title": post["title"], "body": post["body"], "likes": likes, "comments": cm})
         if cat == "칭찬" and post.get("target"):
             A[post["target"]]["rep"] = min(99, A[post["target"]]["rep"] + .8)
@@ -998,6 +1004,23 @@ def intake(D):
                                    ("hr_0", f"{nr['floor']}에 '{nr['name']}' 방을 새로 냈습니다." if nr else "지금 데스크 방 빈 구획에 앉힙니다.")])
         D.say(m + 15, "인사", f"[CPO 결정] 팀 신설: 오너 지시로 {q}({x['ticker']}) 팀 {len(team)}명을 {x['desk_name']} 데스크에 꾸렸다." + (f" 자리가 모자라 {nr['floor']}에 '{nr['name']}' 방을 새로 냈다." if nr else ""), ["hr_0", head] + team[:3])
         D.notices.append({"t": at(D.day, m + 20), "cat": "인사", "title": f"[인사] {q} 팀 신설", "body": f"오너 지시로 {q}({x['ticker']})를 분석 종목에 넣고 {x['desk_name']} 데스크에 {len(team)}명 팀을 신설했다. 다음 갱신부터 예측과 리포트가 나온다.", "ref": f"#/stock/{x['ticker']}"})
+
+
+def facility(D):
+    """건물관리본부: 날마다 시설을 점검하고, 새 방이 생기면 공사와 자리 배치를 맡는다."""
+    S = D.S
+    team = [i for i in S if S[i]["dept"] == "건물관리"]
+    if not team or D.wd >= 5:
+        return
+    lead = team[0]
+    for k, i in enumerate(team[1:]):
+        if D.free(i, 9 * 60 + 40 + k * 20, 9 * 60 + 70 + k * 20):
+            D.add(9 * 60 + 40 + k * 20, "work_start", i, None, ["층별 자리 현황을 다시 셉니다.", "공조와 조명을 층마다 점검합니다."][k % 2], dur=30, tag="시설 점검")
+    for x in read_json(DATA / "intake" / "log.json") or []:
+        if x["at"][:10] == D.day.isoformat() and x.get("new_room"):
+            m, nr = int(x["at"][11:13]) * 60 + int(x["at"][14:16]) + 10, x["new_room"]
+            D.memo(m, "hr_0", lead, f"방 신설: {nr['name']}", f"{x.get('name') or x['q']} 팀이 들어갈 자리가 없습니다. {nr['floor']}에 '{nr['name']}' 방을 내 주십시오.")
+            D.say(m + 12, "인사", f"[건물관리] {S[lead]['title']}: {nr['floor']}에 '{nr['name']}' 방을 새로 냈다. 칸막이 공사와 자리 배치를 마쳤다.", team)
 
 
 def requests(D):
@@ -1381,6 +1404,7 @@ def simulate(day, roster, stocks, cut=None):
         exec_people(D)
         hires(D)
         intake(D)
+        facility(D)
         requests(D)
         miru(D)
         habits.daily(D)
@@ -1404,6 +1428,13 @@ def simulate(day, roster, stocks, cut=None):
     for e in D.E:
         if "with_" in e:
             e["with_"] = [x for x in e["with_"] if x in soc.S]
+    for n_ in D.notices:  # 공지에 달리는 직원들의 공감과 댓글
+        if "likes" not in n_:
+            r2 = rng("notice", iso, n_["title"])
+            n_["likes"] = r2.randint(*{"식당": (30, 70), "포상": (70, 140), "인사": (20, 60), "HR": (25, 60), "교육": (8, 24)}.get(n_["cat"], (5, 30)))
+            who = r2.sample([i for i in soc.S if not soc.S[i].get("branch")], 2)
+            say = {"식당": ["B 메뉴 줄이 길겠네요.", "오늘은 한식으로 갑니다."], "포상": ["축하드립니다!", "받을 분이 받으셨네요."], "인사": ["환영합니다.", "자리 안내는 누가 하나요?"], "HR": ["답변 감사합니다.", "결과도 공지해 주세요."], "교육": ["신청했습니다.", "녹화본도 부탁드려요."]}.get(n_["cat"], ["확인했습니다.", "공유 감사합니다."])
+            n_["comments"] = [{"by": w, "text": t_} for w, t_ in zip(who, say)][:r2.randint(1, 2)]
     council.apply(D, base_ev + D.E, D.meetings)  # 회의마다 실제 자료로 판단과 이유가 오가는 대본
     work.save(D, cut)
     past = (lambda x: x["t"][11:16] <= f"{cut // 60:02d}:{cut % 60:02d}") if cut is not None else (lambda x: True)

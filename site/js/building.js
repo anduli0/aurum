@@ -37,7 +37,7 @@ export async function viewBuilding(main) {
     <div class="eyebrow">본사 · 서울</div>
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1>
     <div class="bld-wrap">
-      <div><div class="stage-date" id="sdate"></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
+      <div><div class="bld-top"><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
         <details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l"><li><button data-t=""><span class="num">지금</span><b>실시간</b><span></span></button></li><li><button data-t="350"><span class="num">05:50</span><b>출근길</b><span></span></button></li><li><button data-t="640"><span class="num">10:40</span><b>한낮</b><span></span></button></li><li><button data-t="1112"><span class="num">18:32</span><b>퇴근길</b><span></span></button></li><li><button data-t="1312"><span class="num">21:52</span><b>야간조 교대</b><span></span></button></li></ul></details>
@@ -193,7 +193,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   // 해외 지사 지구본: 누르면 세계 지도로 간다
   const gx = 836, gy = 58; // 오른쪽 맨 위
 // 해외 지사 지구본: 연구소 위 하늘에 떠 있는 그림의 일부다 (화면을 밀면 건물과 함께 움직인다). 누르면 세계 지도로 간다
-  { const gx = AX + AW * .5, gy = 468, R = 62, land = 'M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z';
+  { const gx = AX + AW * .56, gy = 150, R = 62, land = 'M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z';
     out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 ${floors.floors.filter(f => f.branch).length}곳, 지구본 열기"><g transform="translate(${gx} ${gy})">
       <defs><radialGradient id="gfo" cx="35%" cy="30%"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#0f2f4f"/></radialGradient><clipPath id="gfc"><circle r="${R - 3}"/></clipPath></defs>
       <circle r="${R}" fill="none" stroke="#e2c27a" stroke-width="3"><animate attributeName="r" values="${R - 2};${R + 26}" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>
@@ -213,10 +213,10 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   for (const x of [TX + 36, TX + TW - 36]) out.push(`<rect x="${x - 10}" y="${GROUND - 18}" width="20" height="12" fill="#3a2f24"/><circle cx="${x}" cy="${GROUND - 24}" r="10" fill="#3e6b4a"/>`);
 
   el.innerHTML = `<svg viewBox="0 0 900 950" role="img" aria-label="AURUM 빌딩 측면도">${out.join('')}
-    </svg><div class="bld-clocks" id="clocks"></div>`;
+    </svg>`;
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
-  el.querySelector('#clocks').innerHTML = `<div><b>${md(todayKst())} ${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
+  document.getElementById('clocks').innerHTML = `<div><b>${md(todayKst())} ${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     g.onclick = () => location.hash = `#/floor/${id}`;

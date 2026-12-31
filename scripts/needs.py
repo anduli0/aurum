@@ -10,6 +10,11 @@ import datetime as dt
 from common import COMPANY, DATA, now_kst, read_json, write_json
 
 PATH = COMPANY / "hires.json"
+# 사람이 있어야 돌아가는 방: 비어 있으면 책임자가 HR에 요청한다. (직함들, 부서, 요청자, 사유)
+ROLES = {"reception": ([("{room} 매니저", "매니저"), ("{room} 방문객 안내 담당", "매니저")], "행정/서무", None, "안내 데스크가 비어 있습니다. 방문객 접수와 출입 확인을 맡을 사람이 필요합니다."),
+         "cafe": ([("{room} 바리스타", "매니저")], "행정/서무", None, "카페 자리를 만들었지만 커피를 내릴 사람이 없습니다. 바리스타가 필요합니다."),
+         "kitchen": ([("주방장", "팀장"), ("조리사", "매니저"), ("조리사", "매니저")], "행정/서무", "admin_0", "구내식당에 주방을 들였습니다. 식단을 짜고 조리할 주방장과 조리사가 필요합니다.")}
+ROOMS = {"facility_desk": ([("건물관리본부장", "팀장"), ("공간 계획 담당", "매니저"), ("시설·공사 담당", "매니저")], "건물관리", "hr_0", "부서가 커질 때 방을 늘리고 자리를 바꾸는 일을 맡을 조직이 없습니다. 건물관리본부를 신설합니다.")}
 OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0"}
 
 
@@ -45,11 +50,13 @@ def detect(now=None):
     day, at = slot(now)
     for fl in floors:
         for r in fl["rooms"]:
-            if r["type"] == "reception" and not r["seats"] and r["id"] not in asked:
-                boss = "lab_head" if fl["id"].startswith("A") else "admin_0"
-                why = "안내 데스크가 비어 있습니다. 방문객 접수와 출입 확인을 맡을 사람이 필요합니다."
-                new += [{"id": f"{r['id']}_f{k}", "title": f"{r['name']} {t}", "rank": "매니저", "dept": "행정/서무", "room": r["id"], "date": day.isoformat(), "at": at,
-                         "start": workday(day, 1).isoformat(), "by": boss, "where": f"{fl['id']} {r['name']}", "why": why} for k, t in enumerate(("매니저", "방문객 안내 담당"))]
+            spec = ROOMS.get(r["id"]) or ROLES.get(r["type"])
+            if not spec or r["seats"] or r["id"] in asked:
+                continue
+            roles, dept, boss, why = spec
+            boss = boss or ("lab_head" if fl["id"].startswith("A") else "admin_0")
+            new += [{"id": f"{r['id']}_f{k}", "title": t.format(room=r["name"]), "rank": rank, "dept": dept, "room": r["id"], "date": day.isoformat(), "at": at + 4 * len({x["room"] for x in new}),
+                     "start": workday(day, 1).isoformat(), "by": boss, "where": f"{fl['id']} {r['name']}", "why": why} for k, (t, rank) in enumerate(roles)]
     import agents
     st = (read_json(DATA / "society" / "state.json") or {}).get("agents", {})
     done = read_json(DATA / "needs" / f"{now.date().isoformat()}.json") or []

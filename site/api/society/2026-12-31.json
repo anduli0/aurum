@@ -2,7 +2,7 @@
  "date": "2026-12-31",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
  "live": true,
- "as_of": "19:47",
+ "as_of": "19:57",
  "log": [
   {
    "t": "2026-12-31T06:05+09:00",
@@ -12069,7 +12069,7 @@
    "sent": 0,
    "tickers": [],
    "real": true,
-   "reach": 41
+   "reach": 37
   }
  ],
  "relations": [],
@@ -12093,14 +12093,14 @@
     "medal": "동상",
     "id": "head_macro",
     "bonus": 2,
-    "reason": "결재 통과 14회, 사내 정보 공유 4회"
+    "reason": "결재 통과 14회, 사내 정보 공유 5회"
    }
   ]
  },
  "dissent": null,
  "ai": {
   "decided": 325,
-  "used": 250,
+  "used": 251,
   "by": "Claude Code agents",
   "from": "17:46",
   "last": "19:46"

@@ -526,3 +526,19 @@ button, .btn, a, summary, input, select, label, canvas, .sheet, .mt-play, .tabs,
 @media (max-width: 760px) { .globe-fab { top: 78px; right: 8px; } .globe-fab svg, .gf-ring { width: 88px; height: 88px; } .gf-ring { margin-left: -44px; } }
 @media (prefers-reduced-motion: reduce) { .gf-ring { animation: none; opacity: 0; } }
 .memo-q { margin-top: 14px; color: var(--dim); } .memo-sep { color: var(--faint); font: 13.5px var(--num); text-align: center; margin: 0 0 10px; white-space: nowrap; overflow: hidden; } .memo-q dl { font-size: 14px; } .memo-q p { border-left: 3px solid var(--line2); padding-left: 10px; }
+/* 모토는 필기체로 */
+h1.title[lang="en"] { font: 400 46px/1.15 "Pinyon Script", "Cormorant Garamond", cursive; letter-spacing: .01em; color: var(--acc2); margin: 2px 0 8px; }
+@media (max-width: 760px) { h1.title[lang="en"] { font-size: 36px; } }
+/* 빌딩 화면: 시계와 날씨는 작게, 건물 그림 위로 뺀다 (옥상 간판이 가려지지 않게) */
+.bld-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0 0 6px; } .bld-top .stage-date { margin: 0 0 0 auto; }
+.bld-clocks { position: static; gap: 6px; font-size: 12.5px; flex-wrap: wrap; } .bld-clocks div { padding: 3px 8px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: none; display: flex; gap: 6px; align-items: baseline; }
+.bld-clocks b { display: inline; font: 600 13.5px var(--num); color: var(--ink); letter-spacing: 0; } .bld-clocks span { color: var(--dim); }
+/* 닫기 단추: 회색 동그라미 안에 */
+.sheet .x { right: 10px; top: 10px; width: 38px; height: 38px; border-radius: 50%; background: #e5e8ec; color: #333d4b; font: 500 24px/1 var(--num); display: grid; place-items: center; z-index: 5; } .sheet .x:hover { background: #d5dade; }
+/* 탭과 거르기 단추는 한 줄로, 넘치면 옆으로 민다 */
+.tabs, .co-bar .tabs, #lf.chips, .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .tabs::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; } .tabs > *, .chips > * { flex: none; white-space: nowrap; }
+.co-bar { flex-wrap: wrap; } .co-bar .tabs { max-width: 100%; }
+/* 아래 메뉴: 화면 아래에 붙여 둔다 (고정 위치가 화면 중간에 뜨던 문제) */
+@media (max-width: 760px) { .tabbar { position: sticky; bottom: 0; backdrop-filter: none; background: #fff; margin-top: auto; } body { padding-bottom: 0; min-height: 100dvh; } }
+.menu-board ul { list-style: none; margin: 10px 0; padding: 0; } .menu-board li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 1px dashed var(--line2); font-size: 17px; }
+.rx { display: flex; gap: 12px; margin-top: 8px; color: var(--dim); font: 600 14px var(--num); } .rx span { background: var(--panel2); border-radius: 99px; padding: 4px 11px; }

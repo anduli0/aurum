@@ -12,7 +12,8 @@ X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
 FLOORS = [
     ("12F", "구내식당 · 스카이 라운지", "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지", [
-        ("top", "canteen", "구내식당", "canteen", 820),
+        ("top", "canteen", "구내식당", "canteen", 620),
+        ("top", "kitchen", "주방", "kitchen", 190),  # 주방장과 조리사가 식당을 맡는다
         ("top", "cafe_bar", "카페 바", "pantry", 300),
         ("bot", "dining_room", "프라이빗 다이닝룸", "canteen", 420),
         ("bot", "sky_lounge", "스카이 라운지", "lounge", 420),
@@ -29,10 +30,9 @@ FLOORS = [
         ("top", "ce_office", "수석 이코노미스트실", "office", 240),
         ("bot", "qh_office", "퀀트 총괄실", "office", 260),
         ("bot", "exec_meeting", "임원 회의실", "meeting", 320)]),
-    ("10F", "대회의실 · AURUM 홀", "통합 리포트 보고 회의실, 보고 대기 라운지, 행사장", [
+    ("10F", "대회의실 · AURUM 홀", "통합 리포트 보고 회의실, 행사장", [
         ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 720),
         ("top", "board_pantry", "탕비실", "pantry", 260),
-        ("bot", "wait_lounge", "보고 대기 라운지", "lounge", 520),
         ("bot", "event_hall", "AURUM 홀", "hall", 480)]),  # 시상식과 사내 행사를 여는 곳
     ("9F", "컴플라이언스", "감사본부장실, Risk 관리, 내부규칙 심의, 고충, 감사", [
         ("top", "audit_office", "감사본부장실", "office", 320),
@@ -57,7 +57,8 @@ FLOORS = [
         ("top", "semi_desk", "반도체 데스크", "team", 660),
         ("top", "semi_head", "반도체과장실", "office", 260),
         ("bot", "semi_meeting", "반도체 회의실", "meeting", 340),
-        ("bot", "s6_pantry", "탕비실", "pantry", 240)]),
+        ("bot", "s6_pantry", "탕비실", "pantry", 240),
+        ("bot", "cafe_2", "AURUM 카페 2호점", "cafe", 300)]),  # 사람이 많아 본사에 카페를 하나 더 둔다
     ("5F", "RA 미시 Ⅱ", "빅테크·플랫폼 데스크 (5종목), 신성장 데스크 (4종목)", [
         ("top", "bigtech_desk", "빅테크·플랫폼 데스크", "team", 660),
         ("top", "bigtech_head", "빅테크과장실", "office", 210),
@@ -90,7 +91,8 @@ FLOORS = [
         ("top", "client_desk", "클라이언트팀 창구", "team", 400),
         ("top", "lobby_cafe", "AURUM 카페", "cafe", 300),
         ("bot", "library", "리포트 라이브러리", "library", 400),
-        ("bot", "client_lounge", "고객 라운지", "lounge", 360)]),
+        ("bot", "client_lounge", "고객 라운지", "lounge", 360),
+        ("bot", "facility_desk", "건물관리본부", "team", 230)]),  # 방을 늘리고 자리를 바꾸는 일을 맡는다
     ("B1", "데이터센터 · 기록보관소", "수집 서버실, 운영 상황판, 기록연구팀, 기록보관소", [
         ("top", "server_room", "수집 서버실", "server", 440),
         ("top", "ops_desk", "운영 상황판", "team", 400),
@@ -108,6 +110,7 @@ FLOORS = [
         ("bot", "a2_pantry", "탕비실", "pantry", 260)]),
     ("A1", "연구소 로비", "안내 데스크, 연구 자료실, 방문객 라운지, 연구소 정문", [
         ("top", "lab_lobby", "연구소 안내 데스크", "reception", 380),
+        ("top", "lab_cafe", "연구소 카페", "cafe", 260),  # 연구소는 본사와 따로 카페를 둔다
         ("top", "lab_lounge", "방문객 라운지", "lounge", 400),
         ("bot", "lab_library", "연구 자료실", "library", 400),
         ("bot", "a1_pantry", "탕비실", "pantry", 220)]),
@@ -411,8 +414,15 @@ def build():
         if h["start"] <= now_kst().date().isoformat():
             add(h["id"], h["title"], h["rank"], h["dept"], h["room"], gender=h.get("gender"), new_hire=True)
             staff[-1]["joined"] = h["start"]
-            if "안내" in h["title"]:  # 직무에 맞는 채용: 안내 데스크는 접객 실무 경력으로 뽑는다
-                y = 2013 + sum(map(ord, h["id"])) % 8
+            y = 2013 + sum(map(ord, h["id"])) % 8
+            for key, major, c1, c2, cert in (("바리스타", "바리스타·커피", "스페셜티 카페 바리스타", "특급 호텔 라운지 바리스타", "SCA 바리스타 스킬 프로페셔널"), ("주방장", "조리", "특급 호텔 한식당 조리사", "대기업 구내식당 조리장", "조리기능장"),
+                                              ("조리사", "조리", "호텔 주방 조리사", "단체급식 조리사", "한식조리기능사"), ("건물관리", "건축공학", "건설사 공무팀", "대기업 총무·시설팀장", "건축기사"),
+                                              ("공간 계획", "실내건축", "인테리어 설계사무소", "대기업 공간기획 담당", "실내건축기사"), ("시설", "기계설비", "빌딩 시설관리 회사", "대형 오피스 시설 담당", "공조냉동기계기사")):
+                if key in h["title"]:  # 직무에 맞는 채용: 그 일을 해 본 사람을 뽑는다
+                    school = "호텔외식조리 전문학교" if major in ("바리스타·커피", "조리") else ["한양대학교", "홍익대학교", "서울과학기술대학교"][y % 3]
+                    staff[-1].update(edu=[{"school": school, "degree": "전문학사" if "전문학교" in school else "학사", "major": major, "year": y}], career=c2.split(" ")[0] + " 출신", awards=[cert],
+                                     career_list=[{"org": c1, "years": f"{y}~{y + 5}"}, {"org": c2, "years": f"{y + 5}~2026"}])
+            if "안내" in h["title"]:  # 안내 데스크는 접객 실무 경력으로 뽑는다
                 staff[-1].update(edu=[{"school": ["경희대학교", "세종대학교", "한양대학교"][y % 3], "degree": "학사", "major": "호텔경영학", "year": y}], career="호텔 접객 출신", awards=["서비스 우수 직원 표창"],
                                  career_list=[{"org": "특급 호텔 프런트 데스크", "years": f"{y}~{y + 4}"}, {"org": "대기업 본사 안내 데스크 매니저", "years": f"{y + 4}~2026"}])
             by[h["id"]] = staff[-1]
@@ -422,7 +432,7 @@ def build():
     unique_faces(staff)
     # 오너 지시 채용: HR 막내 Miru (외모·이력·성격을 지정값으로. 얼굴 중복 정리 뒤에 둬서 바뀌지 않게)
     m = by["hr_5"]
-    m["look"].update({"g": "f", "skin": "#fbe3d3", "hair": "#1c1612", "style": "bob", "glasses": None, "eye": "round", "mouth": "smile", "face": "soft", "hairpin": None, "h": 0.97, "fore": True, "bag": "eco", "brow": "soft", "smiley": True})  # smiley: 힘들어도 웃는 상
+    m["look"].update({"g": "f", "skin": "#fbe3d3", "hair": "#1c1612", "style": "bob", "glasses": None, "eye": "round", "mouth": "smile", "face": "soft", "slim": True, "hairpin": None, "h": 0.97, "fore": True, "bag": "eco", "brow": "soft", "smiley": True})  # smiley: 힘들어도 웃는 상
     m["edu"] = [{"school": "고려대학교", "degree": "학사", "major": "국제학", "year": 2019},
                 {"school": "런던정치경제대학교(LSE)", "degree": "석사", "major": "인사·조직", "year": 2021}]
     m["career_list"] = [{"org": "부쉐론 HR팀", "years": "2021~2026"}]
@@ -527,7 +537,7 @@ def layout(by):
                 room["wait"] = [[door[0] + 66 + i * 30, door[1] + side * 14] for i in range(4)]
             if rid.startswith("wc_"):
                 room["gender"] = rid[3]
-            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe"):
+            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall"):
                 room["spots"] = spots(room)
             rs.append(room)
         gate_rooms(rs)
@@ -648,7 +658,7 @@ def layout_portrait(by):
                     room["wait"] = [[room["door"][0] + d * (48 + i * 26), room["door"][1] - 14] for i in range(4)]
                 if rid.startswith("wc_"):
                     room["gender"] = rid[3]
-                if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "hall"):
+                if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall"):
                     room["spots"] = spots(room)
                 rs.append(room)
                 x += w2 + 10

@@ -317,21 +317,9 @@ export function messenger(el, M, S, me = null) {
 }
 
 // 보는 사람이 남기는 공감과 댓글. shortcut: 정적 사이트라 이 기기에만 저장된다. 모두가 함께 보게 하려면 저장 서버가 필요하다
+// 공감과 댓글은 사내 직원들이 한다 (보는 사람이 쓰는 칸이 아니다). 그 수만 보여 준다
 export function reactions(root) {
-  const read = k => { try { return JSON.parse(localStorage.getItem('aurum_r_' + k)) || {}; } catch { return {}; } }, write = (k, v) => { try { localStorage.setItem('aurum_r_' + k, JSON.stringify(v)); } catch { } };
-  root.querySelectorAll('[data-react]').forEach(el => {
-    const k = el.dataset.react, base = +el.dataset.likes || 0, given = +el.dataset.comments || 0; let open = false;
-    const draw = () => { const v = read(k), cs = v.c || [];
-      el.innerHTML = `<div class="rx"><button class="${v.like ? 'on' : ''}" data-a="like" aria-pressed="${!!v.like}">공감 ${base + (v.like ? 1 : 0)}</button><button data-a="open" aria-expanded="${open}">댓글 ${given + cs.length}</button></div>
-        ${cs.length ? `<ul class="cm mine">${cs.map((c, i) => `<li><b>나</b> ${esc(c.x)} <button data-del="${i}" aria-label="댓글 지우기">지우기</button></li>`).join('')}</ul>` : ''}
-        ${open ? '<form class="rx-f"><input maxlength="200" placeholder="댓글 쓰기" aria-label="댓글 쓰기"><button class="btn on">등록</button></form>' : ''}`;
-      el.querySelector('[data-a=like]').onclick = () => { write(k, { ...v, like: !v.like }); draw(); };
-      el.querySelector('[data-a=open]').onclick = () => { open = !open; draw(); el.querySelector('input')?.focus(); };
-      el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { write(k, { ...v, c: cs.filter((_, i) => i !== +b.dataset.del) }); draw(); });
-      const f = el.querySelector('form'); if (f) f.onsubmit = e => { e.preventDefault(); const x = f.querySelector('input').value.trim(); if (!x) return; write(k, { ...v, c: [...cs, { x, t: Date.now() }] }); draw(); };
-    };
-    draw();
-  });
+  root.querySelectorAll('[data-react]').forEach(el => { const l = el.dataset.likes, c = el.dataset.comments; el.innerHTML = l != null ? `<div class="rx"><span>공감 ${+l}</span>${+c ? `<span>댓글 ${+c}</span>` : ''}</div>` : ''; });
 }
 
 // 결재 도장에 새길 글자: 각자 맡은 역할. 개인 리포트는 과장이 전결한다. 예전 리포트의 단계 이름도 같은 역할로 읽는다

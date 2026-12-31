@@ -104,7 +104,7 @@ async function msg(el, D, P, S, seen, live, days = []) {
 
 function board(el, D, P, S, seen, live) {
   const B = D.board.filter(seen);
-  const tone = { 불만: 'red', 칭찬: 'green', 제안: 'gold', 질문: '', 잡담: '' };
+  const tone = { 불만: 'red', 고충: 'red', '지원 요청': 'gold', 칭찬: 'green', 제안: 'gold', 질문: '', 잡담: '' };
   el.innerHTML = `
     <div class="posts">${B.slice().reverse().map(p => `<article class="panel post"><div><span class="tag ${tone[p.cat] || ''}">${esc(p.cat)}</span> <span class="small faint num">${kstTime(p.t)} · 익명</span></div>
       <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.comments.length ? `<ul class="cm">${p.comments.map(c => `<li>익명 · ${esc(c)}</li>`).join('')}</ul>` : ''}<div data-react="b${esc(p.t + p.title)}" data-likes="${p.likes}" data-comments="${p.comments.length}"></div></article>`).join('') || '<div class="empty"><b>아직 올라온 글이 없습니다</b></div>'}</div>${pending(D.board.length - B.length, live)}`;
@@ -114,7 +114,7 @@ function board(el, D, P, S, seen, live) {
 function notice(el, D, P, S, seen, live) {
   const N = D.notices.filter(seen), T = D.trainings || [];
   el.innerHTML = `<div class="co-grid"><div><div class="eyebrow">사내 공지</div>
-    ${N.slice().reverse().map(n => `<div class="panel notice-row"><span class="tag gold">${esc(n.cat)}</span> <span class="num small faint">${kstTime(n.t)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}<div data-react="n${esc(n.t + n.title)}"></div></div>`).join('') || '<div class="empty">공지 없음</div>'}
+    ${N.slice().reverse().map(n => `<div class="panel notice-row"><span class="tag gold">${esc(n.cat)}</span> <span class="num small faint">${kstTime(n.t)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}${(n.comments || []).length ? `<ul class="cm">${n.comments.map(c => `<li><b>${esc(t2(S.get(c.by)) || '')}</b> ${esc(c.text)}</li>`).join('')}</ul>` : ''}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${n.likes}" data-comments="${(n.comments || []).length}"` : ''}></div></div>`).join('') || '<div class="empty">공지 없음</div>'}
     ${pending(D.notices.length - N.length, live)}</div>
     <aside><div class="eyebrow">교육훈련</div>
       
@@ -182,7 +182,7 @@ function people(el, D, P, S) {
   const rank = (ttl, col, k, f) => `<div class="panel co-card"><div class="eyebrow">${ttl}</div><table class="t rk"><thead><tr><th>순위</th><th>직원</th><th class="n">${col}</th></tr></thead><tbody>${top(k).map((i, n) => `<tr><td class="num">${n + 1}</td><td>${who(i)}</td><td class="n">${f(P.people[i][k])}</td></tr>`).join('')}</tbody></table></div>`;
   el.innerHTML = `<div class="co-grid"><div>
     <div class="eyebrow" style="margin-bottom:8px">월간 포상 이력</div>
-    ${P.awards.length ? `<div class="panel co-card scroll-x"><table class="t rk"><thead><tr><th>달</th><th>상</th><th>직원</th><th>받은 이유</th><th class="n">파워 가점</th></tr></thead><tbody>${P.awards.slice().reverse().flatMap(a => a.winners.map((w, n) => `<tr><td class="num">${n ? '' : esc(a.month)}</td><td><b class="medal m-${w.medal}">${w.medal}</b></td><td>${who(w.id)}</td><td>${esc(w.reason)}</td><td class="n">+${w.bonus}점</td></tr>`)).join('')}</tbody></table></div>` : '<div class="empty">아직 포상이 없습니다. 매달 마지막 영업일에 시상합니다.</div>'}
+    ${(P.awards = P.awards.length ? P.awards : D.awards ? [D.awards] : []).length ? `<div class="panel co-card scroll-x"><table class="t rk"><thead><tr><th>달</th><th>상</th><th>직원</th><th>받은 이유</th><th class="n">파워 가점</th></tr></thead><tbody>${P.awards.slice().reverse().flatMap(a => a.winners.map((w, n) => `<tr><td class="num">${n ? '' : esc(a.month)}</td><td><b class="medal m-${w.medal}">${w.medal}</b></td><td>${who(w.id)}</td><td>${esc(w.reason)}</td><td class="n">+${w.bonus}점</td></tr>`)).join('')}</tbody></table></div>` : '<div class="empty">아직 포상이 없습니다. 매달 마지막 영업일에 시상합니다.</div>'}
     </div>
     <aside>${rank('평판 상위', '평판 (100점 만점)', 'rep', v => v.toFixed(0) + '점')}
       ${rank('사내 정보통', '소식 전달 횟수', 'shared', v => v + '회')}

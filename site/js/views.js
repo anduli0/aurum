@@ -335,6 +335,7 @@ export async function viewOrg(main) {
           ${group('신종목발굴', by(s => s.dept === '신종목발굴'), 'scout_desk')}
           ${group('클라이언트', by(s => s.dept === '클라이언트'), 'client_desk')}
           ${group('HR', by(s => s.dept === 'HR'), 'hr_desk')}
+          ${by(s => s.dept === '건물관리').length ? group('건물관리본부', by(s => s.dept === '건물관리'), 'facility_desk') : ''}
           ${group('행정/서무', by(s => s.dept === '행정/서무'), 'ops_desk')}
           ${group('정보공유팀 (시사 브리핑·사내 교육)', by(s => s.dept === '정보공유'), 'brief_desk')}
         </ul></li>

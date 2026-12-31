@@ -208,7 +208,7 @@ function arms(c, L, side, p) {
 function sideArm(c, L, p) { limb(c, L, 0.5, -16.4, p.cheerR || (p.swing != null ? [p.swing * 5 + 0.5, p.r[1]] : [p.r[0] * 0.8, p.r[1]]), (L.acc || []).includes('watch')); }
 
 function head(c, L, dir, mood, t) {
-  const side = dir === 'side', back = dir === 'back', rx = L.face === 'long' ? 13.2 : 14.2, ry = L.face === 'long' ? 13 : 12.4;
+  const side = dir === 'side', back = dir === 'back', rx = L.slim ? 13 : L.face === 'long' ? 13.2 : 14.2, ry = L.slim ? 12.7 : L.face === 'long' ? 13 : 12.4; // slim: 볼살이 적은 갸름한 얼굴
   if (!back && !L.fore) for (const x of side ? [-rx + 5] : [-rx, rx]) { ell(c, x, HY + 3, 2.4, 2.8); ink(c, L.skin, -0.35, 0.8); }
   // 볼이 아래쪽에서 통통한 얼굴
   c.beginPath(); c.moveTo(-rx, HY + 1); c.bezierCurveTo(-rx, HY - ry * 1.3, rx, HY - ry * 1.3, rx, HY + 1);
