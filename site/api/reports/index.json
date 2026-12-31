@@ -1,5 +1,222 @@
 [
  {
+  "id": "note-meta-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "메타 예측 노트",
+  "title": "메타, 12개월 상승 확률은 62%이나 한 달 안의 방향은 반반에 가깝다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "meta_sr",
+  "tickers": [
+   "META"
+  ],
+  "approval": [
+   {
+    "who": "meta_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_bigtech",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-lly-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "일라이릴리 예측 노트",
+  "title": "일라이릴리, 석 달 동안 지수보다 23%p 앞섰지만 한 달 방향은 반반에 가깝다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "lly_sr",
+  "tickers": [
+   "LLY"
+  ],
+  "approval": [
+   {
+    "who": "lly_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_health",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-tsm-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "TSMC 예측 노트",
+  "title": "TSMC, 흔들림이 평소의 1.4배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "tsm_sr",
+  "tickers": [
+   "TSM"
+  ],
+  "approval": [
+   {
+    "who": "tsm_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_semi",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-kr-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "크로거 예측 노트",
+  "title": "크로거, 석 달 동안 지수보다 22%p 앞섰지만 한 달 방향은 반반에 가깝다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "kr_sr",
+  "tickers": [
+   "KR"
+  ],
+  "approval": [
+   {
+    "who": "kr_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_consumer",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-jnj-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "존슨앤존슨 예측 노트",
+  "title": "존슨앤존슨, 12개월 상승 확률은 66%이나 한 달 안의 방향은 반반에 가깝다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "jnj_sr",
+  "tickers": [
+   "JNJ"
+  ],
+  "approval": [
+   {
+    "who": "jnj_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_health",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-tsla-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "테슬라 예측 노트",
+  "title": "테슬라, 12개월 상승 확률은 58%이나 한 달 안의 방향은 반반에 가깝다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "tsla_sr",
+  "tickers": [
+   "TSLA"
+  ],
+  "approval": [
+   {
+    "who": "tsla_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_growth",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-spcx-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "스페이스X 예측 노트",
+  "title": "스페이스X, 평소보다 조용한 흐름 속에 한 달 구간이 40% 폭으로 좁아졌다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "spcx_sr",
+  "tickers": [
+   "SPCX"
+  ],
+  "approval": [
+   {
+    "who": "spcx_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_growth",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
   "id": "note-aapl-2026-12-30-b50-s2",
   "kind": "notes",
   "kind_name": "애플 예측 노트",
@@ -18,6 +235,68 @@
    },
    {
     "who": "head_bigtech",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-nvda-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "엔비디아 예측 노트",
+  "title": "엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "nvda_sr",
+  "tickers": [
+   "NVDA"
+  ],
+  "approval": [
+   {
+    "who": "nvda_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_semi",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-mu-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "마이크론 예측 노트",
+  "title": "마이크론, 흔들림이 평소의 1.5배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "mu_sr",
+  "tickers": [
+   "MU"
+  ],
+  "approval": [
+   {
+    "who": "mu_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_semi",
     "step": "상급자 확정",
     "result": "미가동",
     "note": "3단계 결재선 가동 전"
@@ -62,6 +341,37 @@
   ]
  },
  {
+  "id": "note-goog-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "알파벳 C 예측 노트",
+  "title": "알파벳 C, 1년 저점 부근이지만 12개월 상승 확률은 68%로 유지된다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "goog_sr",
+  "tickers": [
+   "GOOG"
+  ],
+  "approval": [
+   {
+    "who": "goog_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_bigtech",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
   "id": "note-amd-2026-12-30-b50-s2",
   "kind": "notes",
   "kind_name": "AMD 예측 노트",
@@ -93,6 +403,37 @@
   ]
  },
  {
+  "id": "note-pltr-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "팔란티어 예측 노트",
+  "title": "팔란티어, 1년 고점까지 0.0% 남겨 둔 채 12개월 상승 확률은 58%",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "pltr_sr",
+  "tickers": [
+   "PLTR"
+  ],
+  "approval": [
+   {
+    "who": "pltr_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_growth",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
   "id": "note-amzn-2026-12-30-b50-s2",
   "kind": "notes",
   "kind_name": "아마존 예측 노트",
@@ -111,6 +452,37 @@
    },
    {
     "who": "head_bigtech",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "note-pfe-2026-12-30-b50-s2",
+  "kind": "notes",
+  "kind_name": "화이자 예측 노트",
+  "title": "화이자, 12개월 상승 확률은 55%이나 한 달 안의 방향은 반반에 가깝다",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T11:41+09:00",
+  "author": "pfe_sr",
+  "tickers": [
+   "PFE"
+  ],
+  "approval": [
+   {
+    "who": "pfe_sr",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "head_health",
     "step": "상급자 확정",
     "result": "미가동",
     "note": "3단계 결재선 가동 전"
@@ -186,192 +558,6 @@
   ]
  },
  {
-  "id": "note-goog-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "알파벳 C 예측 노트",
-  "title": "알파벳 C, 1년 저점 부근이지만 12개월 상승 확률은 68%로 유지된다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "goog_sr",
-  "tickers": [
-   "GOOG"
-  ],
-  "approval": [
-   {
-    "who": "goog_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_bigtech",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-intc-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "인텔 예측 노트",
-  "title": "인텔, 흔들림이 평소의 1.4배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "intc_sr",
-  "tickers": [
-   "INTC"
-  ],
-  "approval": [
-   {
-    "who": "intc_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_semi",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-jnj-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "존슨앤존슨 예측 노트",
-  "title": "존슨앤존슨, 12개월 상승 확률은 66%이나 한 달 안의 방향은 반반에 가깝다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "jnj_sr",
-  "tickers": [
-   "JNJ"
-  ],
-  "approval": [
-   {
-    "who": "jnj_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_health",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-kr-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "크로거 예측 노트",
-  "title": "크로거, 석 달 동안 지수보다 22%p 앞섰지만 한 달 방향은 반반에 가깝다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "kr_sr",
-  "tickers": [
-   "KR"
-  ],
-  "approval": [
-   {
-    "who": "kr_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_consumer",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-lly-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "일라이릴리 예측 노트",
-  "title": "일라이릴리, 석 달 동안 지수보다 23%p 앞섰지만 한 달 방향은 반반에 가깝다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "lly_sr",
-  "tickers": [
-   "LLY"
-  ],
-  "approval": [
-   {
-    "who": "lly_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_health",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-meta-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "메타 예측 노트",
-  "title": "메타, 12개월 상승 확률은 62%이나 한 달 안의 방향은 반반에 가깝다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "meta_sr",
-  "tickers": [
-   "META"
-  ],
-  "approval": [
-   {
-    "who": "meta_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_bigtech",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
   "id": "note-msft-2026-12-30-b50-s2",
   "kind": "notes",
   "kind_name": "마이크로소프트 예측 노트",
@@ -403,205 +589,19 @@
   ]
  },
  {
-  "id": "note-mu-2026-12-30-b50-s2",
+  "id": "note-intc-2026-12-30-b50-s2",
   "kind": "notes",
-  "kind_name": "마이크론 예측 노트",
-  "title": "마이크론, 흔들림이 평소의 1.5배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
+  "kind_name": "인텔 예측 노트",
+  "title": "인텔, 흔들림이 평소의 1.4배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
   "date": "2026-12-31",
   "published_at": "2026-12-31T11:41+09:00",
-  "author": "mu_sr",
+  "author": "intc_sr",
   "tickers": [
-   "MU"
+   "INTC"
   ],
   "approval": [
    {
-    "who": "mu_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_semi",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-nvda-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "엔비디아 예측 노트",
-  "title": "엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "nvda_sr",
-  "tickers": [
-   "NVDA"
-  ],
-  "approval": [
-   {
-    "who": "nvda_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_semi",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-pfe-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "화이자 예측 노트",
-  "title": "화이자, 12개월 상승 확률은 55%이나 한 달 안의 방향은 반반에 가깝다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "pfe_sr",
-  "tickers": [
-   "PFE"
-  ],
-  "approval": [
-   {
-    "who": "pfe_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_health",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-pltr-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "팔란티어 예측 노트",
-  "title": "팔란티어, 1년 고점까지 0.0% 남겨 둔 채 12개월 상승 확률은 58%",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "pltr_sr",
-  "tickers": [
-   "PLTR"
-  ],
-  "approval": [
-   {
-    "who": "pltr_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_growth",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-spcx-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "스페이스X 예측 노트",
-  "title": "스페이스X, 평소보다 조용한 흐름 속에 한 달 구간이 40% 폭으로 좁아졌다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "spcx_sr",
-  "tickers": [
-   "SPCX"
-  ],
-  "approval": [
-   {
-    "who": "spcx_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_growth",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-tsla-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "테슬라 예측 노트",
-  "title": "테슬라, 12개월 상승 확률은 58%이나 한 달 안의 방향은 반반에 가깝다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "tsla_sr",
-  "tickers": [
-   "TSLA"
-  ],
-  "approval": [
-   {
-    "who": "tsla_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_growth",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-tsm-2026-12-30-b50-s2",
-  "kind": "notes",
-  "kind_name": "TSMC 예측 노트",
-  "title": "TSMC, 흔들림이 평소의 1.4배로 커져 짧은 지평의 구간부터 다시 봐야 한다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T11:41+09:00",
-  "author": "tsm_sr",
-  "tickers": [
-   "TSM"
-  ],
-  "approval": [
-   {
-    "who": "tsm_sr",
+    "who": "intc_sr",
     "step": "작성 (스크립트 자동 작성, 담당자 명의)",
     "result": "작성"
    },
@@ -686,31 +686,31 @@
   ]
  },
  {
-  "id": "personal-cost-2026-12-31-cost_sr",
+  "id": "personal-tsm-2026-12-31-tsm_sr",
   "kind": "personal",
-  "kind_name": "개인 리포트 · 코스트코 수석",
-  "title": "코스트코, 산식의 12개월 상승 확률 73%보다 한 걸음 물러서서 본다",
+  "kind_name": "개인 리포트 · TSMC 수석",
+  "title": "TSMC, 산식의 12개월 상승 확률 66%보다 한 걸음 물러서서 본다",
   "date": "2026-12-31",
   "published_at": "2026-12-31T11:17+09:00",
-  "author": "cost_sr",
+  "author": "tsm_sr",
   "tickers": [
-   "COST"
+   "TSM"
   ],
   "approval": [
    {
-    "who": "cost_sr",
+    "who": "tsm_sr",
     "step": "초안 작성",
     "result": "작성",
     "note": "스크립트가 수집 수치와 작성자 상태로 작성"
    },
    {
-    "who": "cost_sr",
+    "who": "tsm_sr",
     "step": "자체 퇴고 (금지 표현 검사)",
     "result": "통과",
     "note": "금지 표현 0건"
    },
    {
-    "who": "head_consumer",
+    "who": "head_semi",
     "step": "과장 검토 (사내 시뮬레이션)",
     "result": "통과",
     "note": "결론과 제목 일치"
@@ -762,31 +762,31 @@
   ]
  },
  {
-  "id": "personal-tsm-2026-12-31-tsm_sr",
+  "id": "personal-cost-2026-12-31-cost_sr",
   "kind": "personal",
-  "kind_name": "개인 리포트 · TSMC 수석",
-  "title": "TSMC, 산식의 12개월 상승 확률 66%보다 한 걸음 물러서서 본다",
+  "kind_name": "개인 리포트 · 코스트코 수석",
+  "title": "코스트코, 산식의 12개월 상승 확률 73%보다 한 걸음 물러서서 본다",
   "date": "2026-12-31",
   "published_at": "2026-12-31T11:17+09:00",
-  "author": "tsm_sr",
+  "author": "cost_sr",
   "tickers": [
-   "TSM"
+   "COST"
   ],
   "approval": [
    {
-    "who": "tsm_sr",
+    "who": "cost_sr",
     "step": "초안 작성",
     "result": "작성",
     "note": "스크립트가 수집 수치와 작성자 상태로 작성"
    },
    {
-    "who": "tsm_sr",
+    "who": "cost_sr",
     "step": "자체 퇴고 (금지 표현 검사)",
     "result": "통과",
     "note": "금지 표현 0건"
    },
    {
-    "who": "head_semi",
+    "who": "head_consumer",
     "step": "과장 검토 (사내 시뮬레이션)",
     "result": "통과",
     "note": "결론과 제목 일치"
@@ -800,46 +800,30 @@
   ]
  },
  {
-  "id": "daily-2026-12-31-s2",
-  "kind": "daily",
-  "kind_name": "AURUM 데일리",
-  "title": "5종목 오르고 18종목 내린 하루, 가장 크게 움직인 종목은 아스테라랩스 -5.3%",
+  "id": "voices-2026-12-31-s2",
+  "kind": "trends",
+  "kind_name": "주요 인사 발언 보도",
+  "title": "주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적",
   "date": "2026-12-31",
   "published_at": "2026-12-31T10:19+09:00",
-  "author": "cio",
+  "author": "sns_0",
   "tickers": [
-   "COST",
-   "LLY",
-   "AAPL",
-   "MSFT",
-   "GOOG",
-   "AMZN",
-   "OR",
-   "JNJ",
    "AMD",
-   "TSM",
-   "NVDA",
-   "KR",
-   "MU",
-   "META",
-   "MC",
-   "ALAB",
-   "TSLA",
-   "PLTR",
-   "INTC",
-   "PFE",
-   "KER",
    "ANT",
-   "SPCX"
+   "META",
+   "MSFT",
+   "NVDA",
+   "SPCX",
+   "TSLA"
   ],
   "approval": [
    {
-    "who": "cio",
+    "who": "sns_0",
     "step": "작성 (스크립트 자동 작성, 담당자 명의)",
     "result": "작성"
    },
    {
-    "who": "vc",
+    "who": "cio",
     "step": "상급자 확정",
     "result": "미가동",
     "note": "3단계 결재선 가동 전"
@@ -866,37 +850,6 @@
   "approval": [
    {
     "who": "ker_sr",
-    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
-    "result": "작성"
-   },
-   {
-    "who": "head_consumer",
-    "step": "상급자 확정",
-    "result": "미가동",
-    "note": "3단계 결재선 가동 전"
-   },
-   {
-    "who": "comp_1",
-    "step": "컴플라이언스 관문",
-    "result": "미가동",
-    "note": "2단계 팩트체커 가동 전"
-   }
-  ]
- },
- {
-  "id": "note-mc-2026-12-29-b50-s2",
-  "kind": "notes",
-  "kind_name": "LVMH 예측 노트",
-  "title": "LVMH, 1년 저점 부근이지만 12개월 상승 확률은 61%로 유지된다",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T10:19+09:00",
-  "author": "mc_sr",
-  "tickers": [
-   "MC"
-  ],
-  "approval": [
-   {
-    "who": "mc_sr",
     "step": "작성 (스크립트 자동 작성, 담당자 명의)",
     "result": "작성"
    },
@@ -946,30 +899,77 @@
   ]
  },
  {
-  "id": "voices-2026-12-31-s2",
-  "kind": "trends",
-  "kind_name": "주요 인사 발언 보도",
-  "title": "주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적",
+  "id": "note-mc-2026-12-29-b50-s2",
+  "kind": "notes",
+  "kind_name": "LVMH 예측 노트",
+  "title": "LVMH, 1년 저점 부근이지만 12개월 상승 확률은 61%로 유지된다",
   "date": "2026-12-31",
   "published_at": "2026-12-31T10:19+09:00",
-  "author": "sns_0",
+  "author": "mc_sr",
   "tickers": [
-   "AMD",
-   "ANT",
-   "META",
-   "MSFT",
-   "NVDA",
-   "SPCX",
-   "TSLA"
+   "MC"
   ],
   "approval": [
    {
-    "who": "sns_0",
+    "who": "mc_sr",
     "step": "작성 (스크립트 자동 작성, 담당자 명의)",
     "result": "작성"
    },
    {
+    "who": "head_consumer",
+    "step": "상급자 확정",
+    "result": "미가동",
+    "note": "3단계 결재선 가동 전"
+   },
+   {
+    "who": "comp_1",
+    "step": "컴플라이언스 관문",
+    "result": "미가동",
+    "note": "2단계 팩트체커 가동 전"
+   }
+  ]
+ },
+ {
+  "id": "daily-2026-12-31-s2",
+  "kind": "daily",
+  "kind_name": "AURUM 데일리",
+  "title": "5종목 오르고 18종목 내린 하루, 가장 크게 움직인 종목은 아스테라랩스 -5.3%",
+  "date": "2026-12-31",
+  "published_at": "2026-12-31T10:19+09:00",
+  "author": "cio",
+  "tickers": [
+   "COST",
+   "LLY",
+   "AAPL",
+   "MSFT",
+   "GOOG",
+   "AMZN",
+   "OR",
+   "JNJ",
+   "AMD",
+   "TSM",
+   "NVDA",
+   "KR",
+   "MU",
+   "META",
+   "MC",
+   "ALAB",
+   "TSLA",
+   "PLTR",
+   "INTC",
+   "PFE",
+   "KER",
+   "ANT",
+   "SPCX"
+  ],
+  "approval": [
+   {
     "who": "cio",
+    "step": "작성 (스크립트 자동 작성, 담당자 명의)",
+    "result": "작성"
+   },
+   {
+    "who": "vc",
     "step": "상급자 확정",
     "result": "미가동",
     "note": "3단계 결재선 가동 전"
