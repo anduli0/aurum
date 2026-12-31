@@ -865,8 +865,8 @@ export async function viewFloor(main, fid, q) {
     update(st.T, dt); lastT = st.T;
     const drawAll = () => {
     render(st.T, now);
-      if (focus) drawExit(c, focus);
       drawMini();
+      if (focus) drawExit(c, focus);
       else for (const r of fl.rooms) { // 방 아래쪽에 작은 글씨로: 정원과 지금 근무 중인 사람
         const n = r.seats.filter(s => !s.screen).length; if (!n || r.rect[2] * scale < 60) continue;
         const on = r.seats.filter(s => { if (s.screen) return false; const z = stateAt(W, TL, s.id, st.T); return z && !z.away; }).length, px = Math.min(11 / scale, 14), t2 = `정원 ${n} · 근무 중 ${on}`;
