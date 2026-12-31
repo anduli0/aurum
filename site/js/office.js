@@ -419,10 +419,11 @@ export async function viewFloor(main, fid, q) {
     ox = rx; oy = ry; scale = focus ? Math.min(3.4, w / rw, Math.max(300, window.innerHeight * .64) / rh) : Math.min(1.9, w / fl.w); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     const dpr = window.devicePixelRatio || 1;
     panes = null;
-    if (!focus && w < 760 && w / fl.w < .5) { // 방이 잘리거나 두 번 나오지 않게, 가운데에서 가장 가까운 방 사이 틈에서 나눈다
-      const strad = x => fl.rooms.filter(r => r.rect[0] < x - 6 && r.rect[0] + r.rect[2] > x + 6).length;
-      const xs = [...new Set(fl.rooms.map(r => r.rect[0] + r.rect[2] + 5))].filter(x => x > fl.w * .34 && x < fl.w * .7).sort((a, b) => strad(a) - strad(b) || Math.abs(a - fl.w / 2) - Math.abs(b - fl.w / 2))[0] ?? fl.w / 2;
-      panes = [[0, xs], [xs, fl.w - xs]];
+    if (!focus && w < 760 && w / fl.w < .5) { // 휴대폰: 층을 두 줄로 나눈다. 위쪽 방들과 아래쪽 방들을 각각 방 사이에서 끊고, 어긋나는 자리는 복도로 채워 방이 잘리거나 두 번 나오지 않게 한다
+      const [cy, ch] = fl.corridor, cuts = L => L.length ? [...new Set(L.map(r => r.rect[0] + r.rect[2] + 5))].filter(x => x < fl.w - 60) : [fl.w / 2];
+      let best = null; for (const xt of cuts(fl.rooms.filter(r => r.row === 'top'))) for (const xb of cuts(fl.rooms.filter(r => r.row !== 'top'))) { const m = Math.max(xt, xb, fl.w - Math.min(xt, xb)); if (!best || m < best[0]) best = [m, xt, xb]; }
+      const [, xt, xb] = best, X1 = Math.max(xt, xb), X0 = Math.min(xt, xb), T = [0, cy], B = [cy + ch, fl.h - cy - ch];
+      panes = [[0, X1, [xt < X1 && [xt, T[0], X1 - xt, T[1]], xb < X1 && [xb, B[0], X1 - xb, B[1]]].filter(Boolean)], [X0, fl.w - X0, [xt > X0 && [X0, T[0], xt - X0, T[1]], xb > X0 && [X0, B[0], xb - X0, B[1]]].filter(Boolean)]];
     }
     if (panes) { scale = w / Math.max(panes[0][1], panes[1][1]); cv.width = w * dpr; cv.height = (2 * fl.h * scale + GAP) * dpr; cv.style.width = w + 'px'; cv.style.height = 2 * fl.h * scale + GAP + 'px'; cv.style.margin = '0'; }
     else { cv.width = rw * scale * dpr; cv.height = rh * scale * dpr; cv.style.width = rw * scale + 'px'; cv.style.height = rh * scale + 'px'; cv.style.margin = '0 auto'; }
@@ -693,7 +694,7 @@ export async function viewFloor(main, fid, q) {
     const r = cv.getBoundingClientRect(), k = parseFloat(cv.style.width) / r.width || 1, pi = panes && (e.clientY - r.top) * k > fl.h * scale + GAP / 2 ? 1 : 0, x = (e.clientX - r.left) * k / scale + (panes ? panes[pi][0] : ox), y = ((e.clientY - r.top) * k - (panes ? pi * (fl.h * scale + GAP) : 0)) / scale + oy; // k: 화면에 실제로 그려진 크기와의 비. 두 줄로 나눠 그릴 때는 어느 줄인지 본다
     let best = null;
     for (const a of actors.values()) { const m = a.path.length ? 10 : 0; if (a.vis && x > a.x - 13 - m && x < a.x + 13 + m && y > a.y - 48 - m && y < a.y + 4 + m) if (!best || a.y > best.y) best = a; } // 걷는 사람(출퇴근)은 움직이니 누르는 범위를 넓힌다
-    return { a: best, x, y };
+    return { a: best, x, y, pi };
   };
   cv.onmousemove = e => {
     const { a, x, y } = pick(e); st.hover = a?.id || null; cv.style.cursor = a ? 'pointer' : 'default';
@@ -714,7 +715,7 @@ export async function viewFloor(main, fid, q) {
   };
   cv.onmouseleave = () => { st.hover = null; tip(null); };
   cv.onclick = e => {
-    const { a, x, y } = pick(e);
+    const { a, x, y, pi } = pick(e);
     if (!a && (fid === '3F' || fid === 'A3') && x > fl.w - 40 && Math.abs(y - CORR_MID) < 50) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if (!a && x < 80 && Math.abs(y - CORR_MID) < 80) { // 엘리베이터: 층 버튼 창
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
@@ -725,6 +726,7 @@ export async function viewFloor(main, fid, q) {
     if (focus && atDoor(x, y)) { focus = focus.parent || null; fit(); tip(null); return; } // 방문을 누르면 층 전체로 나간다
     const r = roomAt(fl, x, y);
     const enter = f => { focus = f; fit(); stage.scrollLeft = 0; stage.scrollIntoView({ block: 'nearest' }); };
+    if (!focus && panes && panes[pi][2].some(([cx, cy2, cw, ch2]) => x >= cx && x <= cx + cw && y >= cy2 && y <= cy2 + ch2)) return; // 복도로 채운 자리
     if (!focus && r) { tip(null); return enter(r); } // 층 전체를 볼 때는 무엇을 눌러도 먼저 그 방으로 들어간다 (사람은 방 안에서 누른다)
     if (a) { tip(null); import('./util.js').then(m => m.openProfile(a.id)); return; }
     if (!r) return;
@@ -802,7 +804,9 @@ export async function viewFloor(main, fid, q) {
         lines.forEach((l, i) => { c.fillStyle = i === lines.length - 1 && n ? '#e2c27a' : '#fff'; c.fillText(l, x + w / 2, y + hh / 2 - bh / 2 + px * (1.05 + i * 1.25), bw - px * .5); });
       }
     };
-    if (panes) { const dpr = window.devicePixelRatio || 1; panes.forEach(([px, pw], i) => { c.save(); c.setTransform(scale * dpr, 0, 0, scale * dpr, -px * scale * dpr, i * (fl.h * scale + GAP) * dpr); c.beginPath(); c.rect(px, 0, pw, fl.h); c.clip(); VIEW = [px, 0, px + pw, fl.h]; drawAll(); c.restore(); }); }
+    if (panes) { const dpr = window.devicePixelRatio || 1; panes.forEach(([px, pw, cover], i) => { c.save(); c.setTransform(scale * dpr, 0, 0, scale * dpr, -px * scale * dpr, i * (fl.h * scale + GAP) * dpr); c.beginPath(); c.rect(px, 0, pw, fl.h); c.clip(); VIEW = [px, 0, px + pw, fl.h]; drawAll();
+      for (const [x, y, w2, h2] of cover) { c.fillStyle = '#e6dfd0'; c.fillRect(x, y, w2, h2); c.fillStyle = 'rgba(120,105,80,.16)'; for (let k = x + 14; k < x + w2; k += 28) c.fillRect(k, y, 1.5, h2); } // 다른 줄에 그린 방 자리는 복도로
+      c.restore(); }); }
     else drawAll();
     main.querySelector('#clk').textContent = `${md(st.day)} ${hm(st.T)}` + (br ? ' KST' : '');
     { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
