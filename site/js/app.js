@@ -1,4 +1,4 @@
-import { api, esc, kstTime, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, poll, REPO_URL } from './util.js';
+import { api, esc, kstTime, hhmm, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, poll, REPO_URL } from './util.js';
 import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewCompany, viewWorld } from './company.js';
@@ -66,7 +66,7 @@ async function chrome() {
     const item = q => `<a href="#/stock/${q.ticker}"><b>${q.ticker}</b>${price(q.price, q.currency)} <span class="${dirCls(q.chg)}">${arrow(q.chg)} ${pct(q.chg, 1)}</span></a>`;
     const row = qs.quotes.map(item).join('');
     document.getElementById('tape-track').innerHTML = row + row; // 끊김 없이 흐르도록 두 번
-    document.getElementById('foot-time').textContent = `데이터 기준 ${kstDate(sm.generated_at)} ${kstTime(sm.generated_at)} KST`;
+    document.getElementById('foot-time').textContent = `데이터 기준 ${kstDate(sm.generated_at)} ${hhmm(sm.generated_at)} KST`;
   } catch (e) {
     document.getElementById('lamp').className = 'lamp red';
     document.querySelector('#lamp span').textContent = '데이터 없음';

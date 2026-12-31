@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/restore_live.sh
+      - run: cat site/js/*.js site/css/*.css site/index.html | sha256sum > site/version.txt   # 열려 있는 화면이 새 코드를 알아채는 표시
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - uses: actions/deploy-pages@v4

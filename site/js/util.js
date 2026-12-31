@@ -11,9 +11,12 @@ export async function api(path) {
 
 // 새 자료가 올라왔는지 1분마다 확인한다. 바뀌었으면 받아 둔 것을 비우고 화면에 알린다
 export const onFresh = (el, fn) => { const on = () => el.isConnected ? fn() : window.removeEventListener('aurum:fresh', on); window.addEventListener('aurum:fresh', on); };
-let stamp = null;
+let stamp = null, ver = null;
 export async function poll() {
   if (document.hidden) return;
+  const v = await fetch('version.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : null).catch(() => null); // 화면 코드가 새로 배포됐으면 다시 읽는다
+  if (v && ver && v !== ver && !document.querySelector('.sheet') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return location.reload();
+  ver = ver || v;
   const sm = await fetch('api/summary.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null); if (!sm) return;
   if (stamp && sm.generated_at !== stamp) { cache.clear(); window.dispatchEvent(new Event('aurum:fresh')); }
   stamp = sm.generated_at;
@@ -36,7 +39,9 @@ export const pct = (v, d = 1) => v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '�
 export const arrow = v => v > 0 ? '▲' : v < 0 ? '▼' : '·';
 export const dirCls = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
 export const chg = (v, d = 1) => `<span class="num ${dirCls(v)}">${arrow(v)} ${pct(v, d)}</span>`;
-export const kstTime = iso => iso ? iso.slice(11, 16) : '—';
+export const md = d => `${+d.slice(5, 7)}.${+d.slice(8, 10)}`; // 12.31
+export const hhmm = iso => iso ? iso.slice(11, 16) : '—';
+export const kstTime = iso => iso ? `${md(iso)} ${iso.slice(11, 16)}` : '—'; // 시각 앞에는 늘 날짜를 쓴다
 export const kstDate = iso => {
   if (!iso) return '—';
   const d = new Date(iso.length <= 10 ? iso + 'T12:00:00+09:00' : iso);

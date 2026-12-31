@@ -2,8 +2,16 @@
 import assert from 'node:assert';
 import { readFileSync, readdirSync } from 'node:fs';
 import { world, timeline, stateAt, commuters, mins } from '../site/js/sim.js';
+import { seatGroups } from '../site/js/local.js';
 const J = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const W = world(J('company/roster.json'), J('company/floors.json'));
+// 탕비실·라운지의 모든 자리: 방 안에 있고, 같은 방에서 두 사람이 겹치지 않는다
+for (const f of W.floors) for (const r of f.rooms) {
+  const G = seatGroups(r, f.id); if (!G || r.id === 'rest_12') continue; // rest_12 는 좁아 소파가 이어져 있다
+  const P = G.flat(), [x, y, w, h] = r.rect;
+  for (const p of P) assert(p.x > x + 10 && p.x < x + w - 10 && p.y > y + 40 && p.y < y + h - 6, `${r.id} 방 밖 자리 ${JSON.stringify(p)}`);
+  P.forEach((p, i) => P.slice(i + 1).forEach(q => assert(Math.hypot(p.x - q.x, p.y - q.y) >= 22, `${r.id} 겹치는 자리 ${JSON.stringify([p, q])}`)));
+}
 for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-5)) {
   const d = J(`data/events/${f}`), evs = [...d.real, ...d.demo].sort((a, b) => a.t.localeCompare(b.t)), TL = timeline(W, evs, d.date);
   const seen = new Set(); let talk = 0;

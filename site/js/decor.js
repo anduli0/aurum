@@ -67,7 +67,7 @@ const D = {
 const RUG = { semi_desk: '#5d7f93', bigtech_desk: '#7c86b8', growth_desk: '#d99a6c', consumer_desk: '#c98f97', health_desk: '#7fb3a4', macro_desk: '#6f7ba6', oil_desk: '#5b5f68', sns_desk: '#a48cc4', reg_desk: '#9c6468', compliance: '#4a5364', ta_desk: '#6f9a80', scout_desk: '#d3b469', hr_desk: '#ecc4ae', labs: '#8a7256', client_desk: '#e3cba6', ops_desk: '#56636b', admin_desk: '#c2ad8c' };
 
 function cafe(c, [x, y, w, h]) { // 둥근 테이블, 소파, 간식 바구니
-  for (const [a, b] of [[0.3, 0.72], [0.72, 0.72]]) { const X = x + w * a, Y = y + h * b; c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.ellipse(X + 2, Y + 5, 21, 13, 0, 0, 7); c.fill(); c.fillStyle = '#fffdf7'; c.beginPath(); c.ellipse(X, Y, 21, 13, 0, 0, 7); c.fill(); c.strokeStyle = G; c.lineWidth = 1; c.stroke(); rr(c, X - 7, Y - 7, 5, 6, 1, '#d98f6a'); rr(c, X + 4, Y - 4, 5, 6, 1, '#8fb3a4'); }
+  for (const [a, b] of [[0.3, 0.72], [0.72, 0.72]]) { const X = x + w * a, Y = y + h * b; for (const k of [-29, 29]) { c.fillStyle = '#6e4a30'; c.beginPath(); c.arc(X + k, Y + 2, 7, 0, 7); c.fill(); c.fillStyle = '#a9764a'; c.beginPath(); c.arc(X + k, Y + 1, 5.4, 0, 7); c.fill(); } c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.ellipse(X + 2, Y + 5, 21, 13, 0, 0, 7); c.fill(); c.fillStyle = '#fffdf7'; c.beginPath(); c.ellipse(X, Y, 21, 13, 0, 0, 7); c.fill(); c.strokeStyle = G; c.lineWidth = 1; c.stroke(); rr(c, X - 7, Y - 7, 5, 6, 1, '#d98f6a'); rr(c, X + 4, Y - 4, 5, 6, 1, '#8fb3a4'); }
   rr(c, x + 52, y + 9, 30, 17, 4, '#b98a58'); ['#e58f6a', '#f3cf6b', '#a8c98a', '#e08fb0'].forEach((f, i) => { c.fillStyle = f; c.beginPath(); c.arc(x + 58 + i * 6, y + 10, 4, 0, 7); c.fill(); });
   for (let i = 0; i < 4; i++) rr(c, x + 92 + i * 11, y + 11, 8, 10, 2, i % 2 ? '#fffdf7' : G);
 }

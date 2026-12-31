@@ -2,6 +2,7 @@
 // 빌딩 화면(층별 인원·활동·출퇴근)과 층 내부(캐릭터 연출)가 같은 결과를 쓴다.
 // 쉬는 행동(커피, 잡담, 화장실, 점심)은 직원 id와 날짜로 정해지는 고정 난수라 모든 방문자가 같은 장면을 본다.
 import { COFFEE, SMALL, NIGHT, REPLY, SOLO, tint } from './talk.js';
+import { seatGroups } from './local.js';
 
 export function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 export function rand(...k) { let a = hash(k.join('|')); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -139,7 +140,7 @@ function buildBreaks(W, TL) {
       const r = rand('social', f.id, TL.day, slot), base = slot * 10, night = base < 340 || base > 1260, busy = base > 510 && base < 1150;
       if (pantry?.spots && !TL.soc && r() < (night ? 0.3 : busy ? 0.85 : 0.25)) { // 시뮬레이션 날에는 커피타임을 에이전트가 정한다
         const s = base + r() * 6, d = 6 + r() * 4, g = pick(r, ids, s, s + d, r() < 0.35 ? 3 : 2), T = night ? NIGHT : COFFEE, L = T[Math.floor(r() * T.length)], at = Math.floor(r() * 4);
-        if (g.length > 1) g.forEach((id, i) => { const p = pantry.spots.stand[at]; put(id, { s, e: s + d, kind: 'coffee', me: String(i), dlg: L.map((t, k) => [String(k % 2), tint(W.staff.get(g[k % 2]), t)]), x: p[0] + [-19, 19, 0][i], y: p[1] + (i > 1 ? 34 : 0), face: i % 2 ? 'left' : 'right' }); });
+        if (g.length > 1) g.forEach((id, i) => { const G = seatGroups(pantry, f.id), p = G[at % G.length][i]; put(id, { s, e: s + d, kind: 'coffee', me: String(i), dlg: L.map((t, k) => [String(k % 2), tint(W.staff.get(g[k % 2]), t)]), x: p.x, y: p.y, face: p.face, sit: p.sit }); });
       }
       for (const rm of f.rooms) {
         if (rm.type !== 'team' && rm.type !== 'board') continue;
@@ -214,8 +215,11 @@ export function stateAt(W, TL, id, T) {
       case 'meet': if (r?.spots?.chairs) { const c = r.spots.chairs[iv.chair % r.spots.chairs.length]; return at(c[0], c[1], true, W.roomFloor.get(r.id), { chair: true, face: iv.chair % 2 && !say ? 'back' : 'front', why: '회의 중' }); } break;
       case 'gather': if (r) {
         const why = { lunch: '점심', dinner: '저녁 식사', coffee: '커피챗', rest: '휴게실' }[iv.ev.type], f = W.roomFloor.get(r.id);
+        const G = seatGroups(r, f);
+        if (G && iv.ev.type === 'rest') { const h = hash(iv.ev.actor), s = G[h % G.length][(h >>> 3) % 2]; return at(s.x, s.y, s.sit, f, { face: s.face, why, mood: 'smile' }); }
         if (iv.ev.type === 'rest') { const sp = r.spots?.stand || [], p = sp[hash(iv.ev.actor) % Math.max(1, sp.length)] || r.door; return at(p[0], p[1], true, f, { face: 'front', why, mood: 'smile' }); }
         if (r.spots?.tables) { const tb = r.spots.tables[(iv.ev.table ?? hash(iv.ev.t + iv.ev.actor)) % r.spots.tables.length], ci = iv.k % tb.chairs.length, ch = tb.chairs[ci]; return at(ch[0], ch[1], true, f, { chair: true, face: ci >= tb.chairs.length / 2 ? 'back' : 'front', talk: !!say, why }); }
+        if (G) { const g = G[hash(iv.ev.t + iv.ev.actor) % G.length], s = g[iv.k % g.length]; return at(s.x, s.y, s.sit, f, { cup: true, talk: !!say, face: s.face, why }); } // 의자에 앉거나 탁자 옆에 선다
         const sp = r.spots?.stand || [], p = sp[hash(iv.ev.t + iv.ev.actor) % Math.max(1, sp.length)] || r.door;
         return at(p[0] + [-19, 19, 0, -19, 19][iv.k % 5], p[1] + (iv.k > 1 ? 34 : 0), false, f, { cup: true, talk: !!say, face: iv.k % 2 ? 'left' : 'right', why });
       } break;
@@ -229,7 +233,7 @@ export function stateAt(W, TL, id, T) {
     if (b.kind === 'chatted') return at(seat.x, seat.y, true, null, { ...ex, filler: 'chat' });
     if (b.kind === 'stretch') return at(seat.x, seat.y, false, null, { ...ex, cheer: true });
     if (b.kind === 'window') { const rm = home.room, top = rm.row === 'top'; return at(seat.x, top ? rm.rect[1] + 34 : rm.rect[1] + rm.rect[3] - 12, false, null, { ...ex, cup: true, face: top ? 'back' : 'front', why: '자리 비움' }); }
-    return at(b.x, b.y, false, null, { ...ex, cup: b.kind === 'coffee', talk: b.kind === 'chat' && !!ln, inside: b.kind === 'wc', why: { coffee: '커피타임', wc: '자리 비움', chat: '옆자리' }[b.kind] });
+    return at(b.x, b.y, !!b.sit, null, { ...ex, cup: b.kind === 'coffee', talk: b.kind === 'chat' && !!ln, inside: b.kind === 'wc', why: { coffee: '커피타임', wc: '자리 비움', chat: '옆자리' }[b.kind] });
   }
   return at(seat.x, seat.y, true, null, { type: hash(id + Math.floor(T / 7)) % 3 > 0 }); // 평소에는 자판을 두드리다 쉬다 한다
 }

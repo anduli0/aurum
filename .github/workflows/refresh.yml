@@ -33,6 +33,7 @@ jobs:
             git push -q origin HEAD:main
           fi
           git push -q -f origin "$(git commit-tree "$(git write-tree)" -m live):refs/heads/live"
+      - run: cat site/js/*.js site/css/*.css site/index.html | sha256sum > site/version.txt   # 열려 있는 화면이 새 코드를 알아채는 표시
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - uses: actions/deploy-pages@v4

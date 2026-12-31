@@ -1,4 +1,4 @@
-import { api, esc, h, nowKst, todayKst, kstTime, tip, staff, loadErr, nowLabel, onFresh } from './util.js';
+import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh } from './util.js';
 import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
@@ -19,7 +19,7 @@ function marketState(tz, open, close, off = 0) {
   const m = d.getHours() * 60 + d.getMinutes(), wd = d.getDay();
   // shortcut: 브라우저에서는 주말만 휴장으로 본다. 공휴일 휴장은 운영 화면(status.json)이 정확하다.
   const st = wd === 0 || wd === 6 ? '휴장' : m < open ? '개장 전' : m < close ? '장중' : '마감';
-  return { t: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, st };
+  return { t: `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, st };
 }
 
 export async function viewBuilding(main) {
@@ -82,7 +82,7 @@ export async function viewBuilding(main) {
       c.save(); c.translate(x, y); c.scale(0.95, 0.95); c.globalAlpha = Math.min(1, (1 - p.f) * 12);
       drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 0.9 : 5) + h % 10, mood: 'smile', bag: true, ...outfit(wx('SEL', cur.day, T)) }); c.restore();
     }
-    main.querySelector('#bt').textContent = (cur.day !== today ? `${cur.day.slice(5)} ` : '') + hm(T);
+    main.querySelector('#bt').textContent = `${md(cur.day)} ${hm(T)}`;
     main.querySelector('#bw').textContent = l.length ? `지금 ${l.filter(p => p.dir === 'in').length}명 출근, ${l.filter(p => p.dir === 'out').length}명 퇴근 중` : '지금 거리를 오가는 직원은 없습니다';
     requestAnimationFrame(street);
   }
@@ -211,7 +211,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
     </svg><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div>`;
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
-  el.querySelector('#clocks').innerHTML = `<div><b>${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
+  el.querySelector('#clocks').innerHTML = `<div><b>${md(todayKst())} ${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     g.onclick = () => location.hash = `#/floor/${id}`;

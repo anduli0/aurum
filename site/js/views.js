@@ -1,4 +1,4 @@
-import { api, esc, h, price, pct, chg, kstTime, kstDate, staff, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog } from './util.js';
+import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog } from './util.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => String(i + 1);
@@ -92,7 +92,7 @@ export async function viewStock(main, tk) {
       ${f.horizons.map(x => x.median == null ? `<tr><td>${esc(x.label)}</td><td colspan="7" class="faint">${esc(x.status)}</td></tr>` :
         `<tr class="${x.hz === st.hz ? 'on' : ''}"><td>${esc(x.label)}</td><td class="n"><span class="clickable" data-why="${x.hz}">${price(x.median, cur)}</span></td><td class="n">${price(x.lo, cur)}~${price(x.hi, cur)}</td>
         <td class="n">${chg(x.chg)}</td><td class="n">${x.p_up}%</td><td>${esc(x.conf)}${x.conf_hit ? `<span class="small faint num"> · 과거 ${x.conf_hit}%</span>` : ''}</td><td class="num small">${x.target}</td><td><span class="tag ${statTag(x.status)}">${esc(x.status)}</span>${x.stage && x.stage !== '정기' ? ` <span class="tag">${esc(x.stage)}</span>` : ''}</td></tr>`).join('')}</table></div>
-      <p class="small faint">발행 ${sel?.issued_at ? kstDate(sel.issued_at) + ' ' + kstTime(sel.issued_at) : '—'} KST. 수치를 누르면 변경 사유가 보입니다.<br>50% 구간은 실제 가격이 그 안에 들 확률이 절반이라는 뜻입니다. 신뢰도 옆 숫자는 같은 산식이 최근 500거래일 동안 방향을 맞힌 비율이며, 이 종목과 전 종목의 성적을 섞은 값입니다. 상승장이 끌어올린 몫이 들어 있습니다.</p>
+      <p class="small faint">발행 ${sel?.issued_at ? kstDate(sel.issued_at) + ' ' + hhmm(sel.issued_at) : '—'} KST. 수치를 누르면 변경 사유가 보입니다.<br>50% 구간은 실제 가격이 그 안에 들 확률이 절반이라는 뜻입니다. 신뢰도 옆 숫자는 같은 산식이 최근 500거래일 동안 방향을 맞힌 비율이며, 이 종목과 전 종목의 성적을 섞은 값입니다. 상승장이 끌어올린 몫이 들어 있습니다.</p>
       ${houseView(f, S)}
       ${(x => x ? `<div class="panel" style="margin-top:16px"><h2 class="sec">스트레스테스트</h2><p>과거 최악의 한 달 <b class="down">${x.worst_1m}%</b>, 하위 1% 한 달 <b class="down">${x.tail1_1m}%</b>${x.band_lo_1m != null ? `. 지금 1개월 50% 구간 하단은 ${x.band_lo_1m}%로, 1% 꼬리 충격보다 ${x.gap}%p 얕습니다` : ''}.</p><p class="small muted">스트레스테스트 시나리오팀 · 과거 ${x.obs}개 한 달 구간</p></div>` : '')((sx?.rows || []).find(r => r.ticker === tk))}
       <div class="grid2" style="margin-top:22px">
@@ -137,7 +137,7 @@ function why(f, hz, S) {
     <dt>바뀐 폭</dt><dd>${x.prev_median ? chg((x.median / x.prev_median - 1) * 100, 2) : '—'}</dd>
     <dt>사유</dt><dd>${esc(x.reason)}</dd><dt>결재자</dt><dd>${who(S.get('quant_0'))} </dd></dl>
     <div class="eyebrow" style="margin-top:18px">이 기간의 원장 기록 (최근)</div>
-    <table class="t">${prev.slice(-8).reverse().map(r => `<tr><td class="num small">${kstDate(r.issued_at)} ${kstTime(r.issued_at)}</td><td class="n">${price(r.median, cur)}</td><td class="small muted">${esc(r.reason)}</td></tr>`).join('')}</table></div>`);
+    <table class="t">${prev.slice(-8).reverse().map(r => `<tr><td class="num small">${kstDate(r.issued_at)} ${hhmm(r.issued_at)}</td><td class="n">${price(r.median, cur)}</td><td class="small muted">${esc(r.reason)}</td></tr>`).join('')}</table></div>`);
 }
 
 // 부채꼴 차트: 과거 가격선 뒤로 기간별 중앙값과 50% 구간
@@ -243,7 +243,7 @@ export async function viewReport(main, id) {
   let html = md(body);
   const fc = r.chart ? await api(`forecast/${r.chart}.json`).catch(() => null) : null;
   for (const s of uni.stocks) html = html.replace(new RegExp(`${s.name}\\(${s.ticker}\\)`, 'g'), `<a href="#/stock/${s.ticker}" style="color:var(--acc2)">${s.name}(${s.ticker})</a>`);
-  main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.date)} · ${kstTime(r.published_at)} 발행</div>
+  main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.published_at)} ${hhmm(r.published_at)} 발행</div>
     <h1 class="title" style="max-width:860px">${esc(r.title)}</h1>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}</div>
     <div class="stamps" id="stamps">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : a.result === '반려' ? '반려' : roleOf(a.step, r.kind)}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
@@ -262,7 +262,7 @@ export async function viewTrack(main, q) {
   try { [t, uni] = await Promise.all([api('track/summary.json'), api('universe.json')]); } catch (e) { return loadErr(main, e.message); }
   const bt = t.backtest, o = bt.overall, lv = t.live;
   const pre = q.get('ticker');
-  main.innerHTML = `<div class="eyebrow">성적표 · 기준 ${kstDate(t.as_of)} ${kstTime(t.as_of)}</div><h1 class="title">성적표</h1>
+  main.innerHTML = `<div class="eyebrow">성적표 · 기준 ${kstDate(t.as_of)} ${hhmm(t.as_of)}</div><h1 class="title">성적표</h1>
     <div class="stat-row"><div><div class="k">원장 기록</div><div class="v">${lv.ledger_rows.toLocaleString()}</div><div class="s">채점 완료 ${lv.overall.n || 0}건</div></div>
       <div><div class="k">방향 적중 · 소급</div><div class="v">${o.hit}%</div><div class="s">n=${o.n.toLocaleString()}</div></div>
       <div><div class="k">50% 구간 포함 · 소급</div><div class="v">${o.cover}%</div><div class="s">목표 45~55%</div></div>

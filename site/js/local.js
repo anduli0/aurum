@@ -78,7 +78,7 @@ const PANTRY = { LON: 'teaset', PAR: 'espresso', NYC: 'espresso', FRA: 'espresso
 // 지사 탕비실: 바닥색, 타일 벽, 조리대, 앉는 자리가 모두 다르다
 // [바닥, 무늬, 타일 벽, 조리대, 상판, 냉장고, 조리대 배치, 앉는 자리]
 export const PANTRYLOOK = {
-  LON: ['#f1efe8', '#2a2a2a', '#1f4a3a', '#24483c', '#e8dcc2', '#8a1c2b', 'wall', 'booth'], PAR: ['#f7f5f0', '#a9a295', '#e9eef4', '#eef0ee', '#cfd3d6', '#e9e4da', 'split', 'bistro'],
+  LON: ['#f1efe8', '#2a2a2a', '#1f4a3a', '#24483c', '#e8dcc2', '#8a1c2b', 'wall', 'booth'], PAR: ['#e6d6c2', '#b4553a', '#e9eef4', '#eef0ee', '#cfd3d6', '#e9e4da', 'split', 'bistro'],
   NYC: ['#d9dadb', '#8b8f94', '#2b2d31', '#1f2023', '#b98a58', '#c4c8cc', 'island', 'bar'], FRA: ['#e6eaee', '#b7c0c8', '#f4f6f8', '#e3d3b4', '#fbfbfa', '#ffffff', 'wall', 'high'],
   SIN: ['#d8efe8', '#3f9c8c', '#f3d9e0', '#2f7a6a', '#f7f4ec', '#f4c9a8', 'corner', 'kopi'], HCM: ['#e9cf9c', '#a9542f', '#f2c14e', '#7a4526', '#d9a066', '#3f8fa0', 'cart', 'plastic'],
   SHA: ['#e3e8ea', '#8fa3ad', '#dfe9ea', '#6a2f24', '#c98f6a', '#d0d4d6', 'corner', 'square'], TYO: ['#eef1f1', '#7d9db0', '#fbfaf5', '#d9bd8c', '#f0dfba', '#dfe6e6', 'split', 'low'],
@@ -101,6 +101,32 @@ const SEATS = {
   cloth(c, X, Y) { for (const d of [-58, 58]) { for (const e of [-34, 34]) box(c, X + d + e - 6, Y - 9, 12, 18, '#5a3a24', 3); c.fillStyle = '#f7f4ec'; el(c, X + d, Y, 28, 18); c.strokeStyle = '#a82a2a'; c.lineWidth = 1.6; c.setLineDash([3, 3]); c.beginPath(); c.ellipse(X + d, Y, 24, 14.5, 0, 0, 7); c.stroke(); c.setLineDash([]); dot(c, X + d, Y, 4.5, '#3a5f8a'); } },
   picnic(c, X, Y) { for (const [d, col] of [[-54, '#ff7a45'], [54, '#3fae7a']]) { box(c, X + d - 40, Y - 27, 80, 9, col, 4); box(c, X + d - 40, Y + 19, 80, 9, col, 4); box(c, X + d - 42, Y - 12, 84, 24, '#f4f4f1', 5); box(c, X + d - 16, Y - 6, 18, 12, '#2f3a48', 1); dot(c, X + d + 16, Y, 4, '#8fbf6a'); } },
 };
+// 앉는 자리: 위 그림의 의자 자리와 같은 좌표. 한 무리(탁자)씩 [가로, 의자 가운데 세로, 보는 쪽, 앉으면 1 · 서면 0]
+const rep = (ds, g) => ds.map(d => { const [a, b] = [].concat(d); return g.map(([x, y, f, s]) => [a + x, (b || 0) + y, f, s]); });
+export const SIT = {
+  booth: rep([-62, 62], [[-14, -22, 'front', 1], [14, 26, 'back', 1], [14, -22, 'front', 1], [-14, 26, 'back', 1]]),
+  bistro: rep([-76, 0, 76], [[-22, 0, 'right', 1], [22, 0, 'left', 1], [0, -22, 'front', 0]]),
+  bar: rep([-50.5, 50], [[-33.5, 25, 'back', 1], [0, 25, 'back', 1], [33.5, 25, 'back', 1]]),
+  high: rep([[-72, -6], [2, 14], [74, -6]], [[-25, 0, 'right', 0], [25, 0, 'left', 0], [0, -24, 'front', 0]]),
+  kopi: rep([-60, 60], [[-24, 0, 'right', 1], [24, 0, 'left', 1], [0, -20, 'front', 1], [0, 20, 'back', 1]]),
+  plastic: rep([[-78, 2], [-4, 12], [72, 0]], [[-23, 2, 'right', 1], [23, 2, 'left', 1], [0, 19, 'back', 1]]),
+  square: rep([-60, 60], [[-22, 0, 'right', 1], [22, 0, 'left', 1], [0, -22, 'front', 1], [0, 23, 'back', 1]]),
+  low: rep([-52, 52], [[-14, -16, 'front', 1], [14, 17, 'back', 1], [14, -16, 'front', 1], [-14, 17, 'back', 1]]),
+  susan: [[[-58, 0, 'right', 1], [0, -27, 'front', 1], [-41, 19, 'back', 1], [-41, -19, 'front', 1]], [[58, 0, 'left', 1], [0, 27, 'back', 1], [41, -19, 'front', 1], [41, 19, 'back', 1]]],
+  bench: rep([-60, 0, 60], [[-13, -23, 'front', 1], [13, 24, 'back', 1], [15, -23, 'front', 1]]),
+  majlis: [[[-95, 0, 'right', 1], [-52, 23, 'back', 1], [-22, 23, 'back', 1]], [[95, 0, 'left', 1], [52, 23, 'back', 1], [22, 23, 'back', 1]]],
+  cloth: rep([-58, 58], [[-34, 0, 'right', 1], [34, 0, 'left', 1], [0, -26, 'front', 0]]),
+  picnic: rep([-54, 54], [[-16, -22, 'front', 1], [16, 23, 'back', 1], [16, -22, 'front', 1]]),
+};
+// 방의 자리 무리 [[{x, y, face, sit}]]. 탕비실은 탁자 둘레, 라운지는 소파
+export function seatGroups(r, fid) {
+  const [x, y, w, h] = r.rect, L = r.type === 'pantry' && PANTRYLOOK[fid], at = (X, Y, g) => g.map(([a, b, face, sit]) => ({ x: X + a, y: Y + b + (sit ? 8 : 0), face, sit: !!sit }));
+  if (L) return SIT[L[7]].map(g => at(x + w / 2, y + h - 52, g));
+  if (r.type === 'pantry') return [.3, .72].map(k => at(x + w * k, y + h * .72, CAFE));
+  if (r.type === 'lounge') return [70, w / 2, w - 70].map(k => at(x + k, y + 54, [[-19, 0, 'front', 1], [19, 0, 'front', 1], [0, 36, 'back', 0]]));
+  return null;
+}
+export const CAFE = [[-29, 1, 'right', 1], [29, 1, 'left', 1], [0, -18, 'front', 0]];
 const box = (c, x, y, w, h, col, r = 0) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
 const el = (c, x, y, a, b) => { c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); };
@@ -207,7 +233,7 @@ export function tower(id, night) {
 
 // 지사별 바닥 무늬: 탕비실·라운지·화장실·회의실까지 나라마다 다른 바닥재 (pal = [바탕, 무늬])
 export const FLOORPAT = {
-  LON: { pantry: 'checker', lounge: 'herring', wc: 'hex', meeting: 'plankDark' }, PAR: { pantry: 'cabochon', lounge: 'herring', wc: 'hex', meeting: 'herring' },
+  LON: { pantry: 'checker', lounge: 'herring', wc: 'hex', meeting: 'plankDark' }, PAR: { pantry: 'tomette', lounge: 'herring', wc: 'hex', meeting: 'herring' },
   NYC: { pantry: 'subway', lounge: 'concrete', wc: 'subway', meeting: 'concrete' }, FRA: { pantry: 'grid', lounge: 'plank', wc: 'grid', meeting: 'grid' },
   SIN: { pantry: 'flower', lounge: 'rattan', wc: 'terrazzo', meeting: 'plank' }, HCM: { pantry: 'encaustic', lounge: 'plankDark', wc: 'encaustic', meeting: 'encaustic' },
   SHA: { pantry: 'hex', lounge: 'parquet', wc: 'hex', meeting: 'lattice' }, TYO: { pantry: 'penny', lounge: 'tatami', wc: 'grid', meeting: 'tatami' },
@@ -227,7 +253,7 @@ export function floorPattern(c, kind, x, y, w, h, [a, b]) {
   else if (kind === 'subway') { c.lineWidth = .7; for (let j = 0; j * 10 < h; j++) { c.beginPath(); c.moveTo(x, y + j * 10); c.lineTo(x + w, y + j * 10); c.stroke(); for (let i = -1; i * 24 < w; i++) { const xx = x + i * 24 + (j % 2) * 12; c.beginPath(); c.moveTo(xx, y + j * 10); c.lineTo(xx, y + j * 10 + 10); c.stroke(); } } }
   else if (kind === 'grid') { c.lineWidth = .8; for (let i = 0; i < w; i += 32) { c.beginPath(); c.moveTo(x + i, y); c.lineTo(x + i, y + h); c.stroke(); } for (let j = 0; j < h; j += 32) { c.beginPath(); c.moveTo(x, y + j); c.lineTo(x + w, y + j); c.stroke(); } }
   else if (kind === 'encaustic') { for (let i = 0; i * 24 < w; i++) for (let j = 0; j * 24 < h; j++) { const cx = x + i * 24 + 12, cy = y + j * 24 + 12; c.beginPath(); c.moveTo(cx, cy - 9); c.lineTo(cx + 9, cy); c.lineTo(cx, cy + 9); c.lineTo(cx - 9, cy); c.closePath(); c.fill(); c.fillStyle = a; c.beginPath(); c.arc(cx, cy, 3.2, 0, 7); c.fill(); c.fillStyle = b; c.strokeRect(x + i * 24, y + j * 24, 24, 24); } }
-  else if (kind === 'cabochon') { c.lineWidth = .7; for (let i = 0; i * 26 <= w + 26; i++) for (let j = 0; j * 26 <= h + 26; j++) { const X = x + i * 26, Y = y + j * 26; c.globalAlpha = .35; c.strokeRect(X, Y, 26, 26); c.globalAlpha = 1; c.fillStyle = '#23262b'; c.beginPath(); c.moveTo(X, Y - 5); c.lineTo(X + 5, Y); c.lineTo(X, Y + 5); c.lineTo(X - 5, Y); c.closePath(); c.fill(); } }
+  else if (kind === 'tomette') { for (let j = 0; j * 15.6 < h + 16; j++) for (let i = 0; i * 18 < w + 18; i++) { const cx = x + i * 18 + (j % 2) * 9, cy = y + j * 15.6; c.fillStyle = ['#b4553a', '#a84c33', '#c06546', '#9c452f'][rnd(i, j) % 4]; c.beginPath(); for (let k = 0; k < 6; k++) { const t = Math.PI / 3 * k + Math.PI / 6; c.lineTo(cx + 9.7 * Math.cos(t), cy + 9.7 * Math.sin(t)); } c.closePath(); c.fill(); } } // 프랑스식 붉은 육각 타일
   else if (kind === 'star') { for (let i = 0; i * 34 < w; i++) for (let j = 0; j * 34 < h; j++) { const X = x + i * 34 + 17, Y = y + j * 34 + 17; for (const t of [0, Math.PI / 4]) { c.save(); c.translate(X, Y); c.rotate(t); c.fillRect(-8.5, -8.5, 17, 17); c.restore(); } c.fillStyle = '#e8b04a'; c.beginPath(); c.arc(X, Y, 3.4, 0, 7); c.fill(); c.fillStyle = b; } }
   else if (kind === 'flower') { for (let i = 0; i * 30 < w; i++) for (let j = 0; j * 30 < h; j++) { const X = x + i * 30 + 15, Y = y + j * 30 + 15; c.fillStyle = (i + j) % 2 ? '#e79ab0' : b; for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(X + 5.5 * Math.cos(k * Math.PI / 2), Y + 5.5 * Math.sin(k * Math.PI / 2), 5, 3.4, k * Math.PI / 2, 0, 7); c.fill(); } c.fillStyle = '#f6e3a1'; c.beginPath(); c.arc(X, Y, 2.4, 0, 7); c.fill(); c.globalAlpha = .4; c.lineWidth = .7; c.strokeRect(X - 15, Y - 15, 30, 30); c.globalAlpha = 1; } }
   else if (kind === 'penny') { for (let j = 0; j * 8 < h + 8; j++) for (let i = 0; i * 9 < w + 9; i++) { c.globalAlpha = rnd(i, j) % 9 ? .55 : 1; c.beginPath(); c.arc(x + i * 9 + (j % 2) * 4.5, y + j * 8, 3.4, 0, 7); c.fill(); } c.globalAlpha = 1; }

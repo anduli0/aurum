@@ -1,4 +1,4 @@
-import { api, esc, h, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel, temperOf, liveMood, fav } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, popover, face, nowLabel, temperOf, liveMood, fav } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -630,7 +630,7 @@ export async function viewFloor(main, fid, q) {
         : '<p class="small muted">지금은 이 층에 사람이 없습니다. 업무는 다른 층과 해외 지사에서 이어집니다.</p>'; };
     info.innerHTML = `
       <div class="eyebrow">부서와 방</div><ul class="dept-list">${fl.rooms.map(r => `<li><span>${esc(r.name)}</span><span class="num faint">${members(r) ? members(r) + '명' : ''}</span></li>`).join('')}</ul>
-      <div class="eyebrow">진행 중 업무 · ${hm(T)}</div>
+      <div class="eyebrow">진행 중 업무 · ${md(st.day)} ${hm(T)}</div>
       ${act.length ? act.slice(0, 12).map(a => { const iv = a.state.iv, s = W.staff.get(a.id); return `<div class="task" data-id="${a.id}"><span class="tm">${hm(iv.s)}</span><span><span class="who">${esc(s.title)}</span> · ${esc(iv.ev.text)} ${iv.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${iv.ev.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(iv.ev.ref)}">산출물 →</a>` : ''}</span></div>`; }).join('') : desk()}
       <div class="eyebrow" style="margin-top:18px">오늘 산출물·결재</div>
       ${done.length ? done.map(e => `<div class="task" data-id="${e.actor}"><span class="tm">${kstTime(e.t)}</span><span>${esc(S.get(e.actor)?.title)} · ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}${e.ref ? ` <a class="small" style="color:var(--acc)" href="${esc(e.ref)}">보기 →</a>` : ''}</span></div>`).join('') : '<p class="small muted">아직 없습니다.</p>'}`;
@@ -695,7 +695,7 @@ export async function viewFloor(main, fid, q) {
     if (r.type === 'meeting' || r.type === 'board') {
       const T = st.T; const live = [...TL.by.values()].flat().find(iv => iv.role === 'present' && iv.at === r.id && T >= iv.s && T < iv.e);
       openModal(`<div class="sheet-body"><div class="eyebrow">${fid} · ${esc(r.name)}</div>
-        ${live ? `<h2 class="title" style="font-size:22px">${esc(live.ev.title || '회의')}</h2><p>${hm(live.s)}~${hm(live.e)} · 주재 ${esc(W.staff.get(live.ev.actor).title)} ${live.demo ? '<span class="tag demo">시뮬레이션</span>' : ''}</p>
+        ${live ? `<h2 class="title" style="font-size:22px">${esc(live.ev.title || '회의')}</h2><p>${md(st.day)} ${hm(live.s)}~${hm(live.e)} · 주재 ${esc(W.staff.get(live.ev.actor).title)} ${live.demo ? '<span class="tag demo">시뮬레이션</span>' : ''}</p>
         <p class="muted">${esc(live.ev.text)}</p><div class="eyebrow">참석자</div><p>${[live.ev.actor, ...(live.ev.with || [])].map(id => `<button class="facebtn" data-staff="${id}">${esc(W.staff.get(id)?.title)}</button>`).join(' · ')}</p>`
           : '<p class="muted" style="margin-top:12px">지금은 진행 중인 회의가 없습니다.</p>'}</div>`);
       return;
@@ -703,7 +703,7 @@ export async function viewFloor(main, fid, q) {
     // 자리의 모니터: 그 직원이 가장 최근에 보고한 산출물
     if (seat) {
       const p = WK.products.filter(p => p.by === seat.id && p.t <= hm(st.T)).pop(), last = evs.filter(e => e.actor === seat.id && e.ref && mins(e.t) <= st.T).pop();
-      if (p) popover(`<div class="eyebrow">${esc(W.staff.get(seat.id).title)} · ${p.t} 보고</div><p style="margin:6px 0"><b>${esc(p.claim)}</b></p><p class="small">${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p>
+      if (p) popover(`<div class="eyebrow">${esc(W.staff.get(seat.id).title)} · ${md(st.day)} ${p.t} 보고</div><p style="margin:6px 0"><b>${esc(p.claim)}</b></p><p class="small">${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p>
         <p class="small"><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span> ${esc(W.staff.get(p.to)?.title || '')}: ${esc(p.word)}</p>${last ? `<a class="small" style="color:var(--acc)" href="${last.ref}">관련 화면 →</a>` : ''}`, e.clientX, e.clientY);
       else if (last) location.hash = last.ref;
     }
@@ -718,9 +718,9 @@ export async function viewFloor(main, fid, q) {
     update(st.T, dt); lastT = st.T;
     render(st.T, now);
     if (focus) drawExit(c, focus);
-    main.querySelector('#clk').textContent = hm(st.T) + (br ? ' KST' : '');
+    main.querySelector('#clk').textContent = `${md(st.day)} ${hm(st.T)}` + (br ? ' KST' : '');
     { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
-    if (br) main.querySelector('#lclk').textContent = hm(local(st.T));
+    if (br) main.querySelector('#lclk').textContent = (() => { const m = st.T + br.off * 60, d = new Date(st.day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + Math.floor(m / 1440)); return `${d.getUTCMonth() + 1}.${d.getUTCDate()} ${hm(local(st.T))}`; })(); // 현지 날짜는 서울과 다를 수 있다
     if (document.activeElement !== rng) rng.value = Math.floor(st.T);
     renderInfo(st.T);
     requestAnimationFrame(frame);

@@ -2,7 +2,7 @@ import { tower } from './local.js';
 import { globe } from './globe.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, messenger, roomsOf, reactions, fav, signLog } from './util.js';
+import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog } from './util.js';
 import { playMeeting } from './meeting.js';
 import { playReport, playTalk } from './report.js';
 
@@ -169,9 +169,9 @@ async function work(el, D, P, S) {
   const who = i => S.get(i) ? `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(t2(S.get(i)))}</span></button>` : '';
   const ps = Wk.products.slice().reverse(), od = Wk.orders.slice().reverse();
   el.innerHTML = `${od.length ? `<h2 class="sec">회의에서 맡은 일 ${od.length}건</h2><div class="scroll-x"><table class="t"><tr><th>맡은 사람</th><th>할 일</th><th>정한 회의</th><th>상태</th></tr>
-    ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${esc(o.at.slice(5, 10))} ${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div>` : ''}
+    ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div>` : ''}
     <h2 class="sec" style="margin-top:22px">보고한 산출물 ${ps.length}건</h2>
-    ${ps.map(p => `<article class="panel post"><div><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span> <span class="small faint num">${esc(p.t)}</span> ${who(p.by)} <span class="faint">→</span> ${who(p.to)}</div>
+    ${ps.map(p => `<article class="panel post"><div><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span> <span class="small faint num">${md(D.date)} ${esc(p.t)}</span> ${who(p.by)} <span class="faint">→</span> ${who(p.to)}</div>
       <h3>${esc(p.claim)}</h3><p>${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p><p class="small"><b>${esc(t2(S.get(p.to)))}</b> ${esc(p.word)}</p>${p.order ? `<p class="small"><span class="tag gold">맡은 일</span> ${esc(p.order)}</p>` : ''}</article>`).join('') || '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
 }
 
@@ -203,7 +203,7 @@ export async function viewWorld(main, q) {
   try { [floors, roster] = await Promise.all([api('org/floors.json'), api('org/roster.json')]); } catch (e) { return loadErr(main, e.message); }
   const B = floors.floors.filter(f => f.branch);
   const staffOf = fid => roster.staff.filter(s => s.branch === fid);
-  const lt = off => { const n = nowKst(); const m = ((n.getHours() * 60 + n.getMinutes() + off * 60) % 1440 + 1440) % 1440; return [`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, m >= 520 && m < 1100]; };
+  const lt = off => { const n = nowKst(); const m = ((n.getHours() * 60 + n.getMinutes() + off * 60) % 1440 + 1440) % 1440; const D2 = new Date(+n + off * 60000); return [`${D2.getMonth() + 1}.${D2.getDate()} ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`, m >= 520 && m < 1100]; };
   const sel = q.get('c') && (B.find(f => f.id === q.get('c')) || B.find(f => f.branch.iso === q.get('c'))); // 지사 id 우선, 나라 번호도 받는다
   main.innerHTML = `<a class="back-tl" href="${sel ? '#/world' : '#/'}" aria-label="${sel ? '지구본으로 돌아가기' : '빌딩으로 돌아가기'}">BACK</a><div class="eyebrow">해외 · 해외 지사 ${B.length}곳</div>
     <h1 class="title">${sel ? `${esc(sel.branch.country)} · AURUM ${esc(sel.branch.city)} 지사` : '해외 지사'}</h1>

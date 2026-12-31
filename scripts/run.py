@@ -192,7 +192,7 @@ def quant_report(t0, stocks, bt):
 - 스킬 점수: 1 − (AURUM 오차 ÷ 기준선 오차). 0보다 크면 기준선보다 낫다.
 
 ## 출처
-[1] Yahoo Finance, 종목별 일봉(종가·시가·수정종가), https://finance.yahoo.com/quote/NVDA/history 외 22종목. 수집 시각 {kst(t0)} KST.
+[1] Yahoo Finance, 종목별 일봉(종가·시가·수정종가), https://finance.yahoo.com/quote/NVDA/history 외 22종목. 수집 시각 {t0:%Y-%m-%d} {kst(t0)} KST.
 """
     return reports.publish(rid, "quant", "퀀트 일보", title, "quant_2", body, [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/quote/NVDA/history"}],
                            [top[0]["ticker"], bot[0]["ticker"], vol[0][0]["ticker"]],
@@ -310,7 +310,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     state = "green" if quotes and (not col or not col["fail"]) else ("yellow" if quotes else "red")
     write_json(API / "summary.json", {
         "date": t0.date().isoformat(), "weekday": WD[t0.weekday()], "generated_at": t0.isoformat(timespec="minutes"),
-        "publish": {"state": state, "label": f"{kst(now_kst())} 기준 예측 게시" if state != "red" else "오늘 게시 실패",
+        "publish": {"state": state, "label": f"{now_kst().month}.{now_kst().day} {kst(now_kst())} 기준 예측 게시" if state != "red" else "오늘 게시 실패",
                     "detail": f"시세 {ok_n}/{len(stocks)}종목"},
         "daily": None, "daily_note": "",
         "headline": next(({k: r[k] for k in head_keys} for r in reps if r["kind"] == "daily"), None) or ({k: reps[0][k] for k in head_keys} if reps else None),
