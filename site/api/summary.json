@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "weekday": "목",
- "generated_at": "2026-12-31T18:05+09:00",
+ "generated_at": "2026-12-31T18:15+09:00",
  "publish": {
   "state": "green",
-  "label": "12.31 18:05 기준 예측 게시",
+  "label": "12.31 18:15 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -1427,8 +1427,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 366.1,
-   "chg": -1.25,
+   "price": 365.9,
+   "chg": -1.31,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1447,7 +1447,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 1.9,
+    "chg": 2.0,
     "status": "채점 완료",
     "actual": 370.75
    },
@@ -1489,7 +1489,7 @@
     "prev_median": 374.17,
     "band": 50,
     "conf_hit": 44.5,
-    "chg": 2.2,
+    "chg": 2.3,
     "status": "진행 중",
     "actual": null
    }
@@ -1501,8 +1501,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 145.06,
-   "chg": -1.36,
+   "price": 145.22,
+   "chg": -1.25,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1521,7 +1521,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 3.5,
+    "chg": 3.4,
     "status": "채점 완료",
     "actual": 147.06
    },
@@ -1542,7 +1542,7 @@
     "prev_median": 159.47,
     "band": 50,
     "conf_hit": 75.9,
-    "chg": 7.6,
+    "chg": 7.5,
     "status": "진행 중",
     "actual": null
    },
@@ -1563,7 +1563,7 @@
     "prev_median": 150.93,
     "band": 50,
     "conf_hit": 50.6,
-    "chg": 1.9,
+    "chg": 1.8,
     "status": "진행 중",
     "actual": null
    }
@@ -1575,8 +1575,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 450.25,
-   "chg": -0.72,
+   "price": 450.0,
+   "chg": -0.77,
    "tags": [],
    "close": {
     "hz": "close",
@@ -1595,7 +1595,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 0.1,
+    "chg": 0.2,
     "status": "채점 완료",
     "actual": 453.5
    },
