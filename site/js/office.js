@@ -189,6 +189,7 @@ function paintRoom(c, r, fl, books) {
       c.fillStyle = '#c9a24b'; for (let i = x + 40; i < x + w - 40; i += 26) c.fillRect(i, y + 92, 12, 1.6);
       c.fillStyle = '#4b3424'; rr(c, cx - 11, y + 80, 22, 13, 2); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(cx - 8, y + 83, 16, 2); // 연단
       for (const k of [-1, 1]) { const g = c.createRadialGradient(cx + k * 110, y + 60, 4, cx + k * 110, y + 60, 90); g.addColorStop(0, 'rgba(255,236,170,.22)'); g.addColorStop(1, 'rgba(255,236,170,0)'); c.fillStyle = g; c.fillRect(x + 6, y + 6, w - 12, 150); }
+      if (w > 800) for (let ry = y + 118; ry < y + hh - 14; ry += 22) for (let sx = x + 60; sx < x + w - 60; sx += 20) { if (Math.abs(sx - cx) < 22 || Math.abs(Math.abs(sx - cx) - w / 4) < 14) continue; c.fillStyle = '#5a1f24'; rr(c, sx, ry, 15, 12, 3); c.fill(); c.fillStyle = '#7a2a2f'; c.fillRect(sx + 2, ry + 2, 11, 5); } // 강당의 객석: 가운데와 양옆에 통로
       for (const k of [-1, 1]) { c.fillStyle = '#f4ecd6'; c.beginPath(); c.arc(cx + k * (w / 2 - 44), y + 62, 9, 0, 7); c.fill(); c.fillStyle = '#3d7448'; c.beginPath(); c.arc(cx + k * (w / 2 - 44), y + 56, 7, 0, 7); c.fill(); } // 꽃
       break;
     }
