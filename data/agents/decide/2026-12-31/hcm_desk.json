@@ -4,93 +4,103 @@
  "people": [
   {
    "id": "office_5_d",
-   "intent": "아침 회의만 짧게 마치고 오늘은 조용히 정리하겠다",
-   "coffee_with": [],
+   "intent": "현지 점심 전에 본사로 보낼 한 해 요약을 군더더기 없이 끝낸다.",
+   "coffee_with": [
+    "office_5_ops",
+    "office_5_l2"
+   ],
    "lunch_with": [
-    "office_5"
+    "office_5",
+    "office_5_l1"
    ],
    "talk": [
-    "한 줄로 정리하면요, 올해 고생 많았죠",
-    "내년엔 반려 좀 줄여야죠"
+    "한 줄로 정리하면요, 올해 우리 팀 잘 버텼어요.",
+    "본사는 추운데 여긴 연말에도 얼음 커피네요."
    ],
-   "topic": "연말 정리",
-   "meeting_stance": "agree",
-   "meeting_line": "한 줄로 정리하면요, 올해 지사 잘 버텼습니다",
+   "topic": "더운 나라의 연말",
+   "meeting_stance": "hold",
+   "meeting_line": "한 줄로 정리하면요, 근거가 아직 약합니다.",
+   "dm": {
+    "to": "lab_7",
+    "text": "호찌민입니다. 새해엔 현지 자료 더 보내겠습니다."
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_5_l1",
+   "intent": "현지 동향 메모에 반증 조건을 달아 지사장께 조용히 드린다.",
+   "coffee_with": [
+    "office_5_l2",
+    "office_5_ops"
+   ],
+   "lunch_with": [
+    "office_5",
+    "office_5_d"
+   ],
+   "talk": [
+    "저… 아까 메모를 엉뚱한 폴더에 넣었어요.",
+    "고양이가 폭죽 소리를 무서워해서 걱정이에요."
+   ],
+   "topic": "폭죽과 고양이",
+   "meeting_stance": "hold",
+   "meeting_line": "반증 조건은요? 그걸 적고 결론 내고 싶습니다.",
    "dm": null,
    "board": null,
    "rest": true
   },
   {
-   "id": "office_5_l1",
-   "intent": "반려된 건의 반증 조건을 다시 점검해 보겠다",
-   "coffee_with": [
-    "office_5_l2"
-   ],
-   "lunch_with": [
-    "office_5",
-    "office_5_l2",
-    "office_5_ops"
-   ],
-   "talk": [
-    "반증 조건은요? 그 건 다시 보고 싶어요",
-    "내년 첫 보고서 같이 봐주실래요?"
-   ],
-   "topic": "반려 복기",
-   "meeting_stance": "agree",
-   "meeting_line": "반려 건은 보완해서 다시 올리겠습니다",
-   "dm": {
-    "to": "office_5_d",
-    "text": "선임연구원님, 반려 건 조언 부탁드려요"
-   },
-   "board": null,
-   "rest": false
-  },
-  {
    "id": "office_5_l2",
-   "intent": "분위기 띄우면서 내년 현지 시장 아이디어를 밀어보겠다",
+   "intent": "현지 시장 분위기를 짧게 모으고 구운 빵으로 지사를 달랜다.",
    "coffee_with": [
     "office_5_ops",
     "office_5_l1"
    ],
    "lunch_with": [
     "office_5",
-    "office_5_ops",
-    "office_5_d"
+    "office_5_d",
+    "office_5_ops"
    ],
    "talk": [
-    "일단 커피부터요, 올해 마지막 커피죠",
-    "내년엔 현지 소비 쪽 더 파볼까요"
+    "일단 커피부터요. 한 해 마감은 그다음입니다.",
+    "빵이 부풀었으니 올해는 성공으로 치겠습니다."
    ],
-   "topic": "현지 시장",
-   "meeting_stance": "hold",
-   "meeting_line": "현지 시장 판단은 근거 더 보고 정하시죠",
-   "dm": null,
+   "topic": "빵과 연유 커피",
+   "meeting_stance": "agree",
+   "meeting_line": "현장 분위기는 제가 책임지고 전하겠습니다.",
+   "dm": {
+    "to": "office_5_l1",
+    "text": "고양이 걱정되시면 오늘 일찍 들어가 보세요."
+   },
    "board": {
-    "cat": "제안",
-    "title": "지사 연초 현장 탐방 제안",
-    "body": "새해 첫 주에 현지 시장을 함께 돌아보면 좋겠습니다. 근거는 현장에 있습니다."
+    "cat": "잡담",
+    "title": "호찌민 탕비실에 빵 있습니다",
+    "body": "모양은 가설 단계지만 맛은 검증을 마쳤습니다. 본사 분들께는 마음만 먼저 보내 드립니다."
    },
    "rest": false
   },
   {
    "id": "office_5_ops",
-   "intent": "연말 운영 정산 마무리하고 동료들과 수다로 한 해 정리하겠다",
+   "intent": "통과된 동향 보고를 정리하고 지사 연휴 당번표를 확정한다.",
    "coffee_with": [
-    "office_5_l2"
+    "office_5_l2",
+    "office_5_d"
    ],
    "lunch_with": [
     "office_5",
-    "office_5_l2",
     "office_5_l1"
    ],
    "talk": [
-    "정산 거의 끝났어요, 반증 조건은요?",
-    "내년 사무실 배치 바꿔볼까요"
+    "보고 통과됐는데 떨려서 두 번 읽었어요.",
+    "당번표에 제 이름을 두 번 넣을 뻔했네요."
    ],
-   "topic": "운영 정산",
+   "topic": "연휴 당번표",
    "meeting_stance": "agree",
-   "meeting_line": "연말 운영 정산은 오늘 마감합니다",
-   "dm": null,
+   "meeting_line": "반증 조건은요? 그것만 적으면 저도 찬성입니다.",
+   "dm": {
+    "to": "office_5",
+    "text": "동향 보고 통과됐습니다. 당번표도 곧 드릴게요."
+   },
    "board": null,
    "rest": false
   }

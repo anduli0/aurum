@@ -4,312 +4,365 @@
  "people": [
   {
    "id": "mu_biz_ra",
-   "intent": "기분이 좋아 사업 자료를 세 번 검산한다",
+   "intent": "아침에 못 낀 만큼 오후엔 사업 자료를 세 번 검산해 올린다.",
    "coffee_with": [
-    "mu_biz"
+    "mu_biz",
+    "intc_fin_ra"
    ],
    "lunch_with": [
     "mu_biz",
-    "mu_sr"
+    "alab_fin",
+    "amd_fin_ra"
    ],
    "talk": [
-    "결론부터 말씀드리면 다 맞아요",
-    "오늘 커피 제가 살게요"
+    "결론부터 말씀드리면 떡국은 제가 끓입니다",
+    "딱히 챙긴 건 아니고, 커피가 남아서요"
    ],
-   "topic": "검산",
+   "topic": "새해 떡국",
    "meeting_stance": "agree",
-   "meeting_line": "검산 끝났고 결론 그대로입니다",
-   "dm": null,
+   "meeting_line": "결론부터 말씀드리면 자료는 준비됐습니다.",
+   "dm": {
+    "to": "mu_biz",
+    "text": "검산 끝난 표 보냈어요. 급하진 않으세요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "mu_fin",
-   "intent": "원칙대로 재무 숫자를 검산하며 하루 보낸다",
+   "intent": "연말 마감표를 원칙대로 다시 맞추고 새해 첫 글씨를 구상한다.",
    "coffee_with": [
-    "mu_fin_ra"
-   ],
-   "lunch_with": [
     "mu_fin_ra",
     "mu_sr"
    ],
-   "talk": [
-    "숫자로 말씀드리면 이상 없어요",
-    "연말에도 원칙은 그대로죠"
+   "lunch_with": [
+    "mu_fin_ra",
+    "mu_biz"
    ],
-   "topic": "재무 검산",
+   "talk": [
+    "새해 첫 글씨는 검산 두 글자로 쓰려고요",
+    "어시스턴트님 자료 덕에 아침이 편했습니다"
+   ],
+   "topic": "신년 휘호",
    "meeting_stance": "agree",
-   "meeting_line": "숫자로 보면 이상 없습니다",
+   "meeting_line": "숫자로 말씀드리면요, 재무 항목은 다 맞습니다.",
    "dm": null,
-   "board": null,
+   "board": {
+    "cat": "칭찬",
+    "title": "아침 자료 정리 고맙습니다",
+    "body": "마이크론 재무 어시스턴트님 자료는 출처 칸이 비어 있던 적이 없습니다. 덕분에 올해 마지막 점검도 한 번에 끝났습니다."
+   },
    "rest": false
   },
   {
    "id": "mu_fin_ra",
-   "intent": "조용히 질문 목록을 만들어 선배께 묻는다",
+   "intent": "궁금했던 가정 하나를 조용히 여쭙고 퇴근길 전시를 고른다.",
    "coffee_with": [
-    "mu_fin"
+    "mu_fin",
+    "amd_biz"
    ],
    "lunch_with": [
     "mu_fin",
-    "mu_biz"
+    "nvda_fin_ra"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 궁금해요",
-    "질문 하나만 드려도 될까요?"
+    "연휴에 조용한 전시 하나 보고 오려고요",
+    "저, 재고 가정은 어디서 온 걸까요?"
    ],
-   "topic": "질문",
-   "meeting_stance": "agree",
-   "meeting_line": "숫자 기준만 확인하고 싶습니다",
+   "topic": "연휴 전시",
+   "meeting_stance": "hold",
+   "meeting_line": "그 가정의 출처를 한 번만 더 여쭤도 될까요?",
    "dm": {
-    "to": "mu_fin",
-    "text": "오늘 잠깐 질문 드려도 될까요?"
+    "to": "nvda_fin_ra",
+    "text": "혹시 연휴에 같이 볼 전시 있으세요?"
    },
    "board": null,
    "rest": false
   },
   {
    "id": "mu_sr",
-   "intent": "자신 있는 가설을 지키며 경쟁 수석을 의식한다",
+   "intent": "아침 보고는 끝났으니 내 가설의 약한 고리를 직접 찔러 본다.",
    "coffee_with": [
-    "head_semi"
+    "head_semi",
+    "mu_biz"
    ],
    "lunch_with": [
     "mu_fin",
     "mu_biz",
-    "head_semi"
+    "amd_fin_ra"
    ],
    "talk": [
-    "이건 가설입니다만 근거는 있어요",
-    "올해 승인 건은 자신 있습니다"
+    "지쳐 보였다니요, 양파 썰다 온 얼굴입니다",
+    "이건 가설입니다만, 올해 팀은 꽤 좋았어요"
    ],
-   "topic": "가설 검증",
+   "topic": "한 해 복기",
    "meeting_stance": "hold",
-   "meeting_line": "이건 가설이지만 쉽게 접진 않겠습니다",
-   "dm": null,
+   "meeting_line": "이건 가설입니다. 틀릴 조건부터 적어 두죠.",
+   "dm": {
+    "to": "nvda_fin",
+    "text": "표정 봤어요. 오늘은 일찍 들어가세요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "nvda_biz",
-   "intent": "출처부터 확인하며 반대 논리를 세운다",
+   "intent": "낙관이 과한지 반대편 근거를 먼저 모아 연초 메모에 적는다.",
    "coffee_with": [
-    "nvda_biz_ra"
+    "nvda_biz_ra",
+    "amd_sr"
    ],
    "lunch_with": [
-    "nvda_biz_ra",
-    "nvda_sr"
+    "nvda_sr",
+    "nvda_fin"
    ],
    "talk": [
-    "출처부터 볼게요, 그다음 얘기해요",
-    "반대 논리도 하나 있습니다"
+    "고양이가 연말 보고서 위에서 잡니다",
+    "다들 좋다고 할 때 반론을 적어 둡니다"
    ],
-   "topic": "출처 확인",
-   "meeting_stance": "agree",
-   "meeting_line": "출처 확인 후 의견 드리겠습니다",
+   "topic": "반대 논리",
+   "meeting_stance": "hold",
+   "meeting_line": "출처부터 볼게요. 반대 근거도 같이 싣겠습니다.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "nvda_biz_ra",
-   "intent": "열정적으로 숫자를 검산하고 마무리한다",
+   "intent": "오후 검산만 끝내면 가볍다, 새해 첫 러닝 모임을 꾸려 본다.",
    "coffee_with": [
-    "nvda_biz"
+    "intc_fin_ra",
+    "intc_fin"
    ],
    "lunch_with": [
-    "nvda_biz",
-    "intc_fin_ra"
+    "intc_fin_ra",
+    "intc_biz",
+    "nvda_biz"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 다 맞췄어요",
-    "내년도 재밌을 것 같아요"
+    "새해 첫 새벽에 같이 뛰실 분 계세요?",
+    "천천히 뛰어도 완주면 된 거죠"
    ],
-   "topic": "내년 기대",
+   "topic": "새해 러닝",
    "meeting_stance": "agree",
-   "meeting_line": "숫자는 세 번 맞춰 봤습니다",
-   "dm": null,
-   "board": null,
+   "meeting_line": "좋습니다, 검산은 제가 한 번 더 맡겠습니다.",
+   "dm": {
+    "to": "intc_fin_ra",
+    "text": "새해 첫 러닝 같이 가요. 천천히 뛸게요!"
+   },
+   "board": {
+    "cat": "잡담",
+    "title": "새해 첫 새벽 러닝 같이 하실 분",
+    "body": "기록은 안 재고 해 뜨는 것만 보고 옵니다. 끝나고 따뜻한 국물은 제가 찾아 두겠습니다."
+   },
    "rest": false
   },
   {
    "id": "nvda_fin",
-   "intent": "지쳐서 오늘은 무리하지 않고 쉬어 간다",
-   "coffee_with": [],
+   "intent": "지친 게 티가 났으니 급한 확인만 끝내고 잠깐 숨을 돌린다.",
+   "coffee_with": [
+    "nvda_fin_ra",
+    "tsm_fin_ra"
+   ],
    "lunch_with": [
-    "nvda_fin_ra"
+    "nvda_fin_ra",
+    "alab_biz_ra"
    ],
    "talk": [
-    "리스크부터 봅시다... 천천히요",
-    "오늘은 좀 쉬어야겠어요"
+    "아까 텀블러 대신 연필꽂이 들고 왔어요",
+    "제 체력 리스크부터 봐야겠어요, 하하"
    ],
-   "topic": "컨디션",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크만 짚고 넘어가겠습니다",
-   "dm": null,
+   "topic": "연말 피로",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 급한 것만 오늘 하시죠.",
+   "dm": {
+    "to": "nvda_fin_ra",
+    "text": "저 잠깐 쉬고 올게요. 표만 봐 주세요."
+   },
    "board": null,
    "rest": true
   },
   {
    "id": "nvda_fin_ra",
-   "intent": "선배 몫까지 재무 표를 정리해 둔다",
+   "intent": "담당 선배가 지쳐 보이니 남은 표는 내가 정리해 둔다.",
    "coffee_with": [
-    "nvda_fin"
-   ],
-   "lunch_with": [
     "nvda_fin",
     "mu_fin_ra"
    ],
-   "talk": [
-    "근거 등급이 뭐죠? 표에 넣을게요",
-    "선배님 쉬세요, 제가 할게요"
+   "lunch_with": [
+    "nvda_fin",
+    "mu_fin_ra",
+    "alab_fin"
    ],
-   "topic": "표 정리",
+   "talk": [
+    "오늘 밤 딸 와인, 후보를 표로 뽑았어요",
+    "선배님, 말 말고 이 표만 봐 주세요"
+   ],
+   "topic": "송년 와인",
    "meeting_stance": "agree",
-   "meeting_line": "표로 근거 등급 붙여 두었습니다",
+   "meeting_line": "근거 등급은 표 맨 오른쪽 칸에 적었습니다.",
    "dm": {
-    "to": "nvda_fin",
-    "text": "재무 표는 제가 정리해 두겠습니다"
+    "to": "mu_fin_ra",
+    "text": "전시 좋죠! 끝나고 와인 한 잔도 어때요?"
    },
-   "board": {
-    "cat": "질문",
-    "title": "근거 등급 표기 기준 문의",
-    "body": "재무 표에 근거 등급을 넣을 때 기준이 팀마다 다른 것 같습니다. 공통 기준이 있을까요?"
-   },
+   "board": null,
    "rest": false
   },
   {
    "id": "nvda_sr",
-   "intent": "팀 결론을 한 장으로 줄여 과장께 올린다",
+   "intent": "올해 틀린 판단까지 한 장으로 줄여 과장님께 드리고 끝낸다.",
    "coffee_with": [
-    "head_semi"
+    "head_semi",
+    "nvda_biz"
    ],
    "lunch_with": [
     "nvda_biz",
-    "nvda_fin",
-    "head_semi"
+    "tsm_biz",
+    "mu_biz"
    ],
    "talk": [
-    "확인하고 다시 올게요, 한 장으로요",
-    "올해 마무리는 확실히 하죠"
+    "반려된 보고 세 건, 이유를 한 장에 모았어요",
+    "원두 새로 볶은 게 있는데 한 잔 하시죠"
    ],
-   "topic": "연간 결론",
+   "topic": "올해 한 장",
    "meeting_stance": "agree",
-   "meeting_line": "한 장으로 정리해 다시 올리겠습니다",
+   "meeting_line": "제 판단은 그대로입니다. 틀릴 조건도 적었습니다.",
    "dm": {
     "to": "head_semi",
-    "text": "연간 정리 한 장 오후에 드리겠습니다"
+    "text": "올해 복기 한 장으로 줄여 올리겠습니다."
    },
    "board": null,
    "rest": false
   },
   {
    "id": "tsm_biz",
-   "intent": "반대 논리부터 세워 사업 가정을 점검한다",
+   "intent": "내 의견의 허점을 먼저 찾아 고치고 연초 훈련표도 완성한다.",
    "coffee_with": [
-    "tsm_biz_ra"
+    "tsm_biz_ra",
+    "alab_fin_ra"
    ],
    "lunch_with": [
+    "tsm_fin_ra",
     "tsm_biz_ra",
     "tsm_sr"
    ],
    "talk": [
-    "리스크부터 봅시다, 하나씩요",
-    "완벽하진 않아도 꼼꼼히 했어요"
+    "마라톤도 보고서도 후반이 문제더라고요",
+    "제 메모에서 약한 문단 하나 찾았습니다"
    ],
-   "topic": "사업 가정",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크 항목은 정리해 두었습니다",
+   "topic": "후반 집중력",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 고객사 가정이 아직 약합니다.",
    "dm": null,
-   "board": null,
+   "board": {
+    "cat": "제안",
+    "title": "의견서 끝에 반대 근거 한 줄",
+    "body": "새해부터 모든 의견서 끝에 가장 강한 반대 근거를 한 줄씩 넣으면 어떨까요. 나중에 복기할 때 훨씬 빠를 것 같습니다."
+   },
    "rest": false
   },
   {
    "id": "tsm_biz_ra",
-   "intent": "옆자리와 떠들며 내 판단을 밀어붙인다",
+   "intent": "옆자리와 수다 떨며 정리하되 자료 속도는 제일 빠르게 간다.",
    "coffee_with": [
-    "tsm_biz"
+    "amd_sr",
+    "amd_fin_ra"
    ],
    "lunch_with": [
-    "tsm_biz",
+    "amd_sr",
+    "intc_biz",
     "nvda_fin_ra"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 들어 보세요",
-    "올해 마지막 날이네요, 다들 수고요"
+    "제 화분이 올해 저보다 더 컸어요",
+    "제 판단은 이렇습니다, 후식은 필수예요"
    ],
-   "topic": "연말",
+   "topic": "화분 자랑",
    "meeting_stance": "agree",
-   "meeting_line": "제 판단은 정리해서 드리겠습니다",
-   "dm": null,
+   "meeting_line": "제 판단은 이렇습니다. 지금 자료로 충분합니다.",
+   "dm": {
+    "to": "amd_sr",
+    "text": "수석님 자리 화분, 연휴 전에 물 줄게요!"
+   },
    "board": {
     "cat": "잡담",
-    "title": "올해 마지막 날 인사",
-    "body": "반도체 데스크 여러분 한 해 수고 많으셨습니다. 내년에도 즐겁게 일해요."
+    "title": "연휴 전 화분 물 주기 잊지 마세요",
+    "body": "다들 숫자는 세 번 보시면서 화분은 한 번도 안 보시더라고요. 퇴근 전에 자리 화분 한 번씩만 봐 주세요."
    },
    "rest": false
   },
   {
    "id": "tsm_fin",
-   "intent": "원칙에 어긋난 숫자는 끝까지 보류하기로 한다",
+   "intent": "연말이라고 풀어지지 않고 마감 서류의 빈칸부터 메운다.",
    "coffee_with": [
-    "tsm_fin_ra"
+    "tsm_fin_ra",
+    "intc_biz_ra"
    ],
    "lunch_with": [
     "tsm_fin_ra",
-    "tsm_sr"
+    "tsm_sr",
+    "tsm_biz"
    ],
    "talk": [
-    "결론부터 말씀드리면 아직입니다",
-    "원칙은 연말에도 같아요"
+    "결론부터 말씀드리면 오늘도 평일입니다",
+    "연휴엔 산에 가요, 말은 적게 하려고요"
    ],
-   "topic": "원칙",
+   "topic": "마감 원칙",
    "meeting_stance": "hold",
-   "meeting_line": "결론부터 말씀드리면 보류입니다",
+   "meeting_line": "결론부터 말씀드리면 확인 전엔 못 올립니다.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "tsm_fin_ra",
-   "intent": "표로 반대 시나리오를 정리해 선배께 드린다",
+   "intent": "선배들과 다르게 본 지점을 표 하나로 정중하게 내민다.",
    "coffee_with": [
-    "tsm_fin"
+    "tsm_fin",
+    "amd_biz_ra"
    ],
    "lunch_with": [
     "tsm_fin",
-    "tsm_biz"
+    "tsm_biz",
+    "amd_fin"
    ],
    "talk": [
-    "반대로 생각해 보면요, 이 표 보세요",
-    "오늘은 차분하게 마무리해요"
+    "반대로 생각해 보면요, 쉬는 것도 훈련이죠",
+    "제가 부족해서 표를 두 개 만들었습니다"
    ],
-   "topic": "반대 시나리오",
-   "meeting_stance": "agree",
-   "meeting_line": "반대 시나리오 표 붙여 두었습니다",
-   "dm": null,
+   "topic": "다른 시각",
+   "meeting_stance": "hold",
+   "meeting_line": "반대로 생각해 보면요, 이 줄이 먼저 흔들립니다.",
+   "dm": {
+    "to": "tsm_fin",
+    "text": "빈칸 두 곳 채웠습니다. 확인 부탁드려요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "tsm_sr",
-   "intent": "말없이 표로 승부하며 경쟁 수석을 견제한다",
+   "intent": "말은 아끼고 표를 다듬는다, 팀원들은 제때 보내 준다.",
    "coffee_with": [
-    "tsm_fin"
+    "head_semi",
+    "intc_sr"
    ],
    "lunch_with": [
     "tsm_biz",
     "tsm_fin",
-    "head_semi"
+    "intc_sr"
    ],
    "talk": [
-    "반증 조건은요? 그거면 됩니다",
-    "팀원들 올해 고마웠어요"
+    "다들 고생했습니다. 커피는 제가 사죠",
+    "연휴엔 수영장 레인이 비어서 좋습니다"
    ],
-   "topic": "반증 조건",
+   "topic": "팀 챙기기",
    "meeting_stance": "hold",
-   "meeting_line": "반증 조건이 약해 보류합니다",
-   "dm": null,
+   "meeting_line": "반증 조건은요? 그것만 적히면 찬성입니다.",
+   "dm": {
+    "to": "tsm_biz",
+    "text": "오늘은 정시에 들어가세요. 표는 제가 봅니다."
+   },
    "board": null,
    "rest": false
   }

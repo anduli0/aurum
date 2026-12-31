@@ -4,23 +4,27 @@
  "people": [
   {
    "id": "head_semi",
-   "intent": "과장급 회의에서 반도체 리스크를 한 장으로 밀어붙인다",
+   "intent": "AMD와 인텔 점검 결과를 리스크 순으로 한 장에 묶어 끝낸다.",
    "coffee_with": [
+    "intc_sr",
     "tsm_sr"
    ],
    "lunch_with": [
-    "intc_sr",
-    "tsm_sr",
-    "nvda_sr"
+    "nvda_sr",
+    "amd_sr",
+    "alab_sr"
    ],
    "talk": [
-    "리스크부터 봅시다, 한 장 준비했어요",
-    "내년엔 반도체가 더 앞서갑니다"
+    "수출 통제 일정은 연휴에도 눈을 떼면 안 됩니다.",
+    "새해엔 옆 과보다 먼저, 더 정확하게 갑시다."
    ],
-   "topic": "반도체 리스크",
+   "topic": "연휴 중 리스크",
    "meeting_stance": "hold",
-   "meeting_line": "리스크부터 봅시다, 그 결론엔 동의 못 합니다",
-   "dm": null,
+   "meeting_line": "리스크부터 봅시다. 수출 통제 일정이 먼저입니다.",
+   "dm": {
+    "to": "intc_sr",
+    "text": "심층 점검 좋았습니다. 리스크만 한 장 주세요."
+   },
    "board": null,
    "rest": false
   }

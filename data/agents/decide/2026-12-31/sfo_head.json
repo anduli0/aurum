@@ -1,0 +1,22 @@
+{
+ "team": "sfo_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_12",
+   "intent": "현지는 아직 30일 저녁이니 화이트보드에 내일 할 일만 적고 쉰다",
+   "coffee_with": [],
+   "lunch_with": [],
+   "talk": [
+    "본사는 31일인데 저는 아직 어제에 있네요",
+    "보드마카 뚜껑을 또 어디 뒀는지 모르겠어요"
+   ],
+   "topic": "하루 늦은 연말",
+   "meeting_stance": "agree",
+   "meeting_line": "숫자로 말씀드리면요, 확인된 것만 쓰겠습니다",
+   "dm": null,
+   "board": null,
+   "rest": true
+  }
+ ]
+}

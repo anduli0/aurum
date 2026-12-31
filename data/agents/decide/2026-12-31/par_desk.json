@@ -4,94 +4,105 @@
  "people": [
   {
    "id": "office_2_d",
-   "intent": "화이트보드로 정리해 지사장께 먼저 보고한다",
+   "intent": "파리는 아직 새벽이니 아침 회의 전에 서울에 물을 것부터 적는다.",
    "coffee_with": [
+    "office_2",
     "office_2_l2"
    ],
    "lunch_with": [
-    "office_2",
     "office_2_l2",
-    "lab_3"
+    "office_2_l1"
    ],
    "talk": [
-    "확인하고 다시 올게요, 꼼꼼히요",
-    "올해 파리 성과 괜찮았죠"
+    "본사는 벌써 오후라 마음이 급해지네요",
+    "새해 첫날엔 센강 따라 길게 뛸 겁니다"
    ],
-   "topic": "지사 성과",
-   "meeting_stance": "agree",
-   "meeting_line": "확인하고 다시 보고드리겠습니다",
-   "dm": null,
+   "topic": "서울과 시차",
+   "meeting_stance": "hold",
+   "meeting_line": "확인하고 다시 올게요. 서울 답이 아직입니다.",
+   "dm": {
+    "to": "lab_3",
+    "text": "실장님, 세미나 자료 받아 볼 수 있을까요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_2_l1",
-   "intent": "근거가 약한 안건에는 확신 없이 동의하지 않는다",
+   "intent": "날이 밝으면 화이트보드에 올해 근거들을 등급별로 옮겨 본다.",
    "coffee_with": [
-    "office_2_ops"
+    "office_2_ops",
+    "office_2_d"
    ],
    "lunch_with": [
     "office_2_ops",
+    "office_2_d",
     "office_2_l2"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 꼭 봐야 해요",
-    "다들 올해 고생 많으셨어요"
+    "파견 선임님, 연말에 집 그립지 않으세요?",
+    "오늘 밤 식사 자리 비면 저희 집에 오세요"
    ],
-   "topic": "근거 등급",
-   "meeting_stance": "hold",
-   "meeting_line": "근거 등급이 낮아 보류하겠습니다",
-   "dm": null,
+   "topic": "파리의 송년",
+   "meeting_stance": "agree",
+   "meeting_line": "근거 등급이 뭐죠? 낮은 것만 새해로 넘겨요.",
+   "dm": {
+    "to": "office_2_d",
+    "text": "오늘 저녁 혼자시면 저희랑 드세요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_2_l2",
-   "intent": "팀 승인 성과를 동료들과 나누며 마무리한다",
+   "intent": "새벽 러닝 뒤 일찍 나가 현지 시장 연말 일정부터 확인한다.",
    "coffee_with": [
-    "office_2_d"
+    "office_2_d",
+    "office_2"
    ],
    "lunch_with": [
-    "office_2_d",
-    "office_2_l1"
+    "office_2",
+    "office_2_d"
    ],
    "talk": [
-    "리스크부터 봅시다, 그래도 좋아요",
-    "파견 선임님 자료 덕 봤어요"
+    "새벽 강변은 벌써 폭죽 준비로 바빠요",
+    "이번 달 노트는 제가 제일 많이 냈을걸요"
    ],
-   "topic": "팀 성과",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크 항목 정리해 두었습니다",
+   "topic": "강변 새벽",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 연말은 거래가 얇습니다.",
    "dm": null,
-   "board": {
-    "cat": "칭찬",
-    "title": "파견 선임연구원님 감사합니다",
-    "body": "올해 파견 선임연구원님 자료 덕분에 현지 분석이 수월했습니다. 감사드립니다."
-   },
+   "board": null,
    "rest": false
   },
   {
    "id": "office_2_ops",
-   "intent": "새벽에 나와 회의 운영을 미리 챙긴다",
+   "intent": "먼저 나가 난방과 회의실을 챙기고 모두 일찍 보낼 궁리를 한다.",
    "coffee_with": [
-    "office_2_l1"
+    "office_2",
+    "office_2_l2"
    ],
    "lunch_with": [
     "office_2",
-    "office_2_l1"
+    "office_2_l1",
+    "office_2_d"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 순서 바꾸죠",
-    "새벽에 오니 조용해서 좋네요"
+    "오늘 회의는 짧게요, 다들 마음은 저녁이죠",
+    "막차 시간표는 문 옆에 붙여 두겠습니다"
    ],
-   "topic": "회의 운영",
+   "topic": "연말 귀가길",
    "meeting_stance": "agree",
-   "meeting_line": "제 판단으로는 안건 순서를 바꾸죠",
+   "meeting_line": "제 판단은 이렇습니다. 짧게 하고 일찍 갑시다.",
    "dm": {
     "to": "office_2",
-    "text": "아침 회의 안건 순서 제안드립니다"
+    "text": "오늘은 조기 퇴근이 맞다고 봅니다."
    },
-   "board": null,
+   "board": {
+    "cat": "제안",
+    "title": "본사와 지사 회의, 시차표 하나로",
+    "body": "서울이 오후일 때 파리는 아직 새벽이라 답이 늦어 보일 수 있습니다. 요청에 현지 마감 시각을 같이 적어 주시면 좋겠습니다."
+   },
    "rest": false
   }
  ]

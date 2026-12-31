@@ -4,9 +4,10 @@
  "people": [
   {
    "id": "head_bigtech",
-   "intent": "애플·메타 심층 분석을 화이트보드로 정리하고 과장급 회의에 들어간다",
+   "intent": "메타 심층 분석을 마무리하고, 수석들 표정을 살펴 일찍 보내겠다.",
    "coffee_with": [
-    "goog_sr"
+    "goog_sr",
+    "meta_sr"
    ],
    "lunch_with": [
     "goog_sr",
@@ -14,15 +15,15 @@
     "aapl_sr"
    ],
    "talk": [
-    "이건 가설입니다만, 애플은 보수적으로 봅시다",
-    "연말인데 다들 마무리 잘하고 계시죠?"
+    "마들렌을 구워 왔습니다. 하나씩 드세요",
+    "말은 줄이고 화이트보드에 그려 보겠습니다"
    ],
-   "topic": "애플 심층 분석",
+   "topic": "연말 마들렌",
    "meeting_stance": "agree",
-   "meeting_line": "이건 가설입니다, 반증 조건부터 보겠습니다",
+   "meeting_line": "이건 가설입니다. 보드에 적고 하나씩 지웁시다",
    "dm": {
     "to": "meta_sr",
-    "text": "오후 메타 분석 전에 화이트보드 잠깐 쓰시죠"
+    "text": "분석 끝나면 보드 앞에서 잠깐만 봅시다"
    },
    "board": null,
    "rest": false

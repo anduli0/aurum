@@ -4,75 +4,82 @@
  "people": [
   {
    "id": "sns_0",
-   "intent": "새벽부터 발언 흐름을 정리해 회의를 이끈다",
+   "intent": "오전에 막힌 질문의 근거를 채우고 팀원들은 제때 보낸다.",
    "coffee_with": [
-    "sns_3"
+    "sns_3",
+    "sns_1"
    ],
    "lunch_with": [
-    "sns_3",
     "sns_1",
-    "sns_2"
+    "sns_3"
    ],
    "talk": [
-    "리스크부터 봅시다, 연말 발언 많아요",
-    "행간 읽기 회의 전에 정리 끝내죠"
+    "오전에 답 못 한 건 제 책임입니다.",
+    "난방 꺼지기 전에 화분부터 옮겨야겠네요."
    ],
-   "topic": "연말 발언",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크부터 짚고 정리하겠습니다",
+   "topic": "오전 보완 건",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 근거가 빈 말은 빼겠습니다.",
    "dm": {
-    "to": "client_head",
-    "text": "본부장님, 연말 여론 요약 오후에 드릴게요"
+    "to": "sns_1",
+    "text": "보완 자료 좋았어요. 제시간에 가세요."
    },
    "board": null,
    "rest": false
   },
   {
    "id": "sns_1",
-   "intent": "화이트보드로 정책 인사 발언을 정리한다",
+   "intent": "보완 지시받은 발언을 화이트보드에 펼쳐 빈틈을 메운다.",
    "coffee_with": [
-    "sns_1_ra"
+    "sns_1_ra",
+    "sns_0"
    ],
    "lunch_with": [
     "sns_1_ra",
-    "sns_0",
-    "sns_3"
+    "sns_0"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 발언 건수가요",
-    "화이트보드에 정리해 뒀어요"
+    "그 질문, 원문에 답이 숨어 있을 것 같아요.",
+    "한 수 물러 주는 바둑은 없잖아요."
    ],
-   "topic": "정책 발언",
+   "topic": "발언 속 빈칸",
    "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 큰 변화 없습니다",
-   "dm": null,
+   "meeting_line": "보완 자료로 빈 근거는 제가 메우겠습니다.",
+   "dm": {
+    "to": "sns_0",
+    "text": "다음 질문은 제가 먼저 막아 보겠습니다."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "sns_1_ra",
-   "intent": "체크리스트로 발언 기록을 빠짐없이 챙긴다",
+   "intent": "발언 원문 대조표를 하나씩 지우며 빠진 문장을 찾는다.",
    "coffee_with": [
-    "sns_2_ra"
+    "sns_2_ra",
+    "sns_1"
    ],
    "lunch_with": [
     "sns_2_ra",
     "sns_1"
    ],
    "talk": [
-    "반증 조건은요? 이 해석에요",
-    "체크리스트 다 지웠어요"
+    "빠진 문장 하나가 결론을 바꾸더라고요.",
+    "새해 첫 글씨로 뭘 쓰실 거예요?"
    ],
-   "topic": "발언 기록",
-   "meeting_stance": "agree",
-   "meeting_line": "기록 누락 없이 정리했습니다",
-   "dm": null,
+   "topic": "새해 첫 붓글씨",
+   "meeting_stance": "hold",
+   "meeting_line": "발언 하나로는 약합니다. 반증 조건은요?",
+   "dm": {
+    "to": "sns_2_ra",
+    "text": "새해 첫 붓글씨, 같이 쓰실래요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "sns_2",
-   "intent": "헤드폰 끼고 경영진 발언을 냉정하게 분석한다",
+   "intent": "헤드폰을 끼고 경영진 발언표를 완결해 군더더기 없이 끝낸다.",
    "coffee_with": [
     "sns_2_ra"
    ],
@@ -81,82 +88,88 @@
     "sns_0"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 발언만으론요",
-    "연말 발언은 과장이 많아요"
+    "발언은 많은데 그래서 숫자가 뭐였습니까?",
+    "연말 인사말은 분석 대상에서 뺐습니다."
    ],
-   "topic": "경영진 발언",
-   "meeting_stance": "agree",
-   "meeting_line": "숫자 뒷받침 없는 발언은 걸러냅시다",
+   "topic": "말과 숫자의 차이",
+   "meeting_stance": "hold",
+   "meeting_line": "인사말은 빼고 숫자가 붙은 발언만 남기죠.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "sns_2_ra",
-   "intent": "질문부터 던지며 연말 발언을 훑어본다",
+   "intent": "한 해치 발언 파일에 이름표를 붙이고 느긋하게 마감한다.",
    "coffee_with": [
-    "sns_1_ra"
-   ],
-   "lunch_with": [
     "sns_1_ra",
     "sns_2"
    ],
-   "talk": [
-    "이 발언, 왜 지금 나왔을까요?",
-    "AURUM답게 갑시다, 천천히요"
+   "lunch_with": [
+    "sns_1_ra",
+    "sns_3_ra"
    ],
-   "topic": "발언 배경",
+   "talk": [
+    "경영진도 오늘은 복 많이 받으라네요.",
+    "제 마라톤 기록은 비공개 발언입니다."
+   ],
+   "topic": "비공개 발언",
    "meeting_stance": "agree",
-   "meeting_line": "질문 하나 드리고 정리하겠습니다",
+   "meeting_line": "AURUM답게, 말보다 근거로 가겠습니다.",
    "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "올해 가장 많이 본 말",
+    "body": "경영진 발언을 모으다 보니 흥분된다는 표현이 유난히 눈에 익습니다. 저도 연휴가 매우 흥분됩니다."
+   },
+   "rest": true
+  },
+  {
+   "id": "sns_3",
+   "intent": "여론 표본의 쏠림을 세 번 검산하고 여러 팀에 새해 인사한다.",
+   "coffee_with": [
+    "sns_3_ra",
+    "reg_2"
+   ],
+   "lunch_with": [
+    "sns_3_ra",
+    "reg_2"
+   ],
+   "talk": [
+    "반대로 보면요, 조용한 여론도 신호입니다.",
+    "연휴 뒤에 코트 한번 잡으시죠."
+   ],
+   "topic": "연말 여론 착시",
+   "meeting_stance": "hold",
+   "meeting_line": "연말엔 글이 줄어 표본이 쏠릴 수 있습니다.",
+   "dm": {
+    "to": "reg_2",
+    "text": "올해 뉴스 대조 고마웠습니다. 또 뵙죠."
+   },
    "board": null,
    "rest": false
   },
   {
-   "id": "sns_3",
-   "intent": "데이터를 세 번 검산해 행간 회의에 낸다",
-   "coffee_with": [
-    "sns_3_ra",
-    "sns_0"
-   ],
-   "lunch_with": [
-    "sns_3_ra",
-    "sns_0",
-    "reg_2"
-   ],
-   "talk": [
-    "반대로 생각해 보면요, 표본이 적어요",
-    "검산 세 번 끝났어요"
-   ],
-   "topic": "SNS 데이터",
-   "meeting_stance": "agree",
-   "meeting_line": "반대로 보면 표본 한계가 있습니다",
-   "dm": null,
-   "board": {
-    "cat": "제안",
-    "title": "연말 SNS 데이터 표본 점검",
-    "body": "연휴 기간 데이터는 표본이 적습니다. 해석 시 주의 부탁드립니다."
-   },
-   "rest": false
-  },
-  {
    "id": "sns_3_ra",
-   "intent": "헤드폰 끼고 데이터 검증에 몰두한다",
+   "intent": "연휴 중에도 끊기지 않게 수집 설정을 꼼꼼히 확인한다.",
    "coffee_with": [
     "sns_3"
    ],
    "lunch_with": [
     "sns_3",
-    "sns_1_ra"
+    "sns_0"
    ],
    "talk": [
-    "반증 조건은요? 이 추세요",
-    "완벽하게 다시 돌려볼게요"
+    "수집은 멈추지 않아야 연휴가 편합니다.",
+    "드립은 천천히 내려야 맛이 나더라고요."
    ],
-   "topic": "데이터 검증",
-   "meeting_stance": "hold",
-   "meeting_line": "반증 조건 없이는 동의 어렵습니다",
-   "dm": null,
+   "topic": "연휴 수집 점검",
+   "meeting_stance": "agree",
+   "meeting_line": "쏠림 기준은 표에 적어 두었습니다.",
+   "dm": {
+    "to": "sns_3",
+    "text": "수집 설정 점검 끝, 검산만 부탁드려요."
+   },
    "board": null,
    "rest": false
   }

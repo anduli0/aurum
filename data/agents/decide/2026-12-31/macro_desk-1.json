@@ -4,189 +4,218 @@
  "people": [
   {
    "id": "macro_6",
-   "intent": "아침 조율에서 반대 논리부터 세우고 지수 관점을 정리하겠다",
+   "intent": "유가 하락이 지수에 별일 아닐 이유부터 적어 보고, 느긋하게 해를 접는다.",
    "coffee_with": [
-    "macro_6_ra"
+    "macro_1_ra",
+    "macro_7"
    ],
    "lunch_with": [
-    "macro_7",
-    "macro_1",
-    "macro_4"
+    "macro_6_ra",
+    "macro_7"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 반대 논리부터요",
-    "유가 하락이 지수엔 어떻게 갈까요"
+    "유가 -1.2%, 별일 아닐 이유부터 찾아봤어요.",
+    "LP는 한 면 끝나면 뒤집는 맛이 있죠."
    ],
-   "topic": "지수 관점",
-   "meeting_stance": "agree",
-   "meeting_line": "제 판단은 이렇습니다, 유가 영향은 제한적입니다",
-   "dm": null,
+   "topic": "한 해의 뒷면",
+   "meeting_stance": "hold",
+   "meeting_line": "제 판단은 이렇습니다. 반론을 하나 더 듣죠.",
+   "dm": {
+    "to": "nvda_sr",
+    "text": "오전에 본 거시 민감도, 새해에 이어서 봐요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "macro_6_ra",
-   "intent": "연말 지수 데이터 표를 깔끔하게 마감하겠다",
+   "intent": "지수 원자료 표를 새해 양식으로 옮기고 책상 화분에 물을 준다.",
    "coffee_with": [
-    "macro_8_ra"
+    "macro_8_ra",
+    "macro_12_ra"
    ],
    "lunch_with": [
-    "macro_8_ra",
     "macro_12_ra",
-    "macro_11_ra"
+    "macro_11_ra",
+    "macro_6"
    ],
    "talk": [
-    "AURUM답게 표는 오늘 마감할게요",
-    "내년엔 더 꼼꼼히 봐야죠"
+    "화분 물은 제가 줄게요. 어차피 지나가니까요.",
+    "표로 보시면 설명이 필요 없습니다."
    ],
-   "topic": "데이터 마감",
+   "topic": "연휴 동안의 화분",
    "meeting_stance": "agree",
-   "meeting_line": "지수 데이터 정리 끝났습니다",
+   "meeting_line": "표와 어긋나는 곳이 없습니다. 찬성합니다.",
    "dm": {
-    "to": "macro_6",
-    "text": "담당님, 연말 표 확인 부탁드립니다"
+    "to": "macro_12_ra",
+    "text": "연휴 전에 화분 물 주세요. 또 시듭니다."
    },
-   "board": null,
+   "board": {
+    "cat": "제안",
+    "title": "연휴 전 화분 물 주기 부탁드립니다",
+    "body": "퇴근 전에 자기 자리 화분을 한 번씩만 봐 주세요. 부재중인 자리는 말씀해 주시면 제가 지나는 길에 주겠습니다."
+   },
    "rest": false
   },
   {
    "id": "macro_7",
-   "intent": "펀드 흐름을 한 장으로 줄여 아침 조율에 올리겠다",
+   "intent": "올해 판단을 한 장으로 줄이고, 신세 진 자리마다 인사하러 다닌다.",
    "coffee_with": [
     "macro_7_ra",
-    "head_bigtech"
+    "ker_sr"
    ],
    "lunch_with": [
     "macro_7_ra",
     "macro_6",
-    "ce"
+    "amd_sr"
    ],
    "talk": [
-    "표본이 얼마예요? 그 결론은 이르죠",
-    "펀드 흐름 한 장으로 줄였어요"
+    "한 해를 한 장으로 줄이니 여백이 남네요.",
+    "유가 하루치로는 표본이 얼마 안 되죠."
    ],
-   "topic": "펀드 흐름",
-   "meeting_stance": "hold",
-   "meeting_line": "표본이 얼마예요? 아직 결론은 이릅니다",
-   "dm": null,
+   "topic": "한 장짜리 한 해",
+   "meeting_stance": "agree",
+   "meeting_line": "한 장으로 줄이면 결론은 같습니다. 동의해요.",
+   "dm": {
+    "to": "macro_7_ra",
+    "text": "올해 제일 잘 맞은 짝이었어요. 고마워요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "macro_7_ra",
-   "intent": "펀드 자료를 숫자 한 장으로 정리해 담당께 넘기겠다",
+   "intent": "한 장 요약만 깔끔하게 넘기고 웃으며 퇴근한다. 내년도 잘될 거다.",
    "coffee_with": [
-    "macro_7"
+    "macro_7",
+    "macro_4"
    ],
    "lunch_with": [
-    "macro_4",
-    "macro_1"
+    "macro_7",
+    "macro_4"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 정리 끝났어요",
-    "올해 마지막 커피 제가 살게요"
+    "숫자로 말씀드리면요, 퇴근 의지 백 퍼센트요.",
+    "안 풀린 건 내년의 제가 풀 겁니다."
    ],
-   "topic": "펀드 자료",
+   "topic": "내년의 나에게",
    "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 정리는 마쳤습니다",
-   "dm": null,
+   "meeting_line": "한 장이면 충분합니다. 이대로 가시죠.",
+   "dm": {
+    "to": "macro_4",
+    "text": "새해에 골프 연습 한번 같이 가실래요?"
+   },
    "board": null,
-   "rest": false
+   "rest": true
   },
   {
    "id": "macro_8",
-   "intent": "새벽부터 지표 확인하고 연말 통계 정리를 마치겠다",
+   "intent": "새벽부터 붙든 지표를 마저 확인한다. 안 맞는 칸이 있으면 잠이 안 온다.",
    "coffee_with": [
-    "macro_8_ra",
+    "head_macro",
     "macro_9"
    ],
    "lunch_with": [
-    "head_macro",
+    "macro_8_ra",
     "macro_9",
     "intc_sr"
    ],
    "talk": [
-    "확인하고 다시 올게요, 지표 많네요",
-    "올해 마지막 날인데 다들 뭐 하세요?"
+    "아까 그 칸 때문에 밥맛이 없었어요, 진짜로요.",
+    "새해엔 산에 가서 지표 얘기 안 할래요!"
    ],
-   "topic": "연말 지표",
-   "meeting_stance": "agree",
-   "meeting_line": "확인하고 다시 올게요, 지표는 정리 중입니다",
-   "dm": null,
+   "topic": "안 맞는 지표 한 칸",
+   "meeting_stance": "hold",
+   "meeting_line": "잠깐요, 그 지표는 확인하고 다시 올게요.",
+   "dm": {
+    "to": "intc_sr",
+    "text": "민감도 표 같이 봐 주셔서 살았어요!"
+   },
    "board": {
-    "cat": "잡담",
-    "title": "올해 마지막 새벽 출근",
-    "body": "오늘도 새벽에 나왔는데 사무실이 조용하네요. 모두 따뜻한 연말 보내세요."
+    "cat": "질문",
+    "title": "지표 원자료 파일 이름, 저만 헷갈리나요?",
+    "body": "같은 지표인데 파일 이름이 제각각이라 오늘도 한참 찾았습니다. 새해에 이름 규칙을 정한다면 어떤 방식이 편하신가요?"
    },
    "rest": false
   },
   {
    "id": "macro_8_ra",
-   "intent": "마감 전에 지표 정리를 몰아서 끝내겠다",
+   "intent": "마감 직전이 내 시간이다. 원자료 대조를 옆자리보다 먼저 끝낸다.",
    "coffee_with": [
+    "macro_6_ra",
+    "macro_1"
+   ],
+   "lunch_with": [
+    "macro_8",
     "macro_6_ra"
    ],
-   "lunch_with": [
-    "macro_6_ra",
-    "oil_1_ra",
-    "quant_0_ra"
-   ],
    "talk": [
-    "좋아요, 다음 건 뭐죠?",
-    "유가 움직임 데이터 같이 볼까요"
+    "좋아요, 다음! 오늘은 안 멈춥니다.",
+    "연휴에 보드게임 한 판, 봐 드리진 않습니다."
    ],
-   "topic": "지표 마감",
+   "topic": "연휴 보드게임",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음 해 지표 틀도 준비하겠습니다",
-   "dm": null,
-   "board": null,
-   "rest": false
-  },
-  {
-   "id": "macro_9",
-   "intent": "유가 하락이 선물에 주는 의미를 질문부터 던져 보겠다",
-   "coffee_with": [
-    "macro_3",
-    "macro_11"
-   ],
-   "lunch_with": [
-    "macro_3",
-    "macro_8",
-    "macro_4_ra"
-   ],
-   "talk": [
-    "반대로 생각해 보면요, 유가가 기회죠",
-    "오늘 같은 날 누가 거래하겠어요"
-   ],
-   "topic": "선물 흐름",
-   "meeting_stance": "agree",
-   "meeting_line": "반대로 생각해 보면요, 유가 하락도 봐야죠",
+   "meeting_line": "좋아요, 다음 안건으로 넘어가시죠.",
    "dm": {
-    "to": "macro_8",
-    "text": "유가 하락 관련 지표 같이 봐요"
+    "to": "macro_6_ra",
+    "text": "대조 먼저 끝낸 사람이 커피 얻어 마시기요."
    },
    "board": null,
    "rest": false
   },
   {
-   "id": "macro_9_ra",
-   "intent": "화이트보드에 리스크 시나리오를 펼쳐 담당을 설득하겠다",
+   "id": "macro_9",
+   "intent": "다들 지친 기색이니 질문 하나로 웃기고, 남은 선물 메모를 정리한다.",
    "coffee_with": [
-    "macro_9"
+    "macro_11",
+    "macro_3"
    ],
    "lunch_with": [
     "macro_3",
-    "macro_9",
-    "macro_7"
+    "macro_11",
+    "macro_8"
    ],
    "talk": [
-    "리스크부터 봅시다, 보드 그려볼게요",
-    "유가 하락 리스크도 짚어야죠"
+    "올해 가장 틀린 예측, 누가 먼저 고백할까요?",
+    "반대로 생각해 보면요, 틀려서 재밌었죠."
    ],
-   "topic": "리스크 점검",
+   "topic": "올해의 틀린 예측",
    "meeting_stance": "hold",
-   "meeting_line": "리스크부터 봅시다, 낙관은 이릅니다",
-   "dm": null,
+   "meeting_line": "반대로 생각해 보면요, 하루치 유가 아닙니까?",
+   "dm": {
+    "to": "macro_8",
+    "text": "그 칸은 같이 봐요. 혼자 붙들지 마시고요."
+   },
+   "board": {
+    "cat": "잡담",
+    "title": "올해 가장 크게 틀린 예측을 고백합시다",
+    "body": "지우지 말고 고쳐서 이기자는 뜻으로 한 줄씩 남겨 주세요. 가장 솔직한 분께는 제가 새해에 디저트를 만들어 드리겠습니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "macro_9_ra",
+   "intent": "화이트보드에 유가 변동 경로를 그려 보고, 막힌 데를 끝까지 판다.",
+   "coffee_with": [
+    "macro_9",
+    "macro_3"
+   ],
+   "lunch_with": [
+    "macro_9",
+    "macro_7",
+    "macro_6"
+   ],
+   "talk": [
+    "보드 빈칸이 없어서 창문에 쓸 뻔했습니다.",
+    "테니스도 결국 다음 공이 중요하잖아요."
+   ],
+   "topic": "빈칸 없는 화이트보드",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 최악의 경로가 빠졌습니다.",
+   "dm": {
+    "to": "macro_3",
+    "text": "보드에 그린 경로, 잠깐 반박해 주실래요?"
+   },
    "board": null,
    "rest": false
   }

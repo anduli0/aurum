@@ -4,96 +4,107 @@
  "people": [
   {
    "id": "records_0",
-   "intent": "새벽 일찍 나와 연말 기록 결산을 숫자로 마무리합니다",
+   "intent": "올해 기록에 빈 날이 없는지 확인하고 팀과 함께 문을 닫는다.",
    "coffee_with": [
-    "records_3"
-   ],
-   "lunch_with": [
     "records_3",
-    "records_2",
     "records_1"
    ],
-   "talk": [
-    "그래서 숫자가 뭐예요?",
-    "올해 기록 결산 고생 많았어요"
+   "lunch_with": [
+    "records_2",
+    "records_3",
+    "hr_0"
    ],
-   "topic": "기록 결산",
+   "talk": [
+    "틀린 예측도 우리가 남겨야 회사가 배웁니다.",
+    "창가 빛이 예뻐서 서고를 한 장 찍어 뒀어요."
+   ],
+   "topic": "빈 날 없는 기록",
    "meeting_stance": "agree",
-   "meeting_line": "연말 결산 숫자 공유드립니다",
-   "dm": null,
+   "meeting_line": "그래서 숫자가 뭐예요? 올해 빠진 건수부터 보죠.",
+   "dm": {
+    "to": "records_3",
+    "text": "올해 간행물 고생 많았어요. 끝까지 함께해요."
+   },
    "board": {
-    "cat": "칭찬",
-    "title": "기록팀 한 해 고생 많았습니다",
-    "body": "팀원들 덕분에 올해 기록이 빠짐없이 남았습니다. 진심으로 감사합니다."
+    "cat": "제안",
+    "title": "올해 틀린 예측을 한데 모아 두겠습니다",
+    "body": "지우지 않고 고쳐서 이기자는 말을 기록으로 지키고 싶습니다. 남기고 싶은 사례를 기록연구팀으로 보내 주세요."
    },
    "rest": false
   },
   {
    "id": "records_1",
-   "intent": "올해 보존 기록 현황을 표로 정리해 보고합니다",
+   "intent": "보존 목록을 표로 맞추고 마지막 퍼즐 조각처럼 채워 넣는다.",
    "coffee_with": [
-    "cafe_0",
-    "records_2"
+    "records_2",
+    "ant_sr"
    ],
    "lunch_with": [
     "records_0",
-    "records_2",
     "records_3"
    ],
    "talk": [
-    "숫자로 말씀드리면요",
-    "연말 커피는 제가 살게요"
+    "보존함 정리는 퍼즐이에요. 꼭 한 조각이 없죠.",
+    "연휴엔 첼로 활 털부터 갈아 줘야겠어요."
    ],
-   "topic": "보존 현황",
+   "topic": "사라진 한 조각",
    "meeting_stance": "agree",
-   "meeting_line": "보존 현황 표로 드립니다",
-   "dm": null,
+   "meeting_line": "숫자로 말씀드리면요, 표로 보시면 금방입니다.",
+   "dm": {
+    "to": "cafe_0",
+    "text": "퇴근 전에 따뜻한 커피 한 잔 부탁드려요."
+   },
    "board": null,
-   "rest": false
+   "rest": true
   },
   {
    "id": "records_2",
-   "intent": "연말 폐기 대상 체크리스트를 하나씩 지우겠습니다",
+   "intent": "폐기 목록은 세심히 대조하고 헷갈리는 자료는 새해로 넘긴다.",
    "coffee_with": [
     "records_1",
     "records_3"
    ],
    "lunch_with": [
     "records_0",
-    "records_1"
+    "records_3"
    ],
    "talk": [
-    "이건 가설입니다만 폐기 예정이에요",
-    "체크리스트 반 넘었어요"
+    "버리는 일이 제일 겁나요. 되돌릴 수 없잖아요.",
+    "이건 가설입니다만 서류는 밤에 늘어납니다."
    ],
-   "topic": "자료 폐기",
-   "meeting_stance": "agree",
-   "meeting_line": "폐기 목록 확인 부탁드립니다",
+   "topic": "버릴까 남길까",
+   "meeting_stance": "hold",
+   "meeting_line": "확인 안 된 자료는 오늘 폐기하지 않겠습니다.",
    "dm": null,
-   "board": null,
+   "board": {
+    "cat": "불만",
+    "title": "자료 상자에 이름표를 붙여 주세요",
+    "body": "누구 것인지 몰라 버리지도 두지도 못하는 상자가 많습니다. 부서와 날짜만 적어 주셔도 큰 도움이 됩니다."
+   },
    "rest": false
   },
   {
    "id": "records_3",
-   "intent": "연말 정기 간행물을 출처 확인하며 마감하겠습니다",
+   "intent": "새해 첫 간행물 구성을 화이트보드에 그리고 출처를 맞춘다.",
    "coffee_with": [
     "records_0",
-    "ce"
+    "aapl_fin_ra"
    ],
    "lunch_with": [
     "records_0",
-    "records_2"
+    "records_2",
+    "records_1"
    ],
    "talk": [
-    "출처부터 볼게요",
-    "간행물 표지 어때요?"
+    "첫 호 표지 문구만 벌써 여러 번 고쳤어요!",
+    "다들 올해의 한 문장을 하나씩 들려주세요."
    ],
-   "topic": "연말 간행물",
+   "topic": "새해 첫 호",
    "meeting_stance": "agree",
-   "meeting_line": "간행물 초안 오늘 드립니다",
+   "meeting_line": "출처부터 볼게요. 첫 호는 정말 잘 내고 싶습니다.",
    "dm": {
     "to": "ce",
-    "text": "이코노미스트님, 간행물 기고 감사합니다"
+    "text": "새해 첫 호에 짧은 글 한 편 부탁드려도 될까요?"
    },
    "board": null,
    "rest": false

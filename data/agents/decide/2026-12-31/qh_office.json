@@ -4,24 +4,25 @@
  "people": [
   {
    "id": "qh",
-   "intent": "데일리 보고와 간부회의를 한 줄 요약으로 빠르게 끝낸다",
+   "intent": "네 시 간부회의에서 연구실장과 겨룰 질문 세 개를 고른다.",
    "coffee_with": [
-    "cio"
+    "vc",
+    "lab_0"
    ],
    "lunch_with": [
-    "vc",
-    "cio"
+    "cio",
+    "ce"
    ],
    "talk": [
-    "한 줄로 정리하면요, 내년 더 좋아집니다",
-    "연구실장 쪽 모델과 비교해 보죠"
+    "어제 구운 쿠키, 소금과 설탕을 헷갈렸어요",
+    "통계 연구실장님 수는 늘 늦게 나오더군요"
    ],
-   "topic": "퀀트 전략",
-   "meeting_stance": "agree",
-   "meeting_line": "한 줄로 정리하면 계속 갑니다",
+   "topic": "간부회의 한판",
+   "meeting_stance": "hold",
+   "meeting_line": "한 줄로 정리하면요, 검증 기간이 짧습니다.",
    "dm": {
-    "to": "cio",
-    "text": "간부회의 전 5분 괜찮으세요?"
+    "to": "lab_0",
+    "text": "네 시에 질문 세 개 들고 갑니다. 기대하세요."
    },
    "board": null,
    "rest": false

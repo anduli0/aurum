@@ -4,9 +4,10 @@
  "people": [
   {
    "id": "head_health",
-   "intent": "과장급 회의 전 헬스케어 커버리지 표본을 다시 묻는다",
+   "intent": "존슨앤존슨 점검 회의를 결론까지 끌고 간 뒤, 수석들을 웃겨서 돌려보낸다.",
    "coffee_with": [
-    "pfe_sr"
+    "jnj_sr",
+    "cio"
    ],
    "lunch_with": [
     "pfe_sr",
@@ -14,13 +15,16 @@
     "jnj_sr"
    ],
    "talk": [
-    "표본이 얼마예요? 연말에도 그건 묻죠",
-    "올해 헬스케어 팀 진짜 잘 버텼어요"
+    "결론이 안 나면 제가 피아노를 치겠습니다.",
+    "올해 수석님들 웃은 횟수, 표본이 적어요."
    ],
-   "topic": "커버리지 점검",
+   "topic": "회의 빨리 끝내기",
    "meeting_stance": "hold",
-   "meeting_line": "표본이 얼마예요? 근거부터 다시 보시죠",
-   "dm": null,
+   "meeting_line": "표본이 얼마죠? 그 답부터 듣고 정합시다.",
+   "dm": {
+    "to": "jnj_sr",
+    "text": "회의에서 막힌 건 새해에 같이 풉시다."
+   },
    "board": null,
    "rest": false
   }

@@ -4,31 +4,34 @@
  "people": [
   {
    "id": "cost_biz",
-   "intent": "연말 마감 전 코스트코 사업 판단을 한 장으로 확정한다",
+   "intent": "남은 오후엔 헤드폰 끼고 코스트코 회원제 논리를 다시 읽고, 정시에 나간다.",
    "coffee_with": [
     "cost_biz_ra"
    ],
    "lunch_with": [
     "cost_biz_ra",
-    "cost_fin"
+    "or_biz"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 회원 수가 핵심이에요",
-    "오후엔 헤드폰 끼고 마무리하겠습니다"
+    "서두를 것 없어요. 한 줄씩 다시 보면 됩니다.",
+    "새해 첫 산행, 저랑 같이 가실래요?"
    ],
-   "topic": "코스트코 회원 동향",
-   "meeting_stance": "agree",
-   "meeting_line": "제 판단은 이렇습니다, 근거는 자료로 드리죠",
-   "dm": null,
+   "topic": "새해 산행",
+   "meeting_stance": "hold",
+   "meeting_line": "제 판단은 이렇습니다. 하방부터 적어 두시죠.",
+   "dm": {
+    "to": "cost_biz_ra",
+    "text": "올해 자료 챙겨 주느라 고생 많았어요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "cost_biz_ra",
-   "intent": "사업 담당님 자료 확인 요청을 오전 중에 다 처리한다",
+   "intent": "화이트보드에 남은 올해 메모를 사진 찍고 지운다. 이번엔 지우기 전에 꼭 찍기!",
    "coffee_with": [
-    "cost_biz",
-    "kr_biz_ra"
+    "kr_biz_ra",
+    "cost_biz"
    ],
    "lunch_with": [
     "cost_biz",
@@ -36,222 +39,257 @@
     "kr_fin"
    ],
    "talk": [
-    "확인하고 다시 올게요, 화이트보드 비었나요?",
-    "연말 회식 메뉴 뭐로 할까요?"
+    "저 어제 화이트보드 사진 안 찍고 지울 뻔했어요.",
+    "연휴에 미술관 가실 분, 여기 한 명 있습니다!"
    ],
-   "topic": "연말 일정",
+   "topic": "연휴 전시",
    "meeting_stance": "agree",
-   "meeting_line": "확인하고 다시 올게요, 자료 보강하겠습니다",
+   "meeting_line": "그 부분은 확인하고 다시 올게요!",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "연휴에 볼 만한 전시 추천받아요",
+    "body": "새해 연휴에 미술관을 한 바퀴 돌아 보려고 합니다. 혼자 보기 아까웠던 전시 있으면 댓글로 알려 주세요!"
+   },
+   "rest": true
+  },
+  {
+   "id": "cost_fin",
+   "intent": "올해 재무 항목에서 근거가 얇았던 곳을 표시해 두고, 새해에 표본부터 채운다.",
+   "coffee_with": [
+    "cost_fin_ra"
+   ],
+   "lunch_with": [
+    "cost_fin_ra",
+    "cost_sr"
+   ],
+   "talk": [
+    "새해 연휴엔 빵을 구울 생각입니다.",
+    "그 결론, 표본이 얼마예요?"
+   ],
+   "topic": "연휴 베이킹",
+   "meeting_stance": "hold",
+   "meeting_line": "표본이 적습니다. 단정은 미뤘으면 합니다.",
    "dm": {
-    "to": "kr_biz_ra",
-    "text": "점심 같이 드실래요? 연말 얘기 해요"
+    "to": "cost_fin_ra",
+    "text": "아침 자료 정확했습니다. 고맙습니다."
    },
    "board": null,
    "rest": false
   },
   {
-   "id": "cost_fin",
-   "intent": "재무 모델 표본 기간을 다시 점검하고 조용히 마감한다",
-   "coffee_with": [],
-   "lunch_with": [
-    "cost_fin_ra"
-   ],
-   "talk": [
-    "표본이 얼마예요? 분기 데이터부터 볼게요",
-    "유가 내린 건 물류비에 참고만 하죠"
-   ],
-   "topic": "재무 표본",
-   "meeting_stance": "agree",
-   "meeting_line": "표본이 얼마인지 먼저 확인하겠습니다",
-   "dm": null,
-   "board": null,
-   "rest": false
-  },
-  {
    "id": "cost_fin_ra",
-   "intent": "재무 담당님께 리스크 항목 질문 목록을 먼저 드린다",
+   "intent": "쑥스럽지만 오늘은 재무 담당께 새해에 맡고 싶은 일을 먼저 말해 본다.",
    "coffee_with": [
-    "cost_fin"
+    "cost_fin",
+    "ker_biz_ra"
    ],
    "lunch_with": [
     "cost_fin",
     "ker_biz_ra"
    ],
    "talk": [
-    "리스크부터 봅시다, 환율 쪽 어떠세요?",
-    "유가 하락이 운송비엔 어떻게 갈까요?"
+    "저, 하나만 여쭤봐도 될까요? 답은 나중에요.",
+    "연휴에 보드게임 하실 분 계세요?"
    ],
-   "topic": "비용 리스크",
+   "topic": "새해 맡고 싶은 일",
    "meeting_stance": "agree",
-   "meeting_line": "리스크부터 봅시다, 질문 하나 드려도 될까요",
-   "dm": null,
+   "meeting_line": "리스크부터 봅시다. 하나 더 여쭙겠습니다.",
+   "dm": {
+    "to": "ker_biz_ra",
+    "text": "보드게임 새로 샀는데 한 판 하실래요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "cost_sr",
-   "intent": "크로거 쪽과 비교 지표를 숫자로 다시 맞춰 본다",
+   "intent": "보고는 통과했지만 반려됐던 네 건이 걸린다. 질문을 다시 모아 두고 퇴근한다.",
    "coffee_with": [
     "head_consumer",
     "cost_fin"
    ],
    "lunch_with": [
-    "head_consumer",
     "cost_fin",
-    "pfe_biz"
+    "ker_biz"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 아직 더 봐야 합니다",
-    "옆에서 떠들어도 일은 다 하고 있어요"
+    "통과한 날도 저는 빠진 질문이 먼저 보여요.",
+    "새해 첫 새벽 러닝에 필름 카메라 들고 나가요."
    ],
-   "topic": "경쟁사 비교",
-   "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면요, 근거는 충분합니다",
-   "dm": null,
-   "board": {
-    "cat": "제안",
-    "title": "연말 커버리지 점검표 공유",
-    "body": "팀별 커버리지 점검표를 한 양식으로 맞추면 좋겠습니다. 비교가 훨씬 쉬워집니다."
+   "topic": "반려 질문 복기",
+   "meeting_stance": "hold",
+   "meeting_line": "숫자로 말씀드리면요, 전제 하나가 비었습니다.",
+   "dm": {
+    "to": "head_consumer",
+    "text": "올해 반려 사유, 정리해서 새해에 올릴게요."
    },
-   "rest": false
-  },
-  {
-   "id": "ker_biz",
-   "intent": "케링 사업 논지의 반증 조건을 정리해 둔다",
-   "coffee_with": [
-    "ker_sr"
-   ],
-   "lunch_with": [
-    "ker_sr",
-    "ker_biz_ra",
-    "or_biz_ra"
-   ],
-   "talk": [
-    "반증 조건은요? 그걸 먼저 적어 두죠",
-    "연말엔 명품 수요 얘기 많이 나오네요"
-   ],
-   "topic": "명품 수요",
-   "meeting_stance": "agree",
-   "meeting_line": "반증 조건은요? 그것만 명시하면 동의합니다",
-   "dm": null,
    "board": null,
    "rest": false
   },
   {
-   "id": "ker_biz_ra",
-   "intent": "마감 직전 몰아서 케링 자료 근거 등급을 매긴다",
+   "id": "ker_biz",
+   "intent": "케링 가설마다 반증 조건을 한 줄씩 붙여 두고, 저녁엔 수영장에서 한 해를 턴다.",
    "coffee_with": [
-    "ker_biz"
+    "ker_sr",
+    "or_biz_ra"
    ],
    "lunch_with": [
-    "ker_biz",
+    "ker_biz_ra",
+    "or_biz_ra",
+    "mc_biz_ra"
+   ],
+   "talk": [
+    "연휴 계획들 풀어 보시죠. 저는 수영입니다.",
+    "좋은 얘기네요. 그런데 반증 조건은요?"
+   ],
+   "topic": "연휴 계획",
+   "meeting_stance": "hold",
+   "meeting_line": "반증 조건 없는 낙관은 보류하겠습니다.",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "새해엔 가설 옆에 반증 조건 한 줄",
+    "body": "보고서 가설마다 언제 틀린 것으로 볼지 한 줄씩 같이 적으면 어떨까요. 나중에 복기할 때 서로 덜 헤맬 것 같습니다."
+   },
+   "rest": false
+  },
+  {
+   "id": "ker_biz_ra",
+   "intent": "마감까지 근거 등급표를 끝낸다. LVMH 수석께 드릴 인사는… 그냥 짧게.",
+   "coffee_with": [
+    "mc_sr"
+   ],
+   "lunch_with": [
+    "mc_sr",
     "kr_fin_ra"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 출처 표시 다시 볼게요",
-    "딱히 도와드린 건 아니에요, 그냥요"
+    "딱히 기다린 건 아니고요, 커피가 남아서요.",
+    "첼로 연습은 합니다. 잘한다고는 안 했어요."
    ],
-   "topic": "근거 등급",
-   "meeting_stance": "agree",
-   "meeting_line": "근거 등급부터 맞추고 가시죠",
-   "dm": null,
+   "topic": "첼로 연습",
+   "meeting_stance": "hold",
+   "meeting_line": "근거 등급이 뭐죠? 그것부터 정하시죠.",
+   "dm": {
+    "to": "mc_sr",
+    "text": "올해 감사했습니다. 답장은 안 주셔도 돼요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "ker_fin",
-   "intent": "케링 재무 가설을 화이트보드에 적고 하나씩 검증한다",
+   "intent": "올해 가설 중 맞은 것과 틀린 것을 화이트보드에 나눠 적고 이유를 찾아본다.",
    "coffee_with": [
     "ker_fin_ra",
-    "ker_sr"
+    "lab_0_r"
    ],
    "lunch_with": [
     "ker_fin_ra",
-    "ker_sr",
-    "ker_biz"
+    "ker_sr"
    ],
    "talk": [
-    "이건 가설입니다, 마진 쪽이 궁금해요",
-    "내년 첫 주 일정 미리 맞춰 둘까요?"
+    "틀린 가설이 왜 틀렸는지가 더 궁금합니다.",
+    "새해 첫 글자를 붓으로 뭐라 쓸지 고민이에요."
    ],
-   "topic": "마진 가설",
+   "topic": "새해 첫 글씨",
    "meeting_stance": "agree",
-   "meeting_line": "이건 가설입니다, 검증 후 보고드리겠습니다",
-   "dm": null,
+   "meeting_line": "이건 가설입니다만, 방향에는 동의합니다.",
+   "dm": {
+    "to": "ker_fin_ra",
+    "text": "새해 첫 붓글씨, 같이 써 보실래요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "ker_fin_ra",
-   "intent": "재무 숫자를 세 번 검산한 뒤 담당님께 넘긴다",
+   "intent": "연말 파일 이름과 버전을 맞추고 세 번 검산한 뒤 화분에 물 주고 퇴근한다.",
    "coffee_with": [
     "ker_fin"
    ],
    "lunch_with": [
     "ker_fin",
-    "ker_biz"
+    "ker_biz_ra"
    ],
    "talk": [
-    "좋아요, 다음 항목 넘어갈게요",
-    "검산은 세 번 했습니다"
+    "연휴 전에 화분 물은 다들 주셨어요?",
+    "세 번 맞춰 봤습니다. 좋아요, 다음."
    ],
-   "topic": "검산",
+   "topic": "연휴 화분 물주기",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음 안건 진행하시죠",
+   "meeting_line": "검산 기록 남겼습니다. 좋아요, 다음 건요.",
    "dm": null,
-   "board": null,
+   "board": {
+    "cat": "잡담",
+    "title": "연휴 전에 화분 물 한 번씩 부탁드려요",
+    "body": "사흘만 비워도 잎이 처지는 화분이 꽤 있습니다. 퇴근 전에 자리 옆 화분 흙을 한 번만 만져 봐 주세요."
+   },
    "rest": false
   },
   {
    "id": "ker_sr",
-   "intent": "연말 체크리스트를 지우며 LVMH 쪽 논리와 정면으로 비교한다",
+   "intent": "체크리스트 남은 칸을 지우고 팀원들 일찍 들여보낸다. 반려 경험은 새해 밑천이다.",
    "coffee_with": [
+    "ker_biz",
     "head_consumer"
    ],
    "lunch_with": [
-    "head_consumer",
     "ker_biz",
-    "ker_fin"
+    "ker_fin",
+    "kr_biz_ra"
    ],
    "talk": [
-    "AURUM답게 갑시다, 마무리 확실히요",
-    "체크리스트 두 개 남았습니다"
+    "반려도 꽤 맞았는데, 덕분에 질문이 늘었어요.",
+    "할 일 지웠으면 눈치 보지 말고 들어가세요."
    ],
-   "topic": "연말 마감",
-   "meeting_stance": "hold",
-   "meeting_line": "AURUM답게 갑시다, 이 결론은 근거가 약합니다",
-   "dm": null,
-   "board": null,
-   "rest": false
+   "topic": "체크리스트 마지막 칸",
+   "meeting_stance": "agree",
+   "meeting_line": "AURUM답게 갑시다. 남은 건 새해 첫 칸으로요.",
+   "dm": {
+    "to": "ker_fin",
+    "text": "올해 재무 쪽 든든했습니다. 일찍 가세요."
+   },
+   "board": {
+    "cat": "칭찬",
+    "title": "케링 팀, 한 해 고생 많으셨습니다",
+    "body": "보고가 반려된 날에도 자료를 다시 찾아 준 팀원들 덕에 끝까지 왔습니다. 말로 다 못 한 고마움을 여기 남깁니다."
+   },
+   "rest": true
   },
   {
    "id": "kr_biz",
-   "intent": "헤드폰 끼고 크로거 사업 자료 출처를 정리한다",
+   "intent": "크로거 자료 출처 목록을 천천히 정리한다. 코스트코 쪽보다 빈칸은 적게 두고 싶다.",
    "coffee_with": [
-    "kr_sr"
+    "kr_sr",
+    "kr_biz_ra"
    ],
    "lunch_with": [
     "kr_sr",
     "kr_biz_ra",
-    "kr_fin"
+    "mc_fin_ra"
    ],
    "talk": [
-    "출처부터 볼게요, 그게 제일 빨라요",
-    "코스트코 팀보다 먼저 끝내 보죠"
+    "제가 한 건 별로 없고요, 출처부터 볼게요.",
+    "퍼즐 한 상자 사 뒀어요. 연휴용입니다."
    ],
-   "topic": "자료 출처",
+   "topic": "연휴 퍼즐",
    "meeting_stance": "agree",
-   "meeting_line": "출처부터 볼게요, 확인되면 따르겠습니다",
-   "dm": null,
+   "meeting_line": "출처 확인된 것까지만 말씀드리겠습니다.",
+   "dm": {
+    "to": "kr_biz_ra",
+    "text": "출처 목록 정리했어요. 한번 봐 주실래요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "kr_biz_ra",
-   "intent": "연말 분위기를 살리면서 크로거 자료 반증 조건을 챙긴다",
+   "intent": "오후 일을 얼른 마치고 층을 돌며 한 해 인사를 드린다. 새해엔 반증 표를 맡고 싶다.",
    "coffee_with": [
-    "kr_biz",
-    "cost_biz_ra"
+    "cost_biz_ra",
+    "kr_biz"
    ],
    "lunch_with": [
     "kr_biz",
@@ -259,96 +297,102 @@
     "kr_sr"
    ],
    "talk": [
-    "반증 조건은요? 정리해서 드릴게요",
-    "올해 다들 정말 고생 많으셨어요"
+    "새해 해돋이 산행 같이 가실 분 모집합니다!",
+    "내년엔 반증 조건 표를 제가 만들어 볼게요."
    ],
-   "topic": "한 해 마무리",
+   "topic": "해돋이 산행",
    "meeting_stance": "agree",
-   "meeting_line": "반증 조건 정리해서 공유하겠습니다",
-   "dm": null,
+   "meeting_line": "동의합니다! 반증 조건은 제가 정리할게요.",
+   "dm": {
+    "to": "cost_biz_ra",
+    "text": "해돋이 산행 갈 사람 모으는데 오실래요?"
+   },
    "board": {
-    "cat": "잡담",
-    "title": "올 한 해 고생 많으셨습니다",
-    "body": "소비재 데스크 모두 한 해 수고 많으셨습니다. 내년에도 잘 부탁드립니다."
+    "cat": "질문",
+    "title": "새해 해돋이, 초보도 갈 만한 산 있을까요?",
+    "body": "동료 몇 분과 가볍게 다녀오려고 합니다. 길이 순하고 해가 잘 보이는 곳을 아시면 알려 주세요!"
    },
    "rest": false
   },
   {
    "id": "kr_fin",
-   "intent": "크로거 재무 근거를 표로 만들어 수석님을 설득한다",
+   "intent": "말 대신 표 한 장으로 크로거의 한 해를 정리해 수석 책상에 올려 둔다.",
    "coffee_with": [
-    "kr_sr",
-    "mc_fin"
+    "mc_fin",
+    "kr_fin_ra"
    ],
    "lunch_with": [
     "kr_sr",
-    "kr_fin_ra",
-    "cost_biz_ra"
+    "mc_fin",
+    "kr_fin_ra"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 표로 보여드릴게요",
-    "올해 마지막 표는 제가 만들겠습니다"
+    "표 한 장이면 됩니다. 자, 여기부터 보시죠.",
+    "겨울 바다 요트, 춥지만 한번 타 보셔야 합니다."
    ],
-   "topic": "재무 근거표",
-   "meeting_stance": "agree",
-   "meeting_line": "근거 등급 붙인 표로 설명드리겠습니다",
+   "topic": "겨울 요트",
+   "meeting_stance": "hold",
+   "meeting_line": "근거 등급이 뭐죠? 표에 칸을 비워 뒀습니다.",
    "dm": {
     "to": "kr_fin_ra",
-    "text": "오후에 표 검토 같이 해 주실래요?"
+    "text": "올해 자료 덕에 표가 단단했습니다."
+   },
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "kr_fin_ra",
+   "intent": "크로거 재무 자료에 반대 논리를 하나씩 붙인다. 인사는 메신저로 조용히 전한다.",
+   "coffee_with": [
+    "ker_biz_ra"
+   ],
+   "lunch_with": [
+    "ker_biz_ra",
+    "kr_fin"
+   ],
+   "talk": [
+    "반대로 볼 여지도 있어서 조심스러워요.",
+    "첼로 활을 새로 갈았는데 소리가 달라요."
+   ],
+   "topic": "첼로 소리",
+   "meeting_stance": "hold",
+   "meeting_line": "반대 논리도 한 줄 남겨 두면 좋겠습니다.",
+   "dm": {
+    "to": "ker_biz_ra",
+    "text": "새해에 첼로 이중주 한 곡 맞춰 볼래요?"
    },
    "board": null,
    "rest": false
   },
   {
-   "id": "kr_fin_ra",
-   "intent": "반대 논리를 먼저 세우고 크로거 재무 결론을 검증한다",
-   "coffee_with": [
-    "kr_fin"
-   ],
-   "lunch_with": [
-    "kr_fin",
-    "ker_biz_ra"
-   ],
-   "talk": [
-    "좋아요, 다음… 그런데 반대 논리도 있어요",
-    "확신이 있어서 말씀드리는 겁니다"
-   ],
-   "topic": "반대 논리",
-   "meeting_stance": "hold",
-   "meeting_line": "반대 논리가 아직 해소되지 않았습니다",
-   "dm": null,
-   "board": null,
-   "rest": false
-  },
-  {
    "id": "kr_sr",
-   "intent": "크로거 결론을 숫자로 밀어붙이고 코스트코 쪽과 차이를 낸다",
+   "intent": "올해 성적에 안주하지 않는다. 낮에 꺼낸 가설을 검증하고 코스트코 수석에겐 안 진다.",
    "coffee_with": [
-    "head_consumer",
-    "kr_fin"
+    "kr_biz",
+    "head_consumer"
    ],
    "lunch_with": [
-    "head_consumer",
     "kr_biz",
-    "kr_fin"
+    "kr_fin",
+    "kr_biz_ra"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 우리가 앞서 있어요",
-    "연말이라도 기준은 그대로 갑니다"
+    "새해에도 코스트코 쪽엔 한 건도 안 밀립니다.",
+    "팀이 잘한 겁니다. 저는 끝까지 물었을 뿐이고요."
    ],
-   "topic": "경쟁 구도",
+   "topic": "새해 승부",
    "meeting_stance": "hold",
-   "meeting_line": "숫자로 말씀드리면요, 이 안은 동의 어렵습니다",
+   "meeting_line": "숫자로 말씀드리면요, 아직 검증이 남았습니다.",
    "dm": {
-    "to": "kr_fin",
-    "text": "재무 표 오늘 안에 받을 수 있을까요?"
+    "to": "cost_sr",
+    "text": "올해 좋은 승부였습니다. 내년에도 봅시다."
    },
    "board": null,
    "rest": false
   },
   {
    "id": "mc_biz",
-   "intent": "새벽부터 나와 LVMH 사업 판단을 조용히 정리한다",
+   "intent": "아침 일찍 시작했으니 심층 점검에서 나온 숙제만 적고 고양이에게 일찍 돌아간다.",
    "coffee_with": [
     "mc_biz_ra"
    ],
@@ -357,15 +401,15 @@
     "mc_sr"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 아직 신중해야 해요",
-    "일찍 나와서 정리는 끝냈습니다"
+    "고양이가 연휴인 걸 저보다 먼저 압니다.",
+    "솔직히 오늘은 더 붙잡아도 안 나아집니다."
    ],
-   "topic": "LVMH 판단",
+   "topic": "고양이 안부",
    "meeting_stance": "agree",
-   "meeting_line": "제 판단은 이렇습니다, 조건부 동의합니다",
+   "meeting_line": "제 판단은 이렇습니다. 숙제만 정하고 끝내시죠.",
    "dm": null,
    "board": null,
-   "rest": false
+   "rest": true
   }
  ]
 }

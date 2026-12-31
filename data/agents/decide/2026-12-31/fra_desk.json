@@ -4,88 +4,102 @@
  "people": [
   {
    "id": "office_4_d",
-   "intent": "지사 회의 전 화이트보드에 리스크 항목을 정리한다",
+   "intent": "아직 어두운 새벽, 저녁 회의 전에 새해 위험 시나리오를 보드에 그린다.",
    "coffee_with": [
-    "office_4"
+    "office_4_l2",
+    "office_4_ops"
    ],
    "lunch_with": [
     "office_4",
-    "lab_2"
+    "office_4_l1"
    ],
    "talk": [
-    "리스크부터 봅시다, 보드에 적어뒀어요",
-    "WTI 유가 -1.2%, 유럽 쪽도 봐야죠"
+    "리스크부터 봅시다. 오늘은 귀갓길 폭죽이요.",
+    "크게 두되 퇴로는 남기는 게 체스죠."
    ],
-   "topic": "유가 리스크",
+   "topic": "새해 시나리오",
    "meeting_stance": "hold",
-   "meeting_line": "리스크부터 봅시다, 결론은 아직 이릅니다",
-   "dm": null,
+   "meeting_line": "방향은 좋습니다. 최악의 경우도 같이 봅시다.",
+   "dm": {
+    "to": "lab_2",
+    "text": "유가 하락 배경, 새해에 의견 여쭙겠습니다."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_4_l1",
-   "intent": "현지 분석 근거 등급을 조용히 점검한다",
+   "intent": "출근하면 근거 등급표를 다시 손보고, 납득될 때까지 생각을 안 굽힌다.",
    "coffee_with": [
+    "office_4_ops",
     "office_4_l2"
    ],
    "lunch_with": [
-    "office_4",
-    "office_4_l2"
+    "office_4_ops",
+    "office_4_d"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 그것부터요",
-    "연말이라 사무실이 조용하네요"
+    "저는 아직 그 근거에 높은 등급을 못 줍니다.",
+    "송년 보드게임 규칙은 제가 읽어 두겠습니다."
    ],
-   "topic": "근거 등급",
-   "meeting_stance": "agree",
-   "meeting_line": "근거 등급만 확인하면 동의합니다",
+   "topic": "근거 등급표",
+   "meeting_stance": "hold",
+   "meeting_line": "죄송하지만 근거 등급이 낮아 보류하겠습니다.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "office_4_l2",
-   "intent": "현지 시장 표본을 확인하고 회의 자료를 낸다",
+   "intent": "새벽에 구운 도넛을 챙겨 나가고, 짧은 근무일이니 보고도 짧게 쓴다.",
    "coffee_with": [
+    "office_4_ops",
     "office_4_l1"
    ],
    "lunch_with": [
     "office_4_l1",
+    "office_4_d",
     "office_4_ops"
    ],
    "talk": [
-    "표본이 얼마예요? 그게 궁금해요",
-    "헤드폰 끼고 있어도 불러주세요"
+    "도넛에 잼을 넣었는데 하나는 깜빡했습니다.",
+    "제 보고는 표본이 적으니 감안해 주세요."
    ],
-   "topic": "시장 표본",
+   "topic": "송년 도넛",
    "meeting_stance": "agree",
-   "meeting_line": "표본이 얼마예요? 확인 후 반영하겠습니다",
-   "dm": null,
-   "board": null,
+   "meeting_line": "동의합니다. 제 표본이 적다는 점만 적어 주세요.",
+   "dm": {
+    "to": "office_4_l1",
+    "text": "도넛 하나 빼 뒀어요. 잼 든 걸로요."
+   },
+   "board": {
+    "cat": "잡담",
+    "title": "잼 없는 도넛이 하나 섞여 있습니다",
+    "body": "프랑크푸르트 지사 송년 도넛을 굽다가 하나에 잼을 빠뜨렸습니다. 고르신 분께는 새해 첫 커피를 사겠습니다."
+   },
    "rest": false
   },
   {
    "id": "office_4_ops",
-   "intent": "연말 지사 운영 점검을 혼자 마치고 회의 때 공유한다",
+   "intent": "먼저 쉬자는 말을 못 하는 사람들을 살펴 이른 퇴근 순서를 짜 둔다.",
    "coffee_with": [
-    "office_4"
+    "office_4_d",
+    "office_4_l1"
    ],
    "lunch_with": [
     "office_4",
-    "office_4_l1",
-    "office_4_d"
+    "office_4_l2"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 운영은 문제없어요",
-    "연초 일정은 제가 정리해 둘게요"
+    "눈치 보지 말고 가실 시간을 적어 주세요.",
+    "제 판단은 이렇습니다. 오늘은 빨리 닫죠."
    ],
-   "topic": "지사 운영",
+   "topic": "이른 퇴근 순서",
    "meeting_stance": "agree",
-   "meeting_line": "제 판단은 이렇습니다, 일정은 맞추겠습니다",
+   "meeting_line": "제 판단도 같습니다. 일정은 제가 맞추겠습니다.",
    "dm": {
     "to": "office_4",
-    "text": "연초 지사 일정 초안 보내드렸습니다"
+    "text": "회의를 짧게 하면 다들 좋아할 것 같습니다."
    },
    "board": null,
    "rest": false

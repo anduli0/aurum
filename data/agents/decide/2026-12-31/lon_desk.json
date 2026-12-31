@@ -4,74 +4,80 @@
  "people": [
   {
    "id": "office_0_d",
-   "intent": "저녁 런던 회의 전에 연말 숫자를 세 번 검산한다",
+   "intent": "런던은 아직 새벽이라 더 자고 아침 회의 전에 검산한다.",
    "coffee_with": [
-    "office_0"
+    "office_0",
+    "office_0_ops"
    ],
    "lunch_with": [
     "office_0",
-    "office_0_l1",
-    "office_0_ops"
+    "office_0_ops",
+    "office_0_l1"
    ],
    "talk": [
-    "AURUM답게 갑시다, 숫자는 다 봤습니다",
-    "런던은 이제 아침이네요, 커피 한 잔요"
+    "새 빵집 덕에 제 베이킹이 위기입니다.",
+    "서울은 곧 새해인데 여긴 아침도 안 왔네요."
    ],
-   "topic": "연말 검산",
-   "meeting_stance": "agree",
-   "meeting_line": "AURUM답게 갑시다, 검산 마쳤습니다",
+   "topic": "아홉 시간의 시차",
+   "meeting_stance": "hold",
+   "meeting_line": "유가 하락은 세 번 검산하고 말씀드리겠습니다.",
    "dm": {
     "to": "lab_5",
-    "text": "연초 공동 과제 일정 한번 맞춰 주실까요?"
+    "text": "서울이 먼저 새해네요. 미리 인사드려요."
    },
    "board": null,
    "rest": false
   },
   {
    "id": "office_0_l1",
-   "intent": "체크리스트를 지우며 회의 안건을 한 줄로 정리한다",
+   "intent": "출근하면 점검표부터 열어 올해 할 일을 하나씩 지운다.",
    "coffee_with": [
-    "office_0_d"
-   ],
-   "lunch_with": [
-    "office_0_d",
+    "office_0",
     "office_0_ops"
    ],
-   "talk": [
-    "한 줄로 정리하면요, 오늘은 점검만 해요",
-    "체크리스트 세 개 남았습니다"
+   "lunch_with": [
+    "office_0",
+    "office_0_d"
    ],
-   "topic": "회의 안건",
+   "talk": [
+    "한 줄로 정리하면요, 조용히 잘 버텼습니다.",
+    "오늘 저녁은 양파 수프로 해 넘길까 해요."
+   ],
+   "topic": "양파 수프 저녁",
    "meeting_stance": "agree",
-   "meeting_line": "한 줄로 정리하면요, 이견 없습니다",
+   "meeting_line": "한 줄로, 오늘은 남은 일부터 끝내겠습니다.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "office_0_l2",
-   "intent": "런던 시장 메모의 근거 등급을 확인해 공유한다",
+   "intent": "아침에 현지 메모의 근거 등급을 매기고 빠짐없이 올린다.",
    "coffee_with": [
-    "office_0_ops"
+    "office_0_ops",
+    "office_0"
    ],
    "lunch_with": [
     "office_0_ops",
-    "office_0_d"
+    "office_0"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 이건 확인 필요해요",
-    "유가가 내렸다는 소식은 봤습니다"
+    "어제 첼로 활을 사무실에 두고 갔더라고요.",
+    "그 소식, 근거 등급이 뭐죠?"
    ],
-   "topic": "시장 메모",
-   "meeting_stance": "agree",
-   "meeting_line": "근거 등급 확인된 것만 올리겠습니다",
-   "dm": null,
+   "topic": "두고 간 첼로 활",
+   "meeting_stance": "hold",
+   "meeting_line": "등급 없는 소식은 메모에서 빼는 게 원칙입니다.",
+   "dm": {
+    "to": "office_0_ops",
+    "text": "제 첼로 활이 회의실에 있던가요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_0_ops",
-   "intent": "연말 지사 운영 마감과 회의 준비를 챙긴다",
+   "intent": "연말 단축 근무를 확인하고 아침에 다 같이 먹을 빵을 산다.",
    "coffee_with": [
     "office_0",
     "office_0_l2"
@@ -79,20 +85,20 @@
    "lunch_with": [
     "office_0",
     "office_0_l2",
-    "office_0_l1"
+    "office_0_d"
    ],
    "talk": [
-    "출처부터 볼게요, 정산 서류도요",
-    "새해 첫 회의 일정 미리 잡을게요"
+    "빵집이 오늘 여는지 출처부터 볼게요.",
+    "불꽃놀이 인파는 피해서 들어가세요."
    ],
-   "topic": "운영 마감",
+   "topic": "연말 귀갓길",
    "meeting_stance": "agree",
-   "meeting_line": "출처 확인 후 운영 보고 드리겠습니다",
+   "meeting_line": "오늘 마감과 귀가 시간을 먼저 맞추시죠.",
    "dm": null,
    "board": {
     "cat": "잡담",
-    "title": "런던 지사 연말 인사",
-    "body": "런던 지사에서 본사 모두에게 연말 인사드립니다. 새해에도 잘 부탁드립니다."
+    "title": "런던은 새해가 아홉 시간 늦습니다",
+    "body": "서울에서 먼저 새해를 맞으시면 저희 몫의 복도 남겨 주세요. 런던 지사는 빵을 먹으며 뒤따라가겠습니다."
    },
    "rest": false
   }

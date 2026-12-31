@@ -4,49 +4,54 @@
  "people": [
   {
    "id": "lab_sec1",
-   "intent": "헤드폰 끼고 연말 정리를 빠르게 끝낸다",
+   "intent": "연말 서류는 끝났으니 헤드폰을 끼고 소장님 새해 일정을 미리 막아 둔다.",
    "coffee_with": [
-    "lab_deputy"
+    "lab_deputy",
+    "lab_sec2"
    ],
    "lunch_with": [
-    "lab_sec2",
-    "lab_0"
+    "lab_2_s",
+    "lab_3_s"
    ],
    "talk": [
-    "좋아요, 다음이요. 연말 서류 끝났어요",
-    "올해도 무사히 넘겼네요"
+    "서류는 끝났고, 이제 제 인내심만 남았네요.",
+    "소장님 새해 첫 일정은 숨 쉬기로 잡았어요."
    ],
-   "topic": "연말 서류",
+   "topic": "새해 일정 짜기",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음 안건 바로 가시죠",
-   "dm": null,
+   "meeting_line": "좋아요, 다음이요. 일정은 제가 잡겠습니다.",
+   "dm": {
+    "to": "lab_sec2",
+    "text": "남은 전화는 제가 받을게요. 생색은 내고요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "lab_sec2",
-   "intent": "연구소 연간 일정을 한 장으로 정리한다",
+   "intent": "새해 인계 사항을 한 장으로 줄이고, 늦게 남는 연구원들 커피를 챙긴다.",
    "coffee_with": [
-    "lab_sec1",
-    "lab_3_s"
+    "lab_1_s",
+    "lab_sec1"
    ],
    "lunch_with": [
-    "lab_sec1",
     "lab_3_s",
-    "lab_0"
+    "lab_1_s",
+    "pfe_fin"
    ],
    "talk": [
-    "일단 커피부터요, 오늘 마지막 날이잖아요",
-    "연간 일정 한 장으로 뽑았어요"
+    "일단 커피부터요. 늦게까지 계시면 제가 삽니다.",
+    "새해 첫날은 물속에서 맞이할 계획입니다."
    ],
-   "topic": "연간 일정",
+   "topic": "인계 한 장",
    "meeting_stance": "agree",
-   "meeting_line": "연간 일정 한 장 요약 드리겠습니다",
-   "dm": {
-    "to": "lab_3_s",
-    "text": "오후에 커피 한잔 어떠세요?"
+   "meeting_line": "맡겨 주십시오. 한 장으로 정리해 오겠습니다.",
+   "dm": null,
+   "board": {
+    "cat": "칭찬",
+    "title": "연구소 연말 서류를 끝까지 챙겨 주신 분들께",
+    "body": "마감 전에 서류를 내 주신 덕분에 오전에 정리가 끝났습니다. 늦게 남으시는 분은 비서실로 커피 드시러 오세요."
    },
-   "board": null,
    "rest": false
   }
  ]

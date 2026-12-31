@@ -4,123 +4,124 @@
  "people": [
   {
    "id": "lab_intl_0",
-   "intent": "권역별 연말 리스크 메모를 동료들과 맞춰보겠다",
+   "intent": "지사마다 다른 연말 휴무를 한 표로 모으고, 부소장께 새해 협력안을 직접 말씀드린다.",
    "coffee_with": [
     "lab_intl_1",
     "lab_intl_4"
    ],
    "lunch_with": [
     "lab_intl_1",
-    "lab_intl_2",
-    "lab_intl_4"
+    "lab_intl_4",
+    "lab_intl_2"
    ],
    "talk": [
-    "리스크부터 봅시다, 연말에도요",
-    "권역 메모 같이 맞춰봐요"
+    "지사별 휴무가 달라서 연락이 빌까 걱정돼요.",
+    "필름 한 통을 다 썼어요. 올해 마지막 컷은 여기!"
    ],
-   "topic": "권역 리스크",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크부터 봅시다, 권역 메모 공유하겠습니다",
-   "dm": null,
+   "topic": "지사 연말 휴무",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 연휴 연락 공백이 걱정돼요.",
+   "dm": {
+    "to": "lab_deputy",
+    "text": "새해 해외협력안, 직접 말씀드리고 싶어요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "lab_intl_1",
-   "intent": "지사 운영 현황을 한 장으로 줄여 정리하겠다",
+   "intent": "열두 달 지사 운영을 한 장으로 줄인다. 넘치는 문장은 과감히 버린다.",
    "coffee_with": [
     "lab_intl_2"
    ],
    "lunch_with": [
     "lab_intl_2",
-    "lab_intl_0",
-    "oil_0"
+    "lab_intl_0"
    ],
    "talk": [
-    "반증 조건은요? 지사 보고 기준이요",
-    "한 장으로 줄이면 이렇습니다"
+    "한 장에 안 들어가면 아직 정리가 덜 된 겁니다.",
+    "새해 첫 글씨는 유럽·미주 담당이 먼저 쓰시죠."
    ],
-   "topic": "지사 운영",
-   "meeting_stance": "agree",
-   "meeting_line": "반증 조건은 보고서에 명시하겠습니다",
-   "dm": null,
+   "topic": "한 장 정리",
+   "meeting_stance": "hold",
+   "meeting_line": "반증 조건은요? 그 칸까지 있어야 한 장입니다.",
+   "dm": {
+    "to": "lab_intl_2",
+    "text": "근거 등급 기준, 한 장으로 줄여 보낼게요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "lab_intl_2",
-   "intent": "근거 등급 기준을 정리해 내년 보고 틀을 제안하겠다",
+   "intent": "근거 등급 기준표를 마저 맞춘다. 시차 계산은 두 번 하기, 오늘은 진짜 틀리지 말기.",
    "coffee_with": [
-    "lab_intl_1",
-    "lab_intl_0"
+    "lab_intl_1"
    ],
    "lunch_with": [
     "lab_intl_1",
-    "lab_deputy",
-    "sns_2"
+    "lab_deputy"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 기준 맞춰봐요",
-    "표 하나로 비교해 왔어요"
+    "뉴욕에 새해 인사를 보냈는데 거긴 한밤중이었어요.",
+    "먹 갈다가 소매까지 까맣게 됐지 뭐예요."
    ],
-   "topic": "근거 등급",
+   "topic": "시차 새해 인사",
    "meeting_stance": "agree",
-   "meeting_line": "근거 등급 표 기준으로 정리했습니다",
+   "meeting_line": "표로 그려 왔어요. 줄이 하나 밀렸지만 맞아요.",
    "dm": null,
    "board": {
     "cat": "질문",
-    "title": "권역 보고 근거 등급 기준 문의",
-    "body": "권역별 보고의 근거 등급 기준이 팀마다 다른 것 같습니다. 내년엔 통일하면 어떨까요?"
+    "title": "새해 인사는 어느 나라 시각에 맞추나요?",
+    "body": "지사마다 새해가 오는 시각이 달라서 인사 시점을 표로 그리다 길을 잃었습니다. 다들 어떻게 보내시는지 궁금합니다."
    },
    "rest": false
   },
   {
    "id": "lab_intl_3",
-   "intent": "아시아 권역 판단에 반대 논리부터 세워 점검하겠다",
+   "intent": "아시아 지사들의 마지막 보고를 살피고, 어물쩍 넘어간 문장은 오늘 안에 되묻는다.",
    "coffee_with": [
     "lab_deputy"
    ],
    "lunch_with": [
-    "lab_deputy",
     "lab_intl_4",
-    "hr_4"
+    "lab_intl_2"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 아시아는 신중해야죠",
-    "반대 논리부터 세워봤어요"
+    "다들 마음이 연휴에 가 있네요. 저는 보입니다.",
+    "빵 반죽도 보고서도 서두르면 티가 나요."
    ],
-   "topic": "아시아 권역",
-   "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 아시아는 더 보겠습니다",
+   "topic": "마감 분위기",
+   "meeting_stance": "hold",
+   "meeting_line": "숫자로 말씀드리면요, 이 문장엔 근거가 없어요.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "lab_intl_4",
-   "intent": "유가 하락이 중동 권역에 주는 의미를 표로 정리하겠다",
+   "intent": "오후에 문 여는 두바이와 모스크바 아침 회의 순서를 표로 챙기고 빈칸을 메운다.",
    "coffee_with": [
     "lab_intl_1",
-    "cafe_0"
+    "lab_intl_0"
    ],
    "lunch_with": [
     "lab_intl_0",
-    "lab_intl_3",
-    "records_0"
+    "lab_deputy"
    ],
    "talk": [
-    "이건 가설입니다, 유가와 중동이요",
-    "연말 커피는 바리스타님 추천으로요"
+    "우리 오후가 모스크바 아침이라 하루가 두 번 와요.",
+    "체스 말로 지사 배치를 짜 봤어요. 가설입니다만."
    ],
-   "topic": "중동 권역",
+   "topic": "하루가 두 번",
    "meeting_stance": "agree",
-   "meeting_line": "이건 가설입니다, 중동 영향 표로 보겠습니다",
+   "meeting_line": "이건 가설입니다만, 회의 순서만 바꿔도 됩니다.",
    "dm": {
     "to": "lab_intl_0",
-    "text": "유가 하락 권역 영향 같이 보실래요?"
+    "text": "두바이·모스크바 회의 시각표 채워 뒀어요."
    },
    "board": null,
-   "rest": false
+   "rest": true
   }
  ]
 }

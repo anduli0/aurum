@@ -4,9 +4,9 @@
  "people": [
   {
    "id": "vc_sec1",
-   "intent": "연말 부회장 일정을 결론부터 정리해 공유하겠습니다",
+   "intent": "부회장실 새해 첫 주 일정을 누구보다 먼저 확정해 놓는다.",
    "coffee_with": [
-    "vc_sec2",
+    "lab_6_s",
     "ce"
    ],
    "lunch_with": [
@@ -14,34 +14,41 @@
     "hr_1"
    ],
    "talk": [
-    "결론부터 말씀드리면요",
-    "연말 일정 꽉 찼네요"
+    "결론부터 말씀드리면 새해 첫 주는 꽉 찼습니다.",
+    "연말엔 첼로 소리가 제일 어울리지 않나요?"
    ],
-   "topic": "연말 일정",
+   "topic": "새해 첫 주 일정",
    "meeting_stance": "agree",
-   "meeting_line": "일정 정리 공유드립니다",
-   "dm": null,
+   "meeting_line": "결론부터 말씀드리면 일정은 맞출 수 있습니다.",
+   "dm": {
+    "to": "hr_1",
+    "text": "새해 면담 시간, 미리 몇 개 잡아 둘까요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "vc_sec2",
-   "intent": "부회장 보고 자료 숫자를 혼자 꼼꼼히 확인합니다",
+   "intent": "부회장 보고 자료를 혼자 끝까지 대조하고 한 번에 전달한다.",
    "coffee_with": [
-    "vc_sec1"
+    "qh",
+    "ce"
    ],
    "lunch_with": [
     "vc_sec1",
-    "ce"
+    "lab_head"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요?",
-    "확인 끝나면 공유드릴게요"
+    "CIO 보고 일정까지 겹치지 않게 맞춰 뒀어요.",
+    "오늘은 조용히 달리고 수프나 끓이려고요."
    ],
-   "topic": "보고 자료",
-   "meeting_stance": "agree",
-   "meeting_line": "보고 자료 확인했습니다",
-   "dm": null,
+   "topic": "조용한 마무리",
+   "meeting_stance": "hold",
+   "meeting_line": "그래서 숫자가 뭐예요? 확인 후 전달하겠습니다.",
+   "dm": {
+    "to": "vc_sec1",
+    "text": "첫 주 일정표에 겹친 시간 있는지 봐 주세요."
+   },
    "board": null,
    "rest": false
   }

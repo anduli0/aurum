@@ -4,54 +4,57 @@
  "people": [
   {
    "id": "brief_0",
-   "intent": "연말 정보공유 현황을 표 한 장으로 정리해 마무리하겠습니다",
+   "intent": "한 해 공유 자료를 표로 묶고 늦게 전달된 건의 원인을 차분히 짚는다",
    "coffee_with": [
     "brief_1"
    ],
    "lunch_with": [
     "brief_1",
-    "brief_3",
-    "brief_2"
+    "brief_2",
+    "brief_3"
    ],
    "talk": [
-    "올해 공유 자료를 표로 정리해 봤어요",
-    "내년에도 AURUM답게 갑시다"
+    "유가 소식은 숫자와 해석을 나눠 적읍시다",
+    "오늘 저녁엔 첼로 케이스를 꼭 열려고요"
    ],
-   "topic": "연말 결산",
+   "topic": "전달 속도 점검",
    "meeting_stance": "agree",
-   "meeting_line": "올해 정리 표 공유드리겠습니다",
-   "dm": null,
+   "meeting_line": "AURUM답게 갑시다. 출처와 해석은 나누시죠",
+   "dm": {
+    "to": "vc",
+    "text": "한 해 공유 현황을 표 한 장으로 올리겠습니다"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "brief_1",
-   "intent": "WTI 하락 소식으로 연말 시사 브리핑을 마감 전 정리합니다",
+   "intent": "유가 -1.2% 한 줄을 과장 없이 풀어 쓰고 마감 직전의 힘을 빌린다",
    "coffee_with": [
-    "brief_0",
-    "head_semi"
+    "brief_3"
    ],
    "lunch_with": [
     "brief_0",
     "brief_3"
    ],
    "talk": [
-    "유가가 -1.2%라니 리스크부터 봅시다",
-    "연말인데 마감은 오늘도 있네요"
+    "마감이 와야 손이 움직이는 병이 있어요",
+    "연휴엔 SF 소설로 다른 행성 가 있을게요"
    ],
-   "topic": "유가 동향",
+   "topic": "연휴에 읽을 SF",
    "meeting_stance": "agree",
-   "meeting_line": "유가 하락, 리스크부터 짚겠습니다",
-   "dm": {
-    "to": "head_semi",
-    "text": "과장님, 연말 커피 한잔 어떠세요?"
+   "meeting_line": "리스크부터 봅시다. 제목은 담백하게 가고요",
+   "dm": null,
+   "board": {
+    "cat": "잡담",
+    "title": "연휴에 읽을 SF 소설 추천받습니다",
+    "body": "우주로 멀리 떠나는 이야기를 특히 좋아합니다. 결말만 말씀하지 않으시면 누구든 환영합니다."
    },
-   "board": null,
-   "rest": false
+   "rest": true
   },
   {
    "id": "brief_2",
-   "intent": "내년 교육자료 개편안을 혼자 끝까지 다듬어 보겠습니다",
+   "intent": "새해 신입 교육 자료를 혼자 끝까지 읽어 보고 막히는 곳을 표시한다",
    "coffee_with": [
     "hr_2"
    ],
@@ -60,42 +63,41 @@
     "brief_0"
    ],
    "talk": [
-    "교육 커리큘럼 개편안 거의 됐어요",
-    "확인하고 다시 올게요"
+    "제가 막히면 새로 온 분은 더 막히겠죠",
+    "장거리는 초반 욕심을 참는 게 어렵더라고요"
    ],
-   "topic": "교육 개편",
+   "topic": "새해 교육 자료",
    "meeting_stance": "hold",
-   "meeting_line": "개편안은 근거 보강 후 다시 보죠",
+   "meeting_line": "그 부분은 확인하고 다시 올게요",
    "dm": {
     "to": "hr_2",
-    "text": "교육 담당님, 개편안 검토 부탁드려요"
+    "text": "교육 자료 초안, 새해에 함께 검토하시죠"
    },
    "board": null,
    "rest": false
   },
   {
    "id": "brief_3",
-   "intent": "연말 공지 출처를 하나씩 확인하며 인트라넷을 정리합니다",
+   "intent": "연휴 안내 공지의 날짜와 담당 부서를 출처와 대조해 바로잡는다",
    "coffee_with": [
-    "brief_1",
-    "records_0"
+    "brief_1"
    ],
    "lunch_with": [
     "brief_1",
-    "brief_0"
+    "comp_3"
    ],
    "talk": [
-    "연말 공지 출처부터 볼게요",
-    "인트라넷 정리하니 한 해가 보이네요"
+    "출처부터 볼게요, 공지는 한 글자가 무섭죠",
+    "그 문구는 제가 끝까지 지켜냈습니다"
    ],
-   "topic": "연말 공지",
-   "meeting_stance": "agree",
-   "meeting_line": "공지 초안 오늘 올리겠습니다",
+   "topic": "연휴 공지 문구",
+   "meeting_stance": "hold",
+   "meeting_line": "출처부터 볼게요. 확인된 것만 공지하시죠",
    "dm": null,
    "board": {
-    "cat": "잡담",
-    "title": "한 해 수고 많으셨습니다",
-    "body": "올해 공지에 협조해 주셔서 감사합니다. 내년에도 잘 부탁드립니다."
+    "cat": "제안",
+    "title": "공지마다 담당 부서를 적었으면 합니다",
+    "body": "문의할 곳을 몰라 여러 번 돌아가는 분들이 계십니다. 새해 공지부터 맨 윗줄에 담당 부서를 넣겠습니다."
    },
    "rest": false
   }

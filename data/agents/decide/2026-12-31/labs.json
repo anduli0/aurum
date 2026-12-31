@@ -4,263 +4,312 @@
  "people": [
   {
    "id": "lab_0",
-   "intent": "혼자 파고든 결과를 리뷰회의에서 공유한다",
+   "intent": "간부회의 전까지 문 닫고 파고들어 한 번에 꺼내 놓는다.",
    "coffee_with": [
-    "lab_0_s"
+    "lab_deputy",
+    "lab_2"
    ],
    "lunch_with": [
     "lab_0_s",
-    "lab_0_r"
+    "lab_deputy",
+    "lab_2"
    ],
    "talk": [
-    "반대로 생각해 보면요, 표본이 작아요",
-    "퀀트 쪽 방법론은 다시 봐야죠"
+    "휴가요? 바둑판 앞이 제 휴가지입니다",
+    "반대로 생각해 보면요, 늦은 게 정확하죠"
    ],
-   "topic": "방법론",
+   "topic": "연말 휴가",
    "meeting_stance": "hold",
-   "meeting_line": "반대로 보면 표본이 부족합니다",
+   "meeting_line": "반대로 생각해 보면요, 표본이 바뀐 겁니다.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "lab_0_r",
-   "intent": "헤드폰 끼고 원칙대로 데이터 검증을 끝낸다",
+   "intent": "헤드폰 끼고 남은 코드를 규칙대로 정리한 뒤 고양이 보러 간다.",
    "coffee_with": [
-    "lab_0_s"
+    "lab_0_s",
+    "lab_1_s"
    ],
    "lunch_with": [
     "lab_0_s",
     "lab_2_r"
    ],
    "talk": [
-    "좋아요, 다음 항목 보죠",
-    "원칙은 지켜야 해요"
+    "고양이 간식 남아서 드리는 거예요, 정말로요",
+    "좋아요, 다음. 커피 식기 전에 끝냅시다"
    ],
-   "topic": "데이터 검증",
+   "topic": "고양이 간식",
    "meeting_stance": "agree",
-   "meeting_line": "검증 끝났습니다, 다음으로 가시죠",
-   "dm": null,
+   "meeting_line": "좋아요, 다음 항목은 제가 바로 돌려 보겠습니다.",
+   "dm": {
+    "to": "lab_1_s",
+    "text": "고양이 간식 책상에 뒀어요. 남아서요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "lab_0_s",
-   "intent": "표로 정리해 실장께 먼저 보고한다",
+   "intent": "다들 들뜬 눈치니 무리한 부탁은 삼가고 표만 깔끔히 닫는다.",
    "coffee_with": [
-    "lab_0_r"
+    "lab_0",
+    "lab_3_r"
    ],
    "lunch_with": [
     "lab_0",
-    "lab_0_r"
+    "lab_0_r",
+    "lab_3_r"
    ],
    "talk": [
-    "표본이 얼마예요? 표로 볼게요",
-    "연말이라 조용하네요"
+    "실장님 문 닫으셨네요, 네 시까진 조용히요",
+    "쉬는 날 표본이 얼마예요? 저는 이틀입니다"
    ],
-   "topic": "표본 크기",
-   "meeting_stance": "agree",
-   "meeting_line": "표본 크기는 표로 정리했습니다",
+   "topic": "사무실 눈치",
+   "meeting_stance": "hold",
+   "meeting_line": "표본이 얼마예요? 한 해치로는 조금 짧습니다.",
    "dm": null,
-   "board": null,
+   "board": {
+    "cat": "제안",
+    "title": "표본 수는 표 제목 옆에 적어 주세요",
+    "body": "표만 돌아다니다 보면 표본이 몇 개였는지 매번 되묻게 됩니다. 제목 옆에 한 칸만 적어도 서로 편해질 것 같습니다."
+   },
    "rest": false
   },
   {
    "id": "lab_1",
-   "intent": "이기고 싶은 마음으로 반대 논리를 준비한다",
+   "intent": "보완 지시받은 이유를 표로 남기고 선임에게 공을 돌린다.",
    "coffee_with": [
-    "lab_1_s"
+    "lab_1_s",
+    "lab_deputy"
    ],
    "lunch_with": [
     "lab_1_s",
-    "lab_1_r",
-    "lab_2"
+    "lab_2",
+    "lab_3_s"
    ],
    "talk": [
-    "반대로 생각해 보면요, 재미있죠",
-    "표 하나면 설득됩니다"
+    "발표 때 화면 거꾸로 넘긴 거, 못 보셨죠?",
+    "요트는 묶었으니 이제 보드게임 철입니다"
    ],
-   "topic": "보안 연구",
+   "topic": "세미나 뒷이야기",
    "meeting_stance": "agree",
-   "meeting_line": "반대 관점도 표로 붙이겠습니다",
-   "dm": null,
-   "board": null,
+   "meeting_line": "반대로 생각해 보면요, 보완 지시가 약이었습니다.",
+   "dm": {
+    "to": "lab_1_s",
+    "text": "오전 수정 빨라서 살았어요. 고맙습니다."
+   },
+   "board": {
+    "cat": "칭찬",
+    "title": "오전 수정본, 선임연구원님 덕분입니다",
+    "body": "보완 지시를 받고 지적된 곳부터 차분히 고쳐 주셔서 바로 통과했습니다. 다음에는 제가 먼저 꼼꼼히 보겠습니다."
+   },
    "rest": false
   },
   {
    "id": "lab_1_r",
-   "intent": "질문부터 던지며 연구 가정을 점검한다",
+   "intent": "아침에 노트가 통과됐으니 올해 필름 마지막 장을 채운다.",
    "coffee_with": [
-    "lab_1_s"
+    "lab_1_s",
+    "lab_2_s"
    ],
    "lunch_with": [
     "lab_1_s",
-    "lab_0"
+    "lab_3_s",
+    "lab_2_s"
    ],
    "talk": [
-    "반증 조건은요? 그게 궁금해요",
-    "올해 마지막 질문입니다"
+    "한 번에 통과라니, 제 노트 맞나 봤어요",
+    "필름 한 장 남았는데 누가 웃어 주실래요?"
    ],
-   "topic": "연구 가정",
-   "meeting_stance": "agree",
-   "meeting_line": "반증 조건부터 정리하시죠",
-   "dm": null,
+   "topic": "마지막 필름",
+   "meeting_stance": "hold",
+   "meeting_line": "반증 조건은요? 웃으면서 여쭙는 겁니다.",
+   "dm": {
+    "to": "lab_head",
+    "text": "소장님, 마지막 필름 한 장 찍어도 될까요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "lab_1_s",
-   "intent": "반대 논리부터 세우고 느긋하게 하루를 연다",
+   "intent": "오전에 수정하느라 달렸으니 오후엔 느긋하게 반론을 모은다.",
    "coffee_with": [
-    "lab_1"
-   ],
-   "lunch_with": [
     "lab_1",
     "lab_1_r"
    ],
-   "talk": [
-    "리스크부터 봅시다, 천천히요",
-    "올해도 무사히 넘어가네요"
+   "lunch_with": [
+    "lab_1",
+    "lab_1_r",
+    "lab_0_r"
    ],
-   "topic": "리스크",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크 항목만 짚고 가겠습니다",
-   "dm": null,
+   "talk": [
+    "고양이가 요트를 타면 선장은 누구일까요",
+    "실장님 화면 거꾸로 넘기신 건 비밀입니다"
+   ],
+   "topic": "고양이 선장",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 제 논리에도 구멍이 있어요.",
+   "dm": {
+    "to": "lab_0_r",
+    "text": "간식 잘 받았어요. 남은 거 맞죠? 후후"
+   },
    "board": null,
-   "rest": false
+   "rest": true
   },
   {
    "id": "lab_2",
-   "intent": "리뷰회의 체크리스트를 확정하고 꼼꼼히 따진다",
+   "intent": "간부회의 안건을 하나씩 지우고 저녁엔 송년 요리를 한다.",
    "coffee_with": [
-    "lab_2_s"
+    "lab_1",
+    "lab_deputy"
    ],
    "lunch_with": [
-    "lab_2_s",
     "lab_3_r",
-    "lab_1"
+    "lab_1",
+    "lab_deputy"
    ],
    "talk": [
-    "리스크부터 봅시다, 하나씩요",
-    "체크리스트에 남은 게 있어요"
+    "체크리스트 맨 끝 줄은 양파 수프입니다",
+    "빠진 안건이 있으면 지금 말씀 주십시오"
    ],
-   "topic": "리뷰 준비",
-   "meeting_stance": "hold",
-   "meeting_line": "체크리스트가 덜 끝나 보류합니다",
+   "topic": "간부회의 준비",
+   "meeting_stance": "agree",
+   "meeting_line": "리스크부터 봅시다. 남은 안건은 두 줄입니다.",
    "dm": {
-    "to": "lab_2_s",
-    "text": "리뷰회의 자료 마지막 확인 부탁해요"
+    "to": "lab_0",
+    "text": "네 시 회의 안건, 빠진 것 있으면 주세요."
    },
    "board": null,
    "rest": false
   },
   {
    "id": "lab_2_r",
-   "intent": "반대 논리를 세워 직설적으로 의견을 낸다",
+   "intent": "유가 하락을 좋게만 읽는 시각에 반론을 써서 붙여 본다.",
    "coffee_with": [
-    "lab_2_s"
-   ],
-   "lunch_with": [
     "lab_2_s",
     "lab_0_r"
    ],
+   "lunch_with": [
+    "lab_2_s",
+    "lab_0_s",
+    "lab_1_s"
+   ],
    "talk": [
-    "AURUM답게 갑시다, 끝까지요",
-    "유가 -1.2%면 해석이 갈리겠죠"
+    "유가 내렸다고 다 좋은 건 아니잖아요",
+    "그래도 내년은 좋을 겁니다, 첼로도 늘고요"
    ],
    "topic": "유가 해석",
-   "meeting_stance": "agree",
-   "meeting_line": "AURUM답게 근거 붙여 내겠습니다",
+   "meeting_stance": "hold",
+   "meeting_line": "수요가 약해서 내린 거면 좋은 소식이 아닙니다.",
    "dm": null,
-   "board": null,
+   "board": {
+    "cat": "질문",
+    "title": "유가 하락, 공급일까요 수요일까요",
+    "body": "WTI 유가가 -1.2% 움직였는데 원인에 따라 해석이 반대가 됩니다. 다들 어느 쪽부터 확인하시는지 궁금합니다."
+   },
    "rest": false
   },
   {
    "id": "lab_2_s",
-   "intent": "옆자리와 떠들며 실장님 자료를 마무리한다",
+   "intent": "옆자리와 떠들면서도 손은 멈추지 않고 연말 정리를 끝낸다.",
    "coffee_with": [
-    "lab_2_r"
+    "lab_2_r",
+    "lab_3"
    ],
    "lunch_with": [
     "lab_2_r",
-    "lab_2"
+    "lab_3",
+    "lab_0_s"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 하하",
-    "연말엔 다들 표정이 밝네요"
+    "휴가 여쭤봤더니 바둑판이라고 하시네요",
+    "올해 체스 전적은 기록 말소 부탁드려요"
    ],
-   "topic": "연말 분위기",
+   "topic": "체스 전적",
    "meeting_stance": "agree",
-   "meeting_line": "숫자 확인 끝났습니다",
-   "dm": null,
+   "meeting_line": "그래서 숫자가 뭐예요? 그것만 나오면 갑시다.",
+   "dm": {
+    "to": "lab_3",
+    "text": "연휴 전에 체스 한 판, 도망가지 마세요!"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "lab_3",
-   "intent": "연구 노트 세미나를 가볍게 이끌어 본다",
+   "intent": "발표는 끝났다, 받은 질문을 표로 정리해 약점부터 메운다.",
    "coffee_with": [
-    "lab_3_s"
+    "lab_3_s",
+    "lab_2_s"
    ],
    "lunch_with": [
     "lab_3_s",
     "lab_deputy",
-    "office_2_d"
+    "lab_2_s"
    ],
    "talk": [
-    "반증 조건은요? 세미나에서 봐요",
-    "올해 노트 중 제일 재밌던 건요?"
+    "제 발표의 반증 조건은 졸음이었습니다",
+    "미래를 맞히는 건 SF 작가도 어렵답니다"
    ],
-   "topic": "연구 노트",
-   "meeting_stance": "agree",
-   "meeting_line": "세미나에서 반증 조건 같이 보시죠",
-   "dm": null,
-   "board": {
-    "cat": "제안",
-    "title": "연구 노트 세미나 공유",
-    "body": "오늘 세미나 자료를 게시판에 올려 두겠습니다. 못 오신 분들도 편하게 보세요."
+   "topic": "세미나 후기",
+   "meeting_stance": "hold",
+   "meeting_line": "반증 조건은요? 제 발표에도 똑같이 묻겠습니다.",
+   "dm": {
+    "to": "lab_3_s",
+    "text": "세미나 질문 표로 모았어요. 같이 봅시다."
    },
+   "board": null,
    "rest": false
   },
   {
    "id": "lab_3_r",
-   "intent": "새벽부터 나와 세미나 질문을 준비한다",
+   "intent": "새벽부터 앉아 있었으니 기록만 정확히 남기고 바로 퇴근한다.",
    "coffee_with": [
+    "lab_2",
     "lab_3_s"
    ],
    "lunch_with": [
-    "lab_3",
-    "lab_3_s"
+    "lab_2",
+    "lab_3_s",
+    "lab_1"
    ],
    "talk": [
-    "표본이 얼마예요? 질문 준비했어요",
-    "새벽 공기가 좋더라고요"
+    "새벽 자리는 조용해서 새해에도 지킵니다",
+    "실장님 수프 조리법, 저도 받을 수 있을까요"
    ],
-   "topic": "세미나 질문",
-   "meeting_stance": "agree",
-   "meeting_line": "표본 질문 하나 드리겠습니다",
+   "topic": "새벽 출근",
+   "meeting_stance": "hold",
+   "meeting_line": "표본이 얼마예요? 한 건으로는 조심스럽습니다.",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "lab_3_s",
-   "intent": "체크리스트로 세미나 준비를 챙겨 둔다",
+   "intent": "남은 확인 두 줄을 지우고 팀이 편히 연휴에 들게 챙긴다.",
    "coffee_with": [
-    "lab_3"
+    "lab_3",
+    "lab_1_s"
    ],
    "lunch_with": [
     "lab_3",
-    "lab_3_r"
+    "lab_3_r",
+    "lab_1"
    ],
    "talk": [
-    "확인하고 다시 올게요",
-    "세미나 준비는 다 됐습니다"
+    "배는 묶어 뒀으니 겨울엔 수영으로 버텨요",
+    "다들 정리 목록 한 줄씩만 남기고 가시죠"
    ],
-   "topic": "세미나 준비",
+   "topic": "연휴 전 정리",
    "meeting_stance": "agree",
-   "meeting_line": "확인하고 바로 공유드리겠습니다",
-   "dm": null,
+   "meeting_line": "확인하고 다시 올게요. 답은 오늘 안에 드립니다.",
+   "dm": {
+    "to": "lab_head",
+    "text": "세미나 후속 정리는 제가 맡겠습니다."
+   },
    "board": null,
    "rest": false
   }

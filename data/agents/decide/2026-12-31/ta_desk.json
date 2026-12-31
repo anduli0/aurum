@@ -4,66 +4,79 @@
  "people": [
   {
    "id": "ta_0",
-   "intent": "혼자 차트를 파고든 뒤 과장급 회의에 낸다",
+   "intent": "신호표가 틀린 날만 따로 파고들어 새해 기준을 다듬는다.",
    "coffee_with": [
-    "ta_1"
-   ],
-   "lunch_with": [
     "ta_1",
     "ta_1_ra"
    ],
-   "talk": [
-    "출처부터 볼게요, 차트는 정직해요",
-    "유가 -1.2%도 차트에 넣었어요"
+   "lunch_with": [
+    "ta_1",
+    "head_macro"
    ],
-   "topic": "차트 분석",
+   "talk": [
+    "신호가 틀린 날이 더 많이 가르쳐 줍니다.",
+    "고양이가 연말 야근은 허락을 안 하네요."
+   ],
+   "topic": "빗나간 신호",
    "meeting_stance": "hold",
-   "meeting_line": "출처 확인 전엔 동의하기 어렵습니다",
-   "dm": null,
+   "meeting_line": "추세라 부르기 전에 자료 출처부터 볼게요.",
+   "dm": {
+    "to": "nvda_sr",
+    "text": "새해엔 신호표로 정식 승부하시죠."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "ta_1",
-   "intent": "끈질기게 근거를 확인하고 한 번에 공유한다",
+   "intent": "신호별 근거 등급을 끝까지 붙여 한 번에 공유한다.",
    "coffee_with": [
-    "ta_1_ra"
+    "ta_1_ra",
+    "ta_0"
    ],
    "lunch_with": [
     "ta_1_ra",
     "ta_0"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 차트로 보죠",
-    "올해 고생 많으셨어요"
+    "차트에서 새싹 모양을 봤는데 근거는 없어요.",
+    "리서치 어시스턴트님, 오늘 밥은 챙기셨어요?"
    ],
-   "topic": "근거 확인",
+   "topic": "차트 속 새싹",
    "meeting_stance": "agree",
-   "meeting_line": "근거 확인 후 한 번에 공유하겠습니다",
-   "dm": null,
+   "meeting_line": "신호마다 근거 등급을 붙여 한 번에 드릴게요.",
+   "dm": {
+    "to": "ta_1_ra",
+    "text": "같이 배워서 즐거웠어요. 푹 쉬세요!"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "ta_1_ra",
-   "intent": "느긋하게 질문을 던지며 연말을 즐긴다",
+   "intent": "궁금한 신호 하나만 풀어 보고 홀가분하게 새해로 간다.",
    "coffee_with": [
-    "ta_1"
-   ],
-   "lunch_with": [
     "ta_1",
     "quant_1_ra"
    ],
-   "talk": [
-    "리스크부터 봅시다, 그다음 커피요",
-    "내년 차트는 어떨까요?"
+   "lunch_with": [
+    "ta_1",
+    "quant_1"
    ],
-   "topic": "내년 전망",
+   "talk": [
+    "신호가 안 나온 날도 신호라고 봐도 되나요?",
+    "산꼭대기에서 해돋이 보면 새해 운이 오겠죠?"
+   ],
+   "topic": "해돋이 산행",
    "meeting_stance": "agree",
-   "meeting_line": "리스크 구간만 표시해 두었습니다",
+   "meeting_line": "리스크부터 봅시다. 거래가 얇은 날이니까요.",
    "dm": null,
-   "board": null,
-   "rest": false
+   "board": {
+    "cat": "질문",
+    "title": "해돋이 산행지 추천받습니다",
+    "body": "초보도 오를 만한 해돋이 산이 있을까요? 일찍 일어나는 것이 가장 큰 리스크입니다."
+   },
+   "rest": true
   }
  ]
 }

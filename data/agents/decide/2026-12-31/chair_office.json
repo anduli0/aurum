@@ -4,27 +4,32 @@
  "people": [
   {
    "id": "chairman",
-   "intent": "한 해 마지막 보고를 꼼꼼히 듣고 내년 기준을 짚어주겠다",
+   "intent": "한 해의 틀린 예측 기록을 직접 읽고, 비서실은 말없이 일찍 보낸다.",
    "coffee_with": [
-    "vc"
+    "vc",
+    "chair_sec3"
    ],
    "lunch_with": [
     "vc",
-    "chair_sec3",
-    "records_0"
+    "chair_sec1",
+    "chair_sec2"
    ],
    "talk": [
-    "결론부터 말씀드리면, 올해 수고 많았습니다",
-    "틀린 예측은 고쳐서 내년에 이깁시다"
+    "결론부터 말씀드리면, 올해도 잘 버텼습니다.",
+    "빵이 좀 남았습니다. 버리기 아까워 그럽니다."
    ],
-   "topic": "연간 회고",
+   "topic": "한 해의 결론",
    "meeting_stance": "agree",
-   "meeting_line": "결론부터 말씀드리면, 내년 기준은 더 높입니다",
+   "meeting_line": "결론부터 말씀드리면, 근거가 섰으니 갑시다.",
    "dm": {
-    "to": "chair_sec3",
-    "text": "연간 보고 요약본 오전 중 부탁합니다"
+    "to": "chair_sec1",
+    "text": "오늘 일정은 여기까지. 먼저들 들어가세요."
    },
-   "board": null,
+   "board": {
+    "cat": "칭찬",
+    "title": "틀린 예측을 지우지 않은 여러분께",
+    "body": "고친 기록이 남아 있는 한 우리는 더 나아집니다. 한 해 수고 많았고, 오늘은 일찍들 들어가십시오."
+   },
    "rest": false
   }
  ]

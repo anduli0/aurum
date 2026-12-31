@@ -4,31 +4,27 @@
  "people": [
   {
    "id": "vc",
-   "intent": "데일리 보고와 간부회의를 반대 논리부터 점검하며 연말을 맺는다",
+   "intent": "네 시 간부회의에 던질 반대 질문을 다듬고 직원들 퇴근길을 챙긴다",
    "coffee_with": [
-    "cio"
+    "qh"
    ],
    "lunch_with": [
     "cio",
     "ce",
-    "qh"
+    "hr_0"
    ],
    "talk": [
-    "AURUM답게 갑시다, 올해 수고 많았어요",
-    "반대 논리도 한번 들어 봅시다"
+    "반대편에서 보면 우리가 놓친 건 뭘까요?",
+    "퍼즐 한 조각이 늘 제 소매에서 나옵니다"
    ],
-   "topic": "연말 결산",
-   "meeting_stance": "agree",
-   "meeting_line": "AURUM답게 갑시다, 반대 의견도 기록합시다",
+   "topic": "새해의 반대 질문",
+   "meeting_stance": "hold",
+   "meeting_line": "AURUM답게 갑시다. 반대 논리부터 듣죠",
    "dm": {
     "to": "hr_0",
-    "text": "연말 직원 격려 방안 검토 부탁드립니다"
+    "text": "오늘은 직원들이 일찍 들어가게 살펴 주세요"
    },
-   "board": {
-    "cat": "칭찬",
-    "title": "한 해 수고 많으셨습니다",
-    "body": "올 한 해 기준을 지켜 준 모든 직원께 감사드립니다. 새해에도 AURUM답게 갑시다."
-   },
+   "board": null,
    "rest": false
   }
  ]

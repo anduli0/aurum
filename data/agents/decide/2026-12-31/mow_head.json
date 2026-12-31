@@ -4,23 +4,27 @@
  "people": [
   {
    "id": "office_11",
-   "intent": "지사 아침 회의에서 연말 리스크를 신중히 점검한다",
+   "intent": "아침 회의 전에 커피를 내리고 비관론부터 점검한다. 유가 하락은 과장 없이 다룬다.",
    "coffee_with": [
-    "office_11_l2"
+    "office_11_l2",
+    "office_11_ops"
    ],
    "lunch_with": [
-    "office_11_l2",
     "office_11_d",
+    "office_11_l2",
     "office_11_ops"
    ],
    "talk": [
-    "좋아요, 다음. WTI 유가 -1.2%도 보죠",
-    "올해 지사 다들 수고 많았습니다"
+    "커피는 천천히, 결론은 더 천천히 내립시다.",
+    "비관도 근거가 있어야 비관이지요."
    ],
-   "topic": "유가 점검",
-   "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음. 리스크는 보수적으로 봅시다",
-   "dm": null,
+   "topic": "회의 전 커피",
+   "meeting_stance": "hold",
+   "meeting_line": "유가 -1.2%만으로 제 의견을 바꾸진 않습니다.",
+   "dm": {
+    "to": "office_11_l2",
+    "text": "회의 전에 유가 쪽 근거만 먼저 봅시다."
+   },
    "board": null,
    "rest": false
   }

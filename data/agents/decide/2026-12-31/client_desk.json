@@ -4,70 +4,78 @@
  "people": [
   {
    "id": "client_1",
-   "intent": "연말 접수 건을 원칙대로 회신하고 기록 정리한다",
+   "intent": "답장 못 드린 문의가 남지 않게 접수함을 비운다. 모르는 건 바로 묻는다.",
    "coffee_with": [
-    "records_0"
-   ],
-   "lunch_with": [
     "records_0",
-    "records_1",
     "admin_2"
-   ],
-   "talk": [
-    "결론부터 말씀드리면 미회신은 없어요",
-    "기록 보관은 오늘 다 끝낼게요"
-   ],
-   "topic": "회신 정리",
-   "meeting_stance": "agree",
-   "meeting_line": "결론부터 말씀드리면 접수 건은 정리됐습니다",
-   "dm": null,
-   "board": {
-    "cat": "질문",
-    "title": "연휴 중 고객 문의 응대",
-    "body": "연초 연휴 동안 접수된 문의는 어느 팀이 1차 회신하나요? 기준을 확인하고 싶습니다."
-   },
-   "rest": false
-  },
-  {
-   "id": "client_2",
-   "intent": "편입·편출 내역을 표로 정리해 팀장께 올린다",
-   "coffee_with": [
-    "client_head"
    ],
    "lunch_with": [
     "client_head",
-    "pfe_fin",
-    "or_biz"
+    "client_2",
+    "records_1"
    ],
    "talk": [
-    "좋아요, 다음. 표는 제가 만들었어요",
-    "또 셀 하나 잘못 넣을 뻔했네요"
+    "결론부터 말씀드리면, 답장은 해를 안 넘깁니다.",
+    "필름 사진 정리는 어떻게 보관하세요?"
    ],
-   "topic": "편입 편출",
+   "topic": "해 넘기지 않는 답장",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음. 표로 보고드리겠습니다",
-   "dm": null,
+   "meeting_line": "결론부터 말씀드리면 찬성, 회신은 오늘입니다.",
+   "dm": {
+    "to": "admin_2",
+    "text": "오늘 나갈 회신 중 막힌 것이 있습니까?"
+   },
    "board": null,
    "rest": false
   },
   {
-   "id": "client_head",
-   "intent": "연말 고객 보고 내용의 반증 조건을 한 번 더 확인한다",
+   "id": "client_2",
+   "intent": "편입·편출 표의 행을 또 밀려 쓰지 않았는지 보고, 커피로 마음을 달랜다.",
    "coffee_with": [
-    "client_2"
+    "client_head",
+    "pfe_fin"
    ],
    "lunch_with": [
-    "client_2",
-    "amzn_biz"
+    "client_head",
+    "client_1",
+    "pfe_fin"
    ],
    "talk": [
-    "반증 조건은요? 고객 보고에도 넣죠",
-    "올해 우리 팀 숫자는 깔끔했어요"
+    "표를 한 줄 밀려 써서 저만 놀랐습니다.",
+    "고양이가 제 달력 12월을 찢어 놨어요."
    ],
-   "topic": "고객 보고",
+   "topic": "한 줄 밀린 표",
    "meeting_stance": "agree",
-   "meeting_line": "반증 조건은요? 그것만 보완합시다",
-   "dm": null,
+   "meeting_line": "좋아요, 다음! 표는 한 번 더 보겠습니다.",
+   "dm": {
+    "to": "client_head",
+    "text": "표 고쳤습니다. 이번엔 줄이 맞습니다, 아마도."
+   },
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "client_head",
+   "intent": "새해 첫 주 고객 응대 순서를 표로 짠다. 낙관적인 문구는 한 번 더 깎는다.",
+   "coffee_with": [
+    "client_2",
+    "macro_11"
+   ],
+   "lunch_with": [
+    "client_1",
+    "client_2"
+   ],
+   "talk": [
+    "새해 덕담에도 반증 조건은요, 농담입니다.",
+    "식물은 말이 없는데 항의는 확실히 하더군요."
+   ],
+   "topic": "덕담의 반증 조건",
+   "meeting_stance": "hold",
+   "meeting_line": "고객께 나갈 말입니다. 반증 조건은요?",
+   "dm": {
+    "to": "client_2",
+    "text": "표 봤습니다. 이번 줄은 맞습니다, 정말로."
+   },
    "board": null,
    "rest": false
   }

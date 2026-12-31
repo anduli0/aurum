@@ -4,53 +4,7 @@
  "people": [
   {
    "id": "office_10_d",
-   "intent": "피곤하지만 연말 파견 업무를 조용히 마무리한다",
-   "coffee_with": [
-    "office_10_ops"
-   ],
-   "lunch_with": [
-    "office_10",
-    "office_10_ops"
-   ],
-   "talk": [
-    "그래서 숫자가 뭐예요? 유가 -1.2%네요",
-    "올해는 좀 쉬고 싶어요"
-   ],
-   "topic": "연말 피로",
-   "meeting_stance": "agree",
-   "meeting_line": "유가 흐름은 숫자 확인 후 말씀드릴게요",
-   "dm": null,
-   "board": null,
-   "rest": true
-  },
-  {
-   "id": "office_10_l1",
-   "intent": "유가 하락을 표로 정리해 회의에서 설득하겠다",
-   "coffee_with": [
-    "office_10_l2"
-   ],
-   "lunch_with": [
-    "office_10",
-    "office_10_d",
-    "office_10_l2"
-   ],
-   "talk": [
-    "근거 등급이 뭐죠? 유가 -1.2% 영향이요",
-    "표로 보면 금방 보여요"
-   ],
-   "topic": "유가 하락",
-   "meeting_stance": "hold",
-   "meeting_line": "근거 등급 확인 전엔 결론 보류합니다",
-   "dm": {
-    "to": "office_10",
-    "text": "지사장님, 유가 표 회의 전에 드릴게요"
-   },
-   "board": null,
-   "rest": false
-  },
-  {
-   "id": "office_10_l2",
-   "intent": "유가 반응을 조심스럽게 정리해 마감 전에 낸다",
+   "intent": "회의 전 조용한 아침에 유가 메모를 정리한다. 오늘은 용기 내 먼저 말을 꺼내 보자.",
    "coffee_with": [
     "office_10_l1"
    ],
@@ -59,22 +13,71 @@
     "office_10_ops"
    ],
    "talk": [
-    "유가 -1.2%, 현지 반응 보고 있어요",
-    "좋아요, 다음은 연초 일정이죠"
+    "아침 사무실엔 저랑 화분뿐이라 좋았어요.",
+    "저녁에 보드게임… 혹시 괜찮으시면요."
    ],
-   "topic": "현지 시장",
+   "topic": "조용한 아침",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음 안건 가시죠",
-   "dm": null,
+   "meeting_line": "그래서 숫자가 뭐예요? 유가는 -1.2%입니다.",
+   "dm": {
+    "to": "office_10_l1",
+    "text": "오늘 끝나고 보드게임 한 판 괜찮으세요?"
+   },
    "board": null,
    "rest": false
   },
   {
-   "id": "office_10_ops",
-   "intent": "연말 지사 정리와 송년 커피를 챙기겠다",
+   "id": "office_10_l1",
+   "intent": "두바이 회의에 유가 하락 표를 들고 간다. 올해 반려된 건들은 새해에 갚아 준다.",
    "coffee_with": [
     "office_10_d",
+    "office_10"
+   ],
+   "lunch_with": [
+    "office_10_d",
     "office_10_l2"
+   ],
+   "talk": [
+    "반려된 만큼 더 단단해졌으니 남는 장사입니다.",
+    "표로 보시죠. 말보다 이게 빠릅니다."
+   ],
+   "topic": "새해 설욕",
+   "meeting_stance": "hold",
+   "meeting_line": "근거 등급이 뭐죠? 유가 한 줄로는 약합니다.",
+   "dm": {
+    "to": "office_10",
+    "text": "오늘 회의, 유가 표부터 띄워도 될까요?"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_10_l2",
+   "intent": "회의 분위기를 먼저 살피고 유가 이야기는 확인된 만큼만 적는다. 마감은 자신 있다.",
+   "coffee_with": [
+    "office_10_l1"
+   ],
+   "lunch_with": [
+    "office_10_d",
+    "office_10_ops"
+   ],
+   "talk": [
+    "연휴엔 LP 한 장 끝까지 듣는 게 소원입니다.",
+    "지사장님 표정 보니 오늘은 짧게 가야겠어요."
+   ],
+   "topic": "연휴 LP",
+   "meeting_stance": "agree",
+   "meeting_line": "확인된 것만 적었습니다. 좋아요, 다음으로요.",
+   "dm": null,
+   "board": null,
+   "rest": true
+  },
+  {
+   "id": "office_10_ops",
+   "intent": "일단 커피부터 돌리고 회의를 연다. 연말 지사 정산은 한 장으로 끝내고 다 같이 웃자.",
+   "coffee_with": [
+    "office_10_d",
+    "office_10_l1"
    ],
    "lunch_with": [
     "office_10_d",
@@ -82,17 +85,17 @@
     "office_10_l2"
    ],
    "talk": [
-    "일단 커피부터요, 올해 고생 많았어요",
-    "내년 운영 계획 한 장으로 드릴게요"
+    "일단 커피부터요. 회의는 잠 깨고 하시죠.",
+    "새벽에 뛰고 왔더니 올해가 벌써 가벼워요."
    ],
-   "topic": "송년 정리",
+   "topic": "아침 커피",
    "meeting_stance": "agree",
-   "meeting_line": "운영 계획 한 장 요약 공유합니다",
+   "meeting_line": "한 장으로 끝냅시다. 다들 일찍 가셔야죠.",
    "dm": null,
    "board": {
-    "cat": "잡담",
-    "title": "두바이 지사 송년 커피",
-    "body": "올해 마지막 날 커피 한잔 하시죠. 탕비실에 준비해 두겠습니다."
+    "cat": "칭찬",
+    "title": "두바이 지사 식구들, 올해 고마웠어요",
+    "body": "서울보다 늦게 시작해서 늦게까지 남는 날이 많았는데 서로 자리를 채워 줬습니다. 새해 첫 커피는 제가 내리겠습니다!"
    },
    "rest": false
   }

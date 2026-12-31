@@ -4,29 +4,29 @@
  "people": [
   {
    "id": "head_consumer",
-   "intent": "로레알 심층 분석을 세 번 검산해 연내 마무리한다",
+   "intent": "아침 재보고로 진이 빠졌지만, 로레알 자료를 세 번 검산하고 수석들을 챙긴다.",
    "coffee_with": [
     "or_sr",
     "kr_sr"
    ],
    "lunch_with": [
     "or_sr",
-    "cost_sr",
+    "ker_sr",
     "mc_sr"
    ],
    "talk": [
-    "로레알 숫자 한 번 더 맞춰보죠",
-    "올해 고생 많으셨어요, 수석님"
+    "세 번 검산했는데 날짜를 작년으로 썼네요.",
+    "지적은 제가 받을 테니 자료만 단단히요."
    ],
-   "topic": "로레알 분석",
+   "topic": "세 번 검산한 날짜",
    "meeting_stance": "hold",
-   "meeting_line": "제 판단은 이렇습니다, 근거가 부족해요",
+   "meeting_line": "제 판단은 이렇습니다. 근거를 더 붙입시다.",
    "dm": {
     "to": "or_sr",
-    "text": "12시 분석 전에 숫자 한 번 더 봐요"
+    "text": "점심때 분석 고생했어요. 오늘은 일찍 가요."
    },
    "board": null,
-   "rest": false
+   "rest": true
   }
  ]
 }

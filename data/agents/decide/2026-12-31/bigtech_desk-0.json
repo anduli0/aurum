@@ -4,7 +4,7 @@
  "people": [
   {
    "id": "aapl_biz",
-   "intent": "애플 심층 분석 전에 사업부별 표를 깔끔히 정리해 둔다",
+   "intent": "표는 끝냈으니 오후엔 한 장으로 줄여 수석께 넘기고 체스 한 판 청한다",
    "coffee_with": [
     "msft_fin"
    ],
@@ -13,22 +13,26 @@
     "aapl_biz_ra"
    ],
    "talk": [
-    "결론부터 말씀드리면 표는 다 됐습니다",
-    "올해 마지막 날인데 체스 한 판 어떠세요?"
+    "표를 완성했는데 제목을 빼먹었더라고요",
+    "결론부터 말씀드리면 새해엔 등산 갑니다"
    ],
-   "topic": "애플 심층 분석",
+   "topic": "새해 첫 등산",
    "meeting_stance": "agree",
-   "meeting_line": "결론부터 말씀드리면 표로 보여드리겠습니다",
+   "meeting_line": "결론부터 말씀드리면 표 한 장이면 됩니다",
    "dm": {
-    "to": "aapl_biz_ra",
-    "text": "심층 분석 전 사업부 표 한 번 봐주시겠어요?"
+    "to": "msft_fin",
+    "text": "퇴근 전에 체스 한 판, 이번엔 안 집니다"
    },
-   "board": null,
+   "board": {
+    "cat": "잡담",
+    "title": "새해 첫 산행, 같이 가실 분 계신가요",
+    "body": "낮은 산으로 천천히 오르려고 합니다. 길은 제가 찾되 지도는 꼭 다른 분이 봐 주세요."
+   },
    "rest": false
   },
   {
    "id": "aapl_biz_ra",
-   "intent": "헤드폰 끼고 애플 사업부 숫자를 마저 다듬는다",
+   "intent": "헤드폰 쓰고 남은 사업 자료를 정리한 뒤 조용히 커피를 내린다",
    "coffee_with": [
     "meta_biz"
    ],
@@ -37,19 +41,22 @@
     "amzn_fin"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 아직 볼 게 남았어요",
-    "연말엔 LP 한 장 사서 들어가려고요"
+    "원두가 남아서 내린 겁니다, 드세요",
+    "연말엔 역시 LP로 피아노 협주곡이죠"
    ],
-   "topic": "연말 계획",
-   "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 표 정리는 끝났습니다",
-   "dm": null,
+   "topic": "드립 커피와 LP",
+   "meeting_stance": "hold",
+   "meeting_line": "숫자로 말씀드리면요, 표본이 아직 적습니다",
+   "dm": {
+    "to": "meta_biz",
+    "text": "원두 새로 갈았습니다. 식기 전에 오세요"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "aapl_fin",
-   "intent": "새벽부터 애플 재무 숫자 재점검하고 심층 분석에 들어간다",
+   "intent": "아침에 찾은 보완 자료를 재무표에 붙여 내년 초 점검의 출발점을 만든다",
    "coffee_with": [
     "aapl_sr"
    ],
@@ -58,240 +65,262 @@
     "aapl_fin_ra"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 그것부터 보죠",
-    "내년은 분명 더 좋아질 거예요"
+    "그래서 숫자가 뭐예요? 전 그게 늘 궁금해요",
+    "새해 첫 글씨는 뭘 쓰면 좋을까요?"
    ],
-   "topic": "애플 재무",
+   "topic": "새해 첫 붓글씨",
    "meeting_stance": "agree",
-   "meeting_line": "그래서 숫자가 뭐예요? 근거부터 맞추죠",
+   "meeting_line": "보완 자료까지 붙이니 근거가 단단해졌습니다",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "aapl_fin_ra",
-   "intent": "심층 분석 마감 전 집중해서 재무 자료를 마무리한다",
+   "intent": "퇴근 시각을 마감으로 정해 두고 재무 자료 각주를 전부 채운다",
    "coffee_with": [
     "aapl_fin"
    ],
    "lunch_with": [
-    "aapl_fin",
-    "aapl_sr"
+    "aapl_fin"
    ],
    "talk": [
-    "AURUM답게 마무리하겠습니다",
-    "올해 많이 배웠습니다, 감사해요"
+    "저기, 각주 다는 법 하나 여쭤봐도 될까요?",
+    "고양이가 새벽 출근을 제일 싫어합니다"
    ],
-   "topic": "연말 마무리",
+   "topic": "각주와 고양이",
    "meeting_stance": "agree",
-   "meeting_line": "자료는 제가 마지막까지 확인하겠습니다",
-   "dm": null,
+   "meeting_line": "AURUM답게 각주까지 채워 두겠습니다",
+   "dm": {
+    "to": "aapl_fin",
+    "text": "각주 다 채우면 한 번만 봐 주실 수 있나요?"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "aapl_sr",
-   "intent": "올해 마지막 애플 심층 분석을 차분히 이끈다",
+   "intent": "아침에 막힌 질문을 노트에 남겨 같은 곳에서 두 번 막히지 않게 한다",
    "coffee_with": [
     "head_bigtech"
    ],
    "lunch_with": [
-    "head_bigtech",
     "aapl_fin",
     "aapl_biz"
    ],
    "talk": [
-    "좋아요, 다음. 올해도 수고 많으셨어요",
-    "틀린 건 고쳐서 내년에 이기죠"
+    "아침 보완 지시는 제가 배울 대목이었습니다",
+    "좋아요, 다음 연휴엔 피아노 좀 치려고요"
    ],
-   "topic": "애플 심층 분석",
+   "topic": "막혔던 질문",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음. 반증 조건까지 정리합시다",
-   "dm": null,
+   "meeting_line": "막혔던 질문부터 먼저 답해 두겠습니다",
+   "dm": {
+    "to": "head_bigtech",
+    "text": "아침에 막힌 질문, 답을 정리해 두었습니다"
+   },
    "board": {
     "cat": "칭찬",
-    "title": "애플 커버리지 팀 감사합니다",
-    "body": "올 한 해 표와 숫자로 버텨준 팀원들 덕분입니다. 내년에도 함께 갑시다."
+    "title": "보완 자료를 바로 찾아 준 팀원들께",
+    "body": "아침 보고에서 막혔을 때 자료를 금방 찾아 준 재무 담당께 감사드립니다. 통과는 팀이 함께 받은 것입니다."
    },
    "rest": false
   },
   {
    "id": "amzn_biz",
-   "intent": "새벽에 아마존 사업부 메모를 정리하고 오후엔 검토만 한다",
+   "intent": "근거 등급이 약한 문장부터 골라 오후 안에 전부 고친다",
    "coffee_with": [
-    "msft_sr"
-   ],
-   "lunch_with": [
-    "msft_sr",
     "amzn_biz_ra"
    ],
-   "talk": [
-    "숫자로 말씀드리면요, 이번 메모 괜찮아요",
-    "딱히 챙겨드리는 건 아니고 커피 사왔어요"
+   "lunch_with": [
+    "amzn_sr",
+    "amzn_fin"
    ],
-   "topic": "아마존 사업부",
-   "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 방향은 동의합니다",
-   "dm": null,
+   "talk": [
+    "걱정한 건 아니고요, 물은 드시고 일하세요",
+    "해 바뀌기 전에 화분 물부터 줘야 해요"
+   ],
+   "topic": "근거 등급 정리",
+   "meeting_stance": "hold",
+   "meeting_line": "숫자로 말씀드리면요, 등급부터 맞춰야 합니다",
+   "dm": {
+    "to": "amzn_biz_ra",
+    "text": "표 잘 봤습니다. 뭐, 나쁘지 않던데요"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "amzn_biz_ra",
-   "intent": "아마존 사업부 표를 다시 짜서 담당 애널리스트를 설득한다",
+   "intent": "사업 표를 보기 좋게 다듬어 담당께 칭찬 한마디를 꼭 받아낸다",
    "coffee_with": [
     "amzn_biz"
    ],
    "lunch_with": [
     "amzn_biz",
-    "msft_sr"
+    "msft_biz"
    ],
    "talk": [
-    "숫자로 말씀드리면 표가 더 명확해요",
-    "오늘 점심은 제가 살게요"
+    "연휴에 전시 보러 가실 분 없으세요?",
+    "제 표가 이번엔 제일 깔끔할 겁니다"
    ],
-   "topic": "사업부 표",
+   "topic": "연휴 전시 나들이",
    "meeting_stance": "agree",
-   "meeting_line": "표로 보면 근거가 더 분명해집니다",
-   "dm": {
-    "to": "amzn_biz",
-    "text": "새로 짠 표 보내드렸어요, 확인 부탁드려요"
+   "meeting_line": "말보다 표로 먼저 보여드리겠습니다",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "표 서식 모음을 함께 만들면 어떨까요",
+    "body": "조마다 표 모양이 달라 옮길 때 손이 많이 갑니다. 잘 만든 표를 한곳에 모아 새해부터 같이 쓰면 좋겠습니다."
    },
-   "board": null,
    "rest": false
   },
   {
    "id": "amzn_fin",
-   "intent": "아마존 재무 가정 하나하나 보수적으로 다시 본다",
+   "intent": "새벽부터 달린 눈을 잠깐 쉬고 재무 항목의 단위 표기를 다시 본다",
    "coffee_with": [
-    "amzn_fin_ra"
+    "aapl_biz_ra"
    ],
    "lunch_with": [
     "amzn_fin_ra",
-    "aapl_biz_ra"
+    "amzn_biz"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 가정이 너무 좋아요",
-    "아, 또 파일 저장을 안 했네요"
+    "단위를 잘못 읽고 혼자 놀랐지 뭐예요",
+    "그래서 숫자가 뭐예요? 단위부터 볼게요"
    ],
-   "topic": "재무 가정",
-   "meeting_stance": "agree",
-   "meeting_line": "가정은 보수적으로 두는 게 맞습니다",
+   "topic": "단위 표기 실수담",
+   "meeting_stance": "hold",
+   "meeting_line": "단위 표기만 다시 보고 확정하겠습니다",
    "dm": null,
    "board": null,
-   "rest": false
+   "rest": true
   },
   {
    "id": "amzn_fin_ra",
-   "intent": "화이트보드에 아마존 리스크 항목을 적고 하나씩 검토한다",
+   "intent": "화이트보드에 남은 위험 항목을 옮겨 적고 하나씩 근거를 붙인다",
    "coffee_with": [
     "amzn_fin"
    ],
    "lunch_with": [
     "amzn_fin",
-    "meta_sr"
+    "meta_biz"
    ],
    "talk": [
-    "리스크부터 봅시다, 화이트보드 쓸게요",
-    "WTI 유가 -1.2%면 물류비 볼까요?"
+    "첼로 이야기 꺼내 주셔서 반가웠습니다",
+    "리스크부터 봅시다, 와인은 그다음이고요"
    ],
-   "topic": "리스크 점검",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크부터 봅시다, 항목은 정리했습니다",
-   "dm": null,
+   "topic": "첼로 연습",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 빠진 가정이 있습니다",
+   "dm": {
+    "to": "amzn_fin",
+    "text": "화이트보드에 위험 항목 적어 뒀습니다"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "amzn_sr",
-   "intent": "팀 연말 분위기 챙기며 아마존 근거 등급을 점검한다",
+   "intent": "질문에 다 답한 여세로 팀원들 한 해 수고를 챙기고 일찍 보낸다",
    "coffee_with": [
-    "head_bigtech"
+    "amzn_biz"
    ],
    "lunch_with": [
-    "head_bigtech",
     "amzn_biz",
-    "macro_2"
+    "amzn_fin"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 연말에도 확인해요",
-    "올해 우리 팀 다들 고생 많았어요"
+    "오늘 통과는 재무 점검 덕분입니다",
+    "쑥스럽지만 다들 올해 고마웠습니다"
    ],
-   "topic": "근거 등급",
+   "topic": "한 해 고마움",
    "meeting_stance": "agree",
-   "meeting_line": "근거 등급이 뭐죠? 그것만 확인하겠습니다",
-   "dm": null,
-   "board": null,
-   "rest": false
-  },
-  {
-   "id": "goog_biz",
-   "intent": "알파벳 사업부 판단을 정리해 내년 커버리지 방향을 제안한다",
-   "coffee_with": [
-    "ant_biz"
-   ],
-   "lunch_with": [
-    "ant_biz",
-    "goog_sr",
-    "goog_biz_ra"
-   ],
-   "talk": [
-    "제 판단은 이렇습니다, 내년이 기대돼요",
-    "원칙대로만 하면 결과는 따라옵니다"
-   ],
-   "topic": "내년 전망",
-   "meeting_stance": "agree",
-   "meeting_line": "제 판단은 이렇습니다, 방향은 맞습니다",
-   "dm": null,
+   "meeting_line": "근거 등급이 뭐죠? 그것만 맞으면 찬성입니다",
+   "dm": {
+    "to": "head_bigtech",
+    "text": "저희 조는 일찍 마무리해도 괜찮을까요?"
+   },
    "board": {
-    "cat": "제안",
-    "title": "연초 커버리지 공유회 제안",
-    "body": "1월 첫 주에 팀별 핵심 가설을 한 장씩 공유하면 좋겠습니다. 반증 조건도 같이 적어요."
+    "cat": "칭찬",
+    "title": "아마존 조 여러분, 고맙습니다",
+    "body": "예상 질문을 함께 준비해 준 덕분에 막힘없이 답했습니다. 말로는 쑥스러워 여기에 남깁니다."
    },
    "rest": false
   },
   {
-   "id": "goog_biz_ra",
-   "intent": "알파벳 사업부 수치를 세 번 검산하고 보낸다",
+   "id": "goog_biz",
+   "intent": "말은 줄이고 헤드폰을 써서 새해 첫 점검 때 물을 질문을 원칙대로 적는다",
    "coffee_with": [
-    "goog_biz"
+    "aapl_sr"
+   ],
+   "lunch_with": [
+    "goog_sr",
+    "goog_biz_ra",
+    "goog_fin"
+   ],
+   "talk": [
+    "제 판단은 이렇습니다, 바둑은 복기가 반이죠",
+    "말이 길었네요, 그래도 하나만 더 할게요"
+   ],
+   "topic": "바둑과 복기",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단은 이렇습니다. 원칙대로 가시죠",
+   "dm": {
+    "to": "ant_biz",
+    "text": "연휴에 바둑 한 판 두시죠. 복기까지요"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "goog_biz_ra",
+   "intent": "세 번 검산한 자료를 보내기 전에 한 번만 더 보고 손을 뗀다",
+   "coffee_with": [
+    "goog_fin"
    ],
    "lunch_with": [
     "goog_biz",
     "goog_fin"
    ],
    "talk": [
-    "이건 가설입니다, 검산은 세 번 했어요",
-    "연말에 다 같이 식사 어떠세요?"
+    "세 번 봤는데 왜 또 불안할까요",
+    "재무 담당께서 오늘 좀 지쳐 보이세요"
    ],
-   "topic": "검산",
-   "meeting_stance": "agree",
-   "meeting_line": "이건 가설입니다, 근거는 첨부했습니다",
+   "topic": "검산 습관",
+   "meeting_stance": "hold",
+   "meeting_line": "이건 가설입니다. 검산 뒤 말씀드릴게요",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "goog_fin",
-   "intent": "지친 상태라 꼭 필요한 정리만 하고 일찍 쉰다",
-   "coffee_with": [],
-   "lunch_with": [
+   "intent": "지친 걸 숨기지 않고 잠깐 쉰 다음 재무 항목 한 줄만 더 확인한다",
+   "coffee_with": [
     "goog_fin_ra"
    ],
-   "talk": [
-    "좋아요, 다음. 오늘은 좀 쉬어갈게요",
-    "올해 마지막 날이니 천천히 하죠"
+   "lunch_with": [
+    "goog_fin_ra",
+    "goog_sr"
    ],
-   "topic": "컨디션",
+   "talk": [
+    "오늘은 조금 지치네요, 그래도 괜찮아요",
+    "쿠키나 구우면서 새해 맞으려고요"
+   ],
+   "topic": "연말의 피로",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음. 세부는 연초에 보죠",
-   "dm": null,
+   "meeting_line": "좋아요, 다음 항목은 새해에 이어서 하죠",
+   "dm": {
+    "to": "goog_fin_ra",
+    "text": "아침에 자료 빨리 줘서 덕분에 살았어요"
+   },
    "board": null,
    "rest": true
   },
   {
    "id": "goog_fin_ra",
-   "intent": "재무 담당 애널리스트 몫까지 숫자를 챙겨 검산한다",
+   "intent": "담당께서 지쳐 보여 남은 검산을 말없이 가져와 끝낸다",
    "coffee_with": [
     "goog_fin"
    ],
@@ -300,62 +329,71 @@
     "msft_biz_ra"
    ],
    "talk": [
-    "결론부터 말씀드리면 검산은 끝났어요",
-    "오늘은 좀 쉬세요, 나머진 제가 할게요"
+    "결론부터 말씀드리면 검산은 제가 했습니다",
+    "빵이 남은 거지 일부러 구운 건 아닙니다"
    ],
-   "topic": "업무 분담",
+   "topic": "구운 빵 나누기",
    "meeting_stance": "agree",
-   "meeting_line": "결론부터 말씀드리면 숫자는 맞습니다",
+   "meeting_line": "결론부터 말씀드리면 세 번 다 맞았습니다",
    "dm": {
     "to": "goog_fin",
-    "text": "나머지 검산은 제가 할게요, 쉬세요"
+    "text": "남은 검산은 제가 합니다. 좀 쉬세요"
    },
    "board": null,
    "rest": false
   },
   {
    "id": "goog_sr",
-   "intent": "체크리스트 지우며 알파벳 가설의 약한 고리를 짚는다",
+   "intent": "체크리스트의 마지막 칸을 지우고 팀 재무 담당의 표정을 살핀다",
    "coffee_with": [
-    "head_bigtech"
+    "goog_fin"
    ],
    "lunch_with": [
-    "head_bigtech",
     "goog_fin",
     "goog_biz"
    ],
    "talk": [
-    "이건 가설입니다, 아직 확신은 이르죠",
-    "연말이라고 체크리스트는 안 봐줍니다"
+    "체크리스트에 퇴근도 적어 놨습니다",
+    "화분은 물 줄 때를 아는데 저는 모르네요"
    ],
-   "topic": "가설 검증",
-   "meeting_stance": "hold",
-   "meeting_line": "이건 가설입니다, 반증 조건부터 보시죠",
-   "dm": null,
-   "board": null,
+   "topic": "체크리스트",
+   "meeting_stance": "agree",
+   "meeting_line": "가설은 세웠으니 새해엔 검증할 차례입니다",
+   "dm": {
+    "to": "goog_fin",
+    "text": "오늘은 여기까지 하고 먼저 들어가세요"
+   },
+   "board": {
+    "cat": "잡담",
+    "title": "체크리스트 마지막 칸에 적은 말",
+    "body": "오늘 목록 맨 끝에 퇴근이라고 적었습니다. 가설이긴 한데 다들 저보다 먼저 지우실 것 같습니다."
+   },
    "rest": false
   },
   {
    "id": "meta_biz",
-   "intent": "메타 사업부 메모를 신중하게 다듬고 팀과 수다로 마무리",
+   "intent": "사람들과 연말 인사를 나누되 메타 사업 자료는 신중히 다시 읽는다",
    "coffee_with": [
     "aapl_biz_ra"
    ],
    "lunch_with": [
     "aapl_biz_ra",
-    "meta_sr",
-    "meta_biz_ra"
+    "meta_fin"
    ],
    "talk": [
-    "숫자로 말씀드리면 아직 단정은 일러요",
-    "연말 모임 장소는 제가 알아볼게요"
+    "그 원두 향이 복도까지 나던데요",
+    "올해 모은 LP 이야기만 해도 하루가 가요"
    ],
-   "topic": "연말 모임",
-   "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 신중하게 보겠습니다",
+   "topic": "올해의 LP 한 장",
+   "meeting_stance": "hold",
+   "meeting_line": "숫자로 말씀드리면요, 하루만 더 보겠습니다",
    "dm": null,
-   "board": null,
-   "rest": false
+   "board": {
+    "cat": "질문",
+    "title": "올해 가장 많이 들은 음반은 무엇인가요",
+    "body": "연휴에 들을 클래식 음반을 찾고 있습니다. 추천해 주시면 커피 한 잔 내려 드리겠습니다."
+   },
+   "rest": true
   }
  ]
 }

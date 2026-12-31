@@ -4,24 +4,25 @@
  "people": [
   {
    "id": "office_4",
-   "intent": "17시 20분 아침 회의에서 지사 숫자를 확실히 짚는다",
+   "intent": "동트기 전에 혼자 자료를 파고들어 아침 회의에서 한 번에 풀어놓는다",
    "coffee_with": [
     "office_4_d"
    ],
    "lunch_with": [
-    "office_4_d",
-    "office_4_l1"
+    "office_4_l1",
+    "office_4_l2",
+    "office_4_ops"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 정확히 갑시다",
-    "연말이라도 마감 기준은 그대로예요"
+    "그래서 숫자가 뭐예요? 유가 하나뿐이라고요?",
+    "할 말이 많은데 와인 이야기부터 할까요?"
    ],
-   "topic": "지사 실적",
-   "meeting_stance": "agree",
-   "meeting_line": "그래서 숫자가 뭐예요? 바로 확인합시다",
+   "topic": "회의 전 예습",
+   "meeting_stance": "hold",
+   "meeting_line": "그래서 숫자가 뭐예요? 근거까지 주세요",
    "dm": {
-    "to": "office_4_l1",
-    "text": "회의 전에 숫자 정리해 주세요"
+    "to": "office_4_l2",
+    "text": "유가 소식에 대한 현지 시각을 준비해 주세요"
    },
    "board": null,
    "rest": false

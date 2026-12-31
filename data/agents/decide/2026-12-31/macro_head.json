@@ -4,10 +4,10 @@
  "people": [
   {
    "id": "head_macro",
-   "intent": "유가 하락의 의미를 질문으로 풀며 회의를 이끈다",
+   "intent": "오전에 막힌 유가 질문을 예상 질문지로 만들어 새해엔 막히지 않겠다.",
    "coffee_with": [
-    "macro_8",
-    "oil_0"
+    "oil_0",
+    "macro_1"
    ],
    "lunch_with": [
     "macro_8",
@@ -15,15 +15,15 @@
     "oil_0"
    ],
    "talk": [
-    "일단 커피부터요, 유가 -1.2% 어떻게 봐요?",
-    "올해 마지막 날, 질문 하나만 더요"
+    "일단 커피부터요. 오전에 땀 좀 흘렸습니다",
+    "유가 -1.2%, 왜냐고 물으시니 말문이 막혔죠"
    ],
-   "topic": "유가 하락",
-   "meeting_stance": "hold",
-   "meeting_line": "유가 해석은 한 번 더 따져봐야 합니다",
+   "topic": "오전에 막힌 질문",
+   "meeting_stance": "agree",
+   "meeting_line": "답 못 한 질문은 제 몫입니다. 보완해 뒀습니다",
    "dm": {
     "to": "oil_0",
-    "text": "유가 -1.2% 해석 회의 전 공유 부탁해요"
+    "text": "오전 유가 질문, 예상 답안 같이 만들어 봅시다"
    },
    "board": null,
    "rest": false

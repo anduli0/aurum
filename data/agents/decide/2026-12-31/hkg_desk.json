@@ -4,68 +4,53 @@
  "people": [
   {
    "id": "office_8_d",
-   "intent": "기분이 가라앉아 회의만 챙기고 무리하지 않으려 한다",
+   "intent": "홍콩은 이제 점심때다. 오후 현지 메모를 표로 만들어 서울에 보낸다.",
    "coffee_with": [
-    "office_8_ops"
-   ],
-   "lunch_with": [
+    "office_8_ops",
     "office_8"
    ],
-   "talk": [
-    "리스크부터 봅시다, 오늘은 짧게요",
-    "요즘 좀 지쳐서 쉬엄쉬엄 할게요"
+   "lunch_with": [
+    "office_8_ops",
+    "office_8_l1"
    ],
-   "topic": "컨디션",
+   "talk": [
+    "표를 만들다가 제 점심값도 넣을 뻔했습니다",
+    "서울보다 한 시간 늦어서 아직 배가 고프네요"
+   ],
+   "topic": "홍콩의 점심시간",
    "meeting_stance": "agree",
-   "meeting_line": "리스크부터 보고 나머지는 따르겠습니다",
+   "meeting_line": "리스크부터 봅시다. 표로 먼저 보여 드릴게요",
+   "dm": {
+    "to": "office_8_ops",
+    "text": "보완 통과 축하드립니다. 점심 같이 하시죠"
+   },
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_8_l1",
+   "intent": "새벽부터 나와 있었으니 오후엔 근거 등급 표시만 끝내고 퇴근한다.",
+   "coffee_with": [
+    "office_8_d"
+   ],
+   "lunch_with": [
+    "office_8_d",
+    "office_8_ops"
+   ],
+   "talk": [
+    "근거 등급이 뭐죠? 메뉴판 추천도 근거가 있나요",
+    "고양이 사료를 회사로 주문해 버렸어요"
+   ],
+   "topic": "근거 등급",
+   "meeting_stance": "hold",
+   "meeting_line": "솔직히 근거가 얇습니다. 저는 보류하겠습니다",
    "dm": null,
    "board": null,
    "rest": true
   },
   {
-   "id": "office_8_l1",
-   "intent": "아침 회의 전에 근거 등급을 다시 정리한다",
-   "coffee_with": [
-    "office_8_l2"
-   ],
-   "lunch_with": [
-    "office_8_l2",
-    "office_8_ops"
-   ],
-   "talk": [
-    "근거 등급이 뭐죠? 하나씩 볼게요",
-    "유가 -1.2%는 체크해 뒀어요"
-   ],
-   "topic": "근거 등급",
-   "meeting_stance": "agree",
-   "meeting_line": "근거 등급 확인 후 반영하겠습니다",
-   "dm": null,
-   "board": null,
-   "rest": false
-  },
-  {
    "id": "office_8_l2",
-   "intent": "표본을 점검하며 차분히 현지 시장 메모를 마무리한다",
-   "coffee_with": [
-    "office_8_l1"
-   ],
-   "lunch_with": [
-    "office_8_l1"
-   ],
-   "talk": [
-    "표본이 얼마예요? 아직 작아 보여요",
-    "메모는 오늘 안에 마무리할게요"
-   ],
-   "topic": "시장 메모",
-   "meeting_stance": "agree",
-   "meeting_line": "표본 보완하면 동의합니다",
-   "dm": null,
-   "board": null,
-   "rest": false
-  },
-  {
-   "id": "office_8_ops",
-   "intent": "회의 준비와 연말 지사 운영 마감을 조용히 처리한다",
+   "intent": "반대 논리를 먼저 세워 보고, 견디는 것만 새해 메모로 남긴다.",
    "coffee_with": [
     "office_8"
    ],
@@ -74,13 +59,37 @@
     "office_8_l1"
    ],
    "talk": [
-    "반증 조건은요? 정리해서 올릴게요",
-    "연말 정산 자료는 다 준비됐습니다"
+    "연휴엔 능선을 걷고 붓글씨를 쓸 생각입니다",
+    "반대쪽 말이 맞을 때도 꽤 있더군요"
    ],
-   "topic": "운영 마감",
-   "meeting_stance": "agree",
-   "meeting_line": "반증 조건만 정리해 주시면 됩니다",
+   "topic": "새해 첫 붓글씨",
+   "meeting_stance": "hold",
+   "meeting_line": "표본이 얼마예요? 하루 움직임으론 부족합니다",
    "dm": null,
+   "board": null,
+   "rest": false
+  },
+  {
+   "id": "office_8_ops",
+   "intent": "보완은 통과됐다. 지적받은 항목을 점검표에 넣어 반복을 막는다.",
+   "coffee_with": [
+    "office_8_d"
+   ],
+   "lunch_with": [
+    "office_8",
+    "office_8_d"
+   ],
+   "talk": [
+    "통과는 했지만 처음에 빠뜨린 게 아쉽네요",
+    "저녁엔 양파 수프를 오래 끓일 겁니다"
+   ],
+   "topic": "보완에서 배운 것",
+   "meeting_stance": "agree",
+   "meeting_line": "빠졌던 항목은 점검표에 넣었습니다",
+   "dm": {
+    "to": "office_8",
+    "text": "보완 지시 감사합니다. 점검표에 반영했습니다"
+   },
    "board": null,
    "rest": false
   }

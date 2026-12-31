@@ -4,35 +4,36 @@
  "people": [
   {
    "id": "tsla_biz_ra",
-   "intent": "테슬라 사업 리스크를 반대 논리부터 정리하겠습니다",
+   "intent": "유가 하락이 전기차 수요에 불리한 경로부터 끝까지 따져 본다.",
    "coffee_with": [
-    "tsla_biz",
-    "oil_1"
-   ],
-   "lunch_with": [
     "tsla_biz",
     "ant_fin"
    ],
-   "talk": [
-    "유가 하락이 수요에 어떨까요",
-    "리스크부터 봅시다"
+   "lunch_with": [
+    "tsla_biz",
+    "ant_fin",
+    "spcx_fin_ra"
    ],
-   "topic": "유가와 수요",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크 항목부터 짚겠습니다",
+   "talk": [
+    "기름값 내리면 전기차 매력이 줄까요?",
+    "표정은 원래 이렇습니다. 멀쩡합니다"
+   ],
+   "topic": "유가와 전기차",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 유가는 양쪽으로 작용합니다.",
    "dm": {
     "to": "oil_1",
-    "text": "원유 수급 담당님, 유가 얘기 듣고 싶어요"
+    "text": "유가 하락 원인, 짧게 여쭤봐도 될까요?"
    },
    "board": null,
    "rest": false
   },
   {
    "id": "tsla_fin",
-   "intent": "테슬라 재무 근거 등급을 화이트보드에 다시 정리합니다",
+   "intent": "화이트보드에 남은 가정을 정리하고 후배를 먼저 퇴근시킨다.",
    "coffee_with": [
     "tsla_sr",
-    "tsla_fin_ra"
+    "spcx_sr"
    ],
    "lunch_with": [
     "tsla_sr",
@@ -40,60 +41,72 @@
     "tsla_biz"
    ],
    "talk": [
-    "근거 등급이 뭐죠?",
-    "화이트보드에 다시 정리해 봐요"
+    "보드게임은 지고도 웃는 사람이 고수입니다",
+    "어시스턴트님, 오늘 남은 건 제가 합니다"
    ],
-   "topic": "근거 등급",
-   "meeting_stance": "agree",
-   "meeting_line": "근거 등급부터 맞추시죠",
-   "dm": null,
+   "topic": "후배 퇴근",
+   "meeting_stance": "hold",
+   "meeting_line": "근거 등급이 뭐죠? 낮으면 오늘은 보류합니다.",
+   "dm": {
+    "to": "tsla_fin_ra",
+    "text": "남은 표는 제가 봅니다. 먼저 들어가요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "tsla_fin_ra",
-   "intent": "체크리스트를 하나씩 지우며 연말 재무 자료를 끝냅니다",
+   "intent": "체크리스트를 다 지우고 새해 골프 내기 상대를 찾아다닌다.",
    "coffee_with": [
     "tsla_fin",
-    "ant_fin_ra"
+    "pltr_biz_ra"
    ],
    "lunch_with": [
     "tsla_fin",
-    "tsla_biz"
+    "tsla_biz",
+    "pltr_biz"
    ],
    "talk": [
-    "체크리스트 거의 다 지웠어요!",
-    "연말엔 뭐 하세요?"
+    "목요일에 주말 안부 물은 사람이 접니다",
+    "골프공이 저보다 먼저 휴가를 갔어요"
    ],
-   "topic": "연말 계획",
+   "topic": "새해 내기",
    "meeting_stance": "agree",
-   "meeting_line": "체크리스트 완료했습니다",
-   "dm": null,
-   "board": {
-    "cat": "제안",
-    "title": "연말 체크리스트 공유해요",
-    "body": "팀별 연말 마감 체크리스트를 공유하면 좋겠습니다. 양식 만들어 두었습니다."
+   "meeting_line": "AURUM답게 갑시다! 제 목록은 다 지웠습니다.",
+   "dm": {
+    "to": "pltr_biz_ra",
+    "text": "새해 첫 골프 내기, 지면 커피 어때요?"
    },
-   "rest": false
+   "board": {
+    "cat": "잡담",
+    "title": "목요일에 주말 인사드린 사람입니다",
+    "body": "오늘 아침 주말 잘 보내셨냐고 여쭌 분들께 사과드립니다. 미리 드린 인사로 쳐 주시고 새해 복 많이 받으세요!"
+   },
+   "rest": true
   },
   {
    "id": "tsla_sr",
-   "intent": "테슬라 연간 의견을 마감 전에 한 줄로 정리하겠습니다",
+   "intent": "급한 불이 없으니 오히려 허전하다, 새해 보고 첫 줄을 써 둔다.",
    "coffee_with": [
+    "head_growth",
     "tsla_fin"
    ],
    "lunch_with": [
     "tsla_fin",
-    "head_growth"
+    "tsla_biz",
+    "ant_biz"
    ],
    "talk": [
-    "한 줄로 정리하면요",
-    "뭐, 올해 다들 잘했어요"
+    "칭찬은… 그냥 다들 잘해서 받은 겁니다",
+    "마감이 없으니까 손이 심심하네요"
    ],
-   "topic": "연간 의견",
-   "meeting_stance": "hold",
-   "meeting_line": "그 결론엔 동의하기 어렵습니다",
-   "dm": null,
+   "topic": "마감 없는 오후",
+   "meeting_stance": "agree",
+   "meeting_line": "한 줄로 정리하면요, 팀이 버텨 준 덕입니다.",
+   "dm": {
+    "to": "tsla_biz",
+    "text": "올해 수고했어요. 두 번은 말 안 합니다."
+   },
    "board": null,
    "rest": false
   }

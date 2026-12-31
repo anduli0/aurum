@@ -4,91 +4,103 @@
  "people": [
   {
    "id": "office_7_d",
-   "intent": "새벽에 나와 지사 회의 자료의 숫자를 점검한다",
+   "intent": "도쿄의 고요한 섣달그믐, 서류를 맞추고 새해 첫 글씨를 구상한다.",
    "coffee_with": [
-    "office_7"
+    "office_7_l1",
+    "office_7_ops"
    ],
    "lunch_with": [
     "office_7",
-    "office_7_l1",
-    "lab_1"
+    "office_7_l1"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 확인 끝났어요",
-    "연말이라도 원칙은 지켜야죠"
+    "메밀국수 가락 수도 표본으로 칠까요?",
+    "서울은 지금쯤 다들 퇴근 눈치를 보겠네요."
    ],
-   "topic": "회의 자료",
+   "topic": "해넘이 국수",
    "meeting_stance": "agree",
-   "meeting_line": "그래서 숫자가 뭐예요? 확인은 끝났습니다",
-   "dm": null,
+   "meeting_line": "그래서 숫자가 뭐죠? 그것만 맞으면 찬성입니다.",
+   "dm": {
+    "to": "lab_1",
+    "text": "도쿄는 조용합니다. 새해에 뵙겠습니다."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_7_l1",
-   "intent": "옆자리와 얘기하며 현지 분석을 마무리한다",
+   "intent": "보완 뒤 통과한 동향 보고를 정리하고 옆자리에 구운 과자를 돌린다.",
    "coffee_with": [
+    "office_7_d",
     "office_7_l2"
    ],
    "lunch_with": [
-    "office_7",
-    "office_7_l2"
+    "office_7_ops",
+    "office_7_l2",
+    "office_7_d"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 무난한 하루예요",
-    "연말 분위기 좋네요"
+    "보완 지시 덕분에 문장이 훨씬 단단해졌어요.",
+    "어제 구운 과자예요. 모양은 넘어가 주세요."
    ],
-   "topic": "현지 분석",
+   "topic": "보완과 과자",
    "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 큰 이견은 없습니다",
-   "dm": null,
+   "meeting_line": "보완할 곳은 고쳤습니다. 이대로 가시죠.",
+   "dm": {
+    "to": "office_7",
+    "text": "오전 보완, 짚어 주셔서 감사했습니다."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_7_l2",
-   "intent": "체크리스트로 시장 리스크를 하나씩 점검한다",
+   "intent": "연휴 동안 놓칠 수 있는 위험을 체크리스트로 만들고 하나씩 지운다.",
    "coffee_with": [
-    "office_7_ops"
+    "office_7_ops",
+    "office_7_l1"
    ],
    "lunch_with": [
-    "office_7",
-    "office_7_ops"
+    "office_7_ops",
+    "office_7"
    ],
    "talk": [
-    "리스크부터 봅시다, 체크리스트 있어요",
-    "하나라도 빠지면 마음이 불편해요"
+    "쉬는 동안 생길 일을 적다 보니 길어졌습니다.",
+    "목록이 끝나야 마음 놓고 책을 펼칩니다."
    ],
-   "topic": "시장 리스크",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크부터 봅시다, 항목은 다 확인했습니다",
-   "dm": null,
+   "topic": "연휴 위험 목록",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 연휴 공백 대책이 먼저입니다.",
+   "dm": {
+    "to": "office_7_ops",
+    "text": "연휴 비상 연락망, 한 번 더 확인 부탁해요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_7_ops",
-   "intent": "화이트보드로 지사 운영 가설을 세우고 직설적으로 밀어본다",
+   "intent": "비상 연락망과 문단속 순서를 보드에 적고 모두 제시간에 돌려보낸다.",
    "coffee_with": [
-    "office_7"
-   ],
-   "lunch_with": [
-    "office_7",
     "office_7_l2",
     "office_7_d"
    ],
-   "talk": [
-    "이건 가설입니다, 근데 확신 있어요",
-    "내년 운영 방식 바꿔보면 어떨까요"
+   "lunch_with": [
+    "office_7_l2",
+    "office_7_l1"
    ],
-   "topic": "지사 운영",
-   "meeting_stance": "hold",
-   "meeting_line": "이건 가설입니다, 지금 방식은 재검토하죠",
+   "talk": [
+    "제가 불 끄기 전에 다들 나가 주세요.",
+    "연휴에 전화가 안 온다, 이건 가설입니다."
+   ],
+   "topic": "지사 문단속",
+   "meeting_stance": "agree",
+   "meeting_line": "결정됐으면 바로 움직이시죠. 준비는 끝났습니다.",
    "dm": null,
    "board": {
-    "cat": "제안",
-    "title": "지사 아침 회의 방식 개선",
-    "body": "회의 전 화이트보드에 안건을 미리 적어두면 좋겠습니다. 시간도 줄고 논점도 분명해집니다."
+    "cat": "질문",
+    "title": "연휴 중 서울 본사 연락 창구는 어디인가요",
+    "body": "도쿄 지사는 연말연시에 자리를 비우는 시간이 깁니다. 급한 일이 생기면 연락할 한 곳을 정해 주시면 좋겠습니다."
    },
    "rest": false
   }

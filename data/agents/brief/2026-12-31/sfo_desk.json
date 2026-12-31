@@ -1,0 +1,193 @@
+{
+ "date": "2026-12-31",
+ "now": "13:40",
+ "team": "sfo_desk",
+ "instructions": "너는 AURUM이라는 주식 리서치 회사의 직원들이다. 아래 brief 파일의 직원 한 사람 한 사람이 되어, 오늘 하루를 각자 스스로 판단해 정한다.\n규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.\n지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 인신공격·차별 금지.\n근태와 눈치: 탕비실 커피는 자유롭게, 휴게실에서 오래 쉬는 것은 눈치를 본다. 성과가 나쁘면 기분이 드러나는 사람도 있고 참는 사람도 있다.\n다시 판단할 때: brief 의 now 는 지금 시각이다. 이미 지난 일(today_so_far)은 바꿀 수 없고, 그 일을 보고 남은 하루를 다시 정한다(오전에 반려됐으면 기분, 점심 상대가 달라질 수 있다).\n출력: decide 파일에 JSON 하나. {\"team\": 팀, \"decided_by\": \"claude-code agent\", \"people\": [ {직원 결정} ... ]}  brief 의 모든 직원을 빠짐없이.\n직원 결정 형식:\n{\"id\": \"직원 id\", \"intent\": \"오늘의 생각과 계획 한 문장(60자 이내)\",\n \"coffee_with\": [\"같이 커피 마시고 싶은 직원 id\", ...최대 2], \"lunch_with\": [\"점심 같이 할 id\", ...최대 3],\n \"talk\": [\"커피·식사 때 내가 할 말 1(40자 이내)\", \"말 2\"], \"topic\": \"대화 주제 한 단어구\",\n \"meeting_stance\": \"agree 또는 hold\", \"meeting_line\": \"회의에서 할 한마디(40자 이내)\",\n \"dm\": null 또는 {\"to\": \"id\", \"text\": \"메신저(40자 이내)\"},\n \"board\": null 또는 {\"cat\": \"칭찬|불만|제안|질문|잡담\", \"title\": \"제목\", \"body\": \"본문 두 문장 이내\"},\n \"rest\": true 또는 false}\ncoffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다.",
+ "news_today": [
+  "WTI 유가가 -1.2% 움직였다."
+ ],
+ "culture": {
+  "motto": "PROBATUM AURUM — 시험을 거친 금만 남는다",
+  "credo": [
+   "최고의 인재가, 최고의 기준으로 일한다.",
+   "틀린 예측은 지우지 않는다. 고쳐서 이긴다.",
+   "근거 없는 확신은 AURUM의 것이 아니다.",
+   "AURUM의 이름으로 나간 숫자는 끝까지 책임진다.",
+   "동료의 성과는 나의 자부심이다."
+  ]
+ },
+ "people": [
+  {
+   "id": "office_12_d",
+   "title": "샌프란시스코 파견 선임연구원",
+   "rank": "선임연구원",
+   "dept": "연구소",
+   "gender": "m",
+   "personality": [
+    "예민함",
+    "다정함",
+    "쿨함"
+   ],
+   "work_style": "혼자 깊게 파고든 뒤 한 번에 공유한다",
+   "hobby": [
+    "새벽 러닝",
+    "첼로"
+   ],
+   "quirk": "\"숫자로 말씀드리면요\"",
+   "tendency": {
+    "optimism": -0.15,
+    "trend": -0.81,
+    "risk": 0.85,
+    "conviction": 0.39
+   },
+   "mood": null,
+   "stress": null,
+   "reputation": null,
+   "market_view": null,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [],
+   "rivals": [],
+   "schedule_hint": [],
+   "today_so_far": [],
+   "branch": "SFO",
+   "candidates": {
+    "office_12_l1": "샌프란시스코 AI 산업 애널리스트",
+    "office_12_l2": "샌프란시스코 AI 연구·모델 동향 담당",
+    "office_12_ops": "샌프란시스코 지사 운영 매니저"
+   }
+  },
+  {
+   "id": "office_12_l1",
+   "title": "샌프란시스코 AI 산업 애널리스트",
+   "rank": "현지 애널리스트",
+   "dept": "연구소",
+   "gender": "f",
+   "personality": [
+    "완벽주의",
+    "유머러스",
+    "수줍음"
+   ],
+   "work_style": "모든 판단을 한 장으로 줄여야 직성이 풀린다",
+   "hobby": [
+    "체스",
+    "피아노"
+   ],
+   "quirk": "\"반대로 생각해 보면요\"",
+   "tendency": {
+    "optimism": -0.36,
+    "trend": -0.72,
+    "risk": 0.88,
+    "conviction": 0.41
+   },
+   "mood": null,
+   "stress": null,
+   "reputation": null,
+   "market_view": null,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [],
+   "rivals": [],
+   "schedule_hint": [],
+   "today_so_far": [],
+   "branch": "SFO",
+   "candidates": {
+    "office_12_d": "샌프란시스코 파견 선임연구원",
+    "office_12_l2": "샌프란시스코 AI 연구·모델 동향 담당",
+    "office_12_ops": "샌프란시스코 지사 운영 매니저"
+   }
+  },
+  {
+   "id": "office_12_l2",
+   "title": "샌프란시스코 AI 연구·모델 동향 담당",
+   "rank": "현지 애널리스트",
+   "dept": "연구소",
+   "gender": "f",
+   "personality": [
+    "의리파",
+    "호기심 많음",
+    "수줍음"
+   ],
+   "work_style": "질문을 먼저 던지고 답은 나중에 한다",
+   "hobby": [
+    "베이킹",
+    "식물 키우기"
+   ],
+   "quirk": "\"확인하고 다시 올게요\"",
+   "tendency": {
+    "optimism": 0.37,
+    "trend": 0.81,
+    "risk": 0.47,
+    "conviction": 1.0
+   },
+   "mood": null,
+   "stress": null,
+   "reputation": null,
+   "market_view": null,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [],
+   "rivals": [],
+   "schedule_hint": [],
+   "today_so_far": [],
+   "branch": "SFO",
+   "candidates": {
+    "office_12_d": "샌프란시스코 파견 선임연구원",
+    "office_12_l1": "샌프란시스코 AI 산업 애널리스트",
+    "office_12_ops": "샌프란시스코 지사 운영 매니저"
+   }
+  },
+  {
+   "id": "office_12_ops",
+   "title": "샌프란시스코 지사 운영 매니저",
+   "rank": "매니저",
+   "dept": "연구소",
+   "gender": "f",
+   "personality": [
+    "완벽주의",
+    "수다쟁이",
+    "분석적"
+   ],
+   "work_style": "옆자리와 계속 떠들면서 일한다",
+   "hobby": [
+    "SF 소설",
+    "등산"
+   ],
+   "quirk": "\"표본이 얼마예요?\"",
+   "tendency": {
+    "optimism": -0.17,
+    "trend": -0.95,
+    "risk": 0.93,
+    "conviction": 0.41
+   },
+   "mood": null,
+   "stress": null,
+   "reputation": null,
+   "market_view": null,
+   "recent": {
+    "approved": 0,
+    "rejected": 0,
+    "praised": 0
+   },
+   "close": [],
+   "rivals": [],
+   "schedule_hint": [],
+   "today_so_far": [],
+   "branch": "SFO",
+   "candidates": {
+    "office_12_d": "샌프란시스코 파견 선임연구원",
+    "office_12_l1": "샌프란시스코 AI 산업 애널리스트",
+    "office_12_l2": "샌프란시스코 AI 연구·모델 동향 담당"
+   }
+  }
+ ]
+}

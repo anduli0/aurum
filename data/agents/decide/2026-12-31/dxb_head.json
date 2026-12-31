@@ -4,25 +4,26 @@
  "people": [
   {
    "id": "office_10",
-   "intent": "지사 아침 회의 전 헤드폰 끼고 연간 정리한다",
+   "intent": "곧 열 두바이 아침 회의에서 유가 소식부터 차분히 짚는다.",
    "coffee_with": [
+    "office_10_l1",
     "office_10_ops"
    ],
    "lunch_with": [
-    "office_10_l1",
     "office_10_d",
-    "office_10_l2"
+    "office_10_l2",
+    "office_10_l1"
    ],
    "talk": [
-    "이건 가설입니다만, 내년이 더 낫겠죠",
-    "유가 -1.2%, 현지 분위기 어때요?"
+    "본사는 퇴근을 꿈꾸는데 우리는 이제 아침이네요.",
+    "유가 -1.2%, 이유는 아직 다 가설입니다."
    ],
-   "topic": "유가 동향",
-   "meeting_stance": "agree",
-   "meeting_line": "이건 가설입니다, 현지 확인 부탁드려요",
+   "topic": "유가와 두바이 아침",
+   "meeting_stance": "hold",
+   "meeting_line": "이건 가설입니다. WTI -1.2%의 이유부터 보시죠.",
    "dm": {
-    "to": "office_10_d",
-    "text": "오늘 회의 전 유가 메모 공유 부탁드려요"
+    "to": "office_10_l1",
+    "text": "회의에서 유가 현지 반응 먼저 부탁드려요."
    },
    "board": null,
    "rest": false

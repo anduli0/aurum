@@ -4,85 +4,102 @@
  "people": [
   {
    "id": "office_9_d",
-   "intent": "12시 50분 회의 전에 고집스레 내 가설을 다시 확인한다",
+   "intent": "아침 회의에서 덜 풀린 숫자를 세 번 검산한다. 납득될 때까진 결론을 안 고친다.",
    "coffee_with": [
     "office_9_l2"
-   ],
-   "lunch_with": [
-    "office_9",
-    "office_9_l2"
-   ],
-   "talk": [
-    "확인하고 다시 올게요, 가설은 그대로예요",
-    "연말이지만 방향은 낙관적으로 봐요"
-   ],
-   "topic": "가설 점검",
-   "meeting_stance": "agree",
-   "meeting_line": "확인하고 다시 올게요, 방향은 맞습니다",
-   "dm": null,
-   "board": null,
-   "rest": false
-  },
-  {
-   "id": "office_9_l1",
-   "intent": "반대 시나리오를 준비해 회의에서 균형을 맞춘다",
-   "coffee_with": [
-    "office_9_ops"
    ],
    "lunch_with": [
     "office_9_ops",
     "office_9_l2"
    ],
    "talk": [
-    "반대로 생각해 보면요, 하방도 있어요",
-    "유가 -1.2%도 같이 봐야죠"
+    "서울은 오후인데 여긴 이제 오전이라 덤 같아요.",
+    "서울에 두고 온 고양이가 화면을 외면하더라고요."
    ],
-   "topic": "반대 시나리오",
-   "meeting_stance": "agree",
-   "meeting_line": "반대로 생각해 보면 보완이 필요합니다",
-   "dm": null,
+   "topic": "서울의 고양이",
+   "meeting_stance": "hold",
+   "meeting_line": "납득이 안 됩니다. 확인하고 다시 올게요.",
+   "dm": {
+    "to": "lab_2",
+    "text": "뭄바이 메모, 검산 끝나면 바로 보내겠습니다."
+   },
    "board": null,
    "rest": false
   },
   {
+   "id": "office_9_l1",
+   "intent": "오전에 현지 보고 초안을 끝내고, 오후엔 지사 사람들과 한 해 이야기를 실컷 한다.",
+   "coffee_with": [
+    "office_9_ops",
+    "office_9_l2"
+   ],
+   "lunch_with": [
+    "office_9_l2",
+    "office_9_ops",
+    "office_9_d"
+   ],
+   "talk": [
+    "할 얘기가 많은데 우선 초안의 쉼표부터 고칠게요.",
+    "반대로 생각해 보면요, 연말이라 더 꼼꼼해야죠."
+   ],
+   "topic": "연말 이야기",
+   "meeting_stance": "hold",
+   "meeting_line": "반대로 생각해 보면요, 그 전제가 약합니다.",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "새해엔 지사 회의 메모도 같이 봐요",
+    "body": "아침 회의에서 나온 반론이 지사 안에서만 맴돌 때가 있습니다. 짧은 메모로 본사와 나누면 서로 배울 것이 많겠습니다."
+   },
+   "rest": false
+  },
+  {
    "id": "office_9_l2",
-   "intent": "리스크 관점을 유머 있게 풀어 팀 분위기를 살린다",
+   "intent": "일찍 나와 큰일은 끝냈다. 유가 소식이 현지에 줄 위험을 메모하고 분위기를 띄운다.",
    "coffee_with": [
     "office_9_d",
     "office_9_l1"
    ],
    "lunch_with": [
+    "office_9_d",
     "office_9_l1",
-    "office_9_d"
+    "office_9_ops"
    ],
    "talk": [
-    "리스크부터 봅시다, 연말 선물 대신요",
-    "올해 마지막 회의는 웃으며 해요"
+    "제가 일찍 온 게 아니라 해가 늦게 뜬 겁니다.",
+    "유가가 내렸다고 리스크까지 내린 건 아니에요."
    ],
-   "topic": "연말 리스크",
-   "meeting_stance": "agree",
-   "meeting_line": "리스크부터 보고 결론 내리시죠",
-   "dm": null,
+   "topic": "유가와 현지 위험",
+   "meeting_stance": "hold",
+   "meeting_line": "리스크부터 봅시다. 농담은 그다음에 할게요.",
+   "dm": {
+    "to": "office_9_d",
+    "text": "검산 끝나면 차 한잔해요. 농담도 있어요."
+   },
    "board": null,
-   "rest": false
+   "rest": true
   },
   {
    "id": "office_9_ops",
-   "intent": "지사 운영 숫자를 조용히 마감하고 회의 자료를 돌린다",
+   "intent": "연휴 비상 연락망과 지사 마감 목록을 한 장에 담고, 빠진 이름이 없는지 다시 본다.",
    "coffee_with": [
-    "office_9"
-   ],
-   "lunch_with": [
     "office_9_l1"
    ],
-   "talk": [
-    "그래서 숫자가 뭐예요? 정리해 드릴게요",
-    "회의 자료는 미리 공유했습니다"
+   "lunch_with": [
+    "office_9_l1",
+    "office_9"
    ],
-   "topic": "운영 마감",
+   "talk": [
+    "연락망에 빈칸이 하나라도 있으면 잠이 안 와요.",
+    "전시 하나 조용히 보고 새해를 맞으려고요."
+   ],
+   "topic": "비상 연락망",
    "meeting_stance": "agree",
-   "meeting_line": "숫자는 제가 정리해 두겠습니다",
-   "dm": null,
+   "meeting_line": "그래서 숫자가 뭐예요? 한 장에 적어 두겠습니다.",
+   "dm": {
+    "to": "office_9",
+    "text": "연휴 연락망 한 장, 책상에 올려 두었습니다."
+   },
    "board": null,
    "rest": false
   }

@@ -4,25 +4,25 @@
  "people": [
   {
    "id": "office_5",
-   "intent": "출처를 점검하며 연간 지사 성과를 정리한다",
+   "intent": "통과된 현지 동향을 한 장으로 줄여 보관하고, 출처를 확인한 뒤 지사를 제때 닫는다.",
    "coffee_with": [
-    "office_5_d"
+    "office_5_l2"
    ],
    "lunch_with": [
     "office_5_d",
-    "office_5_l2",
+    "office_5_l1",
     "office_5_ops"
    ],
    "talk": [
-    "출처부터 볼게요, 유가 자료 맞죠?",
-    "내년 목표는 차분히 잡읍시다"
+    "통과됐어도 출처는 한 번 더 보겠습니다.",
+    "연휴엔 필름 한 통만 들고 천천히 걸을 겁니다."
    ],
-   "topic": "연간 정리",
+   "topic": "출처 재확인",
    "meeting_stance": "agree",
-   "meeting_line": "출처 확인된 자료로만 정리합시다",
+   "meeting_line": "출처부터 볼게요. 확인되면 그대로 갑시다.",
    "dm": {
-    "to": "office_5_l1",
-    "text": "현지 애널리스트님, 연간 자료 출처 확인 부탁해요"
+    "to": "office_5_l2",
+    "text": "동향 보고 통과됐습니다. 수고하셨습니다."
    },
    "board": null,
    "rest": false

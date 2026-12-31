@@ -4,213 +4,236 @@
  "people": [
   {
    "id": "meta_biz_ra",
-   "intent": "13시 메타 심층 분석 전에 사업부 숫자를 다시 맞춰 둔다",
+   "intent": "심층 분석 마무리에 필요한 사업 자료만 골라 말없이 넘긴다.",
    "coffee_with": [
-    "meta_biz"
-   ],
-   "lunch_with": [
+    "meta_biz",
     "aapl_biz_ra"
    ],
-   "talk": [
-    "그래서 숫자가 뭐예요? 분석 전에 맞춰요",
-    "사업부별 표는 제가 정리해 두겠습니다"
+   "lunch_with": [
+    "meta_biz",
+    "spcx_fin"
    ],
-   "topic": "메타 심층 분석",
-   "meeting_stance": "agree",
-   "meeting_line": "사업부 숫자부터 확인하고 가겠습니다",
-   "dm": {
-    "to": "meta_biz",
-    "text": "분석 자료 초안 공유드릴까요?"
-   },
+   "talk": [
+    "말은 짧게, 자료는 길게 드리겠습니다.",
+    "퇴근하면 LP 한 장 듣고 바로 잘 겁니다."
+   ],
+   "topic": "조용한 연말",
+   "meeting_stance": "hold",
+   "meeting_line": "그래서 숫자가 뭐예요? 없으면 문장을 빼시죠.",
+   "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "meta_fin",
-   "intent": "연말이라도 메타 재무 가정은 끝까지 다듬어 심층 분석에 낸다",
+   "intent": "아침 보완에서 드러난 재무 허점을 심층 분석 끝에 완전히 메운다.",
    "coffee_with": [
-    "meta_sr",
-    "meta_fin_ra"
+    "meta_fin_ra",
+    "goog_biz"
    ],
    "lunch_with": [
     "meta_sr",
     "meta_biz"
    ],
    "talk": [
-    "AURUM답게 갑시다, 가정 하나도 안 넘겨요",
-    "재무 가정은 오늘 확정하겠습니다"
+    "보고에서 제일 중요한 건 빈칸을 안 남기는 거죠.",
+    "커피도 바둑도 서두르면 맛이 없습니다."
    ],
-   "topic": "재무 가정 점검",
-   "meeting_stance": "agree",
-   "meeting_line": "AURUM답게 근거로 끝까지 갑시다",
-   "dm": null,
-   "board": {
-    "cat": "제안",
-    "title": "심층 분석 전 가정표 공유",
-    "body": "분석 회의 전에 핵심 가정표를 미리 돌리면 좋겠습니다. 논의 시간이 훨씬 줄어듭니다."
+   "topic": "빈칸 없는 보고",
+   "meeting_stance": "hold",
+   "meeting_line": "AURUM답게 갑시다. 재무 근거가 더 필요합니다.",
+   "dm": {
+    "to": "meta_sr",
+    "text": "재무 쪽 예상 질문은 제가 끝까지 막겠습니다."
    },
+   "board": null,
    "rest": false
   },
   {
    "id": "meta_fin_ra",
-   "intent": "재무 담당이 낙관적이라 보수적 시나리오를 따로 준비한다",
+   "intent": "체크리스트 남은 줄을 지우고, 애매한 가정은 회의에서 짚는다.",
    "coffee_with": [
-    "meta_fin"
+    "msft_sr",
+    "amzn_biz"
    ],
-   "lunch_with": [],
+   "lunch_with": [
+    "meta_fin",
+    "meta_sr"
+   ],
    "talk": [
-    "좋아요, 다음. 보수 시나리오도 보셔야죠",
-    "낙관 가정은 근거가 약합니다"
+    "좋아요, 다음. 올해 남은 건 이제 몇 줄이에요.",
+    "다들 좋다고 할 때 저는 한 번 더 의심합니다."
    ],
-   "topic": "보수 시나리오",
+   "topic": "남은 체크리스트",
    "meeting_stance": "hold",
-   "meeting_line": "낙관 가정은 근거가 부족해 보류합니다",
-   "dm": {
-    "to": "meta_fin",
-    "text": "보수 시나리오 따로 넣어두겠습니다"
+   "meeting_line": "이 가정은 낙관적입니다. 근거를 더 주세요.",
+   "dm": null,
+   "board": {
+    "cat": "제안",
+    "title": "보완 지시 내용을 점검표로 모읍시다",
+    "body": "오늘 아침에도 여러 팀이 보고 중 질문에서 막혔습니다. 자주 나온 질문을 점검표로 만들면 새해엔 덜 막힐 겁니다."
    },
-   "board": null,
    "rest": false
   },
   {
    "id": "meta_sr",
-   "intent": "올해 마지막 메타 심층 분석을 팀과 즐겁게 마무리하고 싶다",
+   "intent": "아침에 답 못 한 질문을 심층 분석 표에 넣고 팀을 일찍 보낸다.",
    "coffee_with": [
-    "head_bigtech",
-    "msft_sr"
+    "msft_sr",
+    "goog_fin_ra"
    ],
    "lunch_with": [
+    "head_bigtech",
     "meta_fin",
-    "amzn_biz",
-    "msft_sr"
+    "amzn_biz"
    ],
    "talk": [
-    "올 한 해 다들 정말 고생 많으셨어요",
-    "좋아요, 다음 분기 아이디어도 들어볼게요"
+    "답을 못 했더니 오히려 궁금한 게 늘었어요.",
+    "새해엔 마라톤 한 번 같이 뛰실 분 찾습니다."
    ],
-   "topic": "연말 회고",
+   "topic": "막힌 질문의 쓸모",
    "meeting_stance": "agree",
-   "meeting_line": "좋아요, 다음 단계로 넘어가 봅시다",
+   "meeting_line": "좋아요, 다음. 아침에 막힌 질문도 표에 넣죠.",
    "dm": {
-    "to": "meta_fin",
-    "text": "오늘 분석 준비 고마워요. 기대돼요"
+    "to": "msft_sr",
+    "text": "우리 둘 다 아침에 고생했네요. 차 한잔해요."
    },
-   "board": null,
+   "board": {
+    "cat": "칭찬",
+    "title": "아침 보완을 도와주신 분들께",
+    "body": "질문에 막혀 당황했는데 재무 담당께서 자료를 바로 찾아 주셨습니다. 덕분에 좋은 마음으로 한 해를 닫습니다."
+   },
    "rest": false
   },
   {
    "id": "msft_biz",
-   "intent": "연말 정리하며 사업부 리서치 노트를 수석께 먼저 보여드린다",
+   "intent": "사업 점검표를 끝까지 지우고 지친 옆자리에 간식을 돌린다.",
    "coffee_with": [
-    "msft_sr",
-    "msft_biz_ra"
+    "msft_biz_ra",
+    "ant_sr"
    ],
    "lunch_with": [
     "msft_sr",
-    "msft_biz_ra",
     "msft_fin"
    ],
    "talk": [
-    "노트 한번 봐주시면 감사하겠습니다",
-    "AURUM답게 내년도 잘 가봅시다"
+    "오늘 저녁엔 양파 수프를 끓이려고 합니다.",
+    "옆 데스크도 오늘은 목소리가 좀 부드럽던데요."
    ],
-   "topic": "사업부 노트",
+   "topic": "연말 저녁 요리",
    "meeting_stance": "agree",
-   "meeting_line": "수석님 의견 반영해 보완하겠습니다",
-   "dm": null,
+   "meeting_line": "AURUM답게 갑시다. 빠진 항목은 제가 챙길게요.",
+   "dm": {
+    "to": "amzn_biz_ra",
+    "text": "오후에 간식 돌립니다. 잠깐 들러 주세요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "msft_biz_ra",
-   "intent": "결론부터 정리한 요약본을 담당 애널리스트께 넘긴다",
+   "intent": "혼자 파고든 사업 메모를 퇴근 전에 한꺼번에 공유한다.",
    "coffee_with": [
-    "goog_fin_ra"
+    "goog_fin_ra",
+    "goog_biz"
    ],
    "lunch_with": [
     "msft_biz",
-    "goog_fin_ra"
+    "meta_sr"
    ],
    "talk": [
-    "결론부터 말씀드리면, 요약은 다 됐어요",
-    "연말이라 좀 느긋하게 가셔도 돼요"
+    "결론부터 말씀드리면 저는 아직 낙관합니다.",
+    "아껴 둔 와인은 오늘 여는 게 맞겠죠."
    ],
-   "topic": "요약본 정리",
+   "topic": "아껴 둔 와인",
    "meeting_stance": "agree",
-   "meeting_line": "결론부터 말씀드리면 동의합니다",
-   "dm": null,
+   "meeting_line": "결론부터 말씀드리면 방향에는 동의합니다.",
+   "dm": {
+    "to": "msft_biz",
+    "text": "메모 올렸습니다. 급한 건 아니니 천천히 보세요."
+   },
    "board": null,
-   "rest": false
+   "rest": true
   },
   {
    "id": "msft_fin",
-   "intent": "재무 모델 검증을 마치고 연말 마감을 깔끔히 한다",
+   "intent": "완성한 표를 화이트보드에 옮겨 놓고 틀린 칸이 없나 다시 본다.",
    "coffee_with": [
+    "aapl_biz",
     "msft_fin_ra"
    ],
    "lunch_with": [
-    "msft_fin_ra",
-    "aapl_biz"
+    "msft_sr",
+    "msft_biz"
    ],
    "talk": [
-    "숫자로 말씀드리면요, 검증은 끝났습니다",
-    "모델 셀 하나씩 다시 보겠습니다"
+    "표는 끝났는데 검산은 아직 안 끝났습니다.",
+    "체스도 이긴 판을 복기할 때 더 배우더라고요."
    ],
-   "topic": "모델 검증",
+   "topic": "끝난 표 다시 보기",
    "meeting_stance": "agree",
-   "meeting_line": "숫자로 말씀드리면 문제없습니다",
-   "dm": null,
+   "meeting_line": "숫자로 말씀드리면요, 표와 결론이 맞습니다.",
+   "dm": {
+    "to": "aapl_biz",
+    "text": "연휴에 체스 한 판 두시죠. 백은 양보할게요."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "msft_fin_ra",
-   "intent": "모델에 쓴 자료 출처를 하나씩 재확인한다",
+   "intent": "옆자리에 물어 가며 재무 출처를 끝까지 찾아 채워 넣는다.",
    "coffee_with": [
-    "msft_fin"
+    "pfe_fin",
+    "nvda_biz"
    ],
    "lunch_with": [
     "msft_fin",
-    "macro_4"
+    "or_biz"
    ],
    "talk": [
-    "출처부터 볼게요, 두 개가 애매해요",
-    "밸류에이션 담당께도 여쭤볼게요"
+    "이 숫자 어디서 왔는지 끝까지 쫓아가 봤어요.",
+    "고양이가 보드게임 말을 자꾸 물고 갑니다."
    ],
-   "topic": "출처 확인",
+   "topic": "출처 추적기",
    "meeting_stance": "agree",
-   "meeting_line": "출처 확인 완료 후 반영하겠습니다",
-   "dm": {
-    "to": "macro_4",
-    "text": "밸류에이션 자료 출처 여쭤봐도 될까요?"
+   "meeting_line": "출처부터 볼게요. 원문까지 확인하고 싶습니다.",
+   "dm": null,
+   "board": {
+    "cat": "질문",
+    "title": "고양이 있는 집의 보드게임, 어떻게 하세요?",
+    "body": "말을 자꾸 물고 가서 끝까지 해 본 판이 드뭅니다. 연휴 전에 좋은 방법을 알려 주시면 감사하겠습니다."
    },
-   "board": null,
    "rest": false
   },
   {
    "id": "msft_sr",
-   "intent": "경쟁 수석들보다 한발 앞선 내년 관점을 정리해 둔다",
+   "intent": "통과한 보고도 세 번 검산하고, 팀 분위기를 띄우며 마감한다.",
    "coffee_with": [
-    "head_bigtech",
-    "meta_sr"
+    "meta_sr",
+    "meta_fin_ra"
    ],
    "lunch_with": [
-    "meta_sr",
-    "msft_biz",
-    "amzn_biz"
+    "head_bigtech",
+    "amzn_biz",
+    "msft_biz"
    ],
    "talk": [
-    "확인하고 다시 올게요, 내년 그림 그려요",
-    "과장님께 먼저 말씀드려 볼게요"
+    "아침에 막혔을 때 제 표정 다들 보셨죠?",
+    "팀 사진 필름으로 찍을 테니 모여 주세요."
    ],
-   "topic": "내년 관점",
-   "meeting_stance": "hold",
-   "meeting_line": "확인하고 다시 올게요, 지금은 보류입니다",
+   "topic": "연말 팀 사진",
+   "meeting_stance": "agree",
+   "meeting_line": "확인하고 다시 올게요. 그래도 방향은 맞습니다.",
    "dm": {
     "to": "head_bigtech",
-    "text": "내년 관점 초안 잠깐 보실 수 있을까요?"
+    "text": "보완본 다시 검산했습니다. 이상 없습니다."
    },
-   "board": null,
+   "board": {
+    "cat": "잡담",
+    "title": "필름 사진 찍어 드립니다",
+    "body": "퇴근 전에 카메라 들고 자리마다 돌겠습니다. 눈 감아도 다시 못 찍으니 마음의 준비를 해 주세요."
+   },
    "rest": false
   }
  ]

@@ -4,89 +4,94 @@
  "people": [
   {
    "id": "office_11_d",
-   "intent": "혼자 정리한 현지 동향을 아침 회의에 낸다",
+   "intent": "본사 연말 분위기를 살펴 아침 회의 전에 현지 동료들에게 전한다",
    "coffee_with": [
     "office_11_l2"
    ],
    "lunch_with": [
     "office_11",
-    "office_11_l1",
     "office_11_l2"
    ],
    "talk": [
-    "결론부터 말씀드리면 무난해요",
-    "유가 -1.2%, 현지 반응이 궁금해요"
+    "본사는 벌써 오후라 인사가 먼저 왔습니다",
+    "여기 새해 풍습은 뭐부터 배우면 될까요?"
    ],
-   "topic": "현지 동향",
+   "topic": "모스크바의 새해",
    "meeting_stance": "agree",
-   "meeting_line": "결론부터 말씀드리면 큰 변화 없습니다",
+   "meeting_line": "결론부터 말씀드리면 본사 일정이 먼저입니다",
    "dm": {
-    "to": "office_11",
-    "text": "회의 전 현지 메모 먼저 보내겠습니다"
+    "to": "lab_7",
+    "text": "모스크바는 이제 아침입니다. 새해 인사드려요"
    },
    "board": null,
    "rest": false
   },
   {
    "id": "office_11_l1",
-   "intent": "마감 직전 몰아서 분석을 끝낼 생각이다",
+   "intent": "유가 하락 소식의 현지 영향을 회의 시작 전까지 냉정하게 따져 본다",
    "coffee_with": [
-    "office_11_ops"
+    "office_11_l2"
    ],
    "lunch_with": [
-    "office_11_ops",
-    "office_11_d"
+    "office_11",
+    "office_11_ops"
    ],
    "talk": [
-    "AURUM답게 갑시다, 오늘 끝내요",
-    "제 의견은 분명합니다"
+    "유가 -1.2%, 하루치로 단정하면 안 됩니다",
+    "고양이는 회의 자료 위에만 앉습니다"
    ],
-   "topic": "분석 마감",
-   "meeting_stance": "agree",
-   "meeting_line": "오늘 안에 분석 마무리하겠습니다",
+   "topic": "유가와 현지 영향",
+   "meeting_stance": "hold",
+   "meeting_line": "유가 -1.2% 하나로 결론 내긴 이릅니다",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "office_11_l2",
-   "intent": "옆자리와 얘기하며 시장 반응을 정리한다",
+   "intent": "연말 거래가 뜸할 수 있음을 염두에 두고 차분히 확인할 것만 추린다",
    "coffee_with": [
-    "office_11_d"
-   ],
-   "lunch_with": [
-    "office_11_d",
     "office_11_l1"
    ],
-   "talk": [
-    "반대로 생각해 보면요, 괜찮아요",
-    "연말이라 시장도 조용하네요"
+   "lunch_with": [
+    "office_11_l1",
+    "office_11_d"
    ],
-   "topic": "시장 반응",
+   "talk": [
+    "반대로 생각해 보면요, 조용한 게 복입니다",
+    "회의 끝나면 보드게임 한 판 어떠세요?"
+   ],
+   "topic": "조용한 연말 아침",
    "meeting_stance": "agree",
-   "meeting_line": "반대 시각도 하나 덧붙이겠습니다",
-   "dm": null,
+   "meeting_line": "반대로 생각해 보면요, 서두를 이유가 없죠",
+   "dm": {
+    "to": "office_11_l1",
+    "text": "유가 메모 회의 전에 같이 맞춰 보시죠"
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "office_11_ops",
-   "intent": "회의 준비 상황을 질문으로 먼저 점검한다",
+   "intent": "연휴 당직표와 사무실 난방, 비상 연락망을 출근하자마자 확인한다",
    "coffee_with": [
-    "office_11_l1"
+    "office_11"
    ],
    "lunch_with": [
     "office_11",
-    "office_11_l2"
+    "office_11_l1"
    ],
    "talk": [
-    "숫자로 말씀드리면 준비 끝났어요",
-    "회의실 세팅은 됐을까요?"
+    "연휴에 문은 누가 잠그실 건가요?",
+    "빵을 구워 왔으니 아침 회의 때 드세요"
    ],
-   "topic": "회의 준비",
-   "meeting_stance": "agree",
-   "meeting_line": "운영 준비는 끝났습니다",
-   "dm": null,
+   "topic": "연휴 당직표",
+   "meeting_stance": "hold",
+   "meeting_line": "당직표 빈칸부터 채우고 진행하시죠",
+   "dm": {
+    "to": "office_11",
+    "text": "연휴 당직표, 회의 전에 확인 부탁드립니다"
+   },
    "board": null,
    "rest": false
   }

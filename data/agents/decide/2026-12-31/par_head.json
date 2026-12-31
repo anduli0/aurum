@@ -4,23 +4,27 @@
  "people": [
   {
    "id": "office_2",
-   "intent": "커피 한 잔 하고 지사 판단을 한 장으로 정리한다",
+   "intent": "파리는 아직 새벽이다. 빵 반죽을 올려 두고 아침 회의 자료를 한 장으로 줄인다.",
    "coffee_with": [
-    "office_2_l2"
+    "office_2_l2",
+    "office_2_d"
    ],
    "lunch_with": [
+    "office_2_l1",
     "office_2_l2",
-    "office_2_d",
-    "office_2_l1"
+    "office_2_ops"
    ],
    "talk": [
-    "일단 커피부터요, 회의는 그다음에",
-    "올해 정리는 한 장으로 끝내죠"
+    "일단 커피부터요. 해도 아직 안 떴습니다.",
+    "새벽에 구운 빵이니 회의 전에 드세요."
    ],
-   "topic": "연말 정리",
+   "topic": "새벽에 구운 빵",
    "meeting_stance": "agree",
-   "meeting_line": "일단 커피부터요, 결론은 한 장으로 드리죠",
-   "dm": null,
+   "meeting_line": "한 장으로 충분합니다. 이 방향으로 가시죠.",
+   "dm": {
+    "to": "office_2_ops",
+    "text": "오늘 아침 회의는 한 장으로 짧게 하겠습니다."
+   },
    "board": null,
    "rest": false
   }

@@ -4,53 +4,60 @@
  "people": [
   {
    "id": "chair_sec1",
-   "intent": "회장님 연초 일정을 체크리스트로 하나씩 확정하겠다",
+   "intent": "회장님 새해 첫 주 일정의 빈틈을 막고 체크리스트를 다 지운다.",
    "coffee_with": [
-    "chair_sec2"
+    "chair_sec2",
+    "chair_sec3"
    ],
    "lunch_with": [
     "chair_sec2",
     "chair_sec3"
    ],
    "talk": [
-    "리스크부터 봅시다, 연초 일정 겹쳐요",
-    "신년 일정표 오늘 안에 확정하죠"
+    "첼로 소리 칭찬은 쑥스럽지만 기분 좋네요",
+    "새해 첫 주 일정, 겹치는 곳은 풀었습니다"
    ],
-   "topic": "신년 일정",
+   "topic": "새해 첫 주 일정",
    "meeting_stance": "agree",
-   "meeting_line": "신년 일정 충돌부터 정리하겠습니다",
+   "meeting_line": "리스크부터 봅시다. 이동 시간이 빠듯합니다",
    "dm": {
-    "to": "chairman",
-    "text": "회장님, 신년 일정안 오후에 올리겠습니다"
+    "to": "chair_sec2",
+    "text": "퇴근 전에 첼로 한 곡만 맞춰 볼까요?"
    },
    "board": null,
    "rest": false
   },
   {
    "id": "chair_sec2",
-   "intent": "새벽부터 나와 연말 업무 분장표를 마무리한다",
+   "intent": "새해 업무 분장표를 오늘 돌린다. 겹친 일은 솔직하게 묻겠다.",
    "coffee_with": [
-    "chair_sec1",
-    "chair_sec3"
+    "chair_sec1"
    ],
    "lunch_with": [
     "chair_sec1",
     "chair_sec3"
    ],
    "talk": [
-    "그래서 숫자가 뭐예요? 부서별 건수요",
-    "올해 마지막 날인데 다들 고생하셨어요"
+    "그래서 숫자가 뭐예요? 남은 결재 말이에요",
+    "비서실 화분은 연휴 전에 물을 듬뿍 줬어요"
    ],
-   "topic": "업무 분장",
-   "meeting_stance": "agree",
-   "meeting_line": "내년 분장안 초안 공유드리겠습니다",
-   "dm": null,
-   "board": null,
+   "topic": "새해 업무 분장",
+   "meeting_stance": "hold",
+   "meeting_line": "두 분이 같은 일을 하고 계세요. 나눠야 합니다",
+   "dm": {
+    "to": "chair_sec3",
+    "text": "분장표 초안입니다. 겹친 곳만 봐 주세요"
+   },
+   "board": {
+    "cat": "질문",
+    "title": "연휴 동안 화분 물은 누가 챙기시나요",
+    "body": "자리 옆 화분이 걱정되시는 분은 오늘 오후까지 알려 주세요. 제가 새벽에 일찍 나오는 날 함께 물을 주겠습니다."
+   },
    "rest": false
   },
   {
    "id": "chair_sec3",
-   "intent": "연간 업무 보고서를 차분히 마감하겠다",
+   "intent": "아침 브리핑은 올렸다. 저녁 보고는 유가 한 줄과 결재 현황만 담는다.",
    "coffee_with": [
     "chair_sec1"
    ],
@@ -59,12 +66,12 @@
     "chair_sec2"
    ],
    "talk": [
-    "리스크부터 봅시다, 보고서 누락 없죠?",
-    "WTI 유가 -1.2% 소식도 넣을게요"
+    "유가는 -1.2%. 보고엔 한 줄이면 충분합니다",
+    "다섯 줄을 쓰려고 쉰 줄을 지웠습니다"
    ],
-   "topic": "연간 보고",
+   "topic": "다섯 줄 보고",
    "meeting_stance": "agree",
-   "meeting_line": "연간 보고서 오늘 마감합니다",
+   "meeting_line": "확인된 것만 다섯 줄 안에 넣겠습니다",
    "dm": null,
    "board": null,
    "rest": false

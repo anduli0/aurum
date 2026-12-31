@@ -4,7 +4,7 @@
  "people": [
   {
    "id": "audit_sec1",
-   "intent": "연말 감사 일정표를 질문 목록부터 정리해 둔다",
+   "intent": "본부장님 새해 첫 주 일정을 빈틈없이 맞춘다. 겹치는 칸은 오늘 바로 여쭤본다.",
    "coffee_with": [
     "comp_3"
    ],
@@ -13,40 +13,43 @@
     "audit_sec2"
    ],
    "talk": [
-    "올해 감사 지적사항 다 닫혔나요?",
-    "AURUM답게 깔끔히 마감하시죠"
+    "일정 두 개가 겹치는데, 어느 쪽이 먼저일까요?",
+    "새해 첫 새벽에도 뛸 겁니다. 추워도요."
    ],
-   "topic": "연말 마감",
+   "topic": "새해 첫 주 일정",
    "meeting_stance": "agree",
-   "meeting_line": "지적사항 종결 여부부터 확인하겠습니다",
-   "dm": null,
+   "meeting_line": "AURUM답게 갑시다. 빈칸 없이 넘기겠습니다.",
+   "dm": {
+    "to": "audit_head",
+    "text": "새해 첫 주 일정 중 겹친 칸을 여쭙습니다."
+   },
    "board": null,
    "rest": false
   },
   {
    "id": "audit_sec2",
-   "intent": "올해 감사 자료 근거 등급을 꼼꼼히 다시 본다",
+   "intent": "한 해 문서 표지를 가지런히 맞추고, 고생한 분들께 손글씨 카드를 한 장씩 전한다.",
    "coffee_with": [
+    "comp_2",
     "audit_sec1"
    ],
    "lunch_with": [
-    "audit_sec1",
-    "comp_2"
+    "comp_2",
+    "audit_sec1"
    ],
    "talk": [
-    "근거 등급이 뭐죠? 정리해 둘게요",
-    "내년엔 서식을 통일하면 좋겠어요"
+    "카드 글씨가 기울어서 한 장 다시 썼어요.",
+    "새해엔 좋은 일이 먼저 올 것 같지 않으세요?"
    ],
-   "topic": "감사 서식",
+   "topic": "손글씨 카드",
    "meeting_stance": "agree",
-   "meeting_line": "자료마다 근거 등급 표기를 붙이겠습니다",
-   "dm": null,
-   "board": {
-    "cat": "제안",
-    "title": "감사 자료 근거 등급 표기 통일",
-    "body": "내년부터 감사 제출 자료에 근거 등급 칸을 넣으면 좋겠습니다. 검토 시간이 줄 것 같습니다."
+   "meeting_line": "근거 등급이 뭐죠? 표지에 같이 적어 두겠습니다.",
+   "dm": {
+    "to": "comp_2",
+    "text": "책상에 새해 카드 한 장 두고 왔어요."
    },
-   "rest": false
+   "board": null,
+   "rest": true
   }
  ]
 }

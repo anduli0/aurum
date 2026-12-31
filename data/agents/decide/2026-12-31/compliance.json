@@ -4,28 +4,28 @@
  "people": [
   {
    "id": "comp_0",
-   "intent": "유가 하락이 리스크 지표에 미칠 영향을 냉정하게 점검한다",
+   "intent": "상한 점검표에 예외 조건을 적어 두고 연휴 사이 빈틈이 없게 한다",
    "coffee_with": [
     "comp_2"
    ],
    "lunch_with": [
     "comp_2",
-    "audit_head"
+    "comp_3"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 하방 먼저 봐야죠",
-    "WTI가 -1.2%라 노출을 점검했어요"
+    "제 판단은 이렇습니다, 예외가 제일 위험해요",
+    "기록보다 완주라지만 전 기록도 챙깁니다"
    ],
-   "topic": "리스크 점검",
-   "meeting_stance": "agree",
-   "meeting_line": "제 판단은 이렇습니다, 노출 점검 필요합니다",
+   "topic": "예외 조건",
+   "meeting_stance": "hold",
+   "meeting_line": "제 판단은 이렇습니다. 상한은 지켜야 합니다",
    "dm": null,
    "board": null,
    "rest": false
   },
   {
    "id": "comp_1",
-   "intent": "반려가 많았던 심의 건을 다시 보고 기준을 분명히 한다",
+   "intent": "아침 관문은 넘겼으니 반려 이유를 모아 규칙 문구를 쉽게 고친다",
    "coffee_with": [
     "comp_4"
    ],
@@ -34,87 +34,92 @@
     "comp_2"
    ],
    "talk": [
-    "제 판단은 이렇습니다, 기준이 흔들렸어요",
-    "반려 건 다시 같이 봐주실래요?"
+    "통과하고 나니 어깨가 이제야 내려가네요",
+    "제 LP 중에 연말용이 하나 있거든요"
    ],
-   "topic": "심의 기준",
-   "meeting_stance": "hold",
-   "meeting_line": "제 판단은 이렇습니다, 기준 재정리 후 보죠",
+   "topic": "쉬운 규칙 문구",
+   "meeting_stance": "agree",
+   "meeting_line": "제 판단은 이렇습니다. 문구를 쉽게 고치죠",
    "dm": {
-    "to": "comp_4",
-    "text": "반려 건 같이 한번 봐주실 수 있을까요?"
+    "to": "audit_head",
+    "text": "반려 이유를 모아 문구 개선안을 써 보겠습니다"
    },
-   "board": null,
-   "rest": false
+   "board": {
+    "cat": "제안",
+    "title": "자주 반려되는 이유를 한 장으로 모아요",
+    "body": "같은 이유로 되돌아가는 원고가 있어 안타깝습니다. 제가 초안을 쓸 테니 헷갈렸던 규칙을 알려 주세요."
+   },
+   "rest": true
   },
   {
    "id": "comp_2",
-   "intent": "연말이라 지친 직원들 이야기를 들으러 돌아다닌다",
+   "intent": "연휴 전에 말 못 한 고충이 없는지 자리마다 가볍게 안부를 묻는다",
    "coffee_with": [
-    "comp_0",
     "comp_1"
    ],
    "lunch_with": [
     "comp_0",
-    "comp_1",
-    "comp_4"
+    "comp_1"
    ],
    "talk": [
-    "올해 고충 접수가 꽤 있었어요",
-    "반증 조건은요? 개선됐는지 봐야죠"
+    "힘든 일은 해 넘기기 전에 말씀해 주세요",
+    "제 고충은 수다가 너무 길다는 겁니다"
    ],
-   "topic": "직원 고충",
+   "topic": "연말 안부",
    "meeting_stance": "agree",
-   "meeting_line": "반증 조건은요? 개선 여부도 확인하죠",
-   "dm": null,
+   "meeting_line": "반증 조건은요? 현장 목소리도 들어 보시죠",
+   "dm": {
+    "to": "comp_1",
+    "text": "오늘 고생 많으셨죠? 차 한잔하시죠"
+   },
    "board": {
-    "cat": "제안",
-    "title": "연말 휴게 시간 안내",
-    "body": "연말 업무가 몰려 지친 분들이 많습니다. 휴게실 이용 눈치 보지 마시고 짧게라도 쉬세요."
+    "cat": "질문",
+    "title": "새해에 바꾸고 싶은 근무 환경이 있나요",
+    "body": "작은 불편이라도 편하게 알려 주시면 표로 정리하겠습니다. 이름은 밝히지 않으셔도 괜찮습니다."
    },
    "rest": false
   },
   {
    "id": "comp_3",
-   "intent": "결론부터 정리한 올해 감사 결과를 본부장께 보고한다",
+   "intent": "마감이 코앞이니 목적과 어긋난 절차를 골라 한 쪽으로 압축한다",
    "coffee_with": [
     "audit_sec1"
    ],
    "lunch_with": [
     "comp_0",
-    "audit_head"
+    "comp_4"
    ],
    "talk": [
-    "결론부터 말씀드리면, 올해 감사 마감이요",
-    "보고 일정 잡아주실 수 있을까요?"
+    "휴가 물어본 사람이 정작 계획이 없네요",
+    "체스든 감사든 목적 없는 수가 문제입니다"
    ],
-   "topic": "감사 보고",
-   "meeting_stance": "agree",
-   "meeting_line": "결론부터 말씀드리면 이견 없습니다",
+   "topic": "목적 없는 절차",
+   "meeting_stance": "hold",
+   "meeting_line": "결론부터 말씀드리면 목적이 안 보입니다",
    "dm": {
-    "to": "audit_sec1",
-    "text": "본부장님 보고 시간 잡아주실 수 있나요?"
+    "to": "comp_4",
+    "text": "겹치는 절차가 있던데 같이 보시겠어요?"
    },
    "board": null,
    "rest": false
   },
   {
    "id": "comp_4",
-   "intent": "효율성 감사 데이터를 엉뚱한 각도로도 다시 돌려본다",
+   "intent": "결재 동선을 보드게임 말로 옮겨 보며 헛걸음이 생기는 칸을 찾는다",
    "coffee_with": [
-    "comp_1"
+    "comp_3"
    ],
    "lunch_with": [
     "comp_1",
     "comp_3"
    ],
    "talk": [
-    "AURUM답게 갑시다, 내년 감사는 새롭게요",
-    "데이터를 반대로 쪼개 보니 재밌어요"
+    "결재 동선을 보드게임 판에 그려 봤어요",
+    "같은 칸을 두 번 밟으면 벌칙이 맞죠?"
    ],
-   "topic": "효율성 분석",
+   "topic": "결재 보드게임",
    "meeting_stance": "agree",
-   "meeting_line": "AURUM답게 데이터로 확인해 봅시다",
+   "meeting_line": "AURUM답게 갑시다. 한 단계 줄여 보시죠",
    "dm": null,
    "board": null,
    "rest": false
