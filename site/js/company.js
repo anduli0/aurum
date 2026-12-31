@@ -203,9 +203,10 @@ async function work(el, D, P, S) {
   const ps = Wk.products.slice().reverse(), od = Wk.orders.slice().reverse();
   el.innerHTML = `${od.length ? `<h2 class="sec">회의에서 맡은 일 ${od.length}건</h2><div class="scroll-x"><table class="t"><tr><th>맡은 사람</th><th>할 일</th><th>정한 회의</th><th>상태</th></tr>
     ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div>` : ''}
-    <h2 class="sec" style="margin-top:22px">보고한 산출물 ${ps.length}건</h2>
-    ${ps.map(p => `<article class="panel post"><div><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span> <span class="small faint num">${md(D.date)} ${esc(p.t)}</span> ${who(p.by)} <span class="faint">→</span> ${who(p.to)}</div>
-      <h3>${esc(p.claim)}</h3><p>${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p><p class="small"><b>${esc(t2(S.get(p.to)))}</b> ${esc(p.word)}</p>${p.order ? `<p class="small"><span class="tag gold">맡은 일</span> ${esc(p.order)}</p>` : ''}</article>`).join('') || '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
+    <h2 class="sec" style="margin-top:22px">보고한 산출물 ${ps.length}건 <span class="small muted">통과 ${ps.filter(p => p.ok).length} · 보완 ${ps.filter(p => !p.ok).length}</span></h2>
+    ${ps.length ? [...ps.reduce((m, p) => { const k = S.get(p.by)?.dept || '기타'; (m.get(k) || m.set(k, []).get(k)).push(p); return m; }, new Map())].sort((x, y) => y[1].length - x[1].length).map(([dept, l]) => `<details class="acc"><summary><span><b>${esc(dept)}</b></span><span class="tag">${l.length}건${l.some(p => !p.ok) ? ` · 보완 ${l.filter(p => !p.ok).length}` : ''}</span></summary>
+      ${l.map(p => `<details class="wp"><summary><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span><span class="num faint small">${esc(p.t)}</span><b>${esc(t2(S.get(p.by)))}</b><em>${esc(p.subj || p.claim)}</em></summary>
+        <div class="wp-b"><p>${who(p.by)} <span class="faint">→</span> ${who(p.to)}</p><h3>${esc(p.claim)}</h3><p>${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p><p class="small"><b>${esc(t2(S.get(p.to)))}</b> ${esc(p.word)}</p>${p.order ? `<p class="small"><span class="tag gold">맡은 일</span> ${esc(p.order)}</p>` : ''}</div></details>`).join('')}</details>`).join('') : '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
 }
 
 function people(el, D, P, S) {
