@@ -90,7 +90,7 @@ export async function viewBuilding(main) {
   const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
   draw(); requestAnimationFrame(street); tick();
   onFresh(cv, async () => { const was = cur === live; live = await load(day); if (was) { cur = live; draw(); } });
-  { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = (sg.scrollWidth - sg.clientWidth) / 2; } // 휴대폰: 본관이 가운데
+  { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = sg.scrollWidth; } // 휴대폰: 본관부터 오른쪽 위 지구본과 연구소까지 보이게
 }
 
 function renderTower(el, floors, sum, hour, roster, T, w) {
@@ -193,7 +193,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   // 해외 지사 지구본: 누르면 세계 지도로 간다
   const gx = 836, gy = 58; // 오른쪽 맨 위
 // 해외 지사 지구본: 연구소 위 하늘에 떠 있는 그림의 일부다 (화면을 밀면 건물과 함께 움직인다). 누르면 세계 지도로 간다
-  { const gx = AX + AW * .56, gy = 84, R = 62, land = 'M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z';
+  { const gx = 806, gy = 84, R = 62, land = 'M-70 -22 q16 -12 30 -3 t20 9 q-7 14 -23 12 t-27 -18z M-28 8 q18 -5 27 7 q-2 18 -16 25 q-13 -9 -11 -32z M22 -26 q16 -8 30 0 t14 14 q-10 10 -24 6 t-20 -20z M30 12 q14 -2 20 10 q-4 14 -16 16 q-8 -10 -4 -26z';
     out.push(`<a href="#/world" class="globe-link" aria-label="해외 지사 ${floors.floors.filter(f => f.branch).length}곳, 지구본 열기"><g transform="translate(${gx} ${gy})">
       <defs><radialGradient id="gfo" cx="35%" cy="30%"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#0f2f4f"/></radialGradient><clipPath id="gfc"><circle r="${R - 3}"/></clipPath></defs>
       <circle r="${R}" fill="none" stroke="#e2c27a" stroke-width="3"><animate attributeName="r" values="${R - 2};${R + 26}" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="indefinite"/></circle>

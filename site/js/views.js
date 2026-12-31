@@ -335,6 +335,7 @@ export async function viewOrg(main) {
           ${group('신종목발굴', by(s => s.dept === '신종목발굴'), 'scout_desk')}
           ${group('클라이언트', by(s => s.dept === '클라이언트'), 'client_desk')}
           ${group('HR', by(s => s.dept === 'HR'), 'hr_desk')}
+          ${by(s => s.dept === '미국 야간').length ? group('미국 야간 데스크', by(s => s.dept === '미국 야간'), 'night_desk') : ''}
           ${by(s => s.dept === '건물관리').length ? group('건물관리본부', by(s => s.dept === '건물관리'), 'facility_desk') : ''}
           ${group('행정/서무', by(s => s.dept === '행정/서무'), 'ops_desk')}
           ${group('정보공유팀 (시사 브리핑·사내 교육)', by(s => s.dept === '정보공유'), 'brief_desk')}
@@ -396,7 +397,7 @@ const ISSUE = 'https://github.com/anduli0/aurum/issues/new?';
 export async function openDesk() {
   const [req, inq] = await Promise.all([api('requests.json').catch(() => ({ items: [] })), api('inquiries.json').catch(() => [])]);
   const tag = s => `<span class="tag ${s === '편입' ? 'green' : s === '보류' ? 'gold' : 'red'}">${esc(s)}</span>`;
-  openModal(`<div class="sheet-body"><div class="eyebrow">1F · 민원 데스크</div><h2 class="title" style="font-size:22px">무엇을 도와드릴까요</h2>
+  openModal(`<div class="sheet-body"><div class="eyebrow">1F · 민원 창구</div><h2 class="title" style="font-size:22px">무엇을 도와드릴까요</h2>
     <h3 class="ph">질의</h3><form id="iq" class="desk-f"><textarea name="q" required maxlength="200" rows="2" placeholder="예: 엔비디아 현금흐름은 믿을 만한가 / 금리가 더 오르면 어떤 종목이 힘든가" aria-label="질문"></textarea><button class="btn on">질의 접수</button></form>
     <p class="small muted">맞는 부서로 보내, 담당 어시스턴트가 기안하고 전문가가 검토해 과장 전결로 회신합니다. 다음 갱신(약 5분) 때 나옵니다.</p>
     ${inq.length ? `<ul class="nl">${inq.slice(0, 6).map(x => `<li><a data-close href="#/inquiry/${x.id}"><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)}</span></a></li>`).join('')}</ul>` : ''}
@@ -414,7 +415,7 @@ export async function viewInquiry(main, id) {
   const S = await staff(), all = await api('inquiries.json').catch(() => []), x = all.find(r => String(r.id) === String(id));
   if (!x) { main.innerHTML = '<div class="empty"><b>회신을 찾지 못했습니다</b><a href="#/" style="color:var(--acc)">빌딩으로</a></div>'; return; }
   const p = i => S.get(i), li = a => a.map(t => `<li>${esc(t)}</li>`).join('');
-  main.innerHTML = `<a class="back-tl" href="#/floor/1F?room=client_desk" aria-label="민원 데스크로">BACK</a><div class="eyebrow">질의 회신 · ${esc(x.kind)}${x.subject ? ' · ' + esc(x.subject) : ''} · ${esc(x.level)}</div>
+  main.innerHTML = `<a class="back-tl" href="#/floor/1F?room=window_desk" aria-label="민원 창구로">BACK</a><div class="eyebrow">질의 회신 · ${esc(x.kind)}${x.subject ? ' · ' + esc(x.subject) : ''} · ${esc(x.level)}</div>
     <h1 class="title" style="font-size:25px">${esc(x.q)}</h1>
     <div class="stamps">${x.steps.map(s => `<div class="stamp"><div class="seal ok">${esc(s.step)}${face(p(s.who))}</div>${esc(p(s.who)?.title || '')}</div>`).join('')}</div>
     <div class="reader"><article class="prose"><p style="font-size:18.5px"><b>핵심 답변.</b> ${esc(x.summary)}</p>${(x.more || []).map(t => `<p>${esc(t)}</p>`).join('')}

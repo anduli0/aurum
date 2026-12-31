@@ -78,7 +78,8 @@ FLOORS = [
         ("top", "sns_desk", "여론 분석팀", "team", 440),
         ("top", "scout_desk", "신종목발굴팀", "team", 260),
         ("bot", "f3_meeting", "회의실", "meeting", 320),
-        ("bot", "f3_pantry", "탕비실", "pantry", 240)]),
+        ("bot", "f3_pantry", "탕비실", "pantry", 240),
+        ("bot", "night_desk", "미국 야간 데스크", "team", 400)]),  # 미국 정규장이 열리는 밤을 지킨다
     ("2F", "HR · 행정/서무", "성과평가·보상, 교육, 조직·승진·배치, 채용·구조조정, 조직문화, 행정/서무", [
         ("top", "hr_desk", "HR", "team", 460),
         ("top", "admin_desk", "행정/서무", "team", 260),
@@ -86,9 +87,10 @@ FLOORS = [
         ("bot", "cpo_office", "CPO실", "office", 240),  # CPO는 HR 층에 있는다 (오너 지시)
         ("bot", "edu_room", "교육실", "meeting", 340),
         ("bot", "f2_pantry", "탕비실", "pantry", 240)]),
-    ("1F", "로비 · 클라이언트", "안내 데스크, 클라이언트팀 창구, 리포트 라이브러리, 고객 라운지", [
+    ("1F", "로비 · 클라이언트", "안내 데스크, 민원 창구, 클라이언트팀, 리포트 라이브러리, 고객 라운지", [
         ("top", "info_desk", "안내 데스크", "reception", 280),
-        ("top", "client_desk", "클라이언트팀 창구", "team", 400),
+        ("top", "window_desk", "민원 창구", "reception", 230),  # 오너의 질의와 지시를 창구 직원이 받는다
+        ("top", "client_desk", "클라이언트팀", "team", 330),
         ("top", "lobby_cafe", "AURUM 카페", "cafe", 300),
         ("bot", "library", "리포트 라이브러리", "library", 400),
         ("bot", "client_lounge", "고객 라운지", "lounge", 360),
@@ -258,7 +260,7 @@ def build():
     for i, k in enumerate(["신종목발굴 팀장", "신종목발굴 매니저"]):
         add(f"scout_{i}", k, "팀장" if i == 0 else "매니저", "신종목발굴", "scout_desk")
     add("client_head", "클라이언트팀장", "팀장", "클라이언트", "client_desk", "Harper Quinn", "f")
-    add("client_1", "접수·회신 매니저", "매니저", "클라이언트", "client_desk")
+    add("client_1", "민원 창구 접수·회신 담당", "매니저", "클라이언트", "window_desk")
     add("client_2", "편입·편출 매니저", "매니저", "클라이언트", "client_desk")
     # 2026-12-31 오너 지시: HR·행정 최고 책임자를 CPO(C-Level)로 격상. 조직·인사 이동은 CPO가 자율로 정한다
     for i, k in enumerate(["CPO (최고인사책임자)", "성과평가·보상 담당", "교육 담당", "조직·배치 담당", "조직문화 담당"]):
@@ -267,7 +269,7 @@ def build():
     add("admin_0", "서무 매니저", "매니저", "행정/서무", "admin_desk")
     add("admin_1", "운영 매니저", "매니저", "행정/서무", "ops_desk")
     add("admin_2", "배포 매니저", "매니저", "행정/서무", "ops_desk")
-    add("cafe_0", "바리스타", "매니저", "행정/서무", "lobby_cafe", new_hire=True)
+    add("cafe_0", "바리스타", "매니저", "HR", "lobby_cafe", new_hire=True)
 
     # 연구소: 소장 · 부소장 · 비서 2, 연구실 9개(실장 · 선임연구원 · 연구원), 해외협력실, 해외 지사 13곳
     add("lab_head", "연구소장", "연구소장", "연구소", "lab_head", "Nora Ellison", "f")
@@ -414,6 +416,8 @@ def build():
         if h["start"] <= now_kst().date().isoformat():
             add(h["id"], h["title"], h["rank"], h["dept"], h["room"], gender=h.get("gender"), new_hire=True)
             staff[-1]["joined"] = h["start"]
+            if h["room"] == "night_desk":
+                staff[-1]["nights"] = [0, 1, 2, 3, 4]  # 밤 전담
             y = 2013 + sum(map(ord, h["id"])) % 8
             for key, major, c1, c2, cert in (("바리스타", "바리스타·커피", "스페셜티 카페 바리스타", "특급 호텔 라운지 바리스타", "SCA 바리스타 스킬 프로페셔널"), ("주방장", "조리", "특급 호텔 한식당 조리사", "대기업 구내식당 조리장", "조리기능장"),
                                               ("조리사", "조리", "호텔 주방 조리사", "단체급식 조리사", "한식조리기능사"), ("건물관리", "건축공학", "건설사 공무팀", "대기업 총무·시설팀장", "건축기사"),
@@ -514,7 +518,7 @@ def layout(by):
         CORR_Y = 20 + (TALL if fid in TALL_TOP else LOW)
         H = CORR_Y + CORR_H + (TALL if fid in TALL_BOT else LOW) + 20
         rs = []
-        for row, rid, rname, rtype, w in rooms + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", 84), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", 84)]:
+        for row, rid, rname, rtype, w in rooms + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", WC[0]), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", WC[0])]:
             if row == "top":
                 rect = [x_top, 20, w, CORR_Y - 20]
                 x_top += w + 10
@@ -524,18 +528,24 @@ def layout(by):
                 x_bot += w + 10
                 door = [rect[0] + w // 2, CORR_Y + CORR_H]
             assert rect[0] + rect[2] <= W - 10, (fid, rid)
+            pad = rect[3] - WC[1] if rtype == "wc" else 0
+            rect[3] -= pad
             room = {"id": rid, "name": rname, "type": rtype, "row": row, "rect": rect, "door": door}
             if rid in staffing.VIBE:
                 v = staffing.VIBE[rid]
                 room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}
             members = room_members.get(rid, [])
+            if rtype == "team" and any(b[0] == fid for b in BRANCHES):
+                room["art"] = True
             room["seats"] = seats(room, members, by)
+            leads_apart(room, by)
             if rtype == "office":
                 x, y, w_, h_ = rect
                 room["visit"] = [x + w_ // 2, min(y + h_ // 2 + 78, y + h_ - 16)]
                 side = 1 if row == "top" else -1
                 room["wait"] = [[door[0] + 66 + i * 30, door[1] + side * 14] for i in range(4)]
             if rid.startswith("wc_"):
+                room["pad"] = pad
                 room["gender"] = rid[3]
             if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall"):
                 room["spots"] = spots(room)
@@ -571,6 +581,8 @@ def gate_rooms(rs):
         s["gate_of"] = oid
 
 
+WC = 74, 160  # 화장실의 폭과 높이. 줄의 남는 높이는 복도로 비워 둔다
+LOBBY = 200  # 1층 홀의 높이
 PW, SPX, SPW, AISLE = 430, 8, 50, 46  # 세로 배치: 방 줄의 폭, 세로 복도의 위치와 폭, 방 줄 앞 통로의 높이
 
 
@@ -579,19 +591,19 @@ def room_size(rtype, w, h0, members):
     if rtype == "team" and members:
         stock, lab = any(m.endswith("_sr") for m in members), any(m.startswith("lab_") and m[4:5].isdigit() for m in members)
         leads = [m for m in members if not m.endswith("_ra")]
-        unit_w = 192 if stock else 128 if any(m.endswith("_ra") for m in members) else 74
+        unit_w = 200 if stock else 144 if any(m.endswith("_ra") for m in members) else 74 if lab else 92  # seats 와 같은 값
         n = sum(m.endswith("_sr") for m in members) if stock else len(leads)
         w2 = min(w, PW)
         per = max(1, (w2 - 30) // unit_w)
         if lab:
             per = max(3, per - per % 3)
         if n > 8 and all(m.startswith("macro_") for m in members):  # 거시 데스크: 세 팀을 두 칸 폭 네모로 쌓는다 (seats 와 같은 셈)
-            return w2, 290 + (-(-n // 2) - 2) * 70
+            return w2, 352 + (-(-n // 2) - 2) * 76
         if not (stock or lab) and 2 < n <= 8:  # 작은 팀: 네모나게 두 줄, 방도 그만큼만
             per = min(per, -(-n // 2))
-            return min(w2, 50 + per * unit_w), max(LOW, 70 + -(-n // per) * 84)
+            return min(w2, 50 + per * unit_w), max(LOW, 70 + -(-n // per) * 92)
         rows = -(-n // per)
-        return w2, max(LOW, 54 + rows * (136 if stock else 100) + (0 if stock else 40))
+        return w2, max(LOW, 54 + rows * (158 if stock else 112) + (0 if stock else 40))
     if w > PW:
         return PW, min(560, max(LOW, round(w * h0 / PW / 10) * 10))
     return w, LOW
@@ -604,13 +616,18 @@ def layout_portrait(by):
         members_of.setdefault(s["room"], []).append(s["id"])
     extra = read_json(COMPANY / "rooms.json") or {}
     X0p, out = SPX + SPW + 8, []
+    BR = {b[0] for b in BRANCHES}
     for fid, name, desc, rooms in FLOORS:
-        rooms = rooms + [tuple(r) for r in extra.get(fid, [])] + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", 84), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", 84)]
+        rooms = rooms + [tuple(r) for r in extra.get(fid, [])] + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", WC[0]), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", WC[0])]
         # 1) 방마다 필요한 크기. 비서실과 집무실은 한 묶음으로 한 줄을 다 쓴다. 남녀 화장실도 한 묶음
         size, kind, nm = {}, {}, {}
         for row, rid, rname, rtype, w in rooms:
             size[rid] = list(room_size(rtype, w, TALL if fid in (TALL_TOP if row == "top" else TALL_BOT) else LOW, members_of.get(rid, [])))
             kind[rid], nm[rid] = rtype, rname
+            if fid in BR and rid.endswith("_head"):
+                size[rid] = [240, LOW]
+            if fid in BR and rid.endswith("_desk"):
+                size[rid] = [PW, LOW + 50]
         units, used = [], set()
         for row, rid, rname, rtype, w in rooms:
             if rid in used:
@@ -641,7 +658,8 @@ def layout_portrait(by):
                 ln.append(u)
         order = {r_[1]: k for k, r_ in enumerate(rooms)}
         lines.sort(key=lambda l: min(order[i] for u in l for i in u))
-        rs, row_y = [], 76
+        lobby = fid in ("1F", "A1")
+        rs, row_y = [], 76 + (LOBBY if lobby else 0)
         for ln in lines:
             ids = [i for u in ln for i in u]
             spare = PW - (sum(size[i][0] for i in ids) + 10 * (len(ids) - 1))
@@ -651,17 +669,23 @@ def layout_portrait(by):
             row_h, x = max(size[i][1] for i in ids), X0p
             for rid in ids:
                 rtype, w2, h2, mem = kind[rid], size[rid][0], row_h, members_of.get(rid, [])
+                pad = row_h - WC[1] if rtype == "wc" else 0
+                h2 -= pad
                 rect = [x, row_y + AISLE, w2, h2]
                 room = {"id": rid, "name": nm[rid], "type": rtype, "row": "bot", "rect": rect, "door": [x + w2 // 2, rect[1]], "cy": row_y + AISLE // 2, "narrow": True}
                 if rid in staffing.VIBE:
                     v = staffing.VIBE[rid]
                     room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}
+                if fid in BR and rtype == "team":
+                    room["art"] = True
                 room["seats"] = seats(room, mem, by)
+                leads_apart(room, by)
                 if rtype == "office":
                     d = -1 if room["door"][0] > X0p + PW // 2 else 1
                     room["visit"] = [x + w2 // 2, min(rect[1] + h2 // 2 + 78, rect[1] + h2 - 16)]
                     room["wait"] = [[room["door"][0] + d * (48 + i * 26), room["door"][1] - 14] for i in range(4)]
                 if rid.startswith("wc_"):
+                    room["pad"] = pad
                     room["gender"] = rid[3]
                 if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall"):
                     room["spots"] = spots(room)
@@ -670,12 +694,13 @@ def layout_portrait(by):
             row_y += AISLE + row_h + 8
         gate_rooms(rs)
         row_y, row_h = row_y - AISLE - 8 - row_h, row_h  # 마지막 줄의 위치 (아래 높이 계산에 쓴다)
-        tail = fid in ("1F", "A1", "3F", "A3")  # 복도 끝에 정문이나 건너가는 문이 있는 층
+        tail = fid in ("3F", "A3")  # 복도 끝에 건너가는 문이 있는 층
         H = row_y + AISLE + row_h + (78 if tail else 16)
         fl = {"id": fid, "name": name, "desc": desc, "w": X0p + PW + 10, "h": H, "corridor": [76, AISLE], "elevator": [SPX + SPW // 2, 40], "spine": [SPX, SPW],
               "aisles": sorted({r["cy"] for r in rs}), "rooms": rs}
         if fid in ("1F", "A1"):
-            fl["gate"] = [SPX + SPW // 2, H - 30]
+            fl["gate"] = [X0p + PW - 6, 76 + LOBBY // 2]
+            fl["hall"] = [70, LOBBY]  # 홀의 위쪽과 높이
         if fid in ("3F", "A3"):
             fl["bridge"] = [SPX + SPW // 2, H - 30]
         b = next((b for b in BRANCHES if b[0] == fid), None)
@@ -683,6 +708,19 @@ def layout_portrait(by):
             fl["branch"] = {"city": b[1], "country": b[2], "iso": b[3], "lat": b[4], "lon": b[5], "off": b[6]}
         out.append(fl)
     return {"generated_from": "scripts/company.py layout_portrait (좁은 화면용 세로 배치)", "floors": out}
+
+
+LEAD = ("수석 애널리스트", "팀장", "연구실장")
+
+
+def leads_apart(room, by):
+    """팀 안에서 수석·팀장 자리를 표시한다. 화면은 이 자리를 얇은 칸막이로 두르고 책상을 크게 그린다."""
+    if room["type"] == "team" and len(room["seats"]) > 1:
+        for s in room["seats"]:
+            if by[s["id"]]["rank"] in LEAD:
+                s["lead"] = True
+                if room.get("narrow"):
+                    s["x"] -= 6
 
 
 def seats(room, members, by):
@@ -716,11 +754,13 @@ def seats(room, members, by):
         leads.sort(key=lambda m: (int(m.split("_")[1]), {"": 0, "s": 1, "r": 2}[(m.split("_") + [""])[2]]))
     if stock_room:
         units = [[m, f"{m[:-3]}_fin", f"{m[:-3]}_biz", f"{m[:-3]}_fin_ra", f"{m[:-3]}_biz_ra"] for m in leads if m.endswith("_sr")]
-        unit_w, step = 3 * 56 + 24, 56
+        step = 62 if room.get("narrow") else 56
+        unit_w = 3 * step + (14 if room.get("narrow") else 24)
     else:
         paired = any(m.endswith("_ra") for m in members)
         units = [[m] + ([m + "_ra"] if m + "_ra" in members else []) for m in leads]
-        unit_w, step = (2 * 54 + 20 if paired else 74), 54
+        step = 62 if room.get("narrow") else 54
+        unit_w = 2 * step + 20 if paired else 92 if room.get("narrow") and not lab_room else 74
     per_row = max(1, (w - 30) // unit_w)
     if lab_room:  # 한 연구실(3명)이 줄을 넘지 않게
         per_row = max(3, per_row - per_row % 3)
@@ -748,7 +788,7 @@ def seats(room, members, by):
             T.setdefault(team(u), []).append(u)
         per_row = min(per_row, 2)
         nrow = sum(-(-len(v) // per_row) for v in T.values())
-        gy = min(76, (h - 104 - 91 * (len(T) - 1)) // max(nrow - len(T), 1))
+        gy = min(80, (h - 146 - 100 * (len(T) - 1)) // max(nrow - len(T), 1))
         out, uy = [], y + 74
         for k in sorted(T):
             for n, unit in enumerate(T[k]):
@@ -757,12 +797,14 @@ def seats(room, members, by):
                 for j, sid in enumerate(unit):
                     by[sid]["seat"] = [room["id"], len(out)]
                     out.append({"id": sid, "x": ux + (unit_w - step * (len(unit) - 1)) // 2 + j * step, "y": uy + r_ * gy, "pod": None, "grp": f"macro_{k}", "gname": MACRO_NAMES[k], "box": True})
-            uy += (-(-len(T[k]) // per_row) - 1) * gy + 46 + 45
+            uy += (-(-len(T[k]) // per_row) - 1) * gy + 100
         return out
     if room.get("narrow") and not (stock_room or lab_room) and 2 < len(units) <= 8:  # 작은 팀은 한 줄이 아니라 네모나게 앉는다
         per_row = min(per_row, -(-len(units) // 2))
     rows = (len(units) + per_row - 1) // per_row
-    gap_y = min(136 if stock_room else 100, (h - 60) // max(rows, 1))
+    wide = stock_room and room.get("narrow")
+    y += 26 if room.get("art") else 0  # 벽에 액자가 걸린 방은 자리를 그 아래로 내린다
+    gap_y = min(158 if wide else 136 if stock_room else 112 if room.get("narrow") else 100, (h - 60 - (26 if room.get("art") else 0)) // max(rows, 1))
     out = []
     for i, unit in enumerate(units):
         r, c = divmod(i, per_row)
@@ -782,7 +824,7 @@ def seats(room, members, by):
             elif macro_room:
                 k = MACRO_TEAM.get(by[unit[0]]["title"].replace(" 담당", ""), 9)
                 grp, gname = f"macro_{k}", MACRO_NAMES[k]
-            out.append({"id": sid, "x": sx, "y": uy + line * 66, "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname, **({"box": True} if grp else {})})  # 연구실은 저마다 네모난 구획
+            out.append({"id": sid, "x": sx, "y": uy + line * (74 if wide else 66), "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname, **({"box": True} if grp else {})})  # 연구실은 저마다 네모난 구획
     return out
 
 
@@ -798,7 +840,9 @@ def spots(room):
         return {"table": [cx - tw // 2, cy - 18, tw, 40], "chairs": [p for ab in zip(top, bot) for p in ab],
                 "presenter": [x + 40, cy + 8], "screen": [x + 12, cy - 40, 10, 80]}
     if room["type"] == "wc":
-        return {"stand": [[x + 22, y + 84], [x + w - 22, y + 84], [x + 22, y + 158], [x + w - 22, y + 158]][:4 if h > 170 else 2]}
+        if room["id"].startswith("wc_m"):  # 남자 화장실: 소변기 둘과 칸막이 하나
+            return {"stand": [[x + 22, y + 144]], "urinal": [[x + 18, y + 70], [x + w - 18, y + 70]]}
+        return {"stand": [[x + 20, y + 84], [x + w - 20, y + 84], [x + 20, y + 146]]}
     if room["type"] == "canteen":  # 4인 식탁을 두 줄로. 식사 약속은 한 식탁에 둘러앉는다
         cols, rows = max(1, (w - 40) // 112), max(1, (h - 30) // 80)
         tables = []

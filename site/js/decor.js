@@ -168,9 +168,10 @@ export function banner(c, r, fl) {
   const t = SLOGAN[r.id] || (r.id.endsWith('_desk') && fl.branch ? `AURUM ${fl.branch.city}` : null);
   if (!t || r.rect[2] < 240) return;
   c.font = '700 9.4px "Pretendard Variable"';
-  const w = c.measureText(t).width + 22, x = r.rect[0] + 12, y = r.rect[1] + 9; // 방 안 위쪽 벽에 건다
+  const w = c.measureText(t).width + 22, x = r.rect[0] + (r.rect[2] - w) * (fl.branch ? .72 : .5) + 20, y = r.rect[1] + r.rect[3] - 19; // 방 안 아래쪽에 건다. 위쪽 벽에는 시계와 화면, 액자가 있다
   c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x + 2, y + 2, w, 13);
   c.fillStyle = r.id.includes('lab') ? '#244a3c' : '#6b1f2a'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.lineTo(x + w - 5, y + 6.5); c.lineTo(x + w, y + 13); c.lineTo(x, y + 13); c.lineTo(x + 5, y + 6.5); c.closePath(); c.fill();
   c.strokeStyle = '#c9a24b'; c.lineWidth = .8; c.stroke();
   c.fillStyle = '#f3dc9c'; c.textAlign = 'center'; c.fillText(t, x + w / 2, y + 9.7);
+  return [x, y, w, 13];
 }

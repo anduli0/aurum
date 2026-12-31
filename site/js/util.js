@@ -267,7 +267,7 @@ export async function openProfile(id) {
       }
       if (b.dataset.t === 'log') {
         const ev = await history(id);
-        body.innerHTML = ev.length ? `<table class="t">${ev.map(({ e }, k) => `<tr class="click" data-k="${k}"><td class="num faint" style="white-space:nowrap">${e.t.slice(5, 10)} ${kstTime(e.t)}</td><td><b class="small">${KIND[e.type] || ''}</b> ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}</td></tr>`).join('')}</table>` : '<div class="empty">최근 행적 없음</div>';
+        body.innerHTML = ev.length ? `<table class="t">${ev.map(({ e }, k) => `<tr class="click" data-k="${k}"><td class="num faint" style="white-space:nowrap">${kstTime(e.t)}</td><td><b class="small">${KIND[e.type] || ''}</b> ${esc(e.text)} ${e.demo ? '<span class="tag demo">시뮬레이션</span>' : '<span class="tag green">실제</span>'}</td></tr>`).join('')}</table>` : '<div class="empty">최근 행적 없음</div>';
         body.querySelectorAll('tr[data-k]').forEach(tr => tr.onclick = ev2 => { const { e, all } = ev[+tr.dataset.k]; popover(process(e, all, S), ev2.clientX, ev2.clientY); });
       }
     });

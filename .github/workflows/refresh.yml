@@ -35,10 +35,19 @@ jobs:
           fi
           git push -q -f origin "$(git commit-tree "$(git write-tree)" -m live):refs/heads/live"
       - run: git fetch -q origin main && git checkout -q origin/main -- site/js site/css site/index.html site/sw.js   # 실행하는 사이에 화면 코드가 새로 올라왔으면 그것으로 배포한다 (옛 코드로 되돌리지 않게)
+      - run: 'for f in site/js/*.js; do node --input-type=module --check < "$f" || { echo "문법 오류: $f"; exit 1; }; done'   # 깨진 화면 코드는 배포하지 않는다
       - run: cat site/js/*.js site/css/*.css site/index.html | sha256sum > site/version.txt   # 열려 있는 화면이 새 코드를 알아채는 표시
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - uses: actions/deploy-pages@v4
+        id: d1
+        continue-on-error: true
+      - if: steps.d1.outcome == 'failure'   # GitHub 쪽 일시 오류면 자료를 다시 올려 한 번 더
+        uses: actions/upload-pages-artifact@v3
+        with: { path: site, name: github-pages-retry }
+      - if: steps.d1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: { artifact_name: github-pages-retry }
       - name: next run
         if: ${{ !cancelled() }}
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -46,4 +55,4 @@ jobs:
           sleep $((300 - $(date +%s) % 300))
           # 예약 실행이나 에이전트 판단으로 이미 다음 실행이 줄 서 있으면 부르지 않는다 (이어달리기가 여러 줄로 늘지 않게)
           n=$(gh run list -R "$GITHUB_REPOSITORY" -w refresh.yml -L 20 --json status -q '[.[] | select(.status != "completed")] | length')
-          [ "$n" -gt 1 ] || gh workflow run refresh.yml -R "$GITHUB_REPOSITORY" --ref main
+          for k in 1 2 3 4 5; do { [ "$n" -gt 1 ] || gh workflow run refresh.yml -R "$GITHUB_REPOSITORY" --ref main; } && break; sleep $((k * 10)); done   # 서버 오류로 이어달리기가 끊기지 않게

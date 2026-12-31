@@ -93,18 +93,17 @@ function presence(W, TL, id) {
     return out;
   }
   const N = s.nights || [];
-  if (N.includes(wd - 2)) out.push([-9, 330 + r() * 45]);          // 어제 밤 당번
+  if (N.includes(wd - 2)) out.push([-9, 405 + r() * 35]);          // 어제 밤 당번: 마감(06:00)을 정리하고 넘겨준 뒤 퇴근한다
   const night = N.includes(wd - 1), off = night || N.includes(wd - 2);
   const day = l.filter(x => x.s < 1240);
   if (wd === 6) { if (day.length) out.push([day[0].s - 20 - r() * 10, day[day.length - 1].e + 10 + r() * 20]); }
   else if (wd > 0 && !off) {
-    const exec = ['회장', '부회장', 'C-Level'].includes(s.rank), ra = s.rank === '리서치 어시스턴트';
-    const hh = s.hours || [0, 0]; // 새벽형은 일찍, 막판에 몰아 하는 사람은 늦게
-    const a = Math.min((exec ? 400 : ra ? 340 : 350) + r() * 20 + hh[0], day.length ? day[0].s - 5 - r() * 4 : 1e9);
-    const b = Math.max((exec ? 1080 : ra ? 1170 : 1110) + r() * 90 + hh[1], day.length ? day[day.length - 1].e + 8 : 0);
+    const hh = s.hours; // 평소 출퇴근 시각은 성격이 정한다 (scripts/habits.py). 앞뒤로 잡힌 일이 있으면 그 일에 맞춘다
+    const a = Math.min(hh[0] - 8 + r() * 16, day.length ? day[0].s - 5 - r() * 4 : 1e9);
+    const b = Math.max(hh[1] - 15 + r() * 40, day.length ? day[day.length - 1].e + 8 : 0);
     out.push([a, b]);
   }
-  if (night) out.push([1290 + r() * 30, 1450]);
+  if (night) out.push([1235 + r() * 30, 1450]); // 20:35부터: 유럽 장을 이어 보고 개장을 준비한다
   return out;
 }
 const WALK = 1.6, STREET = 1.2; // 로비를 지나는 시간, 거리에서 정문까지 걷는 시간(분)
@@ -126,6 +125,16 @@ function buildBreaks(W, TL) {
   const put = (id, iv) => { if (!TL.fill.has(id)) TL.fill.set(id, []); TL.fill.get(id).push(iv); };
   const free = (id, s, e) => TL.pres.get(id).some(([a, b]) => s > a + 6 && e < b - 4)
     && !(TL.by.get(id) || []).some(x => x.s < e + 2 && x.e > s - 1) && !(TL.fill.get(id) || []).some(x => x.s < e + 3 && x.e > s - 3);
+  // 점심 자리: 본사와 연구소는 12F 식당, 지사는 자기 층 탕비실. 약속이 잡힌 식탁은 비워 두고, 자리가 다 차면 밖에서 먹는다
+  const chairs = new Map(), used = [];
+  const seatsAt = key => { if (chairs.has(key)) return chairs.get(key); const L = [];
+    if (key === 'HQ') for (const rid of ['canteen', 'dining_room']) { const rm = W.room.get(rid); (rm?.spots?.tables || []).forEach((tb, ti) => tb.chairs.forEach((ch, ci) => L.push({ rid, ti, x: ch[0], y: ch[1], floor: W.roomFloor.get(rid), face: ci >= tb.chairs.length / 2 ? 'back' : 'front' }))); }
+    else { const fl = W.floors.find(x => x.id === key), rm = fl?.rooms.find(x => x.type === 'pantry'); if (rm) seatGroups(rm, key).flat().forEach(p => L.push({ rid: rm.id, x: p.x, y: p.y, floor: key, face: p.face })); }
+    chairs.set(key, L); return L; };
+  for (const l of TL.by.values()) for (const x of l) { const tb = x.ev && ['lunch', 'dinner', 'coffee', 'rest'].includes(x.ev.type) && W.room.get(x.ev.target)?.spots?.tables; if (tb) used.push({ rid: x.ev.target, ti: (x.ev.table ?? hash(x.ev.t + x.ev.actor)) % tb.length, s: x.s, e: x.e }); }
+  const lunchSeat = (id, f, s, e, k) => { const L = seatsAt(f.branch ? f.id : 'HQ'), n = L.length;
+    for (let i = 0; i < n; i++) { const c = L[(Math.floor(k * n) + i) % n]; if (used.some(u => u.rid === c.rid && (u.ti != null && u.x == null ? u.ti === c.ti : u.x === c.x && u.y === c.y) && u.s < e + 2 && u.e > s - 2)) continue; used.push({ rid: c.rid, x: c.x, y: c.y, s, e }); return { x: c.x, y: c.y, floor: c.floor, face: c.face }; }
+    return {}; };
   for (const f of W.floors) {
     const ids = [...W.staff.values()].filter(s => W.seatOf(s.id)?.floor === f.id && !W.seatOf(s.id).seat.screen).map(s => s.id);
     if (!ids.length) continue;
@@ -134,10 +143,12 @@ function buildBreaks(W, TL) {
       const cafe = W.staff.get(id).room === 'lobby_cafe'; // 바리스타는 점심 손님이 빠진 뒤에 먹는다
       const r = rand('life', id, TL.day), noon = (cafe ? 840 : 690) + r() * 55, d = 32 + r() * 14, g = W.staff.get(id).look.g;
       const wc = wcs.find(x => x.gender === g) || wcs[0]; // 남녀 화장실을 나눠 쓴다
-      if (TL.wd < 6 && free(id, noon, noon + d)) put(id, { s: noon, e: noon + d, kind: 'lunch' });
+      if (TL.wd < 6 && free(id, noon, noon + d)) put(id, { s: noon, e: noon + d, kind: 'lunch', ...lunchSeat(id, f, noon, noon + d, rand('table', id, TL.day)()) });
       for (const base of [470, 640, 830, 980, 1390, 60, 240]) {
         const s = base + r() * 90, d2 = 3 + r() * 2, k = r();
-        if (k < 0.55 && wc && free(id, s, s + d2)) { const p = wc.spots.stand[Math.floor(r() * wc.spots.stand.length)]; put(id, { s, e: s + d2, kind: 'wc', x: p[0], y: p[1] }); }
+        if (k < 0.55 && wc && free(id, s, s + d2)) { // 남자는 소변기에 서거나 칸에 들어간다. 이미 쓰는 자리는 피한다
+          const U = wc.spots.urinal || [], all = [...U.map(p => [p, 1]), ...U.map(p => [p, 1]), ...wc.spots.stand.map(p => [p, 0])].filter(([p]) => !(TL.wcUse || []).some(u => u.x === p[0] && u.y === p[1] && u.f === f.id && u.s < s + d2 + 1 && u.e > s - 1)), k2 = r();
+          if (all.length) { const [p, stand] = all[Math.floor(k2 * all.length)], e = s + (stand ? d2 * .6 : d2); (TL.wcUse ||= []).push({ x: p[0], y: p[1], f: f.id, s, e }); put(id, { s, e, kind: 'wc', x: p[0], y: p[1], stand: !!stand, face: stand ? 'back' : undefined }); } }
         else if (k < 0.85 && free(id, s, s + 2.5)) { const kind = r() < 0.5 ? 'window' : 'stretch', L = SOLO[kind]; put(id, { s, e: s + 2.5, kind, me: 'A', dlg: [['A', tint(W.staff.get(id), L[Math.floor(r() * L.length)])]] }); }
       }
     }
@@ -237,11 +248,12 @@ export function stateAt(W, TL, id, T) {
   const b = !iv && (TL.fill.get(id) || []).find(x => T >= x.s && T < x.e);
   if (b) {
     const ln = lineOf(b, b.dlg, T), ex = { filler: b.kind, say: ln, face: b.face };
-    if (b.kind === 'lunch') return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: '점심' };
+    if (b.kind === 'lunch' && b.floor) return at(b.x, b.y, true, b.floor, { chair: true, face: b.face, why: '점심' });
+    if (b.kind === 'lunch') return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: '점심 외출' };
     if (b.kind === 'chatted') return at(seat.x, seat.y, true, null, { ...ex, filler: 'chat' });
     if (b.kind === 'stretch') return at(seat.x, seat.y, false, null, { ...ex, cheer: true });
     if (b.kind === 'window') { const rm = home.room, top = rm.row === 'top'; return at(seat.x, top ? rm.rect[1] + 34 : rm.rect[1] + rm.rect[3] - 12, false, null, { ...ex, cup: true, face: top ? 'back' : 'front', why: '자리 비움' }); }
-    return at(b.x, b.y, !!b.sit, null, { ...ex, cup: b.kind === 'coffee', talk: b.kind === 'chat' && !!ln, inside: b.kind === 'wc', why: { coffee: '커피타임', wc: '자리 비움', chat: '옆자리' }[b.kind] });
+    return at(b.x, b.y, !!b.sit, null, { ...ex, cup: b.kind === 'coffee', talk: b.kind === 'chat' && !!ln, inside: b.kind === 'wc' && !b.stand, ...(b.stand ? { face: 'back' } : {}), why: { coffee: '커피타임', wc: '자리 비움', chat: '옆자리' }[b.kind] });
   }
   return at(seat.x, seat.y, true, null, { type: hash(id + Math.floor(T / 7)) % 3 > 0 }); // 평소에는 자판을 두드리다 쉬다 한다
 }

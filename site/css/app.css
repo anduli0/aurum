@@ -551,4 +551,16 @@ h1.title[lang="en"] { font: 400 46px/1.15 "Pinyon Script", "Cormorant Garamond",
 .desk-f { display: flex; gap: 8px; margin: 8px 0; align-items: stretch; } .desk-f input, .desk-f textarea { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid var(--line2); border-radius: 8px; font: inherit; resize: vertical; }
 h1.title[lang="en"] { white-space: nowrap; } @media (max-width: 760px) { h1.title[lang="en"] { font-size: min(36px, 7.3vw); } }
 .medal, .t.rk td:nth-child(2), .t.rk th { white-space: nowrap; }
-.minimap { position: fixed; right: 6px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 35; border: 1px solid #c9a24b; border-radius: 4px; box-shadow: 0 4px 14px rgba(17,24,39,.3); opacity: .92; }
+.minimap { display: none; }
+@media (max-width: 760px) { .floor-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 58px; margin: 0 -14px; align-items: start; } body.stage-view .floor-wrap .office-stage { margin: 0; }
+  .minimap { display: block; position: sticky; top: 118px; padding: 0 3px; text-align: center; } .minimap b { display: block; font: 700 13px var(--num); color: #14213d; margin-bottom: 3px; } .minimap canvas { display: block; border: 1px solid #c9a24b; border-radius: 3px; } }
+/* 워드마크: 옥상 간판과 같은 세리프, 넓은 자간, 짙은 남색 */
+.wordmark { font: 700 26px/1 "Cormorant Garamond", "Times New Roman", serif; letter-spacing: .2em; color: #14213d; }
+/* 탭 줄이 눌려 잘리지 않게 */
+.tabs { overflow-y: hidden; flex: none; padding-bottom: 1px; } .sheet .tabs { min-height: 50px; } .sheet > * { flex-shrink: 0; }
+.stage-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; } .stage-top .stage-date { margin: 0 0 0 auto; } #allv { display: none; } .allx { display: none; }
+@media (max-width: 760px) { #allv { display: inline-flex; min-height: 38px; padding: 6px 14px; }
+  .floor-wrap.all { position: fixed; inset: 0; z-index: 90; margin: 0; background: #14181f; display: grid; grid-template-columns: 1fr; place-items: center; } .floor-wrap.all .minimap { display: none; } .floor-wrap.all .office-stage { border: 0; background: none; overflow: hidden; width: 100%; }
+  .floor-wrap.all .allx { display: grid; place-items: center; position: absolute; right: 12px; top: calc(12px + env(safe-area-inset-top)); width: 44px; height: 44px; border-radius: 50%; background: #e5e8ec; color: #333d4b; font-size: 27px; z-index: 2; } body.noscroll { overflow: hidden; } }
+.pop .x { right: 8px; top: 8px; width: 36px; height: 36px; border-radius: 50%; background: #e5e8ec; color: #333d4b; font-size: 22px; display: grid; place-items: center; z-index: 2; } .pop > .eyebrow:first-of-type { padding-right: 44px; }
+.prof-top .eyebrow, .prof-top .ttl { padding-right: 34px; }

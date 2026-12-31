@@ -324,12 +324,12 @@ def meetings(D):
     first_mon = wd == 0 and day.day <= 7
     plan = []
     if wd == 0:
-        plan.append(("정기 간부회의", "정기", "chairman", "exec_meeting", 9 * 60, 30, ["vc", "cio", "ce", "qh", "hr_0", "audit_head", "lab_head"]))
+        plan.append(("정기 간부회의", "정기", "chairman", "exec_meeting", 10 * 60 + 55, 30, ["vc", "cio", "ce", "qh", "hr_0", "audit_head", "lab_head"]))
         plan.append(("연구소 정례 회의", "정기", "lab_head", "lab_meeting", 10 * 60 + 30, 30, ["lab_deputy"] + labs))
     if first_mon or (wd == 3 and day.day > 21):
         plan.append(("연구소 공동 간부회의", "정기", "vc", "board_room", 16 * 60, 40, ["cio", "ce", "qh", "lab_head", "lab_deputy", "lab_0", "lab_2"]))
     if wd in (1, 3):
-        plan.append(("과장급 회의", "정기", "cio", "exec_meeting", 10 * 60 + 30, 30, heads + leads[:4]))
+        plan.append(("과장급 회의", "정기", "cio", "exec_meeting", 11 * 60, 30, heads + leads[:4]))
     if wd == 2:
         pick = D.r.sample(srs, 9) + D.r.sample([f"macro_{i}" for i in range(1, 13)], 3)
         plan.append(("실무자 회의", "정기", "head_semi" if D.r.random() < .5 else "head_bigtech", "board_room", 13 * 60 + 30, 35, pick))
@@ -344,7 +344,7 @@ def meetings(D):
         if big:
             t, c = max(big, key=lambda x: abs(x[1]))
             s = next(x for x in D.soc.stocks if x["ticker"] == t)
-            plan.append((f"{s['name']} 긴급 점검 회의 ({c:+.1f}%)", "수시", f"head_{did}", room, 6 * 60 + 5, 12, list(s["team"]) + [s["team"][1] + "_ra"]))
+            plan.append((f"{s['name']} 긴급 점검 회의 ({c:+.1f}%)", "수시", f"head_{did}", room, 8 * 60 + 2, 12, list(s["team"]) + [s["team"][1] + "_ra"]))
     hq = sum(D.A[i]["view"] for i in ["cio", "ce", "qh"] + heads) / (3 + len(heads))
     lb = sum(D.A[i]["view"] for i in ["lab_head", "lab_deputy"] + labs) / 11
     if abs(hq - lb) > .3 and wd in (1, 2, 4):
@@ -1008,7 +1008,7 @@ def intake(D):
         if x["at"][:10] != D.day.isoformat():
             continue
         m, q = int(x["at"][11:13]) * 60 + int(x["at"][14:16]), x.get("name") or x["q"]
-        D.add(m, "client_request", "client_1", "client_desk", f"오너 지시 접수: {q} 분석.", dur=6)
+        D.add(m, "client_request", "client_1", "window_desk", f"오너 지시 접수: {q} 분석.", dur=6)
         D.memo(m + 2, "client_1", "client_head", "오너 지시 접수", f"오너가 {q} 분석을 지시했습니다. 종목 확인 결과: {x['reason']}.")
         if x["status"] != "편입":
             D.say(m + 6, "신종목", f"[오너 지시] {q}: {x['status']}. {x['reason']}.", ["client_1", "client_head"])
@@ -1029,7 +1029,7 @@ def inquiries(D):
             continue
         m = int(x["at"][11:13]) * 60 + int(x["at"][14:16])
         rec, ra, ex, head = x["steps"]
-        D.add(m, "client_request", "client_1", "client_desk", f"오너 질의 접수: {x['q'][:30]}", dur=3)
+        D.add(m, "client_request", "client_1", "window_desk", f"오너 질의 접수: {x['q'][:30]}", dur=3)
         D.memo(m + 1, "client_1", ra["who"], "오너 질의 배정", f"오너 질의입니다: {x['q']} 초안을 바로 써 주세요.")
         D.add(m + 1, "work_start", ra["who"], None, "오너 질의 회신을 기안합니다.", dur=2, tag="질의 회신")
         if ra["who"] != ex["who"]:
@@ -1283,7 +1283,7 @@ def secretaries(D):
         done.add((a, boss))
         sec, m = SECRETARY[boss], evmod_min(e)
         ask = m - r.randint(18, 30)
-        if ask < 6 * 60 + 40 or sec not in S:
+        if ask < S.get(sec, {}).get("hours", [0])[0] + 5 or sec not in S:
             continue
         t = D.tr[a]
         how = "visit" if t["E"] > .62 else "messenger" if t["C"] > .55 else "phone"
@@ -1376,8 +1376,8 @@ def scout_review(D):
     D.notices.append({"t": at(D.day, m + 45), "cat": "신종목", "title": "[신종목] 이번 달 편입 후보 검토 결과", "body": " / ".join(f"{n}({t}): {'편입 추천 (오너 승인 대기)' if v > -0.05 and hr_ok else '보류'}" for t, n, sec, v in decided)})
 
 
-def frozen_inputs(D):
-    """그날의 바깥 소식(실제 수집 자료)은 그날 첫 실행 때 고정한다. 같은 날 다시 돌려도 이미 공개한 과거가 바뀌지 않게 하기 위해서다.
+def frozen_inputs(D, cut=None):
+    """그날의 바깥 소식(실제 수집 자료)은 미국 장 마감 뒤(06:30) 첫 실행 때 고정한다. 어젯밤 종가로 아침을 연다. 같은 날 다시 돌려도 이미 공개한 과거가 바뀌지 않게 하기 위해서다.
     shortcut: 낮에 새로 들어온 종가·보도는 다음 날 아침 소식으로 반영된다. 장중 수시 반영은 아직 없다."""
     p = ROOT / "inputs" / f"{D.day.isoformat()}.json"
     f = read_json(p)
@@ -1393,7 +1393,8 @@ def frozen_inputs(D):
     news_items(D)
     owners = [[o for o, ks in D.know.items() if it["id"] in ks] for it in D.items]
     briefing(D)
-    write_json(p, {"items": D.items, "owners": owners, "chg": D.mk.get("chg", {}), "macro": D.mk.get("macro", {}),
+    if cut is None or cut >= 6 * 60 + 30:
+        write_json(p, {"items": D.items, "owners": owners, "chg": D.mk.get("chg", {}), "macro": D.mk.get("macro", {}),
                    "seen": D.st.get("seen", {}), "briefing": D.mk.get("briefing")})
     D.mk["briefing_frozen"] = D.mk.get("briefing")
     D.E, D.notices, D.busy = [], [], {}  # 브리핑 내용만 고정하고, 게시 장면은 아래 일과에서 한 번만 만든다
@@ -1421,7 +1422,7 @@ def simulate(day, roster, stocks, cut=None):
     import copy
     st = copy.deepcopy(base)
     D = Day(soc, st, day, {})
-    frozen_inputs(D)
+    frozen_inputs(D, cut)
     morning(D)
     base_ev = evmod.demo_day(day, D)
     D.work = base_ev
@@ -1452,6 +1453,8 @@ def simulate(day, roster, stocks, cut=None):
         gossip(D)
         board(D)
         rivalry(D)
+    import night
+    night.run(D)
     aw = awards(D)
     moved = []
     for k, v in st["rel"].items():

@@ -12,7 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/restore_live.sh
+      - run: 'for f in site/js/*.js; do node --input-type=module --check < "$f" || { echo "문법 오류: $f"; exit 1; }; done'   # 깨진 화면 코드는 배포하지 않는다
       - run: cat site/js/*.js site/css/*.css site/index.html | sha256sum > site/version.txt   # 열려 있는 화면이 새 코드를 알아채는 표시
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - uses: actions/deploy-pages@v4
+        id: d1
+        continue-on-error: true
+      - if: steps.d1.outcome == 'failure'   # GitHub 쪽 일시 오류면 자료를 다시 올려 한 번 더
+        uses: actions/upload-pages-artifact@v3
+        with: { path: site, name: github-pages-retry }
+      - if: steps.d1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: { artifact_name: github-pages-retry }

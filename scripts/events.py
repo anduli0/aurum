@@ -8,7 +8,7 @@ import datetime as dt
 
 import dialogue as talk
 import work
-from common import COMPANY, DATA, KST, read_json, rng, write_json
+from common import COMPANY, DATA, KST, is_trading_day, read_json, rng, write_json
 
 
 def ev(t, typ, actor, target=None, text="", **kw):
@@ -33,31 +33,37 @@ def demo_day(day, D=None):
     if wd == 5:
         return demo_saturday(day, roster, stocks, r, D)
 
+    late = lambda m: m + 120 if m < 9 * 60 else m  # 아침 일과(구호부터 발행까지)는 사람들이 다 나온 뒤에 돈다
+    raw = globals()["at"]
+    at = lambda day_, hm, plus=0: raw(day_, "00:00", late(int(hm[:2]) * 60 + int(hm[3:]) + plus))
+    come = lambda i, m: max(late(m), roster[i]["hours"][0] + 8)  # 자기 자리 일은 출근한 뒤에 시작한다
+    own = lambda i, m: raw(day, "00:00", come(i, m))
     desks = {}
     for s in stocks:
         desks.setdefault(s["desk"], []).append(s)
     def report_scene(t, a, b, desk, what, ok, again=None):
         """보고 한 판. 답을 못 하면 반려·질책 → 자리에서 수정 → 재보고 → 승인까지 이어진다. 끝난 시각(분)을 돌려준다."""
         say, q = talk.report(r, desk, ok)
-        sc = D and work.scene(D, a, b, t, again or t + 19)  # 실제 산출물로 하는 보고
+        d0 = late(t) - t
+        sc = D and work.scene(D, a, b, late(t), late(t) + (again or t + 19) - t)  # 실제 산출물로 하는 보고
         if sc:
             say, q = sc[0], [sc[0][-1][1]]
-        add(at(day, "00:00", t), "report", a, b, what, dur=5, dlg=say)
+        add(raw(day, "00:00", d0 + t), "report", a, b, what, dur=5, dlg=say)
         if D and not ok:
             D.note(a, b, True, what + " 재보고")  # 고쳐 와서 통과한다
         if ok:
-            add(at(day, "00:00", t + 5), "approve", b, a, say[-1][1] if sc else "질문에 모두 답했다. 통과.", dur=1, dlg=[["A", say[-1][1] if sc else "통과!"]])
+            add(raw(day, "00:00", d0 + t + 5), "approve", b, a, say[-1][1] if sc else "질문에 모두 답했다. 통과.", dur=1, dlg=[["A", say[-1][1] if sc else "통과!"]])
             return t + 6
-        add(at(day, "00:00", t + 5), "reject", b, a, q[0] if sc else "질문에 답하지 못했다. 보완 지시.", dur=2, reason=q[0], dlg=[["A", q[0] if sc else "고쳐서 다시 오세요. 기다리겠습니다."]])
+        add(raw(day, "00:00", d0 + t + 5), "reject", b, a, q[0] if sc else "질문에 답하지 못했다. 보완 지시.", dur=2, reason=q[0], dlg=[["A", q[0] if sc else "고쳐서 다시 오세요. 기다리겠습니다."]])
         again = again or t + 19
         ra = next((m for m in roster[a]["rel"]["mentees"]), None)
-        add(at(day, "00:00", t + 7), "work_start", a, None, r.choice(talk.FIXING), dur=again - t - 8, tag="수정 중")
+        add(raw(day, "00:00", d0 + t + 7), "work_start", a, None, r.choice(talk.FIXING), dur=again - t - 8, tag="수정 중")
         if ra:  # 어시스턴트가 자료를 찾아 온다
             h = r.choice(talk.HELP)
-            add(at(day, "00:00", t + 11), "consult", ra, a, "보완 자료를 찾아 왔습니다.", dur=3, dlg=[["B", h[0]], ["A", h[1]]])
+            add(raw(day, "00:00", d0 + t + 11), "consult", ra, a, "보완 자료를 찾아 왔습니다.", dur=3, dlg=[["B", h[0]], ["A", h[1]]])
         say = sc[1] if sc and len(sc) > 1 else talk.report(r, desk, True, retry=True, asked=q)[0]
-        add(at(day, "00:00", again), "report", a, b, "지적받은 곳을 고쳐 다시 보고한다.", dur=3, dlg=say)
-        add(at(day, "00:00", again + 3), "approve", b, a, "보완 확인. 통과.", dur=1, dlg=[["A", say[-1][1] if sc else "통과! 수고했어요."]])
+        add(raw(day, "00:00", d0 + again), "report", a, b, "지적받은 곳을 고쳐 다시 보고한다.", dur=3, dlg=say)
+        add(raw(day, "00:00", d0 + again + 3), "approve", b, a, "보완 확인. 통과.", dur=1, dlg=[["A", say[-1][1] if sc else "통과! 수고했어요."]])
         return again + 4
 
     # 아침: 구호 → 점검 → 종목팀 보고(과장)
@@ -65,16 +71,20 @@ def demo_day(day, D=None):
         head = f"head_{did}"
         team = [m for s in ss for a in s["team"] for m in (a, a + "_ra") if m in roster]
         c = r.choice(talk.RALLY)
-        add(at(day, "06:15"), "rally", head, roster[ss[0]["senior"]]["room"], "아침 구호로 하루를 연다.", dur=2, with_=team, dlg=[["A", c[0]], ["*", c[1]]])
-        add(at(day, "06:18"), "work_start", head, None, "데스크 아침 점검 시작합시다.", dur=12)
+        here = [m for m in team + [head] if roster[m]["hours"][0] + 6 <= late(6 * 60 + 15)] or [head]  # 구호는 그 시각에 나와 있는 사람끼리 한다
+        first = head if head in here else max(here, key=lambda m: roster[m]["power"])
+        add(at(day, "06:15"), "rally", first, roster[ss[0]["senior"]]["room"], "아침 구호로 하루를 연다.", dur=2, with_=[m for m in here if m != first], dlg=[["A", c[0]], ["*", c[1]]])
+        add(own(head, 6 * 60 + 18), "work_start", head, None, "데스크 아침 점검 시작합시다.", dur=12)
         fail = r.randrange(len(ss))  # 데스크마다 하루 한 팀은 질문에 막힌다
         for k, s in enumerate(ss):
             sr, a1, a2 = s["team"]
             nm = s["name"]
             for a in (sr, a1, a2, a1 + "_ra", a2 + "_ra"):
-                add(at(day, "06:18", r.randint(0, 3)), "work_start", a, None, f"{nm} 아침 점검 시작합니다.", dur=9, ref=f"#/stock/{s['ticker']}")
+                add(own(a, 6 * 60 + 18 + r.randint(0, 3)), "work_start", a, None, f"{nm} 아침 점검 시작합니다.", dur=9, ref=f"#/stock/{s['ticker']}")
             for a, t0 in ((a1, 0), (a2, 1)):
                 h = r.choice(talk.HELP)
+                if max(roster[a]["hours"][0], roster[a + "_ra"]["hours"][0]) > late(6 * 60 + 20):  # 아직 안 나온 사람과는 주고받지 못한다
+                    continue
                 add(at(day, "06:22", t0 + r.randint(0, 2)), "consult", a + "_ra", a, "맡긴 자료 가져왔습니다.", dur=2, dlg=[["B", h[0]], ["A", h[1]]])
             add(at(day, "06:27", r.randint(0, 1)), "consult", a1, sr, "재무 항목 점검 끝났습니다.", dur=3,
                 dlg=[["A", "재무 항목 점검 끝났습니다."], ["B", "이상한 숫자는 없었고요?"], ["A", "두 곳은 각주까지 확인했습니다."]])
@@ -84,14 +94,15 @@ def demo_day(day, D=None):
             report_scene(t, sr, head, did, f"{nm} 아침 보고", D.ok(sr, head, f"{nm} 아침 보고") if D else k != fail, again=6 * 60 + 32 + len(ss) * 7)
     # 거시·유가·여론
     for i in range(1, 13):
-        add(at(day, "06:18", r.randint(0, 5)), "work_start", f"macro_{i}", None, "담당 지표 점검 시작합니다.", dur=22)
-        add(at(day, "06:20", r.randint(0, 5)), "work_start", f"macro_{i}_ra", None, "지표 원자료 내려받습니다.", dur=22)
+        add(own(f"macro_{i}", 6 * 60 + 18 + r.randint(0, 5)), "work_start", f"macro_{i}", None, "담당 지표 점검 시작합니다.", dur=22)
+        add(own(f"macro_{i}_ra", 6 * 60 + 20 + r.randint(0, 5)), "work_start", f"macro_{i}_ra", None, "지표 원자료 내려받습니다.", dur=22)
     for t, room in (("oil", "oil_desk"), ("sns", "sns_desk")):
         ids = [x for x in roster if x.startswith(t + "_")]
         c = r.choice(talk.RALLY)
-        add(at(day, "06:15"), "rally", f"{t}_0", room, "아침 구호로 하루를 연다.", dur=2, with_=ids[1:], dlg=[["A", c[0]], ["*", c[1]]])
+        here = [m for m in ids if roster[m]["hours"][0] + 6 <= late(6 * 60 + 15)] or ids[:1]
+        add(at(day, "06:15"), "rally", here[0], room, "아침 구호로 하루를 연다.", dur=2, with_=here[1:], dlg=[["A", c[0]], ["*", c[1]]])
         for x in ids:
-            add(at(day, "06:18", r.randint(0, 4)), "work_start", x, None, "밤사이 원유 시세와 재고 자료를 봅니다." if t == "oil" else "밤사이 주요 인사 발언을 모읍니다.", dur=26)
+            add(own(x, 6 * 60 + 18 + r.randint(0, 4)), "work_start", x, None, "밤사이 원유 시세와 재고 자료를 봅니다." if t == "oil" else "밤사이 주요 인사 발언을 모읍니다.", dur=26)
     add(at(day, "06:46"), "meeting", "head_macro", "macro_meeting", "거시 판단 하나로 묶읍시다.",
         dur=14, with_=["oil_0"] + [f"macro_{i}" for i in range(1, 13)], title="거시 아침 조율",
         dlg=[["A", "각자 결론 한 문장씩, 짧게."], ["1", "금리 쪽은 방향 유지입니다."], ["A", "반대로 볼 근거는 없어요?"], ["2", "있습니다. 표로 붙였습니다."], ["0", "유가 쪽 변수도 같이 넣어 주세요."], ["A", "좋아요. 하나로 묶읍시다."]])
@@ -121,7 +132,7 @@ def demo_day(day, D=None):
         head = f"head_{s['desk']}"
         room = {"bigtech": "f5_meeting", "growth": "f5_meeting", "consumer": "f4_meeting", "health": "f4_meeting",
                 "semi": "semi_meeting"}[s["desk"]]
-        t0 = 9 * 60 + 40 + k * 70
+        t0 = (10 * 60 + 50, 11 * 60 + 25, 13 * 60 + 10, 15 * 60)[k]
         hm = f"{t0 // 60:02d}:{t0 % 60:02d}"
         add(at(day, hm), "meeting", sr, room, f"{s['name']} 심층 점검 회의 시작합시다.", dur=25,
             with_=[a1, a2, head, a1 + "_ra", a2 + "_ra"], title=f"{s['name']} 심층 분석",
@@ -141,10 +152,10 @@ def demo_day(day, D=None):
     # 유가·여론팀 낮 업무와 보고
     add(at(day, "09:20"), "work_start", "oil_1", None, "원유 수급표 갱신합니다.", dur=35)
     add(at(day, "09:25"), "work_start", "oil_2", None, "에너지 지정학 메모 정리합니다.", dur=30)
-    report_scene(10 * 60 + 10, "oil_0", "head_macro", "macro", "유가 영향 보고", D.ok("oil_0", "head_macro", "유가 영향 보고") if D else r.random() < 0.6)
+    report_scene(11 * 60 + 10, "oil_0", "head_macro", "macro", "유가 영향 보고", D.ok("oil_0", "head_macro", "유가 영향 보고") if D else r.random() < 0.6)
     for k in range(1, 4):
         add(at(day, "09:15", k * 3), "work_start", f"sns_{k}", None, "발언 원문과 지난 발언을 나란히 비교합니다.", dur=40)
-    add(at(day, "10:20"), "meeting", "sns_0", "f3_meeting", "말한 것보다 뺀 것을 봅시다.", dur=20, with_=["sns_1", "sns_2", "sns_3", "reg_0", "reg_2"], title="발언 행간 읽기",
+    add(at(day, "10:30"), "meeting", "sns_0", "f3_meeting", "말한 것보다 뺀 것을 봅시다.", dur=20, with_=["sns_1", "sns_2", "sns_3", "reg_0", "reg_2"], title="발언 행간 읽기",
         dlg=[["A", "말한 것보다 뺀 것을 봅시다."], ["1", "지난번에 쓰던 단어가 이번엔 없습니다."], ["A", "누구 들으라고 한 말일까요?"], ["0", "규제 당국을 의식한 것 같습니다."],
              ["3", "그건 추측이죠. 근거 등급은요?"], ["0", "C로 적고, 확인할 신호를 달겠습니다."], ["A", "좋아요. 추측은 추측이라고 씁시다."]])
     report_scene(11 * 60, "sns_0", "cio", "exec", "주요 인사 발언 보고", D.ok("sns_0", "cio", "발언 보고") if D else True)
@@ -171,10 +182,8 @@ def demo_day(day, D=None):
         if s["market"] == "PA":
             add(at(day, "16:15", k), "work_start", s["senior"], None, f"{s['name']} 장전 점검합니다.", dur=20)
     add(at(day, "16:40"), "forecast_publish", "quant_0", "quant_room", "파리 3종목 장전 확정 게시.")
-    for x in roster.values():  # 미국 장전은 그날의 야간 당번이 맡는다
-        if wd in x.get("nights", []) and x["cover"]:
-            add(at(day, "22:20", r.randint(0, 9)), "work_start", x["id"], None, "미국 장전 점검합니다.", dur=35, ref=f"#/stock/{x['cover'][0]}")
-    add(at(day, "23:12"), "forecast_publish", next(x["id"] for x in roster.values() if x["dept"] == "Quant" and wd in x.get("nights", [])),
+    if is_trading_day("US", day):
+        add(at(day, "23:12"), "forecast_publish", next(x["id"] for x in roster.values() if x["dept"] == "Quant" and wd in x.get("nights", [])),
         "quant_room", "미국 20종목 장전 확정 게시.")
     # 야간조는 그날 낮과 다음 날 낮에 쉰다. 낮 이벤트에서 뺀다
     off = lambda i, t: t[11:13] < "20" and {wd, wd - 1} & set(roster.get(i, {}).get("nights", []))

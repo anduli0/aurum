@@ -73,7 +73,7 @@ async function home(el, D, P, S, seen, live) {
     ${card('익명 게시판', B.slice(0, 3).map(p => `<p><span class="tag">${esc(p.cat)}</span> ${esc(p.title)} <span class="faint small">공감 ${p.likes}</span></p>`).join('') || none, go('board', '모두'))}
     ${card('회의', M.slice(0, 3).map(m => `<p><span class="num faint small">${kstTime(m.t).slice(-5)}</span> ${esc(m.title)}</p>`).join('') || none, go('minutes', '회의록'))}
     ${card('오너 질의 회신', inq.slice(0, 3).map(x => `<p><a href="#/inquiry/${x.id}" style="color:var(--acc)">${esc(x.q)}</a></p>`).join('') || '<p class="small muted">1F 민원 데스크에서 질의하면 이곳에 회신이 쌓입니다.</p>')}
-    ${card('바로 가기', `<p class="links">${[['msg', '메신저'], ['log', '활동 일지'], ['work', '업무 산출물'], ['people', '포상·평판']].map(([t, l]) => `<a class="btn" href="#/company?tab=${t}&d=${D.date}">${l}</a>`).join('')}<a class="btn" href="#/org">조직도</a><a class="btn" href="#/floor/1F?room=client_desk">민원 데스크</a></p>`)}
+    ${card('바로 가기', `<p class="links">${[['msg', '메신저'], ['log', '활동 일지'], ['work', '업무 산출물'], ['people', '포상·평판']].map(([t, l]) => `<a class="btn" href="#/company?tab=${t}&d=${D.date}">${l}</a>`).join('')}<a class="btn" href="#/org">조직도</a><a class="btn" href="#/floor/1F?room=window_desk">민원 데스크</a></p>`)}
   </div>`;
 }
 
