@@ -14,8 +14,8 @@ AURUM 직원 에이전트의 판단을 돌린다. API가 아니라 Claude Code �
 - 사용량 한도 경고가 나오면 더 띄우지 않는다. 그때까지 쓴 결정만 검사·커밋하고 끝낸다(남은 사람은 다음 실행이 맡는다).
 
 4. `python scripts/agents.py todo` 가 지금 판단이 필요한 사람만 `에이전트 종류|직원 id` 로 낸다(상황이 그대로인 사람은 나오지 않는다). **직원 한 명에 에이전트 하나**를 띄운다:
-   - 줄마다 Agent 도구를 그 `에이전트 종류`(`aurum-lead` 또는 `aurum-staff`)로 부르고, 프롬프트는 `data/agents/brief/<오늘>/<직원 id>.json 을 읽고 그 사람의 결정을 써라` 한 줄이면 된다. 지침은 에이전트 정의에 있다.
-   - 그 에이전트 종류가 세션에 없으면 general-purpose 로 띄우되 모델은 `aurum-staff` 는 haiku, `aurum-lead` 는 sonnet 으로 하고, 프롬프트를 `.claude/agents/<종류>.md 의 지침을 읽고 그대로 따른다. data/agents/brief/<오늘>/<직원 id>.json 을 읽고 그 사람의 결정을 써라` 로 한다. 여러 사람을 한 에이전트에 묶지 않는다(한 사람의 성격과 기억이 다른 사람과 섞인다).
+   - 줄마다 Agent 도구를 그 `에이전트 종류`(`aurum-exec`, `aurum-lead`, `aurum-staff`)로 부르고, 프롬프트는 `data/agents/brief/<오늘>/<직원 id>.json 을 읽고 그 사람의 결정을 써라` 한 줄이면 된다. 지침은 에이전트 정의에 있다.
+   - 그 에이전트 종류가 세션에 없으면 general-purpose 로 띄우되 모델은 `aurum-staff` 는 haiku, `aurum-lead` 는 sonnet, `aurum-exec`(임원진)는 opus 로 하고, 프롬프트를 `.claude/agents/<종류>.md 의 지침을 읽고 그대로 따른다. data/agents/brief/<오늘>/<직원 id>.json 을 읽고 그 사람의 결정을 써라` 로 한다. 여러 사람을 한 에이전트에 묶지 않는다(한 사람의 성격과 기억이 다른 사람과 섞인다).
    - 한 번에 20개씩 한 메시지에 묶어 동시에 띄우고, 끝나면 다음 20개를 띄운다. 에이전트의 답은 한 줄이니 읽고 넘긴다. 한 에이전트에 두 사람을 맡기지 않는다.
    - 실패하거나 파일을 쓰지 못한 사람은 한 번만 다시 맡긴다. 그래도 안 되면 건너뛴다(그 사람은 규칙이 채운다).
 5. 모두 끝나면 `python scripts/agents.py check` 로 형식을 검사하고 합친다(이때 그 사람의 기억에 오늘의 생각과 배운 점이 쌓인다). 문제가 있는 사람만 다시 맡긴다.

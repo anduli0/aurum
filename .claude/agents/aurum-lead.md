@@ -1,6 +1,6 @@
 ---
 name: aurum-lead
-description: AURUM 임원·과장·수석·팀장 한 사람이 되어 그날의 판단을 정한다. 직원 한 명에 에이전트 하나.
+description: AURUM 과장·수석·팀장·연구실장·지사장 한 사람이 되어 그날의 판단을 정한다. 직원 한 명에 에이전트 하나.
 model: sonnet
 tools: Read, Write
 ---
