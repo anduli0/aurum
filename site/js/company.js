@@ -38,9 +38,12 @@ export async function viewCompany(main, q) {
 
 // 활동 로그 한 줄을 누르면 그 일의 실제 대화를 팝업에서 한 줄씩 다시 재생한다
 const GATHER = ['coffee', 'lunch', 'dinner'];
+let REPLAY = null;
 async function replay(D, S, x, cx, cy) {
   const E = (await api(`events/${D.date}.json`).catch(() => ({ demo: [] }))).demo || [];
-  const ev = E.find(e => e.t === x.t && e.dlg && (x.who || []).includes(e.actor)) || E.find(e => e.t === x.t && e.dlg);
+  const all = e => new Set([e.actor, e.target, ...(e.with || e.with_ || [])]), need = (x.who || []).slice(0, 2); // 같은 시각에 여러 대화가 있다. 이 줄에 적힌 사람들이 모두 있는 대화만 고른다
+  const ev = E.find(e => e.t === x.t && e.dlg && x.who?.length && x.who.every(i => all(e).has(i))) || E.find(e => e.t === x.t && e.dlg && need.length > 1 && need.every(i => all(e).has(i)));
+  clearInterval(REPLAY); // 앞서 열어 둔 대화의 재생을 멈춘다 (두 대화가 한 창에 섞이지 않게)
   if (!ev) return popover(`<b>${esc(x.cat)}</b><p>${esc(x.text)}</p><p class="small muted">이 일은 대화 기록 없이 진행됐습니다.</p>`, cx, cy);
   if (ev.type === 'report' && S.get(ev.target)) return playTalk(ev, S);
   if (ev.type === 'meeting') return watch(ev, S, D.meetings.find(m => m.title === ev.title && m.chair === ev.actor));
@@ -49,9 +52,9 @@ async function replay(D, S, x, cx, cy) {
   popover(`<div class="eyebrow">${esc(x.cat)} · ${kstTime(x.t)}</div>
     <div class="faces" style="margin:6px 0">${[ev.actor, ...(GATHER.includes(ev.type) ? W : [ev.target, ...W])].filter(i => S.get(i)).slice(0, 6).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span class="small">${esc(t2(S.get(i)))}</span></button>`).join('')}</div>
     <ul class="dlg" id="rp"></ul><button class="btn ghost" id="rp-again" style="margin-top:8px">▶ 다시 보기</button>`, cx, cy);
-  let k = 0, timer = null;
-  const play = () => { clearInterval(timer); k = 0; const ul = document.getElementById('rp'); if (!ul) return; ul.innerHTML = '';
-    timer = setInterval(() => { const ul = document.getElementById('rp'); if (!ul || k >= ev.dlg.length) return clearInterval(timer);
+  let k = 0;
+  const play = () => { clearInterval(REPLAY); k = 0; const ul = document.getElementById('rp'); if (!ul) return; ul.innerHTML = '';
+    const mine = REPLAY = setInterval(() => { if (!ul.isConnected || k >= ev.dlg.length) return clearInterval(mine);
       const [sp, text] = ev.dlg[k++], s = S.get(who(sp)); ul.insertAdjacentHTML('beforeend', `<li><b>${esc(s ? t2(s) : '')}</b> ${esc(text)}</li>`); }, 700); };
   document.getElementById('rp-again').onclick = play; play();
 }
@@ -102,7 +105,7 @@ function log(el, D, P, S, seen, live) {
     <div class="co-grid">
       <div>
         <div class="chips" id="lf"><button data-c="" class="on">전체 ${L.length}</button><button data-c="★">★ 관심 직원 ${L.filter(x => (x.who || []).some(i => fav.has(i))).length}</button>${counts.map(([c, n]) => `<button data-c="${esc(c)}"><i class="dot" style="background:${CAT[c] || '#888'}"></i>${esc(c)} ${n}</button>`).join('')}</div>
-        <ol class="feed" id="feed">${L.slice().reverse().map(x => `<li data-c="${esc(x.cat)}" data-t="${esc(x.t)}" ${(x.who || []).some(i => fav.has(i)) ? 'data-fav="1"' : ''} style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
+        <ol class="feed" id="feed">${L.slice().reverse().map(x => `<li data-c="${esc(x.cat)}" data-i="${L.indexOf(x)}" ${(x.who || []).some(i => fav.has(i)) ? 'data-fav="1"' : ''} style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
           <div><b class="small">${esc(x.cat)}</b>${x.kind === '수시' ? ' <span class="tag red">수시 소집</span>' : x.kind === '정기' ? ' <span class="tag">정기</span>' : ''}${x.info ? ' <span class="tag gold">정보 교류</span>' : ''}<br>${esc(x.text)}
           <div class="faces">${(x.who || []).slice(0, 4).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}</button>`).join('')}</div></div></li>`).join('') || '<li class="muted none">아직 기록이 없습니다.</li>'}</ol>
         ${pending(D.log.length - L.length, live)}
@@ -116,7 +119,7 @@ function log(el, D, P, S, seen, live) {
         ${D.dissent ? `<div class="panel co-card"><div class="eyebrow">연구소 이견</div><p class="small">본부(평균 관점 ${D.dissent[0].toFixed(2)})와 연구소(${D.dissent[1].toFixed(2)})의 시장 관점 차이가 커져 조율 회의가 수시로 소집됐다.</p></div>` : ''}
       </aside>
     </div>`;
-  el.querySelector('#feed').onclick = e => { if (e.target.closest('.facebtn')) return; const li = e.target.closest('li[data-t]'); if (!li) return; const x = L.find(y => y.t === li.dataset.t && y.cat === li.dataset.c); if (x) replay(D, S, x, e.clientX, e.clientY); };
+  el.querySelector('#feed').onclick = e => { if (e.target.closest('.facebtn')) return; const li = e.target.closest('li[data-i]'); if (li) replay(D, S, L[+li.dataset.i], e.clientX, e.clientY); }; // 누른 바로 그 줄
   el.querySelectorAll('#lf button').forEach(b => b.onclick = () => {
     el.querySelectorAll('#lf button').forEach(x => x.classList.toggle('on', x === b));
     el.querySelectorAll('#feed li[data-c]').forEach(li => li.hidden = b.dataset.c === '★' ? !li.dataset.fav : !!b.dataset.c && li.dataset.c !== b.dataset.c);
