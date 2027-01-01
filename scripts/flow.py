@@ -151,7 +151,9 @@ def _draft(f, banned):
     if more:
         cut = re.search(r"\n## (주석|출처|면책)", f["body"])
         sec = NL + NL + "## 숫자 밖에서 본 것" + NL + (NL + NL).join(f"{k}: {x}" for k, x in more) + NL
-        f["body"] = f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec
+        lead = re.search(r"\n## ", f["body"]) if (coach.people().get(f["author"], {}).get("tendency") or {}).get("conviction", 0) >= .6 else None  # 확신이 강한 사람은 숫자 밖에서 본 것을 맨 앞에 세운다
+        cut = lead or cut
+        f["body"] = f["body"][:cut.start()] + sec.rstrip(NL) + NL + f["body"][cut.start():] if lead else f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec
     if team:
         cut = re.search(r"\n## (주석|출처|면책)", f["body"])
         sec = NL + NL + "## 팀에서 나눠 본 것" + NL + (NL + NL).join(f"{t}: {x}" for t, x in team) + NL
