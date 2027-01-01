@@ -405,11 +405,11 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
   c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));
 }
 
-function label(c, x, y, s, full, used = []) {
+function label(c, x, y, s, full, used = [], skip = 0) { // skip: 화면에 붙은 창(미니맵 등)의 수. 이름표는 이것을 피해 올라가지 않는다 (화면을 밀면 이름표가 따라 움직이던 문제)
   const t = s.title.replace('리서치 어시스턴트', 'RA').replace(' 애널리스트', '').replace(' 담당', '');
   c.font = '600 10.8px "Pretendard Variable"';
   const w = Math.max(c.measureText(t).width, full ? c.measureText(s.name).width * 0.9 : 0) + 10, hh = full ? 26 : 15;
-  for (let n = 0; n < 14 && used.some(([a, b, p, q]) => x - w / 2 < a + p + 2 && x + w / 2 + 2 > a && y - hh < b + q + 1 && y + 1 > b); n++) y -= hh + 2; // 겹치면 위로 올린다
+  for (let n = 0; n < 14 && used.slice(skip).some(([a, b, p, q]) => x - w / 2 < a + p + 2 && x + w / 2 + 2 > a && y - hh < b + q + 1 && y + 1 > b); n++) y -= hh + 2; // 겹치면 위로 올린다
   used.push([x - w / 2, y - hh, w, hh]);
   c.fillStyle = 'rgba(15,14,12,.78)'; rr(c, x - w / 2, y - hh, w, hh, 3); c.fill();
   c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.fillText(t, x, y - hh + 11.2);
@@ -788,7 +788,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     }
     // 이름표와 말풍선은 맨 위에. 업무 대화가 잡담보다 먼저 자리를 잡는다
     { const hr = fl.rooms.find(r => r.type === 'hall'), hm2 = e => +e.t.slice(11, 13) * 60 + +e.t.slice(14, 16), he = hr && evs.find(e => e.target === hr.id && e.title && T >= hm2(e) - 40 && T <= hm2(e) + (e.dur || 20) + 15); if (he) hallDress(c, hr, he.title); } // 행사 앞뒤로 강당을 그 행사에 맞게 꾸민다
-    const win = Math.max(1.6, st.speed * 5 / 60), tags = [...BLOCK, ...(miniBox ? [miniBox] : [])], talks = [], soft = []; // soft: 사람 얼굴과 팻말. 자리가 있으면 피한다
+    const win = Math.max(1.6, st.speed * 5 / 60), tags = [...(miniBox ? [miniBox] : []), ...BLOCK], nOver = miniBox ? 1 : 0, talks = [], soft = []; // soft: 사람 얼굴과 팻말. 자리가 있으면 피한다
     for (const r of fl.rooms) { if (r.id === 'quant_room' || r.id === 'macro_desk') soft.push([r.rect[0], r.rect[1], r.rect[2], 46]); if (fl.spine) for (const s of r.seats) if (!s.screen) soft.push([s.x - 28, s.y + 3, 56, 23]); } // 벽 화면과 책상 이름표
     if (focus) { const [ex, ey] = focus.door; tags.push([ex - 32, ey - 54, 64, 108]); }
     for (const r of fl.rooms) if (r.seats.length && !focus) tags.push([r.rect[0] + 28, r.rect[1] + r.rect[3] - 26, 110, 24]);
@@ -799,13 +799,14 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const head = ['회장', '부회장', 'C-Level', '과장', '연구소장', '부소장', '감사본부장', '지사장'].includes(s.rank);
       const hov = st.hover === a.id || st.hl === a.id, busy = S0.iv && ['meet', 'cheer'].includes(S0.iv.role);
       const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && S0.iv.role !== 'work');
-      const ly = named ? label(c, a.x, topY - 2, s, hov, tags) : null;
+      const ly = named ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
       if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
       if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#c9524a'; rr(c, a.x - 20, topY - 15, 40, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, topY - 5.4); }
       soft.push([a.x - 12, topY + 3, 24, 26]);
       if (a.moving) continue;
       const y = (ly ?? topY) - 2 - (S0.tag ? 15 : 0);
       if (focus && VIEW && (a.x < VIEW[0] || a.x > VIEW[2] || a.y < VIEW[1] || a.y > VIEW[3] + 30)) continue; // 방에 들어가 있으면 다른 방의 말은 띄우지 않는다
+      if (tags.slice(0, nOver).some(([bx, by, bw, bh]) => a.x > bx && a.x < bx + bw && a.y - 20 > by && a.y - 20 < by + bh)) continue; // 미니맵 같은 창에 가려진 사람의 말은 띄우지 않는다
       if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title]);
       else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, s.title]);
     }
