@@ -38,6 +38,7 @@ export async function viewBuilding(main) {
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1><button class="invite-btn" id="invb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>초대 서한 보내기</button>
     <div class="bld-wrap">
       <div><div class="bld-top"><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
+        <div class="play-bar"><button class="btn on" id="bp" hidden>❚❚ 일시정지</button><button class="btn" id="bk" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn" id="bl" hidden>실시간</button><div class="chips" id="bx" hidden>${[5, 15, 30, 60].map(s => `<button data-s="${s}" class="${s === 15 ? 'on' : ''}">${s}×</button>`)}</div><input type="range" id="bg" min="0" max="1439" step="0.25" aria-label="시점 선택"></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
         <details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l"><li><button data-t=""><span class="num">지금</span><b>실시간</b><span></span></button></li><li><button data-t="350"><span class="num">05:50</span><b>출근길</b><span></span></button></li><li><button data-t="640"><span class="num">10:40</span><b>한낮</b><span></span></button></li><li><button data-t="1174"><span class="num">19:34</span><b>퇴근길</b><span></span></button></li><li><button data-t="1312"><span class="num">21:52</span><b>야간조 교대</b><span></span></button></li></ul></details>
@@ -48,13 +49,17 @@ export async function viewBuilding(main) {
 
   const S_ = { svg: main.querySelector('#stage') }, doorX = id => W.door(W.staff.get(id)).floor === 'A1' ? AX + AW * .68 : TX + TW / 2; // 연구소 사람은 연구소 문으로 드나든다
   renderHeadline(main.querySelector('#headline'), summary, S);
-  // 시각: 실시간이거나, 장면 단추를 누르면 그 시각부터 15배속
-  let shift = null, last = 0;
+  // 시각: 실시간이거나, 장면 단추나 게이지로 고른 시각부터 sp 배속으로 다시 본다
+  let shift = null, last = 0, sp = 15, hold = false;
   const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
+  const scene = (t, name) => { main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', x.dataset.t === t)); main.querySelector('#bsn').textContent = name; };
+  const bar = () => { for (const q of ['#bp', '#bk', '#bl', '#bx']) main.querySelector(q).hidden = !shift; const p = main.querySelector('#bp'); p.textContent = hold ? '▶ 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !hold); };
+  const goLive = () => { shift = null; hold = false; cur = live; scene('', '실시간'); bar(); };
+  const seek = t => { shift = { t: Math.max(0, t), p: performance.now() }; bar(); };
   const now = () => {
     if (!shift) return real();
-    const T = Math.min(1439, shift.t + (performance.now() - shift.p) / 4000);
-    if (cur.day === today && T >= real()) { shift = null; cur = live; main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', !x.dataset.t)); main.querySelector('#bsn').textContent = '실시간'; return real(); } // 지금을 따라잡으면 실시간으로
+    const T = Math.min(1439, shift.t + (hold ? 0 : (performance.now() - shift.p) / 6e4 * sp));
+    if (cur.day === today && T >= real()) { goLive(); return real(); } // 지금을 따라잡으면 실시간으로
     return T;
   };
   const draw = () => {
@@ -69,20 +74,28 @@ export async function viewBuilding(main) {
     const t = b.dataset.t ? +b.dataset.t : null;
     cur = live;
     if (t != null && t > real()) { const prev = days.filter(d => d < today).pop(); if (prev) cur = await load(prev); } // 아직 오지 않은 시각은 보여 주지 않는다
-    shift = t != null ? { t, p: performance.now() } : null;
-    main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', x === b)); main.querySelector('#bsn').textContent = b.querySelector('b').textContent; main.querySelector('#bsa').open = false; draw();
+    hold = false; if (t != null) seek(t); else goLive();
+    scene(b.dataset.t, b.querySelector('b').textContent); main.querySelector('#bsa').open = false; draw(); main.querySelector('.bld-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  main.querySelector('#bp').onclick = () => { const t = now(); hold = !hold; seek(t); };
+  main.querySelector('#bk').onclick = () => { seek(now() - 5 * sp / 60); draw(); }; // 지금 속도로 5초 동안 본 만큼
+  main.querySelector('#bl').onclick = () => { goLive(); draw(); };
+  main.querySelectorAll('#bx button').forEach(b => b.onclick = () => { const t = now(); sp = +b.dataset.s; seek(t); main.querySelectorAll('#bx button').forEach(x => x.classList.toggle('on', x === b)); });
+  const gauge = main.querySelector('#bg'); let drag = false;
+  gauge.oninput = () => { drag = true; hold = true; seek(cur.day === today ? Math.min(+gauge.value, real() - .05) : +gauge.value); scene(null, '다시 보기'); };
+  gauge.onchange = () => { const t = now(); drag = hold = false; seek(t); }; // 손을 떼면 그 시점부터 이어서 재생한다
   function street() { // 정문 앞 보도: 왼쪽·오른쪽 길 끝과 정문 사이를 걷는다
     if (!document.body.contains(cv)) return;
     const T = now(), TL = cur.TL; if (Math.abs(T - last) > (shift ? 0.4 : 0.25)) draw();
     const w = S_.svg.clientWidth, k = w / 900, dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(950 * k * dpr); cv.style.width = w + 'px'; cv.style.height = 950 * k + 'px'; }
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, 900, 950);
-    PACE.w = shift ? 15 : 1; const l = commuters(W, TL, T);
+    if (!drag) gauge.value = T;
+    PACE.w = shift ? sp : 1; const l = commuters(W, TL, T);
     for (const p of l) {
       const h = hash(p.id), left = h % 2, far = left ? -20 : 920, x = far + (doorX(p.id) - far) * p.f, y = GROUND - 1 + h % 9, toRight = (p.dir === 'in') === !!left;
       c.save(); c.translate(x, y); c.scale(0.95, 0.95); c.globalAlpha = Math.min(1, (1 - p.f) * 12);
-      drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 0.9 : 5) + h % 10, mood: 'smile', bag: true, ...outfit(wx('SEL', cur.day, T)) }); c.restore();
+      drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 13.5 / sp : 5) + h % 10, mood: 'smile', bag: true, ...outfit(wx('SEL', cur.day, T)) }); c.restore();
     }
     main.querySelector('#bt').textContent = `${md(cur.day)} ${hm(T)}`;
     main.querySelector('#bw').textContent = l.length ? `지금 ${l.filter(p => p.dir === 'in').length}명 출근, ${l.filter(p => p.dir === 'out').length}명 퇴근 중` : '지금 거리를 오가는 직원은 없습니다';

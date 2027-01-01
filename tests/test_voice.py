@@ -11,6 +11,20 @@ class Polite(unittest.TestCase):
 
 
 
+class Growth(unittest.TestCase):
+    def test_hedges_fade_with_experience(self):
+        new = {"id": "a", "joined": "2026-12-31", "personality": ["조용함", "꼼꼼함", "똑부러짐"], "power_parts": {"평판": 47}}
+        shy = {**new, "personality": ["수줍음", "섬세함", "차분함"]}
+        L = [f"혹시... {k}번 자료 보셨어요?" for k in range(200)]
+        left = lambda s, day: sum(voice.poise(s, x, day).startswith("혹시...") for x in L)
+        self.assertEqual(left(new, "2026-12-31"), 200)
+        self.assertGreater(left(new, "2027-02-15"), left(new, "2027-06-30"))
+        self.assertEqual(left(new, "2029-01-01"), 0)
+        self.assertGreater(left(shy, "2029-01-01"), 30)  # 수줍은 사람은 끝까지 조금 남는다
+        self.assertEqual(voice.poise(new, "넵! 감사합니다. 혹시... 빠진 건 없었나요?", "2029-01-01"), "넵! 감사합니다. 빠진 건 없었나요?")
+        self.assertEqual(voice.ease({"id": "x"}, "2027-01-01"), 0)
+
+
 class SmallTalk(unittest.TestCase):
     def test_every_variation_reads_clean(self):
         import datetime as dt

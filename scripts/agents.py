@@ -17,6 +17,7 @@ import re
 import sys
 
 import people
+import voice
 from common import COMPANY, DATA, now_kst, read_json, write_json
 
 ROOT = DATA / "agents"
@@ -57,7 +58,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치나 world 에 있는 경영진·주요 인사 보도)"}]}
 한국어: 번역한 글처럼 쓰지 않는다. 긴 명사구 대신 동사로 풀고, 피동을 쓰지 않는다. 숫자를 쓸 때는 무엇의 얼마인지 함께 적는다("73%"가 아니라 "1년 뒤 올라 있을 확률 73%"). 말투와 글버릇은 네 성격을 따른다.
 world 는 네가 맡은 일에 지금 실제로 벌어지는 일이다(회사가 모은 진짜 자료). 오늘의 생각과 판단은 여기서 출발한다. career_here 는 네가 이 회사에서 거쳐 온 자리다. 자리를 옮겼다면 예전 일의 눈으로 새 일을 본다.
-정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, quirk, tendency, speech 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다.
+정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, tendency 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다. quirk 와 speech 는 들어올 때의 말버릇이라 자랄 수 있다: seasoned(0~100, 다닌 날과 해낸 일)가 오르면 머뭇거리는 말(혹시..., 저기…)은 네 성격에 따라 줄거나, 사라지거나, 너다운 다른 말로 바뀌어도 되고, 아끼는 버릇이면 남겨도 된다. 하루아침에 바꾸지 말고, 바꾼 것은 lesson 에 적어 다음 날 이어 간다.
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
 분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 산업·경쟁·규제를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
 world 에 "관측소의 판단"이 있으면 그것은 오너의 다른 분석 사이트가 낸 의견이다. 근거의 하나로 견주어 보되 그대로 따르지 않는다. 네 판단과 다르면 다르다고 적는다.
@@ -238,6 +239,7 @@ def brief(day=None):
         me = people[0]
         me["mates"] = [voice_of(S[c]) for c in list(me["candidates"])[:5] if c in S]  # 대화 상대의 말투
         me["memory"], me["feedback"], me["talks"] = memory(g, day)[-7:], feedback(g, day), talks(g, day, S)
+        me["seasoned"] = round(voice.ease(S[g], day) * 100)
         me["world"] = [x[2] for x in issues.of(S[g], stocks)]  # 맡은 일에 지금 실제로 벌어지는 일 (회사가 모은 진짜 자료)
         me["career_here"] = [f"{k['date']} {k['kind']}: {k.get('from_title', '입사')} → {k.get('to_title', '')}" for k in S[g].get("track", [])][-4:]
         if g == "comp_1":  # 사규의 소관: 조문 목록과 직원들의 규정 요청

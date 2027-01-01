@@ -1,5 +1,6 @@
 """사람마다 다른 말투. 성격에서 격식(말끝), 말 꺼내는 버릇, 끝맺음을 정하고 말버릇은 회사 안에서 겹치지 않게 준다.
 에이전트가 직접 쓴 말은 건드리지 않고, 대본에서 나온 말에만 입힌다. 같은 사람이 같은 말을 하면 늘 같은 모양이 된다(재현 가능)."""
+import datetime as dt
 import re
 
 OPEN = {  # 성격 → 말 꺼내는 버릇
@@ -79,6 +80,26 @@ def say(s, x, seed=""):
     return x  # 말문 여는 버릇은 뜻을 모르면 어색해져서 자동으로 붙이지 않는다. 에이전트가 문맥에 맞을 때만 쓴다
 
 
+def ease(s, day):
+    """일이 몸에 밴 정도 0~1. 다닌 날과 평판(해낸 일)으로 자라고, 빠르기는 성격이 정한다. 수줍은 사람은 끝까지 조금 남는다."""
+    try:
+        days = max(0, (dt.date.fromisoformat(str(day)[:10]) - dt.date.fromisoformat(s["joined"])).days)
+    except (KeyError, TypeError, ValueError):
+        return 0.0
+    P = set(s.get("personality") or [])
+    half = 60 * 1.5 ** len(P & (SHY | {"조용함", "과묵함", "신중함"})) * .7 ** len(P & {"꼼꼼함", "똑부러짐", "카리스마", "대담함", "끈질김", "열정적", "사교적"})
+    deeds = 1 + max(0, (s.get("power_parts") or {}).get("평판", 45) - 45) / 30
+    return min(.7 if "수줍음" in P else 1, 1 - .5 ** (days * deeds / half))
+
+
+_HEDGE = re.compile(r"(^|[.!?] )(?:혹시(?:\.\.\.|…)|저기…|음…) ?")
+
+
+def poise(s, x, day):
+    """머뭇거리는 말머리는 일이 익을수록 드물어진다."""
+    return _HEDGE.sub(r"\1", x) if _HEDGE.search(x) and _h(s["id"] + x) % 100 < ease(s, day) * 100 else x
+
+
 def dress(events, msgs, S, keep, seed):
     """그날 새로 만든 이벤트와 메신저에 말투를 입힌다. keep: 에이전트가 직접 쓴 말 (그대로 둔다)."""
     out = []
@@ -94,14 +115,14 @@ def dress(events, msgs, S, keep, seed):
             return e["actor"] if k == "A" else e.get("target") if k == "B" else W[int(k)] if k.isdigit() and int(k) < len(W) else None
         first = (e.get("dlg") or [[None, None]])[0][1]
         if e.get("dlg"):
-            e["dlg"] = [[k, say(S[who(k)], x, seed) if who(k) in S and x not in keep else x] for k, x in e["dlg"]]
+            e["dlg"] = [[k, poise(S[who(k)], say(S[who(k)], x, seed), seed) if who(k) in S and x not in keep else x] for k, x in e["dlg"]]
         if e.get("text"):
             if e["text"] == first:
                 e["text"] = e["dlg"][0][1]
             elif e.get("demo") and e["actor"] in S and e["text"] not in keep and e["type"] in ("report", "approve", "reject", "work_start", "work_done", "leave", "praise", "scold", "consult"):
                 e["text"] = say(S[e["actor"]], e["text"], seed)
         out.append(e)
-    ms = [{**m, "text": say(S[m["from"]], m["text"], seed)} if m.get("kind") != "memo" and m["from"] in S and m["text"] not in keep else m for m in msgs]
+    ms = [{**m, "text": poise(S[m["from"]], say(S[m["from"]], m["text"], seed), seed)} if m.get("kind") != "memo" and m["from"] in S and m["text"] not in keep else m for m in msgs]
     return out, ms
 
 

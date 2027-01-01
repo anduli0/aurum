@@ -2118,11 +2118,12 @@ def simulate(day, roster, stocks, cut=None):
     dec = agents.load(day)
     if old and old.get("live"):
         t0 = f"{iso}T{old['as_of']}"
+        out_ = lambda t: t[:16] <= t0  # 이미 공개했나. 분까지만 견준다: 시간대 꼬리까지 견주면 바로 그 분의 글이 다음 계산에서 사라진다
         for k in ("log", "messenger", "board", "meetings", "notices", "trainings", "events"):
-            rec[k] = sorted([x for x in old.get(k, []) if x["t"] <= t0] + [x for x in rec[k] if x["t"] > t0], key=lambda x: x["t"])
+            rec[k] = sorted([x for x in old.get(k, []) if out_(x["t"])] + [x for x in rec[k] if not out_(x["t"])], key=lambda x: x["t"])
         # 이미 시작한 대화의 남은 답장은 이어서 내보내고, 새 일정에서 앞부분이 이미 지나간 대화는 토막이 되므로 뺀다
-        flow_on = old.get("pending", []) + [m for m in D.msgs if m["t"] > t0 and began(m) > t0]
-        rec["messenger"] = sorted([m for m in old["messenger"] if m["t"] <= t0] + [m for m in flow_on if past(m)], key=lambda x: x["t"])
+        flow_on = old.get("pending", []) + [m for m in D.msgs if not out_(m["t"]) and not out_(began(m))]
+        rec["messenger"] = sorted([m for m in old["messenger"] if out_(m["t"])] + [m for m in flow_on if past(m)], key=lambda x: x["t"])
         rec["pending"] = [m for m in flow_on if not past(m) and past({"t": began(m)})]
         for n_ in rec["notices"]:  # 표 없이 먼저 나간 명단 공지에는 같은 공지의 표를 붙인다
             new = next((x for x in D.notices if x["title"] == n_["title"] and x.get("table")), None)

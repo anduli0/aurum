@@ -78,7 +78,11 @@ def make(rid, t, room, title, where, panel, line, won, lost, S, n_pool, n_short,
     wid = panel[1:] + [i for i, *_ in cand]
     at = {i: str(k) for k, i in enumerate(wid)}
     boss, mate = at[panel[1]], at[panel[-1]]
-    L = [["A", "안녕하세요, 채용 담당 Miru입니다. 혹시... 물 한 잔 먼저 드릴까요?"], ["A", f"{title} 면접을 시작하겠습니다. 한 분씩 소개 부탁드립니다."]]
+    import voice
+    step = sum(voice.ease(S.get(panel[0]) or {}, t) >= x for x in (.25, .6))  # 면접을 여는 말도 경력이 쌓이면 달라진다
+    hi = ["혹시... 물 한 잔 먼저 드릴까요?", "편하게 앉으세요. 물 한 잔 드릴까요?", "물은 앞에 두었습니다. 숨 한번 고르시고 시작하겠습니다."][step]
+    ask = ["혹시... 저희에게 궁금한 점 있으세요?", "저희에게 궁금한 점 있으세요?", "이제 저희가 답할 차례입니다. 무엇이든 물어보세요."][step]
+    L = [["A", f"안녕하세요, 채용 담당 Miru입니다. {hi}"], ["A", f"{title} 면접을 시작하겠습니다. 한 분씩 소개 부탁드립니다."]]
     L += [[at[i], _intro(p, (k0 + n) % 3 % (2 if sup else 3))] for n, (i, p, _) in enumerate(cand)]  # 리서치가 아닌 자리는 리서치식 강점을 말하지 않는다
     good = r.sample(job[2], len(job[2]))
     L.append([boss, job[1]])
@@ -93,7 +97,7 @@ def make(rid, t, room, title, where, panel, line, won, lost, S, n_pool, n_short,
     L.append([mate, "같이 일한 분들은 본인을 어떤 사람이라고 하던가요?"])
     for n, (i, p, _) in enumerate(cand):  # 같은 질문에도 말하는 꼴이 겹치지 않는다
         L.append([at[i], selfs[n] if sup else [f"{p['work_style']}고들 합니다.", f"강점은 {p['strength']}는 점, 약점은 {p['weakness']}는 점이라고요.", f"{p['weakness']}는 핀잔을 자주 들었습니다. 그래도 {p['strength']}는 건 인정해 주셨고요."][(k0 + n) % 3]])
-    L += [["A", "혹시... 저희에게 궁금한 점 있으세요?"], [at[cand[0][0]], back[0]], [boss, back[1]], ["A", "오늘 긴 시간 고맙습니다. 결과는 제가 직접 연락드리겠습니다."]]
+    L += [["A", ask], [at[cand[0][0]], back[0]], [boss, back[1]], ["A", "오늘 긴 시간 고맙습니다. 결과는 제가 직접 연락드리겠습니다."]]
     pts = lambda ok: (r.randint(82, 95), r.randint(78, 95)) if ok else (r.randint(52, 68), r.randint(60, 78))
     note = [f"지원 {n_pool}건 가운데 서류로 {n_short}명을 불렀다." + (f" 녹화에는 {len(cand)}명만 담았다." if n_short > len(cand) else "")]
     for i, p, ok in cand:

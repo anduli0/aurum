@@ -561,7 +561,7 @@ export async function viewFloor(main, fid, q) {
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
-          <button class="btn" id="play" hidden></button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
+          <button class="btn" id="play" hidden></button><button class="btn" id="back5" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
           <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="0" max="1439" step="0.25" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
@@ -647,6 +647,8 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       st.z = z; fit(); stage.scrollLeft = sx; stage.scrollTop = sy; }, { passive: false });
     stage.addEventListener('touchend', () => { d0 = 0; }); }
   const showAll = on => { st.all = on; st.z = 1; if (on) focus = null; main.querySelector('#fwrap').classList.toggle('all', on); document.body.classList.toggle('noscroll', on); fit(); };
+  // 한눈에 보기에서 사람을 찾아갈 때: 그 사람이 가운데 오도록 당겨서 본다
+  const toward = id => { const S0 = stateAt(W, TL, id, st.mode === 'live' ? realT() : st.T); st.hl = id; if (!S0 || S0.away || S0.floor !== fid) return; st.z = Math.max(st.z || 1, 2.4); fit(); stage.scrollLeft = S0.x * scale - stage.clientWidth / 2; stage.scrollTop = S0.y * scale - stage.clientHeight / 2; };
   // 한눈에 보기에서도 엘리베이터를 누르지 않고 한 층씩 오르내린다
   for (const [cls, k, lab] of [['up', idx - 1, '위층'], ['dn', idx + 1, '아래층']]) { if (!near(k)) continue; const b = document.createElement('button'); b.className = `allnav ${cls}`; b.textContent = cls === 'up' ? '▲' : '▼'; b.setAttribute('aria-label', `${lab} ${near(k)}`);
     b.onclick = () => { KEEPALL = true; location.hash = `#/floor/${near(k)}${st.mode === 'replay' ? `?t=${Math.floor(st.T)}&d=${st.day}` : ''}`; }; main.querySelector('#fwrap').appendChild(b); }
@@ -694,15 +696,16 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     { const k = st.ct; st.ct = null; if (k) setTab(k); }
     main.querySelector('#badge').innerHTML = `<span class="tag gold">재연</span>${f.demo.length ? '<span class="tag demo">시뮬레이션 포함</span>' : ''}${f.real.length ? `<span class="tag green">실제 기록 ${f.real.length}건</span>` : ''}`;
   }
-  if (days.includes(q.get('d'))) st.day = q.get('d'); else if (keep) st.day = keep.day;
-  await loadDay();
+  if (days.includes(q.get('d'))) st.day = q.get('d'); else if (keep) st.day = keep.day; main.querySelector('#day').value = st.day; // 날짜 단추도 보고 있는 날에 맞춘다
+  await loadDay(); if (st.all && st.hl) setTimeout(() => toward(st.hl)); // 다른 층에서 찾아온 사람
   if (q.get('t') || keep) { st.mode = 'replay'; st.T = keep ? keep.T : +q.get('t') + .2; st.speed = keep ? keep.speed : 10; st.paused = !!keep?.paused; const sp0 = String(st.speed); setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === sp0)); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
   const prevDay = () => days.filter(d => d < today).pop();
   let scrubbed = false;
-  const playLabel = () => { const p = main.querySelector('#play'); p.hidden = st.mode === 'live'; p.textContent = scrubbed ? '▶ 여기서부터 재생' : st.paused ? '▶ 이어서 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !scrubbed && !st.paused); };
+  const playLabel = () => { const p = main.querySelector('#play'); p.hidden = main.querySelector('#back5').hidden = st.mode === 'live'; p.textContent = scrubbed ? '▶ 여기서부터 재생' : st.paused ? '▶ 이어서 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !scrubbed && !st.paused); };
+  main.querySelector('#back5').onclick = () => { st.T = Math.max(0, st.T - 5 * st.speed / 60); lastT = null; }; // 지금 속도로 5초 동안 본 만큼
   main.querySelector('#play').onclick = () => { if (scrubbed) setMode('replay'); else { st.paused = !st.paused; playLabel(); } };
   const setMode = m => {
     st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.classList.toggle('ghost', b.dataset.m !== m); });
@@ -977,9 +980,9 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const { a, x, y, pi } = pick(e);
     if (st.all && !atLift(x, y)) { // 한눈에 보기에서는 엘리베이터와 사람, 빈자리만 눌린다 (방에는 들어가지 않는다)
       if (a) return showPerson(a, e);
-      const seat = roomAt(fl, x, y)?.seats.find(s => !s.screen && Math.abs(s.x - x) < 26 && y > s.y - 40 && y < s.y + 20), S0 = seat && stateAt(W, TL, seat.id, st.T);
+      const far = s => Math.hypot(s.x - x, s.y - 6 - y), seat = roomAt(fl, x, y)?.seats.filter(s => !s.screen && Math.abs(s.x - x) < 34 && y > s.y - 46 && y < s.y + 36).sort((p, q) => far(p) - far(q))[0], S0 = seat && stateAt(W, TL, seat.id, st.T);
       if (seat && (!S0 || S0.away || !S0.floor)) openProfile(seat.id); // 퇴근했거나 출근 전
-      else if (seat) { st.hl = seat.id; if (S0.floor !== fid) { KEEPALL = true; location.hash = `#/floor/${S0.floor}?hl=${seat.id}${st.mode === 'replay' ? `&t=${Math.floor(st.T)}&d=${st.day}` : ''}`; } } // 빈자리: 그 사람이 지금 있는 층으로
+      else if (seat) { if (S0.floor === fid) toward(seat.id); else { KEEPALL = true; location.hash = `#/floor/${S0.floor}?hl=${seat.id}${st.mode === 'replay' ? `&t=${Math.floor(st.T)}&d=${st.day}` : ''}`; } } // 빈자리: 그 사람이 지금 있는 층으로
       return; }
     if (a && !focus && (a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
     if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
