@@ -46,5 +46,13 @@ class TestPeople(unittest.TestCase):
         self.assertEqual(old, [("b", "2027-01-11", "b"), ("a", "2027-01-11", "a"), ("b", "2027-02-01", "a"), ("c", "2027-02-01", "c")])
 
 
+class Polite(unittest.TestCase):
+    def test_polite(self):
+        import council
+        for a, b in (("확정은 미루자", "확정은 미루시죠."), ("표에 넣자.", "표에 넣으시죠."), ("하나로 만들자", "하나로 만드시죠."), ("의견을 유지한다", "의견을 유지합니다."),
+                     ("지금이 고점이다", "지금이 고점입니다."), ("근거를 넣는다", "근거를 넣습니다."), ("유지하겠습니다.", "유지하겠습니다.")):
+            self.assertEqual(council.polite(a), b)
+
+
 if __name__ == "__main__":
     unittest.main()

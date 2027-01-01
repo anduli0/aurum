@@ -355,8 +355,12 @@ export async function viewOrg(main) {
     }
     if (k === 'power') {
       const l = all.filter(s => s.rank !== '비서').sort((a, b) => b.power - a.power);
-      ob.innerHTML = `
-        ${l.map((s, i) => `<div class="power-row" data-staff="${s.id}"><span class="num faint">${i + 1}</span>${face(s)}<span>${esc(s.title)} <span class="faint small num">${esc(s.name)}</span></span><div class="pbar"><i style="width:${s.power}%"></i></div><span class="num">${s.power}</span></div>`).join('')}`;
+      const row = (s, i) => `<div class="power-row" data-staff="${s.id}"><span class="num faint">${i + 1}</span>${face(s)}<span>${esc(s.title)} <span class="faint small num">${esc(s.name)}</span></span><div class="pbar"><i style="width:${s.power}%"></i></div><span class="num">${s.power}</span></div>`;
+      const hay = s => [s.title, s.name, s.dept, s.rank, s.career, s.personality, s.duties, s.cover, (s.edu || []).map(e => [e.school, e.major]), (s.career_list || []).map(c => c.org)].flat(3).join(' ').toLowerCase();
+      ob.innerHTML = `<input class="search-in" id="pq" type="search" placeholder="이름, 업무, 종목, 학교, 경력으로 찾기" aria-label="파워 순위에서 직원 찾기" style="margin-bottom:12px"><div id="pl"></div>`;
+      const pl = ob.querySelector('#pl'), show = () => { const q = ob.querySelector('#pq').value.trim().toLowerCase().split(/\s+/).filter(Boolean); // 순위 번호는 전체 순위 그대로 둔다
+        pl.innerHTML = l.map((s, i) => q.every(w => hay(s).includes(w)) ? row(s, i) : '').join('') || '<div class="empty">맞는 직원이 없습니다</div>'; };
+      ob.querySelector('#pq').oninput = show; show();
     }
     if (k === 'hr') ob.innerHTML = `${cul.hr_news.map(n => `<div class="hrn"><span class="num faint">${n.date}</span><span><b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span></span></div>`).join('')}
       <h2 class="sec" style="margin-top:26px">이번에 합류한 팀</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${all.filter(s => s.new && s.rank !== '리서치 어시스턴트').map(who).join('')}</div>
@@ -497,7 +501,7 @@ export async function viewInquiry(main, id) {
 
 // ---------------- 소개 ----------------
 export async function viewAbout(main) {
-  const S = await staff(), cul = await api('org/culture.json');
+  const S = await staff(), [cul, uni] = await Promise.all([api('org/culture.json'), api('universe.json')]);
   main.innerHTML = `<div class="eyebrow">소개</div><h1 class="title">정보와 논리로, 확률을 정직하게</h1>
     <p class="lede">AURUM은 라틴어로 금입니다. 지정한 개별 종목의 주가를 10개 기간으로 예측하고, 그 근거와 과거 성적을 함께 공개하는 AI 리서치 회사입니다.</p>
     <section class="about-sec"><div class="lab">A<b>AURUM 정신</b></div><div><p style="font-size:20px;color:var(--acc2);margin-top:0">${esc(cul.motto)}</p>
@@ -506,7 +510,7 @@ export async function viewAbout(main) {
       ${cul.practice.map(p => `<h3 class="ph">${esc(p.from)} → ${esc(p.to)}</h3><ul class="muted">${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`).join('')}</div></section>
     <section class="about-sec"><div class="lab">I<b>회사 소개</b></div><div><p>직원 ${S.size}명은 모두 AI 캐릭터입니다. 애널리스트부터 회장까지 각자 성격과 분석 성향이 다르고, 성과에 따라 영향력이 달라집니다. 성격과 관계는 회사 판단에 비계량 요소로 들어갑니다. 늘 낙관적인 사람의 상향은 조금 덜어 보고, 친한 사이의 같은 의견은 낮춰 보며, 경쟁 상대가 같은 결론을 내면 높여 봅니다. 누구의 의견이 왜 더 무겁게 반영됐는지는 종목 화면에 그대로 적습니다.</p>
       <p>리포트는 직원들이 씁니다. 담당자가 기안하고, 상사가 검토해 돌려보내고, 고쳐서 다시 올리고, 협조와 결재를 거쳐 발행합니다. 오간 의견과 고친 문장은 사내의 결재 기록에 남습니다.</p>
-      <p class="muted">분석 대상 종목 23개 · 5개 섹터 데스크 · 미국과 파리 두 거래소 · 오늘 시가부터 5년까지 10개 기간</p></div></section>
+      <p class="muted">분석 대상 종목 ${uni.stocks.length}개 · 부서 ${new Set([...S.values()].map(s => s.dept)).size}곳 · 직원 ${S.size}명 · 미국과 파리 두 거래소 · 오늘 시가부터 5년까지 10개 기간</p><p class="small faint">인원과 조직도는 HR이 채용, 이동, 계약 종료를 명부에 올리는 대로 바뀝니다.</p></div></section>
     <section class="about-sec"><div class="lab">II<b>예측 방법</b></div><div><div class="flow">
       ${[['8F', '1 · Quant', '기준 예측', '과거 수익률과 변동성으로 기간별 분포를 낸다. "의견 없는 상태"의 기준선.'],
         ['5F', '2 · 종목팀', '직원 의견', '수석과 담당 애널리스트가 1·3·12개월 방향과 이유를 낸다.'],

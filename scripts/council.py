@@ -149,11 +149,28 @@ def insight(D, i, t, key=None):
             "dec": f"{s['name']} {name}에 관한 판단 기록", "do": f"{s['name']} {name} 다시 계산"}
 
 
+def polite(s):
+    """회의에서 소리 내어 하는 말은 존댓말이다. 글말 끝(~하자, ~한다, ~이다)을 말하는 꼴로 바꾼다."""
+    s = s.strip().rstrip(".")
+    if len(s) < 2 or not 0xAC00 <= ord(s[-2]) <= 0xD7A3:
+        return s + "."
+    b, c = s[-2], (ord(s[-2]) - 0xAC00) % 28
+    if s.endswith("자"):
+        return s[:-2] + (b + "시죠." if c == 0 else chr(ord(b) - 8) + "시죠." if c == 8 else b + "으시죠.")
+    if s.endswith("이다"):
+        return s[:-2] + "입니다."
+    if s.endswith("는다"):
+        return s[:-2] + "습니다."
+    if s.endswith("다") and c == 4:  # 한다, 본다: ㄴ 받침을 ㅂ 으로
+        return s[:-2] + chr(ord(b) + 13) + "니다."
+    return s + "."
+
+
 def judge(D, i, used, focus=None, want=None):
     """이 사람이 회의에서 낼 판단. 에이전트가 판단과 이유를 썼으면 그것을 쓴다. 안건 이름은 meeting_topic (topic 은 커피챗 주제라 쓰지 않는다)."""
     s, ai = D.S[i], D.ai.get(i, {})
     if ai.get("meeting_why") and ai.get("meeting_line") and "ai" + i not in used and not want:
-        return {"key": "ai" + i, "subj": ai.get("meeting_topic") or f"{D.S[i]['title']}의 판단", "pos": ai["meeting_line"], "why": ai["meeting_why"], "flip": ai.get("meeting_flip") or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": ai["meeting_line"].rstrip(". ")[:40], "do": "근거 자료 정리"}
+        return {"key": "ai" + i, "subj": ai.get("meeting_topic") or f"{D.S[i]['title']}의 판단", "pos": polite(ai["meeting_line"]), "why": ai["meeting_why"], "flip": ai.get("meeting_flip") or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": polite(ai["meeting_line"]).rstrip("."), "do": "근거 자료 정리"}
     if want and ":" in want:  # 맡은 업무 지시
         c = insight(D, i, *want.split(":"))
         if c:

@@ -1,6 +1,6 @@
 // 회의 녹화 재생: 회의실에 들어와 앉고, 주재자가 열고, 차례로 말하고, 마치고 나가는 모습을 처음부터 끝까지 보여 준다.
 // 녹화 자료는 그날의 회의 이벤트(참석자, 회의실, 발언 순서와 발언 내용)다.
-import { esc, kstTime, openModal } from './util.js';
+import { api, esc, kstTime, openModal } from './util.js';
 import { drawChar } from './chars.js';
 import { THEME, FLOORPAT, floorPattern } from './local.js';
 
@@ -92,6 +92,14 @@ export function playMeeting(ev, S, info = {}) {
     if (line && speak) { const s = seats.find(x => x.id === speak); if (s) bubble(c, s.x, s.y - 50 * K - (s.dir === 'front' ? 12 : -4), line.text, small, W); }
   }
 }
+// 이벤트 하나를 알맞은 영상으로: 행사는 강당, 면접은 지원자가 나오는 면접 녹화, 나머지는 회의
+export async function playEvent(ev, S, info = {}) {
+  if (ev.type === 'ceremony') return playCeremony(ev, S, info);
+  const x = ev.kind === '면접' && ev.rec && await api(`interviews/${ev.rec}.json`).catch(() => null);
+  if (!x) return playMeeting(ev, S, info);
+  playMeeting(x.rounds[0], new Map([...S, ...x.cast.map(c => [c.id, c])]), { ...info, minutes: x.rounds[0].minutes, kind: '면접 녹화', head: '면접 기록', cand: new Set(x.cast.map(c => c.id)) });
+}
+
 // 행사 영상: 강당의 단상과 객석. 시상식은 이름이 불린 사람이 앞으로 나와 상패를 받고, 환영식과 시무식은 단상의 사람들이 차례로 말한다
 export function playCeremony(ev, S, info = {}) {
   const all = (ev.with || ev.with_ || []).filter(i => S.get(i)), n = Math.min(ev.winners ?? 3, all.length), up = all.slice(0, n), crowd = all.slice(n), chair = ev.actor, P = schedule({ dlg: ev.dlg });

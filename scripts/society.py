@@ -1177,7 +1177,7 @@ def recruit(D, m, boss, hs, rid=None, brisk=False):
     if rid and (D.cut is None or D.cut >= m2 + d2 + 14):  # 면접이 끝나면 녹화가 남는다
         import interview
         D.recs = getattr(D, "recs", set()) | {interview.record(rid, at(D.day, m2), room, where, where, panel, line, hs, S, pool, short, d2)}
-    D.add(m2, "meeting", me, room, "2차 면접을 시작하겠습니다.", dur=d2, with_=panel[1:], title=f"{where} 2차 면접", kind="면접",
+    D.add(m2, "meeting", me, room, "2차 면접을 시작하겠습니다.", dur=d2, with_=panel[1:], title=f"{where} 2차 면접", kind="면접", rec=rid,
           dlg=[["A", f"서류를 통과한 {short}명을 차례로 모십니다. 질문은 맡으신 분야부터 부탁드립니다."], ["0", "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."], ["A", "저는 같이 일할 팀과 맞는지를 보겠습니다."], ["0", f"{n}명으로 좁혔습니다. 임원 면접으로 넘기시죠."]])
     m3 = m2 + d2 + (1 if brisk else 5)
     D.add(m3, "consult", me, line, f"{where} 최종 후보 {n}명, 3차 임원 면접 부탁드립니다.", dur=8 if brisk else 10, tag="3차 임원 면접",

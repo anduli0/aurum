@@ -3,7 +3,7 @@ import { globe } from './globe.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
 import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick } from './util.js';
-import { playMeeting, playCeremony } from './meeting.js';
+import { playMeeting, playCeremony, playEvent } from './meeting.js';
 import { playReport, playTalk } from './report.js';
 
 const SIM = '<span class="tag demo">시뮬레이션</span>';
@@ -208,10 +208,10 @@ async function sign(el, D, P, S) {
 }
 
 const roomName = async id => { const f = await api('org/floors.json').catch(() => null); for (const x of f?.floors || []) for (const r of x.rooms) if (r.id === id) return `${x.id} ${r.name}`; return ''; };
-const watch = async (ev, S, m) => playMeeting(ev, S, { title: m?.title, minutes: m?.minutes || ev.minutes, room: await roomName(ev.target) });
+const watch = async (ev, S, m) => playEvent(ev, S, { title: m?.title, minutes: m?.minutes || ev.minutes, room: await roomName(ev.target) });
 
 async function minutes(el, D, P, S, seen, live) {
-  const M = D.meetings.filter(seen), E = ((await api(`events/${D.date}.json`).catch(() => ({}))).demo || []).filter(e => e.type === 'meeting' && e.dlg?.length && seen(e));
+  const M = D.meetings.filter(seen), E = ((await api(`events/${D.date}.json`).catch(() => ({}))).demo || []).filter(e => e.type === 'meeting' && e.dlg?.length && seen(e) && (e.kind !== '면접' || e.rec)); // 녹화가 이어지지 않은 옛 면접은 지원자가 없어 목록에 두지 않는다
   const of = m => E.findIndex(e => e.title === m.title && e.actor === m.chair) , used = new Set(M.map(of));
   const rec = i => i < 0 ? '' : `<button class="btn on" data-rec="${i}">▶ 회의 녹화 보기</button>`;
   const rest = E.map((e, i) => [e, i]).filter(([, i]) => !used.has(i)).reverse();
