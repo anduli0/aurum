@@ -417,7 +417,7 @@ def write_status(t0, stocks, log, col, notes, extra):
         {"name": "아침 결재", "plan": "06:20~07:40", "status": "완료", "note": "결재선 가동: 작성 → 데스크 검토 → 컴플라이언스 → 최종 확정", "ai": False},
         {"name": "발행·알림", "plan": "07:45", "start": hm("이벤트 기록·사이트 내보내기"), "status": st("이벤트 기록·사이트 내보내기"),
          "note": "사이트 게시만. 이메일·텔레그램 미연동", "ai": False},
-        {"name": "낮 심층", "plan": "09:30~15:00", "status": "미가동", "note": "2단계 가동 전", "ai": True},
+        (lambda n: {"name": "낮 심층", "plan": "09:30~15:00", "status": "완료" if n else "미가동", "note": f"직원 에이전트 {n}명이 오늘의 판단을 냈다" if n else "오늘은 직원 에이전트가 아직 돌지 않았다", "ai": True})(len((__import__("agents").load(t0.date()) or {}).get("people") or {})),
         {"name": "파리 장전", "plan": pa[0].strftime("%H:%M") + " 개장 15분 전" if pa else "-", "status": "휴장" if not pa else (
             "완료" if any(published_tickers(stocks, "PA", day)) else "예정"), "ai": True},
         {"name": "미국 장전", "plan": us[0].strftime("%H:%M") + " 개장 15분 전" if us else "-", "status": "휴장" if not us else "예정", "ai": True},
@@ -425,7 +425,7 @@ def write_status(t0, stocks, log, col, notes, extra):
     ]
     if t0.weekday() == 5:
         blocks.append({"name": "주간", "plan": "토요일 오전", "start": hm("만기 예측 채점·백테스트"), "status": "진행",
-                       "note": "주간 채점 완료. 파워·인사 갱신은 6단계 가동 전 (초기값 유지)", "ai": True})
+                       "note": "주간 채점 완료. 파워는 날마다, 인사는 금요일마다 갱신한다", "ai": True})
     ylast = col["at"] if col else None
     import sources
     SRC = sources.linked()

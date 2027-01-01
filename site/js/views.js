@@ -210,9 +210,9 @@ export async function viewReports(main) {
   try { idx = await api('reports/index.json'); } catch (e) { return loadErr(main, e.message); }
   const tabs = [['all', '전체'], ['daily', '통합 리포트'], ['notes', '종목 노트'], ['trends', '유가·거시·발언'], ['research', '연구소'], ['quant', '퀀트 일보']];
   const empty = { all: ['리포트 없음', ''], daily: ['AURUM 데일리는 아직 발행 전입니다', '결재선(애널리스트 → 수석 → 과장 → C-Level → 컴플라이언스 → 부회장 → 회장)은 로드맵 3단계에서 가동됩니다.'],
-    notes: ['애널리스트 노트 없음', '종목 담당 수석의 개인 리포트는 로드맵 2단계(파일럿 3종목)부터 나옵니다.'],
+    notes: ['애널리스트 노트 없음', '종목 담당 수석이 쓴 예측 노트가 결재를 마치면 여기에 나옵니다.'],
     trends: ['동향 보고 없음', '일일 종합(규제·뉴스, 거시), 해외 사무소 주간 동향, 주간 외신 동향은 3단계와 6단계에서 가동됩니다.'],
-    research: ['연구 노트 없음', '연구소 9개 연구실과 해외 사무소는 로드맵 6단계에서 가동됩니다.'] };
+    research: ['연구 노트 없음', '연구소는 아직 연구 노트를 내지 않습니다. 연구 노트 세미나의 기록은 사내 회의록에 있습니다.'] };
   main.innerHTML = `<div class="eyebrow">리포트</div><h1 class="title">리포트</h1>
     ${tabsHtml(tabs, 'all')}<div id="list"></div>`;
   const draw = k => {
@@ -523,6 +523,6 @@ export async function viewAbout(main) {
       <p>긴 기간은 매일 낸 예측의 기간이 겹쳐 독립된 표본이 아닙니다. 그래서 겹침을 감안한 유효 표본 수를 함께 적고, 표본이 30 미만이면 색을 입히지 않습니다. 개장 15분 전 이후에 기록된 오늘 예측은 지각으로 표시하고 채점에서 뺍니다.</p></div></section>
     <section class="about-sec"><div class="lab">IV<b>한계와 면책</b></div><div><p>예측은 적중을 보장하지 않습니다. 단기 기간에서 기준선을 이기기는 매우 어렵고, 기준선을 못 이기는 기간은 성적표에 그대로 보입니다. 시세는 무료 제공처의 지연 시세이며, 모든 시각은 KST입니다. 빌딩 화면의 업무 연출은 이벤트 기록의 재연이고, AI 부서 가동 전의 장면은 시연으로 표시합니다.</p>
       <p style="border-left:2px solid var(--acc);padding-left:14px">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></div></section>
-    <section class="about-sec"><div class="lab">V<b>알림 받는 법</b></div><div><p>텔레그램 채널과 이메일 알림은 <span class="tag">미연동</span> 상태입니다. 로드맵 3단계에서 연결되며, 그 전에는 이 사이트에서 확인해 주세요. 이메일 수신은 운영자에게 요청합니다.</p>
+    <section class="about-sec"><div class="lab">V<b>알림 받는 법</b></div><div><p>텔레그램 채널과 이메일 알림은 <span class="tag">미연동</span> 상태입니다. 연결하기 전에는 이 사이트에서 확인해 주세요. 이메일 수신은 운영자에게 요청합니다.</p>
       <p class="muted">저장소: ${REPO_URL ? `<a href="${REPO_URL}" target="_blank" rel="noopener" style="color:var(--acc)">${REPO_URL}</a>` : '공개 저장소 개설 전 (0단계)'}</p></div></section>`;
 }
