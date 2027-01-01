@@ -884,7 +884,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   const showPerson = (a, e) => { tip(null); if (!touch()) return openProfile(a.id); popover(personCard(W.staff.get(a.id), doing(a.state || {}), soc?.people?.[a.id], true), e.clientX, e.clientY); };
   cv.onclick = e => {
     const { a, x, y, pi } = pick(e);
-    if (st.all && !atLift(x, y)) return; // 한눈에 보기에서는 엘리베이터만 눌린다
+    if (st.all && !atLift(x, y)) { if (a) showPerson(a, e); return; } // 한눈에 보기에서는 엘리베이터와 사람만 눌린다 (방에는 들어가지 않는다)
     if (a && !focus && (a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
     if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if ((!a || st.all) && atLift(x, y)) { // 엘리베이터: 층 버튼 창
