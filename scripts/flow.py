@@ -19,7 +19,8 @@ FLOW = ROOT / "_flow"
 STEP = ["기안", "검토", "수정", "협조", "결재"]
 EDITIONS = {"아침판": 8 * 60 + 30, "낮판": 12 * 60 + 30, "오후판": 16 * 60 + 30}  # 정규 발행 시각 (KST, 오너 지시)
 LEAD = {"기안": 80, "검토": 60, "수정": 45, "협조": 30, "결재": 15}  # 발행 몇 분 전에 그 단계를 할지
-LAST = {"기안": 30, "검토": 24, "수정": 18, "협조": 12, "결재": 6}  # 이때까지 담당 에이전트가 못 쓰면 규칙이 대신한다
+LAST = {"기안": 39, "검토": 37, "수정": 28, "협조": 26, "결재": 6}  # 발행 몇 분 전까지 담당 에이전트가 못 쓰면 규칙이 대신하나. 에이전트는 매시 40분에 일하니 발행 39분 전부터는 기다릴 것이 없다
+EDGE = {"검토": 16, "수정": 12, "협조": 6, "결재": 2}  # 줄이 길어도 발행 몇 분 전에는 이 단계를 마친다
 
 
 def edition_of(kind, rid, tickers):
@@ -365,14 +366,18 @@ def turn(f, stage, now):
         x = read_json(p)
         if isinstance(x, dict) and x.get("id") != f["id"]:
             for s in x.get("steps") or x.get("approval") or []:
-                if s.get("at", "")[:10] == T[:10] and s["step"] in TAKES and s["step"] != "기안":
+                if s.get("at", "")[:10] == T[:10] and s["step"] in TAKES and s["step"] != "기안" and not (s["step"] == "결재" and x.get("kind") == "notes"):
                     end = (dt.datetime.fromisoformat(s["at"]) + dt.timedelta(minutes=TAKES[s["step"]])).isoformat(timespec="minutes")
                     busy[s["who"]] = max(busy.get(s["who"], ""), end)
     last = f["steps"][-1]["at"] if f["steps"] else T
     if stage == "협조" and not any(s["step"] == "협조" for s in f["steps"]):
         import coach
         f["partner"] = min((i for i in DESK if i in coach.people()), key=lambda i: (max(busy.get(i, ""), T), DESK.index(i)), default=f["partner"])
-    return T if stage == "기안" else max(T, last, busy.get(f[WHO[stage]], ""))
+    if stage == "기안" or stage == "결재" and f.get("kind") == "notes":  # 종목 노트는 과장들이 모인 결재 회의에서 한 번에 본다
+        return max(T, last)
+    out = (f.get("plan") or {}).get("발행")
+    cap = (dt.datetime.fromisoformat(out) - dt.timedelta(minutes=EDGE[stage])).isoformat(timespec="minutes") if out else "9"  # 발행 시각을 넘기지 않는다
+    return max(T, last, min(cap, busy.get(f[WHO[stage]], "")))
 
 
 def act(f, decision=None, now=None):

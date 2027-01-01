@@ -28,11 +28,11 @@ export async function viewBuilding(main) {
   try { [floors, roster, summary, days] = await Promise.all([api('org/floors.json'), api('org/roster.json'), api('summary.json'), api('events/index.json')]); }
   catch (e) { return loadErr(main, e.message); }
   const W = world(roster, floors), S = await staff();
-  const today = todayKst(), day = days.includes(today) ? today : null;
+  const today = todayKst();
   const garden = await api('org/garden.json').catch(() => ({ steps: [] }));
   const load = async d => { const f = d ? await api(`events/${d}.json`).catch(() => ({ real: [], demo: [] })) : { real: [], demo: [] }; return { evf: f, TL: timeline(W, [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t)), d || today), day: d || today }; };
   await loadWeather();
-  let live = await load(day);
+  let live = await load(today);
   let cur = live;
 
   main.innerHTML = h`
@@ -63,8 +63,9 @@ export async function viewBuilding(main) {
     if (cur.day === today && T >= real()) { goLive(); return real(); } // 지금을 따라잡으면 실시간으로
     return T;
   };
+  let drawn = 0;
   const draw = () => {
-    const T = now(), TL = cur.TL, evf = cur.evf, sum = floorSummary(W, TL, T); last = T;
+    drawn = performance.now(); const T = now(), TL = cur.TL, evf = cur.evf, sum = floorSummary(W, TL, T); last = T;
     renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T), [gardenStage(garden, `${cur.day}T${hm(T)}`), +cur.day.slice(5, 7)]);
     renderDir(main.querySelector('#dir'), floors, sum);
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
@@ -87,7 +88,7 @@ export async function viewBuilding(main) {
   gauge.onchange = () => { drag = false; };
   function street() { // 정문 앞 보도: 왼쪽·오른쪽 길 끝과 정문 사이를 걷는다
     if (!document.body.contains(cv)) return;
-    const T = now(), TL = cur.TL; if (Math.abs(T - last) > (shift ? 0.4 : 0.25)) draw();
+    const T = now(), TL = cur.TL; if (Math.abs(T - last) > (shift ? 0.4 : 0.25) && performance.now() - drawn > 500) draw(); // 빠르게 볼 때도 탑 전체는 1초에 두 번까지만 다시 그린다
     const w = S_.svg.clientWidth, k = w / 900, dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(950 * k * dpr); cv.style.width = w + 'px'; cv.style.height = 950 * k + 'px'; }
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, 900, 950);
@@ -107,7 +108,7 @@ export async function viewBuilding(main) {
   const was = REPLAY.at; // 층에서 다시 보던 시각이 있으면 건물도 그 시각부터
   if (was && days.includes(was.day)) { if (was.day !== cur.day) cur = await load(was.day); sp = was.speed; hold = was.paused; scene(null); seek(was.T); main.querySelectorAll('#bx button').forEach(x => x.classList.toggle('on', +x.dataset.s === sp)); }
   draw(); requestAnimationFrame(street); tick();
-  onFresh(cv, async () => { const was = cur === live; live = await load(day); if (was) { cur = live; draw(); } });
+  onFresh(cv, async () => { const was = cur === live; live = await load(today); if (was) { cur = live; draw(); } });
   // 거리에서 출퇴근하는 사람을 누르면 그 사람이 뜬다 (뒤의 로비로 들어가지 않는다)
   const hitWalker = e => { const b = S_.svg.getBoundingClientRect(), k = b.width / 900, x = (e.clientX - b.left) / k, y = (e.clientY - b.top) / k; let best = null;
     for (const p of commuters(W, cur.TL, now())) { const h = hash(p.id), far = h % 2 ? -20 : 920, px = far + (doorX(p.id) - far) * p.f, py = GROUND - 1 + h % 9, d = Math.abs(px - x); if (d < 30 && y > py - 62 && y < py + 16 && (!best || d < best.d)) best = { id: p.id, d, dir: p.dir }; } return best; };
@@ -286,7 +287,7 @@ function logoSign(cx, base, night, lab = false) { // lab: 연구소 간판. 같�
 function renderDir(el, floors, sum) {
   const order = ['RF', '13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
-  el.innerHTML = `<h3>층 안내</h3>` + order.map(id => {
+  el.innerHTML = `<h3>층 안내</h3>` + order.filter(id => by[id]).map(id => {
     const f = sum.get(id), fl = by[id], head = id === 'RF' ? '<div class="dir-h">본부</div>' : id === 'A4' ? '<div class="dir-h">별관 · 연구소</div>' : '';
     return `${head}<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id}</span><span>${esc(fl.name)}</span>
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;

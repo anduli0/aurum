@@ -106,7 +106,8 @@ def daily(D):
         T, mate = s["title"], next((j for j in s["rel"]["collab"] + s["rel"]["mentees"] + [s["rel"]["mentor"]] if j in S and not S[j].get("branch")), None)
         free = lambda m, d=6, who=(i,): all(D.free(x, m, m + d) for x in who)
         if k == "새벽형. 개장 세 시간 전에 이미 자리에 있다":
-            D.add(s["hours"][0] + 8, "work_start", i, None, "아무도 없을 때 어제 자료부터 다시 봅니다.", dur=25, tag="새벽 점검")
+            if free(s["hours"][0] + 8, 25):
+                D.add(s["hours"][0] + 8, "work_start", i, None, "아무도 없을 때 어제 자료부터 다시 봅니다.", dur=25, tag="새벽 점검")
         elif k == "마감 직전 집중력이 폭발한다":
             m = 17 * 60 + 40 + r.randint(0, 20)
             if free(m, 30):

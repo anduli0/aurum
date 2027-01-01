@@ -18,7 +18,7 @@ let stamp = null, ver = null; let day0 = null; // day0: 화면을 연 날. 자�
 export async function poll() {
   if (document.hidden) return; day0 = day0 || todayKst();
   const v = await fetch('version.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : null).catch(() => null); // 화면 코드가 새로 배포됐으면 다시 읽는다
-  if ((v && ver && v !== ver || v && day0 !== todayKst()) && !document.querySelector('.sheet') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return location.reload();
+  if ((v && ver && v !== ver || v && day0 !== todayKst()) && !document.querySelector('.sheet') && !(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range')) return location.reload();
   ver = ver || v;
   const sm = await fetch('api/summary.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null); if (!sm) return;
   if (stamp && sm.generated_at !== stamp) { cache.clear(); window.dispatchEvent(new Event('aurum:fresh')); }

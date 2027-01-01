@@ -98,7 +98,7 @@ def review(D):
             B["fixed"] = (B["fixed"] + [top])[-8:]
         B["hist"] = (B["hist"] + [{"date": x["date"], "title": x["title"], "avg": round(avg, 2), "n": x["n"], "host": host, "none": x["none"]}])[-60:]
         if host in S and "hr_0" in S:
-            L = [(host, f"어제 '{x['title']}' 설문입니다. {x['n']}명이 답했고 5점 만점에 {avg:.1f}점입니다."), ("hr_0", "가장 많이 나온 말은 무엇입니까?")]
+            L = [(host, f"{int(x['date'][5:7])}월 {int(x['date'][8:])}일 '{x['title']}' 설문입니다. {x['n']}명이 답했고 5점 만점에 {avg:.1f}점입니다."), ("hr_0", "가장 많이 나온 말은 무엇입니까?")]
             L += [(host, f"'{next(t for c, t in x['fix'] if c == top)}'입니다. 다음에는 {CURE[top]}."), ("hr_0", "그것 하나만 확실히 고칩시다.")] if top else [(host, "고칠 점은 거의 없었습니다. 같은 방식으로 가겠습니다."), ("hr_0", "점수가 좋을 때 준비를 더 하십시오.")]
             D.dm(m, host, "hr_0", L)
             if D.free(host, 14 * 60 + n * 45, 14 * 60 + 40 + n * 45):
@@ -127,7 +127,7 @@ def monthly(D, room_busy):
     who = [i for i in ("hr_0", "hr_2", "hr_1", "hr_3", "hr_4", "hr_5") if i in S]
     if not last or not H or len(who) < 3:
         return
-    m = next((m for m in (660, 690, 840, 870, 900) if D.free("hr_0", m, m + 30) and not room_busy(D, "edu_room", m, 30)), None)
+    m = next((m for m in (660, 690, 840, 870, 900) if D.free("hr_0", m, m + 30) and D.free(H[-1]["host"], m, m + 30) and not room_busy(D, "edu_room", m, 30)), None)
     if not m:
         return
     avg, E = sum(x["avg"] * x["n"] for x in H) / sum(x["n"] for x in H), effect(D)
@@ -135,11 +135,12 @@ def monthly(D, room_busy):
     g = "A" if avg >= 3.9 and gap >= 0 else "C" if avg < 3.1 or gap < -8 else "B"
     fact = f"이달 교육 {len(H)}번에 평균 {avg:.1f}점입니다." + (f" 배운 {E[2]}명의 보고 통과율은 {E[0]:.0f}%, 배우지 않은 사람은 {E[1]:.0f}%입니다." if E else " 통과율을 견줄 만큼 보고가 쌓이지 않았습니다.")
     host = H[-1]["host"]
-    L = [["A", "이달 교육을 평가하겠습니다. 점수보다 일이 달라졌는지를 봅시다."], [str(who[1:].index(host)) if host in who[1:] else "0", fact],
+    L = [["A", "이달 교육을 평가하겠습니다. 점수보다 일이 달라졌는지를 봅시다."], ["host", fact],
          ["1", "통과율에는 원래 잘하던 사람이 교육에 많이 온 몫도 섞여 있습니다. 그대로 효과라고 적지는 맙시다."] if E else ["1", "다음 달에는 교육 앞뒤로 같은 사람을 견줘 봅시다."],
          ["A", {"A": "설문에서 나온 지적을 다음 교육에서 바로 고친 점을 높게 봅니다.", "B": "무난합니다. 지적이 되풀이되지 않는지 다음 달에 다시 보겠습니다.", "C": "이대로는 안 됩니다. 다음 달은 횟수를 줄이고 한 번을 제대로 준비합시다."}[g]]]
-    att = [i for i in who[1:] if D.free(i, m, m + 30)]
-    D.add(m, "meeting", "hr_0", "edu_room", L[0][1], dur=30, with_=att or who[1:3], title="HR 교육 평가 회의", kind="정기", dlg=[x for x in L if x[0] == "A" or int(x[0]) < len(att or who[1:3])])
+    att = sorted((i for i in who[1:] if i == host or D.free(i, m, m + 30)), key=lambda i: i != host) or [host]  # 담당자가 먼저 말한다
+    L = [["0" if w == "host" else w, x] for w, x in L]
+    D.add(m, "meeting", "hr_0", "edu_room", L[0][1], dur=30, with_=att, title="HR 교육 평가 회의", kind="정기", dlg=[x for x in L if x[0] == "A" or int(x[0]) < len(att)])
     if host in D.A:
         D.A[host]["rep"] = max(0, min(99, D.A[host]["rep"] + {"A": 3, "B": .5, "C": -2}[g]))
         D.A[host]["mood"] = max(0, min(1, D.A[host]["mood"] + {"A": .08, "B": .01, "C": -.08}[g]))

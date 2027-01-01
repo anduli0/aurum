@@ -55,6 +55,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "survey": null 또는 (brief 에 class 가 있을 때만. 방금 들은 사내 교육의 설문) {"score": 1~5, "good": "실제로 도움이 된 것 한 문장(없으면 빈 문자열)", "fix": "다음에 고쳤으면 하는 것 한 문장(없으면 빈 문자열)"}. 예의로 높은 점수를 주지 않는다. 네 성격과 일에 비추어 와닿지 않았으면 그렇게 적는다. 교육 담당이 이 답을 읽고 다음 교육을 고친다,
  "roof": true|false|null (brief 에 garden 이 있을 때만. 오늘 옥상정원에 올라가 쉬거나 커피를 마실 마음이 있는가. 네 성격과 취미, 오늘 날씨를 보고 정한다. 밖이 싫으면 false, 아무래도 좋으면 null),
  "event": null 또는 (HR 사람만) {"name": "행사 이름(14자 이내)", "date": "YYYY-MM-DD 이틀 뒤부터 30일 안의 평일", "at": "HH:MM 11:00~18:00", "dur": 분 10~60, "place": "홀|옥상|날씨 보고", "about": "무엇을 왜 하는지 한두 문장", "open": "여는 말 한 문장", "lines": ["온 사람들이 할 법한 말 2~4개"]}. brief 의 party 에 있는 일정과 겹치지 않게, 지금 직원들에게 정말 필요하거나 즐거울 일이 떠오를 때만 낸다. 승인을 받지 않고 HR이 스스로 정해 연다. 계절과 날씨, 요즘의 기분을 생각한다. 실제로 쓸 돈이 드는 약속이나 회사 밖 사람을 부르는 일은 넣지 않는다,
+ "stage": null 또는 (brief 에 event_today 가 있을 때만) {"kind": "축사|공연|장기자랑", "text": "무대에서 할 말 한두 문장(70자 이내)"}. 오늘 사내 행사에서 네가 나서고 싶을 때만 쓴다. 시키는 사람은 없고, 나서지 않아도 된다. 임원이면 축사를, 악기나 재주가 있으면 공연을 네 성격대로 한다,
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"}. 익명이라 편하게 쓴다,
  "comments": [] 또는 [{"on": "brief 의 notices 에 있는 공지 제목이나 board 에 있는 게시글 제목 그대로", "text": "그 글을 읽고 다는 댓글 한두 문장(60자 이내)"}] 최대 1개. board 는 익명 게시판이라 편하게 써도 된다: 웃음과 기호는 네 성격대로 쓴다. ㅋㅋㅋ, ㅎㅎ, ^^, ㅠㅠ, ~, !!, :), ;; 무엇이든 좋고 하나도 안 써도 된다. 정해진 것은 없으니 남들과 같은 것을 습관처럼 붙이지 않는다. 농담이나 짧은 한마디도 좋다. 다만 반말은 쓰지 않고, 그 글에 나온 바로 그 이야기에 답한다(아무 글에나 붙는 "공감해요", "좋은 의견이에요"는 쓰지 않는다). 그 글의 내용에 대한 네 생각이나 질문이어야 하고, 네 성격이 드러나야 한다. 인사말뿐인 댓글은 쓰지 않는다. 할 말이 없으면 빈 목록,
  "rest": true 또는 false,
@@ -301,8 +302,11 @@ def brief(day=None):
         if garden.opened(day) and not S[g].get("branch"):
             t_, wet_ = garden.outdoors(type("W", (), {"mk": {"wx": (read_json(DATA / "society" / "inputs" / f"{day.isoformat()}.json") or {}).get("wx")}, "day": day}))
             me["garden"] = f"옥상정원이 열려 있다. 오늘 낮은 {t_}도쯤{', 밤사이 눈비가 왔다' if wet_ else ''}"
+        import party
+        if party.on(day) and not S[g].get("branch"):
+            e_ = party.on(day)
+            me["event_today"] = f"{e_['m'] // 60:02d}:{e_['m'] % 60:02d} {e_['name']}. {e_['about']}"
         if g.startswith("hr_"):
-            import party
             me["party"] = party.coming(day)
         me["world"] = [x[2] for x in issues.of(S[g], stocks)]  # 맡은 일에 지금 실제로 벌어지는 일 (회사가 모은 진짜 자료)
         me["career_here"] = [f"{k['date']} {k['kind']}: {k.get('from_title', '입사')} → {k.get('to_title', '')}" for k in S[g].get("track", [])][-4:]
@@ -412,6 +416,14 @@ def defs():
     return 3
 
 
+def _day(s):
+    """있는 날짜인가 (2월 30일 같은 것을 거른다)."""
+    try:
+        return dt.date.fromisoformat(str(s)) if re.fullmatch(r"\d{4}-\d\d-\d\d", str(s)) else None
+    except ValueError:
+        return None
+
+
 def clip(s, n):
     """긴 글을 줄인다. 말을 중간에서 끊지 않는다: 권한 길이의 두 배까지는 그대로 두고, 더 길면 마지막으로 끝난 문장까지만 남긴다."""
     s = str(s or "").strip()
@@ -455,7 +467,7 @@ def check(day=None):
                      "coffee_with": [c for c in p.get("coffee_with", []) if c in ok and c in roster][:2],
                      "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
                                           "meeting_topic": str(p.get("meeting_topic") or "")[:20], "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": clip(p.get("meeting_line", ""), 70), "meeting_why": clip(p.get("meeting_why", ""), 110), "meeting_flip": clip(p.get("meeting_flip", ""), 90),
-                     "survey": {"score": int(p["survey"]["score"]), "good": clip(p["survey"].get("good") or "", 60), "fix": clip(p["survey"].get("fix") or "", 60)} if isinstance(p.get("survey"), dict) and str(p["survey"].get("score")) in "12345" and p["survey"].get("score") else None,
+                     "survey": {"score": int(p["survey"]["score"]), "good": clip(p["survey"].get("good") or "", 60), "fix": clip(p["survey"].get("fix") or "", 60)} if isinstance(p.get("survey"), dict) and str(p["survey"].get("score")) in tuple("12345") else None,
                      "rest": bool(p.get("rest")), "roof": p.get("roof") if isinstance(p.get("roof"), bool) else None, "lesson": clip(p.get("lesson") or "", 80)}
             wk = p.get("work")
             if isinstance(wk, dict) and str(wk.get("finding") or "").strip():
@@ -471,10 +483,13 @@ def check(day=None):
                 if {"야근": 1200 <= lm <= 1320, "조기 퇴근": 900 <= lm <= 1140, "오후 반차": 720 <= lm <= 900}[lv["kind"]]:
                     clean["leave"] = {"kind": lv["kind"], "m": lm, "why": clip(lv.get("why") or "", 60)}
             ev_ = p.get("event")
-            if i.startswith("hr_") and isinstance(ev_, dict) and ev_.get("name") and ev_.get("about") and re.fullmatch(r"\d{4}-\d\d-\d\d", str(ev_.get("date") or "")):
+            if i.startswith("hr_") and isinstance(ev_, dict) and ev_.get("name") and ev_.get("about") and _day(ev_.get("date")):
                 hh = re.match(r"(\d{1,2}):(\d{2})", str(ev_.get("at") or "15:00"))
                 clean["event"] = {"name": str(ev_["name"])[:18], "date": ev_["date"], "m": max(660, min(1080, int(hh[1]) * 60 + int(hh[2]) if hh else 900)), "dur": max(10, min(60, int(ev_.get("dur") or 30))), "place": ev_.get("place") if ev_.get("place") in ("홀", "옥상") else "날씨 보고",
                                   "about": clip(ev_["about"], 120), "open": clip(ev_.get("open") or "", 60), "lines": [clip(x, 50) for x in ev_.get("lines") or [] if str(x).strip()][:4]}
+            sg = p.get("stage")
+            if isinstance(sg, dict) and sg.get("kind") in ("축사", "공연", "장기자랑") and len(str(sg.get("text") or "")) >= 6:
+                clean["stage"] = {"kind": sg["kind"], "text": clip(sg["text"], 70)}
             rq = p.get("request")
             if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정", "인사", "규정") and rq.get("text"):
                 clean["request"] = {"kind": rq["kind"], "text": clip(rq["text"], 160), **({"via": rq["via"]} if rq.get("via") in ("공식", "커피챗", "게시판") else {})}

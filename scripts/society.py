@@ -2149,7 +2149,7 @@ def simulate(day, roster, stocks, cut=None):
         for k in TWICE:
             rec[k] = once(k, rec[k])  # 일정을 다시 짜면서 같은 일이 다른 시각에 또 잡힌 것을 뺀다
         mend(rec, D.ai)
-        again(rec["events"], iso, t0)
+        again(rec["events"], iso, t0, cut, [e for e in base_ev + D.E if e["type"] in ("report", "approve") and not past(e)])
         council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
     council.own_voice(rec["events"], soc.S)
@@ -2216,19 +2216,27 @@ def heal(events, uni):
     return n
 
 
-def again(E, iso, t0):
-    """반려된 보고는 그날 안에 고쳐서 다시 올린다. 일정을 다시 짜면서 재보고가 빠진 것을 아직 오지 않은 가장 이른 빈 시각에 넣는다. 저녁이 다 됐으면 넣지 않는다 (다음 날의 일)."""
+def again(E, iso, t0, cut=None, plan=()):
+    """반려된 보고는 그날 안에 고쳐서 다시 올린다. 일정을 다시 짜면서 재보고가 빠진 것만 챙긴다: 오늘 일정(plan)에 아직 남아 있으면 그때를 기다린다.
+    지금(cut)까지의 일만 넣는다. 재보고를 마친 뒤 오 분 뒤에 결재가 난다. 저녁이 다 됐으면 넣지 않는다 (다음 날의 일)."""
     mm = lambda t: int(t[11:13]) * 60 + int(t[14:16])
     at_ = lambda m: f"{iso}T{m // 60:02d}:{m % 60:02d}+09:00"
-    busy = lambda i, a, b: any(i in (e["actor"], e.get("target"), *(e.get("with") or e.get("with_") or [])) and mm(e["t"]) < b and mm(e["t"]) + (e.get("dur") or 1) > a for e in E)
+    end, now = min(17 * 60 + 40, cut if cut is not None else 1439), mm(t0) + 1
+    busy = lambda i, a, b: any(i in (e["actor"], e.get("target"), *(e.get("with") or e.get("with_") or [])) and mm(e["t"]) < b and mm(e["t"]) + (e.get("dur") or 1) > a for e in [*E, *plan])
     for r in [e for e in E if e["type"] == "reject"]:
-        a, b = r["target"], r["actor"]
-        if any(e["type"] == "approve" and e["actor"] == b and e.get("target") == a and mm(e["t"]) > mm(r["t"]) for e in E):
+        a, b, m0 = r["target"], r["actor"], mm(r["t"])
+        if any(e["type"] == "approve" and e["actor"] == b and e.get("target") == a and mm(e["t"]) > m0 for e in [*E, *plan]):
             continue
-        m = next((m for m in range(max(mm(r["t"]) + 40, mm(t0) + 1), 17 * 60 + 40) if not busy(a, m, m + 7) and not busy(b, m, m + 7)), None)
-        if m:
-            E += [{"t": at_(m), "type": "report", "actor": a, "target": b, "text": "지적하신 대목을 고쳐 왔습니다.", "demo": True, "sim": True, "dur": 5, "dlg": [["A", "지적하신 대목을 고쳐 왔습니다."], ["B", "바뀐 곳만 봅시다."], ["A", "여기입니다. 근거를 바꿨습니다."]]},
-                  {"t": at_(m + 5), "type": "approve", "actor": b, "target": a, "text": "확인했습니다. 이대로 올리세요.", "demo": True, "sim": True, "dur": 1, "dlg": [["A", "확인했습니다. 이대로 올리세요."]]}]
+        rep = next((e for e in E if e["type"] == "report" and e["actor"] == a and e.get("target") == b and mm(e["t"]) > m0), None)
+        if not rep:
+            m = next((m for m in range(max(m0 + 40, now), end + 1) if not busy(a, m, m + 7) and not busy(b, m, m + 7)), None)
+            if m is None:
+                continue
+            rep = {"t": at_(m), "type": "report", "actor": a, "target": b, "text": "지적하신 대목을 고쳐 왔습니다.", "demo": True, "sim": True, "dur": 5, "dlg": [["A", "지적하신 대목을 고쳐 왔습니다."], ["B", "바뀐 곳만 봅시다."], ["A", "여기입니다. 근거를 바꿨습니다."]]}
+            E.append(rep)
+        m = max(mm(rep["t"]) + 5, now)
+        if m <= (cut if cut is not None else 1439):
+            E.append({"t": at_(m), "type": "approve", "actor": b, "target": a, "text": "확인했습니다. 이대로 올리세요.", "demo": True, "sim": True, "dur": 1, "dlg": [["A", "확인했습니다. 이대로 올리세요."]]})
     E.sort(key=lambda e: e["t"])
 
 
@@ -2252,6 +2260,16 @@ def mend(rec, ai):
 
 def evmod_min(e):
     return int(e["t"][11:13]) * 60 + int(e["t"][14:16])
+
+
+def chats_of(d):
+    """그날 에이전트들이 쓴 메신저 대화 (검사를 거쳐 합친 것만 읽는다: 깨진 결정 파일이 갱신을 멈추지 않게)."""
+    import agents
+    try:
+        P = (agents.load(dt.date.fromisoformat(d)) or {}).get("people") or {}
+    except ValueError:
+        return []
+    return [{**p, "id": i} for i, p in P.items() if (p.get("dm") or {}).get("lines") and p["dm"].get("to")]
 
 
 def refill(msgs, said, live):
@@ -2323,7 +2341,7 @@ def export(api, roster, stocks):
         rec.pop("events", None)
         rec.pop("pending", None)  # 아직 오지 않은 답장과 아직 올리지 않은 글은 공개하지 않는다
         rec.pop("board_due", None)
-        said = [(p["id"], p["dm"]["to"], p["dm"]["lines"]) for f in sorted((DATA / "agents" / "decide" / d).glob("*.json")) if f.name[0] != "_" for p in (read_json(f) or {}).get("people", []) if (p.get("dm") or {}).get("lines") and p["dm"].get("to")]
+        said = [(p["id"], p["dm"]["to"], p["dm"]["lines"]) for p in chats_of(d)]
         refill(rec.get("messenger", []), said, rec.get("live") and d == days[-1])
         busy = {}
         for l in sorted(rec.get("log", []), key=lambda l: l["t"]):  # 한 사람이 같은 분에 여러 건을 본 것으로 적힌 지난 기록: 한 건씩 차례로 본 시각으로 편다
@@ -2334,6 +2352,8 @@ def export(api, roster, stocks):
                 l["t"] = f"{l['t'][:11]}{min(m, 1439) // 60:02d}:{min(m, 1439) % 60:02d}{l['t'][16:]}"
         rec.get("log", []).sort(key=lambda l: l["t"])
         voice.level([], rec.get("messenger", []))  # 이미 나간 날의 말끝도 지금의 기준으로 보인다
+        for n in rec.get("notices", []):
+            remarks.proper(n)
         for p in rec.get("board", []):
             p["comments"] = remarks.board(p, d)
             p.pop("said", None)

@@ -96,8 +96,8 @@ _HEDGE = re.compile(r"(^|[.!?] )(?:혹시(?:\.\.\.|…)|저기…|음…) ?")
 
 
 def poise(s, x, day):
-    """머뭇거리는 말머리는 일이 익을수록 드물어진다."""
-    return _HEDGE.sub(r"\1", x) if _HEDGE.search(x) and _h(s["id"] + x) % 100 < ease(s, day) * 100 else x
+    """머뭇거리는 말머리는 일이 익을수록 드물어진다. 그 말뿐이면 그대로 둔다."""
+    return (_HEDGE.sub(r"\1", x) or x) if _HEDGE.search(x) and _h(s["id"] + x) % 100 < ease(s, day) * 100 else x
 
 
 def dress(events, msgs, S, keep, seed):
@@ -161,9 +161,9 @@ def _polite(m):
 # 권하는 말 '-자' → '-ㅂ시다'. '투자', '담당자'처럼 '자'로 끝난 이름씨는 건드리지 않는다
 _STOP = r"(?=[.!?…]+(?:\s|$)|$)"
 _LETS = re.compile(r"(\S*?)(하|리|루|추|기|키|꾸|치|우|내|보|두|쓰|가|놓|넣|찾|읽|받|묶|잡|적|맡|남|나누|세우|빼|떼|재|꺼내|싣|말|르|달)자" + _STOP)
-_NOUN = re.compile(r"(투|관리|대리|처리|심리|수리|배우|소지|유지|참가|평가|전문가|작가|사용|담보|후보|정보|기|흑|적|숫|이|주|독|환|소비|연기|경기|전기|선두|피해|가해|이해관계)자$")
+_NOUN = re.compile(r"(투|관리|대리|처리|심리|수리|배우|소지|유지|참가|평가|전문가|작가|사용|담보|후보|정보|기|흑|적|숫|이|주|독|환|소비|연기|경기|전기|선두|피해|가해|이해관계|남|초보|안내|중재|제보|홍보|통보|배달)자$")
 _LAST = r"(?=[.!?…]*$|[.!?]+\s)"  # 말을 흐리며 이어 가는 '…' 뒤에 말이 더 있으면 끝이 아니다
-_TAIL = [(re.compile(r"((?:는|은|인|던|텐|닌|한|된|른|쁜|큰|긴)데|거든|잖아|지만)" + _LAST), r"\1요"), (re.compile(r"더라" + _LAST), "더라고요"), (re.compile(r"(?<!뭐)(겠|았|었|였|했|됐|랬|렇|하|맞)지" + _LAST), r"\1죠"), (re.compile(r"야지" + _LAST), "야죠"), (re.compile(r"구나" + _LAST), "군요")]
+_TAIL = [(re.compile(r"((?:는|은|인|던|텐|닌|한|된|른|쁜|큰|긴)데|거든|잖아|지만)" + _LAST), r"\1요"), (re.compile(r"더라" + _LAST), "더라고요"), (re.compile(r"(?<!뭐)(겠|았|었|였|했|됐|랬|렇|하|맞)지" + _LAST), r"\1죠"), (re.compile(r"야지" + _LAST), "야죠"), (re.compile(r"(?<!누)(?<!친)구나" + _LAST), "군요")]
 _ME = re.compile(r"(^|[.!?,] )(나는|난|나도|내가|나한테)(?= )")
 
 
@@ -183,8 +183,10 @@ def polite(text, talk=False):
         return text
     text = _LETS.sub(_lets, _END.sub(_polite, text))
     if talk:
+        ask = re.search(r"(어디|뭐|뭘|누구|누가|언제|왜|몇|어떻게)[^.!?…]*더라[.!?…]*$", text)  # 혼잣말로 되묻는 말은 그대로 둔다
         for a, b in _TAIL:
-            text = a.sub(b, text)
+            if not (ask and "더라" in b):
+                text = a.sub(b, text)
         text = _ME.sub(lambda m: m.group(1) + {"나는": "저는", "난": "전", "나도": "저도", "내가": "제가", "나한테": "저한테"}[m.group(2)], text)
     return text
 

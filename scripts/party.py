@@ -126,6 +126,28 @@ def venue(D, e):
     return ROOF, f"낮 기온이 {t}도쯤이고 비 소식이 없어"
 
 
+# 축사: 임원의 성격대로. 짧게 하는 사람, 웃기려는 사람, 숫자를 꺼내는 사람
+SPEECH = {"따뜻": "축하드립니다. 여기 오신 분들 얼굴을 한 분씩 보고 있었습니다. 그게 오늘 제일 좋은 일입니다.", "꼼꼼": "축사를 세 장 써 왔는데 한 줄만 읽겠습니다. 준비한 분들의 손이 보입니다.", "유쾌": "제가 말이 길면 누가 불을 꺼 주십시오. 축하합니다. 끝입니다!",
+          "직설": "길게 하지 않겠습니다. 잘 만들었습니다. 잘 쓰십시오.", "조용": "앞에 서는 일이 서툽니다. 그래도 이 말은 직접 하고 싶었습니다. 고맙습니다."}
+SHOW = {"첼로": "첼로로 짧은 곡 하나 켜 보겠습니다. 다들 아는 곡이 제일 떨립니다.", "피아노": "피아노 치겠습니다. 틀리면 모른 척해 주세요.", "클래식 LP 수집": "가져온 판을 한 장 틀겠습니다. 바늘 내려가는 소리부터 들어 보세요.", "체스": "눈을 가리고 체스를 두겠습니다. 상대하실 분?", "퍼즐": "큐브를 일 분 안에 맞춰 보겠습니다. 시간 재 주세요!",
+        "서예": "큰 붓으로 오늘의 한 글자를 쓰겠습니다. 먹 튀니 앞줄은 조심하세요.", "바둑": "묘수풀이를 내겠습니다. 먼저 맞히는 분께 커피를 삽니다.", "프랑스 요리": "크레프를 한 손으로 뒤집어 보겠습니다. 떨어지면 제가 먹겠습니다.", "마라톤": "제자리에서 한 발로 오래 버티기, 저를 이기실 분 나오세요!", "보드게임": "카드 마술 하나 보여 드리겠습니다. 한 장 골라 주세요."}
+FIT = {"speech": {"open", "day100", "seol", "chuseok", "xmas", "workshop", "own"}, "show": {"open", "day100", "mingle", "xmas", "autumn", "bbq", "ease", "own"}}  # HR이 어울린다고 보는 자리
+
+
+def extra(D, e, lead, m, come, top):
+    """축사와 장기자랑 [(사람, 말)]. 에이전트가 스스로 나서겠다고 한 것(결정의 stage)이 먼저고, 없으면 성향을 따른다. 아무도 나서지 않는 날도 있다."""
+    S, out, r, span = D.S, [], rng("stage", D.day.isoformat(), e["name"]), (m, m + e["dur"])
+    keen = [(i, d["stage"]["text"]) for i, d in D.ai.items() if d.get("stage") and i in S and i != lead and not S[i].get("branch") and (i in come or i in top or D.free(i, *span))]
+    out += keen[:2]
+    if e["kind"] in FIT["speech"] and not any(S[i]["rank"] in ("회장", "부회장", "C-Level", "연구소장", "감사본부장") for i, _ in out):
+        boss = [i for i in ("chairman", "vc", "lab_head", "audit_head", "cio", "ce", "hr_0") if i in S and i != lead and i not in top and (i in come or D.free(i, *span)) and r.random() < .1 + .7 * D.tr[i]["E"]]
+        out += [(i, SPEECH[remarks.temper(S[i])]) for i in boss[:1]]
+    if e["kind"] in FIT["show"] and len(out) < 2:
+        act = [i for i in come if set(S[i].get("hobby") or []) & set(SHOW) and r.random() < .05 + .5 * max(0, D.tr[i]["E"] - .4) + (.2 if {"대담함", "엉뚱함"} & set(S[i]["personality"]) else 0)]
+        out += [(i, SHOW[next(h for h in S[i]["hobby"] if h in SHOW)]) for i in act[:1]]
+    return out
+
+
 WHERE = {HALL: "11F AURUM 홀", ROOF: "옥상정원 행사 테라스"}
 when = lambda m: f"{m // 60:02d}:{m % 60:02d}"
 
@@ -204,7 +226,16 @@ def step(D):
         L.append([str(up.index(top[0])), "틀린 것을 지우지 않는 회사라는 말, 여러분이 지켜 주고 계십니다."])
         if post and e["kind"] == "town":
             L += [["A", f"게시판에 올라온 글입니다. '{post['title']}'"], [str(up.index(top[0])), "답을 미루지 않겠습니다. 이번 주 안에 HR이 공지로 답하게 하겠습니다."]]
-    L += [[str(up.index(i)), x] for i, x in say if i in up] + [["A", closing], ["*", "고맙습니다!"]]
+    more, TOP = extra(D, e, lead, m, come, top), ("회장", "부회장", "C-Level", "연구소장", "감사본부장")
+    for i, _ in more:
+        if i not in up:
+            up = up[:4] + [i] if len(up) < 5 else up
+    L += [[str(up.index(i)), s_] for i, s_ in more if i in up and S[i]["rank"] in TOP]  # 축사
+    L += [[str(up.index(i)), x] for i, x in say if i in up]
+    for i, s_ in more:
+        if i in up and S[i]["rank"] not in TOP:  # 공연과 장기자랑
+            L += [["A", "이번에는 무대에 서겠다는 분이 계십니다."], [str(up.index(i)), s_], ["*", "와, 멋지다!"]]
+    L += [["A", closing], ["*", "고맙습니다!"]]
     D.add(m, "ceremony", lead, place, opening, dur=e["dur"], with_=up + [i for i in come if i not in up], title=title, dlg=L, winners=len(up))
     D.say(m, "행사", f"{WHERE[place]}에서 {title}{'이' if (ord(title[-1]) - 0xAC00) % 28 else '가'} 열렸다. {len(come) + len(top)}명이 왔다.{' ' + why + ' ' + ('밖에서' if place == ROOF else '안에서') + (' 짧게' if e['kind'] in ('open', 'snow') else '') + ' 열었다.' if why else ''}", [lead] + up)
     for i in come + up + [lead]:

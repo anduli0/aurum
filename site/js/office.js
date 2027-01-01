@@ -546,7 +546,7 @@ export async function viewFloor(main, fid, q) {
     if (m === 'sad' || m === 'stern') return show >= .38 ? m : null;
     return m || temper(id); };
   const idx = ORDER.indexOf(fid), br = fl.branch;
-  const near = k => idx >= 0 && ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
+  const near = k => idx >= 0 && ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') && floors.floors.some(f => f.id === ORDER[k]) ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst(), garden = fid === 'RF' ? await api('org/garden.json').catch(() => ({ steps: [] })) : null;
   const keep = !q.get('t') && REPLAY.at && days.includes(REPLAY.at.day) ? REPLAY.at : null; // 다시 보던 시각이 있으면 다른 층에서도 그 시각을 이어 본다
@@ -629,7 +629,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       cv.width = w * dpr; cv.height = (y - GAP) * dpr; cv.style.width = w + 'px'; cv.style.height = y - GAP + 'px'; cv.style.margin = '0'; };
     if (false) {}
     else if (!focus && w < 760 && w / fl.w < .5) { // 휴대폰: 층을 두 줄로 나눈다. 위쪽 방들과 아래쪽 방들을 각각 방 사이에서 끊고, 어긋나는 자리는 복도로 채워 방이 잘리거나 두 번 나오지 않게 한다
-      const [cy, ch] = fl.corridor, cuts = L => L.length ? [...new Set(L.map(r => r.rect[0] + r.rect[2] + 5))].filter(x => x < fl.w - 60) : [fl.w / 2];
+      const [cy, ch] = fl.corridor, cuts = L => { const a = [...new Set(L.map(r => r.rect[0] + r.rect[2] + 5))].filter(x => x < fl.w - 60); return a.length ? a : [fl.w / 2]; }; // 한 줄을 다 쓰는 방뿐이면 가운데서 나눈다
       let best = null; for (const xt of cuts(fl.rooms.filter(r => r.row === 'top'))) for (const xb of cuts(fl.rooms.filter(r => r.row !== 'top'))) { const m = Math.max(xt, xb, fl.w - Math.min(xt, xb)); if (!best || m < best[0]) best = [m, xt, xb]; }
       const [, xt, xb] = best, X1 = Math.max(xt, xb), X0 = Math.min(xt, xb), T = [0, cy], B = [cy + ch, fl.h - cy - ch];
       stack([[0, 0, X1, fl.h, [xt < X1 && [xt, T[0], X1 - xt, T[1]], xb < X1 && [xb, B[0], X1 - xb, B[1]]].filter(Boolean)], [X0, 0, fl.w - X0, fl.h, [xt > X0 && [X0, T[0], xt - X0, T[1]], xb > X0 && [X0, B[0], xb - X0, B[1]]].filter(Boolean)]], 1.9);
@@ -655,7 +655,8 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   const toward = id => { const S0 = stateAt(W, TL, id, st.mode === 'live' ? realT() : st.T); st.hl = id; if (!S0 || S0.away || S0.floor !== fid) return; st.z = Math.max(st.z || 1, 2.4); fit(); stage.scrollLeft = S0.x * scale - stage.clientWidth / 2; stage.scrollTop = S0.y * scale - stage.clientHeight / 2; };
   // 한눈에 보기에서도 엘리베이터를 누르지 않고 한 층씩 오르내린다
   for (const [cls, k, lab] of [['up', idx - 1, '위층'], ['dn', idx + 1, '아래층']]) { if (!near(k)) continue; const b = document.createElement('button'); b.className = `allnav ${cls}`; b.textContent = cls === 'up' ? '▲' : '▼'; b.setAttribute('aria-label', `${lab} ${near(k)}`);
-    b.onclick = () => { KEEPALL = true; location.hash = `#/floor/${near(k)}${st.mode === 'replay' ? `?t=${Math.floor(st.T)}&d=${st.day}` : ''}`; }; main.querySelector('#fwrap').appendChild(b); }
+    b.onclick = () => { KEEPALL = true; location.hash = `#/floor/${near(k)}`; }; // 보던 시각과 속도는 REPLAY 가 이어 준다
+    main.querySelector('#fwrap').appendChild(b); }
   main.querySelector('#allv').onclick = main.querySelector('#allf').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll'); if (KEEPALL) { KEEPALL = false; showAll(true); }
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 
@@ -785,7 +786,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     if (garden) { const stage = st.preview ? 5 : gardenStage(garden, `${st.day}T${hm(T)}`), month = +st.day.slice(5, 7); if (GD?.stage !== stage || GD?.month !== month) bg = null;
       const show = [...TL.by.values()].some(l => l.some(iv => iv.at === 'roof_terrace' && iv.role === 'crowd' && T >= iv.s && T < iv.e));
       const cutter = evs.find(e => e.type === 'ceremony' && e.target === 'roof_terrace' && /개소식/.test(e.title || '') && T >= mins(e.t) - 6 && T < mins(e.t) + (e.dur || 15));
-      GD = { cut: cutter ? (T - mins(cutter.t) - .6) * 5 < 0 ? 0 : (T - mins(cutter.t) - .6) * 5 : null, stage, month, hour, w, style: garden.style || '숲', name: garden.name || (st.preview ? '옥상정원' : ''), fire: show || hour >= 17, grill: show && /바비큐/.test(TL.marks.length ? '' : evs.find(e => e.target === 'roof_terrace')?.title || '') }; }
+      GD = { cut: cutter ? (T - mins(cutter.t) - .6) * 5 < 0 ? 0 : (T - mins(cutter.t) - .6) * 5 : null, stage, month, hour, w, style: garden.style || '숲', name: garden.name || (st.preview ? '옥상정원' : ''), fire: show || hour >= 17, grill: show && evs.some(e => e.target === 'roof_terrace' && /바비큐/.test(e.title || '') && T >= mins(e.t) && T < mins(e.t) + (e.dur || 30)) }; }
     if (!bg || bgHour !== wk) { bg = paintBackground(fl, hour, books, w); bgHour = wk; }
     c.clearRect(0, 0, fl.w, fl.h);
     c.drawImage(bg, 0, 0, fl.w, fl.h);
@@ -924,7 +925,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       c.fillStyle = 'rgba(8,10,22,.26)'; c.fillRect(0, 0, fl.w, fl.h);
       for (const a of actors.values()) if (a.vis && !a.path.length) { const g = c.createRadialGradient(a.x, a.y - 20, 2, a.x, a.y - 20, 50); g.addColorStop(0, 'rgba(255,214,140,.2)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(a.x - 50, a.y - 70, 100, 100); }
     }
-    if (!present && garden) { c.fillStyle = '#b9ad97'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; if (fl.spine) c.fillText(['건물관리본부가 설계를 앞두고 있습니다', '설계안을 바닥에 옮기는 중입니다', '방수와 데크 공사 중입니다', '나무와 꽃을 심는 중입니다', '불을 달고 마무리하는 중입니다', '지금은 올라온 사람이 없습니다'][GD.stage], fl.spine[0] + fl.spine[1] + 14, 64); }
+    if (!present && garden) { c.fillStyle = '#b9ad97'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(['건물관리본부가 설계를 앞두고 있습니다', '설계안을 바닥에 옮기는 중입니다', '방수와 데크 공사 중입니다', '나무와 꽃을 심는 중입니다', '불을 달고 마무리하는 중입니다', '지금은 올라온 사람이 없습니다'][GD.stage], fl.spine ? fl.spine[0] + fl.spine[1] + 14 : 96, fl.spine ? 64 : fl.corridor[0] + fl.corridor[1] / 2 + 4); }
     else if (!present && fl.spine) { // 세로 배치: 엘리베이터 홀 벽에 적는다 (자리와 이름표를 가리지 않게)
       c.fillStyle = '#ffb35c'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(TL.wd === 0 ? '일요일, 사무실이 비어 있습니다' : fl.branch ? '지금은 모두 퇴근했습니다' : '지금은 이 층에 아무도 없습니다', fl.spine[0] + fl.spine[1] + 14, 64);
     } else if (!present && fid !== 'A2') {
@@ -996,7 +997,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       if (a) return showPerson(a, e);
       const far = s => Math.hypot(s.x - x, s.y - 6 - y), seat = roomAt(fl, x, y)?.seats.filter(s => !s.screen && Math.abs(s.x - x) < 34 && y > s.y - 46 && y < s.y + 36).sort((p, q) => far(p) - far(q))[0], S0 = seat && stateAt(W, TL, seat.id, st.T);
       if (seat && (!S0 || S0.away || !S0.floor)) openProfile(seat.id); // 퇴근했거나 출근 전
-      else if (seat) { if (S0.floor === fid) toward(seat.id); else { KEEPALL = true; location.hash = `#/floor/${S0.floor}?hl=${seat.id}${st.mode === 'replay' ? `&t=${Math.floor(st.T)}&d=${st.day}` : ''}`; } } // 빈자리: 그 사람이 지금 있는 층으로
+      else if (seat) { if (S0.floor === fid) toward(seat.id); else { KEEPALL = true; location.hash = `#/floor/${S0.floor}?hl=${seat.id}`; } } // 빈자리: 그 사람이 지금 있는 층으로
       return; }
     if (a && !focus && (a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
     if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
@@ -1020,7 +1021,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       if (!S0 || S0.away || !S0.floor) { openProfile(seat.id); return; } // 퇴근했거나 출근 전
       const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y);
       st.hl = seat.id;
-      if (S0.floor !== fid) location.hash = `#/floor/${S0.floor}?hl=${seat.id}${st.mode === 'replay' ? `&t=${Math.floor(st.T)}&d=${st.day}` : ''}${r2 ? `&room=${r2.id}` : ''}`;
+      if (S0.floor !== fid) location.hash = `#/floor/${S0.floor}?hl=${seat.id}${r2 ? `&room=${r2.id}` : ''}`;
       else if (r2) enter(r2); else { focus = null; fit(); }
       return;
     }
@@ -1072,7 +1073,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
     PACE.w = st.mode === 'live' ? 1 : st.speed;
     PACE.x = st.mode === 'live' ? 1 : st.mode === 'replay' && !st.paused ? st.speed : 1e6; // 멈춰 놓고 볼 때는 그 시각의 말이 그대로 보인다
-    REPLAY.at = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
+    REPLAY.at = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused || st.mode === 'scrub' };
     { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } const f = main.querySelector('#livef'); if (f.hidden !== live) f.hidden = live; if (!live) f.style.top = st.all ? '' : Math.max(document.querySelector('.top').getBoundingClientRect().bottom, document.querySelector('.tape')?.getBoundingClientRect().bottom || 0) + 8 + 'px'; }
     if (st.mode === 'live' && st.day === today) { st.T = realT(); }
     else if (st.mode === 'live') st.mode = 'replay';
@@ -1106,6 +1107,6 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     renderInfo(st.T);
     requestAnimationFrame(frame);
   }
-  if (st.hl) { const a0 = W.seatOf(st.hl); if (a0) setTimeout(() => stage.scrollTo({ left: a0.seat.x * scale - stage.clientWidth / 2 }), 50); }
+  if (st.hl && !st.all) { const a0 = W.seatOf(st.hl); if (a0) setTimeout(() => stage.scrollTo({ left: a0.seat.x * scale - stage.clientWidth / 2 }), 50); }
   requestAnimationFrame(frame);
 }

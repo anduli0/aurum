@@ -74,10 +74,10 @@ class AgainTest(unittest.TestCase):
         import society
         d = "2027-01-04"
         E = [{"t": f"{d}T09:17+09:00", "type": "reject", "actor": "cio", "target": "h", "dur": 2}, {"t": f"{d}T11:01+09:00", "type": "coffee", "actor": "h", "with": ["x"], "dur": 10}]
-        society.again(E, d, f"{d}T11:00")
+        society.again(E, d, f"{d}T11:00", 11 * 60 + 20)
         self.assertEqual([(e["type"], e["t"][11:16]) for e in E[-2:]], [("report", "11:11"), ("approve", "11:16")])
         n = len(E)
-        society.again(E, d, f"{d}T11:30")
+        society.again(E, d, f"{d}T11:20", 11 * 60 + 30)
         self.assertEqual(len(E), n)  # 한 번이면 된다
         late = [{"t": f"{d}T17:30+09:00", "type": "reject", "actor": "cio", "target": "h"}]
         society.again(late, d, f"{d}T17:30")
@@ -173,6 +173,20 @@ class LearnTest(unittest.TestCase):
         x = D.st["edu"]["ask"][0]
         self.assertEqual(x["score"][0], 1)
         self.assertIn(("사례", "사례가 하나도 없었습니다."), x["fix"])
+
+
+class RemarkFitTest(unittest.TestCase):
+    """공지의 댓글은 그 팀에 맞는 말이다."""
+    def test_queue_talk_only_where_people_queue(self):
+        import remarks
+        n = {"title": "[인사] 퀀트팀 직원 4명 채용", "comments": [{"text": "퀀트팀에 줄이 좀 짧아지겠네요.", "re": [{"text": "저도 그러기를 바라고 있습니다."}]}]}
+        remarks.proper(n)
+        self.assertNotIn("줄", n["comments"][0]["text"])
+        c = {"title": "[인사] 6F AURUM 카페 2호점 직원 1명 채용", "comments": [{"text": "AURUM 카페 2호점에 줄이 좀 짧아지겠네요."}]}
+        remarks.proper(c)
+        self.assertIn("줄", c["comments"][0]["text"])
+        quant = next(x for x in remarks.TOPIC if __import__("re").search(x[0], "퀀트팀 직원 4명 채용"))
+        self.assertFalse([a for v in quant[2].values() for a, _ in v if "줄이" in a or "옆자리" in a])
 
 if __name__ == "__main__":
     unittest.main()

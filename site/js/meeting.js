@@ -153,6 +153,7 @@ export function playCeremony(ev, S, info = {}) {
       c.save(); c.translate(x, y + (cheer ? -Math.abs(Math.sin(now * 7 + i)) * 7 : 0)); c.scale(KC, KC); drawChar(c, S.get(id).look, { dir: 'back', t: now + i, cheer, sit: !cheer }); c.restore(); }
     nameTags(c, tg, 14);
     if (cheer || (t >= P.out - .8 && !out)) for (let i = 0; i < 46; i++) { const y = ((now * (90 + i % 5 * 24) + i * 53) % (H + 40)) - 20, x = (i * 97 + Math.sin(now * 2 + i) * 26) % W; c.save(); c.translate(x, y); c.rotate(now * 3 + i); c.fillStyle = ['#e2c27a', '#f4ecd6', '#d9534f', '#9fb4d8'][i % 4]; c.fillRect(-4, -2, 8, 4); c.restore(); } // 색종이
+    if (line && sp != null && line.who !== 'A' && /켜 보겠|치겠습니다|틀겠습니다|부르겠/.test(line.text)) for (let i = 0; i < 9; i++) { const q = (now * .45 + i / 9) % 1; c.globalAlpha = 1 - q; c.fillStyle = ['#e2c27a', '#ffffff', '#f3b6cf'][i % 3]; c.font = `700 ${22 + i % 3 * 6}px serif`; c.textAlign = 'center'; c.fillText(i % 2 ? '♪' : '♫', sp + Math.sin(i * 2.1 + now) * 46 + (i - 4) * 9, FY - 30 - q * 130); c.globalAlpha = 1; }
     if (cheer) { c.font = `700 ${small ? 30 : 32}px "Pretendard Variable"`; c.textAlign = 'center'; const w = c.measureText(line.text).width + 44; c.fillStyle = '#fff3cf'; c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.beginPath(); c.roundRect(cx - w / 2, H - 96, w, 56, 28); c.fill(); c.stroke(); c.fillStyle = '#5a3a12'; c.fillText(line.text, cx, H - 58); }
     else if (line && sp != null) bubble(c, line.who === 'A' ? scene.x : sp, FY - 52 * K, line.text, small, W);
   }

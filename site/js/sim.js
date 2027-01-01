@@ -91,7 +91,7 @@ export function timeline(W, ev, day) {
   const TL = { by, marks, att, day, wd, pres: new Map(), fill: new Map(), soc: ev.some(e => e.sim) };
   for (const id of W.staff.keys()) { // 자동 실행 기록(시세 수집, 집계)은 밤낮 없이 남지만 담당자를 불러내지 않는다: 근무 중일 때만 그 사람이 하는 일로 보인다
     const P = presence(W, TL, id); TL.pres.set(id, P);
-    if (by.has(id)) by.set(id, by.get(id).filter(x => x.demo || P.some(([a, b]) => x.s >= a && x.s <= b))); }
+    if (by.has(id)) by.set(id, by.get(id).filter(x => P.some(([a, b]) => x.s >= a - 1 && x.s <= b + 1))); }
   buildBreaks(W, TL);
   return TL;
 }
