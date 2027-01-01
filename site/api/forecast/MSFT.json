@@ -13,13 +13,13 @@
   "msft_biz"
  ],
  "head": "head_bigtech",
- "price": 462.17,
- "price_date": "2026-12-30",
+ "price": 457.31,
+ "price_date": "2026-12-31",
  "live": false,
  "band": 50,
  "quote_time": "2027-01-01T06:00+09:00",
  "early": false,
- "obs": 2512,
+ "obs": 2513,
  "tags": [
   "휴장"
  ],
@@ -51,7 +51,7 @@
    "prev_median": 462.72,
    "band": 50,
    "conf_hit": 53.4,
-   "chg": -0.9,
+   "chg": 0.1,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 464.15,
    "band": 50,
    "conf_hit": 49.1,
-   "chg": 0.4,
+   "chg": 1.5,
    "status": "진행 중",
    "actual": null
   },
@@ -93,7 +93,7 @@
    "prev_median": 468.82,
    "band": 50,
    "conf_hit": 58.2,
-   "chg": 1.4,
+   "chg": 2.5,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 475.91,
    "band": 50,
    "conf_hit": 66.4,
-   "chg": 3.0,
+   "chg": 4.1,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 490.4,
    "band": 50,
    "conf_hit": 73.2,
-   "chg": 6.1,
+   "chg": 7.2,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 521.84,
    "band": 50,
    "conf_hit": 73.2,
-   "chg": 11.8,
+   "chg": 12.9,
    "status": "미성숙",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 555.17,
    "band": 50,
    "conf_hit": 73.2,
-   "chg": 18.9,
+   "chg": 20.2,
    "status": "미성숙",
    "actual": null
   },
@@ -198,15 +198,15 @@
    "prev_median": 628.49,
    "band": 50,
    "conf_hit": 73.2,
-   "chg": 36.0,
+   "chg": 37.4,
    "status": "미성숙",
    "actual": null
   }
  ],
  "facts": [
-  "최근 20거래일 종가 수익률 -2.8% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
-  "연환산 변동성은 최근(EWMA) 32%, 장기 28%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
-  "52주 고점 대비 -16.8%, 저점 대비 +31.0% 위치다 [1]."
+  "최근 20거래일 종가 수익률 -4.0% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 31%, 장기 28%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -17.7%, 저점 대비 +29.6% 위치다 [1]."
  ],
  "counter": [
   "종가가 1개월 절반 확률 범위($436.78~$493.24)을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.",
@@ -433,7 +433,7 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 223억 달러. 최근 14일 관련 보도 8건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 223억 달러. 최근 14일 관련 보도 7건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-30T08:23+00:00",
@@ -455,44 +455,44 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 356억 달러, 매출의 10.7%. 최근 14일 관련 보도 29건을 분류했다.",
+   "note": "연구개발비 356억 달러, 매출의 10.7%. 최근 14일 관련 보도 33건을 분류했다.",
    "links": [
     {
-     "at": "2026-12-31T01:29+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbE1IbXdzdmQwUXFUVE9aMGFiTW9ka2JKdTlMTWliUmFqc0hYUDc4UUE2RHFoOEpMUnp0R0xSM2ItTnN1NndScmZMUU5WTlhvYTlvWlp1YkU5YzM5aFVCTE05d3E2V3VfTVVIZmpOODVtYTRaMV93U1NraGFhTVRYc2U4T0k5aDRMaF9RR3ltUmhYMjJsVnM2eEdFMmNDT2ZUM2xuWFphMkk?oc=5"
+     "at": "2026-12-31T15:33+00:00",
+     "source": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0tsRHVBQ3ZuRVZxSjE2VUI1Y3Ffdmszam5maDh4emZVdkdYUmZ1S2tGM1h4ZmYwQzhtR1E3QmNxeXdOZ2xuTjFFNDRIbkVGdnJKaFRzWHJMNEVrbHJMT2hkdGpNcXB2YjQtckN0NVlUMGRGcUtmNFZ0bTZJOXMtbTRuX2VDSmQ3ajdHbTRpYWstalNRbGljcE5VNGVPWU9SR2xKRVVMYjkyY2ViYmpTT1lDYlhnaTB4em9ZaHB3?oc=5"
     },
     {
-     "at": "2026-12-30T20:22+00:00",
+     "at": "2026-12-31T13:37+00:00",
      "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSzFUdF9YX0RQQWVidVJpaG55dmt4R2c2Z3NmM3RfdWtqc0VQdnlWYlFRMlo5NDFJOVZZVThpcXMzQURncFZWSlBlQTF1MzVrd1NWQ21pZE83ZWZDQlBzdUZZa2NKckhGRWJrNVkxbFdnSnNMODdHczJkaXRfQXNKQ2FwMU8ySXZQa0F4OVZMbFZ5d3JOa0RPampfSi1ONmJYY1QtVQ?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQb2Q2eTAyRWQzZWFqX1BuQ2s5S1VYT0QxQ24yUnlOcklZZDRVcDRfMmVtbEthQlpXQUR6UTVyaHVIODdTV0tickZpNVAzMlJqRWFyX0J4OV9FcjNySTl2am4yOFdtZlJ0SDdMN0c3NW5id3RWdW9VTzdPelpCbkh5eU9rN0p1WFE3NmtGZXJ0aF80bEg2QkJyc1Y3OXZYVHctUnFweXM1RVdkSTlxeW1yME9GeHRHa2xzaUItOW5YRENtLUNxU3VqRng4bUdOdGFUQ01zdHdfdWMzYlRrNlRHd2pZS1JPV252RUx4MQ?oc=5"
     },
     {
-     "at": "2026-12-30T18:11+00:00",
-     "source": "TipRanks",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOTElRWUZZSENkY2R3MVJPaDBEZElfdzRvdFlsV21HOUJRT3Baa3VqdkxvQUVTTl9BSTBEdjJyWmJhaXFscUxRb0tXd2dOSkdmbW1MakpCaUk5Y2FtSjRvQjZyT1NDNkNua3JxU1RSeVRHb0Jsd1lpZ0l3a2MyeGhjMlJFYXlLaVVfSzU1a3ZkRUoycHIwSlMxZTM5ai10MlpZVHF6dENCa1B3NVV0?oc=5"
+     "at": "2026-12-31T11:16+00:00",
+     "source": "Moomoo",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSTFNLU40U21TaTRYc1IzbmRqNFJpbDBlbFdoYk5OaTJvMDQtRnAybjh3R2JaVXhRbmJ6TDZwYk85UTZpdVRnM0Z5OEdyMzdWRFE2MUdMX1BrbzhYVFlmQ1RDenZnY3RlN24wUGZzLW03WDNrTVpyeDJUb1FfeEhrcHpMMVZxcm1zZzdVRkk4eHFqUmp0cVRqNUNXbUYxVUd5T0E?oc=5"
     }
    ]
   },
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 923억 달러, 1년 전보다 19% 늘었다. 최근 14일 관련 보도 7건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 923억 달러, 1년 전보다 19% 늘었다. 최근 14일 관련 보도 8건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
+    {
+     "at": "2026-12-31T14:58+00:00",
+     "source": "Traders Union",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbjc0TGdxYlhfN2ZCNHMzX3U1MDNPRmdndkdaQnljNU1fNVJCcWs1c1hZUTlNenphS3RPaGxyLTQ5SjlWTmplMFNHTUtRLUZCVk9SenRiak1WdHl0aHNhclpFaEpyQWEwdUJ3VzhGRDJyVVk0bmRSd0NrYWdMdlZ2bUk1azl2TUx2eUg1TTN2ajJ6WThr?oc=5"
+    },
     {
      "at": "2026-12-30T17:15+00:00",
      "source": "Traders Union",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONzh0QzJOaHBFS2RXODJjcFBYdjJYVzVMOFdnUS1RbU9CYlZ4a3FVRTY3WDlXNndvdUEwOUxaVnR1M3Ryd2RjekNlT0g3c2REc1pQOWxpbjN5TVcwMjRmcER2Nnd1aFNhWGpzbC1HRmE0VTlBdjdGVkluVW9NdFVJYldEdGRTeGw0OVA0QzNqb2lHM0Y0?oc=5"
     },
     {
-     "at": "2026-12-29T09:45+00:00",
-     "source": "Barron's",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQakVtN2FZeFBzNU9sQndoankyQ0RXTktPczk3NzNGVmZ1Q0ZpTHRRLWJPREx0dzdZQzNDZGcwRXQ1V3B5dTVvdm9YMVRQcHlUUEtqdVh3Y2xkRE5zTjVRUnhmYU9HLWFOQ19IbEZWN0FNVm8tNVBWYU9Kd2lOVE4wYllUOTdHcHVoc0c4?oc=5"
-    },
-    {
-     "at": "2026-12-28T20:04+00:00",
-     "source": "Benzinga",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdDF2Rk81dFc2TGdlTS1CQmJ5Yk1fb1I4YUlyVkpTVlNpZmstQV9TSG90YWlVeHNpeTg4MXdTZUhmTE1Oa0dDd3ByczRnVC12MkY5aVdjbHVSNmRCUDBHWVI1ODlPakRUNHRjZkhpQTNDN0dXR21iWXB2ejJDdFZwRlNFaERtQjlNNkJLX19FT3RQcVYxd0JtVFFmdlhESHBsTUd0STV4NkFXMUZ0QlZLSWxsQ3FROF9WRHBnYkMtRUNHTjZO?oc=5"
+     "at": "2026-12-30T16:35+00:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vYjNHbXYzZ19ia2VBcDNoVGExRFg0TkozNG1DWW9Eejh3Y0cxUVprbjBfbFR6MmFsaVNoM1pOcklYODJfTWJNMmVFbmxTTm5Gb1dlRkt5cnZnRThsWnZHVndITG9ES3ZhVFQ0cEp0NkppX1RsR1E?oc=5"
     }
    ]
   },
@@ -511,19 +511,19 @@
   {
    "item": "섹터 위치",
    "state": "확인",
-   "note": "빅테크·플랫폼 섹터는 20거래일 동안 평균 +0.1% 움직여 S&P 500보다 1.9%p 앞섰습니다. 다섯 섹터 가운데 2번째이고, 5종목 중 2종목이 50일 평균 위에 있습니다.",
+   "note": "빅테크·플랫폼 섹터는 20거래일 동안 평균 +0.0% 움직여 S&P 500보다 1.8%p 앞섰습니다. 다섯 섹터 가운데 2번째이고, 5종목 중 2종목이 50일 평균 위에 있습니다.",
    "links": []
   },
   {
    "item": "차트·거래량",
    "state": "확인",
-   "note": "마이크로소프트의 종가는 200일 평균보다 +2.4%, 50일 평균보다 -5.9% 떨어져 있습니다. 이동평균이 서로 엇갈린 상태입니다. 마이크로소프트에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 483.21~497.73이고 전체 거래량의 20%가 여기서 오갔습니다. 지금 종가 462.17는 그 아래에 있습니다. 마이크로소프트의 마지막 거래일 거래량은 20일 평균의 0.6배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.11배입니다.",
+   "note": "마이크로소프트의 종가는 200일 평균보다 +1.2%, 50일 평균보다 -6.6% 떨어져 있습니다. 이동평균이 서로 엇갈린 상태입니다. 마이크로소프트에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 483.21~497.73이고 전체 거래량의 20%가 여기서 오갔습니다. 지금 종가 457.31는 그 아래에 있습니다. 마이크로소프트의 마지막 거래일 거래량은 20일 평균의 0.6배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.16배입니다.",
    "links": []
   },
   {
    "item": "계량 신호",
    "state": "확인",
-   "note": "마이크로소프트의 지금(20일 수익률 -2.8%, 60일 수익률 -12.0%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 12번이고 가운데 값은 +2.1%였습니다. 마이크로소프트를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +10%, 그냥 들고 있었으면 +10%였습니다. 규칙이 시장에 들어가 있던 날은 51%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "note": "마이크로소프트의 지금(20일 수익률 -4.0%, 60일 수익률 -13.6%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 12번이고 가운데 값은 +3.1%였습니다. 마이크로소프트를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +9%, 그냥 들고 있었으면 +9%였습니다. 규칙이 시장에 들어가 있던 날은 51%입니다. 수수료와 세금은 넣지 않았습니다.",
    "links": []
   },
   {
@@ -590,7 +590,6 @@
  "next_event": "미확인 (실적 일정 제공처 미연동)",
  "chart": {
   "d": [
-   "2025-12-17",
    "2025-12-18",
    "2025-12-19",
    "2025-12-22",
@@ -849,10 +848,10 @@
    "2026-12-24",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "c": [
-   476.12,
    483.98,
    485.92,
    484.92,
@@ -1111,7 +1110,8 @@
    466.63,
    463.73,
    461.84,
-   462.17
+   462.17,
+   457.31
   ]
  },
  "history": [
@@ -1987,8 +1987,8 @@
    "mae": 0.78,
    "rw_mae": 0.78,
    "skill": 0.0,
-   "hit": 52.8,
-   "cover": 67.6,
+   "hit": 52.6,
+   "cover": 67.8,
    "pin": 0.364,
    "enough": true
   },
@@ -2000,7 +2000,7 @@
    "skill": 0.0,
    "hit": 51.6,
    "cover": 59.4,
-   "pin": 0.574,
+   "pin": 0.575,
    "enough": true
   },
   "1w": {
@@ -2009,7 +2009,7 @@
    "mae": 3.09,
    "rw_mae": 3.1,
    "skill": 0.0,
-   "hit": 53.6,
+   "hit": 53.4,
    "cover": 56.0,
    "pin": 1.376,
    "enough": true
@@ -2022,7 +2022,7 @@
    "skill": -0.011,
    "hit": 46.7,
    "cover": 48.8,
-   "pin": 3.045,
+   "pin": 3.046,
    "enough": false
   },
   "3m": {
@@ -2033,7 +2033,7 @@
    "skill": -0.007,
    "hit": 55.3,
    "cover": 44.3,
-   "pin": 5.52,
+   "pin": 5.519,
    "enough": false
   },
   "6m": {
@@ -2050,12 +2050,12 @@
   "12m": {
    "n": 249,
    "n_eff": 1.0,
-   "mae": 11.96,
-   "rw_mae": 8.1,
-   "skill": -0.476,
-   "hit": 36.9,
+   "mae": 11.99,
+   "rw_mae": 8.08,
+   "skill": -0.483,
+   "hit": 36.5,
    "cover": 83.9,
-   "pin": 6.056,
+   "pin": 6.061,
    "enough": false
   }
  },

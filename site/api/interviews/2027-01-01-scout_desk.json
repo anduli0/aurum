@@ -1,0 +1,279 @@
+{
+ "id": "2027-01-01-scout_desk",
+ "where": "신종목발굴팀",
+ "cast": [
+  {
+   "id": "x0",
+   "title": "지원자 Helena",
+   "name": "Helena Yardley",
+   "look": {
+    "g": "f",
+    "skin": "#cf976c",
+    "hair": "#1c1612",
+    "style": "long",
+    "eyes": "#1f1a18",
+    "eye": "droopy",
+    "brow": "worried",
+    "mouth": "open",
+    "face": "round",
+    "h": 0.95,
+    "suit": "#b48d5c",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#2f5a3f",
+    "tie_kind": "none",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f7b0a0",
+    "hairpin": "ribbon",
+    "glasses": null,
+    "acc": [
+     "pearls",
+     "watch"
+    ]
+   },
+   "personality": [
+    "섬세함",
+    "쿨함",
+    "엉뚱함"
+   ],
+   "pid": "x0"
+  },
+  {
+   "id": "c0",
+   "title": "지원자 Sebastian",
+   "name": "Sebastian Talbot",
+   "look": {
+    "g": "m",
+    "skin": "#a8714b",
+    "hair": "#e3cfa0",
+    "style": "curly",
+    "eyes": "#55505e",
+    "eye": "round",
+    "brow": "soft",
+    "mouth": "smile",
+    "face": "long",
+    "h": 0.96,
+    "suit": "#3a2f3f",
+    "pattern": "plain",
+    "vest": true,
+    "tie": "#d06a4a",
+    "tie_kind": "tie",
+    "shoes": "#5b3a24",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f29aa8",
+    "hairpin": null,
+    "glasses": null,
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "personality": [
+    "고집 셈",
+    "느긋함",
+    "열정적"
+   ],
+   "pid": "c0"
+  },
+  {
+   "id": "c1",
+   "title": "지원자 Sebastian",
+   "name": "Sebastian Wexford",
+   "look": {
+    "g": "m",
+    "skin": "#fde6d6",
+    "hair": "#2e211a",
+    "style": "wavy",
+    "eyes": "#6b4a2a",
+    "eye": "round",
+    "brow": "worried",
+    "mouth": "smile",
+    "face": "round",
+    "h": 1.05,
+    "suit": "#22303f",
+    "pattern": "check",
+    "vest": false,
+    "tie": "#7a1f2b",
+    "tie_kind": "bow",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f29aa8",
+    "hairpin": null,
+    "glasses": "square",
+    "acc": [
+     "square",
+     "watch"
+    ]
+   },
+   "personality": [
+    "호기심 많음",
+    "자유분방",
+    "승부욕 강함"
+   ],
+   "pid": "c1"
+  }
+ ],
+ "rounds": [
+  {
+   "t": "2027-01-01T11:00+09:00",
+   "title": "신종목발굴팀 2차 면접",
+   "target": "edu_room",
+   "dur": 16,
+   "actor": "hr_5",
+   "with": [
+    "scout_0",
+    "hr_1",
+    "x0",
+    "c0",
+    "c1"
+   ],
+   "dlg": [
+    [
+     "A",
+     "안녕하세요, 채용 담당 Miru입니다. 혹시... 물 한 잔 먼저 드릴까요?"
+    ],
+    [
+     "A",
+     "신종목발굴팀 면접을 시작하겠습니다. 한 분씩 소개 부탁드립니다."
+    ],
+    [
+     "2",
+     "Helena Yardley입니다. 경영학을 전공했고, 첫 일은 벤처캐피털 심사역, 직전은 성장투자 펀드 수석 심사역입니다."
+    ],
+    [
+     "3",
+     "Sebastian Talbot입니다. 경제학을 전공했고, 직전 경력은 벤처캐피털 심사역입니다."
+    ],
+    [
+     "4",
+     "Sebastian Wexford입니다. 경제학을 전공했고, 첫 일은 AI 스타트업 창업 멤버, 직전은 시리즈 B 스타트업 CFO입니다."
+    ],
+    [
+     "0",
+     "좋아 보이는 회사를 떨어뜨려 본 적이 있습니까?"
+    ],
+    [
+     "2",
+     "웬만하면 가능성을 보고 올리는 편입니다."
+    ],
+    [
+     "0",
+     "조금 더 구체적으로 말씀해 주시겠어요?"
+    ],
+    [
+     "2",
+     "음… 그건 더 생각해 보겠습니다."
+    ],
+    [
+     "3",
+     "매출은 두 배가 됐는데 받을 돈은 세 배가 된 곳이었습니다. 아쉬웠지만 뺐습니다."
+    ],
+    [
+     "4",
+     "공시 원문을 읽다 보니 가장 큰 고객이 대표의 친척 회사였습니다."
+    ],
+    [
+     "1",
+     "같이 일한 분들은 본인을 어떤 사람이라고 하던가요?"
+    ],
+    [
+     "2",
+     "강점은 남들이 안 보는 각주를 읽는다는 점, 약점은 메모가 본인만 알아보는 암호다는 점이라고요."
+    ],
+    [
+     "3",
+     "강점은 남들이 안 보는 각주를 읽는다는 점, 약점은 칭찬에 약하다는 점이라고요."
+    ],
+    [
+     "4",
+     "강점은 회의를 20분 안에 끝낸다는 점, 약점은 회의가 길어지면 낙서를 한다는 점이라고요."
+    ],
+    [
+     "A",
+     "혹시... 저희에게 궁금한 점 있으세요?"
+    ],
+    [
+     "2",
+     "제가 한 일이 돌아오면 이유를 들을 수 있습니까?"
+    ],
+    [
+     "0",
+     "문장 단위로 적어 드립니다. 그게 이 회사의 규칙입니다."
+    ],
+    [
+     "A",
+     "오늘 긴 시간 고맙습니다. 결과는 제가 직접 연락드리겠습니다."
+    ]
+   ],
+   "minutes": [
+    "지원 24건 가운데 서류로 8명을 불렀다. 녹화에는 3명만 담았다.",
+    "Helena Yardley: 직무 56점, 팀과의 호흡 72점. 경력은 좋으나 이 자리의 질문에 답이 얕았다.",
+    "Sebastian Talbot: 직무 89점, 팀과의 호흡 94점. 임원 면접으로 올린다.",
+    "Sebastian Wexford: 직무 83점, 팀과의 호흡 87점. 임원 면접으로 올린다."
+   ]
+  },
+  {
+   "t": "2027-01-01T11:19+09:00",
+   "title": "신종목발굴팀 3차 임원 면접",
+   "target": "cio_office",
+   "dur": 10,
+   "actor": "cio",
+   "with": [
+    "hr_5",
+    "c0",
+    "c1"
+   ],
+   "dlg": [
+    [
+     "0",
+     "신종목발굴팀 최종 후보입니다. 2차 기록은 앞에 두었습니다."
+    ],
+    [
+     "A",
+     "읽었습니다. 저는 두 가지만 묻겠습니다. 왜 여기입니까?"
+    ],
+    [
+     "1",
+     "제 이름으로 쓴 글이 채점된다는 점이 무섭고, 그래서 오고 싶었습니다."
+    ],
+    [
+     "2",
+     "전 직장에서는 결론이 먼저 있었습니다. 여기는 근거가 먼저라고 들었습니다."
+    ],
+    [
+     "A",
+     "예측이 크게 틀린 날, 무엇을 합니까?"
+    ],
+    [
+     "1",
+     "팀에 먼저 말합니다. 숨기면 두 번 틀리게 됩니다."
+    ],
+    [
+     "2",
+     "먼저 제가 무엇을 안 봤는지 찾습니다. 운이 나빴다는 말은 마지막에 합니다."
+    ],
+    [
+     "A",
+     "몇 가지는 와서 배우면 됩니다. 함께 일해 봅시다."
+    ],
+    [
+     "0",
+     "넵! 바로 품의 올리겠습니다."
+    ]
+   ],
+   "minutes": [
+    "CIO 의견: 합격. Sebastian Talbot, Sebastian Wexford 외 2명."
+   ]
+  }
+ ]
+}

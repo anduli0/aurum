@@ -13,13 +13,13 @@
   "alab_biz"
  ],
  "head": "head_semi",
- "price": 195.03,
- "price_date": "2026-12-30",
+ "price": 193.04,
+ "price_date": "2026-12-31",
  "live": false,
  "band": 50,
  "quote_time": "2027-01-01T06:00+09:00",
  "early": false,
- "obs": 698,
+ "obs": 699,
  "tags": [
   "휴장"
  ],
@@ -51,7 +51,7 @@
    "prev_median": 195.26,
    "band": 50,
    "conf_hit": 53.7,
-   "chg": -0.9,
+   "chg": 0.1,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 196.01,
    "band": 50,
    "conf_hit": 52.7,
-   "chg": -0.5,
+   "chg": 0.5,
    "status": "진행 중",
    "actual": null
   },
@@ -93,7 +93,7 @@
    "prev_median": 197.98,
    "band": 50,
    "conf_hit": 54.2,
-   "chg": 0.5,
+   "chg": 1.5,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 200.97,
    "band": 50,
    "conf_hit": 68.9,
-   "chg": 2.0,
+   "chg": 3.0,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 207.09,
    "band": 50,
    "conf_hit": 78.1,
-   "chg": 5.1,
+   "chg": 6.2,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 220.31,
    "band": 50,
    "conf_hit": 78.1,
-   "chg": 11.8,
+   "chg": 12.9,
    "status": "미성숙",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 234.38,
    "band": 50,
    "conf_hit": 78.1,
-   "chg": 19.0,
+   "chg": 20.2,
    "status": "미성숙",
    "actual": null
   },
@@ -198,15 +198,15 @@
    "prev_median": 265.4,
    "band": 50,
    "conf_hit": 78.1,
-   "chg": 34.7,
+   "chg": 36.1,
    "status": "미성숙",
    "actual": null
   }
  ],
  "facts": [
-  "최근 20거래일 종가 수익률 -13.8% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
-  "연환산 변동성은 최근(EWMA) 109%, 장기 96%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
-  "52주 고점 대비 -59.6%, 저점 대비 +94.5% 위치다 [1]."
+  "최근 20거래일 종가 수익률 -7.0% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 106%, 장기 96%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -60.0%, 저점 대비 +92.5% 위치다 [1]."
  ],
  "counter": [
   "종가가 1개월 절반 확률 범위($159.13~$236.53)을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.",
@@ -434,8 +434,13 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 3억 달러, 매출의 35.7%. 최근 14일 관련 보도 17건을 분류했다.",
+   "note": "연구개발비 3억 달러, 매출의 35.7%. 최근 14일 관련 보도 14건을 분류했다.",
    "links": [
+    {
+     "at": "2027-01-01T03:13+00:00",
+     "source": "Simply Wall St",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYnlpX3B0WDNLdlpFM1hrdXVKM1R3MkVQYlJ5X3RQVlJYa09uc2M0LTc0cUtZNnBxYVg0aWdDR2ppQ2ZvekZUMGFZTndscXItclpQQWFyUi1oblVOUmk5ZmQ5YTQ0UmdmNVhVbWQzZ0NFQ1hKQ0lJeWJ4d3FURzk0Y29UVW14WVFWVWQtaHpUTmQySmRPaFZzVzE0NFQ2SnVucVhVcGdQYjNJZ2pROHY4ZkpZTUwxTVdRSkIxdl9aZXBKaktlYU1OY2JUaV9rYTFsVjJ2bExR0gHbAUFVX3lxTE1QNHc5UnJyUlA1QzhRcHVpT0hrcGQ1TXF2ZEhPNjN6dFVRYlhHaUYwc2ExUTd1OThBUkZXajhjUF9fdkt3TWJGY0RhZDRVcUxtcXdkYTk5UHNzUFJhQzI1cTc0bmFlSmVMY3BoNV9VMlRpTWNFd0pkWG10S3RVd2hyLU9PZTNJUE9NWGZKVDhKZFVSUU5SNnBlUE1Ea3pOTTZQdUFFbThoUFE1NWF5SU9CWWdnc2ctM0hoVEZTSWxsaXo2dnkybTRpOUV3MmV0SG5VMEdSQ2l3YWVObw?oc=5"
+    },
     {
      "at": "2026-12-30T15:14+00:00",
      "source": "kalkine.com",
@@ -445,11 +450,6 @@
      "at": "2026-12-30T13:35+00:00",
      "source": "AOL.co.uk",
      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBRU2x2UGd4NUV5YzBqVnE3UFBlcG16TXhRbVhZVUluc1pKN0ZhUDJkN19JR2ZiT1VGVGJ6V202a2RIbjFuQ3FQRWxpanNjM0F3R1BHNkhEZzVPa0lKb2pjeXBMTF81Zl9oVW9oU2M2VVVSbEpFRnc?oc=5"
-    },
-    {
-     "at": "2026-12-30T13:15+00:00",
-     "source": "The Motley Fool",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSzJ0ZzY3blVBdVJWYVI0UnhCcDEwWGNBeVNzX1JlZUJLcE5FWjRUMFQxeFdPcTl5Q2Y4Y05LVlVQWHNXV3BucUc2aHBzcUxldjhDdWdCWUUycWVrZHNVanVtVklvaWZKRTVQcW5PM0pYWHRzOEJsNncwNGNJclNDczZYczB4d1hpSFcxT0hCMndMSzNEVUphSjFObzh3aFhINkZ3MzhLblg0Zw?oc=5"
     }
    ]
   },
@@ -478,7 +478,7 @@
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 54건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 53건으로 흐름만 봤다.",
    "links": []
   },
   {
@@ -490,19 +490,19 @@
   {
    "item": "섹터 위치",
    "state": "확인",
-   "note": "반도체 섹터는 20거래일 동안 평균 -8.1% 움직여 S&P 500보다 6.2%p 뒤졌습니다. 다섯 섹터 가운데 5번째이고, 6종목 중 0종목이 50일 평균 위에 있습니다.",
+   "note": "반도체 섹터는 20거래일 동안 평균 -6.4% 움직여 S&P 500보다 4.6%p 뒤졌습니다. 다섯 섹터 가운데 5번째이고, 6종목 중 0종목이 50일 평균 위에 있습니다.",
    "links": []
   },
   {
    "item": "차트·거래량",
    "state": "확인",
-   "note": "아스테라랩스의 종가는 200일 평균보다 -27.3%, 50일 평균보다 -11.3% 떨어져 있습니다. 종가, 20일, 50일, 200일 평균이 아래에서부터 차례로 놓인 내림 배열입니다. 아스테라랩스에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 284.63~302.16이고 전체 거래량의 14%가 여기서 오갔습니다. 지금 종가 195.03는 그 아래에 있습니다. 아스테라랩스의 마지막 거래일 거래량은 20일 평균의 0.5배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 0.90배입니다.",
+   "note": "아스테라랩스의 종가는 200일 평균보다 -28.2%, 50일 평균보다 -11.5% 떨어져 있습니다. 종가, 20일, 50일, 200일 평균이 아래에서부터 차례로 놓인 내림 배열입니다. 아스테라랩스에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 284.63~302.16이고 전체 거래량의 14%가 여기서 오갔습니다. 지금 종가 193.04는 그 아래에 있습니다. 아스테라랩스의 마지막 거래일 거래량은 20일 평균의 0.6배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.05배입니다.",
    "links": []
   },
   {
    "item": "계량 신호",
    "state": "확인",
-   "note": "아스테라랩스의 지금(20일 수익률 -13.8%, 60일 수익률 -46.2%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 13번이고 가운데 값은 +11.6%였습니다. 아스테라랩스를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +58%, 그냥 들고 있었으면 +47%였습니다. 규칙이 시장에 들어가 있던 날은 48%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "note": "아스테라랩스의 지금(20일 수익률 -7.0%, 60일 수익률 -50.5%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 11번이고 가운데 값은 +12.2%였습니다. 아스테라랩스를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +56%, 그냥 들고 있었으면 +43%였습니다. 규칙이 시장에 들어가 있던 날은 48%입니다. 수수료와 세금은 넣지 않았습니다.",
    "links": []
   },
   {
@@ -545,7 +545,6 @@
  "next_event": "미확인 (실적 일정 제공처 미연동)",
  "chart": {
   "d": [
-   "2025-12-17",
    "2025-12-18",
    "2025-12-19",
    "2025-12-22",
@@ -804,10 +803,10 @@
    "2026-12-24",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "c": [
-   140.24,
    145.88,
    164.4,
    172.62,
@@ -1066,7 +1065,8 @@
    207.05,
    208.85,
    197.75,
-   195.03
+   195.03,
+   193.04
   ]
  },
  "history": [
@@ -1950,67 +1950,67 @@
   "close": {
    "n": 500,
    "n_eff": 500.0,
-   "mae": 4.57,
-   "rw_mae": 4.57,
+   "mae": 4.56,
+   "rw_mae": 4.56,
    "skill": -0.0,
-   "hit": 51.8,
+   "hit": 51.6,
    "cover": 60.4,
-   "pin": 2.057,
+   "pin": 2.056,
    "enough": true
   },
   "1w": {
    "n": 496,
    "n_eff": 99.2,
-   "mae": 10.35,
-   "rw_mae": 10.34,
+   "mae": 10.36,
+   "rw_mae": 10.35,
    "skill": -0.001,
    "hit": 52.4,
    "cover": 57.7,
-   "pin": 4.595,
+   "pin": 4.599,
    "enough": true
   },
   "1m": {
    "n": 480,
    "n_eff": 22.9,
-   "mae": 23.23,
-   "rw_mae": 23.09,
+   "mae": 23.19,
+   "rw_mae": 23.05,
    "skill": -0.006,
    "hit": 48.3,
-   "cover": 47.9,
-   "pin": 10.084,
+   "cover": 48.1,
+   "pin": 10.072,
    "enough": false
   },
   "3m": {
    "n": 438,
    "n_eff": 7.0,
-   "mae": 38.58,
-   "rw_mae": 38.0,
+   "mae": 38.46,
+   "rw_mae": 37.88,
    "skill": -0.015,
    "hit": 49.8,
    "cover": 47.3,
-   "pin": 16.976,
+   "pin": 16.922,
    "enough": false
   },
   "6m": {
    "n": 375,
    "n_eff": 3.0,
-   "mae": 50.03,
-   "rw_mae": 49.99,
+   "mae": 50.21,
+   "rw_mae": 50.16,
    "skill": -0.001,
    "hit": 74.4,
-   "cover": 32.0,
-   "pin": 21.004,
+   "cover": 31.7,
+   "pin": 21.067,
    "enough": false
   },
   "12m": {
    "n": 249,
    "n_eff": 1.0,
-   "mae": 41.54,
-   "rw_mae": 44.89,
+   "mae": 41.5,
+   "rw_mae": 44.85,
    "skill": 0.075,
    "hit": 100.0,
    "cover": 65.5,
-   "pin": 18.531,
+   "pin": 18.51,
    "enough": false
   }
  },

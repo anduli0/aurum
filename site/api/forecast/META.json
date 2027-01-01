@@ -13,13 +13,13 @@
   "meta_biz"
  ],
  "head": "head_bigtech",
- "price": 705.19,
- "price_date": "2026-12-30",
+ "price": 703.13,
+ "price_date": "2026-12-31",
  "live": false,
  "band": 50,
  "quote_time": "2027-01-01T06:00+09:00",
  "early": false,
- "obs": 2512,
+ "obs": 2513,
  "tags": [
   "휴장"
  ],
@@ -51,7 +51,7 @@
    "prev_median": 706.03,
    "band": 50,
    "conf_hit": 52.1,
-   "chg": -0.2,
+   "chg": 0.1,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 708.72,
    "band": 50,
    "conf_hit": 51.5,
-   "chg": 0.5,
+   "chg": 0.8,
    "status": "진행 중",
    "actual": null
   },
@@ -93,7 +93,7 @@
    "prev_median": 715.85,
    "band": 50,
    "conf_hit": 56.0,
-   "chg": 1.5,
+   "chg": 1.8,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 726.67,
    "band": 50,
    "conf_hit": 63.4,
-   "chg": 3.0,
+   "chg": 3.3,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 748.8,
    "band": 50,
    "conf_hit": 73.3,
-   "chg": 6.2,
+   "chg": 6.5,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 796.62,
    "band": 50,
    "conf_hit": 73.3,
-   "chg": 13.0,
+   "chg": 13.3,
    "status": "미성숙",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 847.49,
    "band": 50,
    "conf_hit": 73.3,
-   "chg": 20.2,
+   "chg": 20.5,
    "status": "미성숙",
    "actual": null
   },
@@ -198,15 +198,15 @@
    "prev_median": 959.64,
    "band": 50,
    "conf_hit": 73.3,
-   "chg": 36.1,
+   "chg": 36.5,
    "status": "미성숙",
    "actual": null
   }
  ],
  "facts": [
   "최근 20거래일 종가 수익률 +8.8% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
-  "연환산 변동성은 최근(EWMA) 40%, 장기 46%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
-  "52주 고점 대비 -9.3%, 저점 대비 +34.1% 위치다 [1]."
+  "연환산 변동성은 최근(EWMA) 38%, 장기 46%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -9.6%, 저점 대비 +33.7% 위치다 [1]."
  ],
  "counter": [
   "종가가 1개월 절반 확률 범위($652.93~$769.29)을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.",
@@ -440,7 +440,7 @@
   {
    "item": "미시 Risk·시나리오",
    "state": "확인",
-   "note": "과거 최악의 한 달은 -38.1%, 하위 1% 충격은 -30.8%다. 규제·소송 보도 7건.",
+   "note": "과거 최악의 한 달은 -38.1%, 하위 1% 충격은 -30.8%다. 규제·소송 보도 6건.",
    "links": [
     {
      "at": "2026-12-27T16:07+00:00",
@@ -448,7 +448,7 @@
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQXzFFZVBCV3k5Y2Z4M0NFQjctZnFuSGM5NVVZaVNXVGRYZjFiS09WTFphLS1oZTUxQ2dvUllmYkhsYmJIdjRlYkZVZ0F4UHdXWTA4dElVamR0aTdxYUZ1N3VlUjhQXzNsQlZwblBHbm05ejExMURUaHM0a1hWN2c3VzZaOXFkajVyZ2ZDVFBuQkoxbFY1YmxXRUlB?oc=5"
     },
     {
-     "at": "2026-12-26T04:33+00:00",
+     "at": "2026-12-26T04:09+00:00",
      "source": "Yahoo Finance",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcjd5WFN1dkNpMm96NUpGWllKZjUtaERSWFYzdUNHMDZpYjF2aTJvdHNqb2dNLUVlYlNiSkQ2TkhJV09Td2JMaEpId2t4VGI1cGcwMzUtc0VBQlc4NVdHWUNwRndnaU1UdFEtSFRGTlZCZHAxUzljWXh3RE5HaVd3YmV1WjBYWG14dEU5LUtwbGE4c0FTTEN6Zi1n?oc=5"
     },
@@ -462,8 +462,13 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 262억 달러. 최근 14일 관련 보도 2건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 262억 달러. 최근 14일 관련 보도 3건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
+    {
+     "at": "2026-12-31T09:03+00:00",
+     "source": "marketscreener.com",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQYlV5bTMydDFXNEdmajBGaW9mVkhBLTlsUFJHdDl5d2MzaWZ6cG42SmxhSXkxTjE4R3NWbFRwWnY5SEk3NlN4NmlTRG5IQzRaY1htTXFENFVOZThmbGpBbm1aY2Z3RVV1RUlnbG1ic1NGNERBdXhHOGdUUEF0VjRLLWhmZFBLcTVyOVQ3a3RoZkxyWGNEaWZFNl9tenpGeFFvdXJkV050QUlaTnlJV3k0eU1fY0UtQkNmcF9fa3Q3UUthQ3ZfckExNDZzQ1lXeXo2blE?oc=5"
+    },
     {
      "at": "2026-12-29T21:11+00:00",
      "source": "Simply Wall St",
@@ -479,22 +484,22 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 574억 달러, 매출의 28.9%. 최근 14일 관련 보도 63건을 분류했다.",
+   "note": "연구개발비 574억 달러, 매출의 28.9%. 최근 14일 관련 보도 57건을 분류했다.",
    "links": [
     {
-     "at": "2026-12-30T23:47+00:00",
-     "source": "StockTitan",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQb0hJTjRnQWFzTU53bm1uQUQtVVVRXzhoWm5LNk5nVXpkaEYtSER3dGZyel9ZNDVuaTljRXN1d0pHZXhocC1tWThENnZzd090NFFkRk5oN2NxNWFubVQtZDF3YzFPeGNuSEdQWlppSzBfby0yb2wwTzJmblgwM2NRVXJuM3BYbzZMal81RHBmYUZMQ3RsME1PZlhiU3otMlYtR3dtdHlqUUpmSWtueWpXLXBB?oc=5"
+     "at": "2026-12-31T20:12+00:00",
+     "source": "Simply Wall St",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWVJlVV95UFIxNmthb3VPVWFtejNCSVNCU2l1SEJBdm9xNHl4ek5HYTRKVkhMamtJR0hiNGtmQjU2b3dhNDhjano3anFaX3FiMEIxQU9Hdm1fb1RwQl9ZMy1ib050UHpoX0RRTjdUeDBSb25abUVqR2RtU3o2OUFPVEl1dGRsNEZXeE84V09SVjU5T3FFQklPVWoxc1kxaWsyaVg1UTR0VUdQY1ZvT042dWk1ZERTRm9lUWJuUzM0WEk4dks2aWM5YUp30gHPAUFVX3lxTE1QemFmTXFScHBXWVFURXIzRUxNbUhWVU1LOE0za3V2MjZSUGpTOTBJbDR5WWg2dUVBSHF2SWVUZ0MzRHVxYnQwZ1Fwc2YyUVJZaDBzZ1dmVW1BM2JzcktFVXhzTS1EVko4QlRTMjloZkt6UDlDbTY3a2htNnphdkFhanoybngzNUxNc3pYYmItaHFrTVpNZDVvcUZIWUlZLUpPRVh4emdWa1h0REJTdVExNjNfeUI2N2Y1dFBlOWlmbmhVeU1uejNERjdyRVFGaw?oc=5"
     },
     {
-     "at": "2026-12-30T23:04+00:00",
-     "source": "Yahoo! Finance Canada",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9PSV9FN2JzamZiMHlDUENRX2h0YjBwdWRTdTNTUzluWUZnZWtTTlNEQ0stbW5wUm1WRUVRTkpRdll4Nk9OQ0tIVF85cTRteVN4QTh5UXdxdHZPaVdSZzZMOFh5TFQ3cnM?oc=5"
+     "at": "2026-12-31T16:43+00:00",
+     "source": "Traders Union",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcnNfSTdtNGF4N0N5M3pKUi1Lc0xId3FCN0lTenZUVTBYWXNPZDFWRGw1aDc2QjduR0pVM3RhNVB5WE1kemp5ZHYzcTZON1AzUVZRMjNna1gzd0JTMzExVG5CRlp6RnBIQVpWVzd4STFxdl9yeEpvbWphT04tbDg0Um41QU05TE5BUkNBaXhrX1c?oc=5"
     },
     {
-     "at": "2026-12-30T23:02+00:00",
-     "source": "Yahoo Finance Australia",
-     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4tSXZnMU16RllFS0hmOGw3WlFDQlBISDc3ekYybHNfQ251ZGFWcHRMcXR5M0MzeFdfZ3ltN0lPMWEwa0J6bnoySjZEM0oyWFd0OWxvVkc5ektDNlU5aWdUei00RnlVVUE?oc=5"
+     "at": "2026-12-31T15:00+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVlVyaF9aZFhvSGdnMnhzQjh2V3h2OXdCN3dBT041R3BGLTFzTm5aZkpXd0hIOEZENkFtMnhyOWtMZ3dLaWpWSFktbHBtSWNIQTZWenVMa1NSbVUtZmEzdWEyb3k5dFdUaUxqb2JXdUdteU5YN0hzYlozb1BrQ0ZRTURyVENkQmdnVlgtWk1oX3BobTBoa3c?oc=5"
     }
    ]
   },
@@ -504,9 +509,9 @@
    "note": "2026년 9월 분기 매출 635억 달러, 1년 전보다 26% 늘었다. 최근 14일 관련 보도 5건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
-     "at": "2026-12-30T23:47+00:00",
-     "source": "StockTitan",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQb0hJTjRnQWFzTU53bm1uQUQtVVVRXzhoWm5LNk5nVXpkaEYtSER3dGZyel9ZNDVuaTljRXN1d0pHZXhocC1tWThENnZzd090NFFkRk5oN2NxNWFubVQtZDF3YzFPeGNuSEdQWlppSzBfby0yb2wwTzJmblgwM2NRVXJuM3BYbzZMal81RHBmYUZMQ3RsME1PZlhiU3otMlYtR3dtdHlqUUpmSWtueWpXLXBB?oc=5"
+     "at": "2026-12-31T06:51+00:00",
+     "source": "The Economic Times",
+     "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQb2lFc01xc0xUVkdHRjdWbnlrVzFuXzVwNFMyd3ozSFJhUXdxdTBzXzNRUnZkRUhfekt3Ny1aaUJLRE1mbW94UnJyNy1yYldlLVowYjFpd3Z0Z0Yxbl9HYUZER0w4VnlodW5qa1FwUHp1QlpseUdNY3hMZkpydVJlWW9PR2RUQ2xDR1JfOUNiM3R2Zncwd3d2bGtBR19wZDF1UUROaHl4dXZsSndNaTBIRmJ5d2xGMmVQU2FYMFhoVHl2UUhMSHJHN1JQam5tYVVpTDhwckptdnR4cVh5UnZyNFE1eDJ5TEN3NVJNRU5FeUt2MUp1VFJ1VWZIN3gtc3R3ME5EZTZDbXBKVkZXcXQ4c0xyTzBEQXQ0TGtnUWx1Zw?oc=5"
     },
     {
      "at": "2026-12-28T15:06+00:00",
@@ -535,19 +540,19 @@
   {
    "item": "섹터 위치",
    "state": "확인",
-   "note": "빅테크·플랫폼 섹터는 20거래일 동안 평균 +0.1% 움직여 S&P 500보다 1.9%p 앞섰습니다. 다섯 섹터 가운데 2번째이고, 5종목 중 2종목이 50일 평균 위에 있습니다.",
+   "note": "빅테크·플랫폼 섹터는 20거래일 동안 평균 +0.0% 움직여 S&P 500보다 1.8%p 앞섰습니다. 다섯 섹터 가운데 2번째이고, 5종목 중 2종목이 50일 평균 위에 있습니다.",
    "links": []
   },
   {
    "item": "차트·거래량",
    "state": "확인",
-   "note": "메타의 종가는 200일 평균보다 +11.7%, 50일 평균보다 +8.7% 떨어져 있습니다. 종가, 20일, 50일, 200일 평균이 위에서부터 차례로 놓인 오름 배열입니다. 메타에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 638.43~658.31이고 전체 거래량의 15%가 여기서 오갔습니다. 지금 종가 705.19는 그 위에 있습니다. 메타의 마지막 거래일 거래량은 20일 평균의 0.9배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.30배입니다.",
+   "note": "메타의 종가는 200일 평균보다 +11.4%, 50일 평균보다 +8.3% 떨어져 있습니다. 종가, 20일, 50일, 200일 평균이 위에서부터 차례로 놓인 오름 배열입니다. 메타에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 638.43~658.31이고 전체 거래량의 14%가 여기서 오갔습니다. 지금 종가 703.13는 그 위에 있습니다. 메타의 마지막 거래일 거래량은 20일 평균의 1.1배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.28배입니다.",
    "links": []
   },
   {
    "item": "계량 신호",
    "state": "확인",
-   "note": "메타의 지금(20일 수익률 +8.8%, 60일 수익률 -4.9%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 12번이고 가운데 값은 +2.1%였습니다. 메타를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +17%, 그냥 들고 있었으면 +20%였습니다. 규칙이 시장에 들어가 있던 날은 51%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "note": "메타의 지금(20일 수익률 +8.8%, 60일 수익률 -4.8%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 12번이고 가운데 값은 +2.1%였습니다. 메타를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +16%, 그냥 들고 있었으면 +17%였습니다. 규칙이 시장에 들어가 있던 날은 51%입니다. 수수료와 세금은 넣지 않았습니다.",
    "links": []
   },
   {
@@ -602,7 +607,6 @@
  "next_event": "미확인 (실적 일정 제공처 미연동)",
  "chart": {
   "d": [
-   "2025-12-17",
    "2025-12-18",
    "2025-12-19",
    "2025-12-22",
@@ -861,10 +865,10 @@
    "2026-12-24",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "c": [
-   649.5,
    664.45,
    658.77,
    661.5,
@@ -1123,7 +1127,8 @@
    736.89,
    729.11,
    722.07,
-   705.19
+   705.19,
+   703.13
   ]
  },
  "history": [
@@ -1999,7 +2004,7 @@
    "mae": 1.04,
    "rw_mae": 1.04,
    "skill": 0.0,
-   "hit": 54.6,
+   "hit": 54.4,
    "cover": 71.4,
    "pin": 0.495,
    "enough": true
@@ -2010,9 +2015,9 @@
    "mae": 1.78,
    "rw_mae": 1.78,
    "skill": -0.0,
-   "hit": 51.0,
-   "cover": 58.0,
-   "pin": 0.798,
+   "hit": 50.8,
+   "cover": 58.2,
+   "pin": 0.797,
    "enough": true
   },
   "1w": {
@@ -2021,31 +2026,31 @@
    "mae": 4.33,
    "rw_mae": 4.32,
    "skill": -0.001,
-   "hit": 52.2,
-   "cover": 51.2,
+   "hit": 52.0,
+   "cover": 51.4,
    "pin": 1.902,
    "enough": true
   },
   "1m": {
    "n": 480,
    "n_eff": 22.9,
-   "mae": 9.3,
-   "rw_mae": 9.25,
+   "mae": 9.28,
+   "rw_mae": 9.23,
    "skill": -0.005,
    "hit": 50.0,
-   "cover": 50.2,
-   "pin": 3.986,
+   "cover": 50.4,
+   "pin": 3.978,
    "enough": false
   },
   "3m": {
    "n": 438,
    "n_eff": 7.0,
-   "mae": 11.27,
-   "rw_mae": 11.04,
+   "mae": 11.26,
+   "rw_mae": 11.02,
    "skill": -0.021,
    "hit": 50.0,
    "cover": 69.2,
-   "pin": 4.973,
+   "pin": 4.971,
    "enough": false
   },
   "6m": {
@@ -2062,12 +2067,12 @@
   "12m": {
    "n": 249,
    "n_eff": 1.0,
-   "mae": 14.96,
-   "rw_mae": 11.14,
-   "skill": -0.343,
+   "mae": 14.94,
+   "rw_mae": 11.12,
+   "skill": -0.344,
    "hit": 37.3,
    "cover": 89.2,
-   "pin": 8.338,
+   "pin": 8.335,
    "enough": false
   }
  },

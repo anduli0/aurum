@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T16:12+09:00",
+ "at": "2027-01-01T14:05+09:00",
  "fin": {
   "quarterlyOperatingIncome": [
    [
@@ -77,30 +77,30 @@
     "USD"
    ]
   ],
-  "quarterlyResearchAndDevelopment": [
+  "quarterlyCashAndCashEquivalents": [
    [
     "2025-08-31",
-    1047000000.0,
+    9642000000.0,
     "USD"
    ],
    [
     "2025-11-30",
-    1171000000.0,
+    9731000000.0,
     "USD"
    ],
    [
     "2026-02-28",
-    1250000000.0,
+    13908000000.0,
     "USD"
    ],
    [
     "2026-05-31",
-    1316000000.0,
+    24995000000.0,
     "USD"
    ],
    [
     "2026-08-31",
-    1913000000.0,
+    38364000000.0,
     "USD"
    ]
   ],
@@ -131,52 +131,30 @@
     "USD"
    ]
   ],
-  "quarterlyCashAndCashEquivalents": [
+  "quarterlyResearchAndDevelopment": [
    [
     "2025-08-31",
-    9642000000.0,
+    1047000000.0,
     "USD"
    ],
    [
     "2025-11-30",
-    9731000000.0,
+    1171000000.0,
     "USD"
    ],
    [
     "2026-02-28",
-    13908000000.0,
+    1250000000.0,
     "USD"
    ],
    [
     "2026-05-31",
-    24995000000.0,
+    1316000000.0,
     "USD"
    ],
    [
     "2026-08-31",
-    38364000000.0,
-    "USD"
-   ]
-  ],
-  "annualNetIncome": [
-   [
-    "2023-08-31",
-    -5833000000.0,
-    "USD"
-   ],
-   [
-    "2024-08-31",
-    778000000.0,
-    "USD"
-   ],
-   [
-    "2025-08-31",
-    8539000000.0,
-    "USD"
-   ],
-   [
-    "2026-08-31",
-    84969000000.0,
+    1913000000.0,
     "USD"
    ]
   ],
@@ -199,6 +177,28 @@
    [
     "2026-08-31",
     -650000000.0,
+    "USD"
+   ]
+  ],
+  "annualNetIncome": [
+   [
+    "2023-08-31",
+    -5833000000.0,
+    "USD"
+   ],
+   [
+    "2024-08-31",
+    778000000.0,
+    "USD"
+   ],
+   [
+    "2025-08-31",
+    8539000000.0,
+    "USD"
+   ],
+   [
+    "2026-08-31",
+    84969000000.0,
     "USD"
    ]
   ],
@@ -273,33 +273,6 @@
     "USD"
    ]
   ],
-  "quarterlyInventory": [
-   [
-    "2025-08-31",
-    8355000000.0,
-    "USD"
-   ],
-   [
-    "2025-11-30",
-    8205000000.0,
-    "USD"
-   ],
-   [
-    "2026-02-28",
-    8267000000.0,
-    "USD"
-   ],
-   [
-    "2026-05-31",
-    8567000000.0,
-    "USD"
-   ],
-   [
-    "2026-08-31",
-    10372000000.0,
-    "USD"
-   ]
-  ],
   "quarterlyRepurchaseOfCapitalStock": [
    [
     "2025-05-31",
@@ -324,6 +297,33 @@
    [
     "2026-08-31",
     0.0,
+    "USD"
+   ]
+  ],
+  "quarterlyInventory": [
+   [
+    "2025-08-31",
+    8355000000.0,
+    "USD"
+   ],
+   [
+    "2025-11-30",
+    8205000000.0,
+    "USD"
+   ],
+   [
+    "2026-02-28",
+    8267000000.0,
+    "USD"
+   ],
+   [
+    "2026-05-31",
+    8567000000.0,
+    "USD"
+   ],
+   [
+    "2026-08-31",
+    10372000000.0,
     "USD"
    ]
   ],
@@ -474,28 +474,6 @@
     "USD"
    ]
   ],
-  "annualResearchAndDevelopment": [
-   [
-    "2023-08-31",
-    3114000000.0,
-    "USD"
-   ],
-   [
-    "2024-08-31",
-    3430000000.0,
-    "USD"
-   ],
-   [
-    "2025-08-31",
-    3798000000.0,
-    "USD"
-   ],
-   [
-    "2026-08-31",
-    5650000000.0,
-    "USD"
-   ]
-  ],
   "annualOperatingCashFlow": [
    [
     "2023-08-31",
@@ -518,25 +496,25 @@
     "USD"
    ]
   ],
-  "annualCapitalExpenditure": [
+  "annualResearchAndDevelopment": [
    [
     "2023-08-31",
-    -7676000000.0,
+    3114000000.0,
     "USD"
    ],
    [
     "2024-08-31",
-    -8386000000.0,
+    3430000000.0,
     "USD"
    ],
    [
     "2025-08-31",
-    -15857000000.0,
+    3798000000.0,
     "USD"
    ],
    [
     "2026-08-31",
-    -30712000000.0,
+    5650000000.0,
     "USD"
    ]
   ],
@@ -564,6 +542,28 @@
    [
     "2026-08-31",
     -11110000000.0,
+    "USD"
+   ]
+  ],
+  "annualCapitalExpenditure": [
+   [
+    "2023-08-31",
+    -7676000000.0,
+    "USD"
+   ],
+   [
+    "2024-08-31",
+    -8386000000.0,
+    "USD"
+   ],
+   [
+    "2025-08-31",
+    -15857000000.0,
+    "USD"
+   ],
+   [
+    "2026-08-31",
+    -30712000000.0,
     "USD"
    ]
   ],
@@ -641,22 +641,27 @@
  },
  "news": {
   "오너 활동": {
-   "n": 2,
+   "n": 3,
    "links": [
+    {
+     "at": "2026-12-31T18:03+00:00",
+     "source": "Barron's",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbi14WUhBUkZtWUlHYXE2aVJ4OVlHR21uZFNMcXdfbFdCdUhtb3NrLXpRS19pOEF5eTllWjhyYXdYaTJQdDFxYTNhUW14OFJiS3ZvYVFhOTA5NGZtN0lLS1pTTkdXTUlKOHRkNjA5Z3llOFoxTFQ4TGpfZ1NjQnJoRjZB?oc=5"
+    },
     {
      "at": "2026-12-30T16:17+00:00",
      "source": "Moomoo",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMmdLTnFBU3QyX3dOM3N0cGhFc1dvbHhONGtSMVBGRzBUMExzTy1lUk11enJaTXd3V2tJTkZldFM2Tzl0S0R6dmNXYXhXT1I5SnY0NmlwOThteTNxZUYxS0tWUXc2b3VtUnhUWGVBRDIwY19XSG5mZXVVSHNkSFRTUV8zOXVxUEpxc2ZxeWxnZw?oc=5"
     },
     {
-     "at": "2026-12-17T08:00+00:00",
-     "source": "WSJ",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORlhBV1J2bUxsOE91QlNNNXZfWGU1Yi13WV9XOU4yTmV1anpQeUNFVjlLU2NCckhwY3BRTTR2a3B6WU1JcnZCNk91bWVDZGtqSDQta2o1MXMwTnBnZXdqTlQ0QUlNVnJ1X25iSDl1UG0xcG5uZ3pPeUVlNUlvSzZLVF92QUlsNUlrVmFmWF9QNFBhYVNWaFF4R3c0b3NzcjNEbEcxYTQxS1FKNzZyQU1iSlB5andaQQ?oc=5"
+     "at": "2026-12-30T06:25+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTTk2YUxtM1o1RjNDa1JGNldXM3ZiWDZQanRKTDBENHVKMEFmY2VjcmFrREV1Sm9qLVVzNTFpX3ZRcnZTd3lxU0FpcFQ5NXFCR2hhb0Y4bnBqMnFxRjRTSU9OS19xMXJwSkdzOG5iSHJId2tIazRWdk9OZnptY25ET2NiWWttdF9vM0tueG9BV2taMGdzMUlEakNxV3RuTzJrdGZkTg?oc=5"
     }
    ]
   },
   "실적·가이던스": {
-   "n": 18,
+   "n": 16,
    "links": [
     {
      "at": "2026-12-30T17:09+00:00",
@@ -664,20 +669,25 @@
      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQUJEaXQzYXZjbmNsRWl4RF9EVFZRQnZDVmptdzNaUjNndS1wT2o4ZHY4RktuUG9qWTJrdWRjMjdZVlRqU1h4ZEVlVmFHMzE4ZENtRTBYQkphdXRjWF83TklaSm54LUdUQ2lqU1hWTXRtcmxlSHR6V2lBMkdWVWc0aTY0NFFxRUluOWVmcTNySW5SRUN5TmNWM2lRNUJqZ215bGRtamVtMHBsN0JRUVF0dGdWSFIwS2xWVFFVaEl4T0NzM0paRHpV?oc=5"
     },
     {
-     "at": "2026-12-30T13:24+00:00",
-     "source": "FinanceFeeds",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBWaUlNMEVfYWE1SlpQT2hOVWhOa19qdTlDNW90aG1KMzNDMGJOMzNBcEVFSF9UZkdaOHBQQVBxemFLLXhsZC1aWlA1UWc5RzhHc2RJZjdXaHlzMDNvN25qbnJQc2M3ZTRhNXY3UGJUaVQtaUxFakVB?oc=5"
-    },
-    {
      "at": "2026-12-29T13:37+00:00",
      "source": "24/7 Wall St.",
      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZlRNUVBDNzVtVHJFU056R05hTWYzOWlhYzdLcjRWSVp3ck5GNlBEanp6UkhHcU1jSTFtOVVUanR6RmZ5Q0pfc28ySFd4WGpjdmlIZ19KUVBSaVE0M2VneGFnV1FONXFXSE1XQnE5YlVxNl9EVkpoT2gzTTlxSGRSY1Q3V2kzaXpsQ2M3eEY2R2JXQTd5eXEybDVDbkJ3MTdpdWxzcExYRVRwaEZ2b05QcExjaUNZVUpuT1M1NFBybHVrOWRvYURPMFlRRnR4QQ?oc=5"
+    },
+    {
+     "at": "2026-12-29T13:23+00:00",
+     "source": "FinanceFeeds",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBWaUlNMEVfYWE1SlpQT2hOVWhOa19qdTlDNW90aG1KMzNDMGJOMzNBcEVFSF9UZkdaOHBQQVBxemFLLXhsZC1aWlA1UWc5RzhHc2RJZjdXaHlzMDNvN25qbnJQc2M3ZTRhNXY3UGJUaVQtaUxFakVB?oc=5"
     }
    ]
   },
   "신기술·산업": {
-   "n": 24,
+   "n": 23,
    "links": [
+    {
+     "at": "2026-12-31T09:33+00:00",
+     "source": "Trefis",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNem9fbnZxcTNDV00wWGJUMS0zVFlPbF9SYXkzQVhxMHV0SFJyNjBPTmdodlI0Y0pXenlkVHY5VUJrRFA4UTJVeDJDSEIxaHB3SEZlclRrVHRHQmpGZ1doX0pOYXBJNjBhYnhCRDRrNDdtZmkzQWVfT2NKWWpMWHFXa3BGOHhTY19YOWFTQjBMdmpHREQxV3pIUkdSWE9UNF9EUVNmMHdLeVNicnBHMFlwdWE0TjF1c19u?oc=5"
+    },
     {
      "at": "2026-12-31T03:31+00:00",
      "source": "Yahoo Finance",
@@ -687,11 +697,6 @@
      "at": "2026-12-30T18:39+00:00",
      "source": "Barron's",
      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sN25CQ0dabXhoUldER25QbFd6aDF5OWRoOXU5TWJkUks5SkV6Zzk4UDFCdGJtOVJvdDI5Nk9CSVJfRkVST2ZJeWQyYUM3bl8yOVI0ekx1NXlzaHpraThkWUJoX1BXOVVWUGJYQVlRM2lCZ05vNF9JVUQ0V2dNaEk?oc=5"
-    },
-    {
-     "at": "2026-12-30T08:41+00:00",
-     "source": "Trefis",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOM2o3M3lCZmhlZkUxTy01YTVScEQzYnJKOFlFa0JjbE43SVQtWTRlOHJRa1BlRWRZZUhSeWM0OGprRXZyenpSeE5XcEJ5ZVpTWnlPTzJnckt6VnpuVUFudjMxNjBkRE1vbm5hY2tOa0R0bDE1cWQ2eEZ0YmQyUnNaQWJnUlNuZ2dTRWlvb0lTVlNUcUkxMHJ1cVp6SXJqbWxoQUxfa0tuTlQ0dGtORUF0YUZkNTU2cVVFR0M3TjR4RnpTVjA?oc=5"
     }
    ]
   },

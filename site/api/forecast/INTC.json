@@ -13,13 +13,13 @@
   "intc_biz"
  ],
  "head": "head_semi",
- "price": 56.57,
- "price_date": "2026-12-30",
+ "price": 55.52,
+ "price_date": "2026-12-31",
  "live": false,
  "band": 50,
  "quote_time": "2027-01-01T06:00+09:00",
  "early": false,
- "obs": 2512,
+ "obs": 2513,
  "tags": [
   "휴장"
  ],
@@ -51,7 +51,7 @@
    "prev_median": 56.64,
    "band": 50,
    "conf_hit": 49.7,
-   "chg": -1.7,
+   "chg": 0.1,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 56.85,
    "band": 50,
    "conf_hit": 57.5,
-   "chg": -1.4,
+   "chg": 0.5,
    "status": "진행 중",
    "actual": null
   },
@@ -93,7 +93,7 @@
    "prev_median": 57.42,
    "band": 50,
    "conf_hit": 62.0,
-   "chg": -0.4,
+   "chg": 1.5,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 58.29,
    "band": 50,
    "conf_hit": 70.3,
-   "chg": 1.1,
+   "chg": 3.0,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 60.07,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 4.2,
+   "chg": 6.2,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 63.9,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 10.8,
+   "chg": 12.9,
    "status": "미성숙",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 67.99,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 17.9,
+   "chg": 20.2,
    "status": "미성숙",
    "actual": null
   },
@@ -198,15 +198,15 @@
    "prev_median": 76.98,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 33.6,
+   "chg": 36.1,
    "status": "미성숙",
    "actual": null
   }
  ],
  "facts": [
-  "최근 20거래일 종가 수익률 -9.5% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
-  "연환산 변동성은 최근(EWMA) 81%, 장기 59%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
-  "52주 고점 대비 -59.9%, 저점 대비 +53.3% 위치다 [1]."
+  "최근 20거래일 종가 수익률 -8.2% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 78%, 장기 59%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -60.6%, 저점 대비 +50.5% 위치다 [1]."
  ],
  "counter": [
   "종가가 1개월 절반 확률 범위($48.61~$64.05)을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.",
@@ -448,14 +448,14 @@
    "note": "최근 14일 관련 보도 6건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
+     "at": "2026-12-31T16:39+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNVHgxMHdFakIzTkkxb1pNQVV1LXM5eGFQX1lkcVhXYWRob0pRLW1zbFhPYVoxRmVmTVpHMVViSlJqNHFzMDJ3UEk2VmY4eWNhcWJibTFnZUpQb2xYQk5ORktpZFVQX3dfMUxHR0JBWWRTOGV2RWM3OURKaElWV2NtV2FLV0tCMk5ZdVhqODN3Q3d6VmpxcXMwNGtR?oc=5"
+    },
+    {
      "at": "2026-12-28T17:53+00:00",
      "source": "24/7 Wall St.",
      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNaFBrZGZFNGtEd1QwVWVEOVc0dkFtVG1LWDZfNEh1Y19VQXFZeXdDTHBlcVNNdkhKbkNqU2E4YVM0ODlUZkExMC1CZ2FlZm5OZ0F4dHFxOTZyLVR4VndqaEgyVUZPdUhNTmVEV25WV1k2VXk0SUhZZjJKZXBEMWhGU045ZlFCSW5tY1FRaV94R01GNTE2U1F4WkhJckJXQzdVemhWbWJrdDJlWDRxaTBKTWwxbDB5N21CQ3FfTGFGaWEtdl9JV1BubDJZY3ljUE40TkE2NUZOQmN2RU5FeENHSzkxTEc4MVJBQ19HVUNkVXZpMU44?oc=5"
-    },
-    {
-     "at": "2026-12-28T11:00+00:00",
-     "source": "TradingView",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQemh2N1VvbW5xUmtydEZwaUtDTTdvSUtrMUw2OWhMTFJ6RFJ2V0RpWi1VbmI5UnRWckhXN2libmxoejRybFN2RDRKX3U3VG8yb1BWekFqbnZQa2ZyYkI1d1oxOWpNMTVMOWZaNXdEdjVmeGlNVEYzN2hMMzdTQWZWb2tUVDhQal9oTzduamUwTFhvdGxPVnFmRjJ1V3FxOFZodVVsYVBsc0JhWkxQdW9qR0t6aFVrWXZXZVBqRGxqU0sxYm9GeWR2NzhEUnlxOGFRV19JRQ?oc=5"
     },
     {
      "at": "2026-12-24T15:51+00:00",
@@ -470,26 +470,26 @@
    "note": "연구개발비 138억 달러, 매출의 26.1%. 최근 14일 관련 보도 30건을 분류했다.",
    "links": [
     {
-     "at": "2026-12-30T09:11+00:00",
-     "source": "MSN",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNZTVYQThCN25HR3pfS2pZZVVsbVRSb0loeDBBVDBkWGpnektmZEVWOGY1ZFBiNTdUaUR2bHFvTEhXZ3M1bHRLWm5KelU2T3J5aFpFSnV2Ym1SWEZudnVaOEx2Ry1GUVRVNkMyR2xvWC1oVWRVQmVmRTB1WldmRHAyY3Z2ZjRnWGdlNGtOS05xdnhwTjhkLXFHZlNsSUdXWHpfMWFHVkdHSkJZYWxlLUMxSzh4el96dDBteVpDY3NyMGJyZ1hKX3BkeXlxam8yZTRSSEZ3VVg5b0dHRWFueVJTS0FSZWY?oc=5"
+     "at": "2026-12-31T21:42+00:00",
+     "source": "OregonLive.com",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOYWRSQXhWSm5BV2FwbFJOVGdkTmtrd1N1bmdHbDNjUjNLNW4xRTRzY2g4dnZYY3lVSmVMM19WSjNqdWIyYVpYUVA0cVZwQ3AzY19pZEdqYmtWY1NZcTdST1hoT3VSZlV3MnpWQXZ0TG0ybFFVVHJERXN3RW52VVF6R0xCNXNTUGR5bUQ2WGdMYXBXZHFENG54bnphQzk0SDFCZ0RibjN1TG0wNm5sa2lsQUxia2JtTlhqc1NCS2k5NERReEXSAdcBQVVfeXFMT0dCczRaYzlaQV9KM0UyREtJY1IweW16WWdwbHV2LXNhaFNHd0wwQmhmZldZZExSdWY2N0RiMkc1WEFIaEVJRFdRVi1IQWJYNXA0N3JteGZ0TUtFV1lacFNFWnRNUWFwOUVwOE5kRWZUNERGRW9hTlp2ZzZRZE1peHRJZDh6WE9GeTlGb2xLblZtRktwVkVvM0dEOTF0Skp2VlRZOURTN1dKY2NfX0RvZF9LcEJ2SEZJczlObm9kRThGdmtFeEZVTUF2aTFSQjBocVYzVnFBVDQ?oc=5"
     },
     {
-     "at": "2026-12-30T06:11+00:00",
+     "at": "2026-12-31T12:13+00:00",
      "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRmxNemI4ZVhiQ1pwai1vUHNCek5aMW5xdzBDRW5wWFh1SC1LMTlhSDlvMU1TcmNKbGtGam56OEpJUDNpTmFzb2hEVkZmc0pWTmtHU256ZFRCeVNhYXF2WXh6UEVUWTlNM28yVFhxc3BZVldyRzczZTdjYm1oYndtX1lPczJuaDBaUXpkX2tDZkg?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUG9HNk9FdEM1c2dRSVR6X1UwdGhvaEFCV00zNzJ3WjBVaFpPbDJ4cnFEak02UDNsWnJXSzVZZGl2QXQzczRtTFBOMXJEYl81ZlpjVjA4cmt0eHV3WmV4WUJWX0hWR3NocnkwR3E4eXFNVlRCY2tDc2ZEMXNZeXI4aUtROWlYbGlJNlVPd2tPdzNzUVZkWXc?oc=5"
     },
     {
-     "at": "2026-12-29T16:03+00:00",
-     "source": "Barron's",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAzajYzS0Q2Q3A1MnlWVGtpY1JLVThXcmVmZ29wdkZhYVpBSWNXYTgwY1FIN25XLTR0SFBFeHlWNHBTMEYzMV9yX2V1ZldDTXF2d2M0WGI2V0tUMUFKRnRkSnBBNG5KRlVCT194bk9NTGd4cTl1bG5SSVNpRQ?oc=5"
+     "at": "2026-12-30T18:07+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMmNuc2wtVzRXVWNyQ3R0eGtLVTVRZ0lJdkwwQU1ENGh2dmh4dl9Va2JyQnlCT013a01RSkxIaXd2dTBNZGU2NnFzcVFsUmhhdjU0Z1NmLXBBRHFBWXJxUWtKM3FrUF91RHIyaklIUFdoTXVWZnpSdXFEWlRwbmptZURSamQ0M0pNUG05UFJrM1JETVlLakdHUnRsWW15Zw?oc=5"
     }
    ]
   },
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 165억 달러, 1년 전보다 21% 늘었다. 최근 14일 관련 보도 8건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 165억 달러, 1년 전보다 21% 늘었다. 최근 14일 관련 보도 9건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-30T21:45+00:00",
@@ -497,14 +497,14 @@
      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAyUjRpeERDa01ReENlY0F3cWZ1UmJLX2NmZFhFTHdsLURpbzJNbXpXUlRLc0RLanEyOXdEX09qYlM2N0RQY3UtN3dfTTE5Mi00Smc?oc=5"
     },
     {
-     "at": "2026-12-30T16:18+00:00",
-     "source": "Benzinga",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSU8yVm5vXzNfVklXTHIwNlp2SXFDQWh3dTd3TS1ZRS1KNmQzX1V4cXVIdVpaX2ZXTFFERXVLX0lmY1R3cndZOVQ1a3lCOTFQTHduWldHc2NIVEcwVHYwcmNONjJGWmJ3aGRKSEFoYlE2ZFY2Zk43Mk5FTzFwYm56b0c4cl9lbFNUNkxMMUwzNFotclg4Q1FORw?oc=5"
+     "at": "2026-12-30T18:07+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMmNuc2wtVzRXVWNyQ3R0eGtLVTVRZ0lJdkwwQU1ENGh2dmh4dl9Va2JyQnlCT013a01RSkxIaXd2dTBNZGU2NnFzcVFsUmhhdjU0Z1NmLXBBRHFBWXJxUWtKM3FrUF91RHIyaklIUFdoTXVWZnpSdXFEWlRwbmptZURSamQ0M0pNUG05UFJrM1JETVlLakdHUnRsWW15Zw?oc=5"
     },
     {
      "at": "2026-12-30T16:18+00:00",
-     "source": "TradingView",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZWxTMnY4c3k3S0I5b1ctLWw1VFVDOEJ6eGF4d29mV2JtOHExTjJKN0pySGpIejFXajJ4VWF2OElLMllkR181RXh0RC1fV1pvVkhsakd2SXJySE90bDZxZjlYd2RMczJpTnlRVUFCcWd5NGVDcEo0ckd5RkhETmlOT0pJaGNxOVNrVmNNOEthQVp1SFZBV092UVhWcXYwYTB1d3ZuVHI5UV9aVmYwLV9MbS1rcjZUQW16?oc=5"
+     "source": "Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSU8yVm5vXzNfVklXTHIwNlp2SXFDQWh3dTd3TS1ZRS1KNmQzX1V4cXVIdVpaX2ZXTFFERXVLX0lmY1R3cndZOVQ1a3lCOTFQTHduWldHc2NIVEcwVHYwcmNONjJGWmJ3aGRKSEFoYlE2ZFY2Zk43Mk5FTzFwYm56b0c4cl9lbFNUNkxMMUwzNFotclg4Q1FORw?oc=5"
     }
    ]
   },
@@ -523,19 +523,19 @@
   {
    "item": "섹터 위치",
    "state": "확인",
-   "note": "반도체 섹터는 20거래일 동안 평균 -8.1% 움직여 S&P 500보다 6.2%p 뒤졌습니다. 다섯 섹터 가운데 5번째이고, 6종목 중 0종목이 50일 평균 위에 있습니다.",
+   "note": "반도체 섹터는 20거래일 동안 평균 -6.4% 움직여 S&P 500보다 4.6%p 뒤졌습니다. 다섯 섹터 가운데 5번째이고, 6종목 중 0종목이 50일 평균 위에 있습니다.",
    "links": []
   },
   {
    "item": "차트·거래량",
    "state": "확인",
-   "note": "인텔의 종가는 200일 평균보다 -36.4%, 50일 평균보다 -9.9% 떨어져 있습니다. 종가, 20일, 50일, 200일 평균이 아래에서부터 차례로 놓인 내림 배열입니다. 인텔에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 89.34~95.68이고 전체 거래량의 18%가 여기서 오갔습니다. 지금 종가 56.57는 그 아래에 있습니다. 인텔의 마지막 거래일 거래량은 20일 평균의 0.6배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.20배입니다.",
+   "note": "인텔의 종가는 200일 평균보다 -37.6%, 50일 평균보다 -10.6% 떨어져 있습니다. 종가, 20일, 50일, 200일 평균이 아래에서부터 차례로 놓인 내림 배열입니다. 인텔에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 51.28~57.62이고 전체 거래량의 18%가 여기서 오갔습니다. 지금 종가 55.52는 그 안에 있습니다. 인텔의 마지막 거래일 거래량은 20일 평균의 0.7배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.25배입니다.",
    "links": []
   },
   {
    "item": "계량 신호",
    "state": "확인",
-   "note": "인텔의 지금(20일 수익률 -9.5%, 60일 수익률 -51.3%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 11번이고 가운데 값은 +1.0%였습니다. 인텔을 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +151%, 그냥 들고 있었으면 +182%였습니다. 규칙이 시장에 들어가 있던 날은 55%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "note": "인텔의 지금(20일 수익률 -8.2%, 60일 수익률 -50.6%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 12번이고 가운데 값은 +1.1%였습니다. 인텔을 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +151%, 그냥 들고 있었으면 +175%였습니다. 규칙이 시장에 들어가 있던 날은 55%입니다. 수수료와 세금은 넣지 않았습니다.",
    "links": []
   },
   {
@@ -578,7 +578,6 @@
  "next_event": "미확인 (실적 일정 제공처 미연동)",
  "chart": {
   "d": [
-   "2025-12-17",
    "2025-12-18",
    "2025-12-19",
    "2025-12-22",
@@ -837,10 +836,10 @@
    "2026-12-24",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "c": [
-   36.05,
    36.28,
    36.82,
    36.37,
@@ -1099,7 +1098,8 @@
    57.07,
    58.44,
    57.5,
-   56.57
+   56.57,
+   55.52
   ]
  },
  "history": [
@@ -1975,7 +1975,7 @@
    "mae": 2.04,
    "rw_mae": 2.04,
    "skill": 0.0,
-   "hit": 50.4,
+   "hit": 50.2,
    "cover": 65.8,
    "pin": 0.927,
    "enough": true
@@ -1986,7 +1986,7 @@
    "mae": 3.36,
    "rw_mae": 3.36,
    "skill": -0.001,
-   "hit": 48.0,
+   "hit": 47.8,
    "cover": 56.0,
    "pin": 1.501,
    "enough": true
@@ -1994,56 +1994,56 @@
   "1w": {
    "n": 496,
    "n_eff": 99.2,
-   "mae": 8.07,
-   "rw_mae": 8.06,
+   "mae": 8.08,
+   "rw_mae": 8.07,
    "skill": -0.002,
    "hit": 49.4,
    "cover": 53.4,
-   "pin": 3.58,
+   "pin": 3.583,
    "enough": true
   },
   "1m": {
    "n": 480,
    "n_eff": 22.9,
-   "mae": 16.71,
-   "rw_mae": 16.7,
+   "mae": 16.72,
+   "rw_mae": 16.72,
    "skill": -0.0,
    "hit": 58.8,
    "cover": 54.2,
-   "pin": 7.634,
+   "pin": 7.642,
    "enough": false
   },
   "3m": {
    "n": 438,
    "n_eff": 7.0,
-   "mae": 29.07,
-   "rw_mae": 29.06,
-   "skill": -0.0,
-   "hit": 64.8,
-   "cover": 38.8,
-   "pin": 13.092,
+   "mae": 29.32,
+   "rw_mae": 29.3,
+   "skill": -0.001,
+   "hit": 64.6,
+   "cover": 38.6,
+   "pin": 13.206,
    "enough": false
   },
   "6m": {
    "n": 375,
    "n_eff": 3.0,
-   "mae": 49.31,
-   "rw_mae": 49.88,
+   "mae": 49.62,
+   "rw_mae": 50.17,
    "skill": 0.011,
-   "hit": 76.0,
-   "cover": 17.3,
-   "pin": 22.393,
+   "hit": 75.7,
+   "cover": 17.1,
+   "pin": 22.527,
    "enough": false
   },
   "12m": {
    "n": 249,
    "n_eff": 1.0,
-   "mae": 60.15,
-   "rw_mae": 62.47,
+   "mae": 60.08,
+   "rw_mae": 62.41,
    "skill": 0.037,
    "hit": 100.0,
    "cover": 4.4,
-   "pin": 27.504,
+   "pin": 27.463,
    "enough": false
   }
  },

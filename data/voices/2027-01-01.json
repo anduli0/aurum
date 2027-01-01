@@ -1,35 +1,44 @@
 {
- "at": "2027-01-01T10:30+09:00",
+ "at": "2027-01-01T14:05+09:00",
  "people": [
   {
    "name": "도널드 트럼프",
    "group": "정책·정치",
    "tickers": [],
-   "n": 70,
+   "n": 74,
    "topics": [
     {
      "topic": "관세·무역",
-     "n": 54,
-     "share": 77
+     "n": 58,
+     "share": 78
     },
     {
      "topic": "자금·상장·지분",
      "n": 12,
-     "share": 17
+     "share": 16
     },
     {
      "topic": "규제·소송·청문회",
-     "n": 8,
-     "share": 11
+     "n": 7,
+     "share": 9
     },
     {
      "topic": "금리·연준",
-     "n": 5,
-     "share": 7
+     "n": 6,
+     "share": 8
     }
    ],
-   "tone": 0.21,
+   "tone": 0.18,
    "links": [
+    {
+     "at": "2027-01-01T11:36+09:00",
+     "source": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcHF6Z1F3Q2ZhUk1NMHZHa2NPLWZ6RjRSSVdEd3FESmFHZlZOQlg0bTBiTThiYkZ0NTNhOXBROTM4V3ZKc3JhUDFIcnJMVGlZa3p0U0VudjBjWWhUdkxvWXVLLUtXQndRSDlnWjNXWDUyQk9IY0NmaFZmV2dJWGdoOVNPZnJaV2dsRlYwNTB4clc1cGtKbUwwY2dzTnZwcmo3M3FFTVR3?oc=5",
+     "topics": [
+      "관세·무역"
+     ],
+     "tone": 0
+    },
     {
      "at": "2027-01-01T09:52+09:00",
      "source": "Mining.com",
@@ -40,42 +49,31 @@
      "tone": 1
     },
     {
-     "at": "2027-01-01T08:39+09:00",
-     "source": "Bloomberg",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcHF6Z1F3Q2ZhUk1NMHZHa2NPLWZ6RjRSSVdEd3FESmFHZlZOQlg0bTBiTThiYkZ0NTNhOXBROTM4V3ZKc3JhUDFIcnJMVGlZa3p0U0VudjBjWWhUdkxvWXVLLUtXQndRSDlnWjNXWDUyQk9IY0NmaFZmV2dJWGdoOVNPZnJaV2dsRlYwNTB4clc1cGtKbUwwY2dzTnZwcmo3M3FFTVR3?oc=5",
-     "topics": [
-      "관세·무역"
-     ],
-     "tone": 0
-    },
-    {
-     "at": "2027-01-01T06:40+09:00",
-     "source": "CoinDesk",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZUJKTk9wczBDM2c2Q1hZWlF3VDBiOElaOVR0NEVwUGlkaGcyWVVpQzR2ZFVSUnVzeHJlMk5xNzFFUzdYTDcwTElFRENXNkVDa3RlT3M0aldZNGR6bGtkRHBnNjd0V05pWEt2YU9iMG1nYUFzV2RPR3VlRkIyNExEVHU5elVTZmR3cEZmdHY2NFZIcmdlQWFoWFV6YVlYazAwTUVIeE8tXzhGUGF2RTlTbWwwT2xjRzBrQWpJYWQzczJsNHAyUGo3RXFqLTZFeFNybDZsWUZlYXRzOXBLa0tWaVNZRWREZw?oc=5",
-     "topics": [
-      "관세·무역",
-      "자금·상장·지분",
-      "안보·전쟁"
-     ],
-     "tone": 0
-    },
-    {
-     "at": "2027-01-01T06:36+09:00",
-     "source": "NBC News",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYmVQWGI0aEIzYWJQbDZIUjFQcWN1QWlITkN5WEZyQVJOOEZDN0ppSHVYcURsZG40aDhta2Flcl90Y285U19GaWtGR2hmTFQ1bzVuVS13Q1I1TmxaMHo3NWJ0UWltam5VUlRNSVhGdGRndDdGTW9hdEVsOUNjSG9oeDVIYl83cWY2Xy1YdHc3VG5xakU?oc=5",
-     "topics": [
-      "자금·상장·지분"
-     ],
-     "tone": 0
-    },
-    {
-     "at": "2027-01-01T05:02+09:00",
-     "source": "WSJ",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRHlzWElvc0l5TGJVazRlM2tYdHpQWEtGdUppNUFTWWVFMU1ibzlJd3REMVRsczhsYXgxaFlpX2psdExZc2pWR1gySmw1NzZzRXJEai1pR1BURy13VUJiUVAtMUxJN3JuVEpxUHI5eVdkdGI2NHJnT0Joa0FYMUNUOG1VYWZiOHV6RWJYSFNucWFZQnNxNjctUkhid2tjcWs?oc=5",
+     "at": "2027-01-01T07:30+09:00",
+     "source": "Baltimore Sun",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQYVpzZ280c1dfOFRER3FNbjM1b29hQ1NwREZTM3RhdVh4c2V4ejVSbnhTM291YUVXbTRESUhLemZwQkdQM2JWNXNNbFRzODctX2pzb0lrRE1pcklEQXQ2NmxWNTJzWS1icVAzZGRKejBSQ1o1TUY4YjF6REN0X0YzLW8za0s4cWsxVUNvcUxMalppeXBzbEhGVjZaZExCV1FCcGQ1NlZmR1ZWR3BLa2pmVEh5YnpDU2ho?oc=5",
      "topics": [
       "관세·무역"
      ],
      "tone": 1
+    },
+    {
+     "at": "2027-01-01T07:13+09:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPR1doaXA3MnpyNzBoVUJsQldVVDg5aFJlOXQ1T1BWS3VLT0NNUVZuVE1ucENzUVZhc3RQS3VaUlVBdGpxMnZHR0VrSlA5VDVTa283cVB5S09Pa1NtR29oWVl2MUhPcHVFTkV1ZFRucUp2THR6ZUhwWjhBY200Xzl3MVFnRFU1Q1pNdGlWZGJ2SkJBdWF5RU5n?oc=5",
+     "topics": [
+      "관세·무역"
+     ],
+     "tone": -1
+    },
+    {
+     "at": "2027-01-01T06:42+09:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMGNYYjNmMzl1cGxoUV9TWHdzZS1nRzlRWEE0YklLVnBWcE80TjYtNFVwRS1KREFxZUlIRzlBbXRJejMyY0pmZXFGRDMwbFNzdjFRN1I5Zl9RZWVnVGFkSE9QWE5PdExsV19QRUNOVzR4SEJfN0N2SVBBRnFqRUpjWlFpakxEcHNjNkI2VzJkSHZNdlVsdzBKOXRmVQ?oc=5",
+     "topics": [
+      "관세·무역"
+     ],
+     "tone": 0
     }
    ]
   },
@@ -83,17 +81,17 @@
    "name": "연준 의장·위원",
    "group": "정책·정치",
    "tickers": [],
-   "n": 50,
+   "n": 51,
    "topics": [
     {
      "topic": "금리·연준",
-     "n": 46,
+     "n": 47,
      "share": 92
     },
     {
      "topic": "자금·상장·지분",
-     "n": 8,
-     "share": 16
+     "n": 11,
+     "share": 22
     },
     {
      "topic": "전력·데이터센터",
@@ -106,7 +104,7 @@
      "share": 2
     }
    ],
-   "tone": -0.24,
+   "tone": -0.12,
    "links": [
     {
      "at": "2027-01-01T03:59+09:00",
@@ -116,6 +114,15 @@
       "금리·연준"
      ],
      "tone": -1
+    },
+    {
+     "at": "2027-01-01T03:26+09:00",
+     "source": "AOL.com",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZXJMbjFMdWFuU0FyelUxb2toMS1TSDVsT1V1alBmTWhEaFBCdXlLcGl1ZzFDODRicWFNT1I3ZkEwSW1VU1NyNVFpMVpkWDZqa0VKRXIybThIRXcwZHp0TlBiZ0hYTzhyRGdtVTZFV29XbXBMaFoyd013UWZfcUo4ZldCYl9aTmZf?oc=5",
+     "topics": [
+      "금리·연준"
+     ],
+     "tone": 0
     },
     {
      "at": "2026-12-31T23:36+09:00",
@@ -136,24 +143,13 @@
      "tone": 0
     },
     {
-     "at": "2026-12-31T23:12+09:00",
-     "source": "TradingView",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPYVVzUG5OYl96UXdMR1VtbmItVklMUW9UWldSY0RhWmdTZ0Ria2Y3M2FqT2RmbjJFa1dEeHhPWVJ6RzFndHpCZHR2TnNrSFBOMzVYSjR3VFdBMnBNUXFqUEZ3RHA4eVJZZFltQ2pRVXJPZEZWejFLdFlMQ19aWjlOZ3BsRF95WXdncERYN1JGNmgtT0toZXJNVUFibnA5aVFhT3JsZkwwLUtabWV2S3l3OVhSTXVDZlQycVE0Q25Oamdfdk1GZml4YWRnMXRZUnJiaFFYR09TV2RfWnpwZFg2bC1JOWtJZw?oc=5",
+     "at": "2026-12-31T23:27+09:00",
+     "source": "kalkine.com",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQalI2d1dzRVZPUnpTem5HRHIyYmNUUFlHeWctYWtGLWg1U2xFVWdMTVJZN2x0WTAyOUwtZzdNOFJTdGpHWFEtczFGSVM1YUxoTGZyazR4Q2RhQ3F2WnY1QXFkc0dFXzNZTGpkMEdBQ1lPSEY3djVucnVmNXBWZVRpTUxFTENPaHR6YXBLb3BrNzBWanV3TlhqN3VuMHdWbXVmR2xpS2VLS1BkQld0MGdSVW9lS2hCTkNtZkZSUDI4c2lFSHlKdjA5Nk9sQUw?oc=5",
      "topics": [
       "금리·연준"
      ],
-     "tone": 0
-    },
-    {
-     "at": "2026-12-31T22:00+09:00",
-     "source": "AOL.com",
-     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdzFIQUJ5RTl3bGZNWlREUU1BQjUwR0NnN1Y2ZWstQ3pNT3hsRTVZRnh6QVk0cG9aV052b1I1a25VbHBGeFNiS2NaRlRyd3V4Mm04dWUwZkVwbXhSUURRbUNsWWRwbHNtdF9NanRkbFlnQ1dLX2FiVExDbHBueFl3Vw?oc=5",
-     "topics": [
-      "금리·연준",
-      "전력·데이터센터",
-      "안보·전쟁"
-     ],
-     "tone": -1
+     "tone": 1
     }
    ]
   },
@@ -168,13 +164,13 @@
    "topics": [
     {
      "topic": "우주·위성",
-     "n": 52,
-     "share": 52
+     "n": 53,
+     "share": 53
     },
     {
      "topic": "제품·기술",
-     "n": 26,
-     "share": 26
+     "n": 27,
+     "share": 27
     },
     {
      "topic": "자금·상장·지분",
@@ -187,8 +183,17 @@
      "share": 6
     }
    ],
-   "tone": -0.19,
+   "tone": -0.2,
    "links": [
+    {
+     "at": "2027-01-01T10:38+09:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZWFLWFRsM2NselJKbDVWRnBYUUhLOElIVi1MSUxZN3pzcGlDenNrNERJc2FZZW5YVTU1LU1PZ3RJVGJfOC1TbHNjR2h2bldkSXFlU1pQMHVlZ19EV0NyQUhaT25FeDVra1gtWDdxTm93cmtMQUVDTDFDNTZDclRvY2s5Ti0wQWxRdkZIMHVobXQzYjRvMVE?oc=5",
+     "topics": [
+      "우주·위성"
+     ],
+     "tone": -1
+    },
     {
      "at": "2027-01-01T07:41+09:00",
      "source": "TipRanks",
@@ -199,10 +204,11 @@
      "tone": 0
     },
     {
-     "at": "2027-01-01T07:07+09:00",
-     "source": "TIKR.com",
-     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNTW9FOFRWMTdGcmotOU85UVN0LTFwU0FZUUFMSVBReGU0cFhZUGctQzh5a3liS0k0THNGSm1ZR3NaYnA3V0JObkdidF9ZeG5uX3hKa3gwal9rTXdrdk1JMUpISXBWaEx4S1Joa3owZjNxUXItLXV2eGZ1cndabHgtMlBLR3pTSVZUVExudnlGV01yODhDN3g5NW9tbi1GSXpoamxEalhzb1RWMjlGbUYtUDFHYmxFM1A2Y0NyVXUzdGVGR3JuczBnd2YxcGZROURxTUFxd1dsSkd2aXFMTkE3S0tZR2tZZUE3UDZmU01MdTNTdUpLZG5HUA?oc=5",
+     "at": "2027-01-01T06:25+09:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBiNVhZdmV5eUtIU2gtcW1aRGY5SWJCSTBQMVdDYzVzWkE2RWRRbUJQdlV5ZjkwTHRTTTc4MllWa0xDV1lRY3lwcTQ4ek1tQ0ZJOGhUYTFyTEl0R0RIYW04cUhWYi1aV2Q4aTBQVmJienFXcExMWXc?oc=5",
      "topics": [
+      "제품·기술",
       "우주·위성"
      ],
      "tone": 0
@@ -227,16 +233,6 @@
       "우주·위성"
      ],
      "tone": -1
-    },
-    {
-     "at": "2027-01-01T04:50+09:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPb3hleUp6dnlmT0hwZ28tNjhRYVduLXdBUVdiUmFNMVdkSWtuZGNYbXlMbFNrMlp3MXl0UUpFbDNrYjhGb2Z3QjBMOUZkU0c0QmgtN1l1NjEtZVNyZld5T0x1ZEhCd0xHMjhLbjBKWmZVdl9WWTFEdWJyOERMS2JWaUk2SnNzeXNwci1seVViZlBJODg?oc=5",
-     "topics": [
-      "자금·상장·지분",
-      "우주·위성"
-     ],
-     "tone": 0
     }
    ]
   },
@@ -254,14 +250,14 @@
      "share": 19
     },
     {
-     "topic": "규제·소송·청문회",
-     "n": 10,
-     "share": 10
+     "topic": "자금·상장·지분",
+     "n": 11,
+     "share": 11
     },
     {
-     "topic": "자금·상장·지분",
-     "n": 9,
-     "share": 9
+     "topic": "규제·소송·청문회",
+     "n": 11,
+     "share": 11
     },
     {
      "topic": "AI 안전",
@@ -272,9 +268,18 @@
    "tone": -0.05,
    "links": [
     {
-     "at": "2027-01-01T10:26+09:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTWNKd05Kd0VEelFfOEo0V3V1SjVYWFVPMERHQ29mWWlsRGstNzBIMkVLOWxhYkdTT054YUF5SEJoMmxpVGlrV0lsR0Yzb2xnWlk0VjQtV1JkRFlicmZtNEV4ZlE4UHkzUVNnc0owbWoySThMd0pVQ0MyX1VHZTMzZThtbXdVSEJWVEpUUVNZWm9wVC1ObENR?oc=5",
+     "at": "2027-01-01T13:18+09:00",
+     "source": "The Economic Times",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQalFqMkRKbjlFZk1zUGo1RkNpNVliMjNuaVBPV1hoV1pMYVkyRmJpRlZUWHBpYnVGYUNISWxCU2RYcHlXRVlRMi1wZGJ2a254V3ZOa3czLWNWdlFFWXZMa3dCVnpFVW1WMmFMb282ZEVQdGNveWR5UDNsN3dpd0JMMHFWdFVsMkp3ekw5N2c2UVB6WF9GUGR2VHBxOXVWRkx4WkVBWEtpR3JROUxCbFV0SEFSMzIwNW5QYjVYZ0VGTGNMcjEwYjNVamdZWWxHdXpjU25qcHBRVFpqZEp0Z05ack9SM2J3LWhZYlJTMFd3?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2027-01-01T10:33+09:00",
+     "source": "TIKR.com",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNczJxNmJPMUpWa0xXSXdZbEJOdmdtekkwbmJiTEU1Y0JtTlB2Q0lRb1dVUFVFcXR1NzVRZHNKVVNzRnl0bzE1X2s3ak9ObmI3cEdHUWxxa3dfYUJqTXZ6ZDMwYXVxbHJKWHhqX2VCY3VvTUhYSjdqV2llLVIyZ2xTcEY2V3R4MkFDeXBUOHRRaXV1M1NzQ0YyX2RzRmo3VjJieGg0WG11bGhESV9jbnNUOGV3?oc=5",
      "topics": [
       "제품·기술"
      ],
@@ -309,15 +314,6 @@
       "우주·위성"
      ],
      "tone": 0
-    },
-    {
-     "at": "2027-01-01T03:35+09:00",
-     "source": "BigGo Finance",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9hcFEyOTEyZ0E1Z21TZ2Nia3hackk4UVIyckF6SHRURFZGUTV3ZkpSNXV0c2dFZXpPZ1EtV0RWSlpwRzhIeG5BMGp4Rk1CelI5aFZYZ2FRYUkzYTZUaHFXc2ZoeUhiYnBOd2s5UVNTazV4LXU2N2c?oc=5",
-     "topics": [
-      "자금·상장·지분"
-     ],
-     "tone": -1
     }
    ]
   },
@@ -327,20 +323,20 @@
    "tickers": [
     "ANT"
    ],
-   "n": 10,
+   "n": 9,
    "topics": [
     {
      "topic": "제품·기술",
      "n": 2,
-     "share": 20
+     "share": 22
     },
     {
      "topic": "자금·상장·지분",
-     "n": 2,
-     "share": 20
+     "n": 1,
+     "share": 11
     }
    ],
-   "tone": -0.2,
+   "tone": -0.22,
    "links": [
     {
      "at": "2026-12-31T05:52+09:00",
@@ -368,15 +364,6 @@
       "제품·기술"
      ],
      "tone": 0
-    },
-    {
-     "at": "2026-12-30T12:56+09:00",
-     "source": "Vietnam.vn",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAwYUktd1ZMN19iU2hXOHNRMW93Uk1TeVg5NkhHRFlvbGxVOUQ5YTA4bWV6NkRTWHFsc2xGYUVsdEp6aVZDd0RHaGhjc2Y5d0FJLS1XTmlwYVhDcHltZnZXZG5velNiR0gxQVZBRFlZbDhzbzhyb1lRVkxFNERDblE?oc=5",
-     "topics": [
-      "자금·상장·지분"
-     ],
-     "tone": 0
     }
    ]
   },
@@ -387,31 +374,40 @@
     "MSFT",
     "ANT"
    ],
-   "n": 45,
+   "n": 48,
    "topics": [
     {
      "topic": "규제·소송·청문회",
-     "n": 6,
-     "share": 13
+     "n": 7,
+     "share": 15
     },
     {
      "topic": "AI 안전",
      "n": 5,
-     "share": 11
+     "share": 10
     },
     {
      "topic": "자금·상장·지분",
      "n": 4,
-     "share": 9
+     "share": 8
     },
     {
-     "topic": "고용·일자리",
+     "topic": "제품·기술",
      "n": 3,
-     "share": 7
+     "share": 6
     }
    ],
-   "tone": -0.11,
+   "tone": -0.12,
    "links": [
+    {
+     "at": "2027-01-01T12:32+09:00",
+     "source": "The Economic Times",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQWERuWlJZNGZxcllGSVRzUVdOM1R5Ql9ORm8yWUxXNTF3N3d0Q2xseC1EUDdCV0NZQWZ0Xy1PcnFkUDZYUFRUTUpoVm5NTF9uY3ZzcjdDMGxFd1FlbGpQb3VjTWJFaTBiZjhCcjdLUTdpVTlRWld3ZEFFSEo5N2I1WU1LRDA1ZmpiTmo3aXlpRXlMdVpNVW45bFdNWlEwM0RnckhDTEdPb0F1eml0aUp4TFNaZWFBN3JuTTdyZWdQdzk1ZW9iQm9MZmgyTDYxN1RsejF5X0w5OGlCeVEydVdYMVJ4V01HQ05UQUs0S9IB8gFBVV95cUxNZVduTGxyZklnUXAySnZhWU1fcWF1anpzcEc2TzV4RGRqWXhOQmlwS01FaWZtdEtaeFBUU0JIdTZDbFVRQkpOWnk1MFhERnV3YXpESEZPNlZpVkdrekhwSHVDSEgzUlVVYW4yc2sxbnFLWGdpLUxPUGhBNUl3dWV5UmdYLV9wa0YwbjVuNUtTaGlHNFp5QTdDazA3Y0xHbTJqTDVhR1VRNHZzbEE5ODhheGxjV1RsNlBKdkFXTWdGb21aV3NEdmJENi1abnBLbWtuaFd0SFAwNUhEWFdkcnozaUdWbHZhUzdMMVc4a0JOSVduUQ?oc=5",
+     "topics": [
+      "안보·전쟁"
+     ],
+     "tone": 0
+    },
     {
      "at": "2027-01-01T03:32+09:00",
      "source": "Yahoo Finance",
@@ -450,15 +446,6 @@
       "전력·데이터센터"
      ],
      "tone": -1
-    },
-    {
-     "at": "2026-12-31T15:50+09:00",
-     "source": "Benzinga",
-     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQeXJpMlFqV1VqVWFVQTJldDJtWklHaDJzS0lDWTBJQVBqSldXTU5JTjEwMkNmUHV4Rlo0QWV2ZndvOUs3WTRDMWdGeFZiQ3JxbU9RYldSUVplUEpKQ3lRa1B6dVU0ZmVhRXQzc1RWM2xGOFhGX2VXVHl2MUx3YlhmdUVNRXRWZi1MTUp3Rk1KLW82RXh4aFp0M0FXeDBfeFA1YjJRYnZzbjh5N3BaZms3QUdGTUpnZGVYeDZzbnZhaUVXRm9mU21VckRSeC1XZlV6b0NsMFFNdy1rWFVBb0FaMXE1Z05qQlRCcXJnRlVVekRwb1J4NFd5OEY2NXItdw?oc=5",
-     "topics": [
-      "우주·위성"
-     ],
-     "tone": -1
     }
    ]
   },
@@ -472,8 +459,8 @@
    "topics": [
     {
      "topic": "반도체·수출통제",
-     "n": 34,
-     "share": 74
+     "n": 32,
+     "share": 70
     },
     {
      "topic": "중국",
@@ -482,16 +469,16 @@
     },
     {
      "topic": "자금·상장·지분",
-     "n": 8,
-     "share": 17
+     "n": 6,
+     "share": 13
     },
     {
      "topic": "규제·소송·청문회",
-     "n": 3,
-     "share": 7
+     "n": 2,
+     "share": 4
     }
    ],
-   "tone": -0.17,
+   "tone": -0.15,
    "links": [
     {
      "at": "2027-01-01T08:31+09:00",
@@ -503,21 +490,22 @@
      "tone": 0
     },
     {
+     "at": "2027-01-01T06:05+09:00",
+     "source": "Reason Magazine",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPUWtMelRVTTVGZmVSeXdLMFNEckxLV3JmcVh5TzV6NVM3aVRvWHd3UmVSV0NuMUhUY2MtWTlkdkd4S2xaZldFTWp2a1lqS3Rld1dwSG8zWXNkN2VJNE5iTlk2SU9idFkwdEQyci1sbWFPelgwNmRlZEt3VnViMUxaeWE1MjVqQ3M0VnBOaTZEZGI1UkRJUmdpMk5jNGpvV3Bzc3dMVXVaZw?oc=5",
+     "topics": [
+      "반도체·수출통제",
+      "제품·기술"
+     ],
+     "tone": 0
+    },
+    {
      "at": "2027-01-01T00:31+09:00",
      "source": "AFP.com",
      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9KdGk4YnZxcFVXMzcwcHl4bVJzWVI0OFJnNWM5cWRSQkZ2bkZScWJSUW5JUkxRNXFoZ0t0ME5tanJFUXB0ajZNQ1lIUQ?oc=5",
      "topics": [
       "반도체·수출통제",
       "중국"
-     ],
-     "tone": 0
-    },
-    {
-     "at": "2026-12-31T22:37+09:00",
-     "source": "shattered.io",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOX052T242T29yYkJDNkRjLUxJLUk5UmNTSTRxVEJjTDBtcXZMMklLNWw5SXRuSW8waUhNWVdlM0hFQ1VBQkpZRmsxRWl4aTBjVlpZc1M1UkdjTFZIdzhJeDhkWWVzUFFMR0pCNGM2SjhnMURieXZNX0gxXzZoUmNtampPYjg2ZEJrWlhnTkRaZTRTY05RS0E?oc=5",
-     "topics": [
-      "반도체·수출통제"
      ],
      "tone": 0
     },
@@ -547,12 +535,12 @@
    "tickers": [
     "META"
    ],
-   "n": 48,
+   "n": 47,
    "topics": [
     {
      "topic": "규제·소송·청문회",
-     "n": 6,
-     "share": 12
+     "n": 5,
+     "share": 11
     },
     {
      "topic": "자금·상장·지분",
@@ -560,17 +548,17 @@
      "share": 6
     },
     {
-     "topic": "전력·데이터센터",
+     "topic": "제품·기술",
      "n": 1,
      "share": 2
     },
     {
-     "topic": "우주·위성",
+     "topic": "전력·데이터센터",
      "n": 1,
      "share": 2
     }
    ],
-   "tone": 0.0,
+   "tone": 0.02,
    "links": [
     {
      "at": "2027-01-01T07:52+09:00",
@@ -582,13 +570,22 @@
      "tone": 1
     },
     {
-     "at": "2026-12-31T12:57+09:00",
-     "source": "Lokmat Times",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV3NJNlA1STZJajNZU1BKZzUybUxlRER5bWpXQUZEdFFzajNnTDZWczg3Vzd1XzNTNHU0VVk3bXJETElEZ09Kd2pXMW90TDV1U3MzUWVEWWE4RG1fVG1BS1JnTGlPSlNfSHBpTjBNTzgyQnpRTzM4WUJUX05URFdTZWo4WU9pTG9CVWg2bFY0cy1BT0lYTnNXY0hDM3d2YUgxV3daTGZ2Y1VReEdjeGNtNWcyZlUyWE1fXzJkU0pyaUVXZDJkenfSAcsBQVVfeXFMT01HMGFxekE2UzVTYmQyMlQ0UlFIc3lKZVdiWW9oVWxzc29LWXBCQzNoUS1fZ1lzRzNhSFQ4SW53OUJRZ3RsbTV6Y0hCRmhCU1hLRXA0Yll3OVhCZno1ZzQ5aVJ4bnR3bW8yX01nbWlRVzRBbEVHd1JjM09OQ0RDNmk5WkRfR0ZqT1UzQk1NN1dwQ1JmUVNnNUk1ZHhHWEEzZU55U2FmclI4T1lmek94RE9hcXZyVDBRM1RLdmFVZmF4MnEybFBpMENlWUk?oc=5",
+     "at": "2027-01-01T06:36+09:00",
+     "source": "USA Herald",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPSUs3UE82WngweGdpbGs4MDdhNGtNWl9SMEd0N0pRRzc2Qy02TTktZlp1Q2ZFRnNnRHZKODdrOEI5MmtwaS1GZFdaNDN1ZUVYOGRVVVdjeXBuSFVVQUR5VWItU2J6S25Ed05INDNFbl9VYUExZU5kanhwODhfYnZzYlFDVXJhS1RXcGlPZF9ISFlmd1VpYXR1WVNRRHFUalBENFc3dy1SbFp5R0czSUo5RGFOVGRXck5kLW9ETjln?oc=5",
      "topics": [
       "규제·소송·청문회"
      ],
-     "tone": -1
+     "tone": 0
+    },
+    {
+     "at": "2026-12-31T14:17+09:00",
+     "source": "Awani International",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcHBIQkx6eFlqWUQ1NC0xcS1kanpCQ3k1dzdQTFVCeFdLcEdIRHU0NlZPR3AwUmpTTWNfX2dqUEVzMVc2ZU04TjRDMm02X0JLbWRoNXZfRlVSaUlfc1R6VXhtazFEUzc0b1VBVU12Q1FKWk1rTHBDU3RLLUFOZjJ5Yjd1RHRJei1mMFRJN1VCX293cVhLUmpTb044NEk4RFJMT2JrWFBn?oc=5",
+     "topics": [
+      "제품·기술"
+     ],
+     "tone": 1
     },
     {
      "at": "2026-12-31T11:53+09:00",
@@ -607,15 +604,6 @@
       "전력·데이터센터"
      ],
      "tone": 0
-    },
-    {
-     "at": "2026-12-31T05:19+09:00",
-     "source": "NBC Palm Springs",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPY2lfN0o4b2RiRXYySXR1S3RNcDNoaHNoWUVxQ0xFT0dBSzlmYUE1SFV4THFtMk5IeldTcDI1ZE9kYW5IOTNVbVM0dDN4V2dLQ0hTaDJ5djNxN1AwamdPN2FhMTNWVmNFZl9yRTRxbFdQdlo5Z0o4ZHdwalFHRVZvNzh5bTVQa1dDYkZGMkFwSjliTlAzQnNhV0pZQmRxNjAyTGFLNHhoMHVHeDZ5YTJfVHoxVmdTRExUVENoRnZNMW95MldlUEpQdg?oc=5",
-     "topics": [
-      "규제·소송·청문회"
-     ],
-     "tone": 0
     }
    ]
   },
@@ -625,31 +613,49 @@
    "tickers": [
     "MSFT"
    ],
-   "n": 35,
+   "n": 28,
    "topics": [
-    {
-     "topic": "자금·상장·지분",
-     "n": 5,
-     "share": 14
-    },
     {
      "topic": "제품·기술",
      "n": 4,
-     "share": 11
+     "share": 14
+    },
+    {
+     "topic": "자금·상장·지분",
+     "n": 4,
+     "share": 14
     },
     {
      "topic": "규제·소송·청문회",
-     "n": 4,
+     "n": 3,
      "share": 11
     },
     {
      "topic": "AI 안전",
      "n": 3,
-     "share": 9
+     "share": 11
     }
    ],
-   "tone": -0.2,
+   "tone": -0.25,
    "links": [
+    {
+     "at": "2027-01-01T13:53+09:00",
+     "source": "NewsBytes",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQdWo2bU52eVlaZGRELTNMMzg2Tm56TVZ6blU2bDZmNUxYNWRDUTVCRXFNT2hTRUk5RkRaeEVmT1czbWFBbHA2aEVFN1lqMjJRM3AtUEFENW90dU0wakpKc2hkUjFQV2FfNW9nTTBqT09OR3lWQld3MnVpRUtSMjFEWXNhX25rVlJMWFFCa1BvNTl6NE1WdjUzeU9KUkFqR2d6TV9kOElBd0U?oc=5",
+     "topics": [
+      "안보·전쟁"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2027-01-01T13:36+09:00",
+     "source": "Times Now",
+     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPdzUxOGlEYUE1TF9tSkRxNDl6UmdzSjFzWUVoeGxWclBIZGJ0OS1FQVlPb1FBcUI3R1hlU01NZ1ZHWmstRVBsY3lzUXRwQ3ZWc05nakw5U1JhRHBDVDkxbVZfaXFqeHRtQUhlYWtsbFRDRlVJMnFLM2h4Nk13UXRsRElXYkNsSkRFSFc2aGV4ZlVlOTlyQXdCaEg5V0RIYkVQRnRMS1Rhb0hzX3VZUk1PR1NmQkt2TGUxT0ZsenVkcXptLTdDWk9mWHRfY0hiYUxMRm9ibkJDbmdrUdIB3wFBVV95cUxOU19iVDY5TDBFcTNlSDNIbFNId1k1S0pBcFlJTzJEUjNvak9yWHZsSmZsYTY3RFdEb3ZBaElnbGxCcG01VkQ0bTl2U3NMczAwVlY1YUtJYVdZWGFRTU8tcy0tVXFzQXRwSXRxR2JIR1NQdEZ0aXFFZjk5U0JBV3hiM0VKUmowQ1J4NTd4Ykk1SjBzalUxYzRDTGNhNlRHQ1hPa0Z0MUJPeTZUVmcxRWxYMW5JOHdzYWxVXzItWUoydXgzb3dTXzZLWjRpUXQ2TnNwZDFrVzVOdzZnSGo1STA0?oc=5",
+     "topics": [
+      "제품·기술"
+     ],
+     "tone": 0
+    },
     {
      "at": "2027-01-01T07:52+09:00",
      "source": "TIKR.com",
@@ -676,24 +682,6 @@
       "제품·기술"
      ],
      "tone": 0
-    },
-    {
-     "at": "2026-12-31T20:16+09:00",
-     "source": "TipRanks",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQNmM2SURYYUJLYW5CdFdjaEU0SE1KblVuYjRmT2JqN1R5QWR0enlfU05IN2NhVEl6c2pRcGJUeXpST2s4Zm5YczhHUkhNUlZSOFNVcXd6dnFDTk9fMGswRGlzYnE0ekFGTTgzeDFCOGl6X0xWalczbU80Wl9XNHZjUVExcUhCNVpUek1UaWt0bHF2RUMwd0NTYzF1MEZ0d01wT0ZPMU1yS242M2VJeGJ5Rmlkd1FiSUk?oc=5",
-     "topics": [
-      "자금·상장·지분"
-     ],
-     "tone": 0
-    },
-    {
-     "at": "2026-12-31T17:30+09:00",
-     "source": "NEWS.am TECH",
-     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE84c0xnUzhicFFrVzRiOEhsSnIzNGhhU3lZYUpCRTJUSVpMSUVfUC1TdnhmdmF4V1lBYkJhMkttUW12QWR5OVhjLQ?oc=5",
-     "topics": [
-      "자금·상장·지분"
-     ],
-     "tone": 0
     }
    ]
   },
@@ -703,9 +691,9 @@
    "tickers": [
     "AMD"
    ],
-   "n": 6,
+   "n": 5,
    "topics": [],
-   "tone": 0.17,
+   "tone": 0.2,
    "links": []
   }
  ],

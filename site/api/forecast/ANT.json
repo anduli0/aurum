@@ -13,13 +13,13 @@
   "ant_biz"
  ],
  "head": "head_growth",
- "price": 153.37,
- "price_date": "2026-12-30",
+ "price": 144.7,
+ "price_date": "2026-12-31",
  "live": false,
  "band": 50,
  "quote_time": "2027-01-01T06:00+09:00",
  "early": true,
- "obs": 28,
+ "obs": 29,
  "tags": [
   "상장 초기",
   "휴장"
@@ -52,7 +52,7 @@
    "prev_median": 153.55,
    "band": 50,
    "conf_hit": null,
-   "chg": -5.5,
+   "chg": 0.1,
    "status": "진행 중",
    "actual": null
   },
@@ -73,7 +73,7 @@
    "prev_median": 154.14,
    "band": 50,
    "conf_hit": null,
-   "chg": -5.2,
+   "chg": 0.5,
    "status": "진행 중",
    "actual": null
   },
@@ -94,7 +94,7 @@
    "prev_median": 155.69,
    "band": 50,
    "conf_hit": null,
-   "chg": -4.2,
+   "chg": 1.5,
    "status": "진행 중",
    "actual": null
   },
@@ -115,7 +115,7 @@
    "prev_median": 158.04,
    "band": 50,
    "conf_hit": null,
-   "chg": -2.8,
+   "chg": 3.0,
    "status": "진행 중",
    "actual": null
   },
@@ -136,7 +136,7 @@
    "prev_median": 162.85,
    "band": 50,
    "conf_hit": null,
-   "chg": 0.2,
+   "chg": 6.2,
    "status": "진행 중",
    "actual": null
   },
@@ -157,7 +157,7 @@
    "prev_median": 173.25,
    "band": 50,
    "conf_hit": null,
-   "chg": 6.6,
+   "chg": 12.9,
    "status": "미성숙",
    "actual": null
   },
@@ -178,7 +178,7 @@
    "prev_median": 184.32,
    "band": 50,
    "conf_hit": null,
-   "chg": 13.4,
+   "chg": 20.2,
    "status": "미성숙",
    "actual": null
   },
@@ -199,15 +199,15 @@
    "prev_median": 208.71,
    "band": 50,
    "conf_hit": null,
-   "chg": 28.4,
+   "chg": 36.1,
    "status": "미성숙",
    "actual": null
   }
  ],
  "facts": [
-  "최근 20거래일 종가 수익률 +38.5% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
-  "연환산 변동성은 최근(EWMA) 95%, 장기 97%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
-  "상장 후 28거래일로 이력이 250거래일 미만이다 [1]. 상장 초기 특례로 구간을 1.5배 넓히고 신뢰도를 한 단계 낮췄다."
+  "최근 20거래일 종가 수익률 +29.5% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 95%, 장기 98%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "상장 후 29거래일로 이력이 250거래일 미만이다 [1]. 상장 초기 특례로 구간을 1.5배 넓히고 신뢰도를 한 단계 낮췄다."
  ],
  "counter": [
   "종가가 1개월 절반 확률 범위($109.92~$192.40)을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.",
@@ -410,57 +410,63 @@
   {
    "item": "미시 Risk·시나리오",
    "state": "일부 확인",
-   "note": "규제·소송 보도 0건.",
-   "links": []
+   "note": "규제·소송 보도 1건.",
+   "links": [
+    {
+     "at": "2026-12-31T16:36+00:00",
+     "source": "Stocks Down Under",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82UHFYVHpyNTMzTVBvcjJHbnFOUGQyMWNGS01zWHkyclJZTnJmWGdJaHhDbExaNGJsMEtDekxlSXZIelhCakgyZ1pfQWc4RmQwRXcwc3g4SEtlUDc5OVlocEJwTmxMQXpyQlZvUXZ4ZXFYcXRVOGkyRjUxcw?oc=5"
+    }
+   ]
   },
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 1억 달러. 최근 14일 관련 보도 3건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 1억 달러. 최근 14일 관련 보도 5건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
-     "at": "2026-12-29T12:19+00:00",
-     "source": "Trefis",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNb3NjUGFKUUV4SVk2MEJjSEZoS1hpMWlDYXQ2WXJSazhzaEpvSF9FMms4YW9Ra18zNUJxRWtOZ0Q1bERKNDMxeHZXdGEtcmZXWVJoZTNOaUVWWmhDaF90TEZXaDVLLVFhVTgzZGlpNU03Z3BvaVBaZVcwSlk3d2V1VEZzSGhpS3ctVUcyakViWDJ4c2FLRHViVlF2YUVpc3RiS2JjVzlqdnhjVktG?oc=5"
-    },
-    {
-     "at": "2026-12-18T08:00+00:00",
+     "at": "2026-12-31T15:51+00:00",
      "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTlBYQUNQYmNJc3Rpa3RSNkVaSGkxVlRhVG1UUmVVRDl1TU5IMzJ2YThSd0xfY3AwMGRVN3hvc1ZwSkxManRsSUVscmN2aW1jMVNvLTBIQUJBUTZwTjlpVkhRNzlaTFEyMjRyd0QxOEoxR1g4RlFkbThJS0pvWWlKb3JCcFBtQlk1NVBEUUQ0VUxyU0ZUekxIR0FicUY3RDNRdk0zUkhtdlE5VXVZeG01SkRMTkdVTk14OHRqeW1EZnlSdVl6?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcVAwVklhZm1yN3c2cmRBbEE2d1ZYOXFTSXdRSVN4Yy1KemsySExoeUpWMkpIV3ZEOWtTbnNJX1hYdF9kQlduVV8xNENrMjBHM2lGUzJNQzNJTFlIQXBYLU5TMm9YbXpVTTJnTHYtZ0hoemVpaTZTQk9FZjItMzJrX3k5SzhKQUlUdDFjam1Ja25TaE9uWjdERFBHYjhMaWlwYW12eU1NUXlUeHNYYVVvSXducDdlTHdqZnFfMHpMdTNnZ2VUa2VLbFdtT1BVRVpsU1BTSVd3?oc=5"
     },
     {
-     "at": "2026-12-17T08:00+00:00",
-     "source": "CNBC",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVFVTT1BBeWdaMVF5NW5fM041dE0tSGVCSC1pRVN1eUtuZTNUX25nQ1R1d0ZiMmE3NTBzeThHLUJQNEtRV18zM0VXQ0hjaUstaklOYXlSdzNKVmM4eXY1azNjTldfeGNlVjkwbFNuREhuWnN3a1lfdG90NnloRWVsTXlxNjc1cFNrSllXajhxMzJocnk4b1JSX3ZkUTU4bHJTU3J6RzVQYnHSAa4BQVVfeXFMTW15blRCQ1lYWVJSalRDaEF2TzMxaER0ZTJ1T0RranpBVDZ5YkczTEl1MkZSMHF2RlZZR2pzLXZOOVF6bndCVEt0OWFRcl9rQnp0aGV1NmM5dndqUGNidlVfcWFFRnFxMmdYNk45dThsZGNSNU56dDlmTXNvRVRPMkx1RC1qZjZ2QkJPVDFtcjhWdVdfd2FmWWJadzdkSWNkNU91d2ttNDEwQzY1OHp3?oc=5"
+     "at": "2026-12-31T14:39+00:00",
+     "source": "The Globe and Mail",
+     "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPM014MWJNZHpxSGdVNGJJeU1zdlhrcktqU0VmaXhWOXk3RzBicjh1N01KNE0xVHlRNDMzTm5NNFQ1X3dQU2dLb0VncXFlRlViQ191Zy1VMTQ3R0xqSUZnR0dFb3N6dXJFZmQ5N3JpUXhhZUtzeGIyWHdES2VzbTNnY2ZnXzNVUlR1WDJkX1ZybjFBU09vWXAxcW9GaVRtVXIyUXh3eHBQS0EtMzgwdzZIcVhUTzhDMkRBUWY1cDV4TzlnemEtVEplSGY5NXFPS0RtWjBrMW1tQ3N5dERRUnZ2ZVhFY1RqTDg2SGFzeUZ0RmZ5V1FQSEw2R04xVnVnVUREWVF4QnBGQjRVNUw1VHp0Ylhhem5lMWhnNW1hSExhcWM3SHk2U2F2ZmJFb2RSMkY0ZF9iU01mNA?oc=5"
+    },
+    {
+     "at": "2026-12-31T14:11+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZ0hjMEhOSUU1TUotTzhiSzMxQXZtSGhLYkw2cXNvU0tOcmljWFlUNFRUZjdJSm83UnljclFaWnQ1alFpV0hKSkR0OFhUdnFsVGJuSVZEN09hSkp5LWFUb3BoejJpbWJUSm9rZjRpR25FaGo3WFNBSWdSTmVjWmJfaDczSkhPNDQyZjhkZVNOblo?oc=5"
     }
    ]
   },
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 63억 달러, 매출의 138.2%. 최근 14일 관련 보도 5건을 분류했다.",
+   "note": "연구개발비 63억 달러, 매출의 138.2%. 최근 14일 관련 보도 4건을 분류했다.",
    "links": [
+    {
+     "at": "2026-12-31T00:03+00:00",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
+    },
+    {
+     "at": "2026-12-30T02:11+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONnY0anRmeElHMW1sY0F3Z3k4Y2l3aUZlNi1ialQ3TTBPMzBEQ0g5aTlrb0dtakozQ3RrV1dQR1R6ZmY3TEtSdTlGY2pYclVIdVlGdEhuWURabzRRM0h4bW1pN3VqdUhFYi1VWFlpSnhHQ2ZkZGRRVjFPeTBlZVU2NHdCZnI3ZUtyWV90QzM4SldOQVF0ZkxZbEp3?oc=5"
+    },
     {
      "at": "2026-12-26T10:48+00:00",
      "source": "Yahoo Finance",
      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcDczNWNMak1KNFYzQWFlbzkzM1NCdnp0djFyZGhVZ2VXb2dhUjNNMDdTZVJ4TEhpZkgxSlZseUlkamFqeW5DejZxR3BoQmxNNVZCUVJSTFNXYWpOWWRCcVJjUjA1MjI5TkVndmpQYU1YOG5UWFhGNmZwUVFPazUzR29CVWI2WGNCSU1XWXpoYlhSLS1jb0hJOQ?oc=5"
-    },
-    {
-     "at": "2026-12-23T21:30+00:00",
-     "source": "The Motley Fool",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOFVWT3pDQ01ZODJZTktweHFaZ00xUlRLUzh1THp0Y1FhSjlkZjFWcVZEc3B1WFhaMkxHcVA4MWdEYThFSU8yakVyTWxvc0FISlNiMVBncVctb2tsYVJRQW1LQnA2cWxOZEJqcFlndnl3ZG1RbWkwV2lsUFE0OHNxMWlSWDdaTmVlaXVyS3VBU181X01H?oc=5"
-    },
-    {
-     "at": "2026-12-22T22:28+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTWhqV0xNVjBXTXhNazkzVWZwNHZ3aU5FLTVUQmtsaTRDSUIxeDhvSlFOY0ZJMmdHLW54U3BVRFNWWmIwQmg3Ylp1YThfOG1PY2RUeHo5V2p1bXZQRWY5TFUwQmRFVXpNRXdkNTFtSEFCVEluRC1LT2dQUDFPWGljZ2M2RzhuM2JNeVp3N1V4YlJIRzJn?oc=5"
     }
    ]
   },
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 170억 달러, 1년 전보다 1127% 늘었다. 최근 14일 관련 보도 5건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 170억 달러, 1년 전보다 1127% 늘었다. 최근 14일 관련 보도 3건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-30T16:03+00:00",
@@ -469,13 +475,13 @@
     },
     {
      "at": "2026-12-28T14:57+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWWsydG51VmpHVWtTNEFzSm1vM1UyMWMybURIQnpFNkRnUTFpbEF3TFJ6UHQ5WFlDZHk1WjdpUE12Yl9ONnpRdFVpRDlVOURreFZvNmNjM2pDdW45NXlvTDNFMzJwNzFsNjJhbGdkME5QSUYtSHlTVUgycG96VHZnRHBiMkVSWk9yMnY3NVpGSjA0NXJ6TmJ0SnN1TQ?oc=5"
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcVFkTlRDLXJyaXh2cXgwekRHQVlIblRneWtCaHBZbWlhOVNMc1VIQUFNVGdNS0k4TEpGNG9sc0xILXlQUlZZZmpZWGFqQ3VjbDdZcWttNGdIQmxROGttUkZGdTc2M2xleEl2SENnSWtvWWEtekdUSEVyUXZUcTBHdGJQdHRuSzlBSjdhZDdFWFVuVVBjSHA1OTdpRHduVVh2U1JsMUZ5MWVWbUlz?oc=5"
     },
     {
-     "at": "2026-12-28T14:57+00:00",
-     "source": "24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOMGQxLUd6V05hVE5mdHA0N2dMN0VWN3hYSXVaUW9CaXFzZGQwSGhld2xWUGpEbjVlSFItQk04UFVpSkV4M2pHVE1OWUtTNXdraUU1dlh4MTZBVnl5aUt4ZVp4bW1FYVhCOTVsaXF2aGZRS0IyZW9xUDVXRGRBS3paaHgzWGNVMWktbGRQZ2J6TnJCdHRmckFyWGF1WXJBY0J2Vkdubi1GMldRcG1lajVWZVoxNmRoNDdVbVprZ281M1RYSjlpcF8yMVZnRFRnUk9vQXlWeVhyVzlFN0U?oc=5"
+     "at": "2026-12-21T15:40+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQWljTWs3cG01Y3VlRmxsUmRMV2RRd3VaY0VTRndIRmJEUzdlVDFfdXFFZXRoYWx3MFI5dGhLLXdqSWpjSkRZY1ZPYmFOeFNEb0pFby00LXFXSmtjX0NoQzQ1V3VpUDZWdXFsNjk2Wlh2N3FPQVkwWUVKUFFET3RTd3ljTWozeE1mRmdIMjA4STNnbDN3MGJ1WVVDRTJSMVBTdXpZaDNqWmkwSld6WEdrNURvWHY0MDlCWWVYdEJoeHBDZ1p2Tk9v?oc=5"
     }
    ]
   },
@@ -494,13 +500,13 @@
   {
    "item": "섹터 위치",
    "state": "확인",
-   "note": "신성장 섹터는 20거래일 동안 평균 +6.3% 움직여 S&P 500보다 8.2%p 앞섰습니다. 다섯 섹터 가운데 1번째이고, 3종목 중 3종목이 50일 평균 위에 있습니다.",
+   "note": "신성장 섹터는 20거래일 동안 평균 +5.1% 움직여 S&P 500보다 6.9%p 앞섰습니다. 다섯 섹터 가운데 1번째이고, 3종목 중 3종목이 50일 평균 위에 있습니다.",
    "links": []
   },
   {
    "item": "차트·거래량",
    "state": "일부 확인",
-   "note": "앤트로픽의 14일 RSI는 70입니다. 최근 14거래일 가운데 오른 날은 9일입니다. 거래량은 아직 받지 못해 매물대는 보지 못했습니다.",
+   "note": "앤트로픽의 14일 RSI는 65입니다. 최근 14거래일 가운데 오른 날은 9일입니다. 거래량은 아직 받지 못해 매물대는 보지 못했습니다.",
    "links": []
   },
   {
@@ -570,7 +576,8 @@
    "2026-12-24",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "c": [
    97.17,
@@ -600,7 +607,8 @@
    157.05,
    154.16,
    150.34,
-   153.37
+   153.37,
+   144.7
   ]
  },
  "history": [

@@ -13,13 +13,13 @@
   "aapl_biz"
  ],
  "head": "head_bigtech",
- "price": 339.98,
- "price_date": "2026-12-30",
+ "price": 337.33,
+ "price_date": "2026-12-31",
  "live": false,
  "band": 50,
  "quote_time": "2027-01-01T06:00+09:00",
  "early": false,
- "obs": 2512,
+ "obs": 2513,
  "tags": [
   "휴장"
  ],
@@ -51,7 +51,7 @@
    "prev_median": 340.38,
    "band": 50,
    "conf_hit": 54.5,
-   "chg": -0.7,
+   "chg": 0.1,
    "status": "진행 중",
    "actual": null
   },
@@ -72,7 +72,7 @@
    "prev_median": 345.12,
    "band": 50,
    "conf_hit": 60.2,
-   "chg": -0.3,
+   "chg": 0.5,
    "status": "진행 중",
    "actual": null
   },
@@ -93,7 +93,7 @@
    "prev_median": 348.59,
    "band": 50,
    "conf_hit": 65.4,
-   "chg": 0.7,
+   "chg": 1.5,
    "status": "진행 중",
    "actual": null
   },
@@ -114,7 +114,7 @@
    "prev_median": 353.86,
    "band": 50,
    "conf_hit": 73.1,
-   "chg": 2.2,
+   "chg": 3.0,
    "status": "진행 중",
    "actual": null
   },
@@ -135,7 +135,7 @@
    "prev_median": 364.63,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 5.4,
+   "chg": 6.2,
    "status": "진행 중",
    "actual": null
   },
@@ -156,7 +156,7 @@
    "prev_median": 384.06,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 13.0,
+   "chg": 13.9,
    "status": "미성숙",
    "actual": null
   },
@@ -177,7 +177,7 @@
    "prev_median": 408.58,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 20.2,
+   "chg": 21.1,
    "status": "미성숙",
    "actual": null
   },
@@ -198,15 +198,15 @@
    "prev_median": 467.31,
    "band": 50,
    "conf_hit": 78.9,
-   "chg": 35.0,
+   "chg": 36.1,
    "status": "미성숙",
    "actual": null
   }
  ],
  "facts": [
-  "최근 20거래일 종가 수익률 -3.2% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
+  "최근 20거래일 종가 수익률 -3.9% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
   "연환산 변동성은 최근(EWMA) 20%, 장기 28%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
-  "52주 고점 대비 -5.2%, 저점 대비 +37.9% 위치다 [1]."
+  "52주 고점 대비 -5.9%, 저점 대비 +36.8% 위치다 [1]."
  ],
  "counter": [
   "종가가 1개월 절반 확률 범위($324.21~$354.51)을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.",
@@ -403,7 +403,7 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 864억 달러. 최근 14일 관련 보도 6건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 864억 달러. 최근 14일 관련 보도 4건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-29T19:00+00:00",
@@ -416,17 +416,22 @@
      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNaEpyYU1fOHc4cFhIZFpYNmFUMTM1bEdBOGFIQkJja1RMYmVJWEc1TXF4RVkxR1FHWTBXaDZ1ZEp0RWxWekY1OUxrTzFVcUgxT1h3anBvOXo1TXlsRWM3NFByWTA3QUVTY00tMnRvOGZudGt4RXhzOG44TnFpbVhCUUVmc2djS1BSVFJxaUFFQXNrTVlybk1YbWt1QjAzMk44TVVtMXBYcWxlcHRNTGkzazhMQTRaa3E1N3plMFJNNUhuYjFMVktvbEM4UGZnV2hWbEtVQWdzODVqZVkxei1EX3gyNk5Dc19QVjhJSVl4blU?oc=5"
     },
     {
-     "at": "2026-12-25T21:48+00:00",
+     "at": "2026-12-24T14:45+00:00",
      "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVFlTakZjNWZxV1BnWURpZHVja3JUMGJNUjlKMnRVN09lZi1TUzFteWMybGFRV0dZVWdBLW9aZjFLUVVXTnJVeWlhLWZReDUwdXllVHhWZWQ3TndtUldESU9PZVJJSXNfZm9YM3FKWDduYjJ6NFRNaXZYeldZQlZWQkR0Zmo0dk1FelFBQ3JfcHhiUlE5SWlQQUEySUU5cUVWdnc2Nm9PYw?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNE02YjJCejd4ZjBNSV9qTGJERjc3Zi02eXFQNlNmSlp3QUpka1R6RV93eC1JWFViS3R4QzMwWThYaFJLR2lPVG1hd3RmSXNCcFN1YnFQalU0aGUwMzZsMFk2WHpVbEs2STNrdjhnTnU2bEpxVWdYOHduRnkweXc3cmpydGtIaGhRUF9KX2wydjFHMHZzWFE1bnlnemE3N2MxMDNFQ0MxR0hjODRXazAxbnhnbl9wUEFtVlhGeEZUdENXbF9pYUowcm1UQmtwbHZHS0Z0bVVpN2N6VFFqS3lv?oc=5"
     }
    ]
   },
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 458억 달러, 매출의 9.6%. 최근 14일 관련 보도 16건을 분류했다.",
+   "note": "연구개발비 458억 달러, 매출의 9.6%. 최근 14일 관련 보도 18건을 분류했다.",
    "links": [
+    {
+     "at": "2026-12-31T14:00+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQM1ZscHMxdUdWMGpueEFicHdrSld0anU0Sm9LcTBHZU9yNWtSa3BPUk9FQ0VSZzZ2ZkpJQjc0bU45aUMzXzF1V1drNkl2MkxQUWRJRnQxdXpGMlFETzNHTTVXYnhlNmFQWl9RRVk0OXJxX3ZJRTg5WW9YWDhwbjkzLW1rZzNuS3pUUkVZcXZXaFRRN2tpWHktMUtBZWk5bFNONWs1aWYwcGFsOGVnaE9iN2FONk5OSDhfWXc?oc=5"
+    },
     {
      "at": "2026-12-30T17:07+00:00",
      "source": "CryptoRank",
@@ -436,11 +441,6 @@
      "at": "2026-12-30T13:54+00:00",
      "source": "Seeking Alpha",
      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQci1wVldiLU1hbFpDY1VMLTFnRU9jX3VERTd5WXlBYzhpTW5OMDNFbmNtRjRNUkl5UkVPcDFTOTRnSkV1a3FFVXp5cGxXNjF1N2xsUk5CTGtWSU1maVQ4djdBNnU1c1htdVBZRk9idnByeVRUQU9ObVM0ZkhKSUNFbWttN0RISFptS2d1UUx6UTVjbDg3Y1NKSVZPUzFtY3BWRE82YkEtTjNkbnJKdmRRZmp3?oc=5"
-    },
-    {
-     "at": "2026-12-29T17:30+00:00",
-     "source": "The Motley Fool",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRVMzQVRabWoyM2d2RkY3dlY5c01Pam5wcFRNQWFBa19NMnZ2ZWFWS184R1EtTlFMY0xBWXpVVVFCN2xvZDlLUzR5WkJhLXgwdmw4M09jVXprYzQyWWpaLVVycFNUcVBpUXhnbExrV2NGcUhJZnM0QzlmMkFTcWFBMDd4QXZvRnFpOTdJR0VqV2RnMmU5MlpQVl8yVEUzZHJJcXBQaGxXWnNGbm1aYzhrY3VsWQ?oc=5"
     }
    ]
   },
@@ -481,19 +481,19 @@
   {
    "item": "섹터 위치",
    "state": "확인",
-   "note": "빅테크·플랫폼 섹터는 20거래일 동안 평균 +0.1% 움직여 S&P 500보다 1.9%p 앞섰습니다. 다섯 섹터 가운데 2번째이고, 5종목 중 2종목이 50일 평균 위에 있습니다.",
+   "note": "빅테크·플랫폼 섹터는 20거래일 동안 평균 +0.0% 움직여 S&P 500보다 1.8%p 앞섰습니다. 다섯 섹터 가운데 2번째이고, 5종목 중 2종목이 50일 평균 위에 있습니다.",
    "links": []
   },
   {
    "item": "차트·거래량",
    "state": "확인",
-   "note": "애플의 종가는 200일 평균보다 +8.4%, 50일 평균보다 -1.6% 떨어져 있습니다. 이동평균이 서로 엇갈린 상태입니다. 애플에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 339.78~344.47이고 전체 거래량의 17%가 여기서 오갔습니다. 지금 종가 339.98는 그 안에 있습니다. 애플의 마지막 거래일 거래량은 20일 평균의 0.7배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.43배입니다.",
+   "note": "애플의 종가는 200일 평균보다 +7.4%, 50일 평균보다 -2.4% 떨어져 있습니다. 이동평균이 서로 엇갈린 상태입니다. 애플에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 339.78~344.47이고 전체 거래량의 17%가 여기서 오갔습니다. 지금 종가 337.33는 그 아래에 있습니다. 애플의 마지막 거래일 거래량은 20일 평균의 0.6배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.45배입니다.",
    "links": []
   },
   {
    "item": "계량 신호",
    "state": "확인",
-   "note": "애플의 지금(20일 수익률 -3.2%, 60일 수익률 +2.1%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 16번이고 가운데 값은 +4.8%였습니다. 애플을 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +3%, 그냥 들고 있었으면 +36%였습니다. 규칙이 시장에 들어가 있던 날은 58%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "note": "애플의 지금(20일 수익률 -3.9%, 60일 수익률 +1.1%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 17번이고 가운데 값은 +4.5%였습니다. 애플을 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +6%, 그냥 들고 있었으면 +38%였습니다. 규칙이 시장에 들어가 있던 날은 58%입니다. 수수료와 세금은 넣지 않았습니다.",
    "links": []
   },
   {
@@ -548,7 +548,6 @@
  "next_event": "미확인 (실적 일정 제공처 미연동)",
  "chart": {
   "d": [
-   "2025-12-17",
    "2025-12-18",
    "2025-12-19",
    "2025-12-22",
@@ -807,10 +806,10 @@
    "2026-12-24",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "c": [
-   271.84,
    272.19,
    273.67,
    270.97,
@@ -1069,7 +1068,8 @@
    345.67,
    343.76,
    343.4,
-   339.98
+   339.98,
+   337.33
   ]
  },
  "history": [
@@ -1953,67 +1953,67 @@
   "close": {
    "n": 500,
    "n_eff": 500.0,
-   "mae": 1.23,
-   "rw_mae": 1.23,
+   "mae": 1.22,
+   "rw_mae": 1.22,
    "skill": 0.0,
    "hit": 51.6,
-   "cover": 59.4,
-   "pin": 0.555,
+   "cover": 59.6,
+   "pin": 0.553,
    "enough": true
   },
   "1w": {
    "n": 496,
    "n_eff": 99.2,
    "mae": 3.12,
-   "rw_mae": 3.13,
+   "rw_mae": 3.12,
    "skill": 0.002,
    "hit": 54.6,
-   "cover": 50.4,
-   "pin": 1.367,
+   "cover": 50.6,
+   "pin": 1.366,
    "enough": true
   },
   "1m": {
    "n": 480,
    "n_eff": 22.9,
-   "mae": 5.67,
-   "rw_mae": 5.75,
+   "mae": 5.66,
+   "rw_mae": 5.74,
    "skill": 0.015,
    "hit": 62.5,
-   "cover": 52.5,
-   "pin": 2.438,
+   "cover": 52.7,
+   "pin": 2.432,
    "enough": false
   },
   "3m": {
    "n": 438,
    "n_eff": 7.0,
-   "mae": 10.1,
-   "rw_mae": 10.58,
+   "mae": 10.05,
+   "rw_mae": 10.53,
    "skill": 0.045,
-   "hit": 72.6,
-   "cover": 46.8,
-   "pin": 4.277,
+   "hit": 72.8,
+   "cover": 47.0,
+   "pin": 4.256,
    "enough": false
   },
   "6m": {
    "n": 375,
    "n_eff": 3.0,
-   "mae": 13.14,
-   "rw_mae": 14.8,
-   "skill": 0.112,
-   "hit": 87.7,
-   "cover": 51.2,
-   "pin": 5.483,
+   "mae": 13.09,
+   "rw_mae": 14.77,
+   "skill": 0.114,
+   "hit": 88.0,
+   "cover": 51.5,
+   "pin": 5.468,
    "enough": false
   },
   "12m": {
    "n": 249,
    "n_eff": 1.0,
-   "mae": 18.32,
-   "rw_mae": 23.08,
-   "skill": 0.206,
+   "mae": 18.38,
+   "rw_mae": 23.13,
+   "skill": 0.205,
    "hit": 100.0,
    "cover": 39.4,
-   "pin": 7.419,
+   "pin": 7.425,
    "enough": false
   }
  },
