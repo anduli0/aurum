@@ -213,6 +213,14 @@ def brief(day=None):
     return n
 
 
+STILL = ("바리스타", "주방장", "조리사", "비서", "안내", "건물관리", "공간 계획", "시설·공사")  # 시장 이슈가 닿지 않는 자리
+
+
+def rests(s, day):
+    """시장 이슈가 없는 자리는 이틀에 한 번만 에이전트가 판단한다(사람마다 날이 엇갈린다). 쉬는 날의 행동은 성격과 관계의 규칙이 채워, 화면은 날마다 실시간으로 이어진다."""
+    return any(w in s["title"] for w in STILL) and (day.toordinal() + sum(map(ord, s["id"]))) % 2 == 1
+
+
 QUIET = 30  # 이 점수에 못 미치면 가벼운 실행에서 다시 판단하지 않는다 (이슈 60점 + 사내 일 40점 만점)
 
 
@@ -239,6 +247,8 @@ def todo(day=None, limit=None, night=False):
         world = issues.weight(S[i], stocks)[0]  # 맡은 일에 실제로 벌어지는 일: 시세, 거시, 보도, 담당자가 모은 자료
         inside = (25 * fb.get("rejected", 0) + 20 * fb.get("scolded", 0) + 8 * fb.get("praised", 0) + 4 * fb.get("approved", 0) + min(9, 3 * len(fb.get("notes") or []))
                   + 8 * min(2, len(me.get("schedule_hint") or [])) + (15 if (me.get("stress") or 0) >= .5 else 0) + (10 if abs((me.get("mood") or .6) - .6) >= .25 else 0))
+        if not d and rests(S[i], day) and world + min(40, inside) < QUIET:  # 쉬는 날. 일이 생기면(꾸중, 돌려받은 보고, 맡은 일의 이슈) 그날도 판단한다
+            continue
         due = bool(me.get("note_task")) and not ((d or {}).get("people") or [{}])[0].get("note")  # 연구 노트 차례인데 아직 안 쓴 사람은 맨 앞
         score[i] = (0 if d else 100) + (300 if due else 0) + world + min(40, inside) + {"aurum-exec": 10, "aurum-lead": 5}.get(kind(i), 0)
         if limit and d and not due and world + min(40, inside) < QUIET:  # 가벼운 실행: 오늘 이미 판단했고 그 뒤로 이렇다 할 일이 없는 사람은 다시 돌리지 않는다
