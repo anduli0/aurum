@@ -801,9 +801,14 @@ def board(D):
     S, A, r = D.S, D.A, D.r
     cand = sorted(A, key=lambda i: -abs(A[i]["mood"] - .6) - A[i]["stress"] * .5 - r.random() * .3)[:40]
     n = 0
+    old = read_json(ROOT / "days" / f"{D.day.isoformat()}.json") or {}
+    D.board += [p for p in old.get("board_due", []) if D.cut is None or p["t"] > f"{D.day.isoformat()}T{old.get('as_of', '00:00')}"]  # 시각을 정해 둔 글은 그 시각에 올린다 (판단이 새로 들어와도 사라지지 않는다)
+    have = {p["title"] for p in D.board + old.get("board", [])}
     mine = [(i, D.ai[i]["board"]) for i in sorted(D.ai) if D.ai[i].get("board")]
-    for i, b in mine[:8]:  # 에이전트가 쓰기로 한 글. 글쓴이는 남기지 않는다
-        m = r.randint(9 * 60, 22 * 60)
+    for i, b in mine[:12]:  # 에이전트가 쓰기로 한 글. 글쓴이는 남기지 않는다
+        if b["title"] in have:
+            continue
+        m = r.randint(9 * 60, 22 * 60) if D.cut is None or D.cut < 9 * 60 else min(1435, D.cut + r.randint(6, max(60, min(240, 22 * 60 - D.cut))))  # 쓰기로 한 뒤에 올린다
         likes = sum(1 for j in r.sample(list(S), 80) if r.random() < ({"불만": A[j]["stress"] * .7, "칭찬": .25 + A[j]["mood"] * .2}.get(b["cat"], .12)))
         D.board.append({"t": at(D.day, m), "cat": b["cat"], "title": b["title"], "body": b["body"], "likes": likes, "comments": [talk.board_comment(r, b["cat"]) for _ in range(r.randint(0, 3))]})
         A[i]["stress"] = max(0, A[i]["stress"] - .05)
@@ -839,8 +844,9 @@ def board(D):
         n += 1
     # HR은 익명 게시판을 날마다 지켜본다: 조직문화 담당이 그날 글을 모두 읽고 CPO에게 보고하며, 고충이 이어지면 업무를 조정한다
     if D.wd < 5 and D.board and "hr_4" in S:
-        cnt = {c: sum(p["cat"] == c for p in D.board) for c in ("고충", "지원 요청", "불만")}
-        top = max(D.board, key=lambda p: p["likes"])
+        up = list({p["title"]: p for p in old.get("board", []) + D.board if p["t"][11:16] <= "17:05"}.values())  # 그때까지 올라온 글만 읽을 수 있다
+        cnt = {c: sum(p["cat"] == c for p in up) for c in ("고충", "지원 요청", "불만")}
+        top = max(up, key=lambda p: p["likes"], default=None)
         D.add(17 * 60 + 5, "work_start", "hr_4", None, "오늘 익명 게시판 글을 하나씩 읽습니다.", dur=15, tag="게시판 점검")
         hard = cnt["고충"] + cnt["지원 요청"]
         act = ""
@@ -850,7 +856,7 @@ def board(D):
                 A[i]["stress"] = round(max(0, A[i]["stress"] - .06), 3)
             act = f" 고충과 지원 요청이 {hard}건이라, 스트레스가 가장 높은 세 사람({', '.join(S[i]['title'] for i in tired)})의 이번 주 배정을 줄이자고 건의드립니다."
             D.say(17 * 60 + 40, "인사", f"[CPO 결정] 업무 조정: 익명 게시판에 고충과 지원 요청이 {hard}건 올라와 {', '.join(S[i]['title'] for i in tired)}의 이번 주 배정을 줄였다.", ["hr_0", "hr_4"] + tired)
-        D.memo(17 * 60 + 25, "hr_4", "hr_0", "익명 게시판 일일 점검", f"오늘 글 {len(D.board)}건입니다. 고충 {cnt['고충']}건, 지원 요청 {cnt['지원 요청']}건, 불만 {cnt['불만']}건. 공감이 가장 많은 글은 '{top['title']}'({top['likes']}개)입니다.{act}")
+        D.memo(17 * 60 + 25, "hr_4", "hr_0", "익명 게시판 일일 점검", f"지금까지 글 {len(up)}건입니다. 고충 {cnt['고충']}건, 지원 요청 {cnt['지원 요청']}건, 불만 {cnt['불만']}건.{f" 공감이 가장 많은 글은 '{top['title']}'({top['likes']}개)입니다." if top else ''}{act}")
         D.memo(17 * 60 + 33, "hr_0", "hr_4", "Re: 익명 게시판 일일 점검", "확인했습니다. 누가 썼는지는 찾지 마세요. 건의한 대로 하고, 같은 주제가 사흘 이어지면 간담회를 엽시다." if act else "확인했습니다. 누가 썼는지는 찾지 말고, 같은 주제가 이어지는지만 계속 봐 주세요.")
     # 어제 공감이 많았던 불만에 HR이 답한다
     for p in D.st.get("board_tail", [])[-6:]:
@@ -2088,7 +2094,7 @@ def simulate(day, roster, stocks, cut=None):
     events, D.msgs = voice.level(events, D.msgs)  # 한 사람이 존댓말과 글말을 섞지 않게 말끝을 맞춘다
     rec = {"date": iso, "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료", "live": cut is not None,
            "as_of": f"{cut // 60:02d}:{cut % 60:02d}" if cut is not None else "24:00",
-           "log": pick(D.log), "messenger": pick(D.msgs), "board": pick(D.board), "meetings": pick(D.meetings),
+           "log": pick(D.log), "messenger": pick(D.msgs), "board": pick(D.board), "board_due": [p for p in D.board if not past(p)], "meetings": pick(D.meetings),
            "notices": pick(D.notices), "trainings": pick(D.trainings), "briefing": D.mk.get("briefing"),
            "items": D.items, "relations": moved[:24] if cut is None else [], "awards": aw if aw and past({"t": iso + "T16:00"}) else None,
            "dissent": D.mk.get("dissent"), "events": events,
@@ -2241,5 +2247,6 @@ def export(api, roster, stocks):
     for d in days:
         rec = read_json(ROOT / "days" / f"{d}.json")
         rec.pop("events", None)
-        rec.pop("pending", None)  # 아직 오지 않은 답장은 공개하지 않는다
+        rec.pop("pending", None)  # 아직 오지 않은 답장과 아직 올리지 않은 글은 공개하지 않는다
+        rec.pop("board_due", None)
         write_json(api / "society" / f"{d}.json", rec)

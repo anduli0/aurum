@@ -225,6 +225,17 @@ export async function viewReports(main) {
   bindTabs(main, draw); draw('all'); keepTab(main);
 }
 
+// 리포트 안의 그래프 한 줄: '::막대 제목 (단위) | 이름 값 | 이름 값 | 자료: 출처'. 선은 추이, 비중은 전체에서 차지하는 몫
+function graph(line) {
+  const [head, ...cells] = line.slice(2).split('|').map(x => x.trim()), [, kind, title] = head.match(/^(\S+)\s*(.*)$/) || [, '막대', head], src = cells.filter(x => /^(자료|\[\d)/.test(x)).join(' '), unit = title.match(/\(([^()]*)\)\s*$/)?.[1] || '';
+  const L = cells.map(x => x.match(/^(.*?)\s*([-−+]?[\d,]+(?:\.\d+)?)\s*(\S*)$/)).filter(m => m && m[1]).map(m => ({ n: m[1].replace(/[:=]$/, ''), t: m[2] + m[3], v: +m[2].replace(/,/g, '').replace('−', '-') })); if (L.length < 2) return `<p>${esc(line.slice(2))}</p>`;
+  const cap = `<figcaption>${esc(title)}</figcaption>`, foot = src ? `<small>${esc(src)}</small>` : '', max = Math.max(...L.map(x => Math.abs(x.v))) || 1, C = ['#1b4f9c', '#c9a24b', '#2f9e6e', '#9b6bc4', '#d0645a', '#8b95a1'];
+  if (kind === '비중') { const sum = L.reduce((a, x) => a + Math.abs(x.v), 0) || 1; return `<figure class="gr">${cap}<div class="gr-s">${L.map((x, i) => `<i style="width:${Math.abs(x.v) / sum * 100}%;background:${C[i % 6]}"></i>`).join('')}</div><ul>${L.map((x, i) => `<li><i style="background:${C[i % 6]}"></i>${esc(x.n)} <b>${esc(x.t)}</b></li>`).join('')}</ul>${foot}</figure>`; }
+  if (kind === '선') { const lo = Math.min(...L.map(x => x.v)), hi = Math.max(...L.map(x => x.v)), W = 340, H = 150, X = i => 26 + i * (W - 52) / (L.length - 1), Y = v => 30 + (hi - v) / ((hi - lo) || 1) * (H - 64), few = L.length <= 7;
+    return `<figure class="gr">${cap}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}: ${L.map(x => `${esc(x.n)} ${esc(x.t)}`).join(', ')}"><line x1="10" x2="${W - 10}" y1="${H - 24}" y2="${H - 24}" stroke="#d5dae1"/><polyline points="${L.map((x, i) => `${X(i)},${Y(x.v)}`).join(' ')}" fill="none" stroke="#1b4f9c" stroke-width="2.4" stroke-linejoin="round"/>
+      ${L.map((x, i) => few || !i || i === L.length - 1 ? `<circle cx="${X(i)}" cy="${Y(x.v)}" r="3.6" fill="#1b4f9c"/><text x="${X(i)}" y="${Y(x.v) - 9}" text-anchor="middle" font-size="12" font-weight="700" fill="#191f28">${esc(x.t)}</text><text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="11.5" fill="#6b7684">${esc(x.n)}</text>` : '').join('')}</svg>${foot}</figure>`; }
+  return `<figure class="gr">${cap}${L.map((x, i) => `<div class="gr-r"><span>${esc(x.n)}</span><div><i style="width:${Math.max(1.5, Math.abs(x.v) / max * 100)}%;background:${x.v < 0 ? '#c9524a' : '#1b4f9c'};opacity:${/^20\d\d/.test(x.n) ? .45 + .55 * (i + 1) / L.length : 1}"></i></div><b>${esc(x.t)}</b></div>`).join('')}${foot}</figure>`;
+}
 function md(src, sources) {
   const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<a class="fn" href="#src-$1" data-fn="$1">[$1]</a>');
   const out = []; let list = false, tb = null;
@@ -232,6 +243,7 @@ function md(src, sources) {
   for (const line of src.split('\n')) {
     if (line.startsWith('|')) { if (!/^\|[\s|-]+$/.test(line)) (tb = tb || []).push(line.split('|').slice(1, -1).map(x => x.trim())); continue; }
     flush();
+    if (line.startsWith('::')) { if (list) { out.push('</ul>'); list = false; } out.push(graph(line)); continue; }
     if (line.startsWith('## ')) { if (list) { out.push('</ul>'); list = false; } out.push(`<h2>${inl(line.slice(3))}</h2>`); }
     else if (line.startsWith('- ')) { if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${inl(line.slice(2))}</li>`); }
     else if (line.trim()) { if (list) { out.push('</ul>'); list = false; } out.push(line.startsWith('핵심 요약') ? `<p class="lead">${inl(line)}</p>` : `<p>${inl(line)}</p>`); }
@@ -242,7 +254,10 @@ function md(src, sources) {
 
 export async function viewReport(main, id) {
   let r, uni, S;
-  try { [r, uni] = await Promise.all([api(`reports/${id}.json`), api('universe.json')]); } catch (e) { return loadErr(main, `${id}: ${e.message}`); }
+  try { [r, uni] = await Promise.all([api(`reports/${id}.json`), api('universe.json')]); } catch (e) {
+    const f = (await api('reports/flow.json').catch(() => [])).find(x => x.id === id); // 아직 발행 전인 글: 결재 기록의 그 문서로 간다. 본문은 발행한 뒤에 공개한다
+    if (f) return location.replace(`#/company?tab=sign&d=${f.date}&doc=${encodeURIComponent(id)}`);
+    main.innerHTML = '<div class="empty"><b>발행되지 않은 글입니다</b>결재에서 반려되었거나 아직 쓰는 중입니다. <a href="#/reports" style="color:var(--acc)">발행된 리포트 보기</a></div>'; return; }
   S = await staffAt((r.date || r.published_at).slice(0, 10)); // 그 리포트를 쓰고 결재한 사람들
   r.approval.sort((a, b) => /^전결/.test(a.step) - /^전결/.test(b.step)); // 협조는 중간 경로, 전결이 마지막이다
   const body = r.body.split('\n## 출처')[0];

@@ -63,7 +63,7 @@ def deadlines(out):
 
 NL = chr(10)
 nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", s or ""))
-sents = lambda body: [x.strip() for ln in body.split(NL) if ln.strip() and not ln.startswith(("#", "|", "-", "[")) for x in re.split(r"(?<=다\.)\s+", ln.strip()) if x.strip()]
+sents = lambda body: [x.strip() for ln in body.split(NL) if ln.strip() and not ln.startswith(("#", "|", "-", "[", "::")) for x in re.split(r"(?<=다\.)\s+", ln.strip()) if x.strip()]
 
 
 def start(rid, kind, kind_name, title, author, body, sources, tickers, related, reviewer, approver, facts=(), extra=None):
@@ -107,6 +107,10 @@ def _enrich(f):
             f["evidence"], f["ask"] = [x[0], x[1][0], x[1]], evidence.insights(s)
     if f["kind"] == "notes" and "material" not in f and f["tickers"]:
         f["material"] = _material(f)
+    if f["kind"] == "notes" and "series" not in f and f["tickers"]:  # 그래프로 쓸 수 있는 숫자. 넣을지는 작성자와 상사의 성향이 정한다
+        import evidence
+        s = next((x for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] == f["tickers"][0]), None)
+        f["series"] = evidence.series(s) if s else []
 
 
 def _material(f):
@@ -196,9 +200,20 @@ def _qa_in(body, para):
     return body[:k].rstrip() + NL + NL + head + NL + para + NL + body[k:]
 
 
+def _graph(f, n=1):
+    """본문에 아직 없는 그래프를 재무 근거 뒤(없으면 주석 앞)에 넣는다."""
+    L = [x for x in f.get("series", []) if x not in f["body"]][:n]
+    if L:
+        m = re.search(r"\n## [^\n]*재무[^\n]*\n.*?(?=\n## |\Z)", f["body"], re.S) or re.search(r"(?=\n## (주석|출처|면책)|\Z)", f["body"])
+        f["body"] = f["body"][:m.end()].rstrip(NL) + NL + NL + (NL + NL).join(L) + NL + f["body"][m.end():]
+    return L
+
+
 def _draft(f, banned):
     """작성자는 팀원이 넘긴 것을 넣고, 같은 상사가 예전에 물은 것을 떠올려 미리 넣는다."""
     import coach
+    if coach.chart(f["author"]) == 2:  # 그래프를 즐겨 쓰는 사람은 초안부터 넣는다
+        _graph(f, 2)
     team = [(t, x) for t, x in _team(f) if x[:30] not in f["body"]]
     more = _beyond(f, coach.people())
     if more:
@@ -233,6 +248,9 @@ def _review(f, banned):
         talk += [["reviewer", q], ["author", "본문에 없습니다. 근거와 함께 넣겠습니다."]]
         if len([o for o in ops if o["kind"] == "보강"]) >= 2:
             break
+    if __import__("coach").chart(f["reviewer"]) == 2 and "::" not in f["body"] and f.get("series"):  # 작성자가 넣지 않았어도 상사가 그래프를 좋아하면 넣게 된다
+        ops.append({"kind": "보강", "target": "", "text": "숫자가 말로만 이어진다. 비교되는 것은 그래프로 보여 달라.", "answer": f["series"][0]})
+        talk += [["reviewer", "숫자가 줄글에 묻혀 있어요. 비교되는 건 그래프로 보여 주세요."], ["author", "저는 글이 편한데, 읽는 분께는 그게 낫겠네요. 막대로 넣겠습니다."]]
     x = _question(f, f["reviewer"])
     if x:
         ops.append({"kind": "인사이트", "target": "", "text": x["q"]})
@@ -294,7 +312,7 @@ def key(f):
 
 def _known(f):
     """작성자가 써도 되는 숫자: 받은 자료, 재무 근거, 인사이트 자료에 있는 것."""
-    return nums(" ".join([f.get("given", "")] + [a for _, a, _ in f["facts"]] + f.get("evidence", [""])[:1] + [x[k] for x in f.get("ask", []) for k in ("q", "fact", "up", "down", "flip")] + list((f.get("material") or {}).values()) + [x for _, x in _team(f)]))
+    return nums(" ".join([f.get("given", "")] + f.get("series", []) + [a for _, a, _ in f["facts"]] + f.get("evidence", [""])[:1] + [x[k] for x in f.get("ask", []) for k in ("q", "fact", "up", "down", "flip")] + list((f.get("material") or {}).values()) + [x for _, x in _team(f)]))
 
 
 def _clean(f, stage, d, banned):
@@ -358,7 +376,7 @@ def act(f, decision=None, now=None):
         body, add = f["body"], []
         for c in d["changes"]:
             if c["before"]:
-                body = body.replace(c["before"], c["after"], 1)
+                body = body.replace(c["before"], NL + NL + c["after"] + NL + NL if c["after"].startswith("::") else c["after"], 1)
             else:
                 add.append(c["after"])
         if add:  # 새로 넣는 설명은 본문 끝(주석·출처 앞)에 모은다

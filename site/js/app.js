@@ -1,4 +1,4 @@
-import { api, esc, kstTime, hhmm, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, poll, REPO_URL, pager } from './util.js';
+import { api, esc, kstTime, hhmm, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, poll, REPO_URL, pager, BACK } from './util.js';
 import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewCompany, viewWorld } from './company.js';
@@ -98,6 +98,19 @@ document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|
 // 긴 글을 읽다가도 뒤로 갈 수 있게, 뒤로 단추는 머리줄 바로 아래에 붙어 따라온다
 { const top = document.querySelector('.top'), fit = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px'); fit(); addEventListener('resize', fit); }
 for (const k of ['gesturestart', 'gesturechange']) document.addEventListener(k, e => e.preventDefault(), { passive: false }); // 아이폰은 viewport 설정만으로는 확대를 막지 않는다
+// 떠나기 전에 화면의 자리와 펼친 목록을 적어 두고, 뒤로 돌아오면 그대로 되살린다
+const SPOTS = new Map(); let AT = location.hash, NTH = history.state?.n ?? 0; // 몇 번째 화면인지 방문 기록에 적어 둔다: 적힌 번호가 작아지면 뒤로 온 것이다
+history.replaceState({ n: NTH }, '');
+window.addEventListener('hashchange', () => {
+  const was = AT, now = AT = location.hash; if (was === now) return;
+  SPOTS.set(was, { y: pager().scrollTop, open: [...main.querySelectorAll('details')].map(d => d.open) });
+  const n = history.state?.n, back = n != null && n < NTH; NTH = n ?? NTH + 1; if (n == null) history.replaceState({ n: NTH }, '');
+  BACK.on = back; if (!back) return;
+  const s = SPOTS.get(now), t0 = Date.now(); if (!s) return;
+  const put = () => { if (location.hash !== now || TOUCH > t0) return; const D = [...main.querySelectorAll('details')]; if (D.length === s.open.length) D.forEach((d, i) => { if (d.open !== s.open[i]) d.open = s.open[i]; }); pager().scrollTop = s.y; };
+  for (const ms of [60, 200, 450, 900, 1500]) setTimeout(put, ms); setTimeout(() => { if (location.hash === now) BACK.on = false; }, 2500);
+});
+let TOUCH = 0; for (const e of ['pointerdown', 'wheel']) addEventListener(e, () => { TOUCH = Date.now(); }, { passive: true, capture: true });
 window.addEventListener('hashchange', route);
 chrome();
 route();

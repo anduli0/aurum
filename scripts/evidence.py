@@ -196,6 +196,32 @@ def paragraph(s, n):
     return text, src
 
 
+def series(s):
+    """그래프로 그릴 수 있는 실제 숫자. 한 줄이 그래프 하나다: '::막대 제목 (단위) | 이름 값 | 이름 값 | 자료: 출처' (화면은 views.js 의 graph 가 그린다)."""
+    import quant
+    from common import COMPANY
+    f, out = (read_json(ROOT / f"{s['ticker']}.json") or {}).get("fin") or {}, []
+    yr = lambda d: f"{d[:4]}.{int(d[5:7])}"
+    cur = lambda L: UNIT.get(L[-1][2], L[-1][2])
+    line = lambda kind, title, cells, src: out.append(f"::{kind} {title} | " + " | ".join(f"{a} {b}" for a, b in cells) + f" | 자료: {src}")
+    fin = "Yahoo Finance 재무제표"
+    rev, op, net, cash = (f.get(f"annual{k}") or [] for k in ("OperatingRevenue", "OperatingIncome", "NetIncome", "OperatingCashFlow"))
+    if len(rev) > 1:
+        line("막대", f"연 매출 (억 {cur(rev)})", [(yr(d), f"{v / 1e8:,.0f}") for d, v, _ in rev[-4:]], fin)
+    o = {d: v for d, v, _ in op}
+    mg = [(yr(d), f"{o[d] / v * 100:.1f}") for d, v, _ in rev[-4:] if d in o and v]
+    if len(mg) > 1:
+        line("선", "영업이익률 (%)", mg, fin)
+    if net and cash and net[-1][0] == cash[-1][0]:
+        line("막대", f"{yr(net[-1][0])} 결산의 순이익과 영업현금흐름 (억 {cur(net)})", [("순이익", f"{net[-1][1] / 1e8:,.0f}"), ("영업현금흐름", f"{cash[-1][1] / 1e8:,.0f}")], fin)
+    desk = [x for x in read_json(COMPANY / "universe.json")["stocks"] if x["desk"] == s["desk"]]
+    p = [(x["name"], next((r["p_up"] for r in reversed(quant.read_ledger(x["ticker"])) if r["hz"] == "12m"), None)) for x in desk]
+    p = [(a, f"{b:g}") for a, b in p if b is not None]
+    if len(p) > 1:
+        line("막대", "같은 과 종목의 12개월 상승 확률 (%)", sorted(p, key=lambda x: -float(x[1])), "AURUM 예측 원장")
+    return out
+
+
 def insights(s):
     """이 종목에서 물어볼 만한 것들. q: 질문, fact: 계산된 사실, up/down: 같은 사실의 두 가지 읽기, flip: 생각을 바꿀 조건, lens: 누가 잘 묻고 답하는지"""
     m, px, nm = metrics(s["ticker"]) or {}, market.load(s["ticker"]), s["name"]

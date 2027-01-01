@@ -2,7 +2,7 @@ import { tower } from './local.js';
 import { globe } from './globe.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick, reveal, hashArg, groupAcc, byDesk, seals } from './util.js';
+import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick, reveal, hashArg, groupAcc, byDesk, seals, MSGR, BACK } from './util.js';
 import { playMeeting, playCeremony, playEvent } from './meeting.js';
 import { playReport, playTalk } from './report.js';
 
@@ -159,11 +159,12 @@ async function msg(el, D, P, S, seen, live, days = []) {
   const people = [...new Set(all.flatMap(inv))].filter(i => i && S.get(i)).sort((x, y) => S.get(x).title.localeCompare(S.get(y).title, 'ko'));
   el.innerHTML = `<details class="acc ms-who"><summary><b>누구의 메신저</b><span class="small muted" id="whol">전체</span></summary><div class="who-b"><input class="search-in" id="whoq" type="search" placeholder="이름이나 직책으로 찾기" aria-label="사람 찾기">
     <ul class="who-l"><li><button data-w="">전체</button></li>${people.map(i => `<li><button data-w="${i}">${esc(S.get(i).title)} <span class="faint small">${esc(S.get(i).name)}</span></button></li>`).join('')}</ul></div></details><div id="ms"></div>`;
-  const show = id => messenger(el.querySelector('#ms'), id ? roomsOf(all, id) : D.messenger.filter(seen), S, id || null); // 사람을 고르면 최근 7일
+  const show = id => { MSGR.set(location.hash + '#who', id); messenger(el.querySelector('#ms'), id ? roomsOf(all, id) : D.messenger.filter(seen), S, id || null); }; // 사람을 고르면 최근 7일
   const box = el.querySelector('.ms-who');
   box.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { box.querySelector('#whol').textContent = b.dataset.w ? S.get(b.dataset.w).title : '전체'; box.open = false; show(b.dataset.w); });
   box.querySelector('#whoq').oninput = e => { const q = e.target.value.trim().toLowerCase(); box.querySelectorAll('.who-l li').forEach(li => li.hidden = !!q && !li.textContent.toLowerCase().includes(q)); };
-  show('');
+  const was = BACK.on && MSGR.get(location.hash + '#who'); if (was && S.get(was)) box.querySelector('#whol').textContent = S.get(was).title; // 되돌아왔을 때는 보던 사람의 메신저 그대로
+  show(was || '');
 }
 
 function board(el, D, P, S, seen, live) {
@@ -171,7 +172,7 @@ function board(el, D, P, S, seen, live) {
   const tone = { 불만: 'red', 고충: 'red', '지원 요청': 'gold', 칭찬: 'green', 제안: 'gold', 질문: '', 잡담: '' };
   el.innerHTML = `
     <div class="posts">${B.slice().reverse().map(p => `<article class="panel post"><div><span class="tag ${tone[p.cat] || ''}">${esc(p.cat)}</span> <span class="small faint num">${kstTime(p.t)} · 익명</span></div>
-      <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${cms(p.comments, S)}<div data-react="b${esc(p.t + p.title)}" data-likes="${p.likes}" data-comments="${nCm(p.comments)}"></div></article>`).join('') || '<div class="empty"><b>아직 올라온 글이 없습니다</b></div>'}</div>${pending(D.board.length - B.length, live)}`;
+      <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${cms(timed(p), S)}<div data-react="b${esc(p.t + p.title)}" data-likes="${warm(p)}" data-comments="${nCm(timed(p))}"></div></article>`).join('') || '<div class="empty"><b>아직 올라온 글이 없습니다</b></div>'}</div>${pending(D.board.length - B.length, live)}`;
   reactions(el);
 }
 
@@ -179,9 +180,15 @@ function board(el, D, P, S, seen, live) {
 const GROUP = [['brief', '시사 브리핑', null], ['hire', '채용', n => /채용|후임/.test(n.title)], ['hr', '인사', n => ['인사', 'HR'].includes(n.cat)], ['event', '행사·포상', n => ['행사', '포상', '신년사'].includes(n.cat)],
   ['food', '식당', n => n.cat === '식당'], ['edu', '교육', n => n.cat === '교육'], ['rule', '규정', n => n.cat === '규정'], ['etc', '그 밖', n => n.cat !== '브리핑']];
 let NEWS = 'brief'; // 고른 갈래는 화면이 새로 그려져도 그대로 둔다
-const cms = (L, S) => L.length ? `<ul class="cm">${L.map(c => { const o = typeof c === 'string' ? { text: c } : c, nm = x => x.by ? `<b>${esc(t2(S.get(x.by)) || '')}</b>` : '익명 ·';
-  return `<li>${nm(o)} ${esc(o.text)}${o.re?.length ? `<ul class="re">${o.re.map(x => { const q = typeof x === 'string' ? { text: x } : x; return `<li>${nm(q)} ${esc(q.text)}</li>`; }).join('')}</ul>` : ''}</li>`; }).join('')}</ul>` : '';
-const nCm = L => L.reduce((n, c) => n + 1 + (c.re?.length || 0), 0);
+// 댓글이 달린 시각: 글이 올라온 뒤로 조금씩 달리고, 답글은 그 댓글 뒤에 달린다. 아직 오지 않은 시각의 것은 보이지 않는다
+const seed = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const timed = p => { const now = Date.now(), key = p.t + p.title, as = o => typeof o === 'string' ? { text: o } : { ...o }; let t = Date.parse(p.t);
+  return (p.comments || []).map((c, i) => { c = as(c); const h = seed(key + c.text + i); t += (i ? 2 + h % 47 : 3 + h % 26) * 6e4 + h % 60 * 1e3; c.at = t; let u = t; c.re = (c.re || []).map((r, k) => { r = as(r); const g = seed(c.text + r.text + k); u += (1 + g % 17) * 6e4; r.at = u; return r; }).filter(r => r.at <= now); return c; }).filter(c => c.at <= now); };
+const warm = p => { const m = (Date.now() - Date.parse(p.t)) / 6e4; return p.likes == null ? null : Math.round(p.likes * Math.min(1, Math.max(0, m) / 180) ** .6); }; // 공감도 글이 올라온 뒤 세 시간에 걸쳐 모인다
+const ago = at => { const m = Math.floor((Date.now() - at) / 6e4); return m < 1 ? '방금' : m < 60 ? `${m}분 전` : kstTime(new Date(at + 324e5).toISOString().slice(0, 16) + '+09:00'); };
+const cms = (L, S) => L.length ? `<ul class="cm">${L.map(o => { const nm = x => x.by ? `<b>${esc(t2(S.get(x.by)) || '')}</b>` : '익명 ·', tm = x => `<time>${ago(x.at)}</time>`;
+  return `<li>${nm(o)} ${esc(o.text)} ${tm(o)}${o.re.length ? `<ul class="re">${o.re.map(q => `<li>${nm(q)} ${esc(q.text)} ${tm(q)}</li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ul>` : '';
+const nCm = L => L.reduce((n, c) => n + 1 + c.re.length, 0);
 
 let FOUND = null; addEventListener('hashchange', () => { FOUND = null; }); // 찾기에서 고른 공지로 이미 갔는가 (새 자료로 다시 그릴 때 또 끌고 가지 않는다)
 async function news(el, D, P, S, seen, live) {
@@ -205,7 +212,7 @@ async function news(el, D, P, S, seen, live) {
     if (items.length) V.forEach(e => { const k = KEY.find(w => (e.title || '').includes(w)), i = Math.max(0, items.findIndex(n => k && n.title.includes(k) || n.title.includes(e.title))); (on[i] ||= []).push(e); });
     const PLACE = ['채용 결과', '분석 조직', '연구소', '카페·식당·시설', '그 밖'], place = n => NEWS !== 'hire' ? '공지' : /채용 결과/.test(n.title) ? '채용 결과' : /연구소/.test(n.title) ? '연구소' : /카페|주방|안내|건물관리|서무|시설/.test(n.title) ? '카페·식당·시설' : /분석|퀀트|데스크|발굴|종목팀/.test(n.title) ? '분석 조직' : '그 밖', many = NEWS === 'hire' && items.length > 6;
     const one = (n, i) => `<details class="acc news-i" data-n="${(n.keys || [nk(n)]).join('\n')}" ${i || goal || many ? '' : 'open'}><summary><b>${esc(n.title.replace(/^\[[^\]]+\]\s*/, ''))}</b>${(on[i] || []).map(e => `<button class="vbtn" data-v="${EV.indexOf(e)}" aria-label="${esc(e.title)} 영상 보기">▶ 영상</button>`).join('')}<span class="num small faint">${kstTime(n.t).slice(-5)}</span></summary><div class="news-b"><p>${esc(n.body)}</p>${n.table ? `<div class="scroll-x"><table class="t ntb"><tr>${n.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${n.table.rows.map((r, k, L) => `<tr>${r.map((x, c) => `<td>${c === 0 && k && L[k - 1][0] === x ? '' : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}
-        ${n.rec?.length ? `<div class="recs"><b class="recs-h">면접 녹화</b>${n.rec.map(x => `<div data-iv="${esc(x)}"></div>`).join('')}</div>` : ''}${cms(n.comments || [], S)}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${n.likes}" data-comments="${nCm(n.comments || [])}"` : ''}></div></div></details>`;
+        ${n.rec?.length ? `<div class="recs"><b class="recs-h">면접 녹화</b>${n.rec.map(x => `<div data-iv="${esc(x)}"></div>`).join('')}</div>` : ''}${cms(timed(n), S)}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${warm(n)}" data-comments="${nCm(timed(n))}"` : ''}></div></div></details>`;
     box.innerHTML = (V.length && !items.length ? `<div class="rec-l">${vids(NEWS).map(e => `<button data-v="${EV.indexOf(e)}"><i>▶</i><span><b>${esc(e.title)}</b><small>${kstTime(e.t)} · ${esc(t2(S.get(e.actor)))} · ${(e.with || []).length}명</small></span></button>`).join('')}</div>` : '') + (many ? groupAcc(items, place, one, PLACE) : items.map(one).join(''))
       + (NEWS === 'edu' ? T.map(t => `<div class="panel co-card"><span class="tag ${t.kind === '수시' ? 'red' : ''}">${esc(t.kind)}</span> <span class="num small faint">${kstTime(t.t)} · ${esc(t.room)}</span><h3 style="margin:6px 0">${esc(t.title)}</h3><p class="small">대상 ${esc(t.target)} · 강사 ${esc(t.lecturer)} · ${t.n}명 참석</p></div>`).join('') : '');
     reactions(box);
@@ -237,11 +244,14 @@ const KIND = { daily: '통합 리포트', research: '연구소', trends: '유가
 async function sign(el, D, P, S) {
   const [flow, idx, uni] = await Promise.all([api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => []), api('universe.json')]);
   const run = flow.filter(f => f.date === D.date), done = idx.filter(r => r.date === D.date && r.approval.some(a => a.talk || a.changes));
+  const goal = hashArg('doc'); // 쪽지의 첨부에서 온 문서
   const seq = ['기안', '검토', '수정', '협조', '결재'], one = (d, open) => { const ch = (d.steps || d.approval).reduce((n, a) => n + (a.changes?.length || 0), 0);
-    return `<details class="acc" ${open ? 'open' : ''}><summary><span><b>${esc(d.title)}</b><br><span class="muted small">${esc(d.kind_name)} · 기안 ${esc(t2(S.get(d.author)))}${d.stage && d.plan?.['발행'] ? ` · ${esc(d.edition || '')} ${kstTime(d.plan['발행'])} 발행 예정` : ''}</span></span><span class="tag ${d.stage && d.stage !== '발행' ? 'gold' : 'green'}">${d.stage === '발행' ? '결재 완료' : d.stage ? `${esc(d.stage)} 차례` : `발행 · 고친 곳 ${ch}`}</span></summary>${(s => s ? `<div style="padding:0 16px">${s}</div>` : '')(seals(d, S))}${(d.steps || d.approval).some(a => a.talk?.length) ? `<p style="padding:14px 16px 0;margin:0"><button class="btn on" data-rep="${esc(d.id)}">▶ 보고 녹화 보기</button></p>` : ''}${signLog(d, S)}</details>`; };
+    return `<details class="acc" data-doc="${esc(d.id)}" ${open && !goal ? 'open' : ''}><summary><span><b>${esc(d.title)}</b><br><span class="muted small">${esc(d.kind_name)} · 기안 ${esc(t2(S.get(d.author)))}${d.stage && d.plan?.['발행'] ? ` · ${esc(d.edition || '')} ${kstTime(d.plan['발행'])} 발행 예정` : ''}</span></span><span class="tag ${d.stage && d.stage !== '발행' ? 'gold' : 'green'}">${d.stage === '발행' ? '결재 완료' : d.stage ? `${esc(d.stage)} 차례` : `발행 · 고친 곳 ${ch}`}</span></summary>${(s => s ? `<div style="padding:0 16px">${s}</div>` : '')(seals(d, S))}${(d.steps || d.approval).some(a => a.talk?.length) ? `<p style="padding:14px 16px 0;margin:0"><button class="btn on" data-rep="${esc(d.id)}">▶ 보고 녹화 보기</button></p>` : ''}${signLog(d, S)}</details>`; };
   el.innerHTML = `${run.length ? `<h2 class="sec">결재 진행 중 ${run.length}건 (지금 차례)</h2><div class="sl-sum">${seq.map(s => `<div><b>${run.filter(f => f.stage === s).length}</b><span>${s}</span></div>`).join('')}</div>${run.map((d, i) => one(d, !i)).join('')}` : ''}
     ${done.length ? `<h2 class="sec" style="margin-top:22px">결재가 끝난 리포트 ${done.length}건</h2>${done.length > 6 ? groupAcc(done, d => KIND[d.kind] || d.kind_name, d => one(d), Object.values(KIND), { [KIND.notes]: l => byDesk(l, uni, d => one(d)) }) : done.map((d, i) => one(d, !i && !run.length)).join('')}` : ''}
     ${run.length || done.length ? '' : '<div class="empty"><b>이날 결재 기록이 없습니다</b></div>'}`;
+  if (goal) { const hit = [...run, ...done].find(d => d.id === goal || d.title.startsWith(goal)), box = hit && [...el.querySelectorAll('[data-doc]')].find(x => x.dataset.doc === hit.id);
+    if (box) { box.open = true; if (FOUND !== goal) { FOUND = goal; reveal(box); } } else el.insertAdjacentHTML('afterbegin', '<p class="desk-now"><b>찾는 문서가 이날 결재 기록에 없습니다</b>반려되었거나 다른 날의 문서입니다. 위에서 날짜를 바꿔 보세요.</p>'); }
   el.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => playReport([...run, ...done].find(d => d.id === b.dataset.rep), S));
 }
 
@@ -267,13 +277,14 @@ async function minutes(el, D, P, S, seen, live) {
 async function work(el, D, P, S) {
   const Wk = await api(`work/${D.date}.json`).catch(() => ({ products: [], orders: [] }));
   const who = i => S.get(i) ? `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(t2(S.get(i)))}</span></button>` : '';
-  const ps = Wk.products.slice().reverse(), od = Wk.orders.slice().reverse();
+  const ps = Wk.products.slice().reverse(), od = Wk.orders.slice().reverse(), goal = hashArg('doc');
   el.innerHTML = `${od.length ? `<h2 class="sec">회의에서 맡은 일 ${od.length}건</h2><div class="scroll-x"><table class="t"><tr><th>맡은 사람</th><th>할 일</th><th>정한 회의</th><th>상태</th></tr>
     ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div>` : ''}
     <h2 class="sec" style="margin-top:22px">보고한 산출물 ${ps.length}건 <span class="small muted">통과 ${ps.filter(p => p.ok).length} · 보완 ${ps.filter(p => !p.ok).length}</span></h2>
     ${ps.length ? [...ps.reduce((m, p) => { const k = S.get(p.by)?.dept || '기타'; (m.get(k) || m.set(k, []).get(k)).push(p); return m; }, new Map())].sort((x, y) => y[1].length - x[1].length).map(([dept, l]) => `<details class="acc"><summary><span><b>${esc(dept)}</b></span><span class="tag">${l.length}건${l.some(p => !p.ok) ? ` · 보완 ${l.filter(p => !p.ok).length}` : ''}</span></summary>
-      ${l.map(p => `<details class="wp"><summary><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span><span class="num faint small">${esc(p.t)}</span><b>${esc(t2(S.get(p.by)))}</b><em>${esc(p.subj || p.claim)}</em></summary>
+      ${l.map(p => `<details class="wp" data-doc="${esc(p.subj || p.claim)}"><summary><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span><span class="num faint small">${esc(p.t)}</span><b>${esc(t2(S.get(p.by)))}</b><em>${esc(p.subj || p.claim)}</em></summary>
         <div class="wp-b"><p>${who(p.by)} <span class="faint">→</span> ${who(p.to)}</p><h3>${esc(p.claim)}</h3><p>${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p><p class="small"><b>${esc(t2(S.get(p.to)))}</b> ${esc(p.word)}</p>${p.order ? `<p class="small"><span class="tag gold">맡은 일</span> ${esc(p.order)}</p>` : ''}</div></details>`).join('')}</details>`).join('') : '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
+  const hit = goal && [...el.querySelectorAll('[data-doc]')].find(x => x.dataset.doc.startsWith(goal)); if (hit) { hit.open = true; if (FOUND !== goal) { FOUND = goal; reveal(hit); } }
 }
 
 function people(el, D, P, S) {

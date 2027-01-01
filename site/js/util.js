@@ -143,6 +143,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal().hidden) closeModal(); });
 
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.matches?.('input[type=search]')) { e.preventDefault(); e.target.blur(); } }); // 찾기 칸에서 엔터를 누르면 자판이 내려간다
+document.addEventListener('focusin', e => { if (e.target.matches?.('input[type=search]')) e.target.enterKeyHint = 'search'; });
 const tipEl = () => document.getElementById('tip');
 // 휴대폰에서는 가운데(#page)만 움직이고 머리줄과 아래 메뉴는 스크롤 밖에 있다. 넓은 화면은 문서가 움직인다
 export const pager = () => { const p = document.getElementById('page'); return getComputedStyle(p).overflowY === 'auto' ? p : document.scrollingElement; };
@@ -395,8 +397,12 @@ export const nowLabel = () => { const d = new Date(new Date().toLocaleString('en
 
 // 사내 메신저: 왼쪽은 대화방 목록, 오른쪽은 대화창. '쪽지'는 제목이 있는, 조금 더 격식 있는 글이다.
 // me 를 주면 그 사람의 메신저로 보인다 (자기 말이 오른쪽). 휴대폰에서는 목록 → 대화창으로 들어간다
+export const BACK = { on: false }; // 뒤로 돌아온 참인가 (app.js 가 알려 준다)
+export const MSGR = new Map(); // 화면마다 보던 쪽지와 대화방, 목록의 자리
+// 첨부의 주소: 결재 탭이나 산출물 탭으로 가는 것은 그 문서까지 짚는다
+const attHref = a => /tab=(sign|work)/.test(a.href) && !/doc=/.test(a.href) ? `${a.href}&doc=${encodeURIComponent(a.name.replace(/ (검토 자료|\([^()]*\))$/, ''))}` : a.href;
 export function messenger(el, M, S, me = null) {
-  const st = { mode: 'dm', room: null }, ids = m => m.ch.startsWith('dm:') ? m.ch.slice(3).split('|') : [];
+  const at = el.closest('.sheet') ? null : location.hash, st = { mode: 'dm', room: null, ...(BACK.on && at ? MSGR.get(at) : {}) }, ids = m => m.ch.startsWith('dm:') ? m.ch.slice(3).split('|') : [];
   const call = (i, by) => { const s = S.get(i); return !s ? i : s.dept === 'HR' && (!by || S.get(by)?.dept === 'HR') ? s.name.split(' ')[0] + '님' : s.title; };
   const day = t => `${+t.slice(5, 7)}월 ${+t.slice(8, 10)}일`;
   const sorted = M.slice().sort((a, b) => a.t.localeCompare(b.t)), memos = sorted.filter(m => m.kind === 'memo').reverse();
@@ -419,19 +425,21 @@ export function messenger(el, M, S, me = null) {
       const prev = m.title.startsWith('Re: ') ? same.slice(0, cut < 0 ? same.length : cut + 1) : [];
       const who = i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(call(i))}</span></button>`;
       right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>쪽지</b></header><article class="memo"><h4>${esc(m.title)}</h4><dl><dt>보낸 사람</dt><dd>${who(m.from)}</dd><dt>받는 사람</dt><dd>${who(m.to)}</dd>${m.cc ? `<dt>참조</dt><dd>${m.cc.map(who).join(' ')}</dd>` : ''}<dt>보낸 때</dt><dd>${day(m.t)} ${kstTime(m.t).slice(-5)}</dd></dl><p>${esc(m.text)}</p>
-        ${m.att ? `<div class="memo-att">${m.att.map(a => `<a href="${esc(a.href)}" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l6.5-6.5a3 3 0 0 1 4.2 4.2l-8.6 8.6a5 5 0 0 1-7-7l8.2-8.2"/></svg><span>${esc(a.name)}</span></a>`).join('')}</div>` : ''}
+        ${m.att ? `<div class="memo-att">${m.att.map(a => `<a href="${esc(attHref(a))}" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l6.5-6.5a3 3 0 0 1 4.2 4.2l-8.6 8.6a5 5 0 0 1-7-7l8.2-8.2"/></svg><span>${esc(a.name)}</span></a>`).join('')}</div>` : ''}
         ${m.fw ? `<div class="memo-q"><div class="memo-sep">──────── 전달된 쪽지 ────────</div><dl><dt>보낸 사람</dt><dd>${esc(call(m.fw.from))}</dd><dt>받는 사람</dt><dd>${esc(call(m.fw.to))}</dd><dt>보낸 때</dt><dd>${day(m.fw.t)} ${kstTime(m.fw.t).slice(-5)}</dd><dt>제목</dt><dd>${esc(m.fw.title)}</dd></dl><p>${esc(m.fw.text)}</p></div>` : ''}
         ${prev.map(x => `<div class="memo-q"><div class="memo-sep">──────── 앞선 쪽지 ────────</div><dl><dt>보낸 사람</dt><dd>${esc(call(x.from))}</dd><dt>받는 사람</dt><dd>${esc(call(x.to))}</dd><dt>보낸 때</dt><dd>${day(x.t)} ${kstTime(x.t).slice(-5)}</dd><dt>제목</dt><dd>${esc(x.title)}</dd></dl><p>${esc(x.text)}</p></div>`).join('')}</article>`; }
     else if (!memo && rooms.has(st.room)) { const ms = rooms.get(st.room), right_ = me || (st.room.startsWith('dm:') ? st.room.slice(3).split('|')[1] : ms[0].from); let d = '', who_ = '';
       right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>${esc(title(st.room, ms))}</b></header>${st.room.startsWith('grp:') ? `<div class="ms-mem"><span class="faint">참여자</span>${mem(ms).filter(i => S.get(i)).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(call(i))}</span></button>`).join('')}</div>` : ''}<div class="ms-log">${ms.map(m => { const nd = day(m.t), brk = nd !== d, same = !brk && who_ === m.from, mine = m.from === right_; d = nd; who_ = m.from;
         return `${brk ? `<div class="ms-day"><span>${nd}</span></div>` : ''}<div class="ms-b ${mine ? 'r' : 'l'} ${same ? 'same' : ''}">${mine ? '' : same ? '<span class="ms-gap"></span>' : `<button class="facebtn" data-staff="${m.from}" aria-label="${esc(call(m.from))} 프로필">${face(S.get(m.from))}</button>`}<div>${same || (mine && me) ? '' : `<small>${esc(call(m.from, me))}</small>`}<p>${esc(m.text)}</p><time>${kstTime(m.t)}</time></div></div>`; }).join('')}</div>`; }
     el.innerHTML = `<div class="ms ${st.room != null ? 'open' : ''}"><div class="ms-side"><div class="ms-tabs"><button data-m="dm" class="${memo ? '' : 'on'}">대화 ${list.length}</button><button data-m="memo" class="${memo ? 'on' : ''}">쪽지 ${memos.length}</button></div><ul>${left.join('') || `<li class="ms-none">${memo ? '오간 쪽지가 없습니다.' : '나눈 대화가 없습니다.'}</li>`}</ul></div><section class="ms-main">${right}</section></div>`;
-    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; st.room = null; draw(); });
-    el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const y = el.querySelector('.ms-side ul').scrollTop; st.room = b.dataset.r; draw(); el.querySelector('.ms-side ul').scrollTop = y; });
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.mode = b.dataset.m; st.room = null; st.side = st.memoY = 0; draw(); });
+    el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const y = el.querySelector('.ms-side ul').scrollTop; st.room = b.dataset.r; st.memoY = 0; draw(); el.querySelector('.ms-side ul').scrollTop = y; });
     const back = el.querySelector('.ms-back'); if (back) back.onclick = () => { st.room = null; draw(); };
     const lg = el.querySelector('.ms-log'); if (lg) lg.scrollTop = lg.scrollHeight;
+    const ul = el.querySelector('.ms-side ul'), mm = el.querySelector('.memo'); if (st.side) ul.scrollTop = st.side; if (mm && st.memoY) mm.scrollTop = st.memoY;
+    if (at) { const keep = () => MSGR.set(at, { ...st, side: ul.scrollTop || st.side || 0, memoY: mm ? mm.scrollTop : 0 }); keep(); ul.onscroll = () => { st.side = ul.scrollTop; keep(); }; if (mm) mm.onscroll = keep; }
   };
-  if (list.length && window.innerWidth > 760) st.room = list[0][0];
+  if (list.length && window.innerWidth > 760 && st.room == null) st.room = list[0][0];
   draw();
 }
 

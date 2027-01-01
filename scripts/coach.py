@@ -47,9 +47,21 @@ def pen(i):
     t = p["tr"]
     top = sorted(PEN, key=lambda k: (-abs(t[k] - .5), sum(map(ord, p.get("pid", i) + k)) % 97))[:2]
     d = p.get("tendency") or {}
-    return {"habits": [PEN[k][0 if t[k] >= .5 else 1] for k in top], "personality": p["personality"], "work_style": p["work_style"], "strength": p["strength"], "quirk": p["quirk"],
+    return {"habits": [PEN[k][0 if t[k] >= .5 else 1] for k in top], "personality": p["personality"], "work_style": p["work_style"], "strength": p["strength"], "quirk": p["quirk"], "chart": CHART[chart(i)],
             "length": "짧게 쓴다" if "한 장" in p["work_style"] or t["E"] < .4 else "길어도 끝까지 푼다" if t["C"] > .7 or "깊게" in p["work_style"] else "내용이 정하는 만큼 쓴다",
             "lean": ("밝게 읽는 편" if d.get("optimism", 0) > .2 else "어둡게 읽는 편" if d.get("optimism", 0) < -.2 else "치우치지 않는 편") + ", " + ("추세를 따른다" if d.get("trend", 0) > 0 else "추세를 의심한다")}
+
+
+def chart(i):
+    """그래프를 얼마나 쓰고 바라는가 (성격과 취미). 2 즐겨 쓴다, 1 필요하면, 0 글로 쓴다"""
+    p = people().get(i)
+    if not p:
+        return 1
+    v = (p["tr"]["O"] - .5) + (p["tr"]["C"] - .5) * .6 + .2 * bool(set(p["hobby"]) & {"필름 카메라", "미술관 순례", "서예", "퍼즐"}) + (sum(map(ord, p.get("pid", i) + "그림")) % 9 - 4) * .05
+    return 2 if v > .2 else 0 if v < -.05 else 1
+
+
+CHART = ["그래프보다 문장으로 설명한다. 꼭 필요할 때만 그래프를 넣는다", "비교나 추이가 핵심일 때 그래프를 하나쯤 넣는다", "숫자를 늘어놓기보다 그림으로 보여 주는 것을 좋아한다. 비교와 추이는 그래프로 넣는다"]
 
 
 def line(boss, part, seed, **kw):
@@ -95,4 +107,4 @@ def brief(boss, author, rid=None):
         if b == boss and r != rid:
             seen.setdefault(q, [0, 0])[0 if a == author else 1] += 1
     top = sorted(seen.items(), key=lambda x: (-x[1][0], -x[1][1]))[:4]
-    return {"boss": at, "style": k, "looks_for": STYLES[k][2], "past": [{"q": q, "mine": n[0], "peers": n[1]} for q, n in top]}
+    return {"boss": at, "style": k, "looks_for": STYLES[k][2], "chart": ["그래프를 따로 찾지 않는다", "그래프는 있으면 본다", "숫자만 늘어놓은 글은 그래프로 보여 달라고 한다"][chart(boss)], "past": [{"q": q, "mine": n[0], "peers": n[1]} for q, n in top]}
