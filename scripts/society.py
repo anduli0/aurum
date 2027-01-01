@@ -1580,15 +1580,23 @@ def exec_people(D):
         D.say(m, "보고", f"{josa(Tb, '이', '가')} {josa(Tx, '을', '를')} 방으로 불러 {'반려가 잦은 이유를 함께 짚었다' if talk else '최근 분석을 격려했다'}.", [b, x])
 
 
+def ended(s):
+    """말끝을 맞춘다: 마침표는 부르는 쪽에서 찍으므로 떼고, 중간에서 끊긴 옛 기록은 끝난 문장까지만 남긴다."""
+    s = s.strip()
+    if s and s[-1] not in ".?!…" and len(s) > 150 and not re.search(r"[다요음함]$", s):
+        s = s[:max(s.rfind(". "), 0)] or s
+    return s.rstrip(".")
+
+
 def report_line(D):
     """회사 리포트의 보고 라인. flow.py 가 실제로 처리한 단계(처리 시각, 오간 말, 의견, 고친 곳)를 그 시각에 그대로 보여 준다.
     아직 처리되지 않은 단계는 아무 일도 일어나지 않는다."""
     S, A = D.S, D.A
     iso = D.day.isoformat()
-    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "research", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x and (x.get("date") == iso or any((z.get("at") or "")[:10] == iso for z in x.get("steps") or x.get("approval") or []))]  # 저녁에 결재하고 다음 날 아침에 나가는 문서도 일한 날에 보인다
+    docs = day_docs(iso)  # 저녁에 결재하고 다음 날 아침에 나가는 문서도 일한 날에 보인다
     signed = {}
     for k, x in enumerate(docs):
-        steps, title = x.get("steps") or x.get("approval") or [], x["title"][:28]
+        steps, title = [{**z, "note": ended(z.get("note", ""))} for z in x.get("steps") or x.get("approval") or []], x["title"]
         people = {}
         for n, st in enumerate(steps):
             if not st.get("at") or st["at"][:10] != iso or st["who"] not in S :
@@ -1810,6 +1818,36 @@ def weekend_plan(D):
     D.notices.append({"t": at(D.day, 15 * 60 + 20), "cat": "인사", "title": f"[인사] 이번 주말 근무 {len(why)}명", "body": f"장은 쉬지만 이슈는 이어진다. {teams}, 거시, 당직이 나온다. 나머지는 쉰다. 근무자: {', '.join(S[i]['title'] for i in sorted(why))}."})
 
 
+def day_docs(iso):
+    """그날 쓰거나 발행한 리포트와 진행 중인 문서."""
+    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "research", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x]
+    return [x for x in docs if x.get("date") == iso or any((z.get("at") or "")[:10] == iso for z in x.get("steps") or x.get("approval") or [])]
+
+
+def weekend_off(D):
+    """주말에 편성되지 않은 본사 사람은 쉰다. 아침판 결재에 걸린 사람은 그 일만 하고 들어간다."""
+    if D.wd < 5:
+        return
+    iso = D.day.isoformat()
+    crew = set((D.st.get("weekend") or {}).get("days", {}).get(iso, []))
+    sign = {z["who"] for x in day_docs(iso) for z in x.get("steps") or x.get("approval") or [] if (z.get("at") or "")[:10] == iso}
+    for i, s in D.S.items():
+        if i not in crew and not s.get("branch"):
+            D.mark([i], 9 * 60 + 30 if i in sign else 0, 1439)
+
+
+def weekly_review(D):
+    """금요일 오후: 한 주의 예측 가운데 크게 빗나간 것부터 본다."""
+    if D.wd != 4 or not {"qh", "quant_1", "ta_0"} <= set(D.S):
+        return
+    m = next((m for m in (17 * 60 + 5, 16 * 60 + 40, 17 * 60 + 30) if D.free("qh", m, m + 30)), None)
+    if m is None:
+        return
+    att = [i for i in ["quant_1", "ta_0"] + [s["senior"] for s in D.r.sample(D.soc.stocks, 3)] if i in D.S and D.free(i, m, m + 30)]
+    if len(att) > 1:
+        D.add(m, "meeting", "qh", "score_room", "오차가 큰 사례부터 봅시다.", dur=30, with_=att, title="주간 오차 분석 회의")
+
+
 def weekend_work(D):
     """주말에 나온 사람의 일. 맡은 이슈를 자료에서 다시 보고 월요일에 쓸 것을 당직에게 넘긴다."""
     import council
@@ -1927,8 +1965,14 @@ def simulate(day, roster, stocks, cut=None):
     for e in base_ev:  # 업무 일정이 잡힌 시간에는 다른 약속을 잡지 않는다
         D.mark([e["actor"]] + e.get("with_", []) + ([e["target"]] if e.get("target") in soc.S else []), evmod_min(e), evmod_min(e) + e.get("dur", 3))
     weekend_work(D)
+    weekend_off(D)
     attend.step(D)
-    if D.wd < 6:
+    if D.wd == 5:  # 토요일: 나온 사람들끼리 일하고 쉰다
+        branches(D)
+        report_line(D)
+        socials(D)
+        rest(D)
+    if D.wd < 5:
         meetings(D)
         chains(D)
         branches(D)
@@ -1959,6 +2003,7 @@ def simulate(day, roster, stocks, cut=None):
         secretaries(D)
         hr_review(D)
         weekend_plan(D)
+        weekly_review(D)
         hr.friday(D)
         scout_review(D)
         briefing(D)

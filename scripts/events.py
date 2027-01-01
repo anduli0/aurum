@@ -30,10 +30,8 @@ def demo_day(day, D=None):
     E = []
     add = lambda *a, **k: E.append(ev(*a, demo=True, **k))
     wd = day.weekday()
-    if wd == 6:
+    if wd >= 5:  # 주말에는 쉰다. 나온 사람의 일은 society.weekend_work 가 만든다 (취업규칙 제6조)
         return []
-    if wd == 5:
-        return demo_saturday(day, roster, stocks, r, D)
 
     late = lambda m: round(420 + (m - 375) * .6) if m < 9 * 60 else m  # 아침 일과: 07:00 구호부터 08:28 발행까지. 출근길에 읽을 수 있게 07:00 출근에 맞춘다
     raw = globals()["at"]
@@ -202,36 +200,6 @@ def demo_day(day, D=None):
             e["with_"] = keep
         out.append(e)
     return sorted(out, key=lambda e: e["t"])
-
-
-def demo_saturday(day, roster, stocks, r, D=None):
-    E = []
-    add = lambda *a, **k: E.append(ev(*a, demo=True, **k))
-    for i in range(3):
-        add(at(day, "08:40", i * 3), "work_start", f"quant_{i}", None, "주간 채점 집계 돌립니다.", dur=18)
-    worst = r.sample(stocks, 3)
-    add(at(day, "09:10"), "meeting", "qh", "score_room", "오차 큰 사례부터 봅시다.", dur=40,
-        with_=["quant_1", "ta_0"] + [s["senior"] for s in worst], title="주간 오차 분석 회의")
-    for k, s in enumerate(worst):
-        add(at(day, "09:55", k * 6), "work_start", s["senior"], None, "경위서와 교훈 정리합니다.", dur=25)
-    for i in range(5):
-        add(at(day, "10:00", i * 2), "work_start", f"hr_{i}", None, "주간 평가표 정리합니다.", dur=35)
-    add(at(day, "10:40"), "meeting", "hr_0", "edu_room", "교훈 주입 목록 확정합시다.", dur=20,
-        with_=["hr_1", "hr_2", "hr_3"], title="HR 주간 평가")
-    add(at(day, "10:30"), "meeting", "lab_head", "lab_meeting", "주간 연구 노트 순번 확인합시다.", dur=30,
-        with_=[f"lab_{i}" for i in range(9)], title="연구소 주간 회의")
-    add(at(day, "11:10"), "meeting", "lab_6", "a2_meeting", "해외 사무소 주간 동향 받겠습니다.", dur=25,
-        with_=["lab_head"], title="해외 사무소 화상 회의")
-    for i in range(5):
-        add(at(day, "10:20", i * 3), "work_start", f"comp_{i}", None, "주간 감사 항목 점검합니다.", dur=40)
-    add(at(day, "11:40"), "report_queue", "audit_head", "chairman", "회장님 감사 보고 대기합니다.", dur=3)
-    add(at(day, "11:44"), "report", "audit_head", "chairman", "주간 감사 보고드립니다.", dur=6)
-    add(at(day, "11:51"), "approve", "chairman", "audit_head", "확인했습니다. 원칙대로.")
-    good = {"senior": D.pick_praise([s["senior"] for s in stocks])} if D else r.choice(stocks)
-    if D:
-        D.praised("cio", good["senior"])
-    add(at(day, "13:30"), "praise", "cio", good["senior"], "이번 주 일이 가장 깔끔했어요. 수고했어요.")
-    return sorted(E, key=lambda e: e["t"])
 
 
 def write_day(day, real):

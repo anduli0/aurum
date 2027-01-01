@@ -132,7 +132,7 @@ if (window.visualViewport) {
 }
 // 찾기에서 고른 글: 접혀 있으면 펴고, 그 자리로 가서 잠깐 표시한다
 export function reveal(el) {
-  if (!el) return; const d = el.closest('details'); if (d) d.open = true;
+  if (!el) return; for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
   requestAnimationFrame(() => requestAnimationFrame(() => { el.scrollIntoView({ block: 'start' }); el.classList.add('found'); setTimeout(() => el.classList.remove('found'), 2400); }));
 }
 export const hashArg = k => new URLSearchParams(location.hash.split('?')[1] || '').get(k);
@@ -200,19 +200,23 @@ function process(e, all, S) {
 }
 
 // 작은 팝업: 누른 곳 근처에 뜨고, 바깥을 누르거나 Esc로 닫는다
-export function popover(html, x, y) {
+let POP_AT = 0;
+// near: 그 사람 곁에 작게 띄운다 {x, top, bottom} (컴퓨터에서 커서를 올린 것처럼)
+export function popover(html, x, y, near = null) {
   let p = document.getElementById('pop');
   if (!p) { p = document.createElement('div'); p.id = 'pop'; p.className = 'pop'; p.setAttribute('role', 'dialog'); document.body.appendChild(p); }
-  p.innerHTML = `<button class="x" aria-label="닫기">×</button>${html}`; p.hidden = false;
-  const w = Math.min(380, window.innerWidth - 16); p.style.width = w + 'px';
-  p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x + 10)) + 'px';
-  p.style.top = Math.max(8, Math.min(window.innerHeight - p.offsetHeight - 8, y + 10)) + 'px';
+  p.innerHTML = `<button class="x" aria-label="닫기">×</button>${html}`; p.hidden = false; p.classList.toggle('near', !!near); POP_AT = pager().scrollTop;
+  const w = Math.min(near ? 300 : 380, window.innerWidth - 16), edge = document.querySelector('.top').getBoundingClientRect().bottom + 8; p.style.width = w + 'px';
+  p.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, near ? near.x - w / 2 : x + 10)) + 'px';
+  p.style.top = (near ? near.top - p.offsetHeight - 8 >= edge ? near.top - p.offsetHeight - 8 : Math.min(window.innerHeight - p.offsetHeight - 70, near.bottom + 8) : Math.max(8, Math.min(window.innerHeight - p.offsetHeight - 8, y + 10))) + 'px';
   p.querySelector('.x').onclick = () => p.hidden = true;
-  setTimeout(() => {
-    const off = ev => { if (!p.contains(ev.target)) { p.hidden = true; document.removeEventListener('pointerdown', off, true); } };
-    document.addEventListener('pointerdown', off, true);
-  });
 }
+// 작은 창은 바깥을 '눌렀을' 때 닫힌다. 그림을 옆으로 미는 동안에는 그대로 있고, 화면을 많이 내리면 닫힌다
+{ const pop = () => { const p = document.getElementById('pop'); return p && !p.hidden ? p : null; }; let at = null;
+  document.addEventListener('pointerdown', e => { const p = pop(); at = p && !p.contains(e.target) ? [e.clientX, e.clientY] : null; }, true);
+  document.addEventListener('pointerup', e => { const p = pop(); if (p && at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) < 10) p.hidden = true; at = null; }, true);
+  document.addEventListener('pointercancel', () => { at = null; }, true);
+  document.addEventListener('scroll', e => { const p = pop(); if (p && (e.target === document || e.target.id === 'page' || (p.classList.contains('near') && e.target.classList?.contains('office-stage'))) && (p.classList.contains('near') || Math.abs(pager().scrollTop - POP_AT) > 160)) p.hidden = true; }, { passive: true, capture: true }); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('pop'); if (p) p.hidden = true; } });
 window.addEventListener('hashchange', () => { const p = document.getElementById('pop'); if (p) p.hidden = true; });
 
@@ -267,7 +271,7 @@ export function openSearch(q0 = '') {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
     // 직원 말고도 화면, 종목, 리포트, 공지, 사규를 함께 찾는다
     const PAGES = [['빌딩', '#/'], ['사내 인트라넷', '#/company'], ['활동 일지', '#/company?tab=log'], ['사내 메신저', '#/company?tab=msg'], ['익명 게시판', '#/company?tab=board'], ['공지·브리핑', '#/company?tab=notice'], ['결재 기록', '#/company?tab=flow'], ['회의록·회의 녹화', '#/company?tab=minutes'],
-      ['종목 보드', '#/stocks'], ['리포트', '#/reports'], ['성적표', '#/track'], ['정관·취업규칙·업무지침', '#/rules'], ['회사 소개', '#/about'], ['조직도·파워 순위', '#/org'], ['해외 지사', '#/world'], ['답신함', '#/inbox'], ['오너 서한', '#/owner'], ['초대 서한', '#/invite'], ['운영 현황', '#/status'], ['이용 가이드', '#/guide']];
+      ['종목 보드', '#/stocks'], ['리포트', '#/reports'], ['성적표', '#/track'], ['정관·취업규칙·업무지침', '#/rules'], ['회사 소개', '#/about'], ['조직도·파워·평판·스트레스 순위', '#/org'], ['해외 지사', '#/world'], ['답신함', '#/inbox'], ['오너 서한', '#/owner'], ['초대 서한', '#/invite'], ['운영 현황', '#/status'], ['이용 가이드', '#/guide']];
     const data = Promise.all([api('universe.json'), api('reports/index.json'), api('org/rules.json'), api('society/index.json').then(d => api(`society/${d.at(-1)}.json`)), api('society/pinned.json')].map(p => p.catch(() => null)));
     const link = (href, b, sub) => `<a class="sr-row" data-close href="${esc(href)}"><span><b>${esc(b)}</b>${sub ? `<br><span class="small muted">${esc(sub)}</span>` : ''}</span></a>`;
     const others = async v => { const [uni, reps, rules, soc, pin] = await data, W = v.toLowerCase().split(/\s+/).filter(Boolean), hit = s => W.every(w => String(s).toLowerCase().includes(w)), sec = (t, L) => L.length ? `<h3 class="ph">${t} ${L.length}</h3>${L.slice(0, 8).join('')}` : '';
@@ -449,9 +453,18 @@ export function signLog(d, S) {
     ${s.talk?.length ? `<ul class="sl-t">${s.talk.map(([w, x]) => `<li><b>${esc(said(w, s))}</b> ${esc(x)}</li>`).join('')}</ul>` : ''}
     ${s.opinions?.length ? `<div class="sl-b"><h5>검토 의견</h5><ol>${s.opinions.map(o => `<li>${esc(o.text)}${o.target ? `<q>${esc(o.target)}</q>` : ''}</li>`).join('')}</ol></div>` : ''}
     ${s.changes?.length ? `<div class="sl-b"><h5>고친 곳</h5>${s.changes.map(c => `<div class="sl-c">${c.before ? `<del>${esc(c.before)}</del>` : ''}${c.after ? `<ins>${esc(c.after)}</ins>` : ''}<small>${esc(c.why)}</small></div>`).join('')}</div>` : ''}
-    ${s.note ? `<p class="sl-n">${esc(s.note)}</p>` : ''}</li>`).join('')}
+    ${s.note ? `<p class="sl-n">${esc(whole(s.note))}</p>` : ''}</li>`).join('')}
     ${d.stage && d.stage !== '반려' ? `<li class="wait"><div class="sl-h"><b class="sl-r off">${esc(d.stage)}</b>${who(S.get(d.next))}<span class="muted small">${d.stage === '발행' ? `결재를 마치고 정규 발행을 기다리는 중 (${kstTime(d.plan[d.stage])})` : Date.parse(d.plan[d.stage]) < Date.now() - 3e5 ? `쓰는 중${d.late?.[d.stage] ? ` (늦어도 ${kstTime(d.late[d.stage])})` : ''}` : `차례를 기다리는 중 (예정 ${kstTime(d.plan[d.stage])})`}</span></div></li>` : ''}</ol>`;
 }
+
+// 긴 목록은 갈래로 묶어 접어 둔다. order: 먼저 보일 갈래의 차례
+export const groupAcc = (L, key, row, order = [], inside = {}) => { const M = new Map(); L.forEach((x, i) => { const k = key(x); (M.get(k) || M.set(k, []).get(k)).push([x, i]); }); // inside: 그 갈래를 한 번 더 나누는 법
+  const at = k => order.includes(k) ? order.indexOf(k) : 99; return [...M].sort((a, b) => at(a[0]) - at(b[0])).map(([k, l], i) => `<details class="acc grp" ${i ? '' : 'open'}><summary><b>${esc(k)}</b><span class="tag">${l.length}건</span></summary><div class="grp-b">${inside[k] ? inside[k](l.map(x => x[0])) : l.map(x => row(...x)).join('')}</div></details>`).join(''); };
+// 종목 노트는 과별로 묶는다. uni: 종목과 데스크 자료
+export const byDesk = (L, uni, row) => { const nm = Object.fromEntries(uni.desks.map(d => [d.id, d.name + '과'])), of = Object.fromEntries([...uni.stocks, ...(uni.removed || [])].map(s => [s.ticker, nm[s.desk]])); return groupAcc(L, r => of[r.tickers?.[0]] || of[(r.id.match(/^note-([a-z0-9.]+)-/)?.[1] || '').toUpperCase()] || '그 밖', row, uni.desks.map(d => nm[d.id])); };
+// 결재 도장 줄: 검토, 협조, 결재를 마친 사람의 도장
+export const seals = (d, S) => { const L = (d.steps || d.approval || []).filter(s => /검토|협조|결재/.test(roleOf(s.step, d.kind)) && S.get(s.who) && !/보완 요청|미가동/.test(s.result)); return L.length ? `<div class="stamps">${L.map(s => `<div class="stamp"><div class="seal ok">${s.result === '반려' ? '반려' : roleOf(s.step, d.kind)}${face(S.get(s.who))}</div>${esc(S.get(s.who).title)}</div>`).join('')}</div>` : ''; };
+const whole = s => /[.?!…다요]$/.test(s.trim()) ? s : s.replace(/(?<=[.?!])\s[^.?!]*$/, ''); // 중간에서 끊긴 옛 기록은 끝난 문장까지만 보인다
 
 // 아코디언: 하나를 열면 같은 목록에서 열려 있던 것은 닫힌다. 위쪽이 접히면서 누른 제목이 화면 밖으로 밀리지 않게 자리를 맞춘다
 document.addEventListener('click', e => {

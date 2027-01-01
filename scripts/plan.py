@@ -56,8 +56,8 @@ def day_plan(day, stocks):
         out += [row(13 * 60 + 30, "실무자 회의", 35, None, "board_room", 13), row(15 * 60 + 30, "연구소 공동 실무자회의", 35, "lab_deputy", "lab_meeting", 11), row(16 * 60 + 30, "사내 교육", 45, "brief_2", "edu_room", 17, "교육")]
         if day.day <= 7:
             out.append(row(11 * 60 + 20, "신종목 후보 실무자 검토", 30, "scout_0", "f3_meeting", 6))
-    if wd == 5:
-        out.append(row(8 * 60 + 40, "주간 채점 집계", 18, "quant_0", "quant_room", 3))
+    if wd == 4:
+        out.append(row(17 * 60 + 5, "주간 오차 분석 회의", 30, "qh", "score_room", 5))
     if day == next(d for d in (dt.date(day.year, 1, k) for k in range(2, 9)) if d.weekday() < 5):
         out.append(row(9 * 60 + 10, f"{day.year}년 시무식", 18, "chairman", "event_hall", 0, "행사"))
     import society

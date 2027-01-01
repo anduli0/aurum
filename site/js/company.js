@@ -2,7 +2,7 @@ import { tower } from './local.js';
 import { globe } from './globe.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick, reveal, hashArg } from './util.js';
+import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick, reveal, hashArg, groupAcc, byDesk, seals } from './util.js';
 import { playMeeting, playCeremony, playEvent } from './meeting.js';
 import { playReport, playTalk } from './report.js';
 
@@ -12,6 +12,7 @@ const nowMin = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinut
 const tmin = t => +t.slice(11, 13) * 60 + +t.slice(14, 16);
 const t2 = s => s ? esc(s.title) : '';
 
+const LAST = {}; // 갈래마다 마지막으로 보던 화면
 export async function viewCompany(main, q) {
   let days, P, S;
   try { [days, P, S] = await Promise.all([api('society/index.json'), api('society/people.json'), staff()]); }
@@ -20,17 +21,19 @@ export async function viewCompany(main, q) {
   const tab = q.get('tab') || 'home';
   const D = await api(`society/${day}.json`);
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
-  const TABS = [['home', '홈'], ['log', '활동 일지'], ['msg', '사내 메신저'], ['board', '익명 게시판'], ['notice', '공지·브리핑'], ['sign', '결재 기록'], ['work', '업무 산출물'], ['minutes', '회의록'], ['plan', '일정·업무 계획'], ['people', '포상·평판']];
+  // 화면이 열 가지라 네 갈래로 묶는다. 윗줄에서 갈래를, 아랫줄에서 화면을 고른다
+  const NAME = { home: '홈', notice: '공지·브리핑', log: '활동 일지', sign: '결재 기록', work: '업무 산출물', minutes: '회의록', plan: '일정·업무 계획', msg: '메신저', board: '익명 게시판', people: '포상·평판' };
+  const SETS = [['홈', ['home']], ['소식', ['notice', 'log']], ['업무', ['sign', 'work', 'minutes', 'plan']], ['소통', ['msg', 'board', 'people']]], now = tab === 'brief' ? 'notice' : tab, set = SETS.find(s => s[1].includes(now)) || SETS[1]; LAST[set[0]] = now;
   main.innerHTML = `
     <div class="intra-top"><span class="intra-logo">AURUM <b>인트라넷</b></span><span class="intra-day">${esc(day)}${live ? ' · 실시간' : ''}</span></div>
     
-    <div class="co-bar"><div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button data-t="${k}" class="${k === tab || (k === 'notice' && tab === 'brief') ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="co-sets" role="tablist">${SETS.map(([l, ks]) => `<button data-t="${LAST[l] || ks[0]}" class="${l === set[0] ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="co-bar">${set[1].length > 1 ? `<div class="co-sub" role="tablist">${set[1].map(k => `<button data-t="${k}" class="${k === now ? 'on' : ''}">${NAME[k]}</button>`).join('')}</div>` : ''}
       <select id="co-day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
     <div id="co-body"></div>`;
   const go = (t, d = day) => location.hash = `#/company?tab=${t}&d=${d}`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day'));
-  { const on = main.querySelector('.tabs .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 40; } // 고른 탭이 줄 밖으로 밀려나지 않게
   const body = main.querySelector('#co-body');
   const R = { home, plan, log, msg, board, notice: news, brief: news, sign, work, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
@@ -39,13 +42,17 @@ export async function viewCompany(main, q) {
 // 활동 로그 한 줄을 누르면 그 일의 실제 대화를 팝업에서 한 줄씩 다시 재생한다
 const GATHER = ['coffee', 'lunch', 'dinner'];
 let REPLAY = null;
-async function replay(D, S, x, cx, cy) {
-  const E = (await api(`events/${D.date}.json`).catch(() => ({ demo: [] }))).demo || [];
-  const all = e => new Set([e.actor, e.target, ...(e.with || e.with_ || [])]), need = (x.who || []).slice(0, 2); // 같은 시각에 여러 대화가 있다. 이 줄에 적힌 사람들이 모두 있는 대화만 고른다
-  const ev = E.find(e => e.t === x.t && e.dlg && x.who?.length && x.who.every(i => all(e).has(i))) || E.find(e => e.t === x.t && e.dlg && need.length > 1 && need.every(i => all(e).has(i)));
+// 일지 한 줄에 이어진 장면. 같은 시각에 여러 대화가 있으니 이 줄에 적힌 사람들이 모두 있는 대화만 고른다
+const sceneOf = (E, x) => { const all = e => new Set([e.actor, e.target, ...(e.with || e.with_ || [])]), need = (x.who || []).slice(0, 2), L = E.filter(e => e.t === x.t && e.dlg);
+  return L.find(e => x.who?.length && x.who.every(i => all(e).has(i))) || L.find(e => need.length > 1 && need.every(i => all(e).has(i))); };
+const stepOf = x => x.text.match(/^\[(기안|검토|수정|협조|결재)\]/)?.[1];
+const docOf = (docs, x) => stepOf(x) && docs.find(d => x.text.includes(`'${d.title.slice(0, 26)}`) && (d.steps || d.approval).some(s => s.talk?.length));
+async function replay(D, S, x, cx, cy, E, doc) {
+  if (doc) return playReport(doc, S, stepOf(x));
+  const ev = sceneOf(E, x);
   clearInterval(REPLAY); // 앞서 열어 둔 대화의 재생을 멈춘다 (두 대화가 한 창에 섞이지 않게)
   if (!ev) return popover(`<b>${esc(x.cat)}</b><p>${esc(x.text)}</p><p class="small muted">이 일은 대화 기록 없이 진행됐습니다.</p>`, cx, cy);
-  if (ev.type === 'report' && S.get(ev.target)) return playTalk(ev, S);
+  if (ev.type === 'report' && S.get(ev.target)) { const min = e => +e.t.slice(11, 13) * 60 + +e.t.slice(14, 16), end = E.find(e => /^(approve|reject)$/.test(e.type) && e.actor === ev.target && e.target === ev.actor && min(e) >= min(ev) && min(e) - min(ev) <= (ev.dur || 5) + 2); return playTalk(ev, S, end?.type); }
   if (ev.type === 'ceremony') return playCeremony(ev, S);
   if (ev.type === 'meeting') return watch(ev, S, D.meetings.find(m => m.title === ev.title && m.chair === ev.actor));
   const W = ev.with || ev.with_ || [];
@@ -95,20 +102,27 @@ async function home(el, D, P, S, seen, live) {
   </div>`;
 }
 
-function log(el, D, P, S, seen, live) {
-  const L = D.log.filter(seen), cats = [...new Set(D.log.map(x => x.cat))];
+// 하루 수백 건이다: 갈래로 좁히고, 시간대로 접고, 한 번에 스무 건씩만 펼친다
+const FEED = [['보고·결재', ['보고', '업무']], ['회의·일정', ['회의', '일정', '교육', '근무', '행사', '지사']], ['인사·평판', ['인사', '포상', '칭찬', '갈등', '신종목']], ['어울림', ['커피챗', '점심', '저녁', '티타임', '휴게']]];
+const SLOT = [[0, '새벽', '00~06시'], [360, '아침', '06~09시'], [540, '오전', '09~12시'], [720, '점심 무렵', '12~14시'], [840, '오후', '14~18시'], [1080, '저녁', '18~21시'], [1260, '밤', '21~24시']];
+async function log(el, D, P, S, seen, live) {
+  const L = D.log.filter(seen), setOf = x => FEED.find(f => f[1].includes(x.cat))?.[0] || '그 밖', [evs, flow, idx] = await Promise.all([api(`events/${D.date}.json`).catch(() => ({})), api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => [])]), E = evs.demo || [], docs = [...flow, ...idx];
   const rel = D.relations || [];
   const up = rel.filter(r => r.d_aff >= 5).slice(0, 5), riv = rel.filter(r => r.d_riv >= 4).slice(0, 4), down = rel.filter(r => r.d_aff <= -5).slice(0, 3);
   const pair = r => `${t2(S.get(r.pair[0]))} · ${t2(S.get(r.pair[1]))}`;
   const card = (ttl, list, f) => list.length ? `<div class="panel co-card"><div class="eyebrow">${ttl}</div><ul class="co-ul">${list.map(f).join('')}</ul></div>` : '';
-  const counts = cats.map(c => [c, L.filter(x => x.cat === c).length]).filter(x => x[1]);
+  const SETS = [...FEED.map(f => f[0]), '그 밖'].map(k => [k, L.filter(x => setOf(x) === k).length]).filter(x => x[1]), mine = L.filter(x => (x.who || []).some(i => fav.has(i))).length;
+  const mark = x => { const doc = docOf(docs, x), ev = !doc && sceneOf(E, x); return doc || ['report', 'meeting', 'ceremony'].includes(ev?.type) ? '<span class="tag vid">▶ 영상</span>' : ev ? '<span class="tag">대화</span>' : ''; };
+  const text = x => { const d = docOf(docs, x), c = d?.title.slice(0, 28); return (d && !x.text.includes(`'${d.title}'`) ? x.text.replace(`'${c}'`, `'${d.title}'`) : x.text).replace(/\.\.$/, '.'); }; // 제목이 잘린 옛 줄은 온전한 제목으로 보인다
+  const row = x => `<li data-i="${L.indexOf(x)}" style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
+          <div><b class="small">${esc(x.cat)}</b> ${mark(x)}${x.kind === '수시' ? ' <span class="tag red">수시 소집</span>' : x.kind === '정기' ? ' <span class="tag">정기</span>' : ''}${x.info ? ' <span class="tag gold">정보 교류</span>' : ''}<br>${esc(text(x))}
+          <div class="faces">${(x.who || []).slice(0, 4).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}</button>`).join('')}</div></div></li>`;
   el.innerHTML = `
     <div class="co-grid">
       <div>
-        <div class="chips" id="lf"><button data-c="" class="on">전체 ${L.length}</button><button data-c="★">★ 관심 직원 ${L.filter(x => (x.who || []).some(i => fav.has(i))).length}</button>${counts.map(([c, n]) => `<button data-c="${esc(c)}"><i class="dot" style="background:${CAT[c] || '#888'}"></i>${esc(c)} ${n}</button>`).join('')}</div>
-        <ol class="feed" id="feed">${L.slice().reverse().map(x => `<li data-c="${esc(x.cat)}" data-i="${L.indexOf(x)}" ${(x.who || []).some(i => fav.has(i)) ? 'data-fav="1"' : ''} style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
-          <div><b class="small">${esc(x.cat)}</b>${x.kind === '수시' ? ' <span class="tag red">수시 소집</span>' : x.kind === '정기' ? ' <span class="tag">정기</span>' : ''}${x.info ? ' <span class="tag gold">정보 교류</span>' : ''}<br>${esc(x.text)}
-          <div class="faces">${(x.who || []).slice(0, 4).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}</button>`).join('')}</div></div></li>`).join('') || '<li class="muted none">아직 기록이 없습니다.</li>'}</ol>
+        <input class="search-in" id="lq" type="search" placeholder="이름, 직책, 내용으로 좁히기" aria-label="활동 일지에서 찾기">
+        <div class="chips wrap" id="lf"><button data-g="" class="on">전체 ${L.length}</button>${SETS.map(([k, n]) => `<button data-g="${k}">${k} ${n}</button>`).join('')}${mine ? `<button data-g="★">★ 관심 직원 ${mine}</button>` : ''}</div><div class="chips wrap sub" id="lc"></div>
+        <div id="feed"></div>
         ${pending(D.log.length - L.length, live)}
       </div>
       <aside>
@@ -120,11 +134,22 @@ function log(el, D, P, S, seen, live) {
         ${D.dissent ? `<div class="panel co-card"><div class="eyebrow">연구소 이견</div><p class="small">본부(평균 관점 ${D.dissent[0].toFixed(2)})와 연구소(${D.dissent[1].toFixed(2)})의 시장 관점 차이가 커져 조율 회의가 수시로 소집됐다.</p></div>` : ''}
       </aside>
     </div>`;
-  el.querySelector('#feed').onclick = e => { if (e.target.closest('.facebtn')) return; const li = e.target.closest('li[data-i]'); if (li) replay(D, S, L[+li.dataset.i], e.clientX, e.clientY); }; // 누른 바로 그 줄
-  el.querySelectorAll('#lf button').forEach(b => b.onclick = () => {
-    el.querySelectorAll('#lf button').forEach(x => x.classList.toggle('on', x === b));
-    el.querySelectorAll('#feed li[data-c]').forEach(li => li.hidden = b.dataset.c === '★' ? !li.dataset.fav : !!b.dataset.c && li.dataset.c !== b.dataset.c);
-  });
+  const st = { g: '', c: '', q: '' }, box = el.querySelector('#feed'), sub = el.querySelector('#lc');
+  const draw = () => {
+    const in1 = L.filter(x => !st.g || (st.g === '★' ? (x.who || []).some(i => fav.has(i)) : setOf(x) === st.g)), cs = st.g && st.g !== '★' ? [...new Set(in1.map(x => x.cat))] : [];
+    sub.innerHTML = cs.length > 1 ? `<button data-c="" class="${st.c ? '' : 'on'}">모두</button>${cs.map(c => `<button data-c="${esc(c)}" class="${st.c === c ? 'on' : ''}"><i class="dot" style="background:${CAT[c] || '#888'}"></i>${esc(c)} ${in1.filter(x => x.cat === c).length}</button>`).join('')}` : '';
+    const W = st.q.toLowerCase().split(/\s+/).filter(Boolean), M = in1.filter(x => (!st.c || x.cat === st.c) && W.every(w => `${x.text} ${(x.who || []).map(i => t2(S.get(i)) + ' ' + (S.get(i)?.name || '')).join(' ')}`.toLowerCase().includes(w)));
+    const by = SLOT.map(([a, l, h], k) => [l, h, M.filter(x => tmin(x.t) >= a && tmin(x.t) < (SLOT[k + 1]?.[0] ?? 1440)).reverse()]).filter(x => x[2].length).reverse();
+    box.innerHTML = by.map(([l, h], i) => `<details class="acc" ${i ? '' : 'open'}><summary><span><b>${l}</b> <span class="muted small">${h}</span></span><span class="tag">${by[i][2].length}건</span></summary><ol class="feed"></ol></details>`).join('') || '<div class="empty"><b>맞는 기록이 없습니다</b></div>';
+    box.querySelectorAll('details').forEach((d, i) => { const ol = d.querySelector('ol'), R = by[i][2]; let n = 0;
+      const more = () => { ol.querySelector('.more-l')?.remove(); ol.insertAdjacentHTML('beforeend', R.slice(n, n += 20).map(row).join('') + (n < R.length ? `<li class="more-l"><button class="btn">더 보기 (남은 ${R.length - n}건)</button></li>` : '')); const b = ol.querySelector('.more-l button'); if (b) b.onclick = more; };
+      const fill = () => { if (d.open && !n) more(); }; d.addEventListener('toggle', fill); fill(); });
+  };
+  box.onclick = e => { if (e.target.closest('.facebtn')) return; const li = e.target.closest('li[data-i]'); if (li) { const x = L[+li.dataset.i]; replay(D, S, x, e.clientX, e.clientY, E, docOf(docs, x)); } }; // 누른 바로 그 줄
+  el.querySelectorAll('#lf button').forEach(b => b.onclick = () => { st.g = b.dataset.g; st.c = ''; el.querySelectorAll('#lf button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  sub.onclick = e => { const b = e.target.closest('button'); if (b) { st.c = b.dataset.c; draw(); } };
+  el.querySelector('#lq').oninput = e => { st.q = e.target.value.trim(); draw(); };
+  draw();
 }
 
 async function msg(el, D, P, S, seen, live, days = []) {
@@ -174,10 +199,14 @@ async function news(el, D, P, S, seen, live) {
     if (NEWS === 'brief') return brief(box, D);
     const same = {}; by(NEWS).forEach(n => { (same[n.t + /팀 직원 1명 채용$/.test(n.title)] ||= []).push(n); }); // 같은 시각에 쏟아진 한 사람짜리 채용 공지는 한 줄로 묶는다
     const items = Object.values(same).flatMap(g => g.length > 3 && /팀 직원 1명 채용$/.test(g[0].title) ? [{ ...g[0], keys: g.map(nk), title: `종목팀 ${g.length}곳 직원 ${g.length}명 채용`, body: g.map(n => n.title.replace(/^\[[^\]]+\]\s*| 팀 직원 1명 채용$/g, '')).join(', ') + ' 팀에 차트 분석 담당 애널리스트를 한 명씩 뽑았다.' }] : g);
+    const plain = n => n.title.replace(/^\[[^\]]+\]\s*/, '').replace(/^(\d+F|F|PH|B1|A\d)\s+/, ''), once = new Map(); // 아침의 채용 결정과 면접 뒤의 결과가 따로 나간 날이 있다. 같은 팀의 것은 나중 것 하나로 본다
+    for (let k = 0; NEWS === 'hire' && k < items.length; k++) { const n = items[k], id = /^종목팀/.test(plain(n)) ? '종목팀' : plain(n), old = once.get(id); if (old) { old.keys = [...(old.keys || [nk(old)]), ...(n.keys || [nk(n)])]; items.splice(k--, 1); } else once.set(id, n); }
     const KEY = ['우수 직원', '시상', '환영', '시무', '교육'], V = vids(NEWS), on = {}; // 영상을 달 게시글: 같은 말이 든 글, 없으면 맨 위 글
     if (items.length) V.forEach(e => { const k = KEY.find(w => (e.title || '').includes(w)), i = Math.max(0, items.findIndex(n => k && n.title.includes(k) || n.title.includes(e.title))); (on[i] ||= []).push(e); });
-    box.innerHTML = (V.length && !items.length ? `<div class="rec-l">${vids(NEWS).map(e => `<button data-v="${EV.indexOf(e)}"><i>▶</i><span><b>${esc(e.title)}</b><small>${kstTime(e.t)} · ${esc(t2(S.get(e.actor)))} · ${(e.with || []).length}명</small></span></button>`).join('')}</div>` : '') + items.map((n, i) => `<details class="acc news-i" data-n="${(n.keys || [nk(n)]).join('\n')}" ${i || goal ? '' : 'open'}><summary><b>${esc(n.title.replace(/^\[[^\]]+\]\s*/, ''))}</b>${(on[i] || []).map(e => `<button class="vbtn" data-v="${EV.indexOf(e)}" aria-label="${esc(e.title)} 영상 보기">▶ 영상</button>`).join('')}<span class="num small faint">${kstTime(n.t).slice(-5)}</span></summary><div class="news-b"><p>${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}
-        ${n.rec?.length ? `<div class="recs"><b class="recs-h">면접 녹화</b>${n.rec.map(x => `<div data-iv="${esc(x)}"></div>`).join('')}</div>` : ''}${cms(n.comments || [], S)}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${n.likes}" data-comments="${nCm(n.comments || [])}"` : ''}></div></div></details>`).join('')
+    const PLACE = ['채용 결과', '분석 조직', '연구소', '카페·식당·시설', '그 밖'], place = n => NEWS !== 'hire' ? '공지' : /채용 결과/.test(n.title) ? '채용 결과' : /연구소/.test(n.title) ? '연구소' : /카페|주방|안내|건물관리|서무|시설/.test(n.title) ? '카페·식당·시설' : /분석|퀀트|데스크|발굴|종목팀/.test(n.title) ? '분석 조직' : '그 밖', many = NEWS === 'hire' && items.length > 6;
+    const one = (n, i) => `<details class="acc news-i" data-n="${(n.keys || [nk(n)]).join('\n')}" ${i || goal || many ? '' : 'open'}><summary><b>${esc(n.title.replace(/^\[[^\]]+\]\s*/, ''))}</b>${(on[i] || []).map(e => `<button class="vbtn" data-v="${EV.indexOf(e)}" aria-label="${esc(e.title)} 영상 보기">▶ 영상</button>`).join('')}<span class="num small faint">${kstTime(n.t).slice(-5)}</span></summary><div class="news-b"><p>${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}
+        ${n.rec?.length ? `<div class="recs"><b class="recs-h">면접 녹화</b>${n.rec.map(x => `<div data-iv="${esc(x)}"></div>`).join('')}</div>` : ''}${cms(n.comments || [], S)}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${n.likes}" data-comments="${nCm(n.comments || [])}"` : ''}></div></div></details>`;
+    box.innerHTML = (V.length && !items.length ? `<div class="rec-l">${vids(NEWS).map(e => `<button data-v="${EV.indexOf(e)}"><i>▶</i><span><b>${esc(e.title)}</b><small>${kstTime(e.t)} · ${esc(t2(S.get(e.actor)))} · ${(e.with || []).length}명</small></span></button>`).join('')}</div>` : '') + (many ? groupAcc(items, place, one, PLACE) : items.map(one).join(''))
       + (NEWS === 'edu' ? T.map(t => `<div class="panel co-card"><span class="tag ${t.kind === '수시' ? 'red' : ''}">${esc(t.kind)}</span> <span class="num small faint">${kstTime(t.t)} · ${esc(t.room)}</span><h3 style="margin:6px 0">${esc(t.title)}</h3><p class="small">대상 ${esc(t.target)} · 강사 ${esc(t.lecturer)} · ${t.n}명 참석</p></div>`).join('') : '');
     reactions(box);
     box.querySelectorAll('[data-v]').forEach(b => b.onclick = ev => { ev.preventDefault(); const e = EV[+b.dataset.v]; e.type === 'ceremony' ? playCeremony(e, S) : watch(e, S, D.meetings.find(m => m.title === e.title && m.chair === e.actor)); });
@@ -204,13 +233,14 @@ function brief(el, D) {
 }
 
 // 결재 기록: 지금 결재선에 있는 문서와, 그날 결재가 끝난 리포트가 어떤 의견과 수정을 거쳤는지
+const KIND = { daily: '통합 리포트', research: '연구소', trends: '유가·거시·발언', quant: '퀀트 일보', notes: '종목 노트' };
 async function sign(el, D, P, S) {
-  const [flow, idx] = await Promise.all([api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => [])]);
+  const [flow, idx, uni] = await Promise.all([api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => []), api('universe.json')]);
   const run = flow.filter(f => f.date === D.date), done = idx.filter(r => r.date === D.date && r.approval.some(a => a.talk || a.changes));
   const seq = ['기안', '검토', '수정', '협조', '결재'], one = (d, open) => { const ch = (d.steps || d.approval).reduce((n, a) => n + (a.changes?.length || 0), 0);
-    return `<details class="acc" ${open ? 'open' : ''}><summary><span><b>${esc(d.title)}</b><br><span class="muted small">${esc(d.kind_name)} · 기안 ${esc(t2(S.get(d.author)))}${d.stage && d.plan?.['발행'] ? ` · ${esc(d.edition || '')} ${kstTime(d.plan['발행'])} 발행 예정` : ''}</span></span><span class="tag ${d.stage ? 'gold' : 'green'}">${d.stage ? `${esc(d.stage)} 차례` : `발행 · 고친 곳 ${ch}`}</span></summary>${(d.steps || d.approval).some(a => a.talk?.length) ? `<p style="padding:14px 16px 0;margin:0"><button class="btn on" data-rep="${esc(d.id)}">▶ 보고 녹화 보기</button></p>` : ''}${signLog(d, S)}</details>`; };
+    return `<details class="acc" ${open ? 'open' : ''}><summary><span><b>${esc(d.title)}</b><br><span class="muted small">${esc(d.kind_name)} · 기안 ${esc(t2(S.get(d.author)))}${d.stage && d.plan?.['발행'] ? ` · ${esc(d.edition || '')} ${kstTime(d.plan['발행'])} 발행 예정` : ''}</span></span><span class="tag ${d.stage && d.stage !== '발행' ? 'gold' : 'green'}">${d.stage === '발행' ? '결재 완료' : d.stage ? `${esc(d.stage)} 차례` : `발행 · 고친 곳 ${ch}`}</span></summary>${(s => s ? `<div style="padding:0 16px">${s}</div>` : '')(seals(d, S))}${(d.steps || d.approval).some(a => a.talk?.length) ? `<p style="padding:14px 16px 0;margin:0"><button class="btn on" data-rep="${esc(d.id)}">▶ 보고 녹화 보기</button></p>` : ''}${signLog(d, S)}</details>`; };
   el.innerHTML = `${run.length ? `<h2 class="sec">결재 진행 중 ${run.length}건 (지금 차례)</h2><div class="sl-sum">${seq.map(s => `<div><b>${run.filter(f => f.stage === s).length}</b><span>${s}</span></div>`).join('')}</div>${run.map((d, i) => one(d, !i)).join('')}` : ''}
-    ${done.length ? `<h2 class="sec" style="margin-top:22px">결재가 끝난 리포트 ${done.length}건</h2>${done.map((d, i) => one(d, !i && !run.length)).join('')}` : ''}
+    ${done.length ? `<h2 class="sec" style="margin-top:22px">결재가 끝난 리포트 ${done.length}건</h2>${done.length > 6 ? groupAcc(done, d => KIND[d.kind] || d.kind_name, d => one(d), Object.values(KIND), { [KIND.notes]: l => byDesk(l, uni, d => one(d)) }) : done.map((d, i) => one(d, !i && !run.length)).join('')}` : ''}
     ${run.length || done.length ? '' : '<div class="empty"><b>이날 결재 기록이 없습니다</b></div>'}`;
   el.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => playReport([...run, ...done].find(d => d.id === b.dataset.rep), S));
 }
@@ -223,12 +253,11 @@ async function minutes(el, D, P, S, seen, live) {
   const of = m => E.findIndex(e => e.title === m.title && e.actor === m.chair) , used = new Set(M.map(of));
   const rec = i => i < 0 ? '' : `<button class="btn on" data-rec="${i}">▶ 회의 녹화 보기</button>`;
   const rest = E.map((e, i) => [e, i]).filter(([, i]) => !used.has(i)).reverse();
-  el.innerHTML = (M.length ? M.slice().reverse().map(m => `<article class="panel mt-row"><div><span class="tag ${m.kind === '수시' ? 'red' : ''}">${esc(m.kind)}</span> <span class="num small faint">${kstTime(m.t)} · ${m.dur}분</span> ${SIM}</div>
-    <h3>${esc(m.title)}</h3><p class="small">주재 <button class="facebtn" data-staff="${m.chair}">${face(S.get(m.chair))}<span>${t2(S.get(m.chair))}</span></button> · 참석 ${m.with.length}명</p>
+  el.innerHTML = (M.length ? M.slice().reverse().map((m, i) => `<details class="acc mt-row" ${i ? '' : 'open'}><summary><span><b>${esc(m.title)}</b><br><span class="num small faint">${kstTime(m.t)} · ${m.dur}분</span></span><span class="tag ${m.kind === '수시' ? 'red' : ''}">${esc(m.kind)}</span></summary><div class="grp-b">${SIM}<p class="small">주재 <button class="facebtn" data-staff="${m.chair}">${face(S.get(m.chair))}<span>${t2(S.get(m.chair))}</span></button> · 참석 ${m.with.length}명</p>
     <p>${rec(of(m))}</p><ol class="minutes">${m.minutes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
     <div class="faces">${m.with.slice(0, 14).map(i => `<button class="facebtn" data-staff="${i}" title="${esc(S.get(i)?.title)}">${face(S.get(i))}</button>`).join('')}</div>
-    <div data-react="m${esc(m.t + m.title)}"></div></article>`).join('') : '')
-    + (rest.length ? `<h2 class="sec" style="margin-top:22px">팀·지사 회의 녹화</h2><div class="rec-l">${rest.map(([e, i]) => `<button data-rec="${i}"><i>▶</i><span><b>${esc(e.title || '회의')}</b><small>${kstTime(e.t)} · 주재 ${esc(t2(S.get(e.actor)))} · ${(e.with || []).length}명</small></span></button>`).join('')}</div>` : '')
+    <div data-react="m${esc(m.t + m.title)}"></div></div></details>`).join('') : '')
+    + (rest.length ? `<h2 class="sec" style="margin-top:22px">팀·지사 회의 녹화</h2><div class="rec-l">${groupAcc(rest, ([e]) => e.kind === '면접' ? '면접' : /교육/.test(e.title || '') ? '교육' : S.get(e.actor)?.branch ? '해외 지사 회의' : S.get(e.actor)?.dept === '연구소' ? '연구소 회의' : '본사 회의', ([e, i]) => `<button data-rec="${i}"><i>▶</i><span><b>${esc(e.title || '회의')}</b><small>${kstTime(e.t)} · 주재 ${esc(t2(S.get(e.actor)))} · ${(e.with || []).length}명</small></span></button>`, ['본사 회의', '연구소 회의', '해외 지사 회의'])}</div>` : '')
     + (M.length || rest.length ? pending(D.meetings.length - M.length, live) : '<div class="empty"><b>열린 회의가 없습니다</b></div>');
   el.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => { const e = E[+b.dataset.rec]; watch(e, S, M.find(m => m.title === e.title && m.chair === e.actor)); });
   reactions(el);

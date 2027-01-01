@@ -14,7 +14,7 @@ for (const X of [W, WM]) for (const f of X.floors) for (const r of f.rooms) {
   for (const p of P) assert(p.x > x + 10 && p.x < x + w - 10 && p.y > y + 40 && p.y < y + h - 14, `${r.id} 방 밖 자리 ${JSON.stringify(p)}`);
   P.forEach((p, i) => P.slice(i + 1).forEach(q => assert(Math.hypot(p.x - q.x, p.y - q.y) >= 22, `${r.id} 겹치는 자리 ${JSON.stringify([p, q])}`)));
 }
-for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-5)) {
+for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-(process.env.DAYS || 5))) {
   const d = J(`data/events/${f}`), evs = [...d.real, ...d.demo].sort((a, b) => a.t.localeCompare(b.t)), TL = timeline(W, evs, d.date), TLM = timeline(WM, evs, d.date);
   const seen = new Set(); let talk = 0;
   { // 한 탁자에는 한 무리만 (탁자가 모자랄 때만 함께 쓴다)
@@ -30,7 +30,7 @@ for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-5
       assert(s && Number.isFinite(s.x) && Number.isFinite(s.y), `${d.date} ${T} ${id}`);
       if (s.filler) seen.add(s.filler); if (s.why) seen.add(s.why); if (s.say) talk++;
     }
-    if (T > 700 && T < 1050) assert.equal(commuters(W, TL, T).filter(c => !W.staff.get(c.id)?.guest).length, 0, // 면접 보러 온 손님은 낮에도 드나든다
+    if (T > 700 && T < 1050 && TL.wd > 0 && TL.wd < 6) assert.equal(commuters(W, TL, T).filter(c => !W.staff.get(c.id)?.guest && !TL.att?.get(c.id)?.length).length, 0, // 면접 보러 온 손님과 반차·조기 퇴근은 낮에도 드나든다
        `${d.date} ${T}: 근무 시간에 거리를 걷는 사람`);
   }
   const live = d.date === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 진행 중인 날은 지금까지의 일만 있다

@@ -294,7 +294,7 @@ def _known(f):
 def _clean(f, stage, d, banned):
     """에이전트 결정 검사: 형식, 본문에 있는 문장인지, 새 숫자를 지어내지 않았는지."""
     talk = [[w, str(x)[:220]] for w, x in (t for t in d.get("talk", []) if isinstance(t, list) and len(t) == 2) if w in ("author", "reviewer", "partner", "approver")][:8]
-    out = {"talk": talk, "by": "agent", "note": str(d.get("note", ""))[:160]}
+    out = {"talk": talk, "by": "agent", "note": __import__("agents").clip(d.get("note", ""), 160)}
     qa = d.get("qa")  # 인사이트 질문과 답. 답의 숫자는 본문과 받은 자료에 있는 것만
     if stage in ("검토", "결재") and isinstance(qa, dict) and qa.get("q") and qa.get("a") and nums(str(qa["a"])) <= nums(f["body"]) | _known(f):
         out["qa"] = {"key": str(qa.get("key", ""))[:20], "by": f[WHO[stage]], "q": str(qa["q"])[:200], "a": str(qa["a"])[:400]}

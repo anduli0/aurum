@@ -52,6 +52,9 @@ async function route(again) {
     if (!m) continue;
     document.body.classList.toggle('stage-view', /^\/(floor\/|$)/.test(path)); // 빌딩과 층 화면은 넓게 쓴다
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
+    { const bar = document.querySelector('.tabbar'), more = bar.querySelector('#more'); more.classList.toggle('on', !bar.querySelector('a[data-nav].on')); // 더보기 안의 화면이면 더보기에 표시하고, 메뉴를 열면 그 화면에도 표시한다
+      bar.querySelectorAll('.more-p a').forEach(a => a.classList.toggle('on', path === a.getAttribute('href').slice(1)));
+      bar.querySelectorAll('.on').forEach(a => a.setAttribute('aria-current', 'page')); bar.querySelectorAll('[aria-current]:not(.on)').forEach(a => a.removeAttribute('aria-current')); }
     const pg = pager(), y = pg.scrollTop;
     if (!keep) { main.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중</p>'; pg.scrollTop = 0; }
     try { await fn(m, q); if (keep) pg.scrollTop = y; else if (nav === 'about') pg.scrollTop = 0; } /* 더보기에서 연 화면은 늘 맨 위부터 (휴대폰에서 밀리던 스크롤이 남는 일이 있다) */ catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }

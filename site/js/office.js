@@ -972,7 +972,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   };
   cv.onmouseleave = () => { st.hover = null; tip(null); };
   const doing = S0 => S0.iv?.ev?.text || S0.why || ({ coffee: '커피 마시는 중', window: '창밖 보는 중', chat: '잠깐 잡담', wc: '화장실 가는 길', stretch: '기지개' })[S0.filler] || '';
-  const showPerson = (a, e) => { tip(null); if (!touch()) return openProfile(a.id); popover(personCard(W.staff.get(a.id), doing(a.state || {}), soc?.people?.[a.id], true), e.clientX, e.clientY); };
+  const showPerson = (a, e) => { tip(null); if (!touch()) return openProfile(a.id); const r = cv.getBoundingClientRect(); popover(personCard(W.staff.get(a.id), doing(a.state || {}), soc?.people?.[a.id], true), e.clientX, e.clientY, { x: r.left + (a.x - ox) * scale, top: r.top + (a.y - 52 - oy) * scale, bottom: r.top + (a.y + 22 - oy) * scale }); };
   cv.onclick = e => {
     const { a, x, y, pi } = pick(e);
     if (st.all && !atLift(x, y)) { // 한눈에 보기에서는 엘리베이터와 사람, 빈자리만 눌린다 (방에는 들어가지 않는다)

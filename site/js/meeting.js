@@ -15,7 +15,7 @@ export function schedule(ev) {
 }
 
 // 녹화 재생기: 큰 화면, 재생 위치, 속도, 발언 목록(누르면 그 자리로)
-export function player({ eyebrow, title, sub, P, W, H, name, scene, extra }) {
+export function player({ eyebrow, title, sub, P, W, H, name, scene, extra, at = 0 }) {
   openModal(`<div class="mt-play"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(title)}</h2>
     <p class="small muted">${sub} <span class="tag demo">시뮬레이션</span></p>
     <div class="mt-stage"><canvas id="mtc" aria-label="녹화 화면. 발언 내용은 아래 목록에 글로 있습니다."></canvas><button class="mt-big" aria-label="재생">▶</button></div>
@@ -24,7 +24,7 @@ export function player({ eyebrow, title, sub, P, W, H, name, scene, extra }) {
     ${extra || ''}</div>`, sheet => {
     sheet.classList.add('wide');
     const cv = sheet.querySelector('#mtc'), c = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
-    const st = { t: 0, play: true, sp: 1.5, last: performance.now() }, bar = sheet.querySelector('#mts'), pb = sheet.querySelector('#mtp'), big = sheet.querySelector('.mt-big'), xs = sheet.querySelector('#mtx'), items = [...sheet.querySelectorAll('.mt-lines li')];
+    const st = { t: at, play: true, sp: 1.5, last: performance.now() }, bar = sheet.querySelector('#mts'), pb = sheet.querySelector('#mtp'), big = sheet.querySelector('.mt-big'), xs = sheet.querySelector('#mtx'), items = [...sheet.querySelectorAll('.mt-lines li')];
     const set = p => { if (p && st.t >= P.end) st.t = 0; st.play = p; pb.textContent = p ? '❚❚ 일시정지' : '▶ 재생'; big.hidden = p; };
     sheet.querySelector('#mtr').onclick = () => { st.t = 0; set(true); };
     pb.onclick = big.onclick = cv.onclick = () => set(!st.play);

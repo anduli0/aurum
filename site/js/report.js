@@ -46,21 +46,22 @@ function script(d, S) {
       for (const [w, x] of rest) say(who(w), x);
     }
     if (role !== '수정') fix();
-    if (/결재|전결|협조/.test(role) && s.result !== '보완 요청') { sc.stamp = t; t += 1.8; }
+    if (/결재|전결|협조/.test(role) && s.result !== '보완 요청') { sc.stamp = t; t += 3; }
     sc.out = t; t += OUT; sc.e = t; t += .3; scenes.push(sc);
   }
   return { scenes, P: { lines, end: t } };
 }
 
-export function playReport(d, S) {
+export function playReport(d, S, from) { // from: 이 단계부터 보인다
   const { scenes, P } = script(d, S), nm = i => S.get(i)?.title || i; if (!scenes.length) return;
-  play(d, S, scenes, P, { eyebrow: `보고 녹화 · ${kstTime(d.drafted_at || d.approval?.[0]?.at || d.published_at)} 기안`, title: d.title, sub: `${esc(d.kind_name)} · 기안 ${esc(nm(d.author))}${d.stage ? ` · 지금 ${esc(d.stage)} 차례` : ' · 결재 완료'}`, extra: `<h3 class="ph">결재 기록</h3>${signLog(d, S)}` });
+  play(d, S, scenes, P, { at: scenes.find(s => s.role === from)?.s, eyebrow: `보고 녹화 · ${kstTime(d.drafted_at || d.approval?.[0]?.at || d.published_at)} 기안`, title: d.title, sub: `${esc(d.kind_name)} · 기안 ${esc(nm(d.author))}${d.stage === '발행' ? ` · 결재 완료, ${kstTime(d.plan['발행'])} 발행 예정` : d.stage ? ` · 지금 ${esc(d.stage)} 차례` : ' · 결재 완료'}`, extra: `<h3 class="ph">결재 기록</h3>${signLog(d, S)}` });
 }
 
 // 활동 일지의 보고 한 건 (A가 B에게)
-export function playTalk(ev, S) {
+export function playTalk(ev, S, done) { // done: 보고 끝의 결정 (approve, reject)
   const sc = { role: '보고', step: {}, host: ev.target, guest: ev.actor, s: .3, marks: [] }, lines = []; let t = .3 + IN;
   for (const [k, x] of ev.dlg) { lines.push({ id: k === 'A' ? ev.actor : ev.target, text: x, s: t, e: t + read(x), sc }); t += read(x) + .4; }
+  if (done) { sc.stamp = t; sc.seal = done === 'reject' ? '보완' : ev.tag === '결재' ? '결재' : '통과'; t += 1.8; }
   sc.out = t; sc.e = t + OUT; play({}, S, [sc], { lines, end: sc.e }, { eyebrow: `보고 녹화 · ${kstTime(ev.t)}`, title: `${S.get(ev.actor)?.title} → ${S.get(ev.target)?.title}`, sub: '', extra: '' });
 }
 
@@ -100,7 +101,7 @@ function play(d, S, scenes, P, head) {
       if (m) { let y = py + 62; c.font = `500 ${small ? 17 : 18}px "Pretendard Variable"`; if (m.mark.before) for (const l of wrap(c, m.mark.before, pw - 36).slice(0, 4)) { c.fillStyle = '#a1261d'; c.fillText(l, px + 18, y); c.fillRect(px + 18, y - 6, c.measureText(l).width * Math.min(1, f * 2.2), 2); y += 27; }
         if (m.mark.after) { y += m.mark.before ? 8 : 0; const all = wrap(c, m.mark.after, pw - 36); let left = Math.floor(m.mark.after.length * Math.min(1, f * 1.15)); for (const l of all.slice(0, 9)) { if (left <= 0) break; c.fillStyle = '#0f5f3a'; c.fillText(l.slice(0, left), px + 18, y); left -= l.length + 1; y += 27; } } }
     }
-    if (sc.stamp && t >= sc.stamp && !q) { const z = Math.min(1, (t - sc.stamp) / .28), r = 1 + (1 - z) * 1.4, no = sc.step.result === '반려'; c.save(); c.translate(W / 2 - (small ? 0 : 10), FY - 250); c.rotate(-.14); c.scale(r, r); c.globalAlpha = z; c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(0, 0, 58, 0, 7); c.fill(); c.strokeStyle = c.fillStyle = '#c0362c'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 54, 0, 7); c.stroke(); c.font = '800 34px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(no ? '반려' : sc.role, 0, 12); c.restore(); }
+    if (sc.stamp && t >= sc.stamp && !q) { const z = Math.min(1, (t - sc.stamp) / .28), r = 1 + (1 - z) * 1.4, no = sc.step.result === '반려'; c.save(); c.translate(W / 2 - (small ? 0 : 10), FY - 250); c.rotate(-.14); c.scale(r, r); c.globalAlpha = z; c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(0, 0, 58, 0, 7); c.fill(); c.strokeStyle = c.fillStyle = '#c0362c'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 54, 0, 7); c.stroke(); c.font = '800 34px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(sc.seal || (no ? '반려' : sc.role), 0, 12); c.restore(); }
     if (line && !line.mark) bubble(c, line.id === sc.host ? HX : GX, FY - 46 - 50 * K - (line.id === sc.host ? -8 : -36), line.text, small, W);
   }
 }

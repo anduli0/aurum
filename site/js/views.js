@@ -1,4 +1,4 @@
-import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg } from './util.js';
+import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg, groupAcc, byDesk } from './util.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => String(i + 1);
@@ -206,8 +206,8 @@ const repItem = S => r => {
 };
 
 export async function viewReports(main) {
-  let idx; const S = await staff();
-  try { idx = await api('reports/index.json'); } catch (e) { return loadErr(main, e.message); }
+  let idx, uni; const S = await staff();
+  try { [idx, uni] = await Promise.all([api('reports/index.json'), api('universe.json')]); } catch (e) { return loadErr(main, e.message); }
   const tabs = [['all', '전체'], ['daily', '통합 리포트'], ['notes', '종목 노트'], ['trends', '유가·거시·발언'], ['research', '연구소'], ['quant', '퀀트 일보']];
   const empty = { all: ['리포트 없음', ''], daily: ['AURUM 데일리는 아직 발행 전입니다', '결재선(애널리스트 → 수석 → 과장 → C-Level → 컴플라이언스 → 부회장 → 회장)은 로드맵 3단계에서 가동됩니다.'],
     notes: ['애널리스트 노트 없음', '종목 담당 수석이 쓴 예측 노트가 결재를 마치면 여기에 나옵니다.'],
@@ -219,7 +219,7 @@ export async function viewReports(main) {
     const l = idx.filter(r => k === 'all' || r.kind === k);
     // 날짜별 아코디언: 가장 최근 날만 펼쳐 두고 나머지는 접는다
     const by = new Map(); for (const r of l) { if (!by.has(r.date)) by.set(r.date, []); by.get(r.date).push(r); }
-    main.querySelector('#list').innerHTML = l.length ? [...by.entries()].map(([d, rs], i) => `<details class="acc" ${i ? '' : 'open'}><summary><b>${kstDate(d + 'T12:00:00+09:00')}</b><span class="muted small">${rs.length}건</span></summary>${rs.map(repItem(S)).join('')}</details>`).join('')
+    main.querySelector('#list').innerHTML = l.length ? [...by.entries()].map(([d, rs], i) => `<details class="acc" ${i ? '' : 'open'}><summary><b>${kstDate(d + 'T12:00:00+09:00')}</b><span class="muted small">${rs.length}건</span></summary>${k === 'all' && rs.length > 8 ? `<div class="grp-in">${groupAcc(rs, r => (tabs.find(x => x[0] === r.kind) || [0, r.kind_name])[1], repItem(S), tabs.map(x => x[1]), { '종목 노트': l => byDesk(l, uni, repItem(S)) })}</div>` : k === 'notes' ? `<div class="grp-in">${byDesk(rs, uni, repItem(S))}</div>` : rs.map(repItem(S)).join('')}</details>`).join('')
       : `<div class="empty"><b>${empty[k][0]}</b>${empty[k][1]}</div>`;
   };
   bindTabs(main, draw); draw('all'); keepTab(main);
@@ -319,13 +319,40 @@ export async function viewOrg(main) {
   let cul; try { [floors, cul] = await Promise.all([api('org/floors.json'), api('org/culture.json')]); } catch (e) { return loadErr(main, e.message); }
   const flOf = room => floors.floors.find(f => f.rooms.some(r => r.id === room))?.id;
   main.innerHTML = `<div class="eyebrow">조직 · ${S.size}명</div><h1 class="title">조직</h1>
-    ${tabsHtml([['tree', '조직도'], ['power', '파워 순위'], ['hr', '인사 소식'], ['rel', '관계도']], 'tree')}<div id="ob"></div>`;
+    ${tabsHtml([['tree', '조직도'], ['power', '순위'], ['hr', '인사 소식'], ['rel', '관계도']], 'tree')}<div id="ob"></div>`;
   const ob = main.querySelector('#ob');
   const all = [...S.values()];
   const node = (s, extra = '') => `<span class="node" data-staff="${s.id}" role="button" tabindex="0">${face(s)}${esc(s.title)} <small>${esc(s.name)}</small>${extra}</span>`;
   const group = (name, list, room) => `<li><details><summary><span class="node" style="padding-left:12px">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
     <ul>${list.map(s => `<li>${node(s)}</li>`).join('')}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
   const by = f => all.filter(f);
+  // 순위: 파워, 평판, 스트레스. 평판과 스트레스는 전날 저녁까지의 사내 시뮬레이션 상태다
+  let RANK = 'power';
+  const rank = async () => {
+    const P = await api('society/people.json').catch(() => ({ people: {} })), X = id => P.people[id] || {}, thru = P.through ? `${+P.through.slice(5, 7)}.${+P.through.slice(8)} 저녁 기준` : '';
+    const M = { power: ['파워', s => s.power, () => '#1b4f9c', '직급 50%, 평판 25%, 결재 성과 15%, 사내 신망 10%에 포상 가산점을 더한 값'], rep: ['평판', s => Math.round(X(s.id).rep), () => '#2f9e6e', `${thru} · 결재와 칭찬, 포상이 쌓인 값 (100점 만점)`],
+      stress: ['스트레스', s => Math.round((X(s.id).stress || 0) * 100), v => v >= 55 ? '#c9524a' : v >= 40 ? '#d9a13b' : '#7f9fc4', `${thru} · 반려, 야근, 갈등이 쌓이면 오르고 쉬면 내려간다 (100점 만점, 55점부터 말과 표정에 드러난다)`] };
+    ob.innerHTML = `<div class="co-sets three">${Object.entries(M).map(([id, m]) => `<button data-r="${id}" class="${id === RANK ? 'on' : ''}">${m[0]}</button>`).join('')}</div><p class="small muted" id="rn"></p><div id="rd"></div>
+      <input class="search-in" id="pq" type="search" placeholder="이름, 업무, 종목, 학교, 경력으로 찾기" aria-label="순위에서 직원 찾기" style="margin-bottom:12px"><div id="pl"></div>`;
+    const hay = s => [s.title, s.name, s.dept, s.rank, s.career, s.personality, s.duties, s.cover, (s.edu || []).map(e => [e.school, e.major]), (s.career_list || []).map(c => c.org)].flat(3).join(' ').toLowerCase();
+    const pl = ob.querySelector('#pl'); let n = 30;
+    const show = () => {
+      const [, val, col, note] = M[RANK], L = all.filter(s => RANK === 'power' ? s.rank !== '비서' : P.people[s.id]).sort((a, b) => val(b) - val(a)), q = ob.querySelector('#pq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const more = s => RANK !== 'stress' ? '' : `<br><span class="faint small">${[X(s.id).ot ? `이달 야근 ${X(s.id).ot}분` : '', X(s.id).leave != null ? `남은 연차 ${X(s.id).leave}일` : ''].filter(Boolean).join(' · ')}</span>`;
+      const R = L.map((s, i) => [s, i]).filter(([s]) => q.every(w => hay(s).includes(w))); // 순위 번호는 전체 순위 그대로 둔다
+      ob.querySelector('#rn').textContent = note;
+      pl.innerHTML = R.slice(0, n).map(([s, i]) => `<div class="power-row" data-staff="${s.id}"><span class="num faint">${i + 1}</span>${face(s)}<span>${esc(s.title)} <span class="faint small num">${esc(s.name)}</span>${more(s)}</span><div class="pbar"><i style="width:${val(s)}%;background:${col(val(s))}"></i></div><span class="num">${val(s)}</span></div>`).join('') + (R.length > n ? `<p style="text-align:center"><button class="btn" id="pm">더 보기 (남은 ${R.length - n}명)</button></p>` : '') || '<div class="empty">맞는 직원이 없습니다</div>';
+      const pm = pl.querySelector('#pm'); if (pm) pm.onclick = () => { n += 30; show(); };
+      const rd = ob.querySelector('#rd'); rd.innerHTML = '';
+      if (RANK === 'stress' && L.length) { // 부서마다 얼마나 지쳐 있는지
+        const D = new Map(); for (const s of L) (D.get(s.dept) || D.set(s.dept, []).get(s.dept)).push(val(s)); const avg = a => a.reduce((x, y) => x + y, 0) / a.length, hot = L.filter(s => val(s) >= 55).length;
+        rd.innerHTML = `<div class="rk-sum"><div><b>${avg(L.map(val)).toFixed(0)}점</b><span>전체 평균</span></div><div><b>${hot}명</b><span>55점 이상</span></div><div><b>${L.filter(s => X(s.id).ot).length}명</b><span>이달 야근</span></div></div>
+          <details class="acc"><summary><b>부서별 평균</b><span class="tag">${D.size}개 부서</span></summary><div class="grp-b">${[...D].map(([d, a]) => [d, avg(a), a.length]).sort((a, b) => b[1] - a[1]).map(([d, v, c]) => `<div class="power-row dept"><span>${esc(d)} <span class="faint small">${c}명</span></span><div class="pbar"><i style="width:${v}%;background:${col(v)}"></i></div><span class="num">${v.toFixed(0)}</span></div>`).join('')}</div></details>`; }
+    };
+    ob.querySelector('#pq').oninput = () => { n = 30; show(); };
+    ob.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { RANK = b.dataset.r; n = 30; ob.querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b)); show(); });
+    show();
+  };
   const draw = k => {
     if (k === 'tree') {
       const desks = ['bigtech', 'semi', 'growth', 'consumer', 'health'];
@@ -353,15 +380,7 @@ export async function viewOrg(main) {
         <li>${node(S.get('audit_head'), ' <small>컴플라이언스 · 서열 밖 거부권</small>')}<ul>${group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance')}${group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')}</ul></li>
       </ul></li></ul></div>`;
     }
-    if (k === 'power') {
-      const l = all.filter(s => s.rank !== '비서').sort((a, b) => b.power - a.power);
-      const row = (s, i) => `<div class="power-row" data-staff="${s.id}"><span class="num faint">${i + 1}</span>${face(s)}<span>${esc(s.title)} <span class="faint small num">${esc(s.name)}</span></span><div class="pbar"><i style="width:${s.power}%"></i></div><span class="num">${s.power}</span></div>`;
-      const hay = s => [s.title, s.name, s.dept, s.rank, s.career, s.personality, s.duties, s.cover, (s.edu || []).map(e => [e.school, e.major]), (s.career_list || []).map(c => c.org)].flat(3).join(' ').toLowerCase();
-      ob.innerHTML = `<input class="search-in" id="pq" type="search" placeholder="이름, 업무, 종목, 학교, 경력으로 찾기" aria-label="파워 순위에서 직원 찾기" style="margin-bottom:12px"><div id="pl"></div>`;
-      const pl = ob.querySelector('#pl'), show = () => { const q = ob.querySelector('#pq').value.trim().toLowerCase().split(/\s+/).filter(Boolean); // 순위 번호는 전체 순위 그대로 둔다
-        pl.innerHTML = l.map((s, i) => q.every(w => hay(s).includes(w)) ? row(s, i) : '').join('') || '<div class="empty">맞는 직원이 없습니다</div>'; };
-      ob.querySelector('#pq').oninput = show; show();
-    }
+    if (k === 'power') rank();
     if (k === 'hr') ob.innerHTML = `${cul.hr_news.map(n => `<div class="hrn"><span class="num faint">${n.date}</span><span><b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span>${n.by && S.get(n.by) ? `<br><span class="small faint">올린 사람 · ${esc(S.get(n.by).title)}</span>` : ''}</span></div>`).join('')}
       <h2 class="sec" style="margin-top:26px">이번에 합류한 팀</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${all.filter(s => s.new && s.rank !== '리서치 어시스턴트').map(who).join('')}</div>
       `;

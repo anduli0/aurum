@@ -227,7 +227,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     const about = `<b>${id} ${esc(fl.name)}</b><br><span class="muted small">${esc(fl.desc)}</span><br>현재 ${f.present}명${f.tasks.length ? ` · 진행 ${f.tasks.length}건<br>${esc(f.tasks[0].iv.ev.text)}${f.tasks[0].iv.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}` : ''}`;
-    g.onclick = e => { if (!touch()) { location.hash = `#/floor/${id}`; return; } tip(null); popover(`${about}<a class="btn on pc-go" href="#/floor/${id}">이 층으로 이동하기</a>`, e.clientX, e.clientY); };
+    g.onclick = e => { if (!touch()) { location.hash = `#/floor/${id}`; return; } tip(null); popover(`${about}<a class="btn on pc-go bld-go" href="#/floor/${id}">이 층으로 이동하기</a>`, e.clientX, e.clientY); };
     g.onkeydown = e => { if (e.key === 'Enter') location.hash = `#/floor/${id}`; };
     g.onmousemove = e => touch() || tip(about, e.clientX, e.clientY);
     g.onmouseleave = () => tip(null);
