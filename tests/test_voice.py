@@ -24,6 +24,10 @@ class Lets(unittest.TestCase):
         p = {"title": "새해 첫 글씨", "body": "'끈기'를 썼는데 먹이 번져 '끈적'이 됐습니다.", "comments": ["좋은 의견이에요."]}
         L = remarks.board(p, "2027-01-01")
         self.assertTrue(L and all("끈" in c["text"] for c in L))
+        import random
+        seen = {remarks.face("재밌네요ㅋㅋㅋㅋ", k, random.Random(n), True) for k in remarks.LAUGH for n in range(30)} | {remarks.face("반갑습니다.", k, random.Random(n), True) for k in remarks.LAUGH for n in range(30)}
+        self.assertGreater(len(seen), 12)  # 웃음과 기호는 한 가지가 아니다
+        self.assertEqual(remarks.face("오늘은 일찍 들어가세요.", "따뜻", random.Random(1), False), "오늘은 일찍 들어가세요.")  # 무거운 글에는 붙이지 않는다
         self.assertEqual(remarks.board({"title": "xyz", "body": "abc", "comments": ["ㅎㅎ 공감", "HR입니다. 확인하겠습니다."]}, "2027-01-01"), ["HR입니다. 확인하겠습니다."])
         self.assertEqual(remarks.board({**p, "said": ["먹 냄새가 여기까지 납니다ㅋㅋㅋ"]}, "2027-01-01")[0]["text"], "먹 냄새가 여기까지 납니다ㅋㅋㅋ")
         for _, v in remarks.BOARD:

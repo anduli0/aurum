@@ -133,14 +133,28 @@ BOARD = [
 ]
 
 
+LAUGH = {"유쾌": ("ㅋㅋㅋㅋ", "ㅋㅋㅋ", "ㅎㅎㅎ", "ㅋㅋㅋㅋㅋㅋ", "ㅎㅎㅎㅎ", "ㅋㅋ"), "따뜻": ("ㅎㅎ", "^^", "ㅎㅎㅎ", ":)"), "꼼꼼": ("^^;", "ㅎㅎ", ";;"), "직설": ("ㅋ", "ㅎ", "ㅋㅋ"), "조용": ("ㅎㅎ", "..ㅎ", "")}
+TAIL = {"유쾌": ("!!", "~", ""), "따뜻": (" ^^", " ㅎㅎ", "~", " :)", "!", ""), "꼼꼼": ("", "", " ^^"), "직설": ("",), "조용": ("", "..", "")}
+
+
+def face(x, k, r, light):
+    """익명 글의 말맛: 웃음소리는 그 사람 것으로 바꾸고, 가벼운 글이면 끝에 기호를 붙이기도 한다. 아무것도 안 붙이는 사람도 많다."""
+    if re.search(r"[ㅋㅎ]{2,}", x):
+        w = r.choice(LAUGH[k])
+        return re.sub(r" ?[ㅋㅎ]{2,}(?:\.\.\.)?", lambda m: (" " if w and w[0] in "^:;" else "") + w, x).strip()
+    e = r.choice(TAIL[k]) if light else ""
+    return x[:-1] + e if e and x.endswith(".") else x
+
+
 def board(p, iso):
     """게시판 글 하나의 댓글. 에이전트가 읽고 쓴 댓글(said)이 먼저다. 모자라면 글의 주제에 맞는 말에서 성격이 다른 사람의 것으로 채우고, 맞는 말이 없으면 비워 둔다."""
     hr = [c for c in p.get("comments") or [] if isinstance(c, str) and c.startswith("HR") or isinstance(c, dict) and str(c.get("text", "")).startswith("HR")]
     out = [{"text": x} for x in p.get("said") or []]
     L = next((v for k, v in BOARD if re.search(k, p["title"])), None) or next((v for k, v in BOARD if re.search(k, p["body"])), None) or []
     r = rng("board", iso, p["title"])
-    for _, a, b in r.sample(L, min(len(L), max(0, r.choice([1, 2, 2, 3, 3, 4]) - len(out)))):
-        out.append({"text": a, **({"re": [b]} if b and r.random() < .75 else {})})
+    light = p.get("cat") not in ("고충", "불만", "지원 요청")
+    for k, a, b in r.sample(L, min(len(L), max(0, r.choice([1, 2, 2, 3, 3, 4]) - len(out)))):
+        out.append({"text": face(a, k, r, light), **({"re": [face(b, r.choice(list(LAUGH)), r, light)]} if b and r.random() < .75 else {})})
     return out + hr
 
 

@@ -1,7 +1,7 @@
 // 움직임 엔진 자체 검사: node tests/sim_check.mjs
 import assert from 'node:assert';
 import { readFileSync, readdirSync } from 'node:fs';
-import { world, timeline, stateAt, commuters, mins } from '../site/js/sim.js';
+import { world, timeline, stateAt, commuters, mins, hm } from '../site/js/sim.js';
 import { seatGroups } from '../site/js/local.js';
 const J = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url)));
 const W = world(J('company/roster.json'), J('company/floors.json'));
@@ -23,6 +23,8 @@ for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-(
     for (const [k, m] of use) { const L = [...m.values()], n = seatGroups(W.room.get(k.split('#')[0]), W.roomFloor.get(k.split('#')[0])).length;
       for (const a of L) for (const b of L) if (a !== b && a.s < b.e && b.s < a.e) { const busy = new Set([...TL.by.values()].flat().filter(x => x.role === 'gather' && x.at === a.at && x.s < b.e && x.e > b.s).map(x => x.ev)).size; assert(busy > n, `${d.date} ${k}: 빈 탁자가 있는데 한 탁자에 두 무리`); } }
   }
+  // 걸어 들어오지 않고 나타나는 사람이 없다: 본사 사람의 일은 모두 출근해 있는 시간 안에 있다
+  for (const [id, l] of TL.by) if (W.staff.get(id)?.tz_off == null && !W.staff.get(id)?.guest) for (const x of l) assert(TL.pres.get(id).some(([a, b]) => x.s >= a - 1 && x.s <= b + 1), `${d.date} ${id} ${hm(x.s)} ${x.ev.type}: 출근하지 않은 사람이 나타남`);
   for (let T = 0; T < 1440; T += 1) {
     for (const id of W.staff.keys()) {
       const s = stateAt(W, TL, id, T);

@@ -89,7 +89,9 @@ export function timeline(W, ev, day) {
   for (const l of by.values()) l.sort((a, b) => a.s - b.s);
   const wd = new Date(day + 'T12:00:00+09:00').getUTCDay(); // 0=일
   const TL = { by, marks, att, day, wd, pres: new Map(), fill: new Map(), soc: ev.some(e => e.sim) };
-  for (const id of W.staff.keys()) TL.pres.set(id, presence(W, TL, id));
+  for (const id of W.staff.keys()) { // 자동 실행 기록(시세 수집, 집계)은 밤낮 없이 남지만 담당자를 불러내지 않는다: 근무 중일 때만 그 사람이 하는 일로 보인다
+    const P = presence(W, TL, id); TL.pres.set(id, P);
+    if (by.has(id)) by.set(id, by.get(id).filter(x => x.demo || P.some(([a, b]) => x.s >= a && x.s <= b))); }
   buildBreaks(W, TL);
   return TL;
 }
@@ -97,7 +99,7 @@ export function timeline(W, ev, day) {
 // ---------- 출퇴근 ----------
 // 근무 구간 목록 [출근, 퇴근]. 야간조(nights: 월=0…금=4)는 그날 밤에 나와 다음 날 새벽에 간다.
 function presence(W, TL, id) {
-  const s = W.staff.get(id), l = TL.by.get(id) || [], r = rand('pres', id, TL.day), wd = TL.wd, out = [];
+  const s = W.staff.get(id), l = (TL.by.get(id) || []).filter(x => x.demo), r = rand('pres', id, TL.day), wd = TL.wd, out = [];
   if (s.guest) return [[s.arrive, s.leave]];
   if (s.tz_off != null) { // 해외 지사: 현지 08:40~18:20 근무를 KST로 옮긴다. 현지 어제와 오늘 두 날을 본다
     for (const back of [0, 1]) {

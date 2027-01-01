@@ -13,6 +13,7 @@
 import datetime as dt
 import hashlib
 import json
+import random
 import re
 import sys
 
@@ -48,9 +49,9 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "request": null 또는 {"kind": "인력|교육|장비|일정|인사|규정", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다", "via": "인사일 때만: 공식|커피챗|게시판"}. 인사는 자리 이동, 평가 이의, 잦은 주말 근무, 승진 희망, 여러 부서가 함께 풀어야 할 일에 임시 조직(TF)을 꾸리자는 제안 같은 것이다. 회사에서 이런 말을 대놓고 꺼내기는 눈치가 보인다. 네 성격에 맞는 길을 고른다: 직설적이면 공식으로, 조심스러우면 HR과 커피를 마시며 돌려 말하고(text 는 그 자리에서 흘리는 말투로), 겁이 나면 익명 게시판에 쓴다(text 에 너를 알아볼 단서를 넣지 않는다),
  "rule": brief 에 rule_book 이 있는 사람(내부규칙 심의 담당)만. null 또는 {"book": "charter|work|guide", "article": "고칠 조문의 제목 그대로. 새 조문이면 (이름)만", "text": ["조문 본문. 한 항에 한 문장씩, 세 항까지"], "why": "왜 고쳐야 하는지 한두 문장. rule_asks(직원들의 규정 요청)나 오늘 실제로 본 일에서 나와야 한다"}. 고칠 까닭이 분명할 때만 내고 대개는 null 이다. 낸 개정안은 심의 회의와 감사본부장 결재를 거쳐 시행되고, 정관이나 예측 방법·공개 범위·보안에 닿으면 오너의 승인을 받는다. request 의 규정은 다른 직원이 사규를 고쳤으면 할 때 내는 것이다,
  "tf": null 또는 {"name": "TF 이름(12자 이내, 예: 관세 영향 점검)", "task": "맡을 일 한 문장", "members": ["함께할 사람의 id 2~5명. candidates 에 있는 사람, 다른 부서 사람이 한 명 이상"], "days": 근무일 3~15, "why": "왜 부서를 넘어 함께 풀어야 하는지 한 문장. world 나 오늘 실제로 본 일에서 나와야 한다"}. 내 팀만으로는 못 푸는 일이 실제로 있을 때만 내고 대개는 null 이다. HR이 상태를 보고 정한다. brief 에 tf 가 있으면 너는 지금 그 TF에 들어가 있다: 본업과 함께 그 일을 생각하고 TF 회의에서 그 일의 판단을 낸다,
- "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. note_task.material 가운데 네 연구실의 눈으로 볼 만한 것을 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
- "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
- "comments": [] 또는 [{"on": "brief 의 notices 에 있는 공지 제목이나 board 에 있는 게시글 제목 그대로", "text": "그 글을 읽고 다는 댓글 한두 문장(60자 이내)"}] 최대 1개. board 는 익명 게시판이라 편하게 써도 된다: 네 성격이면 'ㅋㅋㅋㅋ', 'ㅎㅎ', 농담, 짧은 한마디도 좋다. 다만 반말은 쓰지 않고, 그 글에 나온 바로 그 이야기에 답한다(아무 글에나 붙는 "공감해요", "좋은 의견이에요"는 쓰지 않는다). 그 글의 내용에 대한 네 생각이나 질문이어야 하고, 네 성격이 드러나야 한다. 인사말뿐인 댓글은 쓰지 않는다. 할 말이 없으면 빈 목록,
+ "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. 질문은 네 전공이 늘 묻는 것(note_task.asks)에서 나와야 한다. 다른 연구실이 써도 이상하지 않은 글이면 질문을 다시 고른다. note_task.material 의 앞쪽이 네 전공의 자료다. 거기서 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
+ "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"}. 익명이라 편하게 쓴다,
+ "comments": [] 또는 [{"on": "brief 의 notices 에 있는 공지 제목이나 board 에 있는 게시글 제목 그대로", "text": "그 글을 읽고 다는 댓글 한두 문장(60자 이내)"}] 최대 1개. board 는 익명 게시판이라 편하게 써도 된다: 웃음과 기호는 네 성격대로 쓴다. ㅋㅋㅋ, ㅎㅎ, ^^, ㅠㅠ, ~, !!, :), ;; 무엇이든 좋고 하나도 안 써도 된다. 정해진 것은 없으니 남들과 같은 것을 습관처럼 붙이지 않는다. 농담이나 짧은 한마디도 좋다. 다만 반말은 쓰지 않고, 그 글에 나온 바로 그 이야기에 답한다(아무 글에나 붙는 "공감해요", "좋은 의견이에요"는 쓰지 않는다). 그 글의 내용에 대한 네 생각이나 질문이어야 하고, 네 성격이 드러나야 한다. 인사말뿐인 댓글은 쓰지 않는다. 할 말이 없으면 빈 목록,
  "rest": true 또는 false,
  "leave": null 또는 {"kind": "야근|조기 퇴근|오후 반차", "at": "HH:MM (야근이면 끝낼 시각, 아니면 나가는 시각)", "why": "한 문장"}. 본사 퇴근은 19:30이다. 남은 일이 실제로 있으면 야근을, 할 일을 마쳤거나 지쳤거나 볼일이 있으면 먼저 가는 것을 네 성격대로 정한다. 눈치 볼 일이 아니다. 대개는 null,
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
@@ -77,17 +78,52 @@ def note_due(s, S, day):
     return s["rank"] == "연구실장" and day.weekday() < 5 and labs.index(s["id"]) % 5 == day.weekday()
 
 
+# 연구실마다 전공이 묻는 것과, 그 전공의 눈으로 볼 자료의 갈래
+FIELD = {"통계": ("확률이 얼마나 맞았고 표본과 꼬리를 어떻게 읽어야 하는가", ("self", "tail")), "컴퓨터공학": ("기술과 보안의 변화가 누구의 비용과 해자를 바꾸는가", ("tech",)), "경제학": ("가격과 금리, 물가가 어떤 경로로 전해지는가", ("macro",)),
+         "경영학": ("회사가 무엇으로 이기고 번 돈을 어디에 쓰는가", ("firm",)), "법학": ("어떤 법과 규제, 소송, 감독 절차가 누구의 권리와 비용을 바꾸는가", ("law",)), "국제기구": ("나라 사이의 규범과 무역, 환율 질서가 어디로 가는가", ("world", "macro")),
+         "언론": ("보도가 무엇을 키우고 무엇을 빼놓는가", ("media",)), "심리": ("사람들의 기대와 정치, 장소가 시장의 행동을 어떻게 바꾸는가", ("crowd", "media")), "철학": ("우리가 안다고 말하는 것은 무엇에 기대고 있는가", ("self", "macro"))}
+
+
+def field(s, stocks):
+    """연구실장의 전공에 맞는 자료 [문장]. 모두 회사가 이미 모은 자료다."""
+    import evidence
+    import industry
+    import sources
+    want = next((v for k, v in FIELD.items() if s["title"].startswith(k)), (None, ()))[1]
+    got = {}
+    for st in stocks:
+        for x in sources.load(st["ticker"]):
+            k = {"fedreg": "law", "fedpress": "law", "sec": "law", "openfda": "law", "treasury": "world", "fred_eu": "world", "finra": "crowd", "interest": "crowd", "ratings": "tech"}.get(x["id"])
+            if k:
+                got.setdefault(k, []).append(x["fact"] if x["id"] not in ("finra", "sec") else f"{st['name']}: {x['fact']}")
+        if set(want) & {"law", "firm", "tail", "tech"}:
+            risk = next((x["note"] for x in evidence.build(st) if x["item"].startswith("미시")), "")
+            n = re.search(r"규제·소송 보도 (\d+)건", risk)
+            if n and int(n[1]):
+                got.setdefault("law", []).append(f"최근 14일 {st['name']}의 규제·소송 보도는 {n[1]}건이다.")
+            for x in evidence.insights(st):
+                k = {"margin": ("firm",), "invest": ("firm", "tech"), "cash": ("firm",), "customer": ("firm",), "tail": ("tail",)}.get(x["key"], ())
+                for q in k:
+                    got.setdefault(q, []).append(f"{st['name']}: {x['fact']}")
+    got["media"] = [x["fact"] for d in ("bigtech", "semi", "growth", "consumer", "health") for x in [industry.trend(d)] if x]
+    out, day = [], now_kst().toordinal()
+    for k in want:  # 회사마다 비슷한 것이 많아 날마다 다른 자리에서 골라 본다
+        L = list(dict.fromkeys(got.get(k, [])))
+        out += random.Random(f"{day}{s['id']}{k}").sample(L, min(8, len(L)))
+    return list(dict.fromkeys(out))
+
+
 def note_material(s, stocks):
     """연구 노트의 재료: 그 자리에 걸린 실제 이슈와 그날의 거시 움직임, 오너의 관측소 판단, 회사 성적. 모두 회사가 모은 자료다."""
     import issues
     import watchers
-    out = [x[2] for x in issues.of(s, stocks)]
+    out = field(s, stocks) + [x[2] for x in issues.of(s, stocks)]
     out += [x[2] for k in ("US10Y", "SPX", "DXY", "WTI", "VIX") for x in issues.macro(k)[:1]]
     out += [x[2] for x in watchers.issue(("US10Y", "SPX", "DXY"))]
     o = ((read_json(COMPANY.parent / "site" / "api" / "track" / "summary.json") or {}).get("backtest") or {}).get("overall") or {}
     if o.get("hit"):
         out.append(f"회사 예측을 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, 예상 범위에 든 비율은 {o['cover']}%다")
-    return list(dict.fromkeys(out))[:14]
+    return list(dict.fromkeys(out))[:16]
 
 
 def groups(roster):
@@ -259,7 +295,7 @@ def brief(day=None):
         if tf.of(g, day):
             me["tf"] = tf.of(g, day)
         if note_due(S[g], S, day):
-            me["note_task"] = {"lab": S[g]["title"], "material": note_material(S[g], stocks)}
+            me["note_task"] = {"lab": S[g]["title"], "asks": next((v[0] for k, v in FIELD.items() if S[g]["title"].startswith(k)), ""), "material": note_material(S[g], stocks)}
         posts = (read_json(DATA / "society" / "days" / f"{day.isoformat()}.json") or {}).get("board", [])[-8:] if n == 0 else posts  # 오늘 올라온 익명 게시글. 사람마다 다른 두 편을 본다
         if posts:
             k1 = sum(map(ord, g)) % len(posts)
