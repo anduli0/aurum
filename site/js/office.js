@@ -799,13 +799,14 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const head = ['회장', '부회장', 'C-Level', '과장', '연구소장', '부소장', '감사본부장', '지사장'].includes(s.rank);
       const hov = st.hover === a.id || st.hl === a.id, busy = S0.iv && ['meet', 'cheer'].includes(S0.iv.role);
       const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && S0.iv.role !== 'work');
-      const ly = named ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
+      const out = ROOMBOX && (a.x < ROOMBOX[0] - 4 || a.x > ROOMBOX[2] + 4 || a.y < ROOMBOX[1] - 4 || a.y > ROOMBOX[3] + 24); // 방에 들어가 있으면 방 밖 사람의 이름표와 말은 띄우지 않는다
+      const ly = named && !out ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
       if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
       if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#c9524a'; rr(c, a.x - 20, topY - 15, 40, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, topY - 5.4); }
       soft.push([a.x - 12, topY + 3, 24, 26]);
       if (a.moving) continue;
       const y = (ly ?? topY) - 2 - (S0.tag ? 15 : 0);
-      if (focus && VIEW && (a.x < VIEW[0] || a.x > VIEW[2] || a.y < VIEW[1] || a.y > VIEW[3] + 30)) continue; // 방에 들어가 있으면 다른 방의 말은 띄우지 않는다
+      if (out) continue;
       if (tags.slice(0, nOver).some(([bx, by, bw, bh]) => a.x > bx && a.x < bx + bw && a.y - 20 > by && a.y - 20 < by + bh)) continue; // 미니맵 같은 창에 가려진 사람의 말은 띄우지 않는다
       if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title]);
       else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, s.title]);

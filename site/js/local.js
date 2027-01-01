@@ -126,8 +126,8 @@ export function seatGroups(r, fid) {
   if (r.type === 'lounge') return [70, w / 2, w - 70].map(k => at(x + k, y + 54, [[-19, 0, 'front', 1], [19, 0, 'front', 1], [0, 36, 'back', 0]]));
   return null;
 }
-// 본사 탕비실의 원탁 자리: 방 폭에 맞춰 여러 개, 긴 방은 두 줄
-export const pantryTables = ([x, y, w, h]) => { const cols = Math.max(2, Math.floor((w - 30) / 82)), rows = h > 300 ? [.56, .8] : [.72]; return rows.flatMap(b => Array.from({ length: cols }, (_, i) => [x + w * (i + .5) / cols, y + h * b])); };
+// 본사 탕비실의 원탁 자리: 방 폭에 맞춰 여러 개, 두세 줄 (company.py spots() 의 탕비실 자리와 같은 식)
+export const pantryTables = ([x, y, w, h]) => { const cols = Math.max(2, Math.floor((w - 30) / 74)), rows = h > 300 ? [.44, .63, .82] : [.55, .83]; return rows.flatMap(b => Array.from({ length: cols }, (_, i) => [x + w * (i + .5) / cols, y + h * b])); };
 export const CAFE = [[-29, 1, 'right', 1], [29, 1, 'left', 1], [0, -18, 'front', 0], [0, 20, 'back', 0]];
 const box = (c, x, y, w, h, col, r = 0) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };

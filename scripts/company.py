@@ -926,6 +926,9 @@ def spots(room):
                 tw = min(70, (w - 40) // cols - 34)
                 tables.append({"rect": [tx, ty + 20, tw, 18], "chairs": [[tx + 16, ty + 14], [tx + tw - 16, ty + 14], [tx + 16, ty + 54], [tx + tw - 16, ty + 54]]})
         return {"tables": tables, "stand": [[t["rect"][0] + 10, t["rect"][1] + 40] for t in tables]}
+    if room["type"] == "pantry" and (room["id"] == "board_pantry" or room["id"][1:2].isdigit()):  # 원탁 둘레의 자리 (site/js/local.js pantryTables, CAFE 와 같은 식). 쉬러 온 사람도 탁자에 앉는다
+        cols = max(2, (w - 30) // 74)
+        return {"stand": [[round(x + w * (i + .5) / cols + a), round(y + h * b + c)] for b in ((.44, .63, .82) if h > 300 else (.55, .83)) for i in range(cols) for a, c in ((-29, 9), (29, 9), (0, -18), (0, 20))]}
     return {"stand": [[x + 40 + i * ((w - 80) // 4), cy + (12 if i % 2 else -12)] for i in range(5)]}
 
 
