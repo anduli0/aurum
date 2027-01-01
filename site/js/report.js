@@ -11,8 +11,17 @@ const READ = ['과묵함', '조용함', '분석적', '꼼꼼함', '신중함', '
 // 보고받는 방식은 성격이 정한다 (scripts/habits.py takes 와 같은 규칙): 먼저 읽기, 설명 듣기, 읽으면서 듣기
 const takes = s => { const p = s?.personality || [], n = p.filter(x => READ.includes(x)).length - p.filter(x => HEAR.includes(x)).length; return n > 0 ? 'read' : n < 0 ? 'hear' : 'along'; };
 // 보고는 소리 내어 하는 말이라 글말 끝(~였다, ~한다, ~이다)을 존댓말로 바꾼다
-const polite = s => { s = s.trim().replace(/\.$/, ''); const b = s.at(-2) || '', k = b.charCodeAt(0) - 0xAC00, c = k % 28; if (!s.endsWith('다') || k < 0 || k > 11171 || s.endsWith('니다')) return s + '.';
-  return s.endsWith('이다') ? s.slice(0, -2) + '입니다.' : s.endsWith('는다') ? s.slice(0, -2) + '습니다.' : c === 4 ? s.slice(0, -2) + String.fromCharCode(b.charCodeAt(0) + 13) + '니다.' : c === 0 ? s.slice(0, -2) + String.fromCharCode(b.charCodeAt(0) + 17) + '니다.' : s.slice(0, -1) + '습니다.'; };
+const polite = s => { s = s.trim().replace(/\.$/, ''); const e = s.at(-1) || '', b = s.at(-2) || '', k = b.charCodeAt(0) - 0xAC00, c = k % 28, han = k >= 0 && k <= 11171;
+  if (/[\d%)]/.test(e)) return s + '입니다.'; // 숫자에서 말을 끊지 않는다
+  if (!s.endsWith('다') || s.endsWith('니다')) return s + '.';
+  if (!han) return s.slice(0, -1) + '입니다.'; // 52%다
+  if (s.endsWith('이다')) return s.slice(0, -2) + '입니다.';
+  if (s.endsWith('는다')) return s.slice(0, -2) + '습니다.';
+  if (c === 4) return s.slice(0, -2) + String.fromCharCode(b.charCodeAt(0) + 13) + '니다.';
+  if (c === 0) return /[크싸르니리쁘프세시]다$/.test(s) && !/(자리|거리|머리)다$/.test(s) ? s.slice(0, -2) + String.fromCharCode(b.charCodeAt(0) + 17) + '니다.' : s.slice(0, -1) + '입니다.';
+  return s.slice(0, -1) + '습니다.'; };
+// 대사 하나에 문장이 여럿이면 문장마다 말끝을 맞춘다 (이미 나간 녹화에도 적용된다)
+const spoken = x => String(x).split(/(?<=[.?!])\s+/).map(s => /[.]$/.test(s) && (/다\.$/.test(s) && !/니다\.$/.test(s) || /[\d%)]\.$/.test(s)) ? polite(s) : s).join(' ');
 const gist = d => (d.draft || d.body || '').replace(/^핵심 요약:\s*/, '').replace(/\s*\[\d+\]/g, '').split(/(?<=다\.)\s/)[0].slice(0, 130);
 function script(d, S) {
   const st = [...(d.steps || d.approval)].sort((a, b) => /^전결/.test(a.step) - /^전결/.test(b.step)), au = d.author, rv = d.reviewer || st.find(s => /검토/.test(s.step))?.who, scenes = [], lines = []; let t = .4;
@@ -23,7 +32,7 @@ function script(d, S) {
     // 말이 남아 있지 않은 옛 기록: 그 단계에 적힌 확인 내용(note)으로 장면을 잇는다
     if (!s.talk?.length && !s.changes?.length) { if (!s.note && !s.result) continue; s = { ...s, talk: s.who === au ? [['author', `${role}합니다. ${s.note || ''}`.trim()]] : [['author', '보고서 올립니다. 확인 부탁드립니다.'], ['x', `${s.note || '확인했습니다'}. ${s.result === '반려' ? '돌려보냅니다.' : '넘기겠습니다.'}`]] }; }
     const who = w => ({ author: au, reviewer: rv, partner: 'comp_1', approver: s.who })[w] || s.who, sc0 = { role, step: s, host: role === '수정' ? au : s.who, guest: role === '수정' || s.who === au ? null : au, s: t, marks: [] }; let sc = sc0; t += role === '수정' ? 1 : IN;
-    const say = (id, text, mark) => { const l = { id, text, s: t, e: t + read(text), sc }; if (mark) { l.mark = mark; sc.marks.push(l); l.e += 1.4; } lines.push(l); t = l.e + .4; };
+    const say = (id, text, mark) => { text = spoken(text); const l = { id, text, s: t, e: t + read(text), sc }; if (mark) { l.mark = mark; sc.marks.push(l); l.e += 1.4; } lines.push(l); t = l.e + .4; };
     const fix = () => { for (const c of s.changes || []) say(au, c.before && c.after ? `이 문장을 고칩니다. ${c.why}` : c.before ? `이 문장은 뺍니다. ${c.why}` : `설명을 보탭니다. ${c.why}`, c); }; if (role === '수정') fix();
     if (role === '수정') { sc.edit = true; const other = (s.talk || []).map(([w]) => who(w)).find(i => i !== au);
       if (other) { sc.out = t; t += .5; sc.e = t; scenes.push(sc); sc = { role, step: s, host: other, guest: au, s: t, marks: [] }; t += IN; } } // 고친 것을 들고 상대의 자리로 간다

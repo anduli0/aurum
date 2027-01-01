@@ -34,11 +34,32 @@ class FlowTest(unittest.TestCase):
                 self.assertIn("역대급", f["body"])  # 검토는 의견만 낸다. 본문은 작성자가 고친다
                 self.assertFalse((flow.ROOT / "notes" / "r1.json").exists())
         self.assertEqual(seen, ["기안", "검토", "수정", "협조", "결재"])
+        if (flow.FLOW / "r1.json").exists():  # 결재를 마치면 정규 발행 시각을 기다린다
+            self.assertEqual(f["stage"], "발행")
+            self.assertIn(f["plan"]["발행"][11:16], ("08:30", "12:30", "16:30"))
+            flow.publish(f)
         r = read_json(flow.ROOT / "notes" / "r1.json")
         self.assertNotIn("역대급", r["body"])
         self.assertLess(r["body"].index("구간 폭은 7%다."), r["body"].index("## 출처"))
         self.assertIn("역대급", r["draft"])
         self.assertEqual([s["step"] for s in r["approval"]], seen)
+
+    def test_editions(self):
+        at = lambda h, m: dt.datetime(2027, 1, 4, h, m, tzinfo=KST)
+        s = lambda *a: (lambda n, x: (n, x.strftime("%d %H:%M")))(*flow.slot(*a))
+        self.assertEqual(s(at(6, 20), "아침판"), ("아침판", "04 08:30"))
+        self.assertEqual(s(at(6, 20), "낮판"), ("낮판", "04 12:30"))
+        self.assertEqual(s(at(8, 0), "아침판"), ("낮판", "04 12:30"))  # 한 시간이 안 남았으면 다음 판
+        self.assertEqual(s(at(16, 0), "아침판"), ("아침판", "05 08:30"))
+
+    def test_rule_steps_in_only_at_the_deadline(self):
+        f = self.draft("가격은 100이다 [1].")
+        t = dt.datetime.fromisoformat(f["plan"]["발행"])
+        self.assertEqual(flow.advance(t - dt.timedelta(minutes=40)), 0)
+        self.assertGreater(flow.advance(t - dt.timedelta(minutes=5)), 3)
+        self.assertEqual(flow.open_flows()[0]["stage"], "발행")
+        flow.advance(t)
+        self.assertEqual(read_json(flow.ROOT / "notes" / "r1.json")["published_at"][11:16], t.strftime("%H:%M"))
 
     def test_missing_source_is_held(self):
         f = self.draft("근거는 여기다 [2].")
@@ -82,6 +103,7 @@ class FlowTest(unittest.TestCase):
         self.draft("가격은 100이다 [1].")
         f = flow.open_flows()[0]
         f["plan"] = {k: "2027-01-04T08:00+09:00" for k in flow.STEP}
+        f.pop("late")  # 정규 발행 전에 시작한 옛 문서
         flow.write_json(flow.FLOW / "r1.json", f)
         self.assertEqual(flow.advance(dt.datetime(2027, 1, 4, 9, 15, tzinfo=KST)), 1)
 

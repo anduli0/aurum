@@ -20,7 +20,7 @@ export function world(roster, floors) {
   for (const f of floors.floors) for (const r of f.rooms) { room.set(r.id, r); roomFloor.set(r.id, f.id); }
   // 손님(면접 지원자)은 자리가 없다. 1층 라운지의 빈 곳이 기다리는 자리다
   const wait = s => { const r = room.get('client_lounge') || floors.floors.find(f => f.id === '1F').rooms[0]; return { room: r, seat: { x: r.rect[0] + 50 + (s.k % 6) * 46, y: r.rect[1] + 110 + Math.floor(s.k / 6) * 44 }, floor: roomFloor.get(r.id) }; };
-  const seatOf = id => { const s = staff.get(id); if (s?.guest) return wait(s); if (!s || !s.seat) return null; const r = room.get(s.seat[0]); return { room: r, seat: r.seats[s.seat[1]], floor: roomFloor.get(r.id) }; };
+  const seatOf = id => { const s = staff.get(id); if (s?.guest) return wait(s); if (!s || !s.seat) return null; const r = room.get(s.seat[0]); if (!r?.seats[s.seat[1]]) return null; /* 명부와 층 자료가 서로 다른 때의 것이면 자리가 아직 없을 수 있다 */ return { room: r, seat: r.seats[s.seat[1]], floor: roomFloor.get(r.id) }; };
   const lobby = floors.floors.find(f => f.id === '1F'), lab = floors.floors.find(f => f.id === 'A1');
   const mid = f => f.corridor[0] + f.corridor[1] / 2, G = f => f.gate || [f.w - 34, mid(f)], L = f => f.spine ? [f.elevator[0], f.elevator[1] + 34] : [40, mid(f)]; // 세로 배치에서는 층 자료의 정문·엘리베이터 자리를 쓴다
   // 연구소는 독립성을 위해 별관 A1에 따로 정문을 둔다. 연구소 사람은 그 문으로 드나든다
@@ -38,7 +38,7 @@ export function guests(W, ev) {
 
 export function timeline(W, ev, day) {
   guests(W, ev); // 층 화면과 빌딩 화면 모두: 그날의 손님이 로비로 들어오고 정문으로 나간다
-  const by = new Map(), marks = [], tables = new Map(); // tables: 방마다 탁자를 쓰는 시간
+  const by = new Map(), marks = [], att = new Map(), tables = new Map(); // tables: 방마다 탁자를 쓰는 시간
   const put = (id, iv) => { if (!W.staff.has(id)) return; if (!by.has(id)) by.set(id, []); by.get(id).push(iv); };
   for (const e of ev) {
     const s = mins(e.t), d = e.dur ?? DUR[e.type] ?? 3, base = { s, e: s + d, ev: e, demo: !!e.demo, me: 'A' };
@@ -47,6 +47,7 @@ export function timeline(W, ev, day) {
     switch (e.type) {
       case 'work_start': put(e.actor, { ...base, role: away ? 'room' : 'work', at: tgtRoom }); break;
       case 'work_done': put(e.actor, { ...base, role: away ? 'room' : 'hold', at: tgtRoom }); break;
+      case 'attend': (att.get(e.actor) || att.set(e.actor, []).get(e.actor)).push(e); break; // 연차, 반차, 조기 퇴근
       case 'consult': put(e.actor, { ...base, role: 'visit', at: e.target }); put(e.target, { ...B, role: 'listen' }); break;
       case 'tour': // 입사 인사: HR이 앞에 서고 새 직원들이 뒤에 나란히 선다
         put(e.actor, { ...base, role: 'visit', at: e.target }); put(e.target, { ...B, role: 'listen' });
@@ -87,7 +88,7 @@ export function timeline(W, ev, day) {
   }
   for (const l of by.values()) l.sort((a, b) => a.s - b.s);
   const wd = new Date(day + 'T12:00:00+09:00').getUTCDay(); // 0=일
-  const TL = { by, marks, day, wd, pres: new Map(), fill: new Map(), soc: ev.some(e => e.sim) };
+  const TL = { by, marks, att, day, wd, pres: new Map(), fill: new Map(), soc: ev.some(e => e.sim) };
   for (const id of W.staff.keys()) TL.pres.set(id, presence(W, TL, id));
   buildBreaks(W, TL);
   return TL;
@@ -114,9 +115,13 @@ function presence(W, TL, id) {
   if (wd === 6 || wd === 0) { if (day.length) out.push([day[0].s - 20 - r() * 10, day[day.length - 1].e + 10 + r() * 20]); }
   else if (wd > 0 && !off) {
     const hh = s.hours; // 평소 출퇴근 시각은 성격이 정한다 (scripts/habits.py). 앞뒤로 잡힌 일이 있으면 그 일에 맞춘다
-    const a = Math.min(hh[0] - 8 + r() * 16, day.length ? day[0].s - 5 - r() * 4 : 1e9);
-    const b = Math.max(hh[1] - 15 + r() * 40, day.length ? day[day.length - 1].e + 8 : 0);
-    out.push([a, b]);
+    const A = TL.att.get(id) || [], k = x => A.find(e => e.kind === x), go = k('오후 반차') || k('조기 퇴근'), am = k('오전 반차');
+    if (k('연차')) { if (day.length) out.push([day[0].s - 5, day[day.length - 1].e + 8]); } // 쉬는 날. 꼭 해야 할 일이 잡혀 있으면 그때만 나온다
+    else {
+      const a = Math.min(am ? am.m - 4 - r() * 8 : hh[0] - 8 + r() * 16, day.length ? day[0].s - 5 - r() * 4 : 1e9);
+      const b = Math.max(go ? go.m + r() * 6 : hh[1] - 3 + r() * 24, day.length ? day[day.length - 1].e + 3 + r() * 5 : 0);
+      out.push([a, b]);
+    }
   }
   if (night) out.push([1235 + r() * 30, 1450]); // 20:35부터: 유럽 장을 이어 보고 개장을 준비한다
   return out;
@@ -220,10 +225,12 @@ export function stateAt(W, TL, id, T) {
   if (!now && !iv) {
     for (const [a, b] of pres) {
       const D = W.door(s);
-      if (a > 0 && T >= a - WALK && T < a) return { floor: D.floor, x: D.lift[0], y: D.lift[1], from: D.gate, commute: 'in', f: (T - a + WALK) / WALK, why: '출근 중' };
+      if (a > 0 && T >= a - WALK && T < a) return { floor: D.floor, x: D.lift[0], y: D.lift[1], from: D.gate, commute: 'in', f: (T - a + WALK) / WALK, seat: D.floor === home.floor ? [seat.x, seat.y] : null, why: '출근 중' };
       if (T > b && T <= b + WALK) return { floor: D.floor, x: D.gate[0], y: D.gate[1], from: D.lift, commute: 'out', f: (T - b) / WALK, why: '퇴근' };
     }
     const N = s.nights || [], next = pres.find(([a]) => a > T);
+    const off = (TL.att?.get(id) || []).find(e => e.kind === '연차' || (e.kind === '오전 반차') === !!next); // 왜 비었는지
+    if (off && !(next && next[0] > 1200)) return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: off.kind };
     return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: next ? (next[0] > 1200 ? '야간조' : '출근 전') : N.includes(TL.wd - 2) ? '야간 근무 후 휴무' : '퇴근' };
   }
   if (s.guest && !iv) return { floor: home.floor, x: seat.x, y: seat.y, sit: false, why: '면접 대기' };

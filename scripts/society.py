@@ -23,6 +23,7 @@ import voice
 import chatter as talk
 import coach
 import hr
+import attend
 import orgnews
 import rulebook
 import tf
@@ -1570,7 +1571,7 @@ def report_line(D):
     아직 처리되지 않은 단계는 아무 일도 일어나지 않는다."""
     S, A = D.S, D.A
     iso = D.day.isoformat()
-    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x and x.get("date") == iso]
+    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "research", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x and x.get("date") == iso]
     signed = {}
     for k, x in enumerate(docs):
         steps, title = x.get("steps") or x.get("approval") or [], x["title"][:28]
@@ -1899,6 +1900,7 @@ def simulate(day, roster, stocks, cut=None):
     for e in base_ev:  # 업무 일정이 잡힌 시간에는 다른 약속을 잡지 않는다
         D.mark([e["actor"]] + e.get("with_", []) + ([e["target"]] if e.get("target") in soc.S else []), evmod_min(e), evmod_min(e) + e.get("dur", 3))
     weekend_work(D)
+    attend.step(D)
     if D.wd < 6:
         meetings(D)
         chains(D)
@@ -1938,6 +1940,7 @@ def simulate(day, roster, stocks, cut=None):
         board(D)
         friction(D)
         rivalry(D)
+        attend.overtime(D)
     import night
     night.run(D)
     newyear(D)
@@ -2040,7 +2043,7 @@ def export(api, roster, stocks):
             continue
         mine = [(next(x for x in k.split("|") if x != i), v) for k, v in st["rel"].items() if i in k.split("|")]
         people[i] = {"mood": A["mood"], "stress": A["stress"], "rep": round(A["rep"], 1), "view": A["view"], "ok": A["ok"], "no": A["no"],
-                     "praise": A["praise"], "shared": A["shared"], "bonus": st["bonus"].get(i, 0),
+                     "praise": A["praise"], "shared": A["shared"], "bonus": st["bonus"].get(i, 0), **({} if soc.S[i].get("branch") else {"ot": A.get("ot", 0), "leave": attend.left(A, soc.S[i], int(st["through"][:4]) if st.get("through") else 2027)}),
                      "close": [{"id": j, "aff": v["aff"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["aff"])[:5]],
                      "rivals": [{"id": j, "riv": v["riv"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["riv"])[:3] if v["riv"] >= 25],
                      "reputation": reputation(soc, st, i), "traits": {k: round(v, 2) for k, v in soc.tr[i].items()}}

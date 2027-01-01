@@ -387,7 +387,7 @@ def export_reports():
             continue
         seen.add(k)
         idx.append(r)
-    write_json(API / "reports" / "index.json", [{k: r[k] for k in ("id", "kind", "kind_name", "title", "date", "published_at", "author", "tickers", "approval")}
+    write_json(API / "reports" / "index.json", [{k: r[k] for k in ("id", "kind", "kind_name", "title", "date", "published_at", "author", "tickers", "approval", "edition") if k in r}
                                                for r in idx[:600]])
     for r in reps:
         write_json(API / "reports" / f"{r['id']}.json", r)
@@ -416,7 +416,7 @@ def write_status(t0, stocks, log, col, notes, extra):
     blocks = [
         {"name": "마감 채점", "plan": "06:10", "start": hm("만기 예측 채점·백테스트"), "status": st("만기 예측 채점·백테스트"), "ai": False},
         {"name": "아침 결재", "plan": "06:20~07:40", "status": "완료", "note": "결재선 가동: 작성 → 데스크 검토 → 컴플라이언스 → 최종 확정", "ai": False},
-        {"name": "발행·알림", "plan": "07:45", "start": hm("이벤트 기록·사이트 내보내기"), "status": st("이벤트 기록·사이트 내보내기"),
+        {"name": "발행·알림", "plan": "08:30, 12:30, 16:30", "start": hm("이벤트 기록·사이트 내보내기"), "status": st("이벤트 기록·사이트 내보내기"),
          "note": "사이트 게시만. 이메일·텔레그램 미연동", "ai": False},
         (lambda n: {"name": "낮 심층", "plan": "09:30~15:00", "status": "완료" if n else "미가동", "note": f"직원 에이전트 {n}명이 오늘의 판단을 냈다" if n else "오늘은 직원 에이전트가 아직 돌지 않았다", "ai": True})(len((__import__("agents").load(t0.date()) or {}).get("people") or {})),
         {"name": "파리 장전", "plan": pa[0].strftime("%H:%M") + " 개장 15분 전" if pa else "-", "status": "휴장" if not pa else (

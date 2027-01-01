@@ -16,9 +16,32 @@ from common import API, COMPANY, DATA, DISCLAIMER, now_kst, read_json, write_jso
 
 ROOT = DATA / "reports"
 FLOW = ROOT / "_flow"
-WAIT = 60  # 에이전트의 결정을 기다리는 시간(분)
-PLAN = {"기안": (7, 10), "검토": (7, 30), "수정": (7, 50), "협조": (8, 10), "결재": (8, 30)}  # 근무 시간의 예정 시각 (KST)
+WAIT = 60  # 에이전트의 결정을 기다리는 시간(분). 정규 발행 전에 시작한 옛 문서에만 쓴다
 STEP = ["기안", "검토", "수정", "협조", "결재"]
+EDITIONS = {"아침판": 8 * 60 + 30, "낮판": 12 * 60 + 30, "오후판": 16 * 60 + 30}  # 정규 발행 시각 (KST, 오너 지시)
+LEAD = {"기안": 80, "검토": 60, "수정": 45, "협조": 30, "결재": 15}  # 발행 몇 분 전에 그 단계를 할지
+LAST = {"기안": 30, "검토": 24, "수정": 18, "협조": 12, "결재": 6}  # 이때까지 담당 에이전트가 못 쓰면 규칙이 대신한다
+
+
+def edition_of(kind, rid, tickers):
+    """어느 판에 싣는가: 발언·연구 노트는 낮, 파리 종목은 파리 개장 전, 나머지는 출근길."""
+    if kind == "research" or rid.startswith("voices"):
+        return "낮판"
+    if kind == "notes" and tickers:
+        paris = {s["ticker"] for s in (read_json(COMPANY / "universe.json") or {"stocks": []})["stocks"] if s.get("market") == "FR" or s.get("currency") == "EUR"}
+        if tickers[0] in paris:
+            return "오후판"
+    return "아침판"
+
+
+def slot(now, want=None, need=55):
+    """need 분 뒤에 오는 첫 정규 발행 시각. want: 그날 그 판보다 앞서 싣지 않는다."""
+    t, first = now + dt.timedelta(minutes=need), EDITIONS.get(want, 0)
+    for d in range(3):
+        for name, m in EDITIONS.items():
+            x = (now + dt.timedelta(days=d)).replace(hour=m // 60, minute=m % 60, second=0, microsecond=0)
+            if x >= t and (d or m >= first):
+                return name, x
 NL = chr(10)
 nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", s or ""))
 sents = lambda body: [x.strip() for ln in body.split(NL) if ln.strip() and not ln.startswith(("#", "|", "-", "[")) for x in re.split(r"(?<=다\.)\s+", ln.strip()) if x.strip()]
@@ -29,14 +52,15 @@ def start(rid, kind, kind_name, title, author, body, sources, tickers, related, 
     if (ROOT / kind / f"{rid}.json").exists() or (FLOW / f"{rid}.json").exists() or (ROOT / "_held" / f"{rid}.json").exists():
         return None
     now = now_kst()
-    plan, last = {}, now
-    for i, s in enumerate(STEP):
-        t = now.replace(hour=PLAN[s][0], minute=PLAN[s][1], second=0, microsecond=0)
-        last = max(t, last + dt.timedelta(minutes=10))
-        plan[s] = last.isoformat(timespec="minutes")
+    name, out = slot(now, edition_of(kind, rid, list(tickers)))
+    plan, last, iso = {}, now, lambda t: t.isoformat(timespec="minutes")
+    for s in STEP:
+        last = max(out - dt.timedelta(minutes=LEAD[s]), last + dt.timedelta(minutes=10))
+        plan[s] = iso(last)
+    plan["발행"] = iso(out)
     write_json(FLOW / f"{rid}.json", {
         "id": rid, "kind": kind, "kind_name": kind_name, "title": title, "author": author, "reviewer": reviewer, "partner": "comp_1", "approver": approver,
-        "date": now.date().isoformat(), "drafted_at": now.isoformat(timespec="minutes"), "stage": "기안", "plan": plan, "tickers": list(tickers), "related": list(related),
+        "date": now.date().isoformat(), "drafted_at": now.isoformat(timespec="minutes"), "stage": "기안", "plan": plan, "edition": name, "late": {s: iso(out - dt.timedelta(minutes=LAST[s])) for s in STEP}, "tickers": list(tickers), "related": list(related),
         "sources": sources, "facts": [list(f) for f in facts], "extra": extra or {}, "body": body, "versions": [], "steps": []})
     return rid
 
@@ -323,20 +347,33 @@ def act(f, decision=None, now=None):
     if s["result"] == "보완 요청":
         for k, x in enumerate(("수정", "협조", "결재")):
             f["plan"][x] = (now + dt.timedelta(minutes=5 * (k + 1))).isoformat(timespec="minutes")
-    if f["stage"] == "발행":
-        import coach
-        for q in f.get("qa", []):  # 예전 방식으로 진행되던 문서: 아직 본문에 없는 물음과 답을 싣는다
-            if q["q"] not in f["body"]:
-                f["body"] = _qa_in(f["body"], f"{coach.people()[q['by']]['title']}: {q['q']}{NL}{NL}{coach.people()[f['author']]['title']}: {q['a']}")
-        write_json(ROOT / f["kind"] / f"{f['id']}.json", {
-            **{k: f[k] for k in ("id", "kind", "kind_name", "title", "date", "drafted_at", "author", "tickers", "sources", "related", "body")},
-            "published_at": at, "disclaimer": DISCLAIMER, "approval": f["steps"], "coach": f.get("coach"), "draft": f["versions"][0]["body"] if len(f["versions"]) > 1 else None, **f["extra"]})
-        p.unlink(missing_ok=True)
-        for d in (FLOW / "decide").glob(f"{f['id']}.*.json"):  # 다 쓴 결정 파일. 내용은 결재 기록에 남았다
-            d.unlink()
+    if f["stage"] == "발행" and f["plan"].get("발행"):  # 결재를 마치면 정규 발행 시각까지 기다린다. 20분 넘게 늦었으면 다음 판으로
+        if f["plan"]["발행"] < (now - dt.timedelta(minutes=20)).isoformat(timespec="minutes"):
+            f["edition"], x = slot(now, None, 0)
+            f["plan"]["발행"] = x.isoformat(timespec="minutes")
+        write_json(p, f)
+        if f["plan"]["발행"] <= at:
+            publish(f, now)
+    elif f["stage"] == "발행":
+        publish(f, now)
     else:
         write_json(p, f)
     return stage
+
+
+def publish(f, now=None):
+    """결재를 마친 문서를 발행한다."""
+    p, at = FLOW / f"{f['id']}.json", (now or now_kst()).isoformat(timespec="minutes")
+    import coach
+    for q in f.get("qa", []):  # 예전 방식으로 진행되던 문서: 아직 본문에 없는 물음과 답을 싣는다
+        if q["q"] not in f["body"]:
+            f["body"] = _qa_in(f["body"], f"{coach.people()[q['by']]['title']}: {q['q']}{NL}{NL}{coach.people()[f['author']]['title']}: {q['a']}")
+    write_json(ROOT / f["kind"] / f"{f['id']}.json", {
+        **{k: f[k] for k in ("id", "kind", "kind_name", "title", "date", "drafted_at", "author", "tickers", "sources", "related", "body")},
+        "published_at": at, "edition": f.get("edition"), "disclaimer": DISCLAIMER, "approval": f["steps"], "coach": f.get("coach"), "draft": f["versions"][0]["body"] if len(f["versions"]) > 1 else None, **f["extra"]})
+    p.unlink(missing_ok=True)
+    for d in (FLOW / "decide").glob(f"{f['id']}.*.json"):  # 다 쓴 결정 파일. 내용은 결재 기록에 남았다
+        d.unlink()
 
 
 def open_flows():
@@ -344,31 +381,38 @@ def open_flows():
 
 
 def advance(now=None):
-    """예정 시각이 된 문서를 다음 단계로 넘긴다. 한 번 실행에 한 단계씩만 간다."""
+    """예정 시각이 된 문서를 다음 단계로 넘기고, 결재를 마친 문서를 정규 발행 시각에 낸다."""
     now, n = now or now_kst(), 0
     live = {f["id"] for f in open_flows()}
     for d in (FLOW / "decide").glob("*.json"):  # 이미 끝난 문서의 결정 파일은 치운다
         if d.stem.rsplit(".", 1)[0] not in live:
             d.unlink()
+    T = now.isoformat(timespec="minutes")
     for f in open_flows():
-        if f["stage"] in STEP and f["plan"][f["stage"]] <= now.isoformat(timespec="minutes"):
-            dec = read_json(FLOW / "decide" / f"{f['id']}.{f['stage']}.json")
-            if not dec and (now - dt.timedelta(minutes=WAIT)).isoformat(timespec="minutes") < f["plan"][f["stage"]]:
-                continue  # 리포트는 담당 직원(에이전트)이 쓴다. 예정 시각에서 WAIT분이 지나도록 못 썼을 때만 규칙이 대신한다 (오너 지시)
+        while f["stage"] in STEP and f["plan"][f["stage"]] <= T:
+            dec, late = read_json(FLOW / "decide" / f"{f['id']}.{f['stage']}.json"), (f.get("late") or {}).get(f["stage"])
+            over = late <= T if late else f["plan"][f["stage"]] <= (now - dt.timedelta(minutes=WAIT)).isoformat(timespec="minutes")
+            if not dec and not over:
+                break  # 리포트는 담당 직원(에이전트)이 쓴다. 발행 시각에 대려면 더 기다릴 수 없을 때만 규칙이 대신한다 (오너 지시)
             act(f, dec, now)
+            n += 1
+            if not late:
+                break  # 옛 문서는 한 번 실행에 한 단계씩
+        if f["stage"] == "발행" and (FLOW / f"{f['id']}.json").exists() and f["plan"]["발행"] <= T:
+            publish(f, now)
             n += 1
     return n
 
 
 def export():
     """사이트용: 결재가 진행 중인 문서의 단계와 오간 의견. 본문은 결재 뒤에만 공개한다."""
-    write_json(API / "reports" / "flow.json", [{k: f[k] for k in ("id", "kind", "kind_name", "title", "author", "date", "drafted_at", "stage", "plan", "steps", "coach") if k in f} | {"next": f[WHO[f["stage"]]]} for f in open_flows()])
+    write_json(API / "reports" / "flow.json", [{k: f[k] for k in ("id", "kind", "kind_name", "title", "author", "date", "drafted_at", "stage", "plan", "steps", "coach", "edition") if k in f} | {"next": f[WHO.get(f["stage"], "approver")]} for f in open_flows()])
 
 
 def todo():
     """에이전트에게 줄 지금 차례의 일감. 단계와 담당자별로 묶는다."""
     out = {}
-    for f in open_flows():
+    for f in (f for f in open_flows() if f["stage"] in STEP):
         out.setdefault(f"{f['stage']}|{f[WHO[f['stage']]]}", []).append(str((FLOW / f"{f['id']}.json").relative_to(DATA.parent)).replace("\\", "/"))
     return out
 
@@ -376,7 +420,7 @@ def todo():
 def apply():
     """에이전트가 쓴 결정으로 차례인 단계를 처리한다 (예정 시각을 기다리지 않는다. 결정이 있는 문서만)."""
     n = 0
-    for f in open_flows():
+    for f in (f for f in open_flows() if f["stage"] in STEP):
         d = read_json(FLOW / "decide" / f"{f['id']}.{f['stage']}.json")
         if d:
             act(f, d)

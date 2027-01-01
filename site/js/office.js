@@ -340,7 +340,7 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이�
     c.font = F1; const w1 = c.measureText(why).width; c.font = F2; const w2 = where ? c.measureText('▸ ' + where).width : 0;
     const tw = Math.min(Math.max(w1, w2) + 10, 64 * k), th = (where ? 24 : 13.5) * k, ty = y - 13 - (where ? 10.5 : 0) * k - (k - 1) * 13;
     c.fillStyle = 'rgba(0,0,0,.22)'; rr(c, s.x - tw / 2 + 1, ty + 1.5, tw, th, 2.5); c.fill();
-    c.fillStyle = why === '퇴근' || why === '출근 전' || why.startsWith('야간') ? '#cfc4ae' : '#fff6dc'; rr(c, s.x - tw / 2, ty, tw, th, 2.5); c.fill();
+    c.fillStyle = /퇴근|출근 전|연차|반차|^야간/.test(why) ? '#cfc4ae' : '#fff6dc'; rr(c, s.x - tw / 2, ty, tw, th, 2.5); c.fill();
     c.strokeStyle = where ? '#1b4f9c' : '#8a7440'; c.lineWidth = where ? 1.1 : 0.7; c.stroke(); c.textAlign = 'center';
     c.font = F1; c.fillStyle = '#4a3420'; c.fillText(why, s.x, ty + 10 * k);
     if (where) { c.font = F2; c.fillStyle = '#1b4f9c'; c.fillText('▸ ' + where, s.x, ty + 20.5 * k, tw - 6); }
@@ -519,7 +519,7 @@ export async function viewFloor(main, fid, q) {
   const tight = new Map();
   // 미니맵: 층 전체에서 지금 보는 곳 (휴대폰). 누르면 그곳으로 간다
   const mini = main.querySelector('#mini'), mc = mini.getContext('2d');
-  const mbox = main.querySelector('#mbox'); let miniBox = null;
+  const mbox = main.querySelector('#mbox'); let miniBox = null, miniOf = null, aim = null; const miniBg = document.createElement('canvas');
   const allf = main.querySelector('#allf'), allv = main.querySelector('#allv');
   const drawMini = () => {
     if (innerWidth > 760 || !bg) return;
@@ -528,8 +528,9 @@ export async function viewFloor(main, fid, q) {
       const c0 = cv.getBoundingClientRect(); miniBox = on ? [ox + (b0.left - c0.left) / scale - 4, oy + (b0.top - c0.top) / scale - 4, b0.width / scale + 8, b0.height / scale + 8] : null; }
     const r = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     const m = Math.min(50 / fl.w, innerHeight * .24 / fl.h), d = devicePixelRatio || 1, W2 = Math.round(fl.w * m), H2 = Math.round(fl.h * m), on = focus?.parent || focus;
-    if (mini.width !== W2 * d) { mini.width = W2 * d; mini.height = H2 * d; mini.style.width = W2 + 'px'; mini.style.height = H2 + 'px'; }
-    mc.setTransform(m * d, 0, 0, m * d, 0, 0); mc.drawImage(bg, 0, 0, fl.w, fl.h);
+    if (mini.width !== Math.round(W2 * d)) { mini.width = Math.round(W2 * d); mini.height = Math.round(H2 * d); miniOf = null; mini.style.width = W2 + 'px'; mini.style.height = H2 + 'px'; }
+    if (miniOf !== bg) { miniOf = bg; miniBg.width = mini.width; miniBg.height = mini.height; miniBg.getContext('2d').drawImage(bg, 0, 0, mini.width, mini.height); } // 큰 그림을 줄이는 일은 바뀔 때 한 번만
+    mc.setTransform(1, 0, 0, 1, 0, 0); mc.drawImage(miniBg, 0, 0); mc.setTransform(m * d, 0, 0, m * d, 0, 0);
     if (on) { mc.fillStyle = 'rgba(226,194,122,.55)'; mc.fillRect(...on.rect); }
 for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillStyle = '#ffd21f'; mc.strokeStyle = '#7a5a00'; mc.lineWidth = 3; mc.beginPath(); mc.arc(a.x, a.y, 17, 0, 7); mc.fill(); mc.stroke(); } // 복도를 다니는 사람. 방에 들어가면 사라진다
     const x0 = ox + Math.max(0, sr.left - r.left) / scale, x1 = ox + Math.min(r.width, sr.right - r.left) / scale, y0 = oy + Math.max(0, 110 - r.top) / scale, y1 = oy + Math.min(r.height, innerHeight - 64 - r.top) / scale;
@@ -537,9 +538,15 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   };
   const goMini = e => { const b = mini.getBoundingClientRect(), wx = (e.clientX - b.left) / b.width * fl.w, wy = (e.clientY - b.top) / b.height * fl.h;
     if (focus) { focus = null; fit(); }
-    stage.scrollLeft = wx * scale - stage.clientWidth / 2; window.scrollTo(0, scrollY + cv.getBoundingClientRect().top + wy * scale - (innerHeight + 46) / 2); };
+    const r = cv.getBoundingClientRect(), hb = document.querySelector('.top').getBoundingClientRect().bottom, y0 = scrollY + r.top - hb, y1 = scrollY + r.bottom - innerHeight + 64; // 그림 밖으로는 나가지 않는다
+    const go = !aim; aim = [Math.max(0, Math.min(stage.scrollWidth - stage.clientWidth, wx * scale - stage.clientWidth / 2)), Math.max(y0, Math.min(Math.max(y0, y1), scrollY + r.top + wy * scale - (innerHeight + 46) / 2))]; if (go) requestAnimationFrame(glide); };
+  // 손가락이 가리킨 곳까지 미끄러지듯 간다. 한 번에 건너뛰면 휴대폰이 그 자리를 미처 못 그려 하얗게 깜빡인다
+  const glide = () => { if (!aim || !cv.isConnected) { aim = null; return; } const dx = aim[0] - stage.scrollLeft, dy = aim[1] - scrollY, lim = innerHeight * .16, st1 = v => Math.abs(v) < 1.5 ? v : Math.sign(v) * Math.max(1, Math.min(lim, Math.abs(v) * .22));
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) { aim = null; return; } const x0 = stage.scrollLeft, yy = scrollY; stage.scrollLeft += st1(dx); window.scrollTo(0, scrollY + st1(dy));
+    if (stage.scrollLeft === x0 && scrollY === yy) { aim = null; return; } requestAnimationFrame(glide); };
+  stage.addEventListener('touchstart', () => { aim = null; }, { passive: true });
   mini.onpointerdown = e => { mini.setPointerCapture(e.pointerId); goMini(e); }; mini.onpointermove = e => { if (mini.hasPointerCapture(e.pointerId)) goMini(e); };
-  let panes = null; const GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위
+  let panes = null, drawn = null, drawnAt = 0, drawnT = 0; const GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위
   const fit = () => {
     const w = stage.clientWidth; let [rx, ry, rw, rh] = focus ? [focus.rect[0] - 4, focus.rect[1] - (focus.row === 'top' ? 4 : 47), focus.rect[2] + 8, focus.rect[3] + (focus.row === 'top' ? 42 : 51)] : [0, 0, fl.w, fl.h];
     if (focus && !focus.parent && w < 760 && focus.seats.length > 1 && focus.seats.length <= 8) { const X = focus.seats.map(s => s.x), a = Math.max(rx, Math.min(...X, focus.door[0]) - 62), b = Math.min(rx + rw, Math.max(...X, focus.door[0]) + 62); rx = a; rw = b - a; } // 사람이 적은 방은 자리 둘레만
@@ -548,7 +555,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     ROOMBOX = focus ? [Math.max(rx, focus.rect[0]), focus.rect[1], Math.min(rx + rw, focus.rect[0] + focus.rect[2]), focus.rect[1] + focus.rect[3]] : null;
     ox = rx; oy = ry; scale = focus ? Math.min(focus.parent ? 6 : 4.6, w < 760 && w / rw < 1.05 ? 1.5 : w / rw, Math.max(340, window.innerHeight * (w < 760 ? .62 : .76)) / rh * (w < 760 && w / rw < 1.05 ? 1.4 : 1)) : Math.min(1.9, w / fl.w * (fl.spine && w < 760 ? 1.45 : 1)); // 휴대폰은 1.3배 (옆으로 조금 밀어 본다) // 기본은 화면 폭에 맞춘다. 모바일에서 '크게 보기'를 고르면 옆으로 밀어 본다
     if (st.all) scale = Math.min((innerWidth - 12) / fl.w, (innerHeight - 24 - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0)) / fl.h) * (st.z || 1); // 한눈에 보기: 층 전체가 화면에 들어오게
-    const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt(14e6 / Math.max(1, rw * rh * scale * scale))); // 휴대폰 캔버스 넓이 한도
+    const dpr = Math.min(window.devicePixelRatio || 1, Math.sqrt((innerWidth < 760 ? 9e6 : 14e6) / Math.max(1, rw * rh * scale * scale))); // 휴대폰 캔버스 넓이 한도
     panes = null;
     const stack = (src, cap) => { scale = Math.min(cap, w / Math.max(...src.map(s => s[2]))); let y = 0; panes = src.map(([sx, sy, sw, sh, cover]) => { const p = [sx, sy, sw, sh, (w - sw * scale) / 2, y, cover || []]; y += sh * scale + GAP; return p; });
       cv.width = w * dpr; cv.height = (y - GAP) * dpr; cv.style.width = w + 'px'; cv.style.height = y - GAP + 'px'; cv.style.margin = '0'; };
@@ -597,7 +604,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', ceremony: '행사', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
     const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');
     const rl = evs.find(e => e.type === 'rally'), rm = rl ? +rl.t.slice(11, 13) * 60 + +rl.t.slice(14, 16) : 420;
-    const flow = [['출근', rm - 24], ['아침 구호', rm - .4], ['아침 보고', rm + 17], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
+    const flow = [['출근', rm - 24], ['아침 구호', rm - .4], ['아침 보고', rm + 17], ['오후 점검', 840], ['퇴근', 1172], ['야간조', 1345]];
     const isEvent = e => e.type === 'ceremony' || /시상|선정 회의|사내 교육|행사/.test(e.title || ''), EVT = evs.filter(isEvent); // 수상·행사·교육은 어느 층에서 열려도 이벤트 탭에 모은다
     for (const e of EVT) if (!onFloor.includes(e)) onFloor.push(e);
     onFloor.forEach((e, i) => e._i = i);
@@ -673,7 +680,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
         if (jump) { a.x = S0.x; a.y = S0.y; }
         actors.set(id, a);
       }
-      const tgt = here ? [S0.x, S0.y + (S0.commute ? hash(id) % 22 - 11 : 0)] : (fid === '1F' || fid === 'A1') && S0.why === '퇴근' && W.door(W.staff.get(id)).floor === fid ? W.door(W.staff.get(id)).gate : elev;
+      const tgt = here && S0.commute === 'in' && S0.seat ? S0.seat : here ? [S0.x, S0.y + (S0.commute ? hash(id) % 22 - 11 : 0)] : (fid === '1F' || fid === 'A1') && /퇴근|오후 반차/.test(S0.why) && W.door(W.staff.get(id)).floor === fid ? W.door(W.staff.get(id)).gate : elev;
       a.leave = !here;
       const key = tgt.map(Math.round).join(',');
       if (jump) { a.x = tgt[0]; a.y = tgt[1]; a.path = []; a.vis = here; a.key = key; if (S0.commute) { a.x = S0.from[0] + (tgt[0] - S0.from[0]) * S0.f; a.path = [tgt]; } }
@@ -685,7 +692,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
         else { a.x += dx / d * step; a.y += dy / d * step; a.moving = true; a.dir = Math.abs(dx) > Math.abs(dy) ? 'side' : dy < 0 ? 'back' : 'front'; a.flip = dx < 0; }
         a.phase += dt * 4.4;
       }
-      if (!here && !a.path.length) a.vis = false;
+      if (!a.path.length && (!here || S0.commute && !S0.seat)) a.vis = false; // 정문에 닿으면 나가고 엘리베이터에 닿으면 탄다. 시간이 남았다고 그 앞에 서 있지 않는다
       a.state = S0; a.here = here;
     }
   }
@@ -992,7 +999,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       panes.forEach(([sx, sy, sw, sh, px, py, cover]) => { c.save(); c.setTransform(scale * dpr, 0, 0, scale * dpr, (px - sx * scale) * dpr, (py - sy * scale) * dpr); c.beginPath(); c.rect(sx, sy, sw, sh); c.clip(); VIEW = [sx, sy, sx + sw, sy + sh]; drawAll();
         for (const [x, y, w2, h2] of cover) { c.fillStyle = '#e6dfd0'; c.fillRect(x, y, w2, h2); c.fillStyle = 'rgba(120,105,80,.16)'; for (let k = x + 14; k < x + w2; k += 28) c.fillRect(k, y, 1.5, h2); } // 다른 줄에 그린 방 자리는 복도로
         c.restore(); }); }
-    else drawAll();
+    else { // 화면에 보이는 곳과 그 둘레만 다시 그린다 (긴 층을 통째로 그리면 휴대폰이 버벅인다). 나머지는 앞 그림이 남아 있어 빨리 넘겨도 비지 않는다
+      const r = cv.getBoundingClientRect(), pad = 260, y0 = oy + (-pad - r.top) / scale, y1 = oy + (innerHeight + pad - r.top) / scale, x0 = ox + (-pad - r.left) / scale, x1 = ox + (innerWidth + pad - r.left) / scale, all = drawn !== bg || drawnAt !== cv.width || now - drawnT > 2000;
+      c.save(); if (!all) { c.beginPath(); c.rect(x0, y0, x1 - x0, y1 - y0); c.clip(); } else { drawn = bg; drawnAt = cv.width; drawnT = now; }
+      drawAll(); c.restore(); if (drawn !== bg) drawnT = 0; }
     main.querySelector('#clk').textContent = `${md(st.day)} ${hm(st.T)}` + (br ? ' KST' : '');
     { const el = main.querySelector('#sdate'); if (el) el.textContent = nowLabel(); }
     if (br) main.querySelector('#lclk').textContent = (() => { const m = st.T + br.off * 60, d = new Date(st.day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + Math.floor(m / 1440)); return `${d.getUTCMonth() + 1}.${d.getUTCDate()} ${hm(local(st.T))}`; })(); // 현지 날짜는 서울과 다를 수 있다

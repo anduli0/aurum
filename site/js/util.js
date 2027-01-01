@@ -286,6 +286,7 @@ export async function openProfile(key) {
         <div class="tend"><span>기분</span><div class="pbar"><i style="width:${Math.round(P.mood * 100)}%"></i></div><span class="num">${Math.round(P.mood * 100)}</span></div>
         <div class="tend"><span>스트레스</span><div class="pbar warn"><i style="width:${Math.round(P.stress * 100)}%"></i></div><span class="num">${Math.round(P.stress * 100)}</span></div>
         <div class="tend"><span>시장 관점</span><div class="pbar"><i style="width:${Math.round((P.view + 1) * 50)}%"></i></div><span class="num">${P.view > .15 ? '낙관' : P.view < -.15 ? '신중' : '중립'}</span></div>
+        ${P.ot != null ? `<p class="small muted">이번 달 야근 ${P.ot ? `${Math.floor(P.ot / 60) ? Math.floor(P.ot / 60) + '시간 ' : ''}${P.ot % 60}분` : '없음'} · 남은 연차 ${P.leave}일</p>` : ''}
         <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
         <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
       return `${sim}<h3 class="ph">조직상 관계</h3><dl class="kv2">${line('사수', [rel.mentor])}${line('부사수·어시스턴트', rel.mentees)}${line('지정 경쟁 상대', [rel.rival])}${line('협의 동료', rel.collab)}</dl>`;
@@ -400,7 +401,7 @@ export function signLog(d, S) {
     ${s.opinions?.length ? `<div class="sl-b"><h5>검토 의견</h5><ol>${s.opinions.map(o => `<li>${esc(o.text)}${o.target ? `<q>${esc(o.target)}</q>` : ''}</li>`).join('')}</ol></div>` : ''}
     ${s.changes?.length ? `<div class="sl-b"><h5>고친 곳</h5>${s.changes.map(c => `<div class="sl-c">${c.before ? `<del>${esc(c.before)}</del>` : ''}${c.after ? `<ins>${esc(c.after)}</ins>` : ''}<small>${esc(c.why)}</small></div>`).join('')}</div>` : ''}
     ${s.note ? `<p class="sl-n">${esc(s.note)}</p>` : ''}</li>`).join('')}
-    ${d.stage && d.stage !== '반려' ? `<li class="wait"><div class="sl-h"><b class="sl-r off">${esc(d.stage)}</b>${who(S.get(d.next))}<span class="muted small">차례를 기다리는 중 (예정 ${kstTime(d.plan[d.stage])})</span></div></li>` : ''}</ol>`;
+    ${d.stage && d.stage !== '반려' ? `<li class="wait"><div class="sl-h"><b class="sl-r off">${esc(d.stage)}</b>${who(S.get(d.next))}<span class="muted small">${d.stage === '발행' ? `결재를 마치고 정규 발행을 기다리는 중 (${kstTime(d.plan[d.stage])})` : `차례를 기다리는 중 (예정 ${kstTime(d.plan[d.stage])})`}</span></div></li>` : ''}</ol>`;
 }
 
 // 아코디언: 하나를 열면 같은 목록에서 열려 있던 것은 닫힌다. 위쪽이 접히면서 누른 제목이 화면 밖으로 밀리지 않게 자리를 맞춘다

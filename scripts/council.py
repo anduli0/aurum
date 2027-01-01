@@ -152,7 +152,11 @@ def insight(D, i, t, key=None):
 def polite(s):
     """회의에서 소리 내어 하는 말은 존댓말이다. 글말 끝(~하자, ~한다, ~이다)을 말하는 꼴로 바꾼다."""
     s = s.strip().rstrip(".")
-    if len(s) < 2 or not 0xAC00 <= ord(s[-2]) <= 0xD7A3:
+    if s.endswith("다") and len(s) > 1 and not "가" <= s[-2] <= "힣":  # 52%다
+        return s[:-1] + "입니다."
+    if s and s[-1] in "0123456789%)":  # 말로 하면서 숫자에서 끊지 않는다
+        return s + "입니다."
+    if len(s) < 2 or not "가" <= s[-2] <= "힣":
         return s + "."
     b, c = s[-2], (ord(s[-2]) - 0xAC00) % 28
     if s.endswith("자"):
