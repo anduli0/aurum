@@ -169,23 +169,30 @@ def brief(day=None):
     return n
 
 
-def todo(day=None, limit=None):
-    """지금 판단이 필요한 사람. 오늘 결정이 없거나, 결정한 뒤에 상황이 달라진 사람만. [(에이전트 종류, 직원 id)]"""
+def todo(day=None, limit=None, night=False):
+    """지금 판단이 필요한 사람. 오늘 결정이 없거나, 결정한 뒤에 상황이 달라진 사람만. [(에이전트 종류, 직원 id)]
+    limit 이 있으면 오늘의 이슈가 큰 사람부터 고른다: 돌려받았거나 꾸중·칭찬을 들은 사람, 맡은 종목이나 분야가 오늘 소식에 오른 사람, 일정이 잡힌 사람, 많이 지친 사람.
+    night: 밤 실행. 야간조, 야간 데스크, 해외 지사만 에이전트가 맡고 나머지는 규칙이 채운다."""
     day = day or now_kst().date()
     S = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
-    out, fresh, hour = [], set(), now_kst().strftime("%Y%m%d%H")
+    out, score, hour = [], {}, now_kst().strftime("%Y%m%d%H")
+    kind = lambda i: "aurum-exec" if S[i]["rank"] in EXEC else "aurum-lead" if S[i]["rank"] in LEAD else "aurum-staff"
     for p in sorted((ROOT / "brief" / day.isoformat()).glob("*.json")):
         i = p.stem
-        if i not in S:
+        if i not in S or (night and not (day.weekday() in S[i].get("nights", []) or S[i]["room"] == "night_desk" or S[i].get("branch"))):
             continue
-        d = read_json(ROOT / "decide" / day.isoformat() / p.name)
-        if d and d.get("sig") == read_json(p)["sig"]:
+        b, d = read_json(p), read_json(ROOT / "decide" / day.isoformat() / p.name)
+        if d and d.get("sig") == b["sig"]:
             continue
-        if not d:
-            fresh.add(i)
-        out.append(("aurum-exec" if S[i]["rank"] in EXEC else "aurum-lead" if S[i]["rank"] in LEAD else "aurum-staff", i))
-    # 오늘 결정이 아직 없는 사람이 먼저(윗사람부터). 다시 판단할 사람은 시간마다 순서를 섞는다: 가벼운 실행(limit)에서 늘 같은 사람만 돌지 않게
-    out.sort(key=lambda x: (x[1] not in fresh, x[0] == "aurum-staff", x[1]) if x[1] in fresh else (True, False, hashlib.sha256((x[1] + hour).encode()).hexdigest()))
+        me, news = b["people"][0], " ".join(b.get("news_today") or [])
+        fb, tt = me.get("feedback") or {}, me.get("team_task") or {}
+        macro = any(k in S[i]["dept"] + S[i]["title"] for k in ("거시", "유가", "금리", "환율")) and any(k in news for k in ("금리", "유가", "달러"))
+        score[i] = ((0 if d else 100) + 25 * fb.get("rejected", 0) + 20 * fb.get("scolded", 0) + 8 * fb.get("praised", 0) + 4 * fb.get("approved", 0) + min(9, 3 * len(fb.get("notes") or []))
+                    + (30 if tt.get("name") and tt["name"] in news else 0) + (20 if macro else 0) + 8 * min(2, len(me.get("schedule_hint") or []))
+                    + (15 if (me.get("stress") or 0) >= .5 else 0) + (10 if abs((me.get("mood") or .6) - .6) >= .25 else 0) + {"aurum-exec": 10, "aurum-lead": 5}.get(kind(i), 0))
+        out.append((kind(i), i))
+    # 이슈가 같은 사람끼리는 시간마다 순서를 섞는다: 늘 같은 사람만 돌지 않게
+    out.sort(key=lambda x: (-score[x[1]], hashlib.sha256((x[1] + hour).encode()).hexdigest()))
     return out[:limit] if limit else out
 
 
@@ -281,7 +288,7 @@ if __name__ == "__main__":
     if cmd == "brief":
         print("brief", brief(day), "명")
     elif cmd == "todo":
-        for kind, i in todo(day, int(sys.argv[3]) if len(sys.argv) > 3 else None):
+        for kind, i in todo(day, int(sys.argv[3]) if len(sys.argv) > 3 else None, "night" in sys.argv[4:]):
             print(f"{kind}|{i}")
     elif cmd == "defs":
         print("에이전트 정의", defs(), "개")
