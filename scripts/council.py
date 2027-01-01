@@ -1,5 +1,6 @@
 """회의 대본. 참석자는 자기 담당의 실제 자료로 판단, 이유, 틀렸다고 볼 조건을 말하고, 반론과 답을 거쳐 결정과 할 일로 끝난다.
 수치는 모두 수집 시세, 예측 원장, 소급 성적, 사내 상태에서 읽는다. 에이전트가 판단과 이유를 직접 쓴 사람은 그 말을 그대로 쓴다."""
+import re
 import math
 
 import evidence
@@ -178,6 +179,39 @@ def polite(s):
     return s + "."
 
 
+THINGS = (("10년물", "미 10년물 금리"), ("달러 지수", "달러 지수"), ("환율", "환율"), ("WTI", "WTI 유가"), ("브렌트", "유가"), ("유가", "유가"), ("금리", "금리"), ("VIX", "변동성 지수"), ("변동성", "변동성"), ("관세", "관세"), ("수출통제", "수출통제"), ("규제", "규제"),
+          ("매물대", "매물대"), ("확신", "확신 수준"), ("구간", "예상 구간"), ("출처", "출처 확인"), ("반려", "반려 사유"), ("채용", "채용"), ("교육", "교육"), ("일정", "일정"), ("보도", "보도"), ("표본", "표본"), ("실적", "실적"))
+
+
+def subject(D, i, ai):
+    """에이전트가 안건 이름을 적지 않았을 때: 그 사람이 한 말에서 무엇에 관한 것인지 찾는다. 사람 이름으로 안건을 부르지 않는다."""
+    for text in (ai.get("meeting_line") or "", ai.get("meeting_why") or ""):
+        s = next((x["name"] for x in D.soc.stocks if x["name"] in text), "")
+        k = next((n for w, n in THINGS if w in text), "")
+        if s or k:
+            return f"{s} {k}".strip() if s and k else f"{s} 판단" if s else k
+    return f"{D.S[i]['title']}의 판단"
+
+
+def own(title, text):
+    """자기가 자기를 직함으로 부르지 않는다: 'OO 담당의 판단' → '제 판단'."""
+    for a, b in (("의 ", "제 "), ("은 ", "저는 "), ("는 ", "저는 "), ("이 ", "제가 "), ("가 ", "제가 "), ("을 ", "저를 "), ("를 ", "저를 ")):
+        text = re.sub("(?<![가-힣])" + re.escape(title) + a, b, text)
+    return text
+
+
+def own_voice(events, S):
+    """대본마다 말하는 사람을 찾아 자기를 부르는 말을 고친다 (이미 나간 대본도)."""
+    T = {s["title"] for s in S.values()}
+    longer = {a: [b for b in T if b.endswith(" " + a)] for a in T}  # "교육 담당"이 "HR 교육 담당"의 뒷부분인 경우
+    for e in events:
+        W = ([e["actor"]] if e["type"] in ("coffee", "lunch", "dinner", "rest") else []) + (e.get("with_") or e.get("with") or [])  # 모임의 대본은 청한 사람이 0번이다
+        for d in e.get("dlg") or []:
+            i = e["actor"] if d[0] == "A" else e.get("target") if d[0] == "B" else W[int(d[0])] if str(d[0]).isdigit() and int(d[0]) < len(W) else None
+            if i in S and S[i]["title"] in d[1] and not any(x in d[1] for x in longer.get(S[i]["title"], ())):
+                d[1] = own(S[i]["title"], d[1])
+
+
 def judge(D, i, used, focus=None, want=None):
     """이 사람이 회의에서 낼 판단. 에이전트가 판단과 이유를 썼으면 그것을 쓴다. 안건 이름은 meeting_topic (topic 은 커피챗 주제라 쓰지 않는다)."""
     s, ai = D.S[i], D.ai.get(i, {})
@@ -186,7 +220,7 @@ def judge(D, i, used, focus=None, want=None):
         nm = next((x["name"] for x in D.soc.stocks if x["ticker"] == focus), focus)
         fit = any(w in " ".join(str(ai.get(k) or "") for k in ("meeting_topic", "meeting_line", "meeting_why")) for w in (nm, focus))
     if fit and ai.get("meeting_why") and ai.get("meeting_line") and "ai" + i not in used and not want:
-        return {"key": "ai" + i, "subj": ai.get("meeting_topic") or f"{D.S[i]['title']}의 판단", "pos": polite(ai["meeting_line"]), "why": dot(ai["meeting_why"]), "flip": dot(ai.get("meeting_flip")) or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": polite(ai["meeting_line"]).rstrip("."), "do": "근거 자료 정리"}
+        return {"key": "ai" + i, "subj": ai.get("meeting_topic") or subject(D, i, ai), "pos": polite(ai["meeting_line"]), "why": dot(ai["meeting_why"]), "flip": dot(ai.get("meeting_flip")) or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": polite(ai["meeting_line"]).rstrip("."), "do": "근거 자료 정리"}
     if want and ":" in want:  # 맡은 업무 지시
         c = insight(D, i, *want.split(":"))
         if c:

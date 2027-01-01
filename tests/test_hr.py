@@ -91,6 +91,15 @@ class Whole(unittest.TestCase):
         self.assertEqual([x["t"] for x in society.once("log", L)], ["15:26", "17:00"])
 
 
+class OwnVoice(unittest.TestCase):
+    def test_speaker_is_not_third_person(self):
+        import council
+        S = {"a": {"title": "파리 지사 운영 매니저"}, "b": {"title": "파리 지사장"}}
+        e = [{"type": "meeting", "actor": "b", "with": ["a"], "dlg": [["0", "저라면 파리 지사 운영 매니저의 판단까지 쓰면 모호해집니다."], ["A", "파리 지사 운영 매니저는 표를 올려 주세요."], ["0", "부장님, 파리 지사 운영 매니저는 못 합니다."]]}]
+        council.own_voice(e, S)
+        self.assertEqual([d[1] for d in e[0]["dlg"]], ["저라면 제 판단까지 쓰면 모호해집니다.", "파리 지사 운영 매니저는 표를 올려 주세요.", "부장님, 저는 못 합니다."])
+
+
 class Polite(unittest.TestCase):
     def test_polite(self):
         import council

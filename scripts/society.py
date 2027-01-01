@@ -2000,6 +2000,7 @@ def simulate(day, roster, stocks, cut=None):
         mend(rec, D.ai)
         council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
+    council.own_voice(rec["events"], soc.S)
     remarks.apply(D, rec["notices"], iso)  # 글에 맞는 댓글을 성격에 맞는 사람이 단다
     if dec:
         rec["ai"]["from"] = (old or {}).get("ai", {}).get("from") or dec["decided_at"]

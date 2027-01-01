@@ -10,6 +10,9 @@ export async function api(path) {
 }
 
 // 새 자료가 올라왔는지 1분마다 확인한다. 바뀌었으면 받아 둔 것을 비우고 화면에 알린다
+// 좁은 이름표에 쓰는 줄임 직함: 도시는 공항 코드처럼, 직함은 익숙한 약어로. 본문과 프로필에는 온전한 직함을 쓴다
+const CODE = { 런던: 'LON', 싱가포르: 'SIN', 파리: 'PAR', 뉴욕: 'NYC', 프랑크푸르트: 'FRA', 호찌민: 'HCM', 상하이: 'SHA', 도쿄: 'TYO', 홍콩: 'HKG', 뭄바이: 'MUM', 두바이: 'DXB', 모스크바: 'MOW', 샌프란시스코: 'SFO' };
+export const shortTitle = t => t.replace(/^(\S+) (?=지사|파견|현지)/, (m, c) => CODE[c] ? CODE[c] + ' ' : m).replace(/^([A-Z]{3}) 지사 (?=\S)/, '$1 ').replace('리서치 어시스턴트', 'RA').replace(' 담당 애널리스트', ' 담당').replace('통계·데이터사이언스', '통계').replace('컴퓨터공학·AI·보안', 'AI·보안').replace(/ \((최고인사책임자|신입)\)/, '');
 export const onFresh = (el, fn) => { const on = () => el.isConnected ? fn() : window.removeEventListener('aurum:fresh', on); window.addEventListener('aurum:fresh', on); };
 let stamp = null, ver = null;
 export async function poll() {

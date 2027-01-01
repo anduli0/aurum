@@ -1,6 +1,6 @@
 // 회의 녹화 재생: 회의실에 들어와 앉고, 주재자가 열고, 차례로 말하고, 마치고 나가는 모습을 처음부터 끝까지 보여 준다.
 // 녹화 자료는 그날의 회의 이벤트(참석자, 회의실, 발언 순서와 발언 내용)다.
-import { api, esc, kstTime, openModal } from './util.js';
+import { api, esc, kstTime, openModal, shortTitle } from './util.js';
 import { drawChar } from './chars.js';
 import { THEME, FLOORPAT, floorPattern } from './local.js';
 
@@ -68,7 +68,7 @@ export function playMeeting(ev, S, info = {}) {
     for (let i = 0; i < (small ? 1 : 3); i++) { c.fillStyle = '#cbbfa8'; c.fillRect(40 + i * 92, 28, 78, 88); c.fillStyle = day ? '#a9cbe2' : '#22304d'; c.fillRect(45 + i * 92, 33, 68, 78); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(77 + i * 92, 33, 3, 78); }
     const sx = small ? 340 : 580, sw2 = small ? 400 : 420; c.fillStyle = '#1c2733'; c.fillRect(sx - sw2 / 2, 18, sw2, 128); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.strokeRect(sx - sw2 / 2, 18, sw2, 128);
     c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '700 24px "Pretendard Variable"'; c.fillText(ev.title || '회의', sx, 76, sw2 - 28);
-    c.font = '500 16px "Pretendard Variable"'; c.fillStyle = '#b9c7dd'; c.fillText(line ? `발언: ${nm(who(line.who))}` : t < WALK + .8 ? '입장' : t >= P.out ? '회의를 마쳤습니다' : '', sx, 108);
+    c.font = '500 16px "Pretendard Variable"'; c.fillStyle = '#b9c7dd'; c.fillText(line ? `발언: ${shortTitle(nm(who(line.who)))}` : t < WALK + .8 ? '입장' : t >= P.out ? '회의를 마쳤습니다' : '', sx, 108);
     const pal = T?.meeting || ['#8a6a4c', '#7c5d41'];
     if (fp) floorPattern(c, fp, 0, 170, W, H - 170, pal); else { c.fillStyle = pal[0]; c.fillRect(0, 170, W, H - 170); c.fillStyle = pal[1]; for (let y = 170, k = 0; y < H; y += 22, k++) { c.fillRect(0, y, W, 1.5); for (let x = (k % 2) * 60; x < W; x += 120) c.fillRect(x, y, 1.5, 22); } }
     c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(0, 170, W, 6);
@@ -96,9 +96,9 @@ export function playMeeting(ev, S, info = {}) {
 // 이름표: 직함을 끝까지 적는다. 옆 사람 것과 겹치면 한 줄 비켜 단다 (up 이면 위로, 아니면 아래로)
 function nameTags(c, L, px, W = c.canvas.width / c.getTransform().a) {
   const done = []; c.font = `600 ${px}px "Pretendard Variable"`; c.textAlign = 'center'; const h = px + 6;
-  for (const g of L) { const w = c.measureText(g.text).width + 10, x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, g.x)); let y = g.y;
+  for (const g of L) { const tx = shortTitle(g.text), w = c.measureText(tx).width + 10, x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, g.x)); let y = g.y;
     while (done.some(([a, b, d]) => Math.abs(a - x) < (d + w) / 2 + 3 && Math.abs(b - y) < h + 2)) y += (g.up ? -1 : 1) * (h + 3);
-    done.push([x, y, w]); c.fillStyle = g.me ? '#1b4f9c' : 'rgba(23,20,15,.8)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, 5); c.fill(); c.fillStyle = '#fff'; c.fillText(g.text, x, y + px + .5); }
+    done.push([x, y, w]); c.fillStyle = g.me ? '#1b4f9c' : 'rgba(23,20,15,.8)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, 5); c.fill(); c.fillStyle = '#fff'; c.fillText(tx, x, y + px + .5); }
 }
 
 // 이벤트 하나를 알맞은 영상으로: 행사는 강당, 면접은 지원자가 나오는 면접 녹화, 나머지는 회의

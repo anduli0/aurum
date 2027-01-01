@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -450,7 +450,7 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '', head = y) {
 }
 
 function label(c, x, y, s, full, used = [], skip = 0) { // skip: 화면에 붙은 창(미니맵 등)의 수. 이름표는 이것을 피해 올라가지 않는다 (화면을 밀면 이름표가 따라 움직이던 문제)
-  const t = s.title.replace('리서치 어시스턴트', 'RA').replace(' 애널리스트', '').replace(' 담당', '');
+  const t = shortTitle(s.title).replace(' 애널리스트', '').replace(' 담당', '');
   c.font = '600 10.8px "Pretendard Variable"';
   const w = Math.max(c.measureText(t).width, full ? c.measureText(s.name).width * 0.9 : 0) + 10, hh = full ? 26 : 15;
   for (let n = 0; n < 14 && used.slice(skip).some(([a, b, p, q]) => x - w / 2 < a + p + 2 && x + w / 2 + 2 > a && y - hh < b + q + 1 && y + 1 > b); n++) y -= hh + 2; // 겹치면 위로 올린다
