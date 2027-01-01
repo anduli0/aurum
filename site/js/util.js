@@ -255,8 +255,8 @@ export async function openProfile(id) {
         <div class="tend"><span>기분</span><div class="pbar"><i style="width:${Math.round(P.mood * 100)}%"></i></div><span class="num">${Math.round(P.mood * 100)}</span></div>
         <div class="tend"><span>스트레스</span><div class="pbar warn"><i style="width:${Math.round(P.stress * 100)}%"></i></div><span class="num">${Math.round(P.stress * 100)}</span></div>
         <div class="tend"><span>시장 관점</span><div class="pbar"><i style="width:${Math.round((P.view + 1) * 50)}%"></i></div><span class="num">${P.view > .15 ? '낙관' : P.view < -.15 ? '신중' : '중립'}</span></div>
-        <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}${c.why ? `<button class="why" data-pair="${c.id}">${esc(c.why)}</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
-        <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}${c.why ? `<button class="why" data-pair="${c.id}">${esc(c.why)}</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
+        <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
+        <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
       return `${sim}<h3 class="ph">조직상 관계</h3><dl class="kv2">${line('사수', [rel.mentor])}${line('부사수·어시스턴트', rel.mentees)}${line('지정 경쟁 상대', [rel.rival])}${line('협의 동료', rel.collab)}</dl>`;
     })(),
     log: '<div class="empty">불러오는 중</div>',
