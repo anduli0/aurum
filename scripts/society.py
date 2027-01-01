@@ -2234,6 +2234,31 @@ def evmod_min(e):
     return int(e["t"][11:13]) * 60 + int(e["t"][14:16])
 
 
+def refill(msgs, said, live):
+    """기록에서 한 마디가 빠진 대화를 에이전트가 쓴 원문(said: [(말 건 사람, 상대, lines)])으로 채운다. 앞뒤가 남아 있는 대화만 채우고, 진행 중인 날의 끝말은 아직 오지 않은 것이라 두고 본다."""
+    from difflib import SequenceMatcher
+    bare = lambda s: re.sub(r"\W", "", s)
+    same = lambda a, b: SequenceMatcher(None, bare(a), bare(b)).ratio() > .6
+    mm = lambda t: int(t[11:13]) * 60 + int(t[14:16])
+    for a, b, lines in said:
+        ch, at_ = "dm:" + key(a, b), {}
+        L = [(a if w == "me" else b, x) for w, x in lines]
+        for k, (w, x) in enumerate(L):
+            m = next((m for m in msgs if m["ch"] == ch and m["from"] == w and m.get("kind") != "memo" and same(m["text"], x)), None)
+            if m:
+                at_[k] = m
+        if not at_ or len(at_) == len(L) or len({m.get("th") for m in at_.values()}) > 1:
+            continue
+        for k, (w, x) in enumerate(L):
+            pre, post = next((at_[q] for q in range(k - 1, -1, -1) if q in at_), None), next((at_[q] for q in range(k + 1, len(L)) if q in at_), None)
+            if k in at_ or not pre or (live and not post):
+                continue
+            t = (mm(pre["t"]) + mm(post["t"])) // 2 if post else min(1439, mm(pre["t"]) + 2)
+            at_[k] = {**pre, "t": f"{pre['t'][:11]}{t // 60:02d}:{t % 60:02d}{pre['t'][16:]}", "from": w, "to": b if w == a else a, "text": x}
+            msgs.insert(next(q for q, m in enumerate(msgs) if m is pre) + 1, at_[k])
+    return msgs
+
+
 def backfill(roster, stocks, until):
     """상태가 없으면 START부터 하루씩 쌓는다."""
     st = read_json(ROOT / "state.json")
@@ -2275,6 +2300,8 @@ def export(api, roster, stocks):
         rec.pop("events", None)
         rec.pop("pending", None)  # 아직 오지 않은 답장과 아직 올리지 않은 글은 공개하지 않는다
         rec.pop("board_due", None)
+        said = [(p["id"], p["dm"]["to"], p["dm"]["lines"]) for f in sorted((DATA / "agents" / "decide" / d).glob("*.json")) if f.name[0] != "_" for p in (read_json(f) or {}).get("people", []) if (p.get("dm") or {}).get("lines") and p["dm"].get("to")]
+        refill(rec.get("messenger", []), said, rec.get("live") and d == days[-1])
         voice.level([], rec.get("messenger", []))  # 이미 나간 날의 말끝도 지금의 기준으로 보인다
         for p in rec.get("board", []):
             p["comments"] = remarks.board(p, d)

@@ -83,5 +83,18 @@ class AgainTest(unittest.TestCase):
         society.again(late, d, f"{d}T17:30")
         self.assertEqual(len(late), 1)
 
+
+class RefillTest(unittest.TestCase):
+    """빠진 한 마디를 원문으로 채운다."""
+    def test_refill(self):
+        import society
+        m = lambda t, w, x: {"t": f"2027-01-01T{t}+09:00", "th": "16:04", "ch": "dm:a|b", "from": w, "to": "a" if w == "b" else "b", "text": x}
+        said = [("b", "a", [["me", "첫 안건을 유가로 바꾸면 어떨까요?"], ["you", "이유를 한 문장으로 주십시오."], ["me", "유가가 오늘 가장 큰 움직임이라서입니다."], ["you", "…받아들이겠습니다."], ["me", "고맙습니다, 지사장님."]])]
+        base = lambda: [m("16:04", "b", "첫 안건을 유가로 바꾸면 어떨까요?"), m("16:05", "a", "이유를 한 문장으로 주십시오."), m("16:07", "a", "…받아들이겠습니다.")]
+        L = society.refill(base(), said, True)
+        self.assertEqual([(x["from"], x["t"][11:16]) for x in L], [("b", "16:04"), ("a", "16:05"), ("b", "16:06"), ("a", "16:07")])  # 진행 중인 날의 끝말은 기다린다
+        self.assertEqual(len(society.refill(base(), said, False)), 5)
+        self.assertEqual(len(society.refill(society.refill(base(), said, False), said, False)), 5)  # 두 번 채우지 않는다
+
 if __name__ == "__main__":
     unittest.main()
