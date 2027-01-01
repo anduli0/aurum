@@ -82,8 +82,9 @@ def write(n, S, iso):
 def apply(D, notices, iso):
     """공지마다 댓글을 맞춘다. 에이전트가 쓴 댓글은 그 사람의 말 그대로 맨 앞에 싣는다."""
     for n in notices:
-        if n.get("cv") != 2:
-            n["comments"], n["cv"] = write(n, D.S, iso), 2
+        crew = (D.st.get("weekend") or {}).get("why", {}) if n.get("table") else {}  # 주말 근무 명단에는 명단에 든 사람이 댓글을 단다
+        if n.get("cv") != (3 if crew else 2):
+            n["comments"], n["cv"] = write(n, {i: s for i, s in D.S.items() if not crew or i in crew or i == "hr_3"}, iso), 3 if crew else 2
         have = {c.get("by") for c in n["comments"]}
         for i, d in D.ai.items():
             for c in d.get("comments") or []:

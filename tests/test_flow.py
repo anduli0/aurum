@@ -109,6 +109,28 @@ class FlowTest(unittest.TestCase):
         p = flow.open_flows()[0]["plan"]
         self.assertEqual([p[s][8:16] for s in (*flow.STEP, "발행")], ["05T07:10", "05T07:30", "05T07:45", "05T08:00", "05T08:15", "05T08:30"])  # 퇴근 전에 못 마치면 다음 날 아침에
 
+    def test_repair_request_goes_back_once_and_rejection_stands(self):
+        self.draft("가격은 100이고 순위는 23개 가운데 8번째다 [1].")
+        (flow.FLOW / "decide").mkdir(exist_ok=True)
+        put = lambda k, d: flow.write_json(flow.FLOW / "decide" / f"r1.{k}.json", d)
+        new = "가격은 100이다 [1]. 순위는 23개 가운데 8번째다 [1]. " + "지금 값의 뜻을 차분히 적는다. " * 12
+        put("기안", {"title": "새 제목", "body": new, "note": "다시 썼다"})
+        put("검토", {"opinions": []})
+        put("협조", {"result": "보완 요청", "note": "8번째의 원값을 찾지 못했다"})
+        while flow.apply():
+            pass
+        f = flow.open_flows()[0]
+        self.assertEqual((f["stage"], flow.key(f), f["steps"][-1]["result"]), ("수정", "수정", "보완 요청"))
+        self.assertIn("8번째", f["given"])
+        put("수정", {"changes": [{"before": "", "after": "순위는 회사가 계산한 값이다.", "why": "원값을 밝힌다"}]})
+        flow.apply()
+        f = flow.open_flows()[0]
+        self.assertEqual((f["stage"], flow.key(f)), ("협조", "협조2"))
+        self.assertEqual(flow.apply(), 0)  # 먼저 쓴 협조 결정을 또 읽지 않는다
+        put("협조2", {"result": "반려", "note": "그래도 확인되지 않는다"})
+        flow.apply()
+        self.assertEqual(flow.open_flows(), [])
+
     def test_plan_fits_working_hours(self):
         at = lambda d, h, m: dt.datetime(2027, 1, d, h, m, tzinfo=KST)
         p = flow.schedule(at(4, 15, 30), at(5, 8, 30))  # 다음 날 나갈 문서는 오늘 퇴근 전에 마친다

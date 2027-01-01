@@ -1815,7 +1815,43 @@ def weekend_plan(D):
     D.memo(15 * 60 + 5, "hr_3", "hr_0", "주말 근무 편성안", f"이번 주에 크게 움직인 {teams}과 거시 2명, 당직 {len(duty)}명으로 잡았습니다. 토요일 {len(why)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명이고 나머지는 쉽니다.")
     D.add(15 * 60 + 12, "approve", "hr_0", "hr_3", "이슈가 있는 팀만 부르는 편성이네요. 그대로 합시다.", dur=1)
     D.say(15 * 60 + 14, "인사", f"[CPO 결정] 주말 근무: 토요일 {len(why)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명. {teams}, 거시, 당직.", ["hr_0", "hr_3"] + sun)
-    D.notices.append({"t": at(D.day, 15 * 60 + 20), "cat": "인사", "title": f"[인사] 이번 주말 근무 {len(why)}명", "body": f"장은 쉬지만 이슈는 이어진다. {teams}, 거시, 당직이 나온다. 나머지는 쉰다. 근무자: {', '.join(S[i]['title'] for i in sorted(why))}."})
+    D.notices.append({"t": at(D.day, 15 * 60 + 20), "cat": "인사", "title": f"[인사] 이번 주말 근무 {len(why)}명", "table": weekend_table(D),
+                      "body": f"장은 쉬지만 이슈는 이어진다. {teams}, 거시, 당직이 나온다. 근무는 이틀 모두 09:10부터 11시 무렵까지다. 표에 없는 사람은 쉰다. 사정이 있으면 오늘 퇴근 전에 조직·배치 담당에게 알려 달라."})
+    weekend_tell(D, why, sat.isoformat(), sund.isoformat())
+
+
+def weekend_table(D):
+    """주말 근무자 명단 표: 날마다, 팀마다 누가 나오는지."""
+    S, W, rows = D.S, D.st["weekend"], []
+    for day, who in sorted(W["days"].items()):
+        lab, team = f"{int(day[5:7])}.{int(day[8:])} {'월화수목금토일'[dt.date.fromisoformat(day).weekday()]}", {}
+        for i in who:
+            s = next((s for s in D.soc.stocks if s["ticker"] in S[i]["cover"]), None) if i in S else None
+            if i in S:
+                team.setdefault("당직" if W["why"][i] == "주말 당직" else f"{s['name']} 팀" if s else "거시", []).append(i)
+        for k in sorted(team, key=lambda k: (k == "당직", k == "거시", k)):
+            rows.append([lab, k, ", ".join(S[i]["title"].removeprefix(k.removesuffix("팀")).replace("리서치 어시스턴트", "RA").replace("담당 애널리스트", "담당").strip() for i in sorted(team[k], key=lambda i: (i.endswith("_ra"), not i.endswith("_sr"), not i.endswith(("_fin", "_fin_ra")))))])
+    return {"head": ["날", "팀", "나오는 사람"], "rows": rows}
+
+
+def weekend_tell(D, why, sat, sund):
+    """명단이 나오면 HR이 한 사람씩 쪽지로 알리고, 팀의 수석에게는 자리로 가서 직접 말한다."""
+    S, r, days, me = D.S, D.r, D.st["weekend"]["days"], "hr_3"
+    if me not in S:
+        return
+    YES = ["확인했습니다. 시간 맞춰 나가겠습니다.", "네, 알겠습니다. 월요일 보고에 쓸 것까지 챙겨 보겠습니다.", "나가겠습니다. 볼 자료를 미리 내려받아 두겠습니다.", "확인했습니다. 일요일 점심 약속은 그대로 지킬 수 있겠네요.", "네. 끝나는 대로 당직에게 넘기고 들어가겠습니다."]
+    for k, i in enumerate(x for x in sorted(why) if x != me):
+        when = "토요일과 일요일" if i in days[sund] else "토요일"
+        D.memo(15 * 60 + 22 + k // 2, me, i, "주말 근무 안내", f"{when} 09:10까지 나와 주세요. 11시 무렵이면 끝납니다. 모신 까닭은 이렇습니다. {why[i].replace('주말 당직', '이번 주말 당직 차례입니다')}. 사정이 있으면 오늘 퇴근 전에 말씀해 주세요. 바꿀 사람을 찾겠습니다.", cc=["hr_0"] if k == 0 else [])
+        if r.random() < .6:
+            D.memo(15 * 60 + 30 + r.randint(0, 110), i, me, "Re: 주말 근무 안내", r.choice([x for x in YES if "일요일" not in x] if i in days[sund] else YES))
+    for i in [i for i in days[sund] if i in S and i != me and (S[i]["cover"] or S[i]["room"] in ("macro_desk", "oil_desk"))]:  # 이틀 다 나오는 사람에게는 말로도 전한다
+        m = next((m for m in range(15 * 60 + 40, 18 * 60, 4) if D.free(me, m, m + 3) and D.free(i, m, m + 3)), None)
+        if m:
+            D.add(m, "consult", me, i, "주말 근무 때문에 직접 왔습니다.", dur=3, tag="주말 근무 안내",
+                  dlg=[["A", "쪽지 보셨죠? 이틀 다 부탁드리게 돼서 직접 말씀드리러 왔어요."], ["B", r.choice(["네, 봤습니다. 움직임이 컸으니 나와 봐야죠.", "봤어요. 일요일은 짧게 끝나는 거 맞죠?", "안 그래도 궁금해서 나오려고 했습니다."])],
+                       ["A", "일요일은 확인할 것만 보고 들어가시면 됩니다. 힘드시면 지금 말씀하셔도 돼요."], ["B", r.choice(["괜찮습니다. 월요일 아침 보고에 바로 쓰겠습니다.", "할 만합니다. 대신 다음 주는 쉬겠습니다.", "괜찮아요. 팀원들은 토요일만 나오게 해 주세요."])]])
+    D.say(15 * 60 + 34, "인사", f"조직·배치 담당이 주말 근무자 {len(why)}명에게 한 사람씩 쪽지를 보내고, 이틀 다 나오는 사람에게는 자리로 찾아가 알렸다.", [me])
 
 
 def day_docs(iso):
@@ -1860,6 +1896,12 @@ def weekend_work(D):
         return
     duty = next((i for i in who if i.startswith("comp_")), who[0])
     got = 0
+    hr_ = next((i for i in who if i.startswith("hr_")), None)
+    if hr_:  # 당직 HR이 아침에 한 번 더 알리고, 다 나왔는지 본다
+        D.dm(8 * 60 + 10, hr_, None, [(hr_, f"오늘 근무하시는 {len(who)}분, 09:10까지 자리에서 뵙겠습니다. 1층 정문은 열어 두었습니다."), (next(i for i in who if i != hr_), "네, 가는 길입니다.")], ch=f"grp:주말 근무-{day}", members=who)
+        D.say(9 * 60 + 18, "근무", f"[출근 확인] {S[hr_]['title']}이 자리를 돌아 주말 근무자 {len(who)}명이 모두 나온 것을 확인했다.", [hr_])
+        if "hr_0" in S:
+            D.memo(9 * 60 + 20, hr_, "hr_0", "주말 근무 출근 확인", f"{len(who)}명 모두 나왔습니다. 11시 무렵 정리하고 당직만 남겠습니다.")
     for k, i in enumerate(who):
         m = 9 * 60 + 10 + (k % 6) * 4
         j = None if W["why"].get(i) == "주말 당직" else council.judge(D, i, set())
@@ -2066,6 +2108,10 @@ def simulate(day, roster, stocks, cut=None):
         flow_on = old.get("pending", []) + [m for m in D.msgs if m["t"] > t0 and began(m) > t0]
         rec["messenger"] = sorted([m for m in old["messenger"] if m["t"] <= t0] + [m for m in flow_on if past(m)], key=lambda x: x["t"])
         rec["pending"] = [m for m in flow_on if not past(m) and past({"t": began(m)})]
+        for n_ in rec["notices"]:  # 표 없이 먼저 나간 명단 공지에는 같은 공지의 표를 붙인다
+            new = next((x for x in D.notices if x["title"] == n_["title"] and x.get("table")), None)
+            if new and not n_.get("table"):
+                n_.update(table=new["table"], body=new["body"])
         for k in TWICE:
             rec[k] = once(k, rec[k])  # 일정을 다시 짜면서 같은 일이 다른 시각에 또 잡힌 것을 뺀다
         mend(rec, D.ai)
@@ -2107,6 +2153,33 @@ def once(k, L):
     return out
 
 
+def heal(events, uni):
+    """회의의 제목과 내용을 맞춘다. 종목 회의인데 그 종목 말이 없으면 녹화를 두지 않고, 과의 다른 종목부터 정했으면 과의 회의로 적는다.
+    결정 문장이 중간에서 끊겼으면 그 회의에서 실제로 한 말로 되돌린다. 돌려주는 것: 고친 건수."""
+    import council
+    desk, dept, n = {s["name"]: s["desk"] for s in uni["stocks"] + uni.get("removed", [])}, {d["id"]: d["name"] for d in uni["desks"]}, 0
+    for e in events:
+        m = e["type"] == "meeting" and e.get("dlg") and re.match(r"(.+?) (심층 분석|긴급 점검 회의.*)$", e.get("title") or "")
+        before = (e.get("title"), str(e.get("dlg")))
+        if e["type"] == "meeting" and e.get("dlg"):
+            said = [x for _, x in e["dlg"] if "첫째, " not in x]
+            for d in e["dlg"]:
+                if "첫째, " in d[1]:
+                    a, _, b = d[1].partition("첫째, ")
+                    parts = [x.strip() for x in re.split(r"둘째, ", b)]
+                    whole = [next((council.polite(s) for s in said if len(x) > 12 and s[:12] == x[:12]), x) for x in parts]
+                    d[1] = a + "첫째, " + " 둘째, ".join(x.rstrip(" .") + "." if x.rstrip(" .")[-1:] not in "?!…" else x.rstrip(" .") for x in whole)
+        if m and m[1] in desk:
+            say = [x for _, x in e["dlg"]]
+            first = next((x for x in say if "첫째, " in x), "").split("둘째, ")[0]
+            if sum(m[1] in x for x in say) < 2 and not (first and m[1] in first):
+                e["dlg"], e["text"] = [], e["title"]
+            elif m[2] == "심층 분석" and first and min((k for k in desk if k in first), key=first.index, default="") != m[1]:  # 맨 먼저 나온 종목이 이 회의의 종목이 아니다
+                e["title"] = f"{dept[desk[m[1]]]}과 의견 회의"
+        n += before != (e.get("title"), str(e.get("dlg")))
+    return n
+
+
 def mend(rec, ai):
     """글자 수에 잘려 끝나지 않은 말을 그 사람이 쓴 온전한 말로 되돌린다 (2027-01-01 이전에 48자에서 잘린 것)."""
     full = {}
@@ -2116,6 +2189,7 @@ def mend(rec, ai):
             cut = t[:48].rstrip()
             full[cut[-16:]] = t[len(cut):]
     fix = lambda t: t.rstrip() + full[t.rstrip()[-16:]] if len(t) >= 40 and t.rstrip()[-16:] in full else t
+    heal(rec["events"], read_json(COMPANY / "universe.json"))
     for m in rec["messenger"]:
         m["text"] = fix(m["text"])
     for e in rec["events"]:

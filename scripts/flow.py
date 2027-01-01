@@ -286,9 +286,15 @@ AUTO = {"기안": _draft, "검토": _review, "수정": _revise, "협조": _compl
 WHO = {"기안": "author", "검토": "reviewer", "수정": "author", "협조": "partner", "결재": "approver"}
 
 
+def key(f):
+    """지금 단계의 결정 파일 이름. 컴플라이언스가 돌려보내 같은 단계를 다시 하면 수정2, 협조2 처럼 센다 (먼저 쓴 결정을 또 읽지 않게)."""
+    n = sum(s["step"] == f["stage"] for s in f["steps"])
+    return f["stage"] + (str(n + 1) if n else "")
+
+
 def _known(f):
     """작성자가 써도 되는 숫자: 받은 자료, 재무 근거, 인사이트 자료에 있는 것."""
-    return nums(" ".join([a for _, a, _ in f["facts"]] + f.get("evidence", [""])[:1] + [x[k] for x in f.get("ask", []) for k in ("q", "fact", "up", "down", "flip")] + list((f.get("material") or {}).values()) + [x for _, x in _team(f)]))
+    return nums(" ".join([f.get("given", "")] + [a for _, a, _ in f["facts"]] + f.get("evidence", [""])[:1] + [x[k] for x in f.get("ask", []) for k in ("q", "fact", "up", "down", "flip")] + list((f.get("material") or {}).values()) + [x for _, x in _team(f)]))
 
 
 def _clean(f, stage, d, banned):
@@ -319,8 +325,11 @@ def _clean(f, stage, d, banned):
         auto = _comply(f, banned)
         if auto["result"] == "보완 요청":  # 재무 근거가 빠졌으면 에이전트가 통과시켜도 돌려보낸다
             return {**out, "result": "보완 요청", "opinions": auto["opinions"], "note": auto["note"], "talk": talk or auto["talk"]}
+        if auto["result"] != "반려" and d.get("result") == "보완 요청" and not any(s["result"] == "보완 요청" for s in f["steps"]):  # 고치면 된다고 본 것은 한 번 돌려보낸다. 반려는 담당자의 판단 그대로 반려다 (오너 지시)
+            why = str(d.get("note") or "확인되지 않은 곳이 있다")
+            return {**out, "result": "보완 요청", "opinions": [{"kind": "보강", "target": "", "text": str(o.get("text", o) if isinstance(o, dict) else o)[:200]} for o in d.get("opinions") or []] or [{"kind": "보강", "target": "", "text": why}]}
         # 각주·표현 검사는 에이전트가 통과시켜도 다시 한다
-        return {**out, "result": "반려" if auto["result"] == "반려" or d.get("result") == "반려" else "협조", "note": auto["note"] if auto["result"] == "반려" else out["note"] or auto["note"]}
+        return {**out, "result": "반려" if auto["result"] == "반려" or d.get("result") in ("반려", "보완 요청") else "협조", "note": auto["note"] if auto["result"] == "반려" else out["note"] or auto["note"]}
     return {**out, "result": "반려" if d.get("result") == "반려" else "결재"}
 
 
@@ -342,6 +351,7 @@ def act(f, decision=None, now=None):
         s["changes"] = s.get("changes", []) + [{"before": "", "after": q["a"], "why": f"{T(q['by'])}의 물음에 한 답을 본문에 적는다."}]
         f["versions"].append({"v": len(f["versions"]) + 1, "by": f["author"], "at": at, "body": f["body"]})
     if stage == "기안":
+        f.setdefault("given", f["body"])  # 작성자에게 준 자료. 글이 새로 쓰인 뒤에도 숫자의 출처를 여기서 확인한다
         f["title"], f["body"], f["drafted_at"] = d.get("title", f["title"]), d.get("body", f["body"]), at
         f["versions"].append({"v": 1, "by": f["author"], "at": at, "body": f["body"]})
     if stage == "수정":
@@ -420,11 +430,11 @@ def advance(now=None):
         if f["stage"] in STEP and not f.get("late"):  # 정규 발행 전에 시작한 옛 문서: 남은 단계의 시각을 지금부터 다시 잡는다
             left = STEP[STEP.index(f["stage"]):]
             f["edition"], out = slot(now, edition_of(f["kind"], f["id"], f["tickers"]), 10 * len(left) + 5)
-            ready = (FLOW / "decide" / f"{f['id']}.{f['stage']}.json").exists()
+            ready = (FLOW / "decide" / f"{f['id']}.{key(f)}.json").exists()
             f["plan"], f["late"] = {**f["plan"], **schedule(now, out, left, now if ready else None)}, deadlines(out)
             write_json(FLOW / f"{f['id']}.json", f)
         while f["stage"] in STEP and f["plan"][f["stage"]] <= T:
-            dec, late = read_json(FLOW / "decide" / f"{f['id']}.{f['stage']}.json"), f["late"][f["stage"]]
+            dec, late = read_json(FLOW / "decide" / f"{f['id']}.{key(f)}.json"), f["late"][f["stage"]]
             if not dec and late > T:
                 break  # 리포트는 담당 직원(에이전트)이 쓴다. 발행 시각에 대려면 더 기다릴 수 없을 때만 규칙이 대신한다 (오너 지시)
             act(f, dec, now)
@@ -447,7 +457,7 @@ def todo():
         if "pen" not in f or (f["kind"] == "notes" and "material" not in f):
             _enrich(f)
             write_json(FLOW / f"{f['id']}.json", f)
-        out.setdefault(f"{f['stage']}|{f[WHO[f['stage']]]}", []).append(str((FLOW / f"{f['id']}.json").relative_to(DATA.parent)).replace("\\", "/"))
+        out.setdefault(f"{key(f)}|{f[WHO[f['stage']]]}", []).append(str((FLOW / f"{f['id']}.json").relative_to(DATA.parent)).replace("\\", "/"))
     return out
 
 
@@ -455,7 +465,7 @@ def apply():
     """에이전트가 쓴 결정으로 차례인 단계를 처리한다 (예정 시각을 기다리지 않는다. 결정이 있는 문서만)."""
     n = 0
     for f in (f for f in open_flows() if f["stage"] in STEP):
-        d = read_json(FLOW / "decide" / f"{f['id']}.{f['stage']}.json")
+        d = read_json(FLOW / "decide" / f"{f['id']}.{key(f)}.json")
         if d:
             act(f, d)
             n += 1
@@ -465,6 +475,8 @@ def apply():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "todo"
     if cmd == "todo":
+        while apply():  # 이미 써 둔 결정이 있으면 그 단계부터 넘긴다 (다시 쓰지 않게)
+            pass
         t = todo()
         print("차례인 일감", sum(map(len, t.values())), "건")
         for k, v in t.items():

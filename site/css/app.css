@@ -755,3 +755,6 @@ body.vv-off { translate: 0 var(--vvy, 0px); }
 }
 .co-sets.three { grid-template-columns: repeat(3, 1fr); } .rk-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 10px; } .rk-sum div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; } .rk-sum b { display: block; font-size: 21px; } .rk-sum span { font-size: 13px; color: var(--dim); }
 .power-row.dept { grid-template-columns: minmax(0, 1.2fr) 1fr 36px !important; cursor: default; }
+/* 메신저: 목록이 화면을 다 채우면 전체 페이지를 잡고 움직일 데가 없다. 네 줄 남짓만 보인다 */
+@media (max-width: 760px) { #page .ms { height: min(372px, 44vh); } #page .ms.open { height: min(450px, 53vh); } #page .who-l { max-height: 32vh; } }
+.ntb { font-size: 14.5px; margin: 8px 0; } .ntb td { vertical-align: top; } .ntb td:nth-child(-n+2), .ntb th { white-space: nowrap; } .ntb { width: 100%; } .ntb th, .ntb td { padding: 8px 6px; }

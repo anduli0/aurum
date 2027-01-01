@@ -100,6 +100,21 @@ class OwnVoice(unittest.TestCase):
         self.assertEqual([d[1] for d in e[0]["dlg"]], ["저라면 제 판단까지 쓰면 모호해집니다.", "파리 지사 운영 매니저는 표를 올려 주세요.", "부장님, 저는 못 합니다."])
 
 
+class MeetingTitle(unittest.TestCase):
+    def test_title_and_content_match(self):
+        import society
+        uni = {"stocks": [{"name": "크로거", "desk": "c"}, {"name": "케링", "desk": "c"}], "desks": [{"id": "c", "name": "소비재·럭셔리"}]}
+        mt = lambda title, *say: {"type": "meeting", "title": title, "text": "", "dlg": [["A", x] for x in say]}
+        E = [mt("크로거 심층 분석", "케링은 한 단계 낮추고 나머지는 기준대로 둡시다.", "크로거는 그대로 두시죠.", "크로거 거래량은 늘었습니다.", "정하겠습니다. 첫째, 케링은 한 단계 낮추고 나머지는 . 둘째, 크로거는 그대로 두시죠."),
+             mt("크로거 심층 분석", "결론부터 짧게.", "반대 의견도 적어 둡시다."),
+             mt("케링 심층 분석", "케링은 낮춥시다.", "케링 현금은 늘었습니다.", "정하겠습니다. 첫째, 케링은 낮춥시다.")]
+        society.heal(E, uni)
+        self.assertEqual([e["title"] for e in E], ["소비재·럭셔리과 의견 회의", "크로거 심층 분석", "케링 심층 분석"])
+        self.assertEqual(E[0]["dlg"][-1][1], "정하겠습니다. 첫째, 케링은 한 단계 낮추고 나머지는 기준대로 둡시다. 둘째, 크로거는 그대로 두시죠.")
+        self.assertEqual((E[1]["dlg"], len(E[2]["dlg"])), ([], 3))
+        self.assertEqual(society.heal(E, uni), 0)
+
+
 class Polite(unittest.TestCase):
     def test_polite(self):
         import council

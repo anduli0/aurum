@@ -218,7 +218,8 @@ def judge(D, i, used, focus=None, want=None):
     fit = True
     if focus:  # 한 종목을 파는 회의: 에이전트의 판단이 그 종목 이야기일 때만 쓴다 (다른 종목 판단을 들고 오지 않는다)
         nm = next((x["name"] for x in D.soc.stocks if x["ticker"] == focus), focus)
-        fit = any(w in " ".join(str(ai.get(k) or "") for k in ("meeting_topic", "meeting_line", "meeting_why")) for w in (nm, focus))
+        say = f"{ai.get('meeting_topic') or ''} {ai.get('meeting_line') or ''}"
+        fit = nm in say and not any(x["name"] in say for x in D.soc.stocks if x["ticker"] != focus)
     if fit and ai.get("meeting_why") and ai.get("meeting_line") and "ai" + i not in used and not want:
         return {"key": "ai" + i, "subj": ai.get("meeting_topic") or subject(D, i, ai), "pos": polite(ai["meeting_line"]), "why": dot(ai["meeting_why"]), "flip": dot(ai.get("meeting_flip")) or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": polite(ai["meeting_line"]).rstrip("."), "do": "근거 자료 정리"}
     if want and ":" in want:  # 맡은 업무 지시
