@@ -25,6 +25,7 @@ import coach
 import hr
 import attend
 import orgnews
+import remarks
 import rulebook
 import tf
 import people
@@ -1960,16 +1961,6 @@ def simulate(day, roster, stocks, cut=None):
         if "likes" not in n_:
             r2 = rng("notice", iso, n_["title"])
             n_["likes"] = r2.randint(*{"식당": (30, 70), "포상": (70, 140), "인사": (20, 60), "HR": (25, 60), "교육": (8, 24)}.get(n_["cat"], (5, 30)))
-            who = r2.sample([i for i in soc.S if not soc.S[i].get("branch")], 2)
-            say = {"식당": ["B 메뉴 줄이 길겠네요.", "오늘은 한식으로 갑니다."], "포상": ["축하드립니다!", "받을 분이 받으셨네요."], "인사": ["환영합니다.", "자리 안내는 누가 하나요?"], "HR": ["답변 감사합니다.", "결과도 공지해 주세요."], "교육": ["신청했습니다.", "녹화본도 부탁드려요."]}.get(n_["cat"], ["확인했습니다.", "공유 감사합니다."])
-            n_["comments"] = [{"by": w, "text": t_} for w, t_ in zip(who, say)][:r2.randint(1, 2)]
-            # 대댓글: 공지를 낸 부서가 답하고, 처음 쓴 사람이 다시 잇기도 한다
-            host = {"식당": "admin_0", "교육": "brief_2"}.get(n_["cat"], "hr_4")
-            back = {"식당": ["두 줄로 나눠 드리겠습니다. 12시 반이 가장 한가합니다.", "다음 주 식단도 금요일에 올리겠습니다."], "포상": ["수상 소감은 사내 기록에 올려 두었습니다.", "다음 달도 기대하겠습니다."],
-                    "인사": ["자리 안내는 HR이 함께 다닙니다.", "궁금한 점은 2층 HR로 오시면 됩니다."]}.get(n_["cat"], ["의견 고맙습니다. 반영하겠습니다.", "자세한 것은 쪽지로 답드리겠습니다."])
-            for k_, c_ in enumerate(n_["comments"]):
-                if host in soc.S and c_["by"] != host and r2.random() < .65:
-                    c_["re"] = [{"by": host, "text": back[k_ % len(back)]}] + ([{"by": c_["by"], "text": r2.choice(["네, 고맙습니다!", "확인했습니다.", "빠르시네요. 감사합니다."])}] if r2.random() < .5 else [])
     for p_ in D.board:  # 게시판의 대댓글
         r3 = rng("board_re", iso, p_["title"])
         p_["comments"] = [{"text": c_, "re": [talk.reply(r3, p_["cat"]) for _ in range(r3.randint(1, 2))]} if isinstance(c_, str) and not c_.startswith("HR") and r3.random() < .45 else c_ for c_ in p_.get("comments", [])]
@@ -2006,6 +1997,7 @@ def simulate(day, roster, stocks, cut=None):
         rec["pending"] = [m for m in flow_on if not past(m) and past({"t": began(m)})]
         council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
+    remarks.apply(D, rec["notices"], iso)  # 글에 맞는 댓글을 성격에 맞는 사람이 단다
     if dec:
         rec["ai"]["from"] = (old or {}).get("ai", {}).get("from") or dec["decided_at"]
         rec["ai"]["last"] = dec["decided_at"]

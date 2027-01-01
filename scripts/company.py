@@ -7,7 +7,7 @@ from common import DATA, COMPANY, now_kst, read_json, rng, write_json
 W = 1300                  # 층 평면의 최대 너비
 CORR_H = 70               # 복도
 TALL, LOW = 352, 222      # 방 높이: 자리가 여러 줄인 층과 아닌 층
-TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "F"}, {"5F", "F"}
+TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "F", "PH"}, {"5F", "F"}
 X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
@@ -21,7 +21,7 @@ FLOORS = [
         ("bot", "rest_12", "직원 휴게실", "lounge", 150)]),
     ("PH", "회장실", "회장 집무실, 비서실, 접견실", [
         ("top", "chair_sec", "비서실", "team", 220),  # 회장 집무실 앞 대기실 겸 비서실
-        ("top", "chair_office", "회장 집무실", "office", 470),
+        ("top", "chair_office", "회장 집무실", "office", 600),
         ("top", "reception_room", "접견실", "meeting", 330),
         ("bot", "ph_lounge", "라운지", "pantry", 300)]),
     ("12F", "임원층", "부회장실, C-Level 2실", [
@@ -697,7 +697,11 @@ def layout_portrait(by):
                 sw = 180 if len(members_of.get(s_, [])) > 2 else 170
                 size[s_] = [150, LOW] if s_ == "hall_foyer" else list(room_size("team", sw, LOW, members_of.get(s_, [])))
                 size[off][0] = PW - size[s_][0] - 10
-                units.append([s_, off])
+                if off == "chair_office":  # 회장 집무실은 회사에서 가장 큰 방이다. 비서실이 그 앞을 가로막고, 비서실 안쪽 문으로만 들어간다
+                    size[s_], size[off] = [PW, LOW], [PW, 420]
+                    units += [[s_], [off]]
+                else:
+                    units.append([s_, off])
                 used |= {s_, off}
             elif rid == "canteen" and "kitchen" in size:
                 size["canteen"], size["kitchen"] = [PW - 85, 460], [75, 460]  # 주방은 절반 폭으로 줄여 식당 옆에 붙인다 (오너 지시: 배식구로 이어져야 한다)
@@ -733,6 +737,8 @@ def layout_portrait(by):
             for k, i in enumerate(grow):
                 size[i][0] += spare // len(grow) + (spare % len(grow) if k == 0 else 0)
             row_h, x = max(size[i][1] for i in ids), X0p
+            if ids == ["chair_office"]:  # 비서실과 벽을 맞댄다 (사이에 복도가 없다)
+                row_y -= AISLE + 8 - 10
             for rid in ids:
                 rtype, w2, h2, mem = kind[rid], size[rid][0], row_h, members_of.get(rid, [])
                 pad = row_h - WC[1] if rtype == "wc" else 0
@@ -761,6 +767,12 @@ def layout_portrait(by):
                 x += w2 + 10
             row_y += AISLE + row_h + 8
         gate_rooms(rs)
+        for o in (r for r in rs if r["id"] == "chair_office"):
+            s_ = next(r for r in rs if r["id"] == "chair_sec")
+            sx, sy, sw, sh = s_["rect"]
+            o.update(via="chair_sec", cy=s_["cy"], door=[o["rect"][0] + o["rect"][2] // 2, o["rect"][1]], visit=[o["rect"][0] + o["rect"][2] // 2, o["seats"][0]["y"] + 84] if o["seats"] else o["visit"],
+                     wait=[[sx + sw - 24 - i * 26, sy + sh - 20] for i in range(4)])
+            s_["gate_of"] = "chair_office"
         row_y, row_h = row_y - AISLE - 8 - row_h, row_h  # 마지막 줄의 위치 (아래 높이 계산에 쓴다)
         tail = fid in ("3F", "A3")  # 복도 끝에 건너가는 문이 있는 층
         H = row_y + AISLE + row_h + (78 if tail else 16)
@@ -842,6 +854,8 @@ def seats(room, members, by):
     if room["type"] == "office":
         sid = members[0]
         by[sid]["seat"] = [room["id"], 0]
+        if room["id"] == "chair_office":  # 회장: 방 안쪽 깊숙이 앉고, 앞을 넓게 비워 접견석을 둔다
+            return [{"id": sid, "x": x + w // 2, "y": y + 142, "big": True, "grand": True}]
         return [{"id": sid, "x": x + w // 2, "y": y + h // 2 - 12, "big": True}]
     if room["type"] == "reception":  # 안내 데스크 뒤에 나란히 앉는다
         out = []

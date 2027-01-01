@@ -67,6 +67,17 @@ class TaskForce(unittest.TestCase):
         self.assertFalse(tf.decide("a", {"members": ["b", "d"]}, S, [{"lead": "x", "members": []}] * 2)[0])  # 도는 TF가 이미 둘
 
 
+class Remarks(unittest.TestCase):
+    def test_comments_fit_the_notice(self):
+        import remarks
+        S = {"hr_1": {"title": "성과평가 담당", "rank": "매니저", "personality": ["차분함"]}, **{f"p{k}": {"title": f"직원{k}", "rank": "애널리스트", "personality": [p]} for k, p in enumerate(("다정함", "꼼꼼함", "유머러스", "직설적", "과묵함"))}}
+        said = [c["text"] for d in range(9) for c in remarks.write({"title": "[인사] 분기 성과 평가", "body": "", "cat": "인사"}, S, f"2027-01-0{d + 1}")]
+        self.assertTrue(said and not any("환영" in x or "자리 안내" in x for x in said))
+        self.assertEqual(remarks.write({"title": "엘리베이터 점검", "body": "", "cat": "시설"}, S, "2027-01-01"), [])  # 맞는 말이 없으면 달지 않는다
+        menu = [c["text"] for d in range(9) for c in remarks.write({"title": "[식당] 오늘 점심", "body": "A 한식 비빔밥 / B 일품 돈가스 / C 샐러드", "cat": "식당"}, S, f"2027-01-0{d + 1}")]
+        self.assertTrue(any("비빔밥" in x for x in menu))
+
+
 class Polite(unittest.TestCase):
     def test_polite(self):
         import council

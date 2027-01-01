@@ -49,6 +49,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "tf": null 또는 {"name": "TF 이름(12자 이내, 예: 관세 영향 점검)", "task": "맡을 일 한 문장", "members": ["함께할 사람의 id 2~5명. candidates 에 있는 사람, 다른 부서 사람이 한 명 이상"], "days": 근무일 3~15, "why": "왜 부서를 넘어 함께 풀어야 하는지 한 문장. world 나 오늘 실제로 본 일에서 나와야 한다"}. 내 팀만으로는 못 푸는 일이 실제로 있을 때만 내고 대개는 null 이다. HR이 상태를 보고 정한다. brief 에 tf 가 있으면 너는 지금 그 TF에 들어가 있다: 본업과 함께 그 일을 생각하고 TF 회의에서 그 일의 판단을 낸다,
  "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. note_task.material 가운데 네 연구실의 눈으로 볼 만한 것을 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
+ "comments": [] 또는 [{"on": "brief 의 notices 에 있는 공지 제목 그대로", "text": "그 공지를 읽고 다는 댓글 한두 문장(60자 이내)"}] 최대 1개. 그 글의 내용에 대한 네 생각이나 질문이어야 하고, 네 성격이 드러나야 한다. 인사말뿐인 댓글은 쓰지 않는다. 할 말이 없으면 빈 목록,
  "rest": true 또는 false,
  "leave": null 또는 {"kind": "야근|조기 퇴근|오후 반차", "at": "HH:MM (야근이면 끝낼 시각, 아니면 나가는 시각)", "why": "한 문장"}. 본사 퇴근은 19:30이다. 남은 일이 실제로 있으면 야근을, 할 일을 마쳤거나 지쳤거나 볼일이 있으면 먼저 가는 것을 네 성격대로 정한다. 눈치 볼 일이 아니다. 대개는 null,
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
@@ -151,6 +152,12 @@ def brief(day=None):
     rel = st.get("rel", {})
     inputs = read_json(DATA / "society" / "inputs" / f"{day.isoformat()}.json") or {}
     news = [it["text"] for it in inputs.get("items", [])]
+    NOTE, seen_ = [], set()  # 댓글을 달 만한 공지: 오늘 것, 없으면 어제 것. 비슷한 채용 공지는 하나만
+    for n in reversed((read_json(DATA / "society" / "days" / f"{day.isoformat()}.json") or {}).get("notices", [])):
+        k = re.sub(r"\[[^\]]*\]|\d+|\S+ 팀", "", n["title"]).strip()
+        if k not in seen_ and n.get("cat") != "브리핑":
+            seen_.add(k)
+            NOTE.append({"title": n["title"], "body": n["body"][:110]})
     culture = read_json(COMPANY / "culture.json") or {}
     sched = {}
     ev = read_json(DATA / "events" / f"{(day - dt.timedelta(days=7)).isoformat()}.json")  # 지난주 같은 요일 일정으로 오늘의 대략적인 일정을 알려 준다
@@ -206,6 +213,9 @@ def brief(day=None):
             me["tf"] = tf.of(g, day)
         if note_due(S[g], S, day):
             me["note_task"] = {"lab": S[g]["title"], "material": note_material(S[g], stocks)}
+        if NOTE:
+            k0 = sum(map(ord, g)) % len(NOTE)  # 사람마다 보는 공지가 조금씩 다르다
+            me["notices"] = [NOTE[(k0 + q) % len(NOTE)] for q in range(min(3, len(NOTE)))]
         me["lessons"] = list(dict.fromkeys(x["lesson"] for x in memory(g, day)[:-7] if x.get("lesson")))[-12:]  # 오래 쌓인 교훈: 이 사람을 이 사람이게 하는 것
         # 상황 서명: 기분, 오늘 일어난 일, 소식이 그대로면 다시 판단하지 않는다 (기분은 10점 단위로만 본다)
         sig = hashlib.sha256(repr((round((me["mood"] or 0) * 10), round((me["stress"] or 0) * 10), me["today_so_far"], news, me["schedule_hint"], me["feedback"], [x[1] for x in issues.of(S[g], stocks)[:3]])).encode()).hexdigest()[:12]
@@ -316,6 +326,7 @@ def check(day=None):
             dm = p.get("dm")
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
                 clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 2)}
+            clean["comments"] = [{"on": str(c["on"]), "text": str(c["text"])[:80]} for c in p.get("comments") or [] if isinstance(c, dict) and c.get("on") and len(str(c.get("text") or "")) >= 6][:1]
             lv = p.get("leave")
             if isinstance(lv, dict) and lv.get("kind") in ("야근", "조기 퇴근", "오후 반차") and not roster[i].get("branch"):
                 hh = re.match(r"(\d{1,2}):(\d{2})", str(lv.get("at") or ""))
