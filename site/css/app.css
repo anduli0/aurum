@@ -689,3 +689,4 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 .da-r { margin-left: auto; text-align: right; white-space: nowrap; line-height: 1.3; } .da-r small { display: block; font-size: 13.5px; } .desk-acc > .cards { padding: 14px; }
 .top .find, .top .lamp { background: rgba(255,255,255,.08); border-color: rgba(226,194,122,.45); color: #eef1f6; } .top .find svg { stroke: #e2c27a; } .top .lamp span { color: #eef1f6; }
 :root { --sat: env(safe-area-inset-top, 0px); } @media (max-width: 760px) { .floor-wrap.all { padding-top: env(safe-area-inset-top); box-sizing: border-box; } } /* 한눈에 보기: 맨 위의 엘리베이터가 상태 표시줄에 가리지 않게 */
+.pop { z-index: 95; } /* 한눈에 보기(90) 위에 엘리베이터 층 버튼 창이 뜬다 */
