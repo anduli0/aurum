@@ -126,13 +126,13 @@ function presence(W, TL, id) {
   if (night) out.push([1235 + r() * 30, 1450]); // 20:35부터: 유럽 장을 이어 보고 개장을 준비한다
   return out;
 }
-const WALK = .6, STREET = .45; // 로비를 지나는 시간, 거리에서 정문까지 걷는 시간(분)
+const STREET = .45, walk = () => Math.min(3.5, Math.max(.12, .05 * PACE.w)); // 거리에서 정문까지 걷는 시간과 로비를 지나는 시간(분). 빠르게 다시 볼 때는 로비를 3초쯤에 지나게 늘린다
 
 // 빌딩 앞 거리: 지금 출근하거나 퇴근하는 사람만. f 는 0(길 끝) → 1(정문)
 export function commuters(W, TL, T) {
   const out = [];
   for (const [id, l] of TL.pres) if (W.staff.get(id).tz_off == null) for (const [a, b] of l) {
-    const i = a - WALK - STREET, o = b + WALK;
+    const i = a - walk() - STREET, o = b + walk();
     if (a > 0 && T >= i && T < i + STREET) out.push({ id, dir: 'in', f: (T - i) / STREET });
     if (b < 1440 && T >= o && T < o + STREET) out.push({ id, dir: 'out', f: 1 - (T - o) / STREET });
   }
@@ -199,7 +199,7 @@ function buildBreaks(W, TL) {
 }
 
 // 지금 이 사람이 말하는 줄. 대본을 구간 길이로 고르게 나눈다
-export const PACE = { x: 1 }; // 화면이 흐르는 빠르기(실시간 1). office.js 가 알려 준다
+export const PACE = { x: 1, w: 1 }; // 화면이 흐르는 빠르기(실시간 1). office.js 가 알려 준다
 function lineOf(iv, dlg, T) {
   if (!dlg || !dlg.length) return null;
   // 한 마디는 실제 시간으로 4.5초쯤. 실시간에서 다음 말까지 몇 분씩 비지 않게 하고, 다 말하면 잠깐 쉬었다가 다시 나눈다
@@ -225,8 +225,8 @@ export function stateAt(W, TL, id, T) {
   if (!now && !iv) {
     for (const [a, b] of pres) {
       const D = W.door(s);
-      if (a > 0 && T >= a - WALK && T < a) return { floor: D.floor, x: D.lift[0], y: D.lift[1], from: D.gate, commute: 'in', f: (T - a + WALK) / WALK, seat: D.floor === home.floor ? [seat.x, seat.y] : null, why: '출근 중' };
-      if (T > b && T <= b + WALK) return { floor: D.floor, x: D.gate[0], y: D.gate[1], from: D.lift, commute: 'out', f: (T - b) / WALK, why: '퇴근' };
+      if (a > 0 && T >= a - walk() && T < a) return { floor: D.floor, x: D.lift[0], y: D.lift[1], from: D.gate, commute: 'in', f: (T - a + walk()) / walk(), seat: D.floor === home.floor ? [seat.x, seat.y] : null, why: '출근 중' };
+      if (T > b && T <= b + walk()) return { floor: D.floor, x: D.gate[0], y: D.gate[1], from: D.floor === home.floor ? [seat.x, seat.y] : D.lift, commute: 'out', f: (T - b) / walk(), why: '퇴근' };
     }
     const N = s.nights || [], next = pres.find(([a]) => a > T);
     const off = (TL.att?.get(id) || []).find(e => e.kind === '연차' || (e.kind === '오전 반차') === !!next); // 왜 비었는지

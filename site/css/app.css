@@ -735,3 +735,4 @@ a.sr-row { display: flex; text-decoration: none; color: inherit; } .news-i.pin {
 body.vv-off { translate: 0 var(--vvy, 0px); }
 .found { animation: found 2.4s ease-out; } @keyframes found { 0%, 55% { box-shadow: 0 0 0 3px rgba(201,162,75,.75); background: #fffaf0; } 100% { box-shadow: 0 0 0 3px rgba(201,162,75,0); } } .news-i, .art { scroll-margin-top: calc(var(--top-h, 110px) + 52px); } @media (max-width: 760px) { .news-i, .art { scroll-margin-top: 54px; } }
 #dl { flex-wrap: wrap !important; overflow: visible; } .team-line + .desk-now { margin-top: 14px; }
+.pc-go { justify-content: center; }

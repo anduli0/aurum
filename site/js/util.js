@@ -222,7 +222,7 @@ document.addEventListener('scroll', e => { if (e.target.id === 'page' || e.targe
 document.addEventListener('pointerdown', e => {
   if (e.pointerType !== 'touch') { TAP = null; return; }
   const p = document.getElementById('pop');
-  TAP = { x: e.clientX, y: e.clientY, t: performance.now(), bad: !e.isPrimary || performance.now() - SLID < 200 || !!(p && !p.hidden && !p.contains(e.target)) };
+  TAP = { x: e.clientX, y: e.clientY, t: performance.now(), bad: !e.isPrimary || performance.now() - SLID < 200 || !!(p && !p.hidden && !p.contains(e.target) && !e.target.closest?.('.bld-stage')) };
 }, true);
 document.addEventListener('pointermove', e => { if (TAP && Math.hypot(e.clientX - TAP.x, e.clientY - TAP.y) > 10) TAP.bad = true; }, { passive: true, capture: true });
 document.addEventListener('click', e => {

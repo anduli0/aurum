@@ -30,6 +30,11 @@ let SEE = null; // 지금 화면에 보이는 범위 (층 좌표)
 let NOTEAM = null; // 들어가 있는 팀 구획: 팀 이름도 문 위에 적는다
 let NOPLATE = null; // 들어가 있는 방: 방 이름은 문 위에 따로 적는다
 let LOOK = null; // 지사 인테리어 (없으면 본사 기본)
+// 지사의 드나드는 자리: 엘리베이터 대신 지구본을 걸어 둔다
+function exitGlobe(c, x, y, r) {
+  c.fillStyle = '#1f5f8f'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = '#e2c27a'; c.lineWidth = 2; c.stroke(); c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.55)';
+  c.beginPath(); c.ellipse(x, y, r * .42, r, 0, 0, 7); c.stroke(); c.beginPath(); c.ellipse(x, y, r, r * .36, 0, 0, 7); c.stroke(); c.beginPath(); c.moveTo(x, y - r); c.lineTo(x, y + r); c.stroke();
+}
 // 세로 배치의 바탕: 왼쪽 세로 복도, 방 줄마다 가로 통로, 복도 위 끝에 엘리베이터, 아래 끝에 정문이나 건너가는 문
 function spineBg(c, fl, sky) {
   const [sx, sw] = fl.spine, mx = sx + sw / 2, run = THEME[fl.id]?.runner || '#7a2a2f';
@@ -50,9 +55,10 @@ function spineBg(c, fl, sky) {
   }
   for (const [col, d] of [['#c9a24b', 1], [run, 0]]) { c.fillStyle = col; c.fillRect(mx - 8 - d, 70, 16 + d * 2, fl.h - 70); for (const y of fl.aisles) c.fillRect(mx, y - 8 - d, fl.w - mx - 16 + d, 16 + d * 2); }
   c.fillStyle = '#3a3128'; c.fillRect(0, 0, fl.w, 70); // 엘리베이터 홀
+  if (fl.branch) exitGlobe(c, mx, 36, 25); else {
   c.fillStyle = '#6e5527'; rr(c, mx - 31, 3, 62, 67, 4); c.fill(); c.fillStyle = '#d2ad5c'; rr(c, mx - 28, 25, 27, 45, 2); c.fill(); rr(c, mx + 1, 25, 27, 45, 2); c.fill(); c.fillStyle = '#8e6f33'; c.fillRect(mx - 1, 25, 2, 45);
-  c.fillStyle = '#17140f'; rr(c, mx - 28, 5, 56, 18, 3); c.fill(); c.fillStyle = '#ffb35c'; c.font = '700 14px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, mx, 19);
-  c.fillStyle = '#e2c27a'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'left'; c.fillText(fl.name, sx + sw + 14, 30); c.font = '500 9.4px "Pretendard Variable"'; c.fillStyle = '#b9ad97'; c.fillText('◀ 엘리베이터: 누르면 다른 층으로', sx + sw + 14, 49);
+  c.fillStyle = '#17140f'; rr(c, mx - 28, 5, 56, 18, 3); c.fill(); c.fillStyle = '#ffb35c'; c.font = '700 14px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, mx, 19); }
+  c.fillStyle = '#e2c27a'; c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'left'; c.fillText(fl.name, sx + sw + 14, 30); c.font = '500 9.4px "Pretendard Variable"'; c.fillStyle = '#b9ad97'; c.fillText(fl.branch ? '◀ 지구본: 누르면 다른 지사로' : '◀ 엘리베이터: 누르면 다른 층으로', sx + sw + 14, 49);
   const p = fl.bridge; if (!p) return;
   c.fillStyle = '#17140f'; rr(c, sx - 2, p[1] - 22, sw + 4, 50, 4); c.fill(); c.strokeStyle = fl.id[0] === 'A' ? '#8fb3a0' : '#c9a24b'; c.lineWidth = 2; c.stroke();
   c.fillStyle = sky; c.fillRect(sx + 4, p[1] - 4, sw / 2 - 6, 26); c.fillRect(mx + 2, p[1] - 4, sw / 2 - 6, 26);
@@ -85,11 +91,12 @@ function paintBackground(fl, hour, books, w) {
   c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(80.5, cy + ch / 2 - 8.5, fl.w - 81, 17);
   // 엘리베이터
   c.fillStyle = '#3a3128'; c.fillRect(0, cy - 44, 80, ch + 84);
+  if (fl.branch) { exitGlobe(c, 40, cy + ch / 2, 28); c.fillStyle = '#e2c27a'; c.textAlign = 'center'; c.font = '700 10.5px "Pretendard Variable"'; c.fillText('다른 지사', 40, cy + ch + 32); } else {
   c.fillStyle = '#6e5527'; rr(c, 3, cy - 18, 74, ch + 36, 3); c.fill(); c.fillStyle = '#d2ad5c'; rr(c, 6, cy - 15, 33, ch + 30, 2); c.fill(); rr(c, 41, cy - 15, 33, ch + 30, 2); c.fill();
   c.fillStyle = '#8e6f33'; c.fillRect(39, cy - 15, 2, ch + 30);
   c.fillStyle = '#17140f'; rr(c, 6, cy - 42, 68, 21, 3); c.fill();
   c.fillStyle = '#ffb35c'; c.font = '700 15px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(fl.id, 40, cy - 26.5);
-  c.fillStyle = '#e2c27a'; c.font = '700 10.5px "Pretendard Variable"'; c.fillText('엘리베이터', 40, cy + ch + 32);
+  c.fillStyle = '#e2c27a'; c.font = '700 10.5px "Pretendard Variable"'; c.fillText('엘리베이터', 40, cy + ch + 32); }
   if (fl.id === '1F') { // 정문과 사훈
     c.fillStyle = '#17140f'; rr(c, fl.w - 74, cy - 44, 70, ch + 60, 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.stroke();
     c.fillStyle = skyc; c.fillRect(fl.w - 66, cy - 8, 25, ch + 16); c.fillRect(fl.w - 38, cy - 8, 25, ch + 16); c.fillStyle = '#c9a24b'; c.fillRect(fl.w - 44, cy + 24, 2, 18); c.fillRect(fl.w - 37, cy + 24, 2, 18);
@@ -536,21 +543,21 @@ export async function viewFloor(main, fid, q) {
     if (m === 'sad' || m === 'stern') return show >= .38 ? m : null;
     return m || temper(id); };
   const idx = ORDER.indexOf(fid), br = fl.branch;
-  const near = k => ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
+  const near = k => idx >= 0 && ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
   const keep = !q.get('t') && KEEP && days.includes(KEEP.day) ? KEEP : null; // 다시 보던 시각이 있으면 다른 층에서도 그 시각을 이어 본다
   const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 60, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
-      ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}<span class="fid">${fid}</span><div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
+      ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}${br ? '' : `<span class="fid">${fid}</span>`}<div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
       <div class="nav">${br ? '' : '<a class="btn ghost" href="#/">빌딩으로</a>'}
         ${near(idx - 1) ? `<a class="btn ghost" href="#/floor/${near(idx - 1)}" aria-label="위층">▲ ${near(idx - 1)}</a>` : ''}
         ${idx >= 0 && near(idx + 1) ? `<a class="btn ghost" href="#/floor/${near(idx + 1)}" aria-label="아래층">▼ ${near(idx + 1)}</a>` : ''}</div>
     </div>
     <div class="office-wrap">
       <div>
-        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allf" id="allf" hidden>한눈에 보기</button><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
+        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allf" id="allf" hidden>한눈에 보기</button><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${br ? esc(fl.name.replace(' 지사', '')) : fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
@@ -737,19 +744,26 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
         if (jump) { a.x = S0.x; a.y = S0.y; }
         actors.set(id, a);
       }
-      const tgt = here && S0.commute === 'in' && S0.seat ? S0.seat : here ? [S0.x, S0.y + (S0.commute ? hash(id) % 22 - 11 : 0)] : (fid === '1F' || fid === 'A1') && /퇴근|오후 반차/.test(S0.why) && W.door(W.staff.get(id)).floor === fid ? W.door(W.staff.get(id)).gate : elev;
+      if (here && S0.commute) { // 로비를 지나는 사람의 자리는 시각이 정한다. 화면을 나갔다 와도 같은 길을 다시 걷지 않는다
+        const P = [S0.from, ...route(fl, S0.from, S0.commute === 'in' && S0.seat ? S0.seat : [S0.x, S0.y])], L = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1]));
+        let left = S0.f * L.reduce((x, y) => x + y, 0), i = 0; while (i < L.length - 1 && left > L[i]) left -= L[i++];
+        const [A, B] = [P[i], P[i + 1]], k = L[i] ? Math.min(1, left / L[i]) : 1, dx = B[0] - A[0], dy = B[1] - A[1];
+        Object.assign(a, { x: A[0] + dx * k, y: A[1] + dy * k + hash(id) % 22 - 11, path: [], key: '', vis: true, moving: true, leave: false, dir: Math.abs(dx) > Math.abs(dy) ? 'side' : dy < 0 ? 'back' : 'front', flip: dx < 0, state: S0, here: true }); a.phase += dt * 7.5;
+        continue;
+      }
+      const tgt = here ? [S0.x, S0.y] : (fid === '1F' || fid === 'A1') && /퇴근|오후 반차/.test(S0.why) && W.door(W.staff.get(id)).floor === fid ? W.door(W.staff.get(id)).gate : elev;
       a.leave = !here;
       const key = tgt.map(Math.round).join(',');
-      if (jump) { a.x = tgt[0]; a.y = tgt[1]; a.path = []; a.vis = here; a.key = key; if (S0.commute) { a.x = S0.from[0] + (tgt[0] - S0.from[0]) * S0.f; a.path = [tgt]; } }
+      if (jump) { a.x = tgt[0]; a.y = tgt[1]; a.path = []; a.vis = here; a.key = key; }
       else if (key !== a.key) { a.key = key; a.path = route(fl, [a.x, a.y], tgt); if (here) a.vis = true; }
       a.moving = false;
       if (a.path.length) {
-        const p = a.path[0], dx = p[0] - a.x, dy = p[1] - a.y, d = Math.hypot(dx, dy), hurry = S0.commute || a.leave ? 2.3 : 1, step = sp * dt * hurry; // 출퇴근길에는 걸음이 빠르다
+        const p = a.path[0], dx = p[0] - a.x, dy = p[1] - a.y, d = Math.hypot(dx, dy), hurry = a.leave ? 2.3 : 1, step = sp * dt * hurry; // 출퇴근길에는 걸음이 빠르다
         if (d <= step) { a.x = p[0]; a.y = p[1]; a.path.shift(); }
         else { a.x += dx / d * step; a.y += dy / d * step; a.moving = true; a.dir = Math.abs(dx) > Math.abs(dy) ? 'side' : dy < 0 ? 'back' : 'front'; a.flip = dx < 0; }
-        a.phase += dt * 4.4 * (S0.commute || a.leave ? 1.7 : 1);
+        a.phase += dt * 4.4 * (a.leave ? 1.7 : 1);
       }
-      if (!a.path.length && (!here || S0.commute && !S0.seat)) a.vis = false; // 정문에 닿으면 나가고 엘리베이터에 닿으면 탄다. 시간이 남았다고 그 앞에 서 있지 않는다
+      if (!a.path.length && !here) a.vis = false; // 정문에 닿으면 나가고 엘리베이터에 닿으면 탄다. 시간이 남았다고 그 앞에 서 있지 않는다
       a.state = S0; a.here = here;
     }
   }
@@ -895,7 +909,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       for (const a of actors.values()) if (a.vis && !a.path.length) { const g = c.createRadialGradient(a.x, a.y - 20, 2, a.x, a.y - 20, 50); g.addColorStop(0, 'rgba(255,214,140,.2)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(a.x - 50, a.y - 70, 100, 100); }
     }
     if (!present && fl.spine) { // 세로 배치: 엘리베이터 홀 벽에 적는다 (자리와 이름표를 가리지 않게)
-      c.fillStyle = '#ffb35c'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(TL.wd === 0 ? '일요일, 사무실이 비어 있습니다' : '지금은 이 층에 아무도 없습니다', fl.spine[0] + fl.spine[1] + 14, 64);
+      c.fillStyle = '#ffb35c'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(TL.wd === 0 ? '일요일, 사무실이 비어 있습니다' : fl.branch ? '지금은 모두 퇴근했습니다' : '지금은 이 층에 아무도 없습니다', fl.spine[0] + fl.spine[1] + 14, 64);
     } else if (!present && fid !== 'A2') {
       c.fillStyle = 'rgba(15,14,12,.72)'; rr(c, fl.w / 2 - 170, fl.h / 2 - 28, 340, 56, 4); c.fill();
       c.strokeStyle = '#8a7440'; c.stroke(); c.fillStyle = '#e8e2d5'; c.textAlign = 'center'; c.font = '500 15.4px "Pretendard Variable"';
@@ -972,7 +986,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     if ((!a || st.all) && atLift(x, y)) { // 엘리베이터: 층 버튼 창
       KEEPALL = !!st.all;
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
-      popover(`<div class="eyebrow">${br ? '해외 지사 이동' : fid[0] === 'A' ? '연구소 엘리베이터' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
+      popover(`<div class="eyebrow">${br ? '해외 지사 이동' : fid[0] === 'A' ? '연구소 엘리베이터' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}">${br ? '' : `<b>${f.id}</b>`}<span>${esc(f.name)}</span></a>`).join('')}</div>
         ${br ? '<a class="small" style="color:var(--acc)" href="#/world">지구본으로 →</a>' : fid[0] === 'A' ? '<p class="small muted" style="margin:8px 0 0">본사는 A3 복도 끝 문으로 건너갑니다.</p>' : '<a class="small" style="color:var(--acc)" href="#/world">해외 지사 →</a>'}`, e.clientX, e.clientY);
       return;
     }
@@ -1039,6 +1053,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   function frame(now) {
     if (!document.body.contains(cv)) { window.removeEventListener('resize', fit); return; }
     const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+    PACE.w = st.mode === 'live' ? 1 : st.speed;
     PACE.x = st.mode === 'live' ? 1 : st.mode === 'replay' && !st.paused ? st.speed : 1e6; // 멈춰 놓고 볼 때는 그 시각의 말이 그대로 보인다
     KEEP = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
     { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } }

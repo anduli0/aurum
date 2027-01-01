@@ -1,5 +1,5 @@
 import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob } from './util.js';
-import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.js';
+import { world, timeline, floorSummary, commuters, PACE, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
 
@@ -78,7 +78,7 @@ export async function viewBuilding(main) {
     const w = S_.svg.clientWidth, k = w / 900, dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(950 * k * dpr); cv.style.width = w + 'px'; cv.style.height = 950 * k + 'px'; }
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, 900, 950);
-    const l = commuters(W, TL, T);
+    PACE.w = shift ? 15 : 1; const l = commuters(W, TL, T);
     for (const p of l) {
       const h = hash(p.id), left = h % 2, far = left ? -20 : 920, x = far + (doorX(p.id) - far) * p.f, y = GROUND - 1 + h % 9, toRight = (p.dir === 'in') === !!left;
       c.save(); c.translate(x, y); c.scale(0.95, 0.95); c.globalAlpha = Math.min(1, (1 - p.f) * 12);
@@ -226,9 +226,10 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   document.getElementById('clocks').innerHTML = `<div><b>${md(todayKst())} ${hm(T)}</b><span>서울 KST</span></div>${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
-    g.onclick = () => location.hash = `#/floor/${id}`;
+    const about = `<b>${id} ${esc(fl.name)}</b><br><span class="muted small">${esc(fl.desc)}</span><br>현재 ${f.present}명${f.tasks.length ? ` · 진행 ${f.tasks.length}건<br>${esc(f.tasks[0].iv.ev.text)}${f.tasks[0].iv.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}` : ''}`;
+    g.onclick = e => { if (!touch()) { location.hash = `#/floor/${id}`; return; } tip(null); popover(`${about}<a class="btn on pc-go" href="#/floor/${id}">이 층으로 이동하기</a>`, e.clientX, e.clientY); };
     g.onkeydown = e => { if (e.key === 'Enter') location.hash = `#/floor/${id}`; };
-    g.onmousemove = e => tip(`<b>${id} ${esc(fl.name)}</b><br><span class="muted small">${esc(fl.desc)}</span><br>현재 ${f.present}명${f.tasks.length ? ` · 진행 ${f.tasks.length}건<br>${esc(f.tasks[0].iv.ev.text)}${f.tasks[0].iv.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}` : ''}`, e.clientX, e.clientY);
+    g.onmousemove = e => touch() || tip(about, e.clientX, e.clientY);
     g.onmouseleave = () => tip(null);
     g.onmouseenter = () => document.querySelector(`.dir-row[data-floor="${id}"]`)?.classList.add('hl');
     g.addEventListener('mouseleave', () => document.querySelector(`.dir-row[data-floor="${id}"]`)?.classList.remove('hl'));
