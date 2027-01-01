@@ -417,9 +417,10 @@ for (const k of ['scroll', 'touchmove']) addEventListener(k, () => { SCROLLED = 
 const SPOT = new Map(); // 말풍선이 놓인 자리: 말하는 사람과 말마다, 머리에서 떨어진 만큼
 // 몸통과 꼬리를 한 줄로 이어 그린다 (따로 그려 붙이면 이음새가 보인다). side: 꼬리가 나오는 변, p: 그 변에서의 자리
 function balloon(c, x, y, w, h, side, p, tx, ty) {
-  const r = Math.min(8, h / 2), q = side === 'left' || side === 'right' ? Math.min(5, (h - 2 * r) / 2 + 2) : 5.5, lo = (side === 'left' || side === 'right' ? y : x) + r + q - 1, hi = (side === 'left' || side === 'right' ? y + h : x + w) - r - q + 1;
+  const flat = side === 'left' || side === 'right', far = Math.hypot(tx - Math.max(x, Math.min(x + w, tx)), ty - Math.max(y, Math.min(y + h, ty))), q = Math.min(5.5 + Math.min(4, Math.max(0, far - 10) / 12), flat ? h / 2 - 4.5 : 9.5); // 꼬리가 길수록 뿌리를 두껍게: 멀어도 눈에 띈다
+  const r = flat ? Math.min(8, h / 2 - q) : Math.min(8, h / 2), lo = (flat ? y : x) + r + q, hi = (flat ? y + h : x + w) - r - q;
   p = lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, p));
-  const tail = (ax, ay, bx, by) => { const mx = (ax + bx) / 2, my = (ay + by) / 2, k = .35; c.lineTo(ax, ay); c.quadraticCurveTo(mx + (ax - mx) * .25 + (tx - mx) * k, my + (ay - my) * .25 + (ty - my) * k, tx, ty); c.quadraticCurveTo(mx + (bx - mx) * .25 + (tx - mx) * k, my + (by - my) * .25 + (ty - my) * k, bx, by); };
+  const tail = (ax, ay, bx, by) => { const mx = (ax + bx) / 2, my = (ay + by) / 2, k = .2; c.lineTo(ax, ay); c.quadraticCurveTo(mx + (ax - mx) * .25 + (tx - mx) * k, my + (ay - my) * .25 + (ty - my) * k, tx, ty); c.quadraticCurveTo(mx + (bx - mx) * .25 + (tx - mx) * k, my + (by - my) * .25 + (ty - my) * k, bx, by); };
   c.beginPath(); c.moveTo(x + r, y); if (side === 'top') tail(p - q, y, p + q, y); c.arcTo(x + w, y, x + w, y + r, r); if (side === 'right') tail(x + w, p - q, x + w, p + q); c.arcTo(x + w, y + h, x + w - r, y + h, r);
   if (side === 'bottom') tail(p + q, y + h, p - q, y + h); c.arcTo(x, y + h, x, y + h - r, r); if (side === 'left') tail(x, p + q, x, p - q); c.arcTo(x, y, x + r, y, r); c.closePath();
 }
@@ -452,8 +453,9 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '', head = y, c
   taken.push([bx, by, w, hh]);
   s.px += (s.dx - s.px) * .18; s.py += (s.dy - s.py) * .18; if (Math.abs(s.dx - s.px) + Math.abs(s.dy - s.py) < .6) { s.px = s.dx; s.py = s.dy; } bx = x + s.px; by = head + s.py; // 옮길 때는 미끄러지듯
   const [bg, line] = { stern: ['#fff0ec', '#c9524a'], sad: ['#eef4fb', '#7f9fc4'], cheer: ['#fff3cf', '#c9a24b'] }[tone] || ['#fffdf8', '#b59a62'];
-  const over = x > bx + 6 && x < bx + w - 6, below = by > head, side = over ? below ? 'top' : 'bottom' : x < bx ? 'left' : 'right', gap = over ? below ? by - head : head - by - hh : 99, far = !over || gap > 30;
-  const tipX = x + (over ? 0 : x < bx ? 5 : -5), tipY = over ? below ? Math.min(by - 6, head + 36) : Math.max(by + hh + 5, Math.min(y, head + 2)) : head + 6, path = () => balloon(c, bx, by, w, hh, side, over ? x : head + 6, tipX, tipY);
+  const below = by > head, outX = Math.max(bx - x, x - bx - w, 0), outY = Math.max(by - head, head - by - hh, 0), over = outX === 0 || outY > outX, // 사람이 말풍선 위아래에 있으면 윗변·아랫변에서, 옆에 있으면 옆변에서 꼬리를 낸다
+    side = over ? below ? 'top' : 'bottom' : x < bx ? 'left' : 'right', gap = over ? below ? by - head : head - by - hh : 99, far = !over || gap > 30;
+  const tipX = x + (over ? 0 : x < bx ? 5 : -5), tipY = over ? below ? Math.min(by - 6, head + 36) : Math.max(by + hh + 5, head + 2) : head + 6, path = () => balloon(c, bx, by, w, hh, side, over ? x : head + 6, tipX, tipY);
   return { far: Math.hypot(tipX - Math.max(bx, Math.min(bx + w, tipX)), tipY - Math.max(by, Math.min(by + hh, tipY))), draw: () => { c.font = '500 11.6px "Pretendard Variable"';
   c.save(); c.translate(1.5, 2); c.fillStyle = 'rgba(20,12,6,.18)'; path(); c.fill(); c.restore();
   c.fillStyle = bg; c.strokeStyle = line; c.lineWidth = 1.1; c.lineJoin = 'round'; path(); c.fill(); c.stroke();
@@ -870,7 +872,8 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const hov = st.hover === a.id || st.hl === a.id, busy = S0.iv && ['meet', 'cheer'].includes(S0.iv.role);
       const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && !['work', 'gather'].includes(S0.iv.role)); // 둘러앉은 자리에서는 이름을 말풍선에 단다 (머리마다 달면 이름표가 쌓여 말풍선이 멀리 밀린다)
       const out = ROOMBOX && (a.x < ROOMBOX[0] - 4 || a.x > ROOMBOX[2] + 4 || a.y < ROOMBOX[1] - 4 || a.y > ROOMBOX[3] + 24); // 방에 들어가 있으면 방 밖 사람의 이름표와 말은 띄우지 않는다
-      const ly = named && !out ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
+      const speaks = !a.moving && !hov && !st.labels && ((S0.say && !S0.say.quiet) || (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text)); // 말하는 사람의 이름은 말풍선에 단다. 꼬리는 누구든 머리를 가리킨다
+      const ly = named && !speaks && !out ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
       if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
       let tagY = topY - 8;
       if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; const tw = c.measureText(S0.tag).width + 10; if (S0.sit) for (const r of fl.rooms) for (const q of r.seats) if (q.y < a.y - 20 && Math.abs(q.x - a.x) < 34 + tw / 2) tagY = Math.max(tagY, Math.min(topY + 2, q.y + 29)); // 머리 위에 붙인다. 윗줄 명패가 닿으면 그만큼만 내린다
@@ -880,8 +883,8 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const y = (ly ?? topY) - 2 - (S0.tag ? Math.max(0, topY - tagY) : 0);
       if (out) continue;
       if (tags.slice(0, nOver).some(([bx, by, bw, bh]) => a.x > bx && a.x < bx + bw && a.y - 20 > by && a.y - 20 < by + bh)) continue; // 미니맵 같은 창에 가려진 사람의 말은 띄우지 않는다
-      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, shortTitle(s.title), topY, S0.iv?.role === 'gather']);
-      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, shortTitle(s.title), topY, S0.iv?.role === 'gather']);
+      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, shortTitle(s.title), topY, speaks]);
+      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, shortTitle(s.title), topY, speaks]);
     }
     const say = talks.sort((p, q) => p[0] - q[0]).map(([, x, y, tx, tone, who, head, chip]) => bubble(c, x, y, tx, tone, fl.w, tags, soft, who, head, chip)).filter(Boolean);
     say.sort((p, q) => q.far - p.far).forEach(b => b.draw()); // 꼬리가 긴 것부터 그려, 긴 꼬리가 남의 말을 가리지 않고 뒤로 지나가게 한다
