@@ -32,7 +32,8 @@ export function world(roster, floors) {
 // 그날의 손님을 세계에 들인다 (전날 손님은 내보낸다)
 export function guests(W, ev) {
   for (const [i, s] of W.staff) if (s.guest) W.staff.delete(i);
-  for (const e of ev) (e.guests || []).forEach((g, k) => W.staff.set(g.id, { ...g, guest: true, k, arrive: mins(e.t) - 14, leave: mins(e.t) + (e.dur || 16) + 2, dept: '지원자', rank: '지원자', room: 'client_lounge', personality: [] }));
+  for (const e of ev) (e.guests || []).forEach((g, k) => W.staff.set(g.id, { ...g, guest: true, k, arrive: mins(e.t) - 14 - (hash(g.id) % 12) * .35, leave: mins(e.t) + (e.dur || 16) + 2 + (hash(g.id + 'o') % 14) * .4, // 한꺼번에 정문에 몰리지 않게 저마다 조금씩 다른 때에 오고 간다
+    dept: '지원자', rank: '지원자', room: 'client_lounge', personality: [] }));
 }
 
 export function timeline(W, ev, day) {
