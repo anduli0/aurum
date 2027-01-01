@@ -456,9 +456,8 @@ def write_status(t0, stocks, log, col, notes, extra):
         "briefing": [
             f"오늘 완료: 스크립트 단계 {n_done}/{len(log)}건 (시세 수집, 기준 예측 원장 기록, 채점·백테스트, 유가·보도 수집, 예측 리포트, 사이트 게시).",
             "진행 중: 없음. 결재선이 가동 중이며, 종목팀 의견은 회사 판단(위원회 집계)으로 반영됩니다.",
-            "오너 승인 대기: 없음.",
-            "막힌 것: 이메일·텔레그램, SEC EDGAR, FRED, X·Threads 원문, 실적 일정은 미연동입니다." + (f" 실패 {len(fails)}건." if fails else ""),
-            "오늘 오너가 결정할 것: 로드맵 2단계(파일럿 3종목 애널리스트) 착수 여부.",
+            (lambda k: f"오너 승인 대기: {k}건. 더보기의 오너 서한에 올렸습니다." if k else "오너 승인 대기: 없음. 오너의 결정이 있어야 하는 일은 오너 서한으로 올립니다.")(sum(x["status"] == "대기" for x in read_json(DATA / "owner" / "letters.json") or [])),
+            "막힌 것: 이메일·텔레그램 알림, SEC EDGAR 공시 원문, X·Threads 원문, 실적 일정은 미연동입니다." + (f" 실패 {len(fails)}건." if fails else ""),
         ],
     })
 
