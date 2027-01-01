@@ -40,6 +40,8 @@ def main(offline=False):
             inquiry.process(t0)  # 오너의 질의: 맞는 부서가 바로 회신한다
         except Exception as e:
             print("질의 처리 실패", str(e)[:200])
+        import rulebook
+        rulebook.answers(t0)  # 오너 서한의 승인·반려
     import needs
     needs.sync(t0)  # 비어 있는 자리, 직원이 낸 요청을 살피고 채용을 명부에 반영한다
     stocks = uni["stocks"]
@@ -341,7 +343,8 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     plan.export(t0)
     import industry
     industry.export(read_json(COMPANY / "universe.json")["stocks"])
-    write_json(API / "org" / "rules.json", read_json(COMPANY / "rules.json"))
+    import rulebook
+    rulebook.export(t0)  # 사규(시행한 개정 포함)와 오너 서한
     import invite
     invite.export()  # 초대장 목록(해시)과 서한 본문
     w = read_json(DATA / "raw" / "weather.json")

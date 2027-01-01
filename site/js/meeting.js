@@ -54,8 +54,10 @@ export function playMeeting(ev, S, info = {}) {
   const most = small ? 10 : 14, CX = small ? W / 2 + 22 : 560, Y1 = small ? 330 : 272, Y2 = small ? 512 : 452, YT = small ? 336 : 278;
   const n = Math.min(att.length, most), up = Math.ceil(n / 2), dn = n - up, gap = Math.min(small ? 96 : 108, (small ? 440 : 720) / Math.max(1, up)), tw = Math.max(260, up * gap + 40), tx = CX - tw / 2;
   const door = [W - 30, H - 46];
-  const seats = [{ id: chair, x: tx - (small ? 26 : 50), y: YT + 58, dir: 'side' }];
-  att.slice(0, most).forEach((id, i) => { const top = i % 2 === 0, k = i >> 1, m = top ? up : dn; seats.push({ id, x: CX + (k - (m - 1) / 2) * gap, y: top ? Y1 : Y2, dir: top ? 'front' : 'back' }); });
+  const iv = info.cand, seats = [{ id: chair, x: tx - (small ? 26 : 50), y: YT + 58, dir: 'side' }]; // 면접: 면접위원은 책상 뒤에 나란히, 지원자는 그 앞에 책상 없이 의자에만 앉는다
+  if (iv) { const pn = [chair, ...att.filter(i => !iv.has(i))], cd = att.filter(i => iv.has(i)), row = (L, y, dir, g) => L.map((id, k) => ({ id, x: CX + (k - (L.length - 1) / 2) * g, y, dir }));
+    seats.splice(0, 1, ...row(pn, Y1, 'front', small ? 110 : 130), ...row(cd, Y2 + 24, 'back', small ? 130 : 160)); }
+  else att.slice(0, most).forEach((id, i) => { const top = i % 2 === 0, k = i >> 1, m = top ? up : dn; seats.push({ id, x: CX + (k - (m - 1) / 2) * gap, y: top ? Y1 : Y2, dir: top ? 'front' : 'back' }); });
   player({ eyebrow: `${info.kind || '회의 녹화'} · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || info.title || '회의', sub: `${esc(info.room || '')} · 주재 ${esc(nm(chair))} · 참석 ${att.length}명${att.length > most ? ` (화면에는 ${most}명까지)` : ''}`,
     P, W, H, name: l => nm(who(l.who)), scene, extra: info.minutes?.length ? `<h3 class="ph">${info.head || '회의록'}</h3><ol class="minutes">${info.minutes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '' });
 
@@ -81,11 +83,12 @@ export function playMeeting(ev, S, info = {}) {
       if (!p.moving) { const l = S.get(s.id).title.slice(0, 11); c.font = `600 ${small ? 14 : 13}px "Pretendard Variable"`; c.textAlign = 'center'; const w = c.measureText(l).width + 10, y = s.dir === 'back' ? p.y + 6 + (i % 4 === 2 && gap < 100 ? 20 : 0) : s.dir === 'front' ? p.y - 50 * K - 6 : p.y + 8; c.fillStyle = me ? '#1b4f9c' : 'rgba(23,20,15,.72)'; c.beginPath(); c.roundRect(p.x - w / 2, y, w, 19, 5); c.fill(); c.fillStyle = '#fff'; c.fillText(l, p.x, y + 14); } };
     const ord = seats.map((s, i) => [s, i]);
     ord.filter(([s]) => s.dir === 'front').forEach(([s, i]) => person(s, i));
-    person(seats[0], 0);
-    c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.roundRect(tx + 4, YT + 14, tw, 104, 38); c.fill();
-    c.fillStyle = T?.table?.[0] || '#4a2e1e'; c.beginPath(); c.roundRect(tx, YT, tw, 108, 38); c.fill(); c.fillStyle = T?.table?.[1] || '#6e4a30'; c.beginPath(); c.roundRect(tx + 7, YT + 4, tw - 14, 90, 32); c.fill();
-    seats.slice(1).forEach(s => { const y = YT + (s.dir === 'front' ? 18 : 62); c.fillStyle = '#f7f4ec'; c.fillRect(s.x - 11, y, 22, 14); c.fillStyle = '#b9c2cc'; for (let k = 0; k < 3; k++) c.fillRect(s.x - 8, y + 3 + k * 3.6, 14 - k * 3, 1.2); });
-    ord.filter(([s]) => s.dir === 'back').forEach(([s, i]) => person(s, i));
+    if (!iv) person(seats[0], 0);
+    const th = iv ? 58 : 108, tr = iv ? 8 : 38;
+    c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.roundRect(tx + 4, YT + 14, tw, th - 4, tr); c.fill();
+    c.fillStyle = T?.table?.[0] || '#4a2e1e'; c.beginPath(); c.roundRect(tx, YT, tw, th, tr); c.fill(); c.fillStyle = T?.table?.[1] || '#6e4a30'; c.beginPath(); c.roundRect(tx + 7, YT + 4, tw - 14, th - 18, Math.max(4, tr - 6)); c.fill();
+    (iv ? seats.filter(s => s.dir === 'front') : seats.slice(1)).forEach(s => { const y = YT + (s.dir === 'front' ? 18 : 62); c.fillStyle = '#f7f4ec'; c.fillRect(s.x - 11, y, 22, 14); c.fillStyle = '#b9c2cc'; for (let k = 0; k < 3; k++) c.fillRect(s.x - 8, y + 3 + k * 3.6, 14 - k * 3, 1.2); });
+    ord.filter(([s]) => s.dir === 'back').forEach(([s, i]) => { person(s, i); if (iv && place(s, i).f >= 1) { c.fillStyle = '#5b3d28'; c.beginPath(); c.roundRect(s.x - 15 * K, s.y - 27 * K, 30 * K, 22 * K, 6); c.fill(); c.fillStyle = '#7a5538'; c.beginPath(); c.roundRect(s.x - 12 * K, s.y - 24 * K, 24 * K, 15 * K, 4); c.fill(); c.fillStyle = '#3d2a1c'; for (const d of [-13, 11]) c.fillRect(s.x + d * K, s.y - 5 * K, 2 * K, 7 * K); } }); // 의자 등받이
     if (line && speak) { const s = seats.find(x => x.id === speak); if (s) bubble(c, s.x, s.y - 50 * K - (s.dir === 'front' ? 12 : -4), line.text, small, W); }
   }
 }

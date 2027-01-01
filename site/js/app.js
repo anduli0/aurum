@@ -3,7 +3,7 @@ import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewCompany, viewWorld } from './company.js';
 import { viewInvite, viewGate, allowed, viewGuide } from './letter.js';
-import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout, viewInquiry, viewRules, viewInbox, checkInbox } from './views.js';
+import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, viewStatus, viewAbout, viewInquiry, viewRules, viewInbox, viewOwner, checkInbox } from './views.js';
 
 const main = document.getElementById('main');
 
@@ -29,6 +29,7 @@ const routes = [
   [/^\/track$/, 'track', (m, q) => viewTrack(main, q)],
   [/^\/rules$/, 'about', () => hub('rules')],
   [/^\/inbox$/, 'building', () => viewInbox(main)],
+  [/^\/owner$/, 'about', () => viewOwner(main)],
   [/^\/inquiry\/(\d+)$/, 'building', m => viewInquiry(main, m[1])],
   [/^\/org$/, 'about', () => hub('org')],
   [/^\/status$/, 'about', () => hub('status')],
@@ -53,7 +54,7 @@ async function route(again) {
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     const y = window.scrollY;
     if (!keep) { main.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중</p>'; window.scrollTo(0, 0); }
-    try { await fn(m, q); if (keep) window.scrollTo(0, y); } catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
+    try { await fn(m, q); if (keep) window.scrollTo(0, y); else if (nav === 'about') window.scrollTo(0, 0); } // 더보기에서 연 화면은 늘 맨 위부터 (휴대폰에서 밀리던 스크롤이 남는 일이 있다) catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
     return;
   }
   main.innerHTML = '<div class="empty"><b>없는 화면입니다</b><a href="#/" style="color:var(--acc)">빌딩으로 돌아가기</a></div>';
@@ -91,6 +92,8 @@ document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|
 { const gb = document.getElementById('goback'); let depth = 0; const show = () => { gb.hidden = /^#?\/?$/.test(location.hash); };
   window.addEventListener('hashchange', () => { depth++; show(); }); show();
   gb.onclick = () => { if (depth > 0 && history.length > 1) { depth = Math.max(0, depth - 2); history.back(); } else location.hash = '#/'; }; }
+// 긴 글을 읽다가도 뒤로 갈 수 있게, 뒤로 단추는 머리줄 바로 아래에 붙어 따라온다
+{ const top = document.querySelector('.top'), fit = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px'); fit(); addEventListener('resize', fit); }
 window.addEventListener('hashchange', route);
 chrome();
 route();

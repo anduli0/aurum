@@ -31,7 +31,7 @@ GROW = {"ta_desk": ([("차트 패턴 분석 담당", "애널리스트"), ("매�
                        "오너 지시입니다. 지금 퀀트는 집계와 채점만 합니다. 규칙 매매 시험, 닮은 국면 찾기, 종목 간 순위처럼 계량으로 종목을 보는 사람이 필요합니다. 처음 기획에 있던 팀입니다."),
         "scout_desk": ([("신종목발굴 산업 조사 담당", "매니저"), ("신종목발굴 재무 심사 담당", "매니저"), ("신종목발굴 해외 상장 조사 담당", "매니저"), ("신종목발굴 리서치 어시스턴트", "매니저")], "신종목발굴", "scout_0",
                        "둘이서 후보를 찾고 심사 자료까지 만들기에는 손이 모자랍니다. 산업 조사, 재무 심사, 해외 상장 조사를 나눠 맡을 사람이 필요합니다.")}
-OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0"}
+OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0", "규정": "comp_1"}
 
 
 LAB_ROOMS, LAB_LIMIT = ("labs", "labs_b", "situation_room"), 50
@@ -119,7 +119,7 @@ def detect(now=None):
                 new.append({"id": f"{s['room']}_h{n}", "title": f"{s['title'].split(' ')[0]} 지원 담당", "rank": "매니저", "dept": s["dept"], "room": s["room"], "date": now.date().isoformat(), "at": x["at"],
                             "start": workday(now.date(), 1).isoformat(), "by": i, "where": s["title"].split(" ")[0] + " 팀", "why": q["text"]})
         else:
-            x["ok"], x["reply"] = True, {"교육": "다음 교육 일정에 넣겠습니다.", "장비": "오늘 안에 처리하겠습니다.", "일정": "일정 조정해 두었습니다."}.get(kind, "확인했습니다.")
+            x["ok"], x["reply"] = True, {"교육": "다음 교육 일정에 넣겠습니다.", "장비": "오늘 안에 처리하겠습니다.", "일정": "일정 조정해 두었습니다.", "규정": "심의 안건으로 올려 검토하겠습니다."}.get(kind, "확인했습니다.")
         done.append(x)
         seen.add(i)
     if done:

@@ -89,6 +89,17 @@ def voices(words=None):
     return sorted(out, reverse=True)
 
 
+def figure(t):
+    """이 종목에 얽힌 주요 인사(경영진)의 보도. 소송·규제 쪽이거나 어조가 어두우면 무겁게 본다. 주가에 닿는지는 담당자가 판단한다"""
+    out = []
+    for p in (read_json(API / "voices.json") or {}).get("people", []):
+        if t in p.get("tickers", []) and p.get("topics"):
+            top, tone = p["topics"][0], p.get("tone") or 0
+            out.append((min(22, 6 + p["n"] / 8 + ("소송" in top["topic"]) * 6 + (tone <= -.2) * 6), f"{p['name']}|{top['topic']}|{'-' if tone <= -.2 else '+' if tone >= .2 else '0'}",
+                        f"{p['name']} 관련 보도 {p['n']}건 가운데 '{top['topic']}'이 {top['share']}%, 어조는 {'어두운 쪽' if tone <= -.2 else '밝은 쪽' if tone >= .2 else '어느 쪽도 아님'}"))
+    return out
+
+
 def of(s, stocks):
     """이 자리의 담당 업무에 걸린 실제 이슈. 무거운 것부터."""
     name, t, d = {x["ticker"]: x["name"] for x in stocks}, s["title"], s["dept"]
@@ -96,6 +107,8 @@ def of(s, stocks):
     cover = s.get("cover") or ([x["ticker"] for x in stocks] if s["id"] in ("cio", "qh") else [])
     for k in cover:
         out += stock(k, name.get(k, k))[:4 if len(cover) == 1 else 1]
+        if len(cover) <= 3:
+            out += figure(k)
     for w, ks in MACRO:
         if t.startswith(w) or (w in t and len(w) > 2):
             out += [x for k in ks for x in macro(k)]

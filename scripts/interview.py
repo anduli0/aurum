@@ -6,6 +6,7 @@ import people
 from common import DATA, read_json, rng, write_json
 
 ROOT = DATA / "society" / "interviews"
+V = 3  # 녹화의 판. 대본 쓰는 법을 고치면 올린다: 옛 판의 녹화는 같은 사람, 같은 결과로 다시 쓴다
 
 # (직무를 가리는 말, 직무 질문, 잘한 답들, 아쉬운 답)
 JOB = [
@@ -27,6 +28,13 @@ WHY = ["예측을 맞혔다는 회사는 많은데, 틀린 것까지 적어 두�
 WRONG = ["틀린 날에는 그날 바로 적습니다. 일주일 지나면 이유가 예뻐지거든요.", "먼저 제가 무엇을 안 봤는지 찾습니다. 운이 나빴다는 말은 마지막에 합니다.", "팀에 먼저 말합니다. 숨기면 두 번 틀리게 됩니다.", "화가 납니다. 산책하고 와서 처음부터 다시 봅니다."]
 ASK = [("제가 한 일이 돌아오면 이유를 들을 수 있습니까?", "문장 단위로 적어 드립니다. 그게 이 회사의 규칙입니다."), ("팀에서 가장 자주 부딪치는 일이 무엇입니까?", "늘 시간입니다. 빨리 내자는 사람과 한 번 더 보자는 사람이 섞여 있거든요."),
        ("잘하는 사람과 정직한 사람 가운데 누구를 더 높게 보십니까?", "틀린 것을 먼저 말하는 사람이요. 잘하는 건 그다음에 따라옵니다.")]
+# 리서치가 아닌 자리(카페, 주방, 건물, 안내)의 임원 면접은 예측이 아니라 사람을 대하는 일을 묻는다
+SUPPORT = ("바리스타", "주방", "건물", "안내")
+WHY_S = ["일하다 가장 지칠 때 들르는 곳이잖아요. 그 십 분을 맡고 싶었습니다.", "전 직장은 손님이 날마다 바뀌었습니다. 같은 분들을 매일 뵙는 일을 해 보고 싶었습니다.", "지원하기 전에 로비에 한 시간 앉아 있어 봤습니다. 다들 바쁜데 인사는 하고 지나가시더군요."]
+WRONG_S = ["먼저 다시 해 드립니다. 이유는 그다음에 여쭙니다.", "그날 적어 둡니다. 같은 말이 두 번 나오면 제 방식이 틀린 겁니다.", "변명은 하지 않습니다. 무엇이 달랐는지 같이 일한 사람에게 묻습니다."]
+ASK_S = ("하루 중 가장 붐비는 때가 언제입니까?", "아침 보고 직전과 점심 직후입니다. 다들 제일 예민할 때이기도 하고요.")
+SELF_S = ["손은 빠른데 말은 느리다고들 합니다.", "단골 이름을 제일 먼저 외우는 사람이라고 하더군요.", "마감 청소를 제일 꼼꼼히 한다는 말을 들었습니다.", "바쁠수록 목소리가 낮아진다고들 합니다.", "실수하면 숨기지 않고 먼저 말하는 편이라고요."]
+EXEC_END_S = ["사람 대하는 태도를 봤습니다. 이대로 결재 올리세요.", "함께 일해 봅시다. 첫 달은 얼굴과 이름부터 익히세요."]
 EXEC_END = ["숫자보다 태도를 봤습니다. 이대로 결재 올리세요.", "몇 가지는 와서 배우면 됩니다. 함께 일해 봅시다.", "좋습니다. 다만 첫 달은 답을 내기보다 많이 물어보세요."]
 
 
@@ -39,8 +47,13 @@ def _a(w, a, b):
     return w + (a if 0 <= c < 11172 and c % 28 else b)
 
 
-def _intro(p):
+def _intro(p, k=0):
+    """자기소개도 사람마다 다르다: 이력을 차례로 말하는 사람, 현장 얘기를 하는 사람, 자기를 한 줄로 말하는 사람"""
     c, e = p["career_list"], p["edu"][0]
+    if c and k % 3 == 1:
+        return f"안녕하세요, {p['name']}입니다. 직전에는 {c[-1]['org']}에 있었습니다. 전공은 {e['major']}인데, 일은 현장에서 더 배웠습니다."
+    if c and k % 3 == 2:
+        return f"{p['name']}입니다. {c[-1]['org']} 출신이고, 주변에서는 {p['strength']}는 말을 듣습니다."
     past = f"첫 일은 {c[0]['org']}, 직전은 {c[-1]['org']}입니다." if len(c) > 1 else f"직전 경력은 {c[0]['org']}입니다." if c else "이번이 첫 직장입니다."
     return f"{p['name']}입니다. {_a(e['major'], '을', '를')} 전공했고, {past}"
 
@@ -49,14 +62,24 @@ def make(rid, t, room, title, where, panel, line, won, lost, S, n_pool, n_short,
     """won: 합격자 [(자리 이름, 신원)], lost: 떨어진 사람 신원들. 돌려주는 것: 녹화 두 편"""
     r = rng("interview", rid)
     show, job = won[:2], _q(won[0][0])
+    sup, k0 = job[0][0] in SUPPORT, r.randrange(3)
     cand = [(f"c{k}", p, True) for k, (_, p) in enumerate(show)] + [(f"x{k}", p, False) for k, p in enumerate(lost[:1])]
     r.shuffle(cand)
+    import staffing
+    used = set()  # 지원자는 서로 다른 사람이다: 강점, 약점, 일하는 버릇이 겹치면 떨어진 쪽을 다시 뽑는다 (합격자는 입사 뒤의 그 사람이라 그대로 둔다)
+    for n, (i, p, ok) in enumerate(sorted(cand, key=lambda c: not c[2])):
+        for key, pool in (("strength", staffing.STRENGTH), ("weakness", staffing.WEAKNESS), ("work_style", staffing.WORK_STYLE)):
+            if p[key] in used:
+                p = {**p, key: r.choice([x for x in pool if x not in used])}
+            used.add(p[key])
+        cand[cand.index(next(c for c in cand if c[0] == i))] = (i, p, ok)
+    selfs = r.sample(SELF_S, len(cand))
     cast = [{"id": i, "title": "지원자 " + p["name"].split(" ")[0], "name": p["name"], "look": p["look"], "personality": p["personality"], "pid": i} for i, p, _ in cand]
     wid = panel[1:] + [i for i, *_ in cand]
     at = {i: str(k) for k, i in enumerate(wid)}
     boss, mate = at[panel[1]], at[panel[-1]]
     L = [["A", "안녕하세요, 채용 담당 Miru입니다. 혹시... 물 한 잔 먼저 드릴까요?"], ["A", f"{title} 면접을 시작하겠습니다. 한 분씩 소개 부탁드립니다."]]
-    L += [[at[i], _intro(p)] for i, p, _ in cand]
+    L += [[at[i], _intro(p, (k0 + n) % 3 % (2 if sup else 3))] for n, (i, p, _) in enumerate(cand)]  # 리서치가 아닌 자리는 리서치식 강점을 말하지 않는다
     good = r.sample(job[2], len(job[2]))
     L.append([boss, job[1]])
     k = 0
@@ -66,10 +89,10 @@ def make(rid, t, room, title, where, panel, line, won, lost, S, n_pool, n_short,
         if not ok:
             L.append([boss, r.choice(["그렇게 했다가 틀린 적은 없었습니까?", "조금 더 구체적으로 말씀해 주시겠어요?"])])
             L.append([at[i], r.choice(["음… 그건 더 생각해 보겠습니다.", "지금 바로 떠오르는 일은 없습니다."])])
-    back = r.choice(ASK)
+    back = ASK_S if sup else r.choice(ASK)
     L.append([mate, "같이 일한 분들은 본인을 어떤 사람이라고 하던가요?"])
-    for i, p, _ in cand:
-        L.append([at[i], r.choice([f"{p['work_style']}고들 합니다.", f"강점은 {p['strength']}는 점, 약점은 {p['weakness']}는 점이라고요."])])
+    for n, (i, p, _) in enumerate(cand):  # 같은 질문에도 말하는 꼴이 겹치지 않는다
+        L.append([at[i], selfs[n] if sup else [f"{p['work_style']}고들 합니다.", f"강점은 {p['strength']}는 점, 약점은 {p['weakness']}는 점이라고요.", f"{p['weakness']}는 핀잔을 자주 들었습니다. 그래도 {p['strength']}는 건 인정해 주셨고요."][(k0 + n) % 3]])
     L += [["A", "혹시... 저희에게 궁금한 점 있으세요?"], [at[cand[0][0]], back[0]], [boss, back[1]], ["A", "오늘 긴 시간 고맙습니다. 결과는 제가 직접 연락드리겠습니다."]]
     pts = lambda ok: (r.randint(82, 95), r.randint(78, 95)) if ok else (r.randint(52, 68), r.randint(60, 78))
     note = [f"지원 {n_pool}건 가운데 서류로 {n_short}명을 불렀다." + (f" 녹화에는 {len(cand)}명만 담았다." if n_short > len(cand) else "")]
@@ -80,14 +103,14 @@ def make(rid, t, room, title, where, panel, line, won, lost, S, n_pool, n_short,
     fin = [c for c in cand if c[2]]
     wid3 = [panel[0]] + [i for i, *_ in fin]
     at3 = {i: str(k) for k, i in enumerate(wid3)}
-    why, wrong = r.sample(WHY, len(WHY)), r.sample(WRONG, len(WRONG))
+    why, wrong = (r.sample(WHY_S, len(WHY_S)), r.sample(WRONG_S, len(WRONG_S))) if sup else (r.sample(WHY, len(WHY)), r.sample(WRONG, len(WRONG)))
     L3 = [["0", f"{title} 최종 후보입니다. 2차 기록은 앞에 두었습니다."], ["A", "읽었습니다. 저는 두 가지만 묻겠습니다. 왜 여기입니까?"]] + [[at3[i], why[k]] for k, (i, *_) in enumerate(fin)]
-    L3 += [["A", "예측이 크게 틀린 날, 무엇을 합니까?"]] + [[at3[i], wrong[k]] for k, (i, *_) in enumerate(fin)] + [["A", r.choice(EXEC_END)], ["0", "넵! 바로 품의 올리겠습니다."]]
+    L3 += [["A", "손님이 크게 언짢아하신 날, 무엇을 합니까?" if sup else "예측이 크게 틀린 날, 무엇을 합니까?"]] + [[at3[i], wrong[k]] for k, (i, *_) in enumerate(fin)] + [["A", r.choice(EXEC_END_S if sup else EXEC_END)], ["0", "넵! 바로 품의 올리겠습니다."]]
     h, m = int(t[11:13]), int(t[14:16]) + dur + 3
     t3 = f"{t[:11]}{h + m // 60:02d}:{m % 60:02d}{t[16:]}"
     three = {"t": t3, "title": f"{title} 3차 임원 면접", "target": S[line]["room"], "dur": 10, "actor": line, "with": wid3, "dlg": L3,
              "minutes": [f"{S[line]['title']} 의견: 합격. {', '.join(p['name'] for _, p, _ in fin)}" + (f" 외 {len(won) - len(fin)}명" if len(won) > len(fin) else "") + "."]}
-    x = {"id": rid, "where": where, "cast": cast, "rounds": [two, three]}
+    x = {"id": rid, "v": V, "where": where, "cast": cast, "rounds": [two, three]}
     write_json(ROOT / f"{rid}.json", x)
     return x
 
@@ -104,7 +127,7 @@ def record(rid, t, room, title, where, panel, line, hs, S, n_pool, n_short, dur=
     """채용 한 건의 녹화를 남긴다. 이미 있으면 그대로 둔다."""
     import datetime as dt
     import company
-    if (ROOT / f"{rid}.json").exists():
+    if (read_json(ROOT / f"{rid}.json") or {}).get("v") == V:
         return rid
     M = {m["pid"]: m for m in people.ledger() if m.get("person")}
     if hs[0]["id"] in M:  # 후임 채용: 신원이 인사 기록에 있다

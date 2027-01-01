@@ -23,6 +23,7 @@ import voice
 import chatter as talk
 import coach
 import hr
+import rulebook
 import people
 import council
 from chatter import josa
@@ -1887,6 +1888,7 @@ def simulate(day, roster, stocks, cut=None):
         lab_hr(D)
         material(D)
         requests(D)
+        rulebook.step(D)
         miru(D)
         habits.daily(D)
         socials(D)

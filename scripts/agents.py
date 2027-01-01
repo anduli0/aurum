@@ -42,17 +42,19 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 낼 판단 그 자체(60자 이내). 무엇을 어떻게 하자는지 들어 있어야 한다. '제 판단은 이렇습니다'처럼 내용 없는 말은 쓰지 않는다", "meeting_why": "그 판단의 이유. brief 에 있는 숫자나 사실(90자 이내)", "meeting_flip": "내 판단이 틀렸다고 볼 조건(70자 이내)",
  "dm": null 또는 {"to": "id", "lines": [["me", "메신저 대화창에 보낼 말"], ["you", "상대 답"], ... 2~8줄]},
  "memo": null 또는 {"to": "id", "title": "쪽지 제목(20자 이내)", "body": "쪽지 본문. 대화창보다 조금 격식 있게 한두 문장"},
- "request": null 또는 {"kind": "인력|교육|장비|일정|인사", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다", "via": "인사일 때만: 공식|커피챗|게시판"}. 인사는 자리 이동, 평가 이의, 잦은 주말 근무, 승진 희망 같은 것이다. 회사에서 이런 말을 대놓고 꺼내기는 눈치가 보인다. 네 성격에 맞는 길을 고른다: 직설적이면 공식으로, 조심스러우면 HR과 커피를 마시며 돌려 말하고(text 는 그 자리에서 흘리는 말투로), 겁이 나면 익명 게시판에 쓴다(text 에 너를 알아볼 단서를 넣지 않는다),
+ "request": null 또는 {"kind": "인력|교육|장비|일정|인사|규정", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다", "via": "인사일 때만: 공식|커피챗|게시판"}. 인사는 자리 이동, 평가 이의, 잦은 주말 근무, 승진 희망 같은 것이다. 회사에서 이런 말을 대놓고 꺼내기는 눈치가 보인다. 네 성격에 맞는 길을 고른다: 직설적이면 공식으로, 조심스러우면 HR과 커피를 마시며 돌려 말하고(text 는 그 자리에서 흘리는 말투로), 겁이 나면 익명 게시판에 쓴다(text 에 너를 알아볼 단서를 넣지 않는다),
+ "rule": brief 에 rule_book 이 있는 사람(내부규칙 심의 담당)만. null 또는 {"book": "charter|work|guide", "article": "고칠 조문의 제목 그대로. 새 조문이면 (이름)만", "text": ["조문 본문. 한 항에 한 문장씩, 세 항까지"], "why": "왜 고쳐야 하는지 한두 문장. rule_asks(직원들의 규정 요청)나 오늘 실제로 본 일에서 나와야 한다"}. 고칠 까닭이 분명할 때만 내고 대개는 null 이다. 낸 개정안은 심의 회의와 감사본부장 결재를 거쳐 시행되고, 정관이나 예측 방법·공개 범위·보안에 닿으면 오너의 승인을 받는다. request 의 규정은 다른 직원이 사규를 고쳤으면 할 때 내는 것이다,
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
  "rest": true 또는 false,
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
  "lesson": "오늘 배운 것, 다음에 다르게 할 것 한 문장(60자 이내). 없으면 빈 문자열",
- "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치만)"}]}
+ "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치나 world 에 있는 경영진·주요 인사 보도)"}]}
 한국어: 번역한 글처럼 쓰지 않는다. 긴 명사구 대신 동사로 풀고, 피동을 쓰지 않는다. 숫자를 쓸 때는 무엇의 얼마인지 함께 적는다("73%"가 아니라 "1년 뒤 올라 있을 확률 73%"). 말투와 글버릇은 네 성격을 따른다.
 world 는 네가 맡은 일에 지금 실제로 벌어지는 일이다(회사가 모은 진짜 자료). 오늘의 생각과 판단은 여기서 출발한다. career_here 는 네가 이 회사에서 거쳐 온 자리다. 자리를 옮겼다면 예전 일의 눈으로 새 일을 본다.
 정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, quirk, tendency, speech 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다.
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
 분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 산업·경쟁·규제를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
+경영진이나 주요 인사에 얽힌 일(소송, 수사, 거취, 추문, 큰 발언)이 주가에 닿는다고 보면 views 의 tilt 에 반영하고 reason 에 그 일을 적는다. 보도가 많다는 것만으로는 옮기지 않는다. 닿는지 아닌지는 네 판단이다.
 예측 의견은 회사 판단(하우스 뷰)에 파워로 가중돼 들어가고, 만기에 맞으면 평판·파워가 오르고 틀리면 깎인다. 근거 없이 세게 걸지 않는다.
 coffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다."""
 
@@ -171,6 +173,9 @@ def brief(day=None):
         me["memory"], me["feedback"] = memory(g, day)[-7:], feedback(g, day)
         me["world"] = [x[2] for x in issues.of(S[g], stocks)]  # 맡은 일에 지금 실제로 벌어지는 일 (회사가 모은 진짜 자료)
         me["career_here"] = [f"{k['date']} {k['kind']}: {k.get('from_title', '입사')} → {k.get('to_title', '')}" for k in S[g].get("track", [])][-4:]
+        if g == "comp_1":  # 사규의 소관: 조문 목록과 직원들의 규정 요청
+            import rulebook
+            me["rule_book"], me["rule_asks"] = rulebook.titles(), rulebook.asks(day)
         me["lessons"] = list(dict.fromkeys(x["lesson"] for x in memory(g, day)[:-7] if x.get("lesson")))[-12:]  # 오래 쌓인 교훈: 이 사람을 이 사람이게 하는 것
         # 상황 서명: 기분, 오늘 일어난 일, 소식이 그대로면 다시 판단하지 않는다 (기분은 10점 단위로만 본다)
         sig = hashlib.sha256(repr((round((me["mood"] or 0) * 10), round((me["stress"] or 0) * 10), me["today_so_far"], news, me["schedule_hint"], me["feedback"], [x[1] for x in issues.of(S[g], stocks)[:3]])).encode()).hexdigest()[:12]
@@ -260,8 +265,11 @@ def check(day=None):
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
                 clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 2)}
             rq = p.get("request")
-            if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정", "인사") and rq.get("text"):
+            if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정", "인사", "규정") and rq.get("text"):
                 clean["request"] = {"kind": rq["kind"], "text": str(rq["text"])[:160], **({"via": rq["via"]} if rq.get("via") in ("공식", "커피챗", "게시판") else {})}
+            ru = p.get("rule")
+            if i == "comp_1" and isinstance(ru, dict) and ru.get("book") in ("charter", "work", "guide") and ru.get("article") and isinstance(ru.get("text"), list) and ru["text"] and ru.get("why"):
+                clean["rule"] = {"book": ru["book"], "article": str(ru["article"])[:30], "text": [str(x)[:200] for x in ru["text"][:3]], "why": str(ru["why"])[:200]}
             mm = p.get("memo")
             if isinstance(mm, dict) and mm.get("to") in ok and mm.get("to") in roster and mm.get("body"):
                 clean["memo"] = {"to": mm["to"], "title": str(mm.get("title") or "쪽지")[:24], "body": str(mm["body"])[:160]}

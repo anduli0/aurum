@@ -3,7 +3,9 @@ import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, f
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => String(i + 1);
 const tabsHtml = (list, on) => `<div class="tabs" role="tablist">${list.map(([k, l]) => `<button role="tab" data-tab="${k}" class="${k === on ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-function bindTabs(root, fn) { root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { root.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.tab); }); }
+function bindTabs(root, fn) { root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { try { sessionStorage.setItem('tab:' + location.hash, b.dataset.tab); } catch { } root.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset.tab); }); }
+// 뒤로 돌아왔을 때 보던 탭에 그대로 머문다 (이 화면에서 마지막으로 고른 탭)
+function keepTab(root) { let k; try { k = sessionStorage.getItem('tab:' + location.hash); } catch { } const b = k && [...root.querySelectorAll('[data-tab]')].find(x => x.dataset.tab === k); if (b && !b.classList.contains('on')) b.click(); }
 const statTag = s => ({ '채점 완료': 'green', '지각': 'red', '미성숙': '', '진행 중': 'gold' }[s] ?? '');
 
 // ---------------- 종목 보드 ----------------
@@ -124,7 +126,7 @@ export async function viewStock(main, tk) {
       <a class="btn ghost" href="#/track?ticker=${f.ticker}">성적표에서 보기 →</a>`;
   };
   const draw = () => ({ fc: drawFc, rep: drawRep, src: drawSrc, score: drawScore })[st.tab]();
-  bindTabs(main, t => { st.tab = t; draw(); });
+  bindTabs(main, t => { st.tab = t; draw(); }); keepTab(main);
   draw();
 }
 
@@ -220,7 +222,7 @@ export async function viewReports(main) {
     main.querySelector('#list').innerHTML = l.length ? [...by.entries()].map(([d, rs], i) => `<details class="acc" ${i ? '' : 'open'}><summary><b>${kstDate(d + 'T12:00:00+09:00')}</b><span class="muted small">${rs.length}건</span></summary>${rs.map(repItem(S)).join('')}</details>`).join('')
       : `<div class="empty"><b>${empty[k][0]}</b>${empty[k][1]}</div>`;
   };
-  bindTabs(main, draw); draw('all');
+  bindTabs(main, draw); draw('all'); keepTab(main);
 }
 
 function md(src, sources) {
@@ -299,7 +301,7 @@ export async function viewTrack(main, q) {
         <div class="panel"><h2 class="sec">직원 의견의 반영 폭</h2><p class="small">지금 ${m.tilt_scale}배 · 만기가 온 의견 ${m.settled}건${m.settled < 30 ? ' (30건이 넘으면 적중률에 맞춰 조정)' : ''}</p>
           <h2 class="sec" style="margin-top:18px">바꾼 기록</h2>${m.log.map(l => `<p class="small"><span class="num faint">${esc(l.day)}</span> <b>${esc(l.what)}</b><br>${esc(l.text)}</p>`).join('') || '<p class="small muted">아직 바꾼 것이 없습니다.</p>'}</div></div>`; }).catch(() => { tb.innerHTML = '<div class="empty"><b>아직 점검 기록이 없습니다</b></div>'; });
   };
-  bindTabs(main, draw); draw(pre ? 'tk' : 'all');
+  bindTabs(main, draw); draw(pre ? 'tk' : 'all'); keepTab(main);
 }
 
 function calib(bins) {
@@ -361,7 +363,7 @@ export async function viewOrg(main) {
       `;
     if (k === 'rel') ob.innerHTML = relGraph(S);
   };
-  bindTabs(main, draw); draw('tree');
+  bindTabs(main, draw); draw('tree'); keepTab(main);
   ob.addEventListener('keydown', e => { const n = e.target.closest('[data-staff]'); if (n && e.key === 'Enter') n.click(); });
 }
 
@@ -407,14 +409,26 @@ export async function viewRules(main) {
   const ymd = d => d.split('-').map(Number), hang = n => String.fromCharCode(0x2460 + n);
   const art = a => { const P = a.slice(1), [, no, nm] = a[0].match(/^(제\d+조)\s*\((.+)\)$/) || [, a[0], '']; return `<div class="art"><p><b>${esc(no)}${nm ? `(${esc(nm)})` : ''}</b> ${P.length > 1 ? `${hang(0)} ` : ''}${esc(P[0] || '')}</p>${P.slice(1).map((x, n) => `<p class="hang">${hang(n + 1)} ${esc(x)}</p>`).join('')}</div>`; };
   const draw = k => { const b = R.books.find(x => x.id === k), [y, m, d] = ymd(b.from), all = b.chapters.reduce((n, c) => n + c.articles.length, 0);
-    main.querySelector('#rb').innerHTML = `<article class="law"><header><h2>${esc(b.name)}</h2><p>[시행 ${y}. ${m}. ${d}.] 전문 ${b.chapters.length}장 ${all}조</p></header><p class="law-a">${esc(b.about)}.</p>
+    main.querySelector('#rb').innerHTML = `<article class="law"><header><h2>${esc(b.name)}</h2><p>[시행 ${y}. ${m}. ${d}.] 전문 ${b.chapters.length}장 ${all}조 · 소관 ${esc(R.owner || '컴플라이언스')}</p></header><p class="law-a">${esc(b.about)}.</p>
       ${b.chapters.map((c, n) => `<details class="acc law-c" ${n ? '' : 'open'}><summary><b>${esc(c.title)}</b><span class="small muted">${esc(c.articles[0][0].match(/제\d+조/)?.[0] || '')}${c.articles.length > 1 ? `~${esc(c.articles.at(-1)[0].match(/제\d+조/)?.[0] || '')}` : ''}</span></summary><div class="law-b">${c.articles.map(art).join('')}</div></details>`).join('')}
-      <section class="law-e"><h3>부칙</h3><p><b>제1조(시행일)</b> 이 ${esc(b.name === '정관' ? '정관' : b.name === '취업규칙' ? '규칙' : '지침')}은 ${y}년 ${m}월 ${d}일부터 시행한다.</p></section></article>`; };
-  bindTabs(main, draw); draw(R.books[0].id);
+      <section class="law-e"><h3>부칙</h3><p><b>제1조(시행일)</b> 이 ${esc(b.name === '정관' ? '정관' : b.name === '취업규칙' ? '규칙' : '지침')}은 ${y}년 ${m}월 ${d}일부터 시행한다.</p>${(b.history || []).length ? `<p><b>제2조(개정 연혁)</b></p>${b.history.map(h => `<p class="hang">${esc(h)}</p>`).join('')}` : ''}</section></article>`; };
+  bindTabs(main, draw); draw(R.books[0].id); keepTab(main);
+}
+
+const ISSUE = 'https://github.com/anduli0/aurum/issues/new?';
+// ---------------- 오너 서한: 오너의 승인이 있어야 하는 일을 회사가 청한다 ----------------
+export async function viewOwner(main) {
+  const [S, L] = await Promise.all([staff(), api('owner.json').catch(() => [])]), wait = L.filter(x => x.status === '대기');
+  const go = (x, a) => ISSUE + new URLSearchParams({ template: 'owner-approval.yml', title: `[${a}] ${x.id}` });
+  main.innerHTML = `<div class="eyebrow">오너께 올리는 글</div><h1 class="title">오너 서한</h1><p class="small muted">정관을 바꾸는 일, 예측 방법·공개 범위·저장소에 닿는 일은 오너의 승인이 있어야 시행합니다. 승인을 기다리는 서한 ${wait.length}통, 지난 서한 ${L.length - wait.length}통.</p>
+    ${L.map(x => `<article class="reply" style="margin:16px 0"><header><div class="lh-mark">A</div><div class="lh-name">AURUM</div><div class="lh-sub">COMPLIANCE · SEOUL</div></header>
+      <p class="lt-date">${kstTime(x.at)} <span class="tag ${x.status === '승인' ? 'green' : x.status === '반려' ? 'red' : 'gold'}">${x.status === '대기' ? '승인 대기' : esc(x.status)}</span></p><p class="lt-to">오너께</p><p class="lt-re">${esc(x.title)}</p>
+      <p class="lt-main">${esc(x.why)}</p><h3>고치려는 조문 · ${esc(x.article)}</h3><ul>${x.text.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <p>심의 회의와 감사본부장의 검토를 마쳤습니다. 승인하시면 그날부터 시행하고, 반려하시면 지금 조문을 그대로 둡니다.</p><p style="text-align:right">${esc(S.get(x.from)?.title || '컴플라이언스')} 올림</p>
+      ${x.status === '대기' ? `<p class="links"><a class="btn on" target="_blank" rel="noopener" href="${go(x, '승인')}">승인</a> <a class="btn" target="_blank" rel="noopener" href="${go(x, '반려')}">반려</a></p><p class="small faint">누르면 저장소의 양식이 열립니다. 저장소 주인이 올린 것만 처리하고, 다음 갱신(약 5분) 때 반영됩니다.</p>` : `<p class="small faint">${kstTime(x.decided)} ${esc(x.status)}</p>`}</article>`).join('') || '<div class="empty"><b>지금 승인을 기다리는 서한이 없습니다</b>컴플라이언스가 오너의 승인이 있어야 하는 일을 올리면 여기에 옵니다.</div>'}`;
 }
 
 // ---------------- 1F 민원 데스크 ----------------
-const ISSUE = 'https://github.com/anduli0/aurum/issues/new?';
 export async function openDesk() {
   const [req, inq] = await Promise.all([api('requests.json').catch(() => ({ items: [] })), api('inquiries.json').catch(() => [])]);
   const tag = s => `<span class="tag ${s === '편입' ? 'green' : s === '보류' ? 'gold' : 'red'}">${esc(s)}</span>`;
