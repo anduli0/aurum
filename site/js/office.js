@@ -412,7 +412,18 @@ function hallDress(c, r, title) {
   if (award) for (const k of [-1, 0, 1]) { const tx = cx + k * 16 + 30, ty = y + 70; c.fillStyle = '#e2c27a'; c.fillRect(tx - 3, ty - 9, 6, 6); c.fillRect(tx - 1, ty - 3, 2, 4); c.fillStyle = '#4b3424'; c.fillRect(tx - 4, ty + 1, 8, 2.5); } // 단상 위의 상패
   else for (const k of [-1, 1]) { const fx = cx + k * (w / 2 - 70), fy = y + 64; c.strokeStyle = '#6b4a2b'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(fx - 6, fy + 24); c.lineTo(fx, fy); c.lineTo(fx + 6, fy + 24); c.stroke(); for (let j = 0; j < 7; j++) { c.fillStyle = ['#d9534f', '#f4ecd6', '#e2c27a'][j % 3]; c.beginPath(); c.arc(fx + Math.cos(j * .9) * 8, fy + Math.sin(j * .9) * 8, 4.2, 0, 7); c.fill(); } } // 화환
 }
-function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '', head = y) { // head: 말하는 사람의 머리 높이. 이름표가 위로 밀려도 꼬리는 머리를 가리킨다
+let SCROLLED = -1e9; // 마지막으로 화면을 민 때
+for (const k of ['scroll', 'touchmove']) addEventListener(k, () => { SCROLLED = performance.now(); }, { passive: true, capture: true });
+const SPOT = new Map(); // 말풍선이 놓인 자리: 말하는 사람과 말마다, 머리에서 떨어진 만큼
+// 몸통과 꼬리를 한 줄로 이어 그린다 (따로 그려 붙이면 이음새가 보인다). side: 꼬리가 나오는 변, p: 그 변에서의 자리
+function balloon(c, x, y, w, h, side, p, tx, ty) {
+  const r = Math.min(8, h / 2), q = side === 'left' || side === 'right' ? Math.min(5, (h - 2 * r) / 2 + 2) : 5.5, lo = (side === 'left' || side === 'right' ? y : x) + r + q - 1, hi = (side === 'left' || side === 'right' ? y + h : x + w) - r - q + 1;
+  p = lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, p));
+  const tail = (ax, ay, bx, by) => { const mx = (ax + bx) / 2, my = (ay + by) / 2, k = .35; c.lineTo(ax, ay); c.quadraticCurveTo(mx + (ax - mx) * .25 + (tx - mx) * k, my + (ay - my) * .25 + (ty - my) * k, tx, ty); c.quadraticCurveTo(mx + (bx - mx) * .25 + (tx - mx) * k, my + (by - my) * .25 + (ty - my) * k, bx, by); };
+  c.beginPath(); c.moveTo(x + r, y); if (side === 'top') tail(p - q, y, p + q, y); c.arcTo(x + w, y, x + w, y + r, r); if (side === 'right') tail(x + w, p - q, x + w, p + q); c.arcTo(x + w, y + h, x + w - r, y + h, r);
+  if (side === 'bottom') tail(p + q, y + h, p - q, y + h); c.arcTo(x, y + h, x, y + h - r, r); if (side === 'left') tail(x, p + q, x, p - q); c.arcTo(x, y, x + r, y, r); c.closePath();
+}
+function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '', head = y, chip = false) { // head: 말하는 사람의 머리 높이. 이름표가 위로 밀려도 꼬리는 머리를 가리킨다
   const V0 = ROOMBOX || VIEW || [0, 0, fw, 1e4], V = SEE && x > SEE[0] && x < SEE[2] && y > SEE[1] && y < SEE[3] ? [Math.max(V0[0], SEE[0]), Math.max(V0[1], SEE[1]), Math.min(V0[2], SEE[2]), Math.min(V0[3], SEE[3])] : V0;
   c.font = '500 11.6px "Pretendard Variable"';
   const lines = []; let cur = '';
@@ -432,21 +443,22 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '', head = y) {
     by = Math.min(by, V[3] - hh - 3);
     if (!hitAt(L, bx, by)) return true; } return false; };
   const wide = L => { let best = 1e9, X, Y; for (let yy = V[1] + 4; yy < V[3] - hh - 4; yy += 9) for (let xx = V[0] + 4; xx <= V[2] - w - 4; xx += 14) { const d = Math.hypot(xx + w / 2 - x, yy + hh / 2 - y); if (d < best && !hitAt(L, xx, yy)) { best = d; X = xx; Y = yy; } } if (X == null) return false; bx = X; by = Y; return true; };
-  const all = [...taken, ...soft];
-  found = near(all) || (!!ROOMBOX && wide(all) && Math.hypot(bx + w / 2 - x, by + hh / 2 - y) <= 84) || near(taken) || (!!ROOMBOX && wide(taken));
-  if (!found) return; taken.push([bx, by, w, hh]);
+  const all = [...taken, ...soft], key = who + '|' + text, was = SPOT.get(key), now = performance.now(), held = was && now - was.t < 1500;
+  const keep = held && (now - SCROLLED < 400 || !hitAt(taken, x + was.dx, head + was.dy)); // 화면을 미는 동안, 그리고 자리가 비어 있는 한 옮기지 않는다
+  if (keep) { bx = x + was.dx; by = head + was.dy; } else {
+    found = near(all) || (!!ROOMBOX && wide(all) && Math.hypot(bx + w / 2 - x, by + hh / 2 - y) <= 84) || near(taken) || (!!ROOMBOX && wide(taken));
+    if (!found) return; }
+  const s = held ? was : { px: bx - x, py: by - head }; s.dx = bx - x; s.dy = by - head; s.t = now; SPOT.set(key, s); if (SPOT.size > 300) for (const [k, v] of SPOT) if (now - v.t > 5000) SPOT.delete(k);
+  taken.push([bx, by, w, hh]);
+  s.px += (s.dx - s.px) * .18; s.py += (s.dy - s.py) * .18; if (Math.abs(s.dx - s.px) + Math.abs(s.dy - s.py) < .6) { s.px = s.dx; s.py = s.dy; } bx = x + s.px; by = head + s.py; // 옮길 때는 미끄러지듯
   const [bg, line] = { stern: ['#fff0ec', '#c9524a'], sad: ['#eef4fb', '#7f9fc4'], cheer: ['#fff3cf', '#c9a24b'] }[tone] || ['#fffdf8', '#b59a62'];
-  c.fillStyle = 'rgba(20,12,6,.18)'; rr(c, bx + 1.5, by + 2, w, hh, 8); c.fill();
-  c.fillStyle = bg; c.strokeStyle = line; c.lineWidth = 1.1; rr(c, bx, by, w, hh, 8); c.fill(); c.stroke();
-  const tx = Math.max(bx + 9, Math.min(bx + w - 9, x)), below = by > y, ey = below ? by + 0.7 : by + hh - 0.7, tipY = below ? y + 4 : y;
-  if (Math.abs(ey - tipY) <= 30 && Math.abs(tx - x) <= 14) { // 가까우면 꼬리로 화자를 가리킨다
-    c.beginPath(); c.moveTo(tx - 4.5, ey); c.lineTo(x, tipY); c.lineTo(tx + 4.5, ey); c.fill(); c.stroke(); c.fillStyle = bg; c.fillRect(tx - 4, below ? by - 0.2 : by + hh - 1.6, 8, 1.8);
-  } else if (who) { // 멀리 띄운 말풍선: 가는 꼬리로 화자를 가리키고, 누구 말인지 이름도 단다
-    const ax = Math.max(bx + 8, Math.min(bx + w - 8, x)), ay = y - 14 < by ? by : y - 14 > by + hh ? by + hh : Math.max(by + 6, Math.min(by + hh - 6, y - 14)), sx = x < bx ? bx : x > bx + w ? bx + w : ax, side = sx !== ax;
-    const px = side ? sx : ax, py = side ? ay : (ay === by ? by : by + hh), hx = x + (px < x ? -5 : px > x ? 5 : 0), hy = head + 4, L = Math.hypot(hx - px, hy - py) || 1, nx = -(hy - py) / L * 4.6, ny = (hx - px) / L * 4.6; // 꼬리 끝은 머리에 닿는다 (머리 위에서 끊기면 옆 사람 이름표를 가리키는 것처럼 보인다)
-    c.beginPath(); c.moveTo(px + nx, py + ny); c.lineTo(hx, hy); c.lineTo(px - nx, py - ny); c.closePath(); c.fillStyle = bg; c.fill(); c.stroke();
-    c.font = '700 9.6px "Pretendard Variable"'; const nw = c.measureText(who).width + 10; c.fillStyle = line; rr(c, bx + 8, by - 8, nw, 13, 4); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(who, bx + 13, by + 1.6); c.font = '500 11.6px "Pretendard Variable"'; }
-  c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));
+  const over = x > bx + 6 && x < bx + w - 6, below = by > head, side = over ? below ? 'top' : 'bottom' : x < bx ? 'left' : 'right', gap = over ? below ? by - head : head - by - hh : 99, far = !over || gap > 30;
+  const tipX = x + (over ? 0 : x < bx ? 5 : -5), tipY = over ? below ? Math.min(by - 6, head + 36) : Math.max(by + hh + 5, Math.min(y, head + 2)) : head + 6, path = () => balloon(c, bx, by, w, hh, side, over ? x : head + 6, tipX, tipY);
+  return { far: Math.hypot(tipX - Math.max(bx, Math.min(bx + w, tipX)), tipY - Math.max(by, Math.min(by + hh, tipY))), draw: () => { c.font = '500 11.6px "Pretendard Variable"';
+  c.save(); c.translate(1.5, 2); c.fillStyle = 'rgba(20,12,6,.18)'; path(); c.fill(); c.restore();
+  c.fillStyle = bg; c.strokeStyle = line; c.lineWidth = 1.1; c.lineJoin = 'round'; path(); c.fill(); c.stroke();
+  if ((far || chip) && who) { c.font = '700 9.6px "Pretendard Variable"'; const nw = c.measureText(who).width + 10, ny = side === 'top' ? by + hh - 5 : by - 8; c.fillStyle = line; rr(c, bx + 8, ny, nw, 13, 4); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(who, bx + 13, ny + 9.6); c.font = '500 11.6px "Pretendard Variable"'; } // 멀리 띄운 말풍선에는 누구 말인지 이름도 단다
+  c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14)); } };
 }
 
 function label(c, x, y, s, full, used = [], skip = 0) { // skip: 화면에 붙은 창(미니맵 등)의 수. 이름표는 이것을 피해 올라가지 않는다 (화면을 밀면 이름표가 따라 움직이던 문제)
@@ -856,7 +868,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const lift = S0.sit && !a.moving ? 5 : 0, active = S0.iv && S0.iv.bubble !== false;
       const head = ['회장', '부회장', 'C-Level', '과장', '연구소장', '부소장', '감사본부장', '지사장'].includes(s.rank);
       const hov = st.hover === a.id || st.hl === a.id, busy = S0.iv && ['meet', 'cheer'].includes(S0.iv.role);
-      const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && S0.iv.role !== 'work');
+      const topY = a.y - 47 * k + lift - (S0.fx && !a.moving ? 20 : 0), named = st.labels || hov || (head && !busy) || (active && !S0.commute && !['work', 'gather'].includes(S0.iv.role)); // 둘러앉은 자리에서는 이름을 말풍선에 단다 (머리마다 달면 이름표가 쌓여 말풍선이 멀리 밀린다)
       const out = ROOMBOX && (a.x < ROOMBOX[0] - 4 || a.x > ROOMBOX[2] + 4 || a.y < ROOMBOX[1] - 4 || a.y > ROOMBOX[3] + 24); // 방에 들어가 있으면 방 밖 사람의 이름표와 말은 띄우지 않는다
       const ly = named && !out ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
       if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
@@ -868,10 +880,11 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const y = (ly ?? topY) - 2 - (S0.tag ? Math.max(0, topY - tagY) : 0);
       if (out) continue;
       if (tags.slice(0, nOver).some(([bx, by, bw, bh]) => a.x > bx && a.x < bx + bw && a.y - 20 > by && a.y - 20 < by + bh)) continue; // 미니맵 같은 창에 가려진 사람의 말은 띄우지 않는다
-      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title, topY]);
-      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, s.title, topY]);
+      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, shortTitle(s.title), topY, S0.iv?.role === 'gather']);
+      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, shortTitle(s.title), topY, S0.iv?.role === 'gather']);
     }
-    talks.sort((p, q) => p[0] - q[0]).forEach(([, x, y, tx, tone, who, head]) => bubble(c, x, y, tx, tone, fl.w, tags, soft, who, head));
+    const say = talks.sort((p, q) => p[0] - q[0]).map(([, x, y, tx, tone, who, head, chip]) => bubble(c, x, y, tx, tone, fl.w, tags, soft, who, head, chip)).filter(Boolean);
+    say.sort((p, q) => q.far - p.far).forEach(b => b.draw()); // 꼬리가 긴 것부터 그려, 긴 꼬리가 남의 말을 가리지 않고 뒤로 지나가게 한다
     // 밤
     const present = [...actors.values()].filter(a => a.vis).length;
     if (hour < 6 || hour >= 20) {

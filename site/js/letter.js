@@ -47,16 +47,16 @@ export async function viewInvite(main, q) {
 // 초대 서한 보내기: 받는 분 이름과 한마디를 적으면 인사말과 서한 주소를 묶어, 쓰는 사람의 메신저나 메일 앱으로 넘긴다.
 // 이름은 주소에 넣지 않고 보내는 글에만 적는다. 이 사이트가 대신 보내지는 않는다
 export async function sendInvite(ny = true) {
-  const { openModal } = await import('./util.js');
+  const { openModal } = await import('./util.js'), L0 = await api('letter.json').catch(() => ({ paragraphs: [] }));
   const y = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })).getFullYear();
   openModal(`<div class="sheet-body"><div class="eyebrow">초대 서한</div><h2 class="title" style="font-size:22px">초대 서한 보내기</h2>
     <form id="sf" class="send-f"><label>받는 분<input name="to" required maxlength="30" placeholder="예: 김OO" autocomplete="off"></label>
       <label>받는 분 메일 주소 <small>(메일로 보낼 때만)</small><input name="mail" type="email" maxlength="120" placeholder="name@example.com" autocomplete="off" inputmode="email"></label>
-      <label>보내는 글<textarea name="msg" rows="8" maxlength="600"></textarea></label>
+      <label>보내는 글<textarea name="msg" rows="12" maxlength="1200"></textarea></label>
       <label class="chk"><input type="checkbox" name="ny" ${ny ? 'checked' : ''}> 서한 첫머리에 새해 인사를 넣는다</label>
-      <div class="send-act"><button class="btn on" type="button" id="scard">편지지로 보내기</button><button class="btn" type="button" id="smail">메일로 보내기</button><button class="btn">공유 창으로 보내기</button><button class="btn" type="button" id="scopy">글과 주소 복사</button></div><p class="small muted" id="smsg">공유 창으로 보내기를 누르고 카카오톡을 고르면, 글 아래에 서명이 든 초대장 카드가 함께 펼쳐집니다. 편지지로 보내기를 누르면 이 글과 서한이 편지지 한 장의 그림이 되어 메일이나 메신저에 붙습니다. 메일로 보내기를 누르면 이 기기의 메일 앱(Gmail)에 받는 분, 제목, 글이 채워진 새 편지가 열립니다. 확인하고 보내기만 누르시면 됩니다. 주소는 이 사이트에 저장되지 않습니다.</p></form></div>`, sh => {
+      <div class="send-act"><button class="btn on" type="button" id="scard">편지지로 보내기</button><button class="btn" type="button" id="smail">메일로 보내기</button><button class="btn">공유 창으로 보내기</button><button class="btn" type="button" id="scopy">글과 주소 복사</button></div><p class="small muted" id="smsg">공유 창으로 보내기를 누르고 카카오톡을 고르면, 글 아래에 서명이 든 초대장 카드가 함께 펼쳐집니다. 편지지로 보내기를 누르면 위에 적힌 글이 그대로 편지지 한 장의 그림이 되어 메일이나 메신저에 붙습니다. 메일로 보내기를 누르면 이 기기의 메일 앱(Gmail)에 받는 분, 제목, 글이 채워진 새 편지가 열립니다. 확인하고 보내기만 누르시면 됩니다. 주소는 이 사이트에 저장되지 않습니다.</p></form></div>`, sh => {
     const f = sh.querySelector('#sf'), link = () => location.origin + location.pathname.replace(/index\.html$/, '') + 'invite/' + (f.ny.checked ? '?ny=1' : ''); // 이 주소는 카카오톡과 메신저에서 서명이 든 초대장 카드로 펼쳐진다 (site/invite/index.html)
-    const fill = () => { f.msg.value = [`${f.to.value.trim() || '○○'} 님께,`, f.ny.checked ? `새해 복 많이 받으십시오. ${y}년에도 건강과 평안이 함께하시기를 바랍니다.` : '', '제가 만든 AI 리서치 회사 AURUM에 초대합니다.\n고른 종목의 주가를 예측하고, 맞힌 것과 틀린 것을 모두 적어 두는 곳입니다.', '서한을 함께 보냅니다.\n천천히 둘러봐 주십시오.', 'Minkyu An 드림'].filter(Boolean).join(String.fromCharCode(10, 10)); };
+    const fill = () => { f.msg.value = [`${f.to.value.trim() || '○○'} 님께,`, f.ny.checked ? `새해 복 많이 받으십시오. ${y}년에도 건강과 평안이 함께하시기를 바랍니다.` : '', '제가 만든 AI 리서치 회사 AURUM에 초대합니다.', ...L0.paragraphs, 'Minkyu An 드림'].filter(Boolean).join(String.fromCharCode(10, 10)); };
     let touched = false; f.msg.oninput = () => { touched = true; }; f.to.oninput = f.ny.onchange = () => { if (!touched) fill(); }; fill();
     const text = () => f.msg.value + String.fromCharCode(10, 10) + link(), say = t => { sh.querySelector('#smsg').textContent = t; };
     const copy = async () => { try { await navigator.clipboard.writeText(text()); say('글과 주소를 복사했습니다. 메신저나 메일에 붙여 넣어 보내시면 됩니다.'); } catch { say('복사하지 못했습니다. 아래 글을 길게 눌러 복사해 주십시오.'); f.msg.value = text(); f.msg.select(); } };
@@ -71,14 +71,14 @@ export async function sendInvite(ny = true) {
   });
 }
 
-// 편지지 그림: 받는 분 이름과 보내는 글, 서한 본문, 서명을 편지지 한 장에 그려 PNG 로 만든다. 메일이나 메신저에 그림으로 붙어 간다
+// 편지지 그림: 보내는 글에 적힌 그대로와 서명을 편지지 한 장에 그려 PNG 로 만든다. 메일이나 메신저에 그림으로 붙어 간다
 async function sheet(to, msg, L) {
   await document.fonts?.ready;
   const W = 1080, P = 110, c = document.createElement('canvas'), x = c.getContext('2d'), serif = '"Noto Serif KR", "Nanum Myeongjo", Georgia, serif';
   const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = L.signature; });
-  const wrap = (t, font) => { x.font = font; const out = []; for (const para of t.split(String.fromCharCode(10))) { let l = ''; for (const ch of para) { if (x.measureText(l + ch).width > W - P * 2) { out.push(l); l = ch.trim() ? ch : ''; } else l += ch; } out.push(l); } return out; };
+  const wrap = (t, font) => { x.font = font; const out = []; for (const para of t.split(String.fromCharCode(10))) { let l = ''; for (const wd of para.split(' ')) { const nx = l ? l + ' ' + wd : wd; if (l && x.measureText(nx).width > W - P * 2) { out.push(l); l = wd; } else l = nx; } out.push(l); } return out; }; // 낱말 가운데에서 줄을 바꾸지 않는다
   const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })), body = '400 31px ' + serif;
-  const blocks = [...msg.split(/\n{2,}/).filter(s => s.trim() && !/드림$/.test(s.trim())), ...L.paragraphs].map(p => wrap(p.trim(), body));
+  const blocks = [...msg.split(/\n{2,}/).filter(s => s.trim() && !/드림$/.test(s.trim()))].map(p => wrap(p.trim(), body));
   const H = 430 + blocks.reduce((n, b) => n + b.length * 52 + 26, 0) + 330;
   c.width = W; c.height = H;
   x.fillStyle = '#f7f2e7'; x.fillRect(0, 0, W, H);

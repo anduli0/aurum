@@ -13,15 +13,15 @@ const takes = s => { const p = s?.personality || [], n = p.filter(x => READ.incl
 // 보고는 소리 내어 하는 말이라 글말 끝(~였다, ~한다, ~이다)을 존댓말로 바꾼다
 const polite = s => { s = s.trim().replace(/\.$/, ''); const e = s.at(-1) || '', b = s.at(-2) || '', k = b.charCodeAt(0) - 0xAC00, c = k % 28, han = k >= 0 && k <= 11171;
   if (/[\d%)]/.test(e)) return s + '입니다.'; // 숫자에서 말을 끊지 않는다
-  if (!s.endsWith('다') || s.endsWith('니다')) return s + '.';
+  if (!s.endsWith('다') || /(니다|시다)$/.test(s)) return s + '.'; // '가져갑시다'는 이미 존댓말이다
   if (!han) return s.slice(0, -1) + '입니다.'; // 52%다
   if (s.endsWith('이다')) return s.slice(0, -2) + '입니다.';
   if (s.endsWith('는다')) return s.slice(0, -2) + '습니다.';
   if (c === 4) return s.slice(0, -2) + String.fromCharCode(b.charCodeAt(0) + 13) + '니다.';
-  if (c === 0) return /[크싸르니리쁘프세시]다$/.test(s) && !/(자리|거리|머리)다$/.test(s) ? s.slice(0, -2) + String.fromCharCode(b.charCodeAt(0) + 17) + '니다.' : s.slice(0, -1) + '입니다.';
+  if (c === 0) return /[크싸르니리쁘프세]다$/.test(s) && !/(자리|거리|머리)다$/.test(s) ? s.slice(0, -2) + String.fromCharCode(b.charCodeAt(0) + 17) + '니다.' : s.slice(0, -1) + '입니다.';
   return s.slice(0, -1) + '습니다.'; };
 // 대사 하나에 문장이 여럿이면 문장마다 말끝을 맞춘다 (이미 나간 녹화에도 적용된다)
-const spoken = x => String(x).split(/(?<=[.?!])\s+/).map(s => /[.]$/.test(s) && (/다\.$/.test(s) && !/니다\.$/.test(s) || /[\d%)]\.$/.test(s)) ? polite(s) : s).join(' ');
+const spoken = x => String(x).split(/(?<=[.?!])\s+/).map(s => /[.]$/.test(s) && (/다\.$/.test(s) && !/(니다|시다)\.$/.test(s) || /[\d%)]\.$/.test(s)) ? polite(s) : s).join(' ');
 const gist = d => (d.draft || d.body || '').replace(/^핵심 요약:\s*/, '').replace(/\s*\[\d+\]/g, '').split(/(?<=다\.)\s/)[0].slice(0, 130);
 function script(d, S) {
   const st = [...(d.steps || d.approval)].sort((a, b) => /^전결/.test(a.step) - /^전결/.test(b.step)), au = d.author, rv = d.reviewer || st.find(s => /검토/.test(s.step))?.who, scenes = [], lines = []; let t = .4;

@@ -21,6 +21,7 @@ jobs:
       - run: bash scripts/restore_live.sh
       - run: python -m unittest tests.test_quant tests.test_flow tests.test_house tests.test_improve tests.test_inquiry tests.test_voice tests.test_sources tests.test_hr tests.test_rulebook
       - run: node tests/sim_check.mjs
+      - run: node tests/speech_check.mjs
       - run: python scripts/run.py
         env: { GH_TOKEN: "${{ github.token }}", SEC_CONTACT: "${{ secrets.SEC_CONTACT }}" }   # 오너의 요청 이슈를 읽고 답한다. SEC_CONTACT 는 SEC EDGAR 가 요구하는 연락처 (없으면 건너뛴다)
       - name: save state
