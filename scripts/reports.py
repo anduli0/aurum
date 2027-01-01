@@ -101,6 +101,7 @@ def research_notes(day):
                     [{"n": 1, "name": "AURUM 사내 자료", "what": "그날의 시세·거시·보도 집계와 회사 성적", "url": "#/status"}], [], [], "lab_head", reviewer="lab_deputy" if "lab_deputy" in S else None,
                     facts=[["이 노트가 회사 예측에 어떻게 쓰이는지 적었습니까?", "이 노트는 연구 기록이다. 회사 예측에 반영할지는 퀀트와 위원회가 따로 정한다.", "연구 기록이다"]])
         if r:
+            flow.drafted(r, "연구 노트를 직접 썼다")
             made.append(i)
     return made
 

@@ -401,7 +401,7 @@ export function signLog(d, S) {
     ${s.opinions?.length ? `<div class="sl-b"><h5>검토 의견</h5><ol>${s.opinions.map(o => `<li>${esc(o.text)}${o.target ? `<q>${esc(o.target)}</q>` : ''}</li>`).join('')}</ol></div>` : ''}
     ${s.changes?.length ? `<div class="sl-b"><h5>고친 곳</h5>${s.changes.map(c => `<div class="sl-c">${c.before ? `<del>${esc(c.before)}</del>` : ''}${c.after ? `<ins>${esc(c.after)}</ins>` : ''}<small>${esc(c.why)}</small></div>`).join('')}</div>` : ''}
     ${s.note ? `<p class="sl-n">${esc(s.note)}</p>` : ''}</li>`).join('')}
-    ${d.stage && d.stage !== '반려' ? `<li class="wait"><div class="sl-h"><b class="sl-r off">${esc(d.stage)}</b>${who(S.get(d.next))}<span class="muted small">${d.stage === '발행' ? `결재를 마치고 정규 발행을 기다리는 중 (${kstTime(d.plan[d.stage])})` : `차례를 기다리는 중 (예정 ${kstTime(d.plan[d.stage])})`}</span></div></li>` : ''}</ol>`;
+    ${d.stage && d.stage !== '반려' ? `<li class="wait"><div class="sl-h"><b class="sl-r off">${esc(d.stage)}</b>${who(S.get(d.next))}<span class="muted small">${d.stage === '발행' ? `결재를 마치고 정규 발행을 기다리는 중 (${kstTime(d.plan[d.stage])})` : Date.parse(d.plan[d.stage]) < Date.now() - 3e5 ? `쓰는 중${d.late?.[d.stage] ? ` (늦어도 ${kstTime(d.late[d.stage])})` : ''}` : `차례를 기다리는 중 (예정 ${kstTime(d.plan[d.stage])})`}</span></div></li>` : ''}</ol>`;
 }
 
 // 아코디언: 하나를 열면 같은 목록에서 열려 있던 것은 닫힌다. 위쪽이 접히면서 누른 제목이 화면 밖으로 밀리지 않게 자리를 맞춘다

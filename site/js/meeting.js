@@ -67,7 +67,7 @@ export function playMeeting(ev, S, info = {}) {
     const h = +(ev.t || '').slice(11, 13), day = h >= 7 && h < 18;
     for (let i = 0; i < (small ? 1 : 3); i++) { c.fillStyle = '#cbbfa8'; c.fillRect(40 + i * 92, 28, 78, 88); c.fillStyle = day ? '#a9cbe2' : '#22304d'; c.fillRect(45 + i * 92, 33, 68, 78); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(77 + i * 92, 33, 3, 78); }
     const sx = small ? 340 : 580, sw2 = small ? 400 : 420; c.fillStyle = '#1c2733'; c.fillRect(sx - sw2 / 2, 18, sw2, 128); c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.strokeRect(sx - sw2 / 2, 18, sw2, 128);
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '700 24px "Pretendard Variable"'; c.fillText((ev.title || '회의').slice(0, 20), sx, 76);
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '700 24px "Pretendard Variable"'; c.fillText(ev.title || '회의', sx, 76, sw2 - 28);
     c.font = '500 16px "Pretendard Variable"'; c.fillStyle = '#b9c7dd'; c.fillText(line ? `발언: ${nm(who(line.who))}` : t < WALK + .8 ? '입장' : t >= P.out ? '회의를 마쳤습니다' : '', sx, 108);
     const pal = T?.meeting || ['#8a6a4c', '#7c5d41'];
     if (fp) floorPattern(c, fp, 0, 170, W, H - 170, pal); else { c.fillStyle = pal[0]; c.fillRect(0, 170, W, H - 170); c.fillStyle = pal[1]; for (let y = 170, k = 0; y < H; y += 22, k++) { c.fillRect(0, y, W, 1.5); for (let x = (k % 2) * 60; x < W; x += 120) c.fillRect(x, y, 1.5, 22); } }
@@ -78,9 +78,9 @@ export function playMeeting(ev, S, info = {}) {
     const place = (s, i) => { const inn = Math.max(0, Math.min(1, (t - i * .09) / (WALK - .6))), out = t >= P.out ? Math.max(0, Math.min(1, (t - P.out - (seats.length - i) * .05) / (WALK - .8))) : 0, f = out ? 1 - out : inn, e = f * f * (3 - 2 * f);
       return { x: door[0] + (s.x - door[0]) * e, y: door[1] + (s.y - door[1]) * e, f, moving: f > 0 && f < 1, back: out > 0 }; };
     const speak = line && who(line.who);
-    const person = (s, i) => { const p = place(s, i); if (p.f <= 0) return; const me = speak === s.id; c.save(); c.translate(p.x, p.y); c.scale(K, K);
+    const tg = [], person = (s, i) => { const p = place(s, i); if (p.f <= 0) return; const me = speak === s.id; c.save(); c.translate(p.x, p.y); c.scale(K, K);
       drawChar(c, S.get(s.id).look, { dir: p.moving ? 'side' : s.dir, flip: p.moving ? !p.back : false, walk: p.moving ? now * 6 + i : null, sit: !p.moving, t: now + i, mood: p.moving ? null : me ? 'talk' : t >= P.out - .8 ? 'smile' : null }); c.restore();
-      if (!p.moving) { const l = S.get(s.id).title.slice(0, 11); c.font = `600 ${small ? 14 : 13}px "Pretendard Variable"`; c.textAlign = 'center'; const w = c.measureText(l).width + 10, y = s.dir === 'back' ? p.y + 6 + (i % 4 === 2 && gap < 100 ? 20 : 0) : s.dir === 'front' ? p.y - 50 * K - 6 : p.y + 8; c.fillStyle = me ? '#1b4f9c' : 'rgba(23,20,15,.72)'; c.beginPath(); c.roundRect(p.x - w / 2, y, w, 19, 5); c.fill(); c.fillStyle = '#fff'; c.fillText(l, p.x, y + 14); } };
+      if (!p.moving) tg.push({ text: S.get(s.id).title, x: p.x, y: s.dir === 'back' ? p.y + 6 : s.dir === 'front' ? p.y - 50 * K - 6 : p.y + 8, up: s.dir === 'front', me }); };
     const ord = seats.map((s, i) => [s, i]);
     ord.filter(([s]) => s.dir === 'front').forEach(([s, i]) => person(s, i));
     if (!iv) person(seats[0], 0);
@@ -89,9 +89,18 @@ export function playMeeting(ev, S, info = {}) {
     c.fillStyle = T?.table?.[0] || '#4a2e1e'; c.beginPath(); c.roundRect(tx, YT, tw, th, tr); c.fill(); c.fillStyle = T?.table?.[1] || '#6e4a30'; c.beginPath(); c.roundRect(tx + 7, YT + 4, tw - 14, th - 18, Math.max(4, tr - 6)); c.fill();
     (iv ? seats.filter(s => s.dir === 'front') : seats.slice(1)).forEach(s => { const y = YT + (s.dir === 'front' ? 18 : 62); c.fillStyle = '#f7f4ec'; c.fillRect(s.x - 11, y, 22, 14); c.fillStyle = '#b9c2cc'; for (let k = 0; k < 3; k++) c.fillRect(s.x - 8, y + 3 + k * 3.6, 14 - k * 3, 1.2); });
     ord.filter(([s]) => s.dir === 'back').forEach(([s, i]) => { person(s, i); if (iv && place(s, i).f >= 1) { c.fillStyle = '#5b3d28'; c.beginPath(); c.roundRect(s.x - 15 * K, s.y - 27 * K, 30 * K, 22 * K, 6); c.fill(); c.fillStyle = '#7a5538'; c.beginPath(); c.roundRect(s.x - 12 * K, s.y - 24 * K, 24 * K, 15 * K, 4); c.fill(); c.fillStyle = '#3d2a1c'; for (const d of [-13, 11]) c.fillRect(s.x + d * K, s.y - 5 * K, 2 * K, 7 * K); } }); // 의자 등받이
+    nameTags(c, tg, small ? 14 : 13);
     if (line && speak) { const s = seats.find(x => x.id === speak); if (s) bubble(c, s.x, s.y - 50 * K - (s.dir === 'front' ? 12 : -4), line.text, small, W); }
   }
 }
+// 이름표: 직함을 끝까지 적는다. 옆 사람 것과 겹치면 한 줄 비켜 단다 (up 이면 위로, 아니면 아래로)
+function nameTags(c, L, px, W = c.canvas.width / c.getTransform().a) {
+  const done = []; c.font = `600 ${px}px "Pretendard Variable"`; c.textAlign = 'center'; const h = px + 6;
+  for (const g of L) { const w = c.measureText(g.text).width + 10, x = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, g.x)); let y = g.y;
+    while (done.some(([a, b, d]) => Math.abs(a - x) < (d + w) / 2 + 3 && Math.abs(b - y) < h + 2)) y += (g.up ? -1 : 1) * (h + 3);
+    done.push([x, y, w]); c.fillStyle = g.me ? '#1b4f9c' : 'rgba(23,20,15,.8)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, 5); c.fill(); c.fillStyle = '#fff'; c.fillText(g.text, x, y + px + .5); }
+}
+
 // 이벤트 하나를 알맞은 영상으로: 행사는 강당, 면접은 지원자가 나오는 면접 녹화, 나머지는 회의
 export async function playEvent(ev, S, info = {}) {
   if (ev.type === 'ceremony') return playCeremony(ev, S, info);
@@ -120,7 +129,7 @@ export function playCeremony(ev, S, info = {}) {
     if (sp != null) { const q = c.createRadialGradient(sp, FY - 50, 10, sp, FY - 50, 190); q.addColorStop(0, 'rgba(255,238,180,.38)'); q.addColorStop(1, 'rgba(255,238,180,0)'); c.fillStyle = q; c.fillRect(0, 100, W, FY); }
     c.fillStyle = '#8a3a3c'; c.fillRect(0, FY - 26, W, 46); c.fillStyle = '#a8484a'; c.fillRect(0, FY - 26, W, 5); c.fillStyle = '#e2c27a'; for (let i = 14; i < W; i += 40) c.fillRect(i, FY + 12, 22, 2.4); // 단상
     const cup = (x, y, k) => { c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#e8b84a'; c.beginPath(); c.moveTo(-7, -14); c.lineTo(7, -14); c.quadraticCurveTo(6, -3, 0, -2); c.quadraticCurveTo(-6, -3, -7, -14); c.fill(); c.strokeStyle = '#e8b84a'; c.lineWidth = 2; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 8, -10, 3.4, 0, 7); c.stroke(); } c.fillRect(-1.5, -3, 3, 5); c.fillStyle = '#4b3424'; c.fillRect(-6, 2, 12, 4); c.restore(); };
-    const person = (id, x, k, o) => { c.save(); c.translate(x, FY); c.scale(k, k); drawChar(c, S.get(id).look, { t: now + x, ...o }); c.restore(); const l = nm(id).slice(0, small ? 9 : 13); c.font = '600 14px "Pretendard Variable"'; c.textAlign = 'center'; const w = c.measureText(l).width + 10; c.fillStyle = line && who(line.who) === id ? '#1b4f9c' : 'rgba(15,14,12,.78)'; c.beginPath(); c.roundRect(x - w / 2, FY + 18, w, 21, 5); c.fill(); c.fillStyle = '#f4ecd6'; c.fillText(l, x, FY + 33); };
+    const tg = [], person = (id, x, k, o) => { c.save(); c.translate(x, FY); c.scale(k, k); drawChar(c, S.get(id).look, { t: now + x, ...o }); c.restore(); tg.push({ text: nm(id), x, y: FY + 18, me: line && who(line.who) === id }); };
     const cur = call.filter(([i]) => i <= li).at(-1), got = k => call.some(([i, w]) => w === k && i < li), walk = f => f > 0 && f < 1;
     up.forEach((id, k) => { const f = ease(out ? 1 - out : Math.max(0, Math.min(1, inn * 1.25 - k * .06))); if (f <= 0) return; const front = cur && cur[1] === k && !out;
       person(id, W + 40 + (pos[k] - W - 40) * f, K * (front ? 1.08 : 1), { dir: walk(f) ? 'side' : 'front', flip: walk(f) && !out, walk: walk(f) ? now * 6 + k : null, mood: line && who(line.who) === id ? 'talk' : 'smile', cheer: cheer && !front });
@@ -133,6 +142,7 @@ export function playCeremony(ev, S, info = {}) {
     for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const i = r * cols + k, x = (k + .5) * W / cols + (r % 2 ? W / cols / 2 : 0) - W / cols / 4, y = FY + 118 + r * (small ? 62 : 56), id = crowd[i];
       c.fillStyle = '#4b181c'; c.beginPath(); c.roundRect(x - 24, y - 26, 48, 40, 8); c.fill(); if (!id || inn < .15 + (i % 7) * .08) continue;
       c.save(); c.translate(x, y + (cheer ? -Math.abs(Math.sin(now * 7 + i)) * 7 : 0)); c.scale(KC, KC); drawChar(c, S.get(id).look, { dir: 'back', t: now + i, cheer, sit: !cheer }); c.restore(); }
+    nameTags(c, tg, 14);
     if (cheer || (t >= P.out - .8 && !out)) for (let i = 0; i < 46; i++) { const y = ((now * (90 + i % 5 * 24) + i * 53) % (H + 40)) - 20, x = (i * 97 + Math.sin(now * 2 + i) * 26) % W; c.save(); c.translate(x, y); c.rotate(now * 3 + i); c.fillStyle = ['#e2c27a', '#f4ecd6', '#d9534f', '#9fb4d8'][i % 4]; c.fillRect(-4, -2, 8, 4); c.restore(); } // 색종이
     if (cheer) { c.font = `700 ${small ? 30 : 32}px "Pretendard Variable"`; c.textAlign = 'center'; const w = c.measureText(line.text).width + 44; c.fillStyle = '#fff3cf'; c.strokeStyle = '#c9a24b'; c.lineWidth = 2; c.beginPath(); c.roundRect(cx - w / 2, H - 96, w, 56, 28); c.fill(); c.stroke(); c.fillStyle = '#5a3a12'; c.fillText(line.text, cx, H - 58); }
     else if (line && sp != null) bubble(c, line.who === 'A' ? scene.x : sp, FY - 52 * K, line.text, small, W);

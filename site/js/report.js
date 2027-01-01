@@ -79,7 +79,7 @@ function play(d, S, scenes, P, head) {
     // 단계 표시
     const names = scenes.map(s => s.role).filter((x, i, a) => a.indexOf(x) === i), cw = small ? 84 : 92; if (d.kind) names.forEach((x, i) => { const on = x === sc.role, past = names.indexOf(sc.role) > i, X = 20 + i * (cw + 8); c.fillStyle = on ? '#1b4f9c' : past ? '#e6f5ee' : 'rgba(255,255,255,.85)'; c.beginPath(); c.roundRect(X, 16, cw, 32, 16); c.fill(); c.fillStyle = on ? '#fff' : past ? '#137a4b' : '#8b95a1'; c.font = '700 16px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText((past ? '✓ ' : '') + x, X + cw / 2, 38); });
     // 사람과 책상
-    const tag = (id, x, y) => { c.font = `600 ${small ? 17 : 16}px "Pretendard Variable"`; const l = nm(id).slice(0, 16), w = c.measureText(l).width + 18; c.textAlign = 'center'; c.fillStyle = line?.id === id ? '#1b4f9c' : 'rgba(23,20,15,.78)'; c.beginPath(); c.roundRect(x - w / 2, y, w, 26, 6); c.fill(); c.fillStyle = '#fff'; c.fillText(l, x, y + 18.5); };
+    const tag = (id, x, y) => { c.font = `600 ${small ? 17 : 16}px "Pretendard Variable"`; const l = nm(id), w = Math.min(small ? 250 : 340, c.measureText(l).width + 18); c.textAlign = 'center'; c.fillStyle = line?.id === id ? '#1b4f9c' : 'rgba(23,20,15,.78)'; c.beginPath(); c.roundRect(x - w / 2, y, w, 26, 6); c.fill(); c.fillStyle = '#fff'; c.fillText(l, x, y + 18.5, w - 14); };
     const person = (id, x, y, o) => { const s = S.get(id); if (!s) return; c.save(); c.translate(x, y); c.scale(K, K); drawChar(c, s.look, { t: now, mood: line?.id === id ? 'talk' : null, ...o }); c.restore(); };
     const HX = DX;
     person(sc.host, HX, FY - 46, { dir: 'front', sit: true, type: edit });

@@ -99,13 +99,30 @@ class FlowTest(unittest.TestCase):
         self.assertIn("매출은 7억 달러다", f["body"])
         self.assertIn("fin", [s["url"] for s in f["sources"]])
 
-    def test_one_step_per_morning_run(self):
+    def test_old_document_is_rescheduled(self):
         self.draft("가격은 100이다 [1].")
         f = flow.open_flows()[0]
         f["plan"] = {k: "2027-01-04T08:00+09:00" for k in flow.STEP}
         f.pop("late")  # 정규 발행 전에 시작한 옛 문서
         flow.write_json(flow.FLOW / "r1.json", f)
-        self.assertEqual(flow.advance(dt.datetime(2027, 1, 4, 9, 15, tzinfo=KST)), 1)
+        flow.advance(dt.datetime(2027, 1, 4, 18, 50, tzinfo=KST))
+        p = flow.open_flows()[0]["plan"]
+        self.assertEqual([p[s][8:16] for s in (*flow.STEP, "발행")], ["05T07:10", "05T07:30", "05T07:45", "05T08:00", "05T08:15", "05T08:30"])  # 퇴근 전에 못 마치면 다음 날 아침에
+
+    def test_plan_fits_working_hours(self):
+        at = lambda d, h, m: dt.datetime(2027, 1, d, h, m, tzinfo=KST)
+        p = flow.schedule(at(4, 15, 30), at(5, 8, 30))  # 다음 날 나갈 문서는 오늘 퇴근 전에 마친다
+        self.assertEqual([p[s][8:16] for s in flow.STEP], ["04T15:50", "04T16:00", "04T16:10", "04T16:20", "04T16:30"])
+        p = flow.schedule(at(4, 6, 20), at(4, 8, 30))
+        self.assertEqual([p[s][11:16] for s in flow.STEP], ["07:10", "07:30", "07:45", "08:00", "08:15"])
+        self.assertTrue(all(p[a] < p[b] for a, b in zip(flow.STEP, flow.STEP[1:])))
+
+    def test_note_written_by_its_author_starts_at_review(self):
+        self.draft("가격은 100이다 [1].")
+        flow.drafted("r1", "직접 썼다")
+        f = flow.open_flows()[0]
+        self.assertEqual((f["stage"], f["steps"][0]["by"]), ("검토", "agent"))
+        self.assertLess(f["plan"]["기안"], f["plan"]["검토"])
 
 
 if __name__ == "__main__":
