@@ -11,6 +11,7 @@
   4. society.simulate 가 결정을 읽어 실행한다. 코드는 시간·장소·빈 시간 같은 물리 규칙만 맡고, 결정이 없는 사람만 규칙으로 채운다.
 """
 import datetime as dt
+import hashlib
 import json
 import sys
 
@@ -171,7 +172,7 @@ def todo(day=None, limit=None):
     """지금 판단이 필요한 사람. 오늘 결정이 없거나, 결정한 뒤에 상황이 달라진 사람만. [(에이전트 종류, 직원 id)]"""
     day = day or now_kst().date()
     S = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
-    out = []
+    out, fresh, hour = [], set(), now_kst().strftime("%Y%m%d%H")
     for p in sorted((ROOT / "brief" / day.isoformat()).glob("*.json")):
         i = p.stem
         if i not in S:
@@ -179,8 +180,11 @@ def todo(day=None, limit=None):
         d = read_json(ROOT / "decide" / day.isoformat() / p.name)
         if d and d.get("sig") == read_json(p)["sig"]:
             continue
+        if not d:
+            fresh.add(i)
         out.append(("aurum-lead" if S[i]["rank"] in LEAD else "aurum-staff", i))
-    out.sort(key=lambda x: (x[0] != "aurum-lead", x[1]))  # 윗사람부터: 예산이 모자라면 무게 있는 판단이 먼저 들어간다
+    # 오늘 결정이 아직 없는 사람이 먼저(윗사람부터). 다시 판단할 사람은 시간마다 순서를 섞는다: 가벼운 실행(limit)에서 늘 같은 사람만 돌지 않게
+    out.sort(key=lambda x: (x[1] not in fresh, x[0] != "aurum-lead", x[1]) if x[1] in fresh else (True, False, hashlib.sha256((x[1] + hour).encode()).hexdigest()))
     return out[:limit] if limit else out
 
 
