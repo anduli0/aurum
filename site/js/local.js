@@ -123,7 +123,7 @@ export function seatGroups(r, fid) {
   const [x, y, w, h] = r.rect, L = r.type === 'pantry' && PANTRYLOOK[fid], at = (X, Y, g) => g.map(([a, b, face, sit]) => ({ x: X + a, y: Y + b + (sit ? 8 : 0), face, sit: !!sit }));
   if (L) return SIT[L[7]].map(g => at(x + w / 2, y + h - 68, g));
   if (r.type === 'pantry') return pantryTables(r.rect).map(([X, Y]) => at(X, Y, CAFE));
-  if (r.type === 'lounge') return [70, w / 2, w - 70].map(k => at(x + k, r.row === 'bot' ? y + h - 66 : y + 54, // 문이 위에 있는 방은 소파를 안쪽(아래)에 둔다: 문 바로 앞을 막지 않는다
+  if (r.type === 'lounge') return (r.id === 'rest_12' || w >= 320 ? [70, w / 2, w - 70] : w < 240 ? [w / 2] : [70, w - 70]).map(k => at(x + k, r.row === 'bot' ? y + h - 66 : y + 54, // 문이 위에 있는 방은 소파를 안쪽(아래)에 둔다: 문 바로 앞을 막지 않는다
     [[-19, 0, 'front', 1], [19, 0, 'front', 1], [0, 36, 'back', 0]]));
   return null;
 }

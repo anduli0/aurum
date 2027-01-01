@@ -177,7 +177,7 @@ function paintRoom(c, r, fl, books) {
     }
     case 'lounge': {
       const sy0 = r.row === 'bot' ? y + hh - 80 : y + 40; // 문이 위에 있으면 소파는 안쪽에
-      for (const [sx, sy] of [[x + 30, sy0], [x + w / 2 - 40, sy0], [x + w - 110, sy0]]) {
+      for (const [sx, sy] of r.id === 'rest_12' || w >= 320 ? [[x + 30, sy0], [x + w / 2 - 40, sy0], [x + w - 110, sy0]] : w < 240 ? [[x + w / 2 - 40, sy0]] : [[x + 30, sy0], [x + w - 110, sy0]]) { // 좁은 방은 소파를 줄인다
         c.fillStyle = RL?.sofa?.[0] || LOOK?.sofa[0] || '#7a2a2f'; rr(c, sx, sy, 80, 26, 8); c.fill(); c.fillStyle = RL?.sofa?.[1] || LOOK?.sofa[1] || '#93373d'; rr(c, sx + 4, sy + 4, 72, 12, 5); c.fill();
       }
       c.fillStyle = RL?.rug || LOOK?.rug || '#c9a24b'; { const ry = r.row === 'bot' ? Math.min(cyy + 30, sy0 - 34) : cyy + 30; c.beginPath(); c.ellipse(cx, ry, 40, 14, 0, 0, 7); c.fill(); c.fillStyle = '#efe8da'; c.beginPath(); c.ellipse(cx, ry - 2, 36, 11, 0, 0, 7); c.fill(); }

@@ -31,8 +31,8 @@ FLOORS = [
         ("top", "ce_office", "수석 이코노미스트실", "office", 240),
         ("bot", "qh_office", "퀀트 총괄실", "office", 260)]),
     ("11F", "AURUM 홀", "강당. 시무식, 시상식, 설명회, 사내 행사를 여는 층", [
-        ("top", "event_hall", "AURUM 홀", "hall", 1080),  # 한 층을 거의 다 쓰는 강당
-        ("bot", "hall_foyer", "홀 로비", "lounge", 620),
+        ("top", "hall_foyer", "홀 로비", "lounge", 250),  # 강당은 로비를 지나서 들어간다 (오너 지시)
+        ("top", "event_hall", "AURUM 홀", "hall", 820),  # 한 층을 거의 다 쓰는 강당
         ("bot", "hall_green", "행사 준비실", "meeting", 340)]),
     ("10F", "대회의실 · 산업·섹터 분석", "통합 리포트 보고 회의실, 산업 동향 분석팀, 섹터 분석팀", [
         ("top", "board_room", "통합 리포트 보고 회의실", "meeting", 720),
@@ -594,7 +594,7 @@ def layout(by):
     return {"generated_from": "화면기획서.md 층 안내도 / scripts/company.py", "floors": out}
 
 
-GATED = {"chair_office": "chair_sec", "vc_office": "vc_sec", "audit_office": "audit_sec", "lab_head": "lab_sec"}  # 비서실을 지나야 들어가는 방
+GATED = {"chair_office": "chair_sec", "vc_office": "vc_sec", "audit_office": "audit_sec", "lab_head": "lab_sec", "event_hall": "hall_foyer"}  # 비서실을 지나야 들어가는 방
 
 
 def gate_rooms(rs):
@@ -671,13 +671,13 @@ def layout_portrait(by):
             if off and GATED[off] in size and off in size:
                 s_ = GATED[off]
                 sw = 180 if len(members_of.get(s_, [])) > 2 else 170
-                size[s_] = list(room_size("team", sw, LOW, members_of.get(s_, [])))
+                size[s_] = [150, LOW] if s_ == "hall_foyer" else list(room_size("team", sw, LOW, members_of.get(s_, [])))
                 size[off][0] = PW - size[s_][0] - 10
                 units.append([s_, off])
                 used |= {s_, off}
             elif rid == "canteen" and "kitchen" in size:
-                size["canteen"], size["kitchen"] = [PW, 460], [(PW - 10) // 2, LOW]  # 주방을 절반으로 줄이고 식당이 한 줄을 다 쓴다 (오너 지시)
-                units += [["canteen"], ["kitchen"]]
+                size["canteen"], size["kitchen"] = [PW - 85, 460], [75, 460]  # 주방은 절반 폭으로 줄여 식당 옆에 붙인다 (오너 지시: 배식구로 이어져야 한다)
+                units.append(["canteen", "kitchen"])
                 used |= {"canteen", "kitchen"}
             elif rtype == "wc":
                 units.append([r_[1] for r_ in rooms if r_[3] == "wc"])
@@ -715,8 +715,6 @@ def layout_portrait(by):
                 h2 -= pad
                 rect = [x, row_y + AISLE, w2, h2]
                 room = {"id": rid, "name": nm[rid], "type": rtype, "row": "bot", "rect": rect, "door": [x + w2 // 2, rect[1]], "cy": row_y + AISLE // 2, "narrow": True}
-                if rtype == "hall" and ln is not lines[-1]:  # 강당은 단상 맞은편(뒤쪽)으로 드나든다: 문을 아래 복도 쪽에 낸다
-                    room.update(row="top", door=[x + w2 - 84, rect[1] + h2], cy=row_y + AISLE + row_h + 8 + AISLE // 2)
                 if rid == "hall_foyer":  # 홀 로비의 문은 왼쪽 복도 가까이에 낸다 (오너 지시)
                     room["door"] = [x + 44, rect[1]]
                 if rid in staffing.VIBE:
@@ -924,7 +922,7 @@ def spots(room):
             return {"stand": [[cx_, y + 146 + r_ * 62] for r_ in range(max(1, (h - 116) // 62)) for cx_ in cols], "urinal": [[cx_, y + 70] for cx_ in cols]}
         return {"stand": [[cx_, y + 84 + r_ * 62] for r_ in range(max(1, (h - 54) // 62)) for cx_ in cols]}
     if room["type"] == "canteen":  # 4인 식탁을 두 줄로. 식사 약속은 한 식탁에 둘러앉는다
-        cols, rows = max(1, (w - 40) // 112), max(1, (h - 30) // 80)
+        cols, rows = max(1, (w - 40) // 100), max(1, (h - 30) // 80)
         tables = []
         for r_ in range(rows):
             for c_ in range(cols):

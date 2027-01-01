@@ -220,7 +220,7 @@ export function stateAt(W, TL, id, T) {
       case 'hold': return at(seat.x, seat.y, true, null, { hold: true });
       case 'listen': return at(seat.x, seat.y, true);
       case 'cheer': return at(seat.x, seat.y, false, null, { cheer: !!(say && say.all) });
-      case 'stage': if (r) { const cx = r.rect[0] + r.rect[2] / 2, slot = [-70, 70, 118, -118], ev = iv.ev, D = ev.dlg || [], n = ev.winners ?? 3;
+      case 'stage': if (r) { const cx = r.rect[0] + r.rect[2] / 2, slot = r.rect[2] < 320 ? [-46, 46, 84, -84] : [-70, 70, 118, -118], ev = iv.ev, D = ev.dlg || [], n = ev.winners ?? 3;
         // 대본에서 '금상, 아무개' 하고 부르는 줄이 그 사람 차례다. 회장은 그 사람 앞으로 가서 상을 건넨다
         const calls = D.map((d, i) => /^(금상|은상|동상),/.test(d[1]) ? [i, ['금상', '은상', '동상'].indexOf(d[1].slice(0, 2))] : null).filter(Boolean), i0 = say ? D.findIndex(d => d[1] === say.text) : -1; if (i0 >= 0) ev._cur = i0;
         const cur = calls.filter(([i]) => i <= (ev._cur ?? -1)).at(-1), last = calls.at(-1), busy = cur && !((ev._cur ?? 0) > last[0] + 2) ? cur[1] : null;
