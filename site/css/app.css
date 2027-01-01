@@ -694,3 +694,5 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 .modal:has(.sheet.wide) { padding: 16px; } .sheet.wide { width: min(1120px, 90vw); max-height: 88vh; border-radius: 12px; box-shadow: 0 24px 70px rgba(17,24,39,.35); }
 @media (max-width: 760px) { .modal:has(.sheet.wide) { padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)); place-items: center; } .sheet.wide { width: 100%; max-height: calc(100dvh - 90px); border-radius: 14px; border: 1px solid var(--acc-d); } }
 .modal { z-index: 96; } /* 한눈에 보기 위에서도 프로필 창이 보인다 */
+/* 한눈에 보기: 스크롤바를 보이지 않는다 */
+html:has(body.noscroll) { overflow: hidden; scrollbar-width: none; } html:has(body.noscroll)::-webkit-scrollbar, .floor-wrap.all .office-stage::-webkit-scrollbar { display: none; } .floor-wrap.all .office-stage { scrollbar-width: none; }
