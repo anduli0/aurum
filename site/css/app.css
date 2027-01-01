@@ -537,7 +537,14 @@ h1.title[lang="en"] { font: 400 46px/1.15 "Pinyon Script", "Cormorant Garamond",
 .tabs, .co-bar .tabs, #lf.chips, .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .tabs::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; } .tabs > *, .chips > * { flex: none; white-space: nowrap; }
 .co-bar { flex-wrap: wrap; } .co-bar .tabs { max-width: 100%; }
 /* 아래 메뉴: 화면 아래에 붙여 둔다 (고정 위치가 화면 중간에 뜨던 문제) */
-@media (max-width: 760px) { .tabbar { position: sticky; bottom: 0; backdrop-filter: none; background: #fff; margin-top: auto; } body { padding-bottom: 0; min-height: 100dvh; } }
+#page { display: contents; }
+/* 휴대폰: 머리줄과 아래 메뉴는 제자리에 있고 가운데(#page)만 움직인다. 빠르게 밀거나 끝에서 튕겨도 흔들리지 않는다 */
+@media (max-width: 760px) {
+  body { position: fixed; inset: 0; min-height: 0; padding-bottom: 0; overflow: hidden; }
+  #page { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior-y: contain; }
+  #page > * { flex-shrink: 0; } #page > main { flex: 1 0 auto; }
+  .top, .tabbar { position: relative; flex: none; } .tabbar { backdrop-filter: none; background: #fff; }
+}
 .menu-board ul { list-style: none; margin: 10px 0; padding: 0; } .menu-board li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 1px dashed var(--line2); font-size: 17px; }
 .rx { display: flex; gap: 12px; margin-top: 8px; color: var(--dim); font: 600 14px var(--num); } .rx span { background: var(--panel2); border-radius: 99px; padding: 4px 11px; }
 /* 사내 인트라넷 */
@@ -715,7 +722,7 @@ html:has(body.noscroll) { scrollbar-width: none; } /* html 에 overflow: hidden 
 .law-a { text-align: center; color: var(--dim); font-size: 15px; margin: 14px 0 18px; } .law-c { font-family: inherit; margin-bottom: 8px; } .law-c > summary { display: flex; align-items: center; gap: 10px; } .law-c > summary b { flex: 1; font-size: 17.5px; font-weight: 600; } .law-b { padding: 6px 16px 14px; } .art { margin: 14px 0; } .art p { margin: 0 0 6px; line-height: 1.85; font-size: 16px; word-break: keep-all; } .art .hang { padding-left: 1.1em; text-indent: -1.1em; margin-left: 1.1em; }
 .law-e { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line2); } .law-e h3 { text-align: center; letter-spacing: .5em; text-indent: .5em; font-size: 17px; margin: 0 0 10px; } .law-e p { font-size: 16px; line-height: 1.85; }
 .vbtn { flex: none; padding: 5px 11px; border: 1px solid #1b4f9c; border-radius: 999px; color: #1b4f9c; background: #fff; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
-@media (max-width: 760px) { .goback:not([hidden]) { position: sticky; top: calc(var(--top-h, 110px) + 8px); z-index: 40; box-shadow: 0 2px 10px rgba(17,24,39,.16); } }
+@media (max-width: 760px) { .goback:not([hidden]) { position: sticky; top: 8px; z-index: 20; box-shadow: 0 2px 10px rgba(17,24,39,.16); } }
 @media (max-width: 760px) { body.stage-view .goback:not([hidden]) { position: static; z-index: auto; box-shadow: none; } } /* 빌딩과 층 화면에는 떠 있는 단추(한눈에 보기)가 따로 있어 뒤로 단추는 따라오지 않는다 */
 html { touch-action: pan-x pan-y; } /* 두 손가락으로 화면 전체가 커지지 않게 고정한다 (층 그림의 확대는 그 안에서 따로 한다) */
 .tok { margin: 12px 0; padding: 14px 16px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); } .tok ol { margin: 8px 0 12px; padding-left: 20px; } .tok li { margin: 4px 0; line-height: 1.6; } .tok a { color: var(--acc); text-decoration: underline; } .tok-ok { margin: 10px 0; padding: 10px 14px; border-radius: 8px; background: #e8f4ec; color: #1d6b3a; font-weight: 600; }
@@ -724,6 +731,6 @@ a.sr-row { display: flex; text-decoration: none; color: inherit; } .news-i.pin {
 @media (max-width: 760px) { .top .find { margin-left: auto; } }
 .allnav { display: none; } @media (max-width: 760px) { .floor-wrap.all .allnav { display: grid; place-items: center; position: absolute; right: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(229,232,236,.62); color: rgba(51,61,75,.8); font-size: 17px; z-index: 2; } .floor-wrap.all .allnav.up { top: calc(66px + env(safe-area-inset-top)); } .floor-wrap.all .allnav.dn { top: calc(118px + env(safe-area-inset-top)); } }
 .desk-now { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: var(--panel2); font-size: 15px; } .desk-now b { display: block; }
-body.vv-off .top, body.vv-off .tabbar, body.vv-off .minimap { translate: 0 var(--vvy, 0px); }
-.found { animation: found 2.4s ease-out; } @keyframes found { 0%, 55% { box-shadow: 0 0 0 3px rgba(201,162,75,.75); background: #fffaf0; } 100% { box-shadow: 0 0 0 3px rgba(201,162,75,0); } } .news-i, .art { scroll-margin-top: calc(var(--top-h, 110px) + 52px); }
+body.vv-off { translate: 0 var(--vvy, 0px); }
+.found { animation: found 2.4s ease-out; } @keyframes found { 0%, 55% { box-shadow: 0 0 0 3px rgba(201,162,75,.75); background: #fffaf0; } 100% { box-shadow: 0 0 0 3px rgba(201,162,75,0); } } .news-i, .art { scroll-margin-top: calc(var(--top-h, 110px) + 52px); } @media (max-width: 760px) { .news-i, .art { scroll-margin-top: 54px; } }
 #dl { flex-wrap: wrap !important; overflow: visible; } .team-line + .desk-now { margin-top: 14px; }

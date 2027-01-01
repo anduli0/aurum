@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -595,12 +595,12 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   };
   const goMini = e => { const b = mini.getBoundingClientRect(), wx = (e.clientX - b.left) / b.width * fl.w, wy = (e.clientY - b.top) / b.height * fl.h;
     if (focus) { focus = null; fit(); }
-    const r = cv.getBoundingClientRect(), hb = document.querySelector('.top').getBoundingClientRect().bottom, y0 = scrollY + r.top - hb, y1 = scrollY + r.bottom - innerHeight + 64; // 그림 밖으로는 나가지 않는다
-    const go = !aim; aim = [Math.max(0, Math.min(stage.scrollWidth - stage.clientWidth, wx * scale - stage.clientWidth / 2)), Math.max(y0, Math.min(Math.max(y0, y1), scrollY + r.top + wy * scale - (innerHeight + 46) / 2))]; if (go) requestAnimationFrame(glide); };
+    const r = cv.getBoundingClientRect(), hb = document.querySelector('.top').getBoundingClientRect().bottom, y0 = pager().scrollTop + r.top - hb, y1 = pager().scrollTop + r.bottom - innerHeight + 64; // 그림 밖으로는 나가지 않는다
+    const go = !aim; aim = [Math.max(0, Math.min(stage.scrollWidth - stage.clientWidth, wx * scale - stage.clientWidth / 2)), Math.max(y0, Math.min(Math.max(y0, y1), pager().scrollTop + r.top + wy * scale - (innerHeight + 46) / 2))]; if (go) requestAnimationFrame(glide); };
   // 손가락이 가리킨 곳까지 미끄러지듯 간다. 한 번에 건너뛰면 휴대폰이 그 자리를 미처 못 그려 하얗게 깜빡인다
-  const glide = () => { if (!aim || !cv.isConnected) { aim = null; return; } const dx = aim[0] - stage.scrollLeft, dy = aim[1] - scrollY, lim = innerHeight * .16, st1 = v => Math.abs(v) < 1.5 ? v : Math.sign(v) * Math.max(1, Math.min(lim, Math.abs(v) * .22));
-    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) { aim = null; return; } const x0 = stage.scrollLeft, yy = scrollY; stage.scrollLeft += st1(dx); window.scrollTo(0, scrollY + st1(dy));
-    if (stage.scrollLeft === x0 && scrollY === yy) { aim = null; return; } requestAnimationFrame(glide); };
+  const glide = () => { if (!aim || !cv.isConnected) { aim = null; return; } const dx = aim[0] - stage.scrollLeft, dy = aim[1] - pager().scrollTop, lim = innerHeight * .16, st1 = v => Math.abs(v) < 1.5 ? v : Math.sign(v) * Math.max(1, Math.min(lim, Math.abs(v) * .22));
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) { aim = null; return; } const x0 = stage.scrollLeft, yy = pager().scrollTop; stage.scrollLeft += st1(dx); pager().scrollTop += st1(dy);
+    if (stage.scrollLeft === x0 && pager().scrollTop === yy) { aim = null; return; } requestAnimationFrame(glide); };
   stage.addEventListener('touchstart', () => { aim = null; }, { passive: true });
   mini.onpointerdown = e => { mini.setPointerCapture(e.pointerId); goMini(e); }; mini.onpointermove = e => { if (mini.hasPointerCapture(e.pointerId)) goMini(e); };
   let panes = null, drawn = null, drawnAt = 0, drawnT = 0; const GAP = 8; // panes: 두 줄로 나눠 그릴 때 각 줄이 보여 주는 가로 범위

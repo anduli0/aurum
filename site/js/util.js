@@ -128,7 +128,7 @@ if (window.visualViewport) {
   const vv = window.visualViewport, typing = () => document.activeElement?.matches?.('textarea, select, input:not([type=range], [type=checkbox], [type=radio])');
   const settle = () => { const off = typing() || vv.scale > 1.01 ? 0 : Math.round(vv.offsetTop); document.body.classList.toggle('vv-off', off > 1); document.documentElement.style.setProperty('--vvy', `${off}px`); };
   vv.addEventListener('resize', settle); vv.addEventListener('scroll', settle);
-  document.addEventListener('focusout', () => setTimeout(() => { if (!typing() && vv.offsetTop > 1 && vv.scale < 1.01) { window.scrollBy(0, 1); window.scrollBy(0, -1); } settle(); }, 350)); // 키보드가 다 내려간 뒤 한 번 건드리면 대개 제자리로 온다
+  document.addEventListener('focusout', () => setTimeout(() => { if (!typing() && vv.offsetTop > 1 && vv.scale < 1.01) window.scrollTo(0, 0); settle(); }, 350)); // 키보드가 다 내려간 뒤 문서를 제자리로
 }
 // 찾기에서 고른 글: 접혀 있으면 펴고, 그 자리로 가서 잠깐 표시한다
 export function reveal(el) {
@@ -144,7 +144,9 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal().hidden) closeModal(); });
 
 const tipEl = () => document.getElementById('tip');
-addEventListener('scroll', () => tip(null), { passive: true }); // 스크롤하면 떠 있던 카드가 사람과 어긋나므로 닫는다
+// 휴대폰에서는 가운데(#page)만 움직이고 머리줄과 아래 메뉴는 스크롤 밖에 있다. 넓은 화면은 문서가 움직인다
+export const pager = () => { const p = document.getElementById('page'); return getComputedStyle(p).overflowY === 'auto' ? p : document.scrollingElement; };
+addEventListener('scroll', e => { if (e.target === document || e.target.id === 'page') tip(null); }, { passive: true, capture: true }); // 스크롤하면 떠 있던 카드가 사람과 어긋나므로 닫는다
 export function tip(html, x, y, above = false) {
   const t = tipEl(); if (!html) { t.hidden = true; t.classList.remove('card'); return; }
   t.innerHTML = html; t.hidden = false; t.classList.toggle('card', above);
@@ -426,7 +428,7 @@ document.addEventListener('click', e => {
   const sm = e.target.closest('summary'), d = sm?.parentElement; if (!d?.matches('details.acc') || d.open || e.target.closest('button, a')) return;
   const on = [...d.parentElement.children].filter(x => x !== d && x.matches('details.acc[open]')); if (!on.length) return;
   const y = sm.getBoundingClientRect().top; on.forEach(x => { x.open = false; });
-  requestAnimationFrame(() => { const box = d.closest('.sheet'), dy = sm.getBoundingClientRect().top - y; if (box) box.scrollTop += dy; else window.scrollBy(0, dy); });
+  requestAnimationFrame(() => { const box = d.closest('.sheet'), dy = sm.getBoundingClientRect().top - y; if (box) box.scrollTop += dy; else pager().scrollTop += dy; });
 });
 
 // ---------------- 사이트 안 접수 ----------------
