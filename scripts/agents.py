@@ -45,6 +45,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "memo": null 또는 {"to": "id", "title": "쪽지 제목(20자 이내)", "body": "쪽지 본문. 대화창보다 조금 격식 있게 한두 문장"},
  "request": null 또는 {"kind": "인력|교육|장비|일정|인사|규정", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다", "via": "인사일 때만: 공식|커피챗|게시판"}. 인사는 자리 이동, 평가 이의, 잦은 주말 근무, 승진 희망, 여러 부서가 함께 풀어야 할 일에 임시 조직(TF)을 꾸리자는 제안 같은 것이다. 회사에서 이런 말을 대놓고 꺼내기는 눈치가 보인다. 네 성격에 맞는 길을 고른다: 직설적이면 공식으로, 조심스러우면 HR과 커피를 마시며 돌려 말하고(text 는 그 자리에서 흘리는 말투로), 겁이 나면 익명 게시판에 쓴다(text 에 너를 알아볼 단서를 넣지 않는다),
  "rule": brief 에 rule_book 이 있는 사람(내부규칙 심의 담당)만. null 또는 {"book": "charter|work|guide", "article": "고칠 조문의 제목 그대로. 새 조문이면 (이름)만", "text": ["조문 본문. 한 항에 한 문장씩, 세 항까지"], "why": "왜 고쳐야 하는지 한두 문장. rule_asks(직원들의 규정 요청)나 오늘 실제로 본 일에서 나와야 한다"}. 고칠 까닭이 분명할 때만 내고 대개는 null 이다. 낸 개정안은 심의 회의와 감사본부장 결재를 거쳐 시행되고, 정관이나 예측 방법·공개 범위·보안에 닿으면 오너의 승인을 받는다. request 의 규정은 다른 직원이 사규를 고쳤으면 할 때 내는 것이다,
+ "tf": null 또는 {"name": "TF 이름(12자 이내, 예: 관세 영향 점검)", "task": "맡을 일 한 문장", "members": ["함께할 사람의 id 2~5명. candidates 에 있는 사람, 다른 부서 사람이 한 명 이상"], "days": 근무일 3~15, "why": "왜 부서를 넘어 함께 풀어야 하는지 한 문장. world 나 오늘 실제로 본 일에서 나와야 한다"}. 내 팀만으로는 못 푸는 일이 실제로 있을 때만 내고 대개는 null 이다. HR이 상태를 보고 정한다. brief 에 tf 가 있으면 너는 지금 그 TF에 들어가 있다: 본업과 함께 그 일을 생각하고 TF 회의에서 그 일의 판단을 낸다,
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
  "rest": true 또는 false,
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
@@ -178,6 +179,9 @@ def brief(day=None):
         if g == "comp_1":  # 사규의 소관: 조문 목록과 직원들의 규정 요청
             import rulebook
             me["rule_book"], me["rule_asks"] = rulebook.titles(), rulebook.asks(day)
+        import tf
+        if tf.of(g, day):
+            me["tf"] = tf.of(g, day)
         me["lessons"] = list(dict.fromkeys(x["lesson"] for x in memory(g, day)[:-7] if x.get("lesson")))[-12:]  # 오래 쌓인 교훈: 이 사람을 이 사람이게 하는 것
         # 상황 서명: 기분, 오늘 일어난 일, 소식이 그대로면 다시 판단하지 않는다 (기분은 10점 단위로만 본다)
         sig = hashlib.sha256(repr((round((me["mood"] or 0) * 10), round((me["stress"] or 0) * 10), me["today_so_far"], news, me["schedule_hint"], me["feedback"], [x[1] for x in issues.of(S[g], stocks)[:3]])).encode()).hexdigest()[:12]
@@ -272,6 +276,11 @@ def check(day=None):
             ru = p.get("rule")
             if i == "comp_1" and isinstance(ru, dict) and ru.get("book") in ("charter", "work", "guide") and ru.get("article") and isinstance(ru.get("text"), list) and ru["text"] and ru.get("why"):
                 clean["rule"] = {"book": ru["book"], "article": str(ru["article"])[:30], "text": [str(x)[:200] for x in ru["text"][:3]], "why": str(ru["why"])[:200]}
+            tf_ = p.get("tf")
+            if isinstance(tf_, dict) and tf_.get("name") and tf_.get("task") and tf_.get("why") and isinstance(tf_.get("members"), list):
+                mem = [c for c in dict.fromkeys(tf_["members"]) if c in roster and c != i][:5]
+                if len(mem) >= 2:
+                    clean["tf"] = {"name": str(tf_["name"])[:16], "task": str(tf_["task"])[:120], "why": str(tf_["why"])[:120], "members": mem, "days": max(3, min(15, int(tf_.get("days") or 5)))}
             mm = p.get("memo")
             if isinstance(mm, dict) and mm.get("to") in ok and mm.get("to") in roster and mm.get("body"):
                 clean["memo"] = {"to": mm["to"], "title": str(mm.get("title") or "쪽지")[:24], "body": str(mm["body"])[:160]}

@@ -24,6 +24,7 @@ import chatter as talk
 import coach
 import hr
 import rulebook
+import tf
 import people
 import council
 from chatter import josa
@@ -1919,6 +1920,7 @@ def simulate(day, roster, stocks, cut=None):
         material(D)
         requests(D)
         rulebook.step(D)
+        tf.step(D, room_busy)
         miru(D)
         habits.daily(D)
         socials(D)

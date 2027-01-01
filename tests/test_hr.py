@@ -56,6 +56,17 @@ class Schedule(unittest.TestCase):
         self.assertEqual((new[1]["date"], new[1]["start"], new[1]["at"]), ("2027-01-05", "2027-01-06", 570))  # 넷째 건은 다음 근무일
 
 
+class TaskForce(unittest.TestCase):
+    def test_decide(self):
+        import tf
+        S = {k: {"dept": d, "title": k} for k, d in (("a", "거시"), ("b", "거시"), ("c", "Quant"), ("d", "HR"))}
+        self.assertFalse(tf.decide("a", {"members": ["b"]}, S, [])[0])  # 한 부서 일
+        self.assertTrue(tf.decide("a", {"members": ["b", "c"]}, S, [])[0])
+        run = [{"lead": "c", "members": ["d"]}]
+        self.assertFalse(tf.decide("a", {"members": ["b", "c"]}, S, run)[0])  # 이미 다른 TF에 있는 사람
+        self.assertFalse(tf.decide("a", {"members": ["b", "d"]}, S, [{"lead": "x", "members": []}] * 2)[0])  # 도는 TF가 이미 둘
+
+
 class Polite(unittest.TestCase):
     def test_polite(self):
         import council
