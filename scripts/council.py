@@ -153,7 +153,7 @@ def judge(D, i, used, focus=None, want=None):
     """이 사람이 회의에서 낼 판단. 에이전트가 판단과 이유를 썼으면 그것을 쓴다."""
     s, ai = D.S[i], D.ai.get(i, {})
     if ai.get("meeting_why") and ai.get("meeting_line") and "ai" + i not in used and not want:
-        return {"key": "ai" + i, "subj": ai.get("topic") or "이 안건", "pos": ai["meeting_line"], "why": ai["meeting_why"], "flip": ai.get("meeting_flip") or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": ai["meeting_line"].rstrip(". ")[:40], "do": "근거 자료 정리"}
+        return {"key": "ai" + i, "subj": ai.get("meeting_topic") or f"{D.S[i]['title']}의 판단",  # topic 은 커피챗 주제라 안건 이름으로 쓰지 않는다 "pos": ai["meeting_line"], "why": ai["meeting_why"], "flip": ai.get("meeting_flip") or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": ai["meeting_line"].rstrip(". ")[:40], "do": "근거 자료 정리"}
     if want and ":" in want:  # 맡은 업무 지시
         c = insight(D, i, *want.split(":"))
         if c:
