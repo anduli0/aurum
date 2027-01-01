@@ -576,6 +576,9 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       st.z = z; fit(); stage.scrollLeft = sx; stage.scrollTop = sy; }, { passive: false });
     stage.addEventListener('touchend', () => { d0 = 0; }); }
   const showAll = on => { st.all = on; st.z = 1; if (on) focus = null; main.querySelector('#fwrap').classList.toggle('all', on); document.body.classList.toggle('noscroll', on); fit(); };
+  // 한눈에 보기에서도 엘리베이터를 누르지 않고 한 층씩 오르내린다
+  for (const [cls, k, lab] of [['up', idx - 1, '위층'], ['dn', idx + 1, '아래층']]) { if (!near(k)) continue; const b = document.createElement('button'); b.className = `allnav ${cls}`; b.textContent = cls === 'up' ? '▲' : '▼'; b.setAttribute('aria-label', `${lab} ${near(k)}`);
+    b.onclick = () => { KEEPALL = true; location.hash = `#/floor/${near(k)}${st.mode === 'replay' ? `?t=${Math.floor(st.T)}&d=${st.day}` : ''}`; }; main.querySelector('#fwrap').appendChild(b); }
   main.querySelector('#allv').onclick = main.querySelector('#allf').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll'); if (KEEPALL) { KEEPALL = false; showAll(true); }
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 

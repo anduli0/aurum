@@ -1176,15 +1176,15 @@ def recruit(D, m, boss, hs, rid=None, brisk=False):
     panel = [me] + ([boss] if boss != "hr_0" and boss in S else []) + [r.choice([i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S])]
     m2, d2 = m + 26, 16 if brisk else 25
     room = next((x for x in ("edu_room", "f3_meeting", "f4_meeting", "f5_meeting") if not room_busy(D, x, m2, d2)), "edu_room")
-    # 회의실 하나에는 한 번에 여섯 명까지만 부른다. 서류 통과자가 많으면 조를 나누고, 빈 회의실 여러 곳에서 HR 담당들이 나눠 본다 (Miru는 늘 한 방에 들어간다)
-    k = -(-short // 6)
+    # 회의실 하나에는 한 번에 네 명까지만 부른다 (면접위원까지 앉을 자리가 있어야 한다). 서류 통과자가 많으면 조를 나누고, 빈 회의실 여러 곳에서 HR 담당들이 나눠 본다 (Miru는 늘 한 방에 들어간다)
+    k = -(-short // 4)
     free = [x for x in ("edu_room", "f3_meeting", "f4_meeting", "f5_meeting") if not room_busy(D, x, m2, 3 * (d2 + 2))] or [room]
     chairs = [me] + [i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S and i not in panel]
     nr = max(1, min(len(free), len(chairs), k))
     rounds, slot = -(-k // nr), lambda q: m2 + (q // nr) * (d2 + 2)
     room = free[0]
     how = (f"{short}명을 {m2 // 60:02d}:{m2 % 60:02d}에 면접합니다" if k == 1 else
-           f"{short}명을 여섯 명씩 {k}조로 나눠 {m2 // 60:02d}:{m2 % 60:02d}부터 {slot(k - 1) // 60:02d}:{slot(k - 1) % 60:02d}까지 " + (f"회의실 {nr}곳에서 " if nr > 1 else "") + "차례로 면접합니다")
+           f"{short}명을 네 명씩 {k}조로 나눠 {m2 // 60:02d}:{m2 % 60:02d}부터 {slot(k - 1) // 60:02d}:{slot(k - 1) % 60:02d}까지 " + (f"회의실 {nr}곳에서 " if nr > 1 else "") + "차례로 면접합니다")
     D.memo(m + 23, me, panel[1], f"면접 안내: {where}", f"서류를 통과한 {how}. 회의실은 제가 잡아 두었습니다. 면접위원은 {', '.join(S[i]['title'] for i in panel)}입니다.", cc=panel[2:] + chairs[1:nr])
     if rid and (D.cut is None or D.cut >= m2 + d2 + 14):  # 면접이 끝나면 녹화가 남는다
         import interview
@@ -1192,7 +1192,7 @@ def recruit(D, m, boss, hs, rid=None, brisk=False):
     import company
     guides = [i for i in S if S[i].get("room") == "info_desk"] or [i for i in ("admin_1", "admin_2", "admin_0") if i in S]
     for q in range(k):
-        c, z = min(6, short - q * 6), q % nr
+        c, z = min(4, short - q * 4), q % nr
         gs = []  # 지원자는 직원이 아니라 손님이다: 1층 라운지에서 기다리다 안내를 받아 면접장으로 온다 (층 화면에 그려진다)
         for j in range(c):
             g = r.choice("mf")

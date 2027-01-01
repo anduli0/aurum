@@ -36,6 +36,7 @@ export function guests(W, ev) {
 }
 
 export function timeline(W, ev, day) {
+  guests(W, ev); // 층 화면과 빌딩 화면 모두: 그날의 손님이 로비로 들어오고 정문으로 나간다
   const by = new Map(), marks = [], tables = new Map(); // tables: 방마다 탁자를 쓰는 시간
   const put = (id, iv) => { if (!W.staff.has(id)) return; if (!by.has(id)) by.set(id, []); by.get(id).push(iv); };
   for (const e of ev) {
@@ -256,7 +257,9 @@ export function stateAt(W, TL, id, T) {
         return at(t.seat.x + 27, t.seat.y + 11, false, t.floor, { face: 'left', talk: !!say, why: '보고 중' });
       }
       case 'present': if (r?.spots?.presenter) return at(r.spots.presenter[0], r.spots.presenter[1], false, W.roomFloor.get(r.id), { face: 'right', point: true, why: '회의 중' }); break;
-      case 'meet': if (r?.spots?.chairs) { const c = r.spots.chairs[iv.chair % r.spots.chairs.length]; return at(c[0], c[1], true, W.roomFloor.get(r.id), { chair: true, face: iv.chair % 2 && !say ? 'back' : 'front', why: '회의 중' }); } break;
+      case 'meet': if (r?.spots?.chairs) { const n = iv.chair - r.spots.chairs.length; // 의자가 모자라면 뒤쪽에 보조 의자를 한 줄 놓는다 (겹쳐 앉지 않는다)
+        if (n >= 0) return at(r.rect[0] + r.rect[2] / 2 + ((n % 6) - 2.5) * 34, r.rect[1] + r.rect[3] - 44 - Math.floor(n / 6) * 30, true, W.roomFloor.get(r.id), { chair: true, face: 'back', why: '회의 중' });
+        const c = r.spots.chairs[iv.chair]; return at(c[0], c[1], true, W.roomFloor.get(r.id), { chair: true, face: iv.chair % 2 && !say ? 'back' : 'front', why: '회의 중' }); } break;
       case 'gather': if (r) {
         const why = { lunch: '점심', dinner: '저녁 식사', coffee: '커피챗', rest: '휴게실' }[iv.ev.type], f = W.roomFloor.get(r.id);
         const G = seatGroups(r, f);
