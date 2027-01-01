@@ -2132,6 +2132,7 @@ def simulate(day, roster, stocks, cut=None):
         for k in TWICE:
             rec[k] = once(k, rec[k])  # 일정을 다시 짜면서 같은 일이 다른 시각에 또 잡힌 것을 뺀다
         mend(rec, D.ai)
+        again(rec["events"], iso, t0)
         council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
     council.own_voice(rec["events"], soc.S)
@@ -2195,6 +2196,22 @@ def heal(events, uni):
                 e["title"] = f"{dept[desk[m[1]]]}과 의견 회의"
         n += before != (e.get("title"), str(e.get("dlg")))
     return n
+
+
+def again(E, iso, t0):
+    """반려된 보고는 그날 안에 고쳐서 다시 올린다. 일정을 다시 짜면서 재보고가 빠진 것을 아직 오지 않은 가장 이른 빈 시각에 넣는다. 저녁이 다 됐으면 넣지 않는다 (다음 날의 일)."""
+    mm = lambda t: int(t[11:13]) * 60 + int(t[14:16])
+    at_ = lambda m: f"{iso}T{m // 60:02d}:{m % 60:02d}+09:00"
+    busy = lambda i, a, b: any(i in (e["actor"], e.get("target"), *(e.get("with") or e.get("with_") or [])) and mm(e["t"]) < b and mm(e["t"]) + (e.get("dur") or 1) > a for e in E)
+    for r in [e for e in E if e["type"] == "reject"]:
+        a, b = r["target"], r["actor"]
+        if any(e["type"] == "approve" and e["actor"] == b and e.get("target") == a and mm(e["t"]) > mm(r["t"]) for e in E):
+            continue
+        m = next((m for m in range(max(mm(r["t"]) + 40, mm(t0) + 1), 17 * 60 + 40) if not busy(a, m, m + 7) and not busy(b, m, m + 7)), None)
+        if m:
+            E += [{"t": at_(m), "type": "report", "actor": a, "target": b, "text": "지적하신 대목을 고쳐 왔습니다.", "demo": True, "sim": True, "dur": 5, "dlg": [["A", "지적하신 대목을 고쳐 왔습니다."], ["B", "바뀐 곳만 봅시다."], ["A", "여기입니다. 근거를 바꿨습니다."]]},
+                  {"t": at_(m + 5), "type": "approve", "actor": b, "target": a, "text": "확인했습니다. 이대로 올리세요.", "demo": True, "sim": True, "dur": 1, "dlg": [["A", "확인했습니다. 이대로 올리세요."]]}]
+    E.sort(key=lambda e: e["t"])
 
 
 def mend(rec, ai):

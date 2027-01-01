@@ -235,6 +235,12 @@ def series(s):
     return out
 
 
+def sentence(x):
+    """글말로 적힌 사실을 존댓말로."""
+    import voice
+    return voice.polite(x)
+
+
 def insights(s):
     """이 종목에서 물어볼 만한 것들. q: 질문, fact: 계산된 사실, up/down: 같은 사실의 두 가지 읽기, flip: 생각을 바꿀 조건, lens: 누가 잘 묻고 답하는지"""
     m, px, nm = metrics(s["ticker"]) or {}, market.load(s["ticker"]), s["name"]
@@ -245,6 +251,13 @@ def insights(s):
         if x:
             out.append({k: x[k] for k in ("key", "lens", "q", "fact", "up", "down", "flip")})
     add = lambda key, lens, q, fact, up, down, flip: out.append({"key": key, "lens": lens, "q": q, "fact": fact, "up": up, "down": down, "flip": flip})
+    L = {x["id"]: x["fact"] for x in sources.load(s["ticker"])}
+    if "interest" in L:  # 사는 사람 쪽에서 본 것
+        low, same = "%p 낮다" in L["interest"], "비슷하다" in L["interest"]
+        add("customer", "growth", "사는 사람들의 반응은 어떻습니까? 숫자에 잡히기 전에 먼저 보이는 것이 있습니까?", sentence(L["interest"]) + (" " + sentence(L["ratings"]) if "ratings" in L else ""),
+            "관심이 처져도 이미 쓰는 사람이 떠난 것은 아닙니다. 매출이 버티면 걱정하지 않겠습니다." if low else "유난히 식은 신호는 없습니다. 지금 매출 흐름이 이어진다고 봅니다." if same else "다른 종목보다 찾아보는 사람이 많습니다. 수요가 살아 있다는 쪽에 무게를 둡니다.",
+            "찾아보는 사람이 먼저 줄고 매출이 나중에 따라오는 일이 많습니다. 다음 분기를 조심해서 보겠습니다." if low else "관심은 산 사람의 수가 아닙니다. 매출로 이어지는지 확인하기 전에는 점수를 주지 않겠습니다.",
+            "다음 분기 매출이 이 흐름과 반대로 나오면 관심도를 근거에서 빼겠습니다.")
     c = px["c"] if px else []
     r = (c[-1] / c[-64] - 1) * 100 if len(c) > 64 else None
     if r is not None and m.get("qrev_g") is not None:

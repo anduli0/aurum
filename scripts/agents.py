@@ -60,7 +60,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
 world 는 네가 맡은 일에 지금 실제로 벌어지는 일이다(회사가 모은 진짜 자료). 오늘의 생각과 판단은 여기서 출발한다. career_here 는 네가 이 회사에서 거쳐 온 자리다. 자리를 옮겼다면 예전 일의 눈으로 새 일을 본다.
 정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, tendency 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다. quirk 와 speech 는 들어올 때의 말버릇이라 자랄 수 있다: seasoned(0~100, 다닌 날과 해낸 일)가 오르면 머뭇거리는 말(혹시..., 저기…)은 네 성격에 따라 줄거나, 사라지거나, 너다운 다른 말로 바뀌어도 되고, 아끼는 버릇이면 남겨도 된다. 하루아침에 바꾸지 말고, 바꾼 것은 lesson 에 적어 다음 날 이어 간다.
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
-분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 산업·경쟁·규제를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
+분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 이 회사가 무엇을 누구에게 팔아 버는지, 그 사업이 지금 잘 되는지, 사는 사람들의 반응이 어떤지(평점, 관심도, 재구매, 불만, 대체재), 경쟁사와 견주어 나은지, 산업과 규제가 어디로 가는지를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
 world 에 "관측소의 판단"이 있으면 그것은 오너의 다른 분석 사이트가 낸 의견이다. 근거의 하나로 견주어 보되 그대로 따르지 않는다. 네 판단과 다르면 다르다고 적는다.
 경영진이나 주요 인사에 얽힌 일(소송, 수사, 거취, 추문, 큰 발언)이 주가에 닿는다고 보면 views 의 tilt 에 반영하고 reason 에 그 일을 적는다. 보도가 많다는 것만으로는 옮기지 않는다. 닿는지 아닌지는 네 판단이다.
 예측 의견은 회사 판단(하우스 뷰)에 파워로 가중돼 들어가고, 만기에 맞으면 평판·파워가 오르고 틀리면 깎인다. 근거 없이 세게 걸지 않는다.
@@ -106,9 +106,19 @@ def team_task(s, S, stocks):
     role = "차트 분석 담당(차트·거래량·매물대로 지금 값의 자리를 본다)" if i.endswith("_chart") else "수석(종합 판단)" if i.endswith("_sr") else "재무 담당 어시스턴트(자료 대조)" if i.endswith("_fin_ra") else "사업 담당 어시스턴트(자료 수집)" if i.endswith("_biz_ra") else "재무 담당" if i.endswith("_fin") else "사업 담당"
     fin = [x for x in D if x["item"] in ("회계", "재무", "가이던스와 실적", "미시 Risk·시나리오")]  # 나머지(오너 활동, 신기술·산업, 산업 동향, 섹터 위치, 기관 자료)는 사업 담당 몫
     biz = [x for x in D if x not in fin]
+    import sources as _s
+    macro = {v[0] for k, v in _s.CATALOG.items() if v[5] != "biz" and k != "openfda"}  # 금리·물가·공매도·공시는 재무 담당이 본다
+    biz = sorted((x for x in biz if x["item"] not in macro | {"차트·거래량", "계량 신호"}), key=lambda x: x["item"] not in ("제품 관심도", "앱 평점"))  # 차트와 계량은 차트 분석 담당의 몫
+    fin += [x for x in D if x["item"] in macro]
     mine = D if i.endswith("_sr") else [x for x in D if x["item"] in ("차트·거래량", "계량 신호", "미시 Risk·시나리오", "섹터 위치")] if i.endswith("_chart") else fin if "_fin" in i else biz
     lens = None if i.endswith("_sr") else "cash" if "_fin" in i else "growth"
     asks = [x for x in evidence.insights(st) if lens is None or x["lens"] == lens][:3]
+    if "_biz" in i:  # 사업 담당이 날마다 답해야 하는 것
+        g = next((x["note"] for x in D if x["item"] == "가이던스와 실적"), "")
+        seen = " ".join(x["note"] for x in biz if x["item"] in ("제품 관심도", "앱 평점"))
+        asks = [{"q": "이 회사는 무엇을 누구에게 팔아 법니까? 어느 사업이 가장 크고, 어느 사업이 자랍니까?", "fact": "사업별 매출은 받은 자료에 없다. 회사의 공시·IR 에서 찾아 확인한다."},
+                {"q": "그 사업은 지금 잘 되고 있습니까? 경쟁사보다 나은 점이 아직 유효합니까?", "fact": g or "분기 수치를 받지 못했다."},
+                {"q": "사는 사람들의 반응은 어떻습니까? 다시 사고 있습니까, 떠나고 있습니까?", "fact": seen or "아직 모은 소비자 자료가 없다. 웹에서 찾아 확인한다."}] + asks[:2]
     out = {"ticker": st["ticker"], "name": st["name"], "role": role, "mates": {m: S[m]["title"] for m in [x for a in st["team"] for x in (a, a + "_ra")] + [st["ticker"].lower() + "_chart"] if m in S and m != i},
            "data": [{"item": x["item"], "state": x["state"], "note": x["note"]} for x in mine], "questions": [{"q": x["q"], "fact": x["fact"]} for x in asks]}
     if i.endswith("_ra"):

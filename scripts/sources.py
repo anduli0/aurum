@@ -35,6 +35,14 @@ TERM = {"semi": ("semiconductor export controls", "반도체 수출통제"), "bi
         "consumer": ("tariff imported consumer goods", "소비재 관세"), "health": ("prescription drug pricing", "처방약 가격")}
 SPONSOR = {"PFE": "Pfizer", "JNJ": "Janssen", "LLY": "Eli Lilly and Company"}
 
+# 사업 담당이 늘 보는 것: 그 회사의 대표 제품(영문 위키백과 문서 이름, 우리말 이름. 문서 이름이 바뀌었으면 새 이름|옛 이름)과 앱(앱스토어 번호, 이름)
+PRODUCT = {"AAPL": ("IPhone", "아이폰"), "AMZN": ("Amazon_Prime", "아마존 프라임"), "META": ("Instagram", "인스타그램"), "GOOG": ("Google_Gemini", "구글 제미나이"), "MSFT": ("Microsoft_Copilot", "마이크로소프트 코파일럿"), "NVDA": ("Nvidia_RTX", "엔비디아 RTX"),
+           "AMD": ("Ryzen", "라이젠"), "INTC": ("Intel_Core", "인텔 코어"), "MU": ("High_Bandwidth_Memory", "고대역폭 메모리(HBM)"), "TSM": ("TSMC", "TSMC"), "ALAB": ("Astera_Labs", "아스테라랩스"), "ANT": ("Claude_(AI)|Claude_(language_model)", "클로드"),
+           "PLTR": ("Palantir|Palantir_Technologies", "팔란티어"), "SPCX": ("Starlink", "스타링크"), "TSLA": ("Tesla_Model_Y", "모델 Y"), "KR": ("Kroger", "크로거"), "COST": ("Costco", "코스트코"), "MC": ("Louis_Vuitton", "루이 비통"), "KER": ("Gucci", "구찌"),
+           "OR": ("L'Oréal", "로레알"), "PFE": ("Apixaban", "엘리퀴스(아픽사반)"), "JNJ": ("Daratumumab", "다잘렉스(다라투무맙)"), "LLY": ("Tirzepatide", "마운자로(티르제파타이드)")}
+APP = {"AAPL": (1174078549, "애플 TV"), "AMZN": (297606951, "아마존 쇼핑"), "META": (389801252, "인스타그램"), "GOOG": (6477489729, "구글 제미나이"), "MSFT": (541164041, "마이크로소프트 코파일럿"), "ANT": (6473753684, "클로드"), "TSLA": (582007913, "테슬라"),
+       "SPCX": (1537177988, "스타링크"), "KR": (403901186, "크로거"), "COST": (535509415, "코스트코"), "MC": (393328150, "세포라")}
+
 
 def get(url, limit=3_000_000, headers=None):
     with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **(headers or {})}), timeout=20) as r:
@@ -186,6 +194,52 @@ def openfda(s):
     return f"{y - 1}년부터 지금까지 FDA에 등록된 의약품 회수는 {n}건이다.", "https://www.accessdata.fda.gov/scripts/ires/index.cfm"
 
 
+def interest(s):
+    """제품에 대한 사람들의 관심: 위키백과 문서를 본 횟수를 한 해 전 같은 4주와 견준다 (연말연시 같은 철의 영향을 뺀다). 산 사람의 수가 아니다.
+    위키백과를 보는 사람 자체가 늘고 주는 몫이 커서, 담당 종목들의 가운데 값과 견준 차이로 읽는다."""
+    d1 = now_kst().date() - dt.timedelta(days=2)
+    p = ROOT / "_interest" / f"{d1.isoformat()}.json"
+    T = read_json(p)
+    if not T:
+        T = {}
+        try:  # 그사이 이름이 바뀐 문서는 조회가 새 이름으로 옮겨 가 크게 준 것처럼 보인다: PRODUCT 에 새 이름을 적을 때까지 뺀다
+            moved = {x["from"].replace(" ", "_") for x in json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "redirects": 1, "titles": "|".join(v[0].split("|")[0] for v in PRODUCT.values())})))["query"].get("redirects", [])}
+        except Exception:
+            return None
+        for k, (art, _) in PRODUCT.items():
+            V = {}
+            try:
+                for title in [] if art.split("|")[0] in moved else art.split("|"):
+                    for x in json.loads(get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/{urllib.parse.quote(title, safe='')}/daily/{d1 - dt.timedelta(days=391):%Y%m%d}/{d1:%Y%m%d}"))["items"]:
+                        V[x["timestamp"][:8]] = V.get(x["timestamp"][:8], 0) + x["views"]
+            except Exception:
+                continue
+            a, b = ([V[x] for x in (f"{d0 - dt.timedelta(days=n):%Y%m%d}" for n in range(28)) if x in V] for d0 in (d1, d1 - dt.timedelta(days=364)))
+            if len(a) > 24 and len(b) > 24:
+                T[k] = [sum(a), sum(b)]
+        if len(T) < 12:  # 견줄 종목이 모자라면 적어 두지 않고 다음에 다시 받는다
+            return None
+        for old in (ROOT / "_interest").glob("*.json") if (ROOT / "_interest").exists() else []:
+            old.unlink()
+        write_json(p, T)
+    if s["ticker"] not in T:
+        return None
+    (art, ko), (a, b) = PRODUCT[s["ticker"]], T[s["ticker"]]
+    G = {k: round((x / y - 1) * 100) for k, (x, y) in T.items()}
+    g, mid = G[s["ticker"]], sorted(G.values())[len(G) // 2]
+    rel = f"{abs(g - mid)}%p {'높다' if g > mid else '낮다'}" if abs(g - mid) >= 8 else "비슷하다"
+    return f"영문 위키백과의 {ko} 문서를 최근 4주 동안 본 횟수는 {a:,}회로, 한 해 전 같은 4주{f"보다 {abs(g)}% " + ("많다" if g > 0 else "적다") if g else "와 같다"}. 담당 {len(G)}종목의 가운데 값은 {mid:+d}%였다. 이 제품의 관심은 다른 종목{"과" if rel == "비슷하다" else "보다"} {rel}.", f"https://en.wikipedia.org/wiki/{urllib.parse.quote(art.split('|')[0])}"
+
+
+def ratings(s):
+    """쓰는 사람의 평가: 미국 앱스토어의 별점과 평가 수"""
+    i, ko = APP[s["ticker"]]
+    r = json.loads(get(f"https://itunes.apple.com/lookup?id={i}&country=us"))["results"]
+    if not r or not r[0].get("userRatingCount"):
+        return None
+    return f"미국 앱스토어에서 {ko} 앱의 평점은 5점 만점에 {r[0]['averageUserRating']:.1f}점, 평가한 사람은 {r[0]['userRatingCount']:,}명이다.", f"https://apps.apple.com/us/app/id{i}"
+
+
 def sec(s):
     h = {"User-Agent": f"AURUM research {os.environ['SEC_CONTACT']}"}
     M = read_json(ROOT / "_cik.json")
@@ -214,6 +268,8 @@ CATALOG = {
     "fedreg": ("연방관보", "미국 연방정부", "아직 가격에 덜 비친 규제 변화", fedreg, lambda s: s["desk"] in TERM, "biz"),
     "finra": ("일별 공매도 거래량", "미국 금융산업규제국(FINRA)", "하락에 거는 거래가 늘었는지", finra, lambda s: s["market"] == "US", "risk"),
     "clinical": ("ClinicalTrials.gov", "미국 국립보건원(NIH)", "다음 약이 어디까지 왔는지", clinical, lambda s: s["ticker"] in SPONSOR, "biz"),
+    "interest": ("제품 관심도", "위키미디어 재단 조회 통계", "사람들이 이 제품을 전보다 더 찾아보는지", interest, lambda s: s["ticker"] in PRODUCT, "biz"),
+    "ratings": ("앱 평점", "애플 앱스토어", "쓰는 사람이 만족하는지", ratings, lambda s: s["ticker"] in APP, "biz"),
     "openfda": ("의약품 회수 기록", "미국 식품의약국(FDA)", "품질 문제로 돈이 새는 곳이 있는지", openfda, lambda s: s["ticker"] in SPONSOR, "risk"),
 }
 MORE = {"호기심 많음", "분석적", "꼼꼼함", "완벽주의", "끈질김", "모범생"}
@@ -283,6 +339,7 @@ def collect(stocks):
             continue
         ids, how = choose(s, p)
         got, miss = [], []
+        ids = list(ids) + [k for k in ("interest", "ratings") if k not in ids and CATALOG[k][4](s)]  # 소비자 쪽은 누가 당번이든 늘 본다
         for k in ids:
             name, pub, why, fn, *_ = CATALOG[k]
             try:

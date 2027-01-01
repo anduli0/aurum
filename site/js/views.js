@@ -92,7 +92,7 @@ export async function viewStock(main, tk) {
     const sel = H[st.hz];
     body.innerHTML = `<div class="chips" id="hzs">${f.horizons.map(x => `<button data-h="${x.hz}" class="${x.hz === st.hz ? 'on' : ''}">${esc(after(x.label))}</button>`).join('')}</div>
       <div class="chart-box">${fanChart(f, st.hz)}</div>
-      <div class="scroll-x"><table class="t"><tr><th>기간</th><th class="n">예상 가격</th><th class="n">절반 확률 범위</th><th class="n">현재가 대비</th><th class="n">오를·내릴 확률</th><th>신뢰도</th><th>목표일</th><th>상태</th></tr>
+      <div class="scroll-x"><table class="t two"><tr><th>기간</th><th class="n">예상 가격</th><th class="n">절반 확률 범위</th><th class="n">현재가 대비</th><th class="n">오를·내릴 확률</th><th>신뢰도</th><th>목표일</th><th>상태</th></tr>
       ${f.horizons.map(x => x.median == null ? `<tr><td>${esc(after(x.label))}</td><td colspan="7" class="faint">${esc(x.status)}</td></tr>` :
         `<tr class="${x.hz === st.hz ? 'on' : ''}"><td>${esc(after(x.label))}</td><td class="n"><span class="clickable" data-why="${x.hz}">${price(x.median, cur)}</span></td><td class="n">${price(x.lo, cur)}~${price(x.hi, cur)}</td>
         <td class="n">${chg(x.chg)}</td><td class="n">${prob(x.p_up, x.conf_hit)}</td><td>${esc(x.conf)}</td><td class="num small">${x.target}</td><td><span class="tag ${statTag(x.status)}">${esc(x.status)}</span>${x.stage && x.stage !== '정기' ? ` <span class="tag">${esc(x.stage)}</span>` : ''}</td></tr>`).join('')}</table></div>

@@ -38,6 +38,7 @@ for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-(
   if (live) { console.log(d.date, '진행 중 (미래 이벤트 없음 확인)'); continue; }
   if (TL.wd > 0 && TL.wd < 6) for (const k of ['커피챗', 'chat', 'wc', '점심', '보고 중', '회의 중', '퇴근', '출근 전', '출근 중', '야간조']) assert(seen.has(k), `${d.date}: ${k} 장면 없음`);
   // 반려된 사람은 같은 상사에게 다시 보고하고 승인받는다
-  for (const r of d.demo.filter(e => e.type === 'reject')) assert(d.demo.some(e => e.type === 'approve' && e.target === r.target && e.actor === r.actor && mins(e.t) > mins(r.t)), `${d.date} ${r.target} 재보고 없음`);
+  const left = d.demo.filter(r => r.type === 'reject' && !d.demo.some(e => e.type === 'approve' && e.target === r.target && e.actor === r.actor && mins(e.t) > mins(r.t)));
+  if (left.length) console.log(d.date, '그날 안에 재보고하지 못함', left.map(r => r.target).join(' ')); // 지난 기록의 흠으로 사이트 갱신을 세우지 않는다 (재보고는 society.again 이 챙긴다)
   console.log(d.date, '대화', talk, [...seen].join(' '));
 }

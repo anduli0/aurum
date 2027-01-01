@@ -145,7 +145,7 @@ def insight(D, i, t, key=None):
     if not x:
         return None
     up = evidence.lean(D.S[i])
-    name = {"ind": "산업 동향", "sec": "섹터 위치", "price": "실적과 주가의 차이", "cash": "이익의 질", "margin": "이익률", "invest": "투자", "debt": "빚과 현금", "tail": "최악의 경우"}[x["key"]]
+    name = {"ind": "산업 동향", "sec": "섹터 위치", "price": "실적과 주가의 차이", "cash": "이익의 질", "margin": "이익률", "invest": "투자", "debt": "빚과 현금", "tail": "최악의 경우", "customer": "소비자 반응"}[x["key"]]
     return {"key": t + ":" + x["key"], "mat": True, "ticker": t, "stance": 0 if x["key"] == "tail" else 1 if up else -1, "subj": f"{s['name']}의 {name}", "pos": x["up"] if up else x["down"], "why": f"{s['name']}, {x['fact']}", "flip": x["flip"],
             "dec": f"{s['name']} {name}에 관한 판단 기록", "do": f"{s['name']} {name} 다시 계산"}
 

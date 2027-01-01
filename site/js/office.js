@@ -697,7 +697,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   }
   if (days.includes(q.get('d'))) st.day = q.get('d'); else if (keep) st.day = keep.day; main.querySelector('#day').value = st.day; // 날짜 단추도 보고 있는 날에 맞춘다
   await loadDay(); if (st.all && st.hl) setTimeout(() => toward(st.hl)); // 다른 층에서 찾아온 사람
-  if (q.get('t') || keep) { st.mode = 'replay'; st.T = keep ? keep.T : +q.get('t') + .2; st.speed = keep ? keep.speed : 15; st.paused = !!keep?.paused; const sp0 = String(st.speed); setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === sp0)); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
+  if (q.get('t') || keep) { st.mode = 'replay'; st.T = keep ? keep.T : +q.get('t') + .2; st.speed = keep ? keep.speed : 15; st.paused = !!keep?.paused; const sp0 = String(st.speed); setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === sp0)); main.querySelectorAll('[data-m]').forEach(b => { b.classList.remove('on'); b.classList.add('ghost'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
@@ -707,7 +707,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   main.querySelector('#back5').onclick = () => { st.T = Math.max(0, st.T - 5 * st.speed / 60); lastT = null; }; // 지금 속도로 5초 동안 본 만큼
   main.querySelector('#play').onclick = () => { if (scrubbed) setMode('replay'); else { st.paused = !st.paused; playLabel(); } };
   const setMode = m => {
-    st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === m); b.classList.toggle('ghost', b.dataset.m !== m); });
+    st.mode = m; main.querySelectorAll('[data-m]').forEach(b => { const on = m === 'live' && b.dataset.m === m; b.classList.toggle('on', on); b.classList.toggle('ghost', !on); });
     if (m === 'replay' && !scrubbed) { st.T = st.day === today && realT() < 6 * 60 + 20 ? 0 : 5 * 60 + 50; lastT = null; } // 새벽에는 자정부터 (05:50부터 돌리면 아직 오지 않은 시각이라 곧바로 실시간으로 돌아간다) // 게이지를 옮겨 둔 자리에서는 거기서부터 이어 본다
     scrubbed = m === 'scrub'; st.paused = false; playLabel();
     main.querySelector('#spd').hidden = m === 'live'; // 실시간에는 재생 속도가 없다

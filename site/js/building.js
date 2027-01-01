@@ -38,7 +38,7 @@ export async function viewBuilding(main) {
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1><button class="invite-btn" id="invb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>초대 서한 보내기</button>
     <div class="bld-wrap">
       <div><div class="bld-top"><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
-        <div class="play-bar"><button class="btn on" id="bp" hidden>❚❚ 일시정지</button><button class="btn" id="bk" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn" id="bl" hidden>실시간</button><div class="chips" id="bx" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 15 ? 'on' : ''}">${s}×</button>`)}</div><input type="range" id="bg" min="0" max="1439" step="0.25" aria-label="시점 선택"><div class="chips scenes" id="bsa" aria-label="장면 보기"><button data-t="" class="on">지금</button><button data-t="350">출근길 05:50</button><button data-t="640">한낮 10:40</button><button data-t="1174">퇴근길 19:34</button><button data-t="1312">야간조 교대 21:52</button></div></div>
+        <div class="play-bar"><button class="btn on" id="bp" hidden>❚❚ 일시정지</button><button class="btn" id="bk" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn" id="bl" hidden>실시간</button><div class="chips" id="bx" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 15 ? 'on' : ''}">${s}×</button>`)}</div><input type="range" id="bg" min="0" max="1439" step="0.25" aria-label="시점 선택"><details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l">${[['', '지금', '실시간'], [350, '05:50', '출근길'], [640, '10:40', '한낮'], [1174, '19:34', '퇴근길'], [1312, '21:52', '야간조 교대']].map(([t, at, n]) => `<li><button data-t="${t}"><span class="num">${at}</span><b>${n}</b><span></span></button></li>`)}</ul></details></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
         <div class="directory" id="dir"></div>
@@ -51,7 +51,7 @@ export async function viewBuilding(main) {
   // 시각: 실시간이거나, 장면 단추나 게이지로 고른 시각부터 sp 배속으로 다시 본다
   let shift = null, last = 0, sp = 15, hold = false;
   const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
-  const scene = t => main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+  const scene = t => { let n = '다시 보기'; main.querySelectorAll('#bsa button').forEach(x => { const on = x.dataset.t === t; x.classList.toggle('on', on); if (on) n = x.querySelector('b').textContent; }); main.querySelector('#bsn').textContent = n; };
   const bar = () => { for (const q of ['#bp', '#bk', '#bl', '#bx']) main.querySelector(q).hidden = !shift; const p = main.querySelector('#bp'); p.textContent = hold ? '▶ 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !hold); };
   const goLive = () => { shift = null; hold = false; cur = live; REPLAY.at = null; scene(''); bar(); };
   const seek = t => { shift = { t: Math.max(0, t), p: performance.now() }; bar(); };
@@ -74,7 +74,7 @@ export async function viewBuilding(main) {
     cur = live;
     if (t != null && t > real()) { const prev = days.filter(d => d < today).pop(); if (prev) cur = await load(prev); } // 아직 오지 않은 시각은 보여 주지 않는다
     hold = false; if (t != null) seek(t); else goLive();
-    scene(b.dataset.t); draw(); main.querySelector('.bld-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scene(b.dataset.t); main.querySelector('#bsa').open = false; draw(); main.querySelector('.bld-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   main.querySelector('#bp').onclick = () => { const t = now(); hold = !hold; seek(t); };
   main.querySelector('#bk').onclick = () => { seek(now() - 5 * sp / 60); draw(); }; // 지금 속도로 5초 동안 본 만큼

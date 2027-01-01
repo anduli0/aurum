@@ -67,5 +67,21 @@ class TalksTest(unittest.TestCase):
         self.assertNotIn("비밀", str(got["a"]))
         self.assertEqual(len(got["b"]), 2)
 
+
+class AgainTest(unittest.TestCase):
+    """반려된 보고는 그날 다시 올라간다."""
+    def test_rereport(self):
+        import society
+        d = "2027-01-04"
+        E = [{"t": f"{d}T09:17+09:00", "type": "reject", "actor": "cio", "target": "h", "dur": 2}, {"t": f"{d}T11:01+09:00", "type": "coffee", "actor": "h", "with": ["x"], "dur": 10}]
+        society.again(E, d, f"{d}T11:00")
+        self.assertEqual([(e["type"], e["t"][11:16]) for e in E[-2:]], [("report", "11:11"), ("approve", "11:16")])
+        n = len(E)
+        society.again(E, d, f"{d}T11:30")
+        self.assertEqual(len(E), n)  # 한 번이면 된다
+        late = [{"t": f"{d}T17:30+09:00", "type": "reject", "actor": "cio", "target": "h"}]
+        society.again(late, d, f"{d}T17:30")
+        self.assertEqual(len(late), 1)
+
 if __name__ == "__main__":
     unittest.main()

@@ -60,7 +60,7 @@ def of(s, stocks, desks, macro_kw):
     if i.endswith("_fin"):
         return [f"{nm} 재무제표 분석", "실적 점검과 추정 모델", "밸류에이션", "현금흐름 점검"]
     if i.endswith("_biz"):
-        return [f"{nm} 사업 구조 분석", "경쟁사·공급망 점검", "산업·규제 동향 추적"]
+        return [f"{nm} 사업 구조와 성과 분석", "소비자 반응 점검", "경쟁사·공급망·규제 추적"]
     if i == "head_macro":
         return ["거시 데스크 총괄", "거시 판단 종합", "유가·거시 리포트 검토", "수석 이코노미스트 보고"]
     if i.startswith("head_"):
