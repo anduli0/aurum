@@ -73,7 +73,7 @@ export async function viewBuilding(main) {
     const t = b.dataset.t ? +b.dataset.t : null;
     cur = live;
     if (t != null && t > real()) { const prev = days.filter(d => d < today).pop(); if (prev) cur = await load(prev); } // 아직 오지 않은 시각은 보여 주지 않는다
-    hold = false; if (t != null) seek(t); else goLive();
+    hold = true; if (t != null) seek(t); else goLive(); // 고른 장면은 멈춘 채로 보인다. 재생은 단추를 눌러야 시작한다
     scene(b.dataset.t); main.querySelector('#bsa').open = false; draw(); main.querySelector('.bld-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   main.querySelector('#bp').onclick = () => { const t = now(); hold = !hold; seek(t); };
@@ -82,7 +82,7 @@ export async function viewBuilding(main) {
   main.querySelectorAll('#bx button').forEach(b => b.onclick = () => { const t = now(); sp = +b.dataset.s; seek(t); main.querySelectorAll('#bx button').forEach(x => x.classList.toggle('on', x === b)); });
   const gauge = main.querySelector('#bg'); let drag = false;
   gauge.oninput = () => { drag = true; hold = true; seek(cur.day === today ? Math.min(+gauge.value, real() - .05) : +gauge.value); scene(null); };
-  gauge.onchange = () => { const t = now(); drag = hold = false; seek(t); }; // 손을 떼면 그 시점부터 이어서 재생한다
+  gauge.onchange = () => { drag = false; };
   function street() { // 정문 앞 보도: 왼쪽·오른쪽 길 끝과 정문 사이를 걷는다
     if (!document.body.contains(cv)) return;
     const T = now(), TL = cur.TL; if (Math.abs(T - last) > (shift ? 0.4 : 0.25)) draw();

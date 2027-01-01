@@ -546,7 +546,8 @@ export async function viewFloor(main, fid, q) {
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
   const keep = !q.get('t') && REPLAY.at && days.includes(REPLAY.at.day) ? REPLAY.at : null; // 다시 보던 시각이 있으면 다른 층에서도 그 시각을 이어 본다
-  const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 60, T: 0, labels: false, hl: q.get('hl'), hover: null };
+  const st = { day: today, // 오늘 자료가 아직 없어도(자정 직후) 오늘이다: 지난날을 실시간이라고 보이지 않는다
+    mode: 'live', speed: 60, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
       ${br ? `<a class="back-tl" href="#/world?c=${fid}" aria-label="${esc(br.country)} 지도로 돌아가기">BACK</a>` : ''}${br ? '' : `<span class="fid">${fid}</span>`}<div><div class="fname">${esc(fl.name)}</div><div class="fdesc">${esc(fl.desc)}${br ? ` · 현지 시각 <b class="num" id="lclk"></b>` : ''}</div></div>
@@ -556,14 +557,14 @@ export async function viewFloor(main, fid, q) {
     </div>
     <div class="office-wrap">
       <div>
-        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allf" id="allf" hidden>한눈에 보기</button><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${br ? esc(fl.name.replace(' 지사', '')) : fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
+        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allf" id="allf" hidden>한눈에 보기</button><button class="livef" id="livef" hidden>실시간</button><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${br ? esc(fl.name.replace(' 지사', '')) : fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
           <button class="btn" id="play" hidden></button><button class="btn" id="back5" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
           <div class="chips" id="spd" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="0" max="1439" step="0.25" id="rng" aria-label="시각 선택">
-          <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
+          <select id="day" aria-label="날짜">${[...new Set([...days, today])].reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
           <span class="replay-badge" id="badge" style="display:flex;gap:6px;margin-left:auto"></span>
         </div>
@@ -717,7 +718,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     if (st.day === today && T > realT() && prevDay()) { st.day = prevDay(); main.querySelector('#day').value = st.day; main.querySelector('#day').dispatchEvent(new Event('sync')); await loadDay(); }
     return st.day === today ? Math.min(T, realT()) : T;
   };
-  main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m === 'replay') scrubbed = false; setMode(b.dataset.m); });
+  // 실시간: 지난날을 보던 중이면 오늘로 돌아와 지금을 보인다
+  const goLive = async () => { if (st.day !== today) { st.day = today; const s = main.querySelector('#day'); s.value = today; s.dispatchEvent(new Event('sync')); await loadDay(); } lastT = null; setMode('live'); };
+  main.querySelector('#livef').onclick = goLive;
+  main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m === 'live') return goLive(); if (b.dataset.m === 'replay') scrubbed = false; setMode(b.dataset.m); });
   main.querySelectorAll('#spd button').forEach(b => b.onclick = () => { st.speed = +b.dataset.s; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); });
   const rng = main.querySelector('#rng');
   rng.oninput = () => { setMode('scrub'); st.T = st.day === today ? Math.min(+rng.value, realT()) : +rng.value; lastT = null; };
@@ -1058,7 +1062,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     PACE.w = st.mode === 'live' ? 1 : st.speed;
     PACE.x = st.mode === 'live' ? 1 : st.mode === 'replay' && !st.paused ? st.speed : 1e6; // 멈춰 놓고 볼 때는 그 시각의 말이 그대로 보인다
     REPLAY.at = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
-    { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } }
+    { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } const f = main.querySelector('#livef'); if (f.hidden !== live) f.hidden = live; if (!live) f.style.top = st.all ? '' : Math.max(document.querySelector('.top').getBoundingClientRect().bottom, document.querySelector('.tape')?.getBoundingClientRect().bottom || 0) + 8 + 'px'; }
     if (st.mode === 'live' && st.day === today) { st.T = realT(); }
     else if (st.mode === 'live') st.mode = 'replay';
     else if (st.mode === 'replay') { if (!st.paused) st.T = Math.min(1439, st.T + dt * st.speed / 60); if (st.day === today && st.T >= realT()) setMode('live'); } // 지금을 따라잡으면 실시간으로

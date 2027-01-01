@@ -14,11 +14,11 @@ export async function api(path) {
 const CODE = { 런던: 'LON', 싱가포르: 'SIN', 파리: 'PAR', 뉴욕: 'NYC', 프랑크푸르트: 'FRA', 호찌민: 'HCM', 상하이: 'SHA', 도쿄: 'TYO', 홍콩: 'HKG', 뭄바이: 'MUM', 두바이: 'DXB', 모스크바: 'MOW', 샌프란시스코: 'SFO' };
 export const shortTitle = t => t.replace(/^(\S+) (?=지사|파견|현지)/, (m, c) => CODE[c] ? CODE[c] + ' ' : m).replace(/^([A-Z]{3}) 지사 (?=\S)/, '$1 ').replace('리서치 어시스턴트', 'RA').replace(' 담당 애널리스트', ' 담당').replace('통계·데이터사이언스', '통계').replace('컴퓨터공학·AI·보안', 'AI·보안').replace(/ \((최고인사책임자|신입)\)/, '');
 export const onFresh = (el, fn) => { const on = () => el.isConnected ? fn() : window.removeEventListener('aurum:fresh', on); window.addEventListener('aurum:fresh', on); };
-let stamp = null, ver = null;
+let stamp = null, ver = null; let day0 = null; // day0: 화면을 연 날. 자정을 넘기면 오늘로 다시 연다
 export async function poll() {
-  if (document.hidden) return;
+  if (document.hidden) return; day0 = day0 || todayKst();
   const v = await fetch('version.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : null).catch(() => null); // 화면 코드가 새로 배포됐으면 다시 읽는다
-  if (v && ver && v !== ver && !document.querySelector('.sheet') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return location.reload();
+  if ((v && ver && v !== ver || v && day0 !== todayKst()) && !document.querySelector('.sheet') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return location.reload();
   ver = ver || v;
   const sm = await fetch('api/summary.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null); if (!sm) return;
   if (stamp && sm.generated_at !== stamp) { cache.clear(); window.dispatchEvent(new Event('aurum:fresh')); }
