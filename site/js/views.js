@@ -403,7 +403,13 @@ export async function viewStatus(main) {
 export async function viewRules(main) {
   const R = await api('org/rules.json').catch(() => null); if (!R) return loadErr(main, '사규를 불러오지 못했습니다');
   main.innerHTML = `<div class="eyebrow">사내 규정</div><h1 class="title">정관과 내규</h1>${tabsHtml(R.books.map(b => [b.id, b.name]), R.books[0].id)}<div id="rb"></div>`;
-  const draw = k => { const b = R.books.find(x => x.id === k); main.querySelector('#rb').innerHTML = `<p class="small muted">${esc(b.about)} · 시행 ${esc(b.from)}</p>${b.chapters.map(c => `<section class="panel rule"><h2>${esc(c.title)}</h2>${c.articles.map(a => `<h3>${esc(a[0])}</h3>${a.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}`).join('')}</section>`).join('')}`; };
+  // 법조문 꼴로 보인다: 장은 가운데, 조는 제목 뒤에 본문이 이어지고, 문단이 여럿이면 ①②③ 항으로 센다. 끝에 부칙
+  const ymd = d => d.split('-').map(Number), hang = n => String.fromCharCode(0x2460 + n);
+  const art = a => { const P = a.slice(1), [, no, nm] = a[0].match(/^(제\d+조)\s*\((.+)\)$/) || [, a[0], '']; return `<div class="art"><p><b>${esc(no)}${nm ? `(${esc(nm)})` : ''}</b> ${P.length > 1 ? `${hang(0)} ` : ''}${esc(P[0] || '')}</p>${P.slice(1).map((x, n) => `<p class="hang">${hang(n + 1)} ${esc(x)}</p>`).join('')}</div>`; };
+  const draw = k => { const b = R.books.find(x => x.id === k), [y, m, d] = ymd(b.from), all = b.chapters.reduce((n, c) => n + c.articles.length, 0);
+    main.querySelector('#rb').innerHTML = `<article class="law"><header><h2>${esc(b.name)}</h2><p>[시행 ${y}. ${m}. ${d}.] 전문 ${b.chapters.length}장 ${all}조</p></header><p class="law-a">${esc(b.about)}.</p>
+      ${b.chapters.map((c, n) => `<details class="acc law-c" ${n ? '' : 'open'}><summary><b>${esc(c.title)}</b><span class="small muted">${esc(c.articles[0][0].match(/제\d+조/)?.[0] || '')}${c.articles.length > 1 ? `~${esc(c.articles.at(-1)[0].match(/제\d+조/)?.[0] || '')}` : ''}</span></summary><div class="law-b">${c.articles.map(art).join('')}</div></details>`).join('')}
+      <section class="law-e"><h3>부칙</h3><p><b>제1조(시행일)</b> 이 ${esc(b.name === '정관' ? '정관' : b.name === '취업규칙' ? '규칙' : '지침')}은 ${y}년 ${m}월 ${d}일부터 시행한다.</p></section></article>`; };
   bindTabs(main, draw); draw(R.books[0].id);
 }
 

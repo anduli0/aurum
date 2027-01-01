@@ -390,8 +390,6 @@ img, svg, canvas, table { max-width: 100%; }
   body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   .top { padding-top: max(10px, env(safe-area-inset-top)); }
   .top .menu { display: none; }
-  body.menu-open .top .menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; order: 3; }
-  body.menu-open .top .menu a { padding: 10px 6px; text-align: center; border: 1px solid var(--line2); border-radius: 6px; font-size: 16px; }
   .est { display: none; } .wordmark { font-size: 20.5px; }
   .find { padding: 8px 12px; } .lamp { padding: 7px 10px; font-size: 13.5px; }
   .tabs button { padding: 11px 13px; font-size: 16px; }
@@ -696,8 +694,6 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 .modal { z-index: 96; } .pop { z-index: 97; } /* 한눈에 보기(90) 위에 프로필, 프로필 위에 작은 창 */
 /* 한눈에 보기: 스크롤바를 보이지 않는다 */
 html:has(body.noscroll) { scrollbar-width: none; } /* html 에 overflow: hidden 을 걸면 아이폰에서 하단 메뉴가 떠오른다 */ html:has(body.noscroll)::-webkit-scrollbar, .floor-wrap.all .office-stage::-webkit-scrollbar { display: none; } .floor-wrap.all .office-stage { scrollbar-width: none; }
-/* 휴대폰의 펼친 메뉴: 남색 머리줄 위에서 읽히는 글자색 */
-@media (max-width: 760px) { body.menu-open .top .menu a { color: #f4ead0; border-color: rgba(226,194,122,.45); background: rgba(255,255,255,.06); } body.menu-open .top .menu a.on { color: #14213d; background: #e2c27a; border-color: #e2c27a; font-weight: 600; } }
 .cv .cv-m { opacity: .9; } .cv .cv-m .num { color: var(--faint); }
 /* 공지·브리핑: 갈래 단추와 접히는 글 */
 .news-t { margin-bottom: 14px; } .news-i { margin-bottom: 10px; } .news-i > summary { display: flex; align-items: center; gap: 10px; } .news-i > summary b { flex: 1; min-width: 0; font-size: 17px; line-height: 1.4; } .news-b { padding: 4px 16px 14px; } .news-b p { margin: 8px 0; }
@@ -707,3 +703,14 @@ html:has(body.noscroll) { scrollbar-width: none; } /* html 에 overflow: hidden 
 /* 사내 공지의 면접 녹화 */
 .recs { margin: 12px 0 4px; border-top: 1px dashed var(--line2); padding-top: 10px; } .recs-h { font-size: 15.5px; }
 .recs [data-iv] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .recs [data-iv] span { display: flex; gap: 6px; } .recs .btn.sm { padding: 7px 12px; font-size: 14.5px; }
+/* 녹화·영상 목록: 표 대신 한 줄 단추로. 휴대폰에서 재생 단추가 잘리지 않는다 */
+.rec-l { display: grid; gap: 8px; margin: 4px 0 16px; } @media (min-width: 761px) { .rec-l { grid-template-columns: repeat(2, 1fr); } } .rec-l button { display: flex; align-items: center; gap: 13px; width: 100%; text-align: left; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line2); border-radius: 12px; }
+.rec-l i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #1b4f9c; color: #fff; font-style: normal; font-size: 14px; padding-left: 2px; } .rec-l span { min-width: 0; } .rec-l b { display: block; font-size: 16.5px; line-height: 1.35; } .rec-l small { display: block; margin-top: 2px; font-size: 14px; color: var(--dim); }
+.cat-l li:has(.ev-v) { display: flex; align-items: center; gap: 8px; } .cat-l li:has(.ev-v) > button:first-child { flex: 1; min-width: 0; } .cat-l .ev-v { flex: none; width: auto; padding: 8px 12px; margin-right: 10px; border: 1px solid #1b4f9c; border-radius: 999px; color: #1b4f9c; font-weight: 600; font-size: 14px; white-space: nowrap; display: inline-block; }
+/* 더보기: 탭바 바로 위로 펼쳐진다. 탭바에 없는 화면만 담는다 */
+.more-p { display: none; } @media (max-width: 760px) { .tabbar .more-p { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; position: absolute; left: 0; right: 0; bottom: 100%; padding: 6px 18px; background: #fff; border-top: 2px solid #c9a24b; box-shadow: 0 -14px 34px rgba(17,24,39,.16); max-height: 0; opacity: 0; visibility: hidden; overflow: hidden; transition: max-height .22s ease, opacity .16s, visibility .22s; }
+  body.menu-open .tabbar .more-p { max-height: 420px; opacity: 1; visibility: visible; } .tabbar .more-p a { display: block; min-height: 0; padding: 14px 4px; font-size: 16.5px; color: var(--ink); border-bottom: 1px solid var(--line); text-align: left; } .tabbar .more-p a:last-child { border-bottom: 0; } body.menu-open #more { color: var(--acc2); } }
+/* 정관·내규: 법조문 꼴 */
+.law { max-width: 820px; background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; padding: 26px 22px; font-family: "Noto Serif KR", serif; } .law header { text-align: center; border-bottom: 2px solid #14213d; padding-bottom: 16px; } .law header h2 { margin: 0; font-size: 27px; letter-spacing: .18em; text-indent: .18em; font-weight: 600; } .law header p { margin: 8px 0 0; font-size: 14.5px; color: var(--dim); }
+.law-a { text-align: center; color: var(--dim); font-size: 15px; margin: 14px 0 18px; } .law-c { font-family: inherit; margin-bottom: 8px; } .law-c > summary { display: flex; align-items: center; gap: 10px; } .law-c > summary b { flex: 1; font-size: 17.5px; font-weight: 600; } .law-b { padding: 6px 16px 14px; } .art { margin: 14px 0; } .art p { margin: 0 0 6px; line-height: 1.85; font-size: 16px; word-break: keep-all; } .art .hang { padding-left: 1.1em; text-indent: -1.1em; margin-left: 1.1em; }
+.law-e { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line2); } .law-e h3 { text-align: center; letter-spacing: .5em; text-indent: .5em; font-size: 17px; margin: 0 0 10px; } .law-e p { font-size: 16px; line-height: 1.85; }

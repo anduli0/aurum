@@ -8,7 +8,7 @@ import { viewStocks, viewStock, viewReports, viewReport, viewTrack, viewOrg, vie
 const main = document.getElementById('main');
 
 // 회사 소개·조직도·운영 현황·이용 가이드는 한 화면의 탭으로 모은다
-const HUB = [['about', '소개', viewAbout], ['org', '조직도', viewOrg], ['status', '운영 현황', viewStatus], ['guide', '이용 가이드', viewGuide]];
+const HUB = [['about', '소개', viewAbout], ['rules', '정관·내규', el => viewRules(el)], ['org', '조직도', viewOrg], ['status', '운영 현황', viewStatus], ['guide', '이용 가이드', viewGuide]];
 async function hub(key) {
   main.innerHTML = `<div class="tabs hub" role="tablist">${HUB.map(([k, l]) => `<a href="#/${k}" class="${k === key ? 'on' : ''}">${l}</a>`).join('')}</div><div id="hub"></div>`;
   await HUB.find(x => x[0] === key)[2](main.querySelector('#hub'));
@@ -27,7 +27,7 @@ const routes = [
   [/^\/reports$/, 'reports', () => viewReports(main)],
   [/^\/report\/([\w-]+)$/, 'reports', m => viewReport(main, m[1])],
   [/^\/track$/, 'track', (m, q) => viewTrack(main, q)],
-  [/^\/rules$/, 'company', () => viewRules(main)],
+  [/^\/rules$/, 'about', () => hub('rules')],
   [/^\/inbox$/, 'building', () => viewInbox(main)],
   [/^\/inquiry\/(\d+)$/, 'building', m => viewInquiry(main, m[1])],
   [/^\/org$/, 'about', () => hub('org')],
@@ -81,10 +81,11 @@ async function chrome() {
 }
 
 document.getElementById('find').onclick = () => openSearch();
-// 모바일: 하단 탭바의 '더보기'가 전체 메뉴를 펼친다
+// 모바일: 하단 탭바의 '더보기'는 탭바에 없는 화면만 바로 위에 펼친다. 바깥을 누르면 닫힌다
 const more = document.getElementById('more');
 more.onclick = () => { const open = document.body.classList.toggle('menu-open'); more.setAttribute('aria-expanded', open); };
-window.addEventListener('hashchange', () => { document.body.classList.remove('menu-open'); more.setAttribute('aria-expanded', 'false'); });
+const shut = () => { document.body.classList.remove('menu-open'); more.setAttribute('aria-expanded', 'false'); };
+window.addEventListener('hashchange', shut); document.addEventListener('click', e => { if (!e.target.closest('#more, #more-p') || e.target.closest('#more-p a')) shut(); });
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); } });
 // 뒤로 가기: 들어온 뒤 화면을 옮긴 적이 있으면 그 전 화면으로, 처음 연 화면이면 빌딩으로
 { const gb = document.getElementById('goback'); let depth = 0; const show = () => { gb.hidden = /^#?\/?$/.test(location.hash); };

@@ -740,8 +740,6 @@ def training_and_notices(D):
                   dlg=[["A", "반려 사유 공통점부터 보겠습니다."], ["0", "출처 날짜가 제일 많네요."], ["A", "체크리스트 하나로 막을 수 있어요."]])
             D.trainings.append({"t": at(D.day, 1050), "title": "반려 줄이기 (출처·근거 체크리스트)", "kind": "수시", "target": f"오늘 2회 이상 반려 {len(att)}명", "lecturer": S["brief_2"]["title"], "n": len(att), "room": "2F 교육실"})
             D.say(1050, "교육", f"오늘 반려가 몰린 {len(att)}명을 대상으로 수시 보수교육이 열렸다.", att[:3])
-    menu = r.choice(["한식 뷔페, 갈비찜", "파스타와 샐러드 바", "연어 덮밥", "쌀국수와 반미", "스테이크 정식", "비빔밥과 된장국"])
-    D.notices.append({"t": at(D.day, 420), "cat": "식당", "title": f"[구내식당] 오늘 점심: {menu}", "body": "13F 구내식당 11:30~13:30. 저녁은 18:30부터 프라이빗 다이닝룸 예약제."})
 
 
 BRIEF_CONCEPTS = [
@@ -1621,7 +1619,7 @@ def canteen_menu(D):
     """직원 복지: 구내식당은 매일 세 가지 코스를 낸다. 아침에 사내 공지로 알린다."""
     n = D.day.toordinal()
     D.menu = [MENUS[k][(n + k * 3) % len(MENUS[k])] for k in range(3)]
-    D.notices.append({"t": at(D.day, 10 * 60 + 30), "cat": "식당", "title": "[식당] 오늘의 점심 세 가지", "body": f"A 한식 {D.menu[0]} / B 일품 {D.menu[1]} / C 샐러드 {D.menu[2]}"})
+    D.notices.append({"t": at(D.day, 7 * 60), "cat": "식당", "title": f"[식당] 오늘 점심: {D.menu[0]}, {D.menu[1]}, {D.menu[2]}", "body": f"A 한식 {D.menu[0]} / B 일품 {D.menu[1]} / C 샐러드 {D.menu[2]}. 13F 구내식당에서 11:30부터 13:30까지. 저녁은 18:30부터 프라이빗 다이닝룸을 예약해 이용한다."})
 
 
 def habit(s, x):
