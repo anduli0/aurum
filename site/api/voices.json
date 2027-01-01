@@ -1,34 +1,34 @@
 {
- "at": "2027-01-01T14:05+09:00",
+ "at": "2027-01-01T15:05+09:00",
  "people": [
   {
    "name": "도널드 트럼프",
    "group": "정책·정치",
    "tickers": [],
-   "n": 74,
+   "n": 71,
    "topics": [
     {
      "topic": "관세·무역",
      "n": 58,
-     "share": 78
+     "share": 82
     },
     {
      "topic": "자금·상장·지분",
      "n": 12,
-     "share": 16
+     "share": 17
     },
     {
      "topic": "규제·소송·청문회",
      "n": 7,
-     "share": 9
+     "share": 10
     },
     {
      "topic": "금리·연준",
-     "n": 6,
-     "share": 8
+     "n": 5,
+     "share": 7
     }
    ],
-   "tone": 0.18,
+   "tone": 0.2,
    "links": [
     {
      "at": "2027-01-01T11:36+09:00",
@@ -75,7 +75,79 @@
      ],
      "tone": 0
     }
-   ]
+   ],
+   "community": {
+    "n": 70,
+    "by": {
+     "Bluesky": 50,
+     "Hacker News": 20
+    },
+    "topics": [
+     {
+      "topic": "규제·소송·청문회",
+      "n": 10,
+      "share": 14
+     },
+     {
+      "topic": "중국",
+      "n": 10,
+      "share": 14
+     },
+     {
+      "topic": "안보·전쟁",
+      "n": 8,
+      "share": 11
+     }
+    ],
+    "tone": -0.3,
+    "links": [
+     {
+      "at": "2027-01-01T15:05+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/kab-fair.bsky.social/post/3n5zjpyfnas2j",
+      "topics": [
+       "규제·소송·청문회"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2027-01-01T15:04+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/eliemar.bsky.social/post/3n5zjpnmzvs2p",
+      "topics": [
+       "안보·전쟁"
+      ],
+      "tone": -2
+     },
+     {
+      "at": "2027-01-01T15:04+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/angelsinvelvet.bsky.social/post/3n5zjpmfo5c2b",
+      "topics": [
+       "규제·소송·청문회"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2027-01-01T15:04+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/lvz-rssfeed.bsky.social/post/3n5zjotyehk2i",
+      "topics": [
+       "안보·전쟁"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T15:04+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/toyman81.bsky.social/post/3n5zjoemluc2x",
+      "topics": [
+       "안보·전쟁"
+      ],
+      "tone": -1
+     }
+    ]
+   }
   },
   {
    "name": "연준 의장·위원",
@@ -104,7 +176,7 @@
      "share": 2
     }
    ],
-   "tone": -0.12,
+   "tone": -0.08,
    "links": [
     {
      "at": "2027-01-01T03:59+09:00",
@@ -164,18 +236,18 @@
    "topics": [
     {
      "topic": "우주·위성",
-     "n": 53,
-     "share": 53
+     "n": 51,
+     "share": 51
     },
     {
      "topic": "제품·기술",
-     "n": 27,
-     "share": 27
+     "n": 26,
+     "share": 26
     },
     {
      "topic": "자금·상장·지분",
-     "n": 22,
-     "share": 22
+     "n": 23,
+     "share": 23
     },
     {
      "topic": "반도체·수출통제",
@@ -204,16 +276,6 @@
      "tone": 0
     },
     {
-     "at": "2027-01-01T06:25+09:00",
-     "source": "BigGo Finance",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBiNVhZdmV5eUtIU2gtcW1aRGY5SWJCSTBQMVdDYzVzWkE2RWRRbUJQdlV5ZjkwTHRTTTc4MllWa0xDV1lRY3lwcTQ4ek1tQ0ZJOGhUYTFyTEl0R0RIYW04cUhWYi1aV2Q4aTBQVmJienFXcExMWXc?oc=5",
-     "topics": [
-      "제품·기술",
-      "우주·위성"
-     ],
-     "tone": 0
-    },
-    {
      "at": "2027-01-01T06:13+09:00",
      "source": "Crypto Briefing",
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9neTVCXzluMlFuOVlpM0tZQTl0ZjZ2UUNKclhJMGpFVHNSZng3ME9Bbzg5NERYYUpIcDI3b1ppdG0xU256bVpQUFNBNUhhQklEQzYtWFdlRWdVbmhVZ0sxQzZNUXFDc1IxMW5LVVB6emFNdF9L?oc=5",
@@ -233,8 +295,94 @@
       "우주·위성"
      ],
      "tone": -1
+    },
+    {
+     "at": "2027-01-01T04:50+09:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPb3hleUp6dnlmT0hwZ28tNjhRYVduLXdBUVdiUmFNMVdkSWtuZGNYbXlMbFNrMlp3MXl0UUpFbDNrYjhGb2Z3QjBMOUZkU0c0QmgtN1l1NjEtZVNyZld5T0x1ZEhCd0xHMjhLbjBKWmZVdl9WWTFEdWJyOERMS2JWaUk2SnNzeXNwci1seVViZlBJODg?oc=5",
+     "topics": [
+      "자금·상장·지분",
+      "우주·위성"
+     ],
+     "tone": 0
     }
-   ]
+   ],
+   "community": {
+    "n": 55,
+    "by": {
+     "Bluesky": 48,
+     "Hacker News": 7
+    },
+    "topics": [
+     {
+      "topic": "제품·기술",
+      "n": 11,
+      "share": 20
+     },
+     {
+      "topic": "우주·위성",
+      "n": 5,
+      "share": 9
+     },
+     {
+      "topic": "안보·전쟁",
+      "n": 4,
+      "share": 7
+     }
+    ],
+    "tone": -0.05,
+    "links": [
+     {
+      "at": "2027-01-01T15:00+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/machinamag.fr/post/3n5zjhh4dow2n",
+      "topics": [
+       "제품·기술",
+       "우주·위성"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T15:00+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/miramarnews.bsky.social/post/3n5zjhclw7m2t",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T15:00+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/nytimeses.nytimes.com/post/3n5zjh527in2l",
+      "topics": [
+       "제품·기술",
+       "우주·위성"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T14:59+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/knicksbluesky.bsky.social/post/3n5zjgcpeds2k",
+      "topics": [
+       "AI 안전",
+       "제품·기술"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2027-01-01T14:42+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/qarx.bsky.social/post/3n5zihz3mnk2w",
+      "topics": [
+       "제품·기술",
+       "우주·위성"
+      ],
+      "tone": -1
+     }
+    ]
+   }
   },
   {
    "name": "다리오 아모데이",
@@ -246,8 +394,8 @@
    "topics": [
     {
      "topic": "제품·기술",
-     "n": 19,
-     "share": 19
+     "n": 20,
+     "share": 20
     },
     {
      "topic": "자금·상장·지분",
@@ -265,7 +413,7 @@
      "share": 8
     }
    ],
-   "tone": -0.05,
+   "tone": -0.06,
    "links": [
     {
      "at": "2027-01-01T13:18+09:00",
@@ -286,18 +434,9 @@
      "tone": 0
     },
     {
-     "at": "2027-01-01T06:30+09:00",
-     "source": "Fox News",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPU0pWSVVfZExXWFk5MjFfQ2I1dEhGWGdMNElhYmpwajlyaC1YaFh5LUJxcmM3Vno1OGhfc1RTR1pRY0RhMVlZb0ZuWV9FdWc1c0hvWnFOWlE4eGNUVmRCQ3lRcDNPNkVibGJxbmFoYW1OdjROQzF6Uy12eFg2UEZMT256b2dGamFqemhnWUhob0RiMEJwY2JMd1RR0gGfAUFVX3lxTFBXTV8zTGRYMTRZU2xTMGtGanVuM0RZWldLUUZIeWF6Vm5YY0s5RkQzU28xZk9kUFNhdXVPTEIzclFwazhmNXBxMW9zX2xNMGlhMFBSM1MxaXFDakhSQ2JnaUNsOUZGcGdpQzBpTWFRVWhHWDdYOWVKMmtnbkRodmtKMVpkcjV3SkRQWlA4ZmdxeE9HU2xiMTZvNy1xZ0tZVQ?oc=5",
-     "topics": [
-      "AI 안전"
-     ],
-     "tone": 0
-    },
-    {
-     "at": "2027-01-01T05:25+09:00",
-     "source": "BigGo Finance",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1tZWk4TVBGTmJRRlpfcDhFc29wTEd2b09BSk1TZWZuaFVWU1pUY1RJTTh5djY1OUE0WThtcnJxZ0NacVg2aGRYSm9GT1I3cGJYOWlSa25SNVVJamk1OU9GZW1HVDBRYlVZTjdWUXlXcElKN3h1eHc?oc=5",
+     "at": "2027-01-01T09:42+09:00",
+     "source": "remio",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxONnI5d1lwa3NUTV9wRGJFRlg1WVF4NmpnYzdjcEhvcmpGU2FZazJ1NEVRN3BCb3Ffc08wUjUzbHJ1NVB3RURBMGE0Mm52ZF81NE5YQWhJN01CRm80cm13VjBIV2VobVpjRHI3OUJTOEwyLUw5bXU1bE1hQXBHVzRwWmItY1B3dw?oc=5",
      "topics": [
       "자금·상장·지분",
       "제품·기술"
@@ -305,17 +444,98 @@
      "tone": 0
     },
     {
-     "at": "2027-01-01T04:30+09:00",
-     "source": "Digg",
-     "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1FYUEtNkFlUFQ3UHUwaU5PSHVpNWZjYkUtS3RtWU1GMHBESEwtMDliSU8ydlV2TVRwNTIwTnRvYXZsbVZ2?oc=5",
+     "at": "2027-01-01T07:09+09:00",
+     "source": "Stocktwits",
+     "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxQSW45V3pFLVZ0TDZmZDBWM2VReEtHTnRzaDRrU05VQWduRFJXak5fSWxMMURja05tOGxfSzF5MnJzMUdPcUpMQWVpQm42U2NIYThCUVJrRFBNRmZUUHI2eEloZjZobi1OYUlOQ0NjOUZkTDFKeC00YkF2MHlfVDFKU203b2RsZFM0Tm13V0d6UDZwTmZ2eEoxT1B2ajFYbm55ejJ0dGpzd0tXcmtuWGYybGh0M2FxaUJwQnZvT096dndmYW84MUdKa2RVcXdxRlZGTUdZNmtuQlh2N3drUXJnRU5iTmRQeUxlYTJNQVJyZGhyeW5icDhkMW1HLUJnS2RnRzdobG4xWkFxZEZ3MnFERGFhbGIzY3pDS0xyTnFEZGxtZi1MZ2hzeUVIS05qV00?oc=5",
      "topics": [
-      "반도체·수출통제",
-      "자금·상장·지분",
-      "우주·위성"
+      "규제·소송·청문회",
+      "전력·데이터센터"
+     ],
+     "tone": 0
+    },
+    {
+     "at": "2027-01-01T06:30+09:00",
+     "source": "Fox News",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPU0pWSVVfZExXWFk5MjFfQ2I1dEhGWGdMNElhYmpwajlyaC1YaFh5LUJxcmM3Vno1OGhfc1RTR1pRY0RhMVlZb0ZuWV9FdWc1c0hvWnFOWlE4eGNUVmRCQ3lRcDNPNkVibGJxbmFoYW1OdjROQzF6Uy12eFg2UEZMT256b2dGamFqemhnWUhob0RiMEJwY2JMd1RR0gGfAUFVX3lxTFBXTV8zTGRYMTRZU2xTMGtGanVuM0RZWldLUUZIeWF6Vm5YY0s5RkQzU28xZk9kUFNhdXVPTEIzclFwazhmNXBxMW9zX2xNMGlhMFBSM1MxaXFDakhSQ2JnaUNsOUZGcGdpQzBpTWFRVWhHWDdYOWVKMmtnbkRodmtKMVpkcjV3SkRQWlA4ZmdxeE9HU2xiMTZvNy1xZ0tZVQ?oc=5",
+     "topics": [
+      "AI 안전"
      ],
      "tone": 0
     }
-   ]
+   ],
+   "community": {
+    "n": 50,
+    "by": {
+     "Bluesky": 49,
+     "Hacker News": 1
+    },
+    "topics": [
+     {
+      "topic": "제품·기술",
+      "n": 18,
+      "share": 36
+     },
+     {
+      "topic": "자금·상장·지분",
+      "n": 4,
+      "share": 8
+     },
+     {
+      "topic": "규제·소송·청문회",
+      "n": 4,
+      "share": 8
+     }
+    ],
+    "tone": -0.2,
+    "links": [
+     {
+      "at": "2027-01-01T12:28+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/zerommx.bsky.social/post/3n5zaxu75is2u",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T09:59+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/alanbuxton.bsky.social/post/3n5yymu4mrs2h",
+      "topics": [
+       "자금·상장·지분"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T09:23+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/elcomercio.pe/post/3n5ywmfc52y2x",
+      "topics": [
+       "규제·소송·청문회",
+       "제품·기술"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2027-01-01T09:11+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/senadacomtr.bsky.social/post/3n5yvyc4og226",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T08:38+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/arc-codex.com/post/3n5ypzlpsrk4j",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     }
+    ]
+   }
   },
   {
    "name": "다니엘라 아모데이·Anthropic 임원",
@@ -323,20 +543,20 @@
    "tickers": [
     "ANT"
    ],
-   "n": 9,
+   "n": 10,
    "topics": [
     {
      "topic": "제품·기술",
      "n": 2,
-     "share": 22
+     "share": 20
     },
     {
      "topic": "자금·상장·지분",
      "n": 1,
-     "share": 11
+     "share": 10
     }
    ],
-   "tone": -0.22,
+   "tone": -0.2,
    "links": [
     {
      "at": "2026-12-31T05:52+09:00",
@@ -365,7 +585,41 @@
      ],
      "tone": 0
     }
-   ]
+   ],
+   "community": {
+    "n": 5,
+    "by": {
+     "Bluesky": 5
+    },
+    "topics": [
+     {
+      "topic": "자금·상장·지분",
+      "n": 2,
+      "share": 40
+     }
+    ],
+    "tone": 0.0,
+    "links": [
+     {
+      "at": "2027-01-01T06:45+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/thenextweb.com/post/3n5ynsf5owb2f",
+      "topics": [
+       "자금·상장·지분"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2026-12-31T11:08+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/couldbuyacountry.bsky.social/post/3n5wlzhcuws25",
+      "topics": [
+       "자금·상장·지분"
+      ],
+      "tone": 0
+     }
+    ]
+   }
   },
   {
    "name": "샘 올트먼",
@@ -387,17 +641,17 @@
      "share": 10
     },
     {
-     "topic": "자금·상장·지분",
+     "topic": "제품·기술",
      "n": 4,
      "share": 8
     },
     {
-     "topic": "제품·기술",
-     "n": 3,
-     "share": 6
+     "topic": "자금·상장·지분",
+     "n": 4,
+     "share": 8
     }
    ],
-   "tone": -0.12,
+   "tone": -0.15,
    "links": [
     {
      "at": "2027-01-01T12:32+09:00",
@@ -447,7 +701,71 @@
      ],
      "tone": -1
     }
-   ]
+   ],
+   "community": {
+    "n": 48,
+    "by": {
+     "Bluesky": 47,
+     "Hacker News": 1
+    },
+    "topics": [
+     {
+      "topic": "전력·데이터센터",
+      "n": 1,
+      "share": 2
+     },
+     {
+      "topic": "중국",
+      "n": 1,
+      "share": 2
+     },
+     {
+      "topic": "AI 안전",
+      "n": 1,
+      "share": 2
+     }
+    ],
+    "tone": -0.02,
+    "links": [
+     {
+      "at": "2027-01-01T12:11+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/kevinmmathews11.bsky.social/post/3n5z7yyn5tc26",
+      "topics": [
+       "전력·데이터센터",
+       "중국"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2027-01-01T09:50+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/odagar.bsky.social/post/3n5yy5acr322z",
+      "topics": [
+       "AI 안전"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2027-01-01T09:29+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/sneexy.synth.download/post/3n5ywy7sslosh",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T08:24+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/toppnews.bsky.social/post/3n5yteizuo32f",
+      "topics": [
+       "규제·소송·청문회"
+      ],
+      "tone": 0
+     }
+    ]
+   }
   },
   {
    "name": "젠슨 황",
@@ -459,26 +777,26 @@
    "topics": [
     {
      "topic": "반도체·수출통제",
-     "n": 32,
-     "share": 70
+     "n": 31,
+     "share": 67
     },
     {
      "topic": "중국",
-     "n": 12,
-     "share": 26
+     "n": 13,
+     "share": 28
     },
     {
      "topic": "자금·상장·지분",
-     "n": 6,
-     "share": 13
+     "n": 7,
+     "share": 15
     },
     {
      "topic": "규제·소송·청문회",
-     "n": 2,
-     "share": 4
+     "n": 3,
+     "share": 7
     }
    ],
-   "tone": -0.15,
+   "tone": -0.17,
    "links": [
     {
      "at": "2027-01-01T08:31+09:00",
@@ -527,7 +845,85 @@
      ],
      "tone": 0
     }
-   ]
+   ],
+   "community": {
+    "n": 48,
+    "by": {
+     "Bluesky": 47,
+     "Hacker News": 1
+    },
+    "topics": [
+     {
+      "topic": "반도체·수출통제",
+      "n": 13,
+      "share": 27
+     },
+     {
+      "topic": "중국",
+      "n": 7,
+      "share": 15
+     },
+     {
+      "topic": "자금·상장·지분",
+      "n": 3,
+      "share": 6
+     }
+    ],
+    "tone": -0.04,
+    "links": [
+     {
+      "at": "2027-01-01T15:04+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/tomscud.bsky.social/post/3n5zjp6k2tc2k",
+      "topics": [
+       "제품·기술",
+       "고용·일자리"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T15:04+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/detached-principle.bsky.social/post/3n5zjoayqtc2i",
+      "topics": [
+       "반도체·수출통제",
+       "중국"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T14:57+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/sad.republican/post/3n5zjd3fsys2b",
+      "topics": [
+       "반도체·수출통제",
+       "안보·전쟁",
+       "중국"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T14:54+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/sad.republican/post/3n5zj5djzqs2b",
+      "topics": [
+       "반도체·수출통제",
+       "안보·전쟁",
+       "중국"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T13:48+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/inunfunky5.bsky.social/post/3n5zfhlfas22e",
+      "topics": [
+       "중국"
+      ],
+      "tone": 0
+     }
+    ]
+   }
   },
   {
    "name": "마크 저커버그",
@@ -539,8 +935,8 @@
    "topics": [
     {
      "topic": "규제·소송·청문회",
-     "n": 5,
-     "share": 11
+     "n": 6,
+     "share": 13
     },
     {
      "topic": "자금·상장·지분",
@@ -560,6 +956,15 @@
    ],
    "tone": 0.02,
    "links": [
+    {
+     "at": "2027-01-01T08:37+09:00",
+     "source": "Stocktwits",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQM3UxWUZqVHBXenpjVXlBbmFBZkw5cTkwZ2FUSnRnMjc3QUVEZGx1bk5vd3JqdEtvbTkxSVRqdTR4aV9sVFpRWmtqYUpENGlhRlVJZGpEakNDMmVmeUJzeExSTGxTMnhUNVBva19aYm9JX2dVcXJJclVNU3VJM3o3WURUa0pSZThYSzZ4aWJXcjBFUHlIMzFuOHU2MkFoTjZDNGh4NDF2bzNXZlBzMWctalM3ejVpU2RXeVo2SW93?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 1
+    },
     {
      "at": "2027-01-01T07:52+09:00",
      "source": "TIKR.com",
@@ -588,24 +993,87 @@
      "tone": 1
     },
     {
-     "at": "2026-12-31T11:53+09:00",
-     "source": "NewsBreak: Local News & Alerts",
-     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeGpYZ2tiYlFMSWxOY1RfazJ1S1hvMndkQVMwbW1wX29XNTlOVTlDdlRyb0dyTUdKak1zMlYtM05ULUZZRE5kcmpadml0bkF6UGRGbk9aMURfUFBGNG9XZms2eGk2RU41SGhVa0h1MEdVQ2ZBLTR2akRmNGJtb1NteVVCVlNNaVlqYnJGQ2hnbEtNMXFjNW1qS3NzZjZwVmZzWTR3STVEZlhyckJrODc0ak02dXVfVGZvQklXSHZGMnduV204dWVHbEgzTmZiY3hjaDRHTnMxbUt6QllBdWZLUkE3NDZqZGs?oc=5",
+     "at": "2026-12-31T12:57+09:00",
+     "source": "Lokmat Times",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV3NJNlA1STZJajNZU1BKZzUybUxlRER5bWpXQUZEdFFzajNnTDZWczg3Vzd1XzNTNHU0VVk3bXJETElEZ09Kd2pXMW90TDV1U3MzUWVEWWE4RG1fVG1BS1JnTGlPSlNfSHBpTjBNTzgyQnpRTzM4WUJUX05URFdTZWo4WU9pTG9CVWg2bFY0cy1BT0lYTnNXY0hDM3d2YUgxV3daTGZ2Y1VReEdjeGNtNWcyZlUyWE1fXzJkU0pyaUVXZDJkenfSAcsBQVVfeXFMT01HMGFxekE2UzVTYmQyMlQ0UlFIc3lKZVdiWW9oVWxzc29LWXBCQzNoUS1fZ1lzRzNhSFQ4SW53OUJRZ3RsbTV6Y0hCRmhCU1hLRXA0Yll3OVhCZno1ZzQ5aVJ4bnR3bW8yX01nbWlRVzRBbEVHd1JjM09OQ0RDNmk5WkRfR0ZqT1UzQk1NN1dwQ1JmUVNnNUk1ZHhHWEEzZU55U2FmclI4T1lmek94RE9hcXZyVDBRM1RLdmFVZmF4MnEybFBpMENlWUk?oc=5",
      "topics": [
-      "자금·상장·지분"
+      "규제·소송·청문회"
      ],
-     "tone": 0
-    },
-    {
-     "at": "2026-12-31T07:00+09:00",
-     "source": "Fortune",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeVpwa21Vc2JNRVJkd2hJOTFkbUQzQXcwY3FTUnhmcDNuU1lQcW04ckdlNmprbWRsQW9GSElYXzVsTEdteHAycG8wTjc3QVVZc01heHkzZkVSbG1oZzRLcUNJTi1wNEszaHZLdnljaThELURyaGJSOWtDcFlZaDBvNFhPYUZKMUlz?oc=5",
-     "topics": [
-      "전력·데이터센터"
-     ],
-     "tone": 0
+     "tone": -1
     }
-   ]
+   ],
+   "community": {
+    "n": 47,
+    "by": {
+     "Bluesky": 47
+    },
+    "topics": [
+     {
+      "topic": "제품·기술",
+      "n": 5,
+      "share": 11
+     },
+     {
+      "topic": "전력·데이터센터",
+      "n": 4,
+      "share": 9
+     },
+     {
+      "topic": "반도체·수출통제",
+      "n": 3,
+      "share": 6
+     }
+    ],
+    "tone": -0.13,
+    "links": [
+     {
+      "at": "2027-01-01T13:41+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/pickledbabybeets.bsky.social/post/3n5zezps7lc2j",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T11:31+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/liberalmindhq.bsky.social/post/3n5z5rbicsn2n",
+      "topics": [
+       "반도체·수출통제"
+      ],
+      "tone": 1
+     },
+     {
+      "at": "2027-01-01T08:37+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/dpbsmith.bsky.social/post/3n5yu33qaqs2t",
+      "topics": [
+       "규제·소송·청문회",
+       "제품·기술"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2027-01-01T08:06+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/paul.ofthenorth.ca/post/3n5ysdhd5422d",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2027-01-01T07:17+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/danablankenhorn.bsky.social/post/3n5ypmcdgds2q",
+      "topics": [
+       "자금·상장·지분"
+      ],
+      "tone": 0
+     }
+    ]
+   }
   },
   {
    "name": "사티아 나델라",
@@ -613,20 +1081,15 @@
    "tickers": [
     "MSFT"
    ],
-   "n": 28,
+   "n": 27,
    "topics": [
-    {
-     "topic": "제품·기술",
-     "n": 4,
-     "share": 14
-    },
     {
      "topic": "자금·상장·지분",
      "n": 4,
-     "share": 14
+     "share": 15
     },
     {
-     "topic": "규제·소송·청문회",
+     "topic": "제품·기술",
      "n": 3,
      "share": 11
     },
@@ -634,9 +1097,14 @@
      "topic": "AI 안전",
      "n": 3,
      "share": 11
+    },
+    {
+     "topic": "규제·소송·청문회",
+     "n": 2,
+     "share": 7
     }
    ],
-   "tone": -0.25,
+   "tone": -0.26,
    "links": [
     {
      "at": "2027-01-01T13:53+09:00",
@@ -666,15 +1134,6 @@
      "tone": 0
     },
     {
-     "at": "2027-01-01T00:27+09:00",
-     "source": "BigGo Finance",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1iMzc3RWVFekoyWldVNGpQV1gyRkgtVkxBT0UwSHhDMC12b3d1al9fLWU3VUw0R28wa1c1cFFDUk9oSWppTktiV2o2RU9TU2N6bllxcDcxeVBxLWc?oc=5",
-     "topics": [
-      "제품·기술"
-     ],
-     "tone": 0
-    },
-    {
      "at": "2026-12-31T21:45+09:00",
      "source": "Windows Latest",
      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOSDlwTmk1eGxYdWNVd244OVVDLWh0d1NrcWUySnJnUTFYa1U5d19XdGxXa1c2WE9zS0gxdDNuYmJncVZ1ZXlSU054OGpfS0RRcnRMQ3FmMjFqWjJHVzZtd08wT2t5VnNIVDhCQnlRamNHcnhWWFNqRmg2Ml90a1dYaGd6aW5xaU9mb1hzS1B1QXhwR2xyZC1pa2ZXeEF5bVBtTDRaTzFFSEc5YTRhbHVIMkFIUl9yUUJhWmVOSjY5dTZkY0R2TUNpcHJ0OHRtVTY5NWpCUUtZaTU1aWIzUEVaUUR5MXF5cTBnYkdLdXdkblNOX3N2bWdzaFNITjdiMzVxWHJyaWV5Ulhra053NUJzRnRR?oc=5",
@@ -682,8 +1141,90 @@
       "제품·기술"
      ],
      "tone": 0
+    },
+    {
+     "at": "2026-12-31T17:30+09:00",
+     "source": "NEWS.am TECH",
+     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE84c0xnUzhicFFrVzRiOEhsSnIzNGhhU3lZYUpCRTJUSVpMSUVfUC1TdnhmdmF4V1lBYkJhMkttUW12QWR5OVhjLQ?oc=5",
+     "topics": [
+      "자금·상장·지분"
+     ],
+     "tone": 0
     }
-   ]
+   ],
+   "community": {
+    "n": 40,
+    "by": {
+     "Bluesky": 40
+    },
+    "topics": [
+     {
+      "topic": "제품·기술",
+      "n": 5,
+      "share": 12
+     },
+     {
+      "topic": "자금·상장·지분",
+      "n": 3,
+      "share": 8
+     },
+     {
+      "topic": "AI 안전",
+      "n": 3,
+      "share": 8
+     }
+    ],
+    "tone": -0.15,
+    "links": [
+     {
+      "at": "2026-12-31T20:01+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/arielmcorg.bsky.social/post/3n5xjsq5p3u2o",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2026-12-31T16:48+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/technocracy.wardrome.com.ap.brid.gy/post/3n5x72ok4afw2",
+      "topics": [
+       "자금·상장·지분"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2026-12-31T15:53+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/kuraopenclaw.bsky.social/post/3n5x3xlo2md2k",
+      "topics": [
+       "제품·기술"
+      ],
+      "tone": 0
+     },
+     {
+      "at": "2026-12-31T05:52+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/giggio.wsocial.eu/post/3n5w2flqm3c2g",
+      "topics": [
+       "자금·상장·지분",
+       "제품·기술"
+      ],
+      "tone": -1
+     },
+     {
+      "at": "2026-12-31T05:52+09:00",
+      "source": "Bluesky",
+      "url": "https://bsky.app/profile/giggio.net/post/3n5w2fk4yrx25",
+      "topics": [
+       "자금·상장·지분",
+       "제품·기술"
+      ],
+      "tone": -1
+     }
+    ]
+   }
   },
   {
    "name": "리사 수",
@@ -691,11 +1232,64 @@
    "tickers": [
     "AMD"
    ],
-   "n": 5,
+   "n": 4,
    "topics": [],
-   "tone": 0.2,
-   "links": []
+   "tone": 0.25,
+   "links": [],
+   "community": {
+    "n": 6,
+    "by": {
+     "Bluesky": 6
+    },
+    "topics": [],
+    "tone": -0.17,
+    "links": []
+   }
   }
  ],
- "fail": []
+ "fail": [],
+ "crowd": {
+  "TSLA": {
+   "n": 30,
+   "bull": 7,
+   "bear": 7,
+   "from": "2027-01-01T02:02:10Z"
+  },
+  "SPCX": {
+   "n": 30,
+   "bull": 13,
+   "bear": 6,
+   "from": "2027-01-01T02:38:43Z"
+  },
+  "ANT": {
+   "n": 30,
+   "bull": 5,
+   "bear": 12,
+   "from": "2027-01-01T04:10:11Z"
+  },
+  "MSFT": {
+   "n": 30,
+   "bull": 8,
+   "bear": 1,
+   "from": "2026-12-31T18:34:53Z"
+  },
+  "NVDA": {
+   "n": 30,
+   "bull": 11,
+   "bear": 2,
+   "from": "2027-01-01T03:49:23Z"
+  },
+  "META": {
+   "n": 30,
+   "bull": 7,
+   "bear": 1,
+   "from": "2026-12-31T20:00:06Z"
+  },
+  "AMD": {
+   "n": 30,
+   "bull": 11,
+   "bear": 1,
+   "from": "2026-12-31T22:36:46Z"
+  }
+ }
 }

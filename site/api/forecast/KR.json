@@ -413,7 +413,7 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 27억 달러. 최근 14일 관련 보도 3건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 27억 달러. 최근 14일 관련 보도 2건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-30T02:06+00:00",
@@ -424,11 +424,6 @@
      "at": "2026-12-29T18:21+00:00",
      "source": "MarketBeat",
      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWjBSMmhkQWlpenhmcXFFNGd2TmlqR0lFODNFbXFvdEdYNmtsdnBCTEs3cUthVGNfZHRYMzRfVTFscUh1S2NFakN6MG5iV3VRVmtvWXRpX1lfTHFaVUwwUEJBUGRmMk1CUUdGNUEwSElpdzNDd1hWRXh1R1R6Unl3U281alpmOEFNYlZSMGEwTWcxZkxlNHFydTF4bHdfTTZkN2lHLVEtMXJxYUdyUV9abTNpRndDZW1WVnc?oc=5"
-    },
-    {
-     "at": "2026-12-21T08:00+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPdmd0VnNFTkxLVUZzeEV0UVVmVUdUWGN5dUtHQmtRV0ZEYmQwV2V1QmRlSC1UX2txUExyNTJtZVRlc0VINEFXWGxLOTFDZ3VEdDc0YzI2WVFpVERibFpXanBlNUJmLXloQkpPM1dTeUJSeGxiT3BqSm1sUWt2NTJyMnd3QkxLR2hsY1dDS1FscWUwYlpJRlYzanJ6S2gzOGFHdHBJR0ZCS2ZOUzVzcDN4MmFR?oc=5"
     }
    ]
   },
@@ -438,7 +433,7 @@
    "note": "연구개발비를 따로 밝히지 않는다. 최근 14일 관련 보도 1건을 분류했다.",
    "links": [
     {
-     "at": "2026-12-30T03:47+00:00",
+     "at": "2026-12-30T03:40+00:00",
      "source": "Yahoo Finance",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYmRNRW5HSVFsekVYOXFvMk1DcV9WSUVBUDJDVVhsY3BNZUo5bndCZVZxUEhYWWVHQVpSaU1rRmdfQ1N6d2piYnZSSFpHNjBJeTZMVmVHMVhaM3FYMTlQUG82TWlLUTVxVE92MFdGcWx5ZlRZclZNUXM2SHNnc19TdWQwN1dTTG9xREVkR0QwZFY0R0NZSHJzMklWV3lxUm9zLVE?oc=5"
     }
@@ -447,19 +442,29 @@
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 7월 분기 매출 346억 달러, 1년 전보다 2% 늘었다. 최근 14일 관련 보도 1건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 7월 분기 매출 346억 달러, 1년 전보다 2% 늘었다. 최근 14일 관련 보도 4건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
-     "at": "2026-12-30T19:35+00:00",
+     "at": "2026-12-31T17:17+00:00",
      "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOR05jM0huUEZGcU9uU1UwVjdXNEdoaUU4U1J6bnVWUXNOYndqdU1tQjNUUjJMZ1UzUnFIQmg2NjRYMWFLbW9LQzRSNzFkQkJDWVk1cVpBZEF2ZlJpU3RuWkp4b0xvQlo3VTM0Ny1GTWFkUmNvWnNZZXVFN3NFNEFPWTNzamk5b19Qc0ZGSzZMbUxNZjhnYjFN?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU2s1cjlxQmVsWVZWU2tQM0o4RVVOT0hZZ3BkdUZLUHRpUG5jRzNERFBfQ09pdmt1LVR6S1ppamFubFpuSkpZejFHZDIxZUtneXVlWU1WOEdrNDVJWDUzRnVZQzNMcWtFdS1SZ1E2eDZyZlNlYVJUUFIwcGdwMzRVcmxoeWNtTE40OEdtUzhZaFV4YnhOd0ZzZmFMc0h2d3FvMmlj?oc=5"
+    },
+    {
+     "at": "2026-12-31T17:17+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORk90V3pxa0g1ZnlaSnJPck8ta0NFQ3h5TWUzejJSWU1HN2FwWEtCaTNxTVVrREMyRWFGdTRCYTVQeTl0Yy1jSXR4c3lmU2lWT0N4NEZId3E0RWxBWG9WWFZER0pZTVpjVnh3Vm5xcVVDR1JBdXpMNHg5QTQtY1NUWkxZbU1xOU56aTBBbkgwMDdad1ZUVllqbHozdlpMS3NPMUt0ZUdtazBBZ25aMjF5bGVxdlNDaHQxcGg3b2pNZW90OXhZOWZ0ZlpFMkZ0dWw5MUVGWWluR2ZEUkRiYkZGZ2xB?oc=5"
+    },
+    {
+     "at": "2026-12-31T12:29+00:00",
+     "source": "Yahoo! Finance Canada",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPYzNjZ0FCWGliUmE4dmNHU2d6Zm5HOFpXNEFzMFZZU1paaDVEOE9iLWVaN2VxRXFqX3dSMWstRlNiSVZSWE1Famg5OWZXVkRiaVRxUVBXMkxLSHNqNExRSUtLU3V0XzFjUDdXOWdJbjR6WWlZU0ktdFB4NlZZb0ZTSnJuTVFnaFNVZzZXcEp4aHY?oc=5"
     }
    ]
   },
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 48건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 46건으로 흐름만 봤다.",
    "links": []
   },
   {
