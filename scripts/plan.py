@@ -49,7 +49,7 @@ def day_plan(day, stocks):
     row = lambda m, title, dur=0, who=None, room=None, n=0, kind="정기": {"m": m, "title": title, "dur": dur, "who": who, "room": room, "n": n, "kind": kind}
     out, wd = [], day.weekday()
     if wd < 5:
-        out += [row(495, "데스크별 아침 구호", 2), row(512, "종목팀 아침 보고", 40), row(552, "과장 요약 보고", 60, "cio", "cio_office", 6), row(620, "AURUM 데일리 보고 회의", 16, "cio", "board_room", 7)]
+        out += [row(420, "데스크별 아침 구호", 2), row(430, "종목팀 아침 보고", 24), row(454, "과장 요약 보고", 36, "cio", "cio_office", 6), row(495, "AURUM 데일리 보고 회의", 9, "cio", "board_room", 7)]
         out += [row(m, t, d, w, r, len(a) + 1) for t, m, d, w, r, a in regular(day)]
         out += [row(DEEP_AT[k], f"{s['name']} 심층 점검", 25, s["senior"], ROOM[s["desk"]], 6, "심층") for k, s in enumerate(deep(day, stocks))]
     if wd == 2:

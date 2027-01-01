@@ -1215,6 +1215,37 @@ def material(D):
             break
 
 
+def counsel(D):
+    """정기 상담. HR 조직문화 담당은 날마다 세 사람, 감사본부 고충 담당은 화·목에 두 사람을 본다.
+    차례는 요즘 가장 지친 사람부터, 두 주 안에 본 사람은 건너뛴다. 무슨 말이 오갔는지는 남기지 않는다(취업규칙 제12조)."""
+    S, A, st = D.S, D.A, D.st
+    if D.wd > 4:
+        return
+    seen = st.setdefault("counsel", {})
+    fresh = lambda i: (D.day - dt.date.fromisoformat(seen[i])).days > 13 if i in seen else True
+    load = lambda i: A[i]["stress"] + D.outcome.get(i, [0, 0])[1] * .1  # 스트레스와 오늘 돌려받은 보고
+    done = {}
+    for who, slots, name in (("hr_4", (840, 870, 900), "HR 정기 상담"), ("comp_2", (930, 960) if D.wd in (1, 3) else (), "감사본부 고충 상담")):
+        if who not in S:
+            continue
+        for m in slots:
+            i = next((i for i in sorted(A, key=lambda i: -load(i)) if i in S and fresh(i) and i != who and S[i]["room"] != S[who]["room"] and not S[i].get("branch") and D.free(i, m, m + 15) and D.free(who, m, m + 15)), None)
+            if not i:
+                continue
+            D.add(m, "consult", i, who, name, dur=15, tag="정기 상담", dlg=[["B", "문 닫겠습니다. 여기서 한 말은 기록하지 않습니다."], ["A", "네, 감사합니다."]])
+            A[i]["stress"] = round(A[i]["stress"] * .8, 3)  # 털어놓으면 가벼워진다
+            seen[i] = D.day.isoformat()
+            done.setdefault(who, []).append(i)
+    n1, n2 = len(done.get("hr_4", [])), len(done.get("comp_2", []))
+    if n1 + n2:
+        back = sum(D.outcome.get(i, [0, 0])[1] for v in done.values() for i in v)
+        D.say(16 * 60 + 20, "인사", f"[정기 상담] HR {n1}건{f', 감사본부 고충 상담 {n2}건' if n2 else ''}. 내용은 남기지 않는다.", list(done))
+        if n1 and "hr_0" in S:
+            D.memo(16 * 60 + 25, "hr_4", "hr_0", "정기 상담 일일 보고", f"오늘 {n1}명을 만났습니다. 누가 무슨 말을 했는지는 적지 않습니다. 이 가운데 오늘 돌려받은 보고는 모두 {back}건입니다." + (" 보고가 되돌아오는 일이 겹친 사람이 있어 배정을 한 번 봐 주시면 좋겠습니다." if back >= 2 else ""))
+    if D.wd == 0:
+        D.notices.append({"t": at(D.day, 425), "cat": "HR", "title": "[정기 상담] 이번 주 상담 창구", "body": "HR 조직문화 담당: 날마다 14:00, 14:30, 15:00 (2F). 감사본부 직원 고충 담당: 화·목 15:30, 16:00 (9F). 예약 없이 와도 되고, 내용은 기록하지 않습니다."})
+
+
 def teamwork(D):
     """종목팀의 분담. 재무 담당은 재무제표에서, 사업 담당은 산업 쪽에서, 어시스턴트는 찾아 온 자료에서 저마다 한 가지를 들고 수석에게 간다.
     에이전트가 쓴 것(work)이 있으면 그것을, 없으면 자료철에서 그 사람의 몫을 골라 그 사람의 성향대로 읽는다. 수석은 받은 것을 한 줄로 묶어 팀에 돌린다."""
@@ -1742,6 +1773,7 @@ def simulate(day, roster, stocks, cut=None):
         altdesk(D)
         industry_work(D)
         teamwork(D)
+        counsel(D)
         material(D)
         requests(D)
         miru(D)

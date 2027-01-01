@@ -18,12 +18,11 @@ FREE = ("회장", "부회장", "C-Level", "연구소장", "부소장", "감사�
 
 
 def hours(s):
-    """그 사람의 평소 [출근, 퇴근] 시각(분). 정해진 출근 시각은 없고 성격이 정한다. 재량이 큰 임원은 성격이 더 크게 드러난다."""
+    """그 사람의 평소 [출근, 퇴근] 시각(분). 출근은 07:00 (오너 지시: 이용자가 출근길에 리포트를 본다). 얼마나 일찍 나오는지는 성격이 정한다."""
     k = [HOURS.get(x, (0, 0)) for x in [s.get("work_style"), s.get("weakness"), *s.get("personality", [])]]
     free = s["rank"] in FREE
-    a = (535 if free else 485) + sum(x[0] for x in k) * (1.3 if free else 1)
-    a = round(max(370, min(620, a)))
-    return [a, round(max(1080, min(1260, 1095 + sum(x[1] for x in k) + max(0, a - 485) * .4)))]
+    a = round(max(375, min(414, (404 if free else 398) + sum(x[0] for x in k) * .35)))
+    return [a, round(max(1080, min(1260, 1095 + sum(x[1] for x in k))))]
 
 
 def open_to(D, i, m):

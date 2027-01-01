@@ -16,7 +16,7 @@ from common import API, COMPANY, DATA, DISCLAIMER, now_kst, read_json, write_jso
 
 ROOT = DATA / "reports"
 FLOW = ROOT / "_flow"
-PLAN = {"기안": (8, 30), "검토": (9, 0), "수정": (9, 30), "협조": (10, 0), "결재": (10, 30)}  # 근무 시간의 예정 시각 (KST)
+PLAN = {"기안": (7, 10), "검토": (7, 30), "수정": (7, 50), "협조": (8, 10), "결재": (8, 30)}  # 근무 시간의 예정 시각 (KST)
 STEP = ["기안", "검토", "수정", "협조", "결재"]
 NL = chr(10)
 nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", s or ""))

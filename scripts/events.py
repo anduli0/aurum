@@ -35,7 +35,7 @@ def demo_day(day, D=None):
     if wd == 5:
         return demo_saturday(day, roster, stocks, r, D)
 
-    late = lambda m: m + 120 if m < 9 * 60 else m  # 아침 일과(구호부터 발행까지)는 사람들이 다 나온 뒤에 돈다
+    late = lambda m: round(420 + (m - 375) * .6) if m < 9 * 60 else m  # 아침 일과: 07:00 구호부터 08:28 발행까지. 출근길에 읽을 수 있게 07:00 출근에 맞춘다
     raw = globals()["at"]
     at = lambda day_, hm, plus=0: raw(day_, "00:00", late(int(hm[:2]) * 60 + int(hm[3:]) + plus))
     come = lambda i, m: max(late(m), roster[i]["hours"][0] + 8)  # 자기 자리 일은 출근한 뒤에 시작한다
@@ -106,7 +106,7 @@ def demo_day(day, D=None):
         for x in ids:
             add(own(x, 6 * 60 + 18 + r.randint(0, 4)), "work_start", x, None, "밤사이 원유 시세와 재고 자료를 봅니다." if t == "oil" else "밤사이 주요 인사 발언을 모읍니다.", dur=26)
     add(at(day, "06:46"), "meeting", "head_macro", "macro_meeting", "거시 판단 하나로 묶읍시다.",
-        dur=14, with_=["oil_0"] + [f"macro_{i}" for i in range(1, 13)], title="거시 아침 조율",
+        dur=9, with_=["oil_0"] + [f"macro_{i}" for i in range(1, 13)], title="거시 아침 조율",
         dlg=[["A", "각자 결론 한 문장씩, 짧게."], ["1", "금리 쪽은 방향 유지입니다."], ["A", "반대로 볼 근거는 없어요?"], ["2", "있습니다. 표로 붙였습니다."], ["0", "유가 쪽 변수도 같이 넣어 주세요."], ["A", "좋아요. 하나로 묶읍시다."]])
     # 과장 → CIO, 거시 과장 → 수석 이코노미스트 (층 이동)
     bad_head = r.choice(list(desks))
@@ -118,7 +118,7 @@ def demo_day(day, D=None):
     add(at(day, "07:10"), "work_start", "comp_0", None, "조정 크기 상한 점검합니다.", dur=8)
     report_scene(7 * 60 + 19, "comp_1", "audit_head", "audit", "관문 점검 결과 보고", D.ok("comp_1", "audit_head", "관문 점검 보고") if D else r.random() < 0.6)
     # 10F 보고 회의
-    add(at(day, "08:20"), "meeting", "cio", "board_room", "오늘 결론부터 보고드립니다.", dur=16,
+    add(at(day, "08:20"), "meeting", "cio", "board_room", "오늘 결론부터 보고드립니다.", dur=9,
         with_=["chairman", "vc", "ce", "qh", "audit_head", "head_macro"], title="AURUM 데일리 보고 회의",
         dlg=[["A", "오늘 결론부터 보고드립니다."], ["0", "한 문장으로 줄이면?"], ["A", "방향 유지, 확신은 한 단계 낮춤입니다."], ["1", "어제와 달라진 이유는요?"],
              ["2", "거시 변수 하나가 바뀌었습니다."], ["4", "출처와 근거 등급은 전부 확인했습니다."], ["0", "좋습니다. AURUM 이름으로 냅시다."]])

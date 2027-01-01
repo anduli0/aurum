@@ -1,11 +1,11 @@
 {
- "at": "2027-01-01T09:30+09:00",
+ "at": "2027-01-01T09:56+09:00",
  "days": [
   {
    "date": "2026-12-28",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -14,27 +14,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -127,7 +127,7 @@
    "date": "2026-12-29",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -136,27 +136,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -249,7 +249,7 @@
    "date": "2026-12-30",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -258,27 +258,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -380,7 +380,7 @@
    "date": "2026-12-31",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -389,27 +389,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -511,7 +511,7 @@
    "date": "2027-01-01",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -520,12 +520,30 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
      "kind": "정기"
     },
     {
@@ -545,24 +563,6 @@
      "room": null,
      "n": 0,
      "kind": "시장"
-    },
-    {
-     "m": 552,
-     "title": "과장 요약 보고",
-     "dur": 60,
-     "who": "cio",
-     "room": "cio_office",
-     "n": 6,
-     "kind": "정기"
-    },
-    {
-     "m": 620,
-     "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
-     "who": "cio",
-     "room": "board_room",
-     "n": 7,
-     "kind": "정기"
     },
     {
      "m": 650,
@@ -624,7 +624,7 @@
    "date": "2027-01-04",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -633,12 +633,30 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
      "kind": "정기"
     },
     {
@@ -649,24 +667,6 @@
      "room": "event_hall",
      "n": 0,
      "kind": "행사"
-    },
-    {
-     "m": 552,
-     "title": "과장 요약 보고",
-     "dur": 60,
-     "who": "cio",
-     "room": "cio_office",
-     "n": 6,
-     "kind": "정기"
-    },
-    {
-     "m": 620,
-     "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
-     "who": "cio",
-     "room": "board_room",
-     "n": 7,
-     "kind": "정기"
     },
     {
      "m": 630,
@@ -764,7 +764,7 @@
    "date": "2027-01-05",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -773,27 +773,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -886,7 +886,7 @@
    "date": "2027-01-06",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -895,27 +895,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1026,7 +1026,7 @@
    "date": "2027-01-07",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1035,27 +1035,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1139,7 +1139,7 @@
    "date": "2027-01-08",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1148,27 +1148,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1261,7 +1261,7 @@
    "date": "2027-01-11",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1270,27 +1270,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1383,7 +1383,7 @@
    "date": "2027-01-12",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1392,27 +1392,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1505,7 +1505,7 @@
    "date": "2027-01-13",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1514,27 +1514,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1636,7 +1636,7 @@
    "date": "2027-01-14",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1645,27 +1645,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1749,7 +1749,7 @@
    "date": "2027-01-15",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1758,27 +1758,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -1871,7 +1871,7 @@
    "date": "2027-01-18",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1880,12 +1880,30 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
      "kind": "정기"
     },
     {
@@ -1896,24 +1914,6 @@
      "room": null,
      "n": 0,
      "kind": "시장"
-    },
-    {
-     "m": 552,
-     "title": "과장 요약 보고",
-     "dur": 60,
-     "who": "cio",
-     "room": "cio_office",
-     "n": 6,
-     "kind": "정기"
-    },
-    {
-     "m": 620,
-     "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
-     "who": "cio",
-     "room": "board_room",
-     "n": 7,
-     "kind": "정기"
     },
     {
      "m": 630,
@@ -1984,7 +1984,7 @@
    "date": "2027-01-19",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -1993,27 +1993,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2106,7 +2106,7 @@
    "date": "2027-01-20",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2115,27 +2115,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2237,7 +2237,7 @@
    "date": "2027-01-21",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2246,27 +2246,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2350,7 +2350,7 @@
    "date": "2027-01-22",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2359,27 +2359,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2472,7 +2472,7 @@
    "date": "2027-01-25",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2481,27 +2481,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2594,7 +2594,7 @@
    "date": "2027-01-26",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2603,27 +2603,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2716,7 +2716,7 @@
    "date": "2027-01-27",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2725,27 +2725,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2847,7 +2847,7 @@
    "date": "2027-01-28",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2856,27 +2856,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,
@@ -2969,7 +2969,7 @@
    "date": "2027-01-29",
    "items": [
     {
-     "m": 495,
+     "m": 420,
      "title": "데스크별 아침 구호",
      "dur": 2,
      "who": null,
@@ -2978,27 +2978,27 @@
      "kind": "정기"
     },
     {
-     "m": 512,
+     "m": 430,
      "title": "종목팀 아침 보고",
-     "dur": 40,
+     "dur": 24,
      "who": null,
      "room": null,
      "n": 0,
      "kind": "정기"
     },
     {
-     "m": 552,
+     "m": 454,
      "title": "과장 요약 보고",
-     "dur": 60,
+     "dur": 36,
      "who": "cio",
      "room": "cio_office",
      "n": 6,
      "kind": "정기"
     },
     {
-     "m": 620,
+     "m": 495,
      "title": "AURUM 데일리 보고 회의",
-     "dur": 16,
+     "dur": 9,
      "who": "cio",
      "room": "board_room",
      "n": 7,

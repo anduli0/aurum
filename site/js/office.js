@@ -483,7 +483,7 @@ export async function viewFloor(main, fid, q) {
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
-          <button class="btn" id="play" hidden></button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">오늘 처음부터</button>
+          <button class="btn" id="play" hidden></button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
           <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="0" max="1439" step="0.25" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
@@ -577,7 +577,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       ['업무·발행', ['work_start', 'work_done', 'forecast_publish', 'report_publish', 'client_request']]];
     const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', ceremony: '행사', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
     const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');
-    const rl = evs.find(e => e.type === 'rally'), rm = rl ? +rl.t.slice(11, 13) * 60 + +rl.t.slice(14, 16) : 495;
+    const rl = evs.find(e => e.type === 'rally'), rm = rl ? +rl.t.slice(11, 13) * 60 + +rl.t.slice(14, 16) : 420;
     const flow = [['출근', rm - 24], ['아침 구호', rm - .4], ['아침 보고', rm + 17], ['오후 점검', 840], ['퇴근', 1112], ['야간조', 1345]];
     const isEvent = e => e.type === 'ceremony' || /시상|선정 회의|사내 교육|행사/.test(e.title || ''), EVT = evs.filter(isEvent); // 수상·행사·교육은 어느 층에서 열려도 이벤트 탭에 모은다
     for (const e of EVT) if (!onFloor.includes(e)) onFloor.push(e);
@@ -809,7 +809,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       c.fillStyle = 'rgba(15,14,12,.72)'; rr(c, fl.w / 2 - 170, fl.h / 2 - 28, 340, 56, 4); c.fill();
       c.strokeStyle = '#8a7440'; c.stroke(); c.fillStyle = '#e8e2d5'; c.textAlign = 'center'; c.font = '500 15.4px "Pretendard Variable"';
       c.fillText(TL.wd === 0 ? '일요일, 사무실이 비어 있습니다' : '지금은 이 층에 아무도 없습니다', fl.w / 2, fl.h / 2 - 4);
-      c.font = '13.2px "Pretendard Variable"'; c.fillStyle = '#a39a86'; c.fillText('아래 "오늘 처음부터"로 하루를 다시 볼 수 있습니다', fl.w / 2, fl.h / 2 + 16);
+      c.font = '13.2px "Pretendard Variable"'; c.fillStyle = '#a39a86'; c.fillText('아래 "이날 처음부터"로 하루를 다시 볼 수 있습니다', fl.w / 2, fl.h / 2 + 16);
     }
   }
 
