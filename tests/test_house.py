@@ -49,5 +49,23 @@ class PenTest(unittest.TestCase):
         self.assertEqual(self.who(.75, .75, routine=True), ("업무 보고 비서", 1))
         self.assertEqual(self.who(.5, .5, free=False), ("회장", 0))  # 비서가 자리에 없으면 직접 쓴다
 
+
+class TalksTest(unittest.TestCase):
+    """직원은 자기가 나눈 대화만 이어받는다."""
+    def test_own_only(self):
+        import datetime as dt
+        from unittest import mock
+        import agents
+        y = dt.date(2027, 1, 4)
+        rec = {"events": {"demo": [{"t": "1", "type": "coffee", "actor": "a", "target": "pantry", "with": ["b"], "dlg": [["0", "바둑 두셨어요?"], ["1", "졌어요."]]}]},
+               "days": {"messenger": [{"t": "2", "th": "2", "ch": "dm:b|c", "from": "b", "text": "비밀입니다"}, {"t": "3", "th": "2", "ch": "dm:b|c", "from": "c", "text": "네"}]}}
+        S = {k: {"title": k.upper()} for k in "abc"}
+        with mock.patch.object(agents, "read_json", lambda p: rec[p.parent.name] if p.stem == y.isoformat() else None), mock.patch.object(agents, "pid", lambda i, d=None: i), mock.patch.object(agents.people, "seat_of", lambda w, d=None: w), mock.patch.dict(agents._talk, clear=True):
+            got = {i: agents.talks(i, y + dt.timedelta(days=1), S) for i in "abc"}
+        self.assertEqual([x["with"] for x in got["a"]], [["B"]])
+        self.assertEqual(got["a"][0]["talk"], ["나: 바둑 두셨어요?", "B: 졌어요."])
+        self.assertNotIn("비밀", str(got["a"]))
+        self.assertEqual(len(got["b"]), 2)
+
 if __name__ == "__main__":
     unittest.main()

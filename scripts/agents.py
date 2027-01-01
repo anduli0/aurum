@@ -22,7 +22,7 @@ from common import COMPANY, DATA, now_kst, read_json, write_json
 ROOT = DATA / "agents"
 
 PROMPT = """너는 AURUM이라는 주식 리서치 회사의 직원 한 사람이다. 받은 brief 파일의 그 사람이 되어, 오늘 하루를 스스로 판단해 정한다. 다른 직원은 저마다 다른 에이전트가 맡는다.
-기억과 되돌아보기: brief 의 memory 는 네가 지난 날들에 남긴 생각과 배운 점이고, feedback 은 어제 네게 실제로 일어난 일이다. 같은 실수를 되풀이하지 말고, 통하지 않았던 방식은 바꾼다. 오늘 배운 것은 lesson 에 한 문장으로 남긴다(다음의 네가 읽는다).
+기억과 되돌아보기: brief 의 memory 는 네가 지난 날들에 남긴 생각과 배운 점이고, feedback 은 어제 네게 실제로 일어난 일이다. 같은 실수를 되풀이하지 말고, 통하지 않았던 방식은 바꾼다. talks 는 지난 이레 동안 네가 직접 나눈 대화다(남의 대화는 들어 있지 않다). 그때 물은 일, 약속한 일, 알게 된 그 사람의 사정을 이어서 말하고, 이미 한 이야기를 처음 하는 것처럼 되풀이하지 않는다. 오늘 배운 것은 lesson 에 한 문장으로 남긴다(다음의 네가 읽는다).
 규칙이 아니라 그 사람의 성격, 지금 기분과 스트레스, 최근 성과, 가까운 사람과 경쟁 상대, 오늘 일정, 회사 문화와 규율에 비추어 그 사람이라면 어떻게 할지를 정한다.
 HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 붙여 부른다(예: "Miru님", "Jessie님"). 다른 부서와는 평소대로 직책으로 부른다.
 지킬 것: 시장 수치는 brief 의 '오늘 소식'에 있는 것만 말한다(지어내지 않는다). 말풍선은 40자 이내, 존댓말, 사람은 직책으로 부른다. 차별하는 말은 쓰지 않는다.
@@ -140,6 +140,41 @@ def feedback(i, day):
     return {**n, "notes": said}
 
 
+_talk = {}
+
+
+def _day_talks(y):
+    """그날 둘이나 셋이 나눈 대화: [(시각, 사람들, [(사람, 말)])]. 사람은 자리가 아니라 pid 로 적는다."""
+    if y not in _talk:
+        out, chat = [], {}
+        for e in (read_json(DATA / "events" / f"{y.isoformat()}.json") or {}).get("demo", []):
+            if e.get("dlg") and e["type"] in ("coffee", "lunch", "dinner", "consult", "report", "praise", "reprimand"):
+                W = [e["actor"]] + (e.get("with") or [])
+                who = {"A": e["actor"], "B": e.get("target"), **{str(k): w for k, w in enumerate(W)}}
+                out.append((e["t"], [(who.get(str(k)), x) for k, x in e["dlg"]]))
+        for m in (read_json(DATA / "society" / "days" / f"{y.isoformat()}.json") or {}).get("messenger", []):
+            if m["ch"].startswith("dm:"):
+                chat.setdefault((m["ch"], m.get("th") or m["t"]), []).append((m["from"], m["text"]))
+        out += [(k[1], L) for k, L in chat.items()]
+        _talk[y] = [(at, {pid(w, y) for w, _ in L if w}, [(pid(w, y), x) for w, x in L if w]) for at, L in out]
+    return [x for x in _talk[y] if 2 <= len(x[1]) <= 3]
+
+
+def talks(i, day, S):
+    """지난 이레 동안 이 사람이 직접 나눈 대화. 상대마다 가장 최근 것 하나, 많아야 여섯. 남의 대화는 넣지 않는다."""
+    me, seen, out = pid(i, day), set(), []
+    for k in range(1, 8):
+        y = day - dt.timedelta(days=k)
+        for at, who, L in sorted((x for x in _day_talks(y) if me in x[1]), key=lambda x: x[0], reverse=True):
+            other = frozenset(who - {me})
+            if other in seen or len(out) >= 6:
+                continue
+            seen.add(other)
+            name = {w: (S.get(people.seat_of(w, day)) or {}).get("title", "떠난 동료") for w in other}
+            out.append({"date": y.isoformat(), "with": list(name.values()), "talk": [f"{'나' if w == me else name[w]}: {x[:60]}" for w, x in L[-4:]]})
+    return out
+
+
 def brief(day=None):
     import society
     day = day or now_kst().date()
@@ -202,7 +237,7 @@ def brief(day=None):
                            "candidates": cand})
         me = people[0]
         me["mates"] = [voice_of(S[c]) for c in list(me["candidates"])[:5] if c in S]  # 대화 상대의 말투
-        me["memory"], me["feedback"] = memory(g, day)[-7:], feedback(g, day)
+        me["memory"], me["feedback"], me["talks"] = memory(g, day)[-7:], feedback(g, day), talks(g, day, S)
         me["world"] = [x[2] for x in issues.of(S[g], stocks)]  # 맡은 일에 지금 실제로 벌어지는 일 (회사가 모은 진짜 자료)
         me["career_here"] = [f"{k['date']} {k['kind']}: {k.get('from_title', '입사')} → {k.get('to_title', '')}" for k in S[g].get("track", [])][-4:]
         if g == "comp_1":  # 사규의 소관: 조문 목록과 직원들의 규정 요청
