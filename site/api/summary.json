@@ -1,10 +1,10 @@
 {
  "date": "2027-01-01",
  "weekday": "금",
- "generated_at": "2027-01-01T17:05+09:00",
+ "generated_at": "2027-01-01T17:45+09:00",
  "publish": {
   "state": "green",
-  "label": "1.1 17:07 기준 예측 게시",
+  "label": "1.1 17:46 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,49 +85,51 @@
  ],
  "notes": [
   {
-   "id": "macro-2026-12-31-s4",
-   "kind": "trends",
-   "kind_name": "거시 리포트",
-   "title": "금리 5.20%, 변동성 지수 17.6. 분석 대상 종목 23개 가운데 14종목이 200일선 위",
+   "id": "note-mc-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "LVMH 예측 노트",
+   "title": "LVMH, 1년 저점 부근이지만 12개월 상승 확률은 61%로 유지된다",
    "date": "2027-01-01",
    "published_at": "2027-01-01T10:30+09:00",
-   "author": "head_macro",
+   "author": "mc_sr",
    "tickers": [
-    "MC",
-    "KER",
-    "OR"
+    "MC"
    ]
   },
   {
-   "id": "oil-2026-12-31-s4",
-   "kind": "trends",
-   "kind_name": "유가 리포트",
-   "title": "WTI는 20거래일 동안 -7.2% 움직여 $80.70, 한 달 절반 확률 범위는 $74~$88",
+   "id": "note-amd-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "AMD 예측 노트",
+   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
    "date": "2027-01-01",
    "published_at": "2027-01-01T10:30+09:00",
-   "author": "oil_0",
+   "author": "amd_sr",
    "tickers": [
-    "MC",
-    "KER",
-    "META"
+    "AMD"
    ]
   },
   {
-   "id": "voices-2027-01-01-s4",
-   "kind": "trends",
-   "kind_name": "주요 인사 발언 보도",
-   "title": "주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적",
+   "id": "note-aapl-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "애플 예측 노트",
+   "title": "애플, 평소보다 조용한 흐름 속에 한 달 구간이 9% 폭으로 좁아졌다",
    "date": "2027-01-01",
    "published_at": "2027-01-01T10:30+09:00",
-   "author": "sns_0",
+   "author": "aapl_sr",
    "tickers": [
-    "AMD",
-    "ANT",
-    "META",
-    "MSFT",
-    "NVDA",
-    "SPCX",
-    "TSLA"
+    "AAPL"
+   ]
+  },
+  {
+   "id": "note-nvda-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "엔비디아 예측 노트",
+   "title": "엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "nvda_sr",
+   "tickers": [
+    "NVDA"
    ]
   },
   {
@@ -143,27 +145,15 @@
    ]
   },
   {
-   "id": "note-ant-2026-12-31-b50-s4",
+   "id": "note-tsla-2026-12-31-b50-s4",
    "kind": "notes",
-   "kind_name": "앤트로픽 예측 노트",
-   "title": "앤트로픽, 12개월 상승 확률은 52%이나 한 달 안의 방향은 반반에 가깝다",
+   "kind_name": "테슬라 예측 노트",
+   "title": "테슬라, 12개월 상승 확률은 58%이나 한 달 안의 방향은 반반에 가깝다",
    "date": "2027-01-01",
    "published_at": "2027-01-01T10:30+09:00",
-   "author": "ant_sr",
+   "author": "tsla_sr",
    "tickers": [
-    "ANT"
-   ]
-  },
-  {
-   "id": "note-aapl-2026-12-31-b50-s4",
-   "kind": "notes",
-   "kind_name": "애플 예측 노트",
-   "title": "애플, 평소보다 조용한 흐름 속에 한 달 구간이 9% 폭으로 좁아졌다",
-   "date": "2027-01-01",
-   "published_at": "2027-01-01T10:30+09:00",
-   "author": "aapl_sr",
-   "tickers": [
-    "AAPL"
+    "TSLA"
    ]
   }
  ],
@@ -1197,8 +1187,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "mc_sr",
-   "price": 370.75,
-   "chg": -0.42,
+   "price": 367.45,
+   "chg": -0.89,
    "tags": [
     "휴장"
    ],
@@ -1219,7 +1209,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 0.6,
+    "chg": 1.5,
     "status": "채점 완료",
     "actual": 370.75
    },
@@ -1240,7 +1230,7 @@
     "prev_median": 395.32,
     "band": 50,
     "conf_hit": 71.6,
-    "chg": 5.2,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1261,7 +1251,7 @@
     "prev_median": 374.17,
     "band": 50,
     "conf_hit": 44.4,
-    "chg": -0.4,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -1273,8 +1263,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "ker_sr",
-   "price": 147.06,
-   "chg": -2.08,
+   "price": 145.42,
+   "chg": -1.12,
    "tags": [
     "휴장"
    ],
@@ -1295,7 +1285,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": 2.1,
+    "chg": 3.3,
     "status": "채점 완료",
     "actual": 147.06
    },
@@ -1316,7 +1306,7 @@
     "prev_median": 156.15,
     "band": 50,
     "conf_hit": 75.9,
-    "chg": 5.0,
+    "chg": 6.2,
     "status": "진행 중",
     "actual": null
    },
@@ -1337,7 +1327,7 @@
     "prev_median": 147.8,
     "band": 50,
     "conf_hit": 50.4,
-    "chg": -0.6,
+    "chg": 0.5,
     "status": "진행 중",
     "actual": null
    }
@@ -1349,8 +1339,8 @@
    "currency": "EUR",
    "desk": "consumer",
    "senior": "or_sr",
-   "price": 453.5,
-   "chg": 0.45,
+   "price": 452.5,
+   "chg": -0.22,
    "tags": [
     "휴장"
    ],
@@ -1371,7 +1361,7 @@
     "prev_median": null,
     "band": 80,
     "conf_hit": null,
-    "chg": -0.6,
+    "chg": -0.4,
     "status": "채점 완료",
     "actual": 453.5
    },
@@ -1392,7 +1382,7 @@
     "prev_median": 479.37,
     "band": 50,
     "conf_hit": 76.4,
-    "chg": 5.7,
+    "chg": 5.9,
     "status": "진행 중",
     "actual": null
    },
@@ -1413,7 +1403,7 @@
     "prev_median": 453.71,
     "band": 50,
     "conf_hit": 57.1,
-    "chg": 0.0,
+    "chg": 0.3,
     "status": "진행 중",
     "actual": null
    }
