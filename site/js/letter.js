@@ -94,7 +94,7 @@ async function sheet(to, msg, L) {
   for (const b of blocks) { x.font = body; for (const l of b) { x.fillText(l, P, y); y += 52; } y += 26; }
   // 서명
   y += 20; if (img) { const w = 300, h = w * img.height / img.width; x.drawImage(img, P - 20, y - 30, w, h); }
-  x.textAlign = 'right'; x.fillStyle = '#14213d'; x.font = '400 46px "Pinyon Script", cursive'; x.fillText(L.signer, W - P, y + 50);
+  x.textAlign = 'right'; x.fillStyle = '#14213d'; x.font = '400 46px "Pinyon Script", "Diphylleia", serif'; x.fillText(L.signer, W - P, y + 50);
   x.fillStyle = '#6d6253'; x.font = '400 24px ' + serif; x.fillText(L.role + ' 드림', W - P, y + 92);
   x.textAlign = 'center'; x.fillStyle = '#8d8170'; x.font = '400 20px ' + serif; x.fillText('AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다.', W / 2, H - 84);
   return new Promise(r => c.toBlob(r, 'image/png'));

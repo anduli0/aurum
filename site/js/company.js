@@ -33,7 +33,7 @@ export async function viewCompany(main, q) {
     <div id="co-body"></div>`;
   const go = (t, d = day) => location.hash = `#/company?tab=${t}&d=${d}`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
-  main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day'));
+  main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day')); if (now === 'notice') main.querySelector('.daypick').hidden = true; // 공지는 모든 날의 것을 한 게시판에서 본다
   const body = main.querySelector('#co-body');
   const R = { home, plan, log, msg, board, notice: news, brief: news, sign, work, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
@@ -179,7 +179,6 @@ function board(el, D, P, S, seen, live) {
 // 공지·브리핑: 길게 늘어놓지 않고 갈래마다 단추로 나눈다. 글은 제목만 보이고 누르면 펼쳐진다
 const GROUP = [['brief', '시사 브리핑', null], ['hire', '채용', n => /채용|후임/.test(n.title)], ['hr', '인사', n => ['인사', 'HR'].includes(n.cat)], ['event', '행사·포상', n => ['행사', '포상', '신년사'].includes(n.cat)],
   ['food', '식당', n => n.cat === '식당'], ['edu', '교육', n => n.cat === '교육'], ['rule', '규정', n => n.cat === '규정'], ['etc', '그 밖', n => n.cat !== '브리핑']];
-let NEWS = 'brief'; // 고른 갈래는 화면이 새로 그려져도 그대로 둔다
 // 댓글이 달린 시각: 글이 올라온 뒤로 조금씩 달리고, 답글은 그 댓글 뒤에 달린다. 아직 오지 않은 시각의 것은 보이지 않는다
 const seed = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
 const timed = p => { const now = Date.now(), key = p.t + p.title, as = o => typeof o === 'string' ? { text: o } : { ...o }; let t = Date.parse(p.t);
@@ -191,42 +190,50 @@ const cms = (L, S) => L.length ? `<ul class="cm">${L.map(o => { const nm = x => 
 const nCm = L => L.reduce((n, c) => n + 1 + c.re.length, 0);
 
 let FOUND = null; addEventListener('hashchange', () => { FOUND = null; }); // 찾기에서 고른 공지로 이미 갔는가 (새 자료로 다시 그릴 때 또 끌고 가지 않는다)
-async function news(el, D, P, S, seen, live) {
-  const goal = hashArg('n'), nk = n => esc(n.t + n.title);
-  const EV = ((await api(`events/${D.date}.json`).catch(() => ({}))).demo || []).filter(e => seen(e) && e.dlg?.length && (e.type === 'ceremony' || (e.type === 'meeting' && /사내 교육|보수교육/.test(e.title || '')))); // 영상으로 다시 볼 수 있는 행사와 교육
-  const three = D.notices.some(n => /점심 세 가지|오늘 점심: .+,.+,/.test(n.title)), N = D.notices.filter(n => seen(n) && !(three && n.title.startsWith('[구내식당]'))).slice().reverse(), // 예전에는 점심 공지가 두 번 나가 서로 달랐다. 실제로 낸 세 가지만 보인다
-    T = D.trainings || [], kind = n => GROUP.find(g => g[2]?.(n))?.[0], by = k => N.filter(n => kind(n) === k), vids = k => EV.filter(e => (k === 'event' && e.type === 'ceremony') || (k === 'edu' && e.type === 'meeting'));
-  const PIN = (await api('society/pinned.json').catch(() => [])).filter(n => n.pin >= D.date && n.t.slice(0, 10) <= D.date && seen(n)).reverse(); // 필독: 걸어 둔 날까지 어느 갈래에서든 맨 위에
-  const L = GROUP.map(([k, l]) => [k, l, k === 'brief' ? (D.briefing ? 1 : 0) : by(k).length + (k === 'edu' ? T.length : k === 'event' && !by(k).length ? vids(k).length : 0)]).filter(x => x[2]);
-  if (goal && FOUND !== goal) NEWS = kind(N.find(n => n.t + n.title === goal) || { title: '' }) || NEWS;
-  if (!L.some(x => x[0] === NEWS)) NEWS = L[0]?.[0] || 'brief';
-  el.innerHTML = `${PIN.map((n, i) => `<details class="acc news-i pin" data-n="${nk(n)}" ${i || goal ? '' : 'open'}><summary><i class="tag red">필독</i><b>${esc(n.title.replace(/^\[[^\]]+\]\s*/, ''))}</b><span class="num small faint">${kstTime(n.t).split(' ')[0]}</span></summary><div class="news-b"><p>${esc(n.body)}</p>${n.table ? `<div class="scroll-x"><table class="t ntb"><tr>${n.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${n.table.rows.map((r, k, L) => `<tr>${r.map((x, c) => `<td>${c === 0 && k && L[k - 1][0] === x ? '' : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}</div></details>`).join('')}<div class="chips tabrow news-t">${L.map(([k, l, n]) => `<button data-g="${k}" class="${k === NEWS ? 'on' : ''}">${l}${k === 'brief' ? '' : ` ${n}`}</button>`).join('')}</div><div id="news"></div>${pending(D.notices.length - N.length, live)}`;
-  const box = el.querySelector('#news');
-  const draw = () => {
-    if (NEWS === 'brief') return brief(box, D);
-    const same = {}; by(NEWS).forEach(n => { (same[n.t + /팀 직원 1명 채용$/.test(n.title)] ||= []).push(n); }); // 같은 시각에 쏟아진 한 사람짜리 채용 공지는 한 줄로 묶는다
-    const items = Object.values(same).flatMap(g => g.length > 3 && /팀 직원 1명 채용$/.test(g[0].title) ? [{ ...g[0], keys: g.map(nk), title: `종목팀 ${g.length}곳 직원 ${g.length}명 채용`, body: g.map(n => n.title.replace(/^\[[^\]]+\]\s*| 팀 직원 1명 채용$/g, '')).join(', ') + ' 팀에 차트 분석 담당 애널리스트를 한 명씩 뽑았다.' }] : g);
-    const plain = n => n.title.replace(/^\[[^\]]+\]\s*/, '').replace(/^(\d+F|F|PH|B1|A\d)\s+/, ''), once = new Map(); // 아침의 채용 결정과 면접 뒤의 결과가 따로 나간 날이 있다. 같은 팀의 것은 나중 것 하나로 본다
-    for (let k = 0; NEWS === 'hire' && k < items.length; k++) { const n = items[k], id = /^종목팀/.test(plain(n)) ? '종목팀' : plain(n), old = once.get(id); if (old) { old.keys = [...(old.keys || [nk(old)]), ...(n.keys || [nk(n)])]; items.splice(k--, 1); } else once.set(id, n); }
-    const KEY = ['우수 직원', '시상', '환영', '시무', '교육'], V = vids(NEWS), on = {}; // 영상을 달 게시글: 같은 말이 든 글, 없으면 맨 위 글
-    if (items.length) V.forEach(e => { const k = KEY.find(w => (e.title || '').includes(w)), i = Math.max(0, items.findIndex(n => k && n.title.includes(k) || n.title.includes(e.title))); (on[i] ||= []).push(e); });
-    const PLACE = ['채용 결과', '분석 조직', '연구소', '카페·식당·시설', '그 밖'], place = n => NEWS !== 'hire' ? '공지' : /채용 결과/.test(n.title) ? '채용 결과' : /연구소/.test(n.title) ? '연구소' : /카페|주방|안내|건물관리|서무|시설/.test(n.title) ? '카페·식당·시설' : /분석|퀀트|데스크|발굴|종목팀/.test(n.title) ? '분석 조직' : '그 밖', many = NEWS === 'hire' && items.length > 6;
-    const one = (n, i) => `<details class="acc news-i" data-n="${(n.keys || [nk(n)]).join('\n')}" ${i || goal || many ? '' : 'open'}><summary><b>${esc(n.title.replace(/^\[[^\]]+\]\s*/, ''))}</b>${(on[i] || []).map(e => `<button class="vbtn" data-v="${EV.indexOf(e)}" aria-label="${esc(e.title)} 영상 보기">▶ 영상</button>`).join('')}<span class="num small faint">${kstTime(n.t).slice(-5)}</span></summary><div class="news-b"><p>${esc(n.body)}</p>${n.table ? `<div class="scroll-x"><table class="t ntb"><tr>${n.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${n.table.rows.map((r, k, L) => `<tr>${r.map((x, c) => `<td>${c === 0 && k && L[k - 1][0] === x ? '' : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}
-        ${n.rec?.length ? `<div class="recs"><b class="recs-h">면접 녹화</b>${n.rec.map(x => `<div data-iv="${esc(x)}"></div>`).join('')}</div>` : ''}${cms(timed(n), S)}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${warm(n)}" data-comments="${nCm(timed(n))}"` : ''}></div></div></details>`;
-    box.innerHTML = (V.length && !items.length ? `<div class="rec-l">${vids(NEWS).map(e => `<button data-v="${EV.indexOf(e)}"><i>▶</i><span><b>${esc(e.title)}</b><small>${kstTime(e.t)} · ${esc(t2(S.get(e.actor)))} · ${(e.with || []).length}명</small></span></button>`).join('')}</div>` : '') + (many ? groupAcc(items, place, one, PLACE) : items.map(one).join(''))
-      + (NEWS === 'edu' ? T.map(t => `<div class="panel co-card"><span class="tag ${t.kind === '수시' ? 'red' : ''}">${esc(t.kind)}</span> <span class="num small faint">${kstTime(t.t)} · ${esc(t.room)}</span><h3 style="margin:6px 0">${esc(t.title)}</h3><p class="small">대상 ${esc(t.target)} · 강사 ${esc(t.lecturer)} · ${t.n}명 참석</p></div>`).join('') : '');
-    reactions(box);
-    box.querySelectorAll('[data-v]').forEach(b => b.onclick = ev => { ev.preventDefault(); const e = EV[+b.dataset.v]; e.type === 'ceremony' ? playCeremony(e, S) : watch(e, S, D.meetings.find(m => m.title === e.title && m.chair === e.actor)); });
-    box.querySelectorAll('[data-iv]').forEach(async b => { // 면접 녹화: 이용자가 보는 것이다. 단추를 누르면 팝업으로 재생한다
-      const x = await api(`interviews/${b.dataset.iv}.json`).catch(() => null); if (!x) return b.remove();
-      b.innerHTML = `<b>${esc(x.where)}</b><span>${x.rounds.map((v, i) => `<button class="btn sm" data-r="${i}">▶ ${i ? '임원 면접' : '2차 면접'}</button>`).join('')}</span>`;
+// 공지 게시판: 모든 날의 공지를 제목만 열 개씩 보인다. 필독은 어느 쪽에서든 맨 위에 고정하고, 누르면 그 자리에서 펼쳐진다
+const PER = 10, plain = n => n.title.replace(/^\[[^\]]+\]\s*/, '');
+async function news(el, D, P, S) {
+  const goal = hashArg('n'), key = location.hash + '#news', st = { g: 'all', p: 0, ...(BACK.on ? MSGR.get(key) : {}) }, day = n => n.t.slice(0, 10), now = Date.now(), nk = n => n.t + n.title;
+  const kind = n => n.brief ? 'brief' : GROUP.find(g => g[2]?.(n))?.[0] || 'etc', lab = k => GROUP.find(g => g[0] === k)?.[1] || '그 밖', same = {};
+  // 같은 시각에 쏟아진 한 사람짜리 채용은 한 줄로, 아침의 채용 결정과 면접 뒤의 결과는 나중 것 하나로
+  const one1 = /팀 직원 1명 채용$/, all = (await api('notices.json')).filter(n => Date.parse(n.t) <= now).filter(n => { if (!one1.test(n.title)) return true; const g = (same[n.t] ||= { ...n, keys: [], names: [] }); g.keys.push(nk(n)); g.names.push(plain(n).replace(' 팀 직원 1명 채용', '')); return g.names.length === 1; })
+    .map(n => one1.test(n.title) && same[n.t].names.length > 3 ? { ...same[n.t], title: `[인사] 종목팀 ${same[n.t].names.length}곳 직원 ${same[n.t].names.length}명 채용`, body: same[n.t].names.join(', ') + ' 팀에 차트 분석 담당 애널리스트를 한 명씩 뽑았다.' } : n);
+  const once = new Map(), list = []; for (const n of all) { const id = kind(n) === 'hire' ? day(n) + (/^종목팀/.test(plain(n)) ? '종목팀' : plain(n).replace(/^(\d+F|F|PH|B1|A\d)\s+/, '')) : nk(n), old = once.get(id); if (old) old.keys = [...(old.keys || [nk(old)]), ...(n.keys || [nk(n)])]; else { once.set(id, n); list.push(n); } }
+  const today = todayKst(), pins = list.filter(n => n.pin && n.pin >= today), of = g => list.filter(n => !pins.includes(n) && (g === 'all' || kind(n) === g)), G = [['all', '전체'], ...GROUP.map(g => [g[0], g[1]])].filter(([g]) => of(g).length);
+  if (goal && FOUND !== goal) { const k = of('all').findIndex(n => (n.keys || [nk(n)]).includes(goal)); st.g = 'all'; st.p = Math.max(0, Math.floor(k / PER)); }
+  el.innerHTML = `<div class="chips wrap" id="ng">${G.map(([g, l]) => `<button data-g="${g}">${l} ${of(g).length}</button>`).join('')}</div><div id="news" class="nb"></div><div class="pg" id="pg"></div>`;
+  const box = el.querySelector('#news'), pg = el.querySelector('#pg');
+  const row = n => `<details class="acc news-i" data-n="${esc((n.keys || [nk(n)]).join('\n'))}"><summary>${pins.includes(n) ? '<i class="tag red">필독</i>' : `<i class="tag k-${kind(n)}">${lab(kind(n))}</i>`}<b>${esc(plain(n))}</b><span class="num small faint">${day(n) === today ? kstTime(n.t).slice(-5) : `${+n.t.slice(5, 7)}.${+n.t.slice(8, 10)}`}</span></summary><div class="news-b"></div></details>`;
+  const fill = async (d, n) => { // 펼칠 때 내용을 채운다
+    const b = d.querySelector('.news-b'); if (b.dataset.on) return; b.dataset.on = 1;
+    if (n.brief) { const X = await api(`society/${day(n)}.json`).catch(() => ({})); return brief(b, X); }
+    b.innerHTML = `<p>${esc(n.body)}</p>${n.table ? `<div class="scroll-x"><table class="t ntb"><tr>${n.table.head.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${n.table.rows.map((r, k, L) => `<tr>${r.map((x, c) => `<td>${c === 0 && k && L[k - 1][0] === x ? '' : esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}<div class="vids"></div>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}
+      ${n.rec?.length ? `<div class="recs"><b class="recs-h">면접 녹화</b>${n.rec.map(x => `<div data-iv="${esc(x)}"></div>`).join('')}</div>` : ''}${cms(timed(n), S)}<div data-react="n${esc(nk(n))}" ${n.likes != null ? `data-likes="${warm(n)}" data-comments="${nCm(timed(n))}"` : ''}></div>`;
+    reactions(b);
+    b.querySelectorAll('[data-iv]').forEach(async v => { // 면접 녹화: 이용자가 보는 것이다. 단추를 누르면 팝업으로 재생한다
+      const x = await api(`interviews/${v.dataset.iv}.json`).catch(() => null); if (!x) return v.remove();
+      v.innerHTML = `<b>${esc(x.where)}</b><span>${x.rounds.map((_, i) => `<button class="btn sm" data-r="${i}">▶ ${i ? '임원 면접' : '2차 면접'}</button>`).join('')}</span>`;
       const SS = new Map([...S, ...x.cast.map(c => [c.id, c])]);
-      b.querySelectorAll('[data-r]').forEach(k => k.onclick = async () => { const v = x.rounds[+k.dataset.r]; playMeeting(v, SS, { title: v.title, minutes: v.minutes, room: await roomName(v.target), kind: '면접 녹화', head: '면접 기록', cand: new Set(x.cast.map(c => c.id)) }); });
+      v.querySelectorAll('[data-r]').forEach(k => k.onclick = async () => { const r = x.rounds[+k.dataset.r]; playMeeting(r, SS, { title: r.title, minutes: r.minutes, room: await roomName(r.target), kind: '면접 녹화', head: '면접 기록', cand: new Set(x.cast.map(c => c.id)) }); });
     });
+    if (!['event', 'edu'].includes(kind(n))) return; // 행사와 교육은 그날의 영상을 단다
+    const E = ((await api(`events/${day(n)}.json`).catch(() => ({}))).demo || []).filter(e => Date.parse(e.t) <= now && e.dlg?.length && (kind(n) === 'event' ? e.type === 'ceremony' : e.type === 'meeting' && /사내 교육|보수교육/.test(e.title || '')));
+    const w = ['우수 직원', '시상', '환영', '시무', '신년'].find(x => n.title.includes(x)), V = E.filter(e => w ? (e.title || '').includes(w) : n.title.includes((e.title || '').replace(/^[^:]*:\s*/, '')));
+    b.querySelector('.vids').innerHTML = V.map((e, i) => `<button class="btn sm" data-v="${i}">▶ ${esc(e.title)}</button>`).join(' ');
+    b.querySelectorAll('[data-v]').forEach(x => x.onclick = () => { const e = V[+x.dataset.v]; e.type === 'ceremony' ? playCeremony(e, S) : watch(e, S, null); });
   };
-  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { NEWS = b.dataset.g; el.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  const draw = () => {
+    MSGR.set(key, { g: st.g, p: st.p }); const L = of(st.g), n = Math.max(1, Math.ceil(L.length / PER)); st.p = Math.min(st.p, n - 1); const page = [...pins, ...L.slice(st.p * PER, st.p * PER + PER)];
+    el.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === st.g));
+    box.innerHTML = page.map(row).join('');
+    box.querySelectorAll('.news-i').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) fill(d, page[i]); }));
+    const a = Math.max(0, Math.min(st.p - 2, n - 5)), P = Array.from({ length: Math.min(5, n) }, (_, i) => a + i); // 쪽 번호는 다섯 개씩
+    pg.innerHTML = n > 1 ? `<button data-p="${st.p - 1}" ${st.p ? '' : 'disabled'} aria-label="앞 쪽">‹</button>${P.map(p => `<button data-p="${p}" class="${p === st.p ? 'on' : ''}" ${p === st.p ? 'aria-current="page"' : ''}>${p + 1}</button>`).join('')}<button data-p="${st.p + 1}" ${st.p < n - 1 ? '' : 'disabled'} aria-label="다음 쪽">›</button><span class="small faint">${st.p + 1} / ${n}쪽 · ${L.length}건</span>` : '';
+    pg.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { st.p = +b.dataset.p; draw(); el.querySelector('#ng').scrollIntoView({ block: 'nearest' }); });
+  };
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { st.g = b.dataset.g; st.p = 0; draw(); });
   draw();
-  const hit = goal && [...el.querySelectorAll('[data-n]')].find(x => x.dataset.n.split('\n').includes(goal)); if (hit) { hit.open = true; if (FOUND !== goal) { FOUND = goal; reveal(hit); } }
+  const hit = goal && [...box.querySelectorAll('[data-n]')].find(x => x.dataset.n.split('\n').includes(goal)); if (hit) { hit.open = true; if (FOUND !== goal) { FOUND = goal; reveal(hit); } }
 }
 
 // 시사 브리핑: 한 덩어리로 늘어놓지 않고 종목·거시·인물·개념으로 나눈다

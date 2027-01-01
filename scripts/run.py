@@ -4,6 +4,7 @@
       python scripts/run.py --offline (이미 받은 시세로만)
 """
 import datetime as dt
+import re
 import json
 import shutil
 import sys
@@ -361,6 +362,18 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     import datetime as _dt
     pin = lambda n: n.get("pin") or (n.get("cat") == "신년사" and (_dt.date.fromisoformat(n["t"][:10]) + _dt.timedelta(days=9)).isoformat())  # 이미 나간 신년사에는 pin 이 없어 여기서 붙인다
     write_json(API / "society" / "pinned.json", [{**n, "pin": pin(n)} for f in sorted((API / "society").glob("20*.json"))[-14:] for n in (read_json(f) or {}).get("notices", []) if pin(n) and n["t"] <= now_])
+    board = []  # 공지 게시판: 모든 날의 공지를 한 목록으로 (새 것부터)
+    for f in sorted((API / "society").glob("20*.json")):
+        d = read_json(f) or {}
+        N = d.get("notices", [])
+        if any(re.search(r"오늘 점심: .+,.+,", n["title"]) for n in N):  # 점심 공지가 두 번 나간 날은 실제로 낸 것만
+            N = [n for n in N if not n["title"].startswith("[구내식당]")]
+        board += [{**n, **({"pin": pin(n)} if pin(n) else {})} for n in N]
+        b = d.get("briefing")
+        if b:
+            board.append({"t": f"{f.stem}T06:40+09:00", "title": b["title"], "cat": "브리핑", "body": "", "brief": True})
+        board += [{"t": x["t"], "title": f"[교육] {x['title']}", "cat": "교육", "body": f"{x['kind']} 교육. 대상 {x['target']}, 강사 {x['lecturer']}, {x['n']}명 참석."} for x in d.get("trainings", []) if not any(x["title"] in n["title"] for n in N)]
+    write_json(API / "notices.json", sorted(board, key=lambda n: n["t"], reverse=True))
     import invite
     invite.export()  # 초대장 목록(해시)과 서한 본문
     w = read_json(DATA / "raw" / "weather.json")

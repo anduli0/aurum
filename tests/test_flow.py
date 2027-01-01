@@ -134,12 +134,13 @@ class FlowTest(unittest.TestCase):
     def test_graph_goes_in_when_the_boss_likes_graphs(self):
         import coach
         from unittest import mock
-        g = "::막대 연 매출 (억 달러) | 2025.1 1,305 | 2026.1 2,159 | 자료: 재무제표"
+        g = "::막대 연 매출 (억 달러) | 2025.1 1,305 | 2026.1 2,159 | 자료: 재무제표\n매출은 1,305억 달러에서 2,159억 달러로 늘었다."
         f = {"id": "x", "kind": "daily", "author": "a", "reviewer": "b", "facts": [], "series": [g], "body": "결론이다 [1].\n\n## 5. 재무제표에서 확인한 것\n매출이 늘었다 [1].\n\n## 주석\n없음", "steps": [], "tickers": []}
-        with mock.patch.object(coach, "chart", lambda i: 2 if i == "b" else 0), mock.patch.object(flow, "_question", lambda *a: None):
+        with mock.patch.object(coach, "chart", lambda i: 2 if i == "b" else 0), mock.patch.object(coach, "style", lambda i: "직설"), mock.patch.object(flow, "_question", lambda *a: None):
             r = flow._review(f, lambda s: [])
         self.assertEqual([o["answer"] for o in r["opinions"]], [g])
-        self.assertEqual(flow._graph(f), [g])
+        with mock.patch.object(coach, "style", lambda i: "직설"):
+            self.assertEqual(flow._graph(f), [g])
         self.assertLess(f["body"].index("매출이 늘었다"), f["body"].index(g))
         self.assertLess(f["body"].index(g), f["body"].index("## 주석"))
         self.assertTrue(flow.nums(g) <= flow._known({"kind": "daily", "facts": [], "series": [g]}))

@@ -202,7 +202,10 @@ def _qa_in(body, para):
 
 def _graph(f, n=1):
     """본문에 아직 없는 그래프를 재무 근거 뒤(없으면 주석 앞)에 넣는다."""
-    L = [x for x in f.get("series", []) if x not in f["body"]][:n]
+    import coach
+    k, S = coach.style(f["author"]), [x for x in f.get("series", []) if x.split(NL)[0] not in f["body"]]  # 사람마다 손이 가는 모양부터 고른다
+    like = {"숫자": ("세로막대", "막대"), "최악": ("범위", "막대"), "새로움": ("묶음", "선"), "직설": ("막대", "세로막대"), "대화": ("선", "세로막대"), "근거": ("묶음", "범위")}[k]
+    L = sorted(S, key=lambda x: next((n_ for n_, w in enumerate(like) if x.startswith(f"::{w} ")), 9))[:n]
     if L:
         m = re.search(r"\n## [^\n]*재무[^\n]*\n.*?(?=\n## |\Z)", f["body"], re.S) or re.search(r"(?=\n## (주석|출처|면책)|\Z)", f["body"])
         f["body"] = f["body"][:m.end()].rstrip(NL) + NL + NL + (NL + NL).join(L) + NL + f["body"][m.end():]
@@ -376,7 +379,7 @@ def act(f, decision=None, now=None):
         body, add = f["body"], []
         for c in d["changes"]:
             if c["before"]:
-                body = body.replace(c["before"], NL + NL + c["after"] + NL + NL if c["after"].startswith("::") else c["after"], 1)
+                body = body.replace(c["before"], NL + NL + c["after"] + NL + NL if c["after"].startswith("::") or NL + "::" in c["after"] else c["after"], 1)
             else:
                 add.append(c["after"])
         if add:  # 새로 넣는 설명은 본문 끝(주석·출처 앞)에 모은다
