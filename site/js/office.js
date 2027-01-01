@@ -401,7 +401,7 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
     c.beginPath(); c.moveTo(tx - 4.5, ey); c.lineTo(x, tipY); c.lineTo(tx + 4.5, ey); c.fill(); c.stroke(); c.fillStyle = bg; c.fillRect(tx - 4, below ? by - 0.2 : by + hh - 1.6, 8, 1.8);
   } else if (who) { // 멀리 띄운 말풍선: 가는 꼬리로 화자를 가리키고, 누구 말인지 이름도 단다
     const ax = Math.max(bx + 8, Math.min(bx + w - 8, x)), ay = y - 14 < by ? by : y - 14 > by + hh ? by + hh : Math.max(by + 6, Math.min(by + hh - 6, y - 14)), sx = x < bx ? bx : x > bx + w ? bx + w : ax, side = sx !== ax;
-    const px = side ? sx : ax, py = side ? ay : (ay === by ? by : by + hh), hx = x + (px < x ? -9 : px > x ? 9 : 0), hy = y - 14, L = Math.hypot(hx - px, hy - py) || 1, nx = -(hy - py) / L * 3.6, ny = (hx - px) / L * 3.6;
+    const px = side ? sx : ax, py = side ? ay : (ay === by ? by : by + hh), hx = x + (px < x ? -5 : px > x ? 5 : 0), hy = y + 2, L = Math.hypot(hx - px, hy - py) || 1, nx = -(hy - py) / L * 4.6, ny = (hx - px) / L * 4.6; // 꼬리 끝은 머리에 닿는다 (머리 위에서 끊기면 옆 사람 이름표를 가리키는 것처럼 보인다)
     c.beginPath(); c.moveTo(px + nx, py + ny); c.lineTo(hx, hy); c.lineTo(px - nx, py - ny); c.closePath(); c.fillStyle = bg; c.fill(); c.stroke();
     c.font = '700 9.6px "Pretendard Variable"'; const nw = c.measureText(who).width + 10; c.fillStyle = line; rr(c, bx + 8, by - 8, nw, 13, 4); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(who, bx + 13, by + 1.6); c.font = '500 11.6px "Pretendard Variable"'; }
   c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));

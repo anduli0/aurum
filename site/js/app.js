@@ -94,6 +94,7 @@ document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|
   gb.onclick = () => { if (depth > 0 && history.length > 1) { depth = Math.max(0, depth - 2); history.back(); } else location.hash = '#/'; }; }
 // 긴 글을 읽다가도 뒤로 갈 수 있게, 뒤로 단추는 머리줄 바로 아래에 붙어 따라온다
 { const top = document.querySelector('.top'), fit = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px'); fit(); addEventListener('resize', fit); }
+for (const k of ['gesturestart', 'gesturechange']) document.addEventListener(k, e => e.preventDefault(), { passive: false }); // 아이폰은 viewport 설정만으로는 확대를 막지 않는다
 window.addEventListener('hashchange', route);
 chrome();
 route();
