@@ -16,6 +16,7 @@ from common import API, COMPANY, DATA, DISCLAIMER, now_kst, read_json, write_jso
 
 ROOT = DATA / "reports"
 FLOW = ROOT / "_flow"
+WAIT = 60  # 에이전트의 결정을 기다리는 시간(분)
 PLAN = {"기안": (7, 10), "검토": (7, 30), "수정": (7, 50), "협조": (8, 10), "결재": (8, 30)}  # 근무 시간의 예정 시각 (KST)
 STEP = ["기안", "검토", "수정", "협조", "결재"]
 NL = chr(10)
@@ -277,7 +278,7 @@ def act(f, decision=None, now=None):
         stage, decision = "협조", None
     d = (_clean(f, stage, decision, lint) if decision else None) or AUTO[stage](f, lint)
     at = now.isoformat(timespec="minutes")
-    s = {"who": f[WHO[stage]], "step": stage, "at": at, **{k: v for k, v in d.items() if k not in ("title", "body", "qa")}}
+    s = {"who": f[WHO[stage]], "step": stage, "at": at, "by": "rule", **{k: v for k, v in d.items() if k not in ("title", "body", "qa")}}  # by: 에이전트가 썼으면 agent, 규칙이 대신했으면 rule
     if d.get("qa"):  # 물음에 한 답은 말로 끝나지 않는다. 그 자리에서 본문에 적고, 고친 곳으로 남긴다
         import coach
         q, T = d["qa"], lambda i: coach.people()[i]["title"]
@@ -349,6 +350,8 @@ def advance(now=None):
     for f in open_flows():
         if f["stage"] in STEP and f["plan"][f["stage"]] <= now.isoformat(timespec="minutes"):
             dec = read_json(FLOW / "decide" / f"{f['id']}.{f['stage']}.json")
+            if not dec and (now - dt.timedelta(minutes=WAIT)).isoformat(timespec="minutes") < f["plan"][f["stage"]]:
+                continue  # 리포트는 담당 직원(에이전트)이 쓴다. 예정 시각에서 WAIT분이 지나도록 못 썼을 때만 규칙이 대신한다 (오너 지시)
             act(f, dec, now)
             n += 1
     return n

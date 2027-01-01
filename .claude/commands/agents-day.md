@@ -25,7 +25,7 @@ AURUM 직원 에이전트의 판단을 돌린다. API가 아니라 Claude Code �
      - 협조: {"result": "협조|반려", "note": "무엇을 확인했는지", "talk": [...]}
      - 결재: {"result": "결재|반려", "note": "무엇을 보고 결재했는지", "talk": [...]}
    - `python scripts/flow.py apply` 로 그 단계를 넘기고 다시 `todo` 를 본다.
-   결정 파일만 커밋하면 사이트의 갱신이 예정 시각(기안 07:10, 검토 07:30, 수정 07:50, 협조 08:10, 결재 08:30)마다 한 단계씩 처리한다.
+   결정 파일만 커밋하면 사이트의 갱신이 예정 시각(기안 07:10, 검토 07:30, 수정 07:50, 협조 08:10, 결재 08:30)마다 한 단계씩 처리한다. 결정이 없으면 갱신은 예정 시각에서 60분을 기다리고, 그래도 없을 때만 규칙이 그 단계를 대신한다(기록에 "규칙 대행"으로 남는다). 리포트는 에이전트가 쓰는 것이 원칙이니 이 단계를 건너뛰지 않는다.
 7. `git add data/agents/decide data/agents/memory data/agents/runs.jsonl data/reports/_flow/decide` 하고(brief 는 올리지 않는다) 커밋한다(메시지 `agents <오늘> <HH:MM KST>`). 나머지 부산물은 `git checkout -- . && git clean -fdq data site company` 로 버린다. `git pull --rebase origin main` 뒤 push, 실패하면 2·4·8·16초 간격으로 다시 시도한다.
 8. `gh workflow run refresh.yml -R anduli0/aurum` 으로 사이트 갱신을 바로 돌린다(실패해도 30분마다 도는 갱신이 반영한다).
 9. 결정한 직원 수, 문제 건수, 커밋 해시를 한두 줄로 보고한다. 질문으로 멈추지 말고 끝까지 한다.
