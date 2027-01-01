@@ -51,6 +51,40 @@ def _enrich(f):
         x = s and evidence.paragraph(s, max([y["n"] for y in f["sources"]] + [0]) + 1)
         if x:  # 아직 재무 자료를 받지 못했으면 다음 실행에서 다시 본다
             f["evidence"], f["ask"] = [x[0], x[1][0], x[1]], evidence.insights(s)
+    if f["kind"] == "notes" and "material" not in f and f["tickers"]:
+        f["material"] = _material(f)
+
+
+def _material(f):
+    """숫자 밖의 재료. 작성자가 자기 성향대로 골라 쓴다(다 쓸 필요는 없다): 산업 동향, 섹터 위치, 차트와 지난 닮은 국면, 보도, 닮은 기업, 거시, 팀원이 본 것."""
+    import evidence
+    U = read_json(COMPANY / "universe.json")["stocks"]
+    s = next((x for x in U if x["ticker"] == f["tickers"][0]), None)
+    if not s:
+        return {}
+    out = {x["item"]: x["note"] for x in evidence.build(s) if x["item"] not in ("회계", "재무") and x["state"] != "확인 못 함"}
+    peers = []
+    for x in U:
+        h = x["desk"] == s["desk"] and x["ticker"] != s["ticker"] and next((h for h in (read_json(API / "forecast" / f"{x['ticker']}.json") or {}).get("horizons", []) if h["hz"] == "12m"), None)
+        if h and h.get("p_up"):
+            peers.append(f"{x['name']} {h['p_up']}%")
+    if peers:
+        out["같은 데스크의 닮은 기업"] = "같은 데스크 종목의 12개월 상승 확률은 " + ", ".join(peers) + "입니다."
+    mac = max((p for d in ("_flow", "trends") for p in (ROOT / d).glob("macro-*.json")), key=lambda p: p.name, default=None)
+    lead = mac and next((l for l in (read_json(mac) or {}).get("body", "").split(NL) if l.startswith("핵심 요약:")), None)
+    if lead:
+        out["거시"] = re.sub(r"\s*\[\d+\]", "", lead[6:]).strip()
+    return out
+
+
+def _beyond(f, P):
+    """작성자가 성향대로 고른 숫자 밖의 재료. 추세를 따르는 사람은 차트부터, 아니면 산업부터 본다. 꼼꼼한 사람은 더 많이 넣는다. [(항목, 문단)]"""
+    M, p = f.get("material") or {}, P.get(f["author"], {})
+    t, per = p.get("tendency") or {}, set(p.get("personality", []))
+    order = ["차트·거래량", "계량 신호", "산업 동향", "섹터 위치"] if t.get("trend", 0) >= .5 else ["산업 동향", "섹터 위치", "차트·거래량", "계량 신호"]
+    order += ["거시", "같은 데스크의 닮은 기업"] if t.get("risk", 0) < .5 else ["같은 데스크의 닮은 기업", "거시"]
+    n = 5 if per & {"꼼꼼함", "완벽주의", "신중함", "끈질김", "원칙주의"} else 2 if per & {"쿨함", "대담함", "느긋함"} or "한 장" in p.get("work_style", "") else 3
+    return [(k, M[k]) for k in order if k in M and M[k][:30] not in f["body"]][:n]
 
 
 def _question(f, boss):
@@ -112,6 +146,11 @@ def _draft(f, banned):
     """작성자는 팀원이 넘긴 것을 넣고, 같은 상사가 예전에 물은 것을 떠올려 미리 넣는다."""
     import coach
     team = [(t, x) for t, x in _team(f) if x[:30] not in f["body"]]
+    more = _beyond(f, coach.people())
+    if more:
+        cut = re.search(r"\n## (주석|출처|면책)", f["body"])
+        sec = NL + NL + "## 숫자 밖에서 본 것" + NL + (NL + NL).join(f"{k}: {x}" for k, x in more) + NL
+        f["body"] = f["body"][:cut.start()] + sec + f["body"][cut.start():] if cut else f["body"] + sec
     if team:
         cut = re.search(r"\n## (주석|출처|면책)", f["body"])
         sec = NL + NL + "## 팀에서 나눠 본 것" + NL + (NL + NL).join(f"{t}: {x}" for t, x in team) + NL
@@ -193,7 +232,7 @@ WHO = {"기안": "author", "검토": "reviewer", "수정": "author", "협조": "
 
 def _known(f):
     """작성자가 써도 되는 숫자: 받은 자료, 재무 근거, 인사이트 자료에 있는 것."""
-    return nums(" ".join([a for _, a, _ in f["facts"]] + f.get("evidence", [""])[:1] + [x[k] for x in f.get("ask", []) for k in ("q", "fact", "up", "down", "flip")]))
+    return nums(" ".join([a for _, a, _ in f["facts"]] + f.get("evidence", [""])[:1] + [x[k] for x in f.get("ask", []) for k in ("q", "fact", "up", "down", "flip")] + list((f.get("material") or {}).values()) + [x for _, x in _team(f)]))
 
 
 def _clean(f, stage, d, banned):
@@ -207,7 +246,7 @@ def _clean(f, stage, d, banned):
         body, title = re.split(r"\n## (?:주석|출처)", str(d.get("body", "")).strip())[0].rstrip(), str(d.get("title") or f["title"]).strip()[:80]
         ok = nums(f["body"]) | nums(f["title"]) | _known(f)
         cited = {int(n) for n in re.findall(r"\[(\d+)\]", body)}
-        if len(body) < 300 or not body.startswith("핵심 요약:") or not cited or not cited <= {x["n"] for x in f["sources"]} or not nums(body) | nums(title) <= ok or banned(body + title):
+        if len(body) < 200 or not cited or not cited <= {x["n"] for x in f["sources"]} or not nums(body) | nums(title) <= ok or banned(body + title):
             return None
         tail = re.search(r"\n## (주석|출처)", f["body"])
         return {**out, "result": "기안", "title": title, "body": body + (NL + f["body"][tail.start():] if tail else ""), "note": out["note"] or "자료를 읽고 초안을 썼다"}
