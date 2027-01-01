@@ -155,7 +155,7 @@ function paintRoom(c, r, fl, books) {
   const plant = (px, py) => pottedPlant(c, px, py + 2, hash(r.id + px) % 3);
   switch (r.type) {
     case 'office': {
-      if (r.id === 'chair_office') { grandOffice(c, r, plant); break; }
+      if (r.id === 'chair_office' || r.id === 'vc_office' && r.narrow) { grandOffice(c, r, plant); break; }
       c.fillStyle = '#244a3c'; rr(c, cx - 80, cyy - 36, 160, Math.min(128, hh / 2 + 26), 4); c.fill(); c.strokeStyle = '#c9a24b'; c.lineWidth = 1; c.strokeRect(cx - 74, cyy - 30, 148, Math.min(116, hh / 2 + 14));
       c.fillStyle = '#4b3424'; c.fillRect(x + 12, y + 8, w - 24, 14); // 책장
       for (let i = x + 16; i < x + w - 16; i += 6) { c.fillStyle = ['#7a2a2f', '#244a3c', '#c9a24b', '#2c3a55', '#d8cdb5'][hash(r.id + i) % 5]; c.fillRect(i, y + 10, 4, 10); }
@@ -329,32 +329,38 @@ function paintRoom(c, r, fl, books) {
 
 const RANK = { '수석 애널리스트': '수석', '애널리스트': '분석', '리서치 어시스턴트': 'RA', '선임연구원': '선임', '연구실장': '실장', '연구원': '연구원', '현지 애널리스트': '현지', '매니저': '매니저', '팀장': '팀장', '비서': '비서', '과장': '과장', 'C-Level': '', '부회장': '부회장', '회장': '회장', '연구소장': '소장', '부소장': '부소장', '감사본부장': '본부장', '지사장': '지사장' };
 const DOLLS = ['#e8c39e', '#f2b8c6', '#b9d7f0', '#f6e08a', '#cfe8c2'];
-// 회장 집무실: 통유리와 휘장, 벽의 문장, 넓은 카펫, 양옆 서가, 책상 앞 접견석
+// 회장과 부회장의 집무실: 창은 바깥으로 난 벽에만 낸다. 가로 배치는 위쪽 벽, 세로 배치는 (위가 비서실이므로) 오른쪽 벽이 건물 바깥이다
 function grandOffice(c, r, plant) {
-  const [x, y, w, h] = r.rect, cx = x + w / 2, sy = (r.seats[0]?.y || y + 142), gold = '#c9a24b';
+  const [x, y, w, h] = r.rect, cx = x + w / 2, chair = r.id === 'chair_office', sy = r.seats[0]?.y || y + 142, gold = '#c9a24b', side = !!r.narrow;
+  const drape = chair ? ['#6d1f2a', '#8a2c38'] : ['#1f3a5a', '#2f5279'], rug = chair ? '#5b1a24' : '#1d3b33';
   c.fillStyle = '#3a2418'; c.fillRect(x, y, w, 62); c.fillStyle = '#4b3020'; for (let i = x + 6; i < x + w - 20; i += 34) { rr(c, i, y + 6, 28, 50, 2); c.fill(); c.strokeStyle = 'rgba(201,162,75,.35)'; c.lineWidth = .8; c.stroke(); } // 벽판
   c.fillStyle = gold; c.fillRect(x, y + 61, w, 1.6);
-  const ox = r.door[1] <= y + 1 ? 74 : 0; // 위쪽 벽 가운데에 문이 있으면 창을 양쪽으로 비켜 낸다
-  for (const sd of [-1, 1]) { const ww = Math.min(112, w / 2 - ox - 30), wx = sd < 0 ? cx - ox - ww : cx + ox; // 통유리: 낮은 건물들이 내려다보인다
-    c.fillStyle = gold; c.fillRect(wx - 3, y + 7, ww + 6, 46); c.fillStyle = '#9cc3df'; c.fillRect(wx, y + 10, ww, 40); c.fillStyle = '#d7e8f3'; c.fillRect(wx, y + 10, ww, 13);
-    for (let i = 0; i < ww - 8; i += 11) { const bh = 7 + hash('sky' + sd + i) % 17; c.fillStyle = ['#6f8aa3', '#829cb3', '#5d7891'][hash('b' + i + sd) % 3]; c.fillRect(wx + i + 1, y + 50 - bh, 9, bh); }
-    c.fillStyle = gold; c.fillRect(wx + ww / 2 - 1, y + 10, 2, 40);
-    for (const e of [0, 1]) { const dx = e ? wx + ww - 9 : wx - 5; c.fillStyle = '#6d1f2a'; c.fillRect(dx, y + 5, 14, 52); c.fillStyle = '#8a2c38'; c.fillRect(dx + 3, y + 5, 3, 52); c.fillRect(dx + 9, y + 5, 2, 52); c.fillStyle = gold; c.fillRect(dx, y + 36, 14, 2); } }
+  const shelf = (bx, by, bw, rows, rh) => { c.fillStyle = '#3e2a1c'; c.fillRect(bx, by, bw, rows * rh + 6); for (let k = 0; k < rows; k++) { c.fillStyle = '#2a1b11'; c.fillRect(bx + 3, by + 3 + k * rh, bw - 6, rh - 3); for (let i = 0; i < (bw - 8) / 4.4; i++) { const q = hash(r.id + k + i + bx); c.fillStyle = ['#7a2a2f', '#244a3c', gold, '#2c3a55', '#d8cdb5'][q % 5]; c.fillRect(bx + 4 + i * 4.4, by + 5 + k * rh + q % 4, 3.4, rh - 7 - q % 4); } } };
+  if (!side) { const ww = Math.min(150, w / 2 - 30); // 위쪽 벽의 통유리
+    for (const sd of [-1, 1]) { const wx = sd < 0 ? cx - ww - 4 : cx + 4; c.fillStyle = gold; c.fillRect(wx - 3, y + 7, ww + 6, 46); c.fillStyle = '#9cc3df'; c.fillRect(wx, y + 10, ww, 40); c.fillStyle = '#d7e8f3'; c.fillRect(wx, y + 10, ww, 13);
+      for (let i = 0; i < ww - 8; i += 11) { const bh = 7 + hash('sky' + sd + i) % 17; c.fillStyle = ['#6f8aa3', '#829cb3', '#5d7891'][hash('b' + i + sd) % 3]; c.fillRect(wx + i + 1, y + 50 - bh, 9, bh); }
+      c.fillStyle = gold; c.fillRect(wx + ww / 2 - 1, y + 10, 2, 40); const dx = sd < 0 ? wx - 8 : wx + ww - 6; c.fillStyle = drape[0]; c.fillRect(dx, y + 5, 14, 52); c.fillStyle = drape[1]; c.fillRect(dx + 3, y + 5, 3, 52); c.fillRect(dx + 9, y + 5, 2, 52); c.fillStyle = gold; c.fillRect(dx, y + 36, 14, 2); }
+  } else { // 위쪽 벽: 가운데 문 양옆으로 붙박이 서가와 그림
+    shelf(x + 14, y + 5, 104, 2, 25);
+    for (const [k, px] of [[0, x + w - 126], [1, x + w - 66]]) { c.fillStyle = gold; c.fillRect(px, y + 11, 50, 38); c.fillStyle = k ? '#dfe7ea' : '#22304d'; c.fillRect(px + 3, y + 14, 44, 32); c.fillStyle = k ? '#7f9b86' : '#8b6b3a'; c.beginPath(); c.moveTo(px + 3, y + 46); c.lineTo(px + 16, y + 28); c.lineTo(px + 27, y + 39); c.lineTo(px + 37, y + 25); c.lineTo(px + 47, y + 46); c.fill(); c.fillStyle = k ? '#e8b65a' : '#f0e4bd'; c.beginPath(); c.arc(px + 38, y + 20, 3, 0, 7); c.fill(); }
+  }
   // 카펫
-  const rw = Math.min(w - 110, 400), rt = sy - 62, rb = y + h - 26; c.fillStyle = '#5b1a24'; rr(c, cx - rw / 2, rt, rw, rb - rt, 6); c.fill(); c.strokeStyle = gold; c.lineWidth = 2; rr(c, cx - rw / 2 + 7, rt + 7, rw - 14, rb - rt - 14, 4); c.stroke(); c.lineWidth = .8; rr(c, cx - rw / 2 + 12, rt + 12, rw - 24, rb - rt - 24, 3); c.stroke();
+  const rw = Math.min(w - 120, 400), rt = sy - 62, rb = y + h - 26; c.fillStyle = rug; rr(c, cx - rw / 2, rt, rw, rb - rt, 6); c.fill(); c.strokeStyle = gold; c.lineWidth = 2; rr(c, cx - rw / 2 + 7, rt + 7, rw - 14, rb - rt - 14, 4); c.stroke(); c.lineWidth = .8; rr(c, cx - rw / 2 + 12, rt + 12, rw - 24, rb - rt - 24, 3); c.stroke();
   for (const [ax, ay] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) { c.save(); c.translate(cx + ax * (rw / 2 - 24), ay ? rb - 24 : rt + 24); c.rotate(Math.PI / 4); c.strokeRect(-6, -6, 12, 12); c.restore(); }
-  // 양옆 서가와 장식장
-  for (const sd of [-1, 1]) { const bx = sd < 0 ? x + 8 : x + w - 32; c.fillStyle = '#3e2a1c'; c.fillRect(bx, y + 78, 24, 128); c.fillStyle = '#2a1b11'; c.fillRect(bx + 3, y + 82, 18, 120);
-    for (let k = 0; k < 4; k++) { for (let i = 0; i < 4; i++) { c.fillStyle = ['#7a2a2f', '#244a3c', gold, '#2c3a55', '#d8cdb5'][hash('cb' + sd + k + i) % 5]; c.fillRect(bx + 4 + i * 4.2, y + 86 + k * 30, 3.4, 20); } c.fillStyle = '#4b3424'; c.fillRect(bx + 3, y + 108 + k * 30, 18, 3); } }
+  if (side) { const n = h > 400 ? 3 : 2, gap = 16, y0 = y + 76, wh = (h - 76 - 30 - gap * (n - 1)) / n, wx = x + w - 13; // 오른쪽 벽의 세로 창과 바닥에 드는 빛
+    for (let k = 0; k < n; k++) { const wy = y0 + k * (wh + gap); const g = c.createLinearGradient(wx, 0, wx - 120, 0); g.addColorStop(0, 'rgba(255,240,200,.30)'); g.addColorStop(1, 'rgba(255,240,200,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(wx, wy + 8); c.lineTo(wx - 120, wy + 30); c.lineTo(wx - 120, wy + wh + 16); c.lineTo(wx, wy + wh - 8); c.fill();
+      c.fillStyle = gold; c.fillRect(wx - 1.5, wy - 1.5, 13, wh + 3); c.fillStyle = '#a9cde6'; c.fillRect(wx + .5, wy + .5, 9, wh - 1); c.fillStyle = '#dcebf5'; c.fillRect(wx + .5, wy + .5, 3, wh - 1); c.fillStyle = gold; for (let q = 1; q < 3; q++) c.fillRect(wx, wy + wh * q / 3 - 1, 10, 2);
+      for (const e of [0, 1]) { const dy = e ? wy + wh - 11 : wy - 3; c.fillStyle = drape[0]; rr(c, wx - 6, dy, 17, 14, 2); c.fill(); c.fillStyle = drape[1]; c.fillRect(wx - 6, dy + 4, 17, 2); c.fillRect(wx - 6, dy + 9, 17, 2); } } }
+  shelf(x + 8, y + 124, 26, side ? Math.floor((h - 190) / 32) : 4, 30); if (!side) shelf(x + w - 34, y + 78, 26, 4, 30); // 옆벽 서가
   // 책상 뒤 장과 깃발
-  c.fillStyle = '#3e2a1c'; rr(c, cx - 70, sy - 44, 140, 13, 2); c.fill(); c.fillStyle = gold; c.fillRect(cx - 70, sy - 44, 140, 1.4);
-  for (const [fx, col] of [[-88, '#14213d'], [88, '#6d1f2a']]) { c.fillStyle = gold; c.fillRect(cx + fx - 1, sy - 60, 2, 62); c.beginPath(); c.arc(cx + fx, sy - 61, 3, 0, 7); c.fill(); c.fillStyle = col; c.beginPath(); c.moveTo(cx + fx + 1, sy - 57); c.lineTo(cx + fx + 15, sy - 50); c.lineTo(cx + fx + 11, sy - 14); c.lineTo(cx + fx + 1, sy - 10); c.fill(); }
+  const cw = chair ? 140 : 100; c.fillStyle = '#3e2a1c'; rr(c, cx - cw / 2, sy - 44, cw, 13, 2); c.fill(); c.fillStyle = gold; c.fillRect(cx - cw / 2, sy - 44, cw, 1.4);
+  for (const [fx, col] of chair ? [[-88, '#14213d'], [88, '#6d1f2a']] : [[-66, '#14213d']]) { c.fillStyle = gold; c.fillRect(cx + fx - 1, sy - 60, 2, 62); c.beginPath(); c.arc(cx + fx, sy - 61, 3, 0, 7); c.fill(); c.fillStyle = col; c.beginPath(); c.moveTo(cx + fx + 1, sy - 57); c.lineTo(cx + fx + 15, sy - 50); c.lineTo(cx + fx + 11, sy - 14); c.lineTo(cx + fx + 1, sy - 10); c.fill(); }
   // 접견석: 낮은 탁자를 사이에 두고 마주 앉는 소파
-  const ty = Math.min(sy + 166, y + h - 84);
+  const ty = Math.min(sy + (h > 460 ? 210 : 166), y + h - 84);
   if (ty > sy + 104) { const sofa = (px, py, sw, sh) => { c.fillStyle = 'rgba(0,0,0,.25)'; rr(c, px + 2, py + 4, sw, sh, 7); c.fill(); c.fillStyle = '#2b2320'; rr(c, px, py, sw, sh, 7); c.fill(); c.fillStyle = '#43362f'; rr(c, px + 4, py + 4, sw - 8, sh - 8, 5); c.fill(); };
     sofa(cx - 112, ty - 30, 34, 84); sofa(cx + 78, ty - 30, 34, 84); c.fillStyle = 'rgba(0,0,0,.25)'; rr(c, cx - 54, ty - 8, 112, 46, 6); c.fill(); c.fillStyle = '#4b3020'; rr(c, cx - 56, ty - 12, 112, 46, 6); c.fill(); c.strokeStyle = gold; c.lineWidth = 1.2; rr(c, cx - 52, ty - 8, 104, 38, 4); c.stroke();
     c.fillStyle = '#efe8da'; for (const dx of [-32, 32]) { c.beginPath(); c.arc(cx + dx, ty + 11, 5, 0, 7); c.fill(); } c.fillStyle = '#3f7a4d'; c.beginPath(); c.arc(cx, ty + 9, 8, 0, 7); c.fill(); c.fillStyle = '#e8d9ef'; for (const [a, b] of [[-3, 6], [3, 5], [0, 12]]) { c.beginPath(); c.arc(cx + a, ty + b, 2.6, 0, 7); c.fill(); } }
-  plant(x + 22, y + h - 16); plant(x + w - 22, y + h - 16);
+  plant(x + 22, y + h - 16); plant(x + w - 34, y + h - 16);
 }
 function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이름표를 직급과 이름 두 줄로 (세로 배치)
   const w = s.grand ? 118 : big ? 76 : s.lead ? 54 : 40, x = s.x - w / 2, y = s.y - 8;
@@ -854,11 +860,12 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const out = ROOMBOX && (a.x < ROOMBOX[0] - 4 || a.x > ROOMBOX[2] + 4 || a.y < ROOMBOX[1] - 4 || a.y > ROOMBOX[3] + 24); // 방에 들어가 있으면 방 밖 사람의 이름표와 말은 띄우지 않는다
       const ly = named && !out ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
       if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
-      const side = S0.tag && S0.sit;
-      if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; const tw = c.measureText(S0.tag).width + 10, tx = side ? a.x - 13 - tw : a.x - tw / 2, ty = side ? topY + 9 : topY - 8; c.fillStyle = '#c9524a'; rr(c, tx, ty, tw, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, tx + tw / 2, ty + 9.6); tags.push([tx, ty, tw, 13]); } // 앉은 사람은 머리 옆에, 선 사람은 머리 위에 붙인다 (앉은 사람 머리 위는 윗줄 명패 자리다)
+      let tagY = topY - 8;
+      if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; const tw = c.measureText(S0.tag).width + 10; if (S0.sit) for (const r of fl.rooms) for (const q of r.seats) if (q.y < a.y - 20 && Math.abs(q.x - a.x) < 34 + tw / 2) tagY = Math.max(tagY, Math.min(topY + 2, q.y + 29)); // 머리 위에 붙인다. 윗줄 명패가 닿으면 그만큼만 내린다
+        c.fillStyle = '#c9524a'; rr(c, a.x - tw / 2, tagY, tw, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, tagY + 9.6); tags.push([a.x - tw / 2, tagY, tw, 13]); }
       soft.push([a.x - 12, topY + 3, 24, 26]);
       if (a.moving) continue;
-      const y = (ly ?? topY) - 2 - (S0.tag && !side ? 8 : 0);
+      const y = (ly ?? topY) - 2 - (S0.tag ? Math.max(0, topY - tagY) : 0);
       if (out) continue;
       if (tags.slice(0, nOver).some(([bx, by, bw, bh]) => a.x > bx && a.x < bx + bw && a.y - 20 > by && a.y - 20 < by + bh)) continue; // 미니맵 같은 창에 가려진 사람의 말은 띄우지 않는다
       if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title, topY]);

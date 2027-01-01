@@ -233,6 +233,28 @@ def rests(s, day):
     return any(w in s["title"] for w in STILL) and (day.toordinal() + sum(map(ord, s["id"]))) % 2 == 1
 
 
+def spent(tokens, agents_n, day=None):
+    """이번 실행이 쓴 토큰을 적는다. 다음 날의 실행 범위는 이 기록으로 정한다."""
+    with open(ROOT / "runs.jsonl", "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": now_kst().isoformat(timespec="minutes"), "date": (day or now_kst().date()).isoformat(), "tokens": int(tokens), "agents": int(agents_n)}, ensure_ascii=False) + "\n")
+
+
+def scope(day=None):
+    """오늘 낮 실행의 범위 (오너 지시 2027-01-01: 써 보고 사용량이 괜찮으면 판단 횟수와 인원을 다시 늘린다).
+    가장 최근 평일(오늘 빼고)의 하루 합계로 정한다. 3천5백만 이하면 넓게, 5천만을 넘으면 좁게, 그 사이는 쓰던 대로."""
+    day, D = day or now_kst().date(), {}
+    for ln in (ROOT / "runs.jsonl").read_text(encoding="utf-8").splitlines() if (ROOT / "runs.jsonl").exists() else []:
+        x = json.loads(ln)
+        if "tokens" in x and x["date"] < day.isoformat() and dt.date.fromisoformat(x["date"]).weekday() < 5:
+            D[x["date"]] = D.get(x["date"], 0) + x["tokens"]
+    wide = False
+    for d in sorted(D):
+        if d == "2027-01-01":  # 기준을 바꾼 날(휴일이기도 했다)은 빼고 본다
+            continue
+        wide = True if D[d] <= 35_000_000 else False if D[d] > 50_000_000 else wide
+    return {"hours": list(range(9, 18)) if wide else [9, 11, 13, 15, 17], "people": 60 if wide else 40, "wide": wide, "last": D[max(D)] if D else None}
+
+
 QUIET = 30  # 이 점수에 못 미치면 가벼운 실행에서 다시 판단하지 않는다 (이슈 60점 + 사내 일 40점 만점)
 
 
@@ -285,9 +307,18 @@ def defs():
     return 3
 
 
+def clip(s, n):
+    """긴 글을 줄인다. 말을 중간에서 끊지 않는다: 권한 길이의 두 배까지는 그대로 두고, 더 길면 마지막으로 끝난 문장까지만 남긴다."""
+    s = str(s or "").strip()
+    if len(s) <= n * 2:
+        return s
+    k = max((m.end() for m in re.finditer(r"[.?!…](?=\s|$)", s[:n * 2])), default=0)
+    return s[:k] if k else s[:240]
+
+
 def script(lines, least):
     """[["me", 말], ["you", 말], ...] 형식만 남긴다. 두 사람이 모두 말하고 least 줄 이상이어야 대화로 친다."""
-    out = [[w, str(t)[:48]] for w, t in (x for x in lines or [] if isinstance(x, (list, tuple)) and len(x) == 2) if w in ("me", "you") and str(t).strip()][:12]
+    out = [[w, clip(t, 48)] for w, t in (x for x in lines or [] if isinstance(x, (list, tuple)) and len(x) == 2) if w in ("me", "you") and str(t).strip()][:12]
     return out if len(out) >= least and (least < 2 or {w for w, _ in out} == {"me", "you"}) else []
 
 
@@ -315,35 +346,35 @@ def check(day=None):
                 bad.append(f"{f.name}: 없는 직원 {i}")
                 continue
             ok = cands.get(i, set(roster))
-            clean = {"intent": str(p.get("intent", ""))[:80], "topic": str(p.get("topic", ""))[:20],
+            clean = {"intent": clip(p.get("intent", ""), 80), "topic": str(p.get("topic", ""))[:20],
                      "coffee_with": [c for c in p.get("coffee_with", []) if c in ok and c in roster][:2],
                      "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
-                                          "meeting_topic": str(p.get("meeting_topic") or "")[:20], "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": str(p.get("meeting_line", ""))[:70], "meeting_why": str(p.get("meeting_why", ""))[:110], "meeting_flip": str(p.get("meeting_flip", ""))[:90],
-                     "rest": bool(p.get("rest")), "lesson": str(p.get("lesson") or "")[:80]}
+                                          "meeting_topic": str(p.get("meeting_topic") or "")[:20], "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": clip(p.get("meeting_line", ""), 70), "meeting_why": clip(p.get("meeting_why", ""), 110), "meeting_flip": clip(p.get("meeting_flip", ""), 90),
+                     "rest": bool(p.get("rest")), "lesson": clip(p.get("lesson") or "", 80)}
             wk = p.get("work")
             if isinstance(wk, dict) and str(wk.get("finding") or "").strip():
-                clean["work"] = {k: str(wk.get(k) or "")[:160] for k in ("finding", "read", "ask")}
+                clean["work"] = {k: clip(wk.get(k) or "", 160) for k in ("finding", "read", "ask")}
             dm = p.get("dm")
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
-                clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 2)}
-            clean["comments"] = [{"on": str(c["on"]), "text": str(c["text"])[:80]} for c in p.get("comments") or [] if isinstance(c, dict) and c.get("on") and len(str(c.get("text") or "")) >= 6][:1]
+                clean["dm"] = {"to": dm["to"], "text": clip(dm.get("text", ""), 40), "lines": script(dm.get("lines"), 2)}
+            clean["comments"] = [{"on": str(c["on"]), "text": clip(c["text"], 80)} for c in p.get("comments") or [] if isinstance(c, dict) and c.get("on") and len(str(c.get("text") or "")) >= 6][:1]
             lv = p.get("leave")
             if isinstance(lv, dict) and lv.get("kind") in ("야근", "조기 퇴근", "오후 반차") and not roster[i].get("branch"):
                 hh = re.match(r"(\d{1,2}):(\d{2})", str(lv.get("at") or ""))
                 lm = int(hh[1]) * 60 + int(hh[2]) if hh else {"야근": 1230, "조기 퇴근": 1020, "오후 반차": 780}[lv["kind"]]
                 if {"야근": 1200 <= lm <= 1320, "조기 퇴근": 900 <= lm <= 1140, "오후 반차": 720 <= lm <= 900}[lv["kind"]]:
-                    clean["leave"] = {"kind": lv["kind"], "m": lm, "why": str(lv.get("why") or "")[:60]}
+                    clean["leave"] = {"kind": lv["kind"], "m": lm, "why": clip(lv.get("why") or "", 60)}
             rq = p.get("request")
             if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정", "인사", "규정") and rq.get("text"):
-                clean["request"] = {"kind": rq["kind"], "text": str(rq["text"])[:160], **({"via": rq["via"]} if rq.get("via") in ("공식", "커피챗", "게시판") else {})}
+                clean["request"] = {"kind": rq["kind"], "text": clip(rq["text"], 160), **({"via": rq["via"]} if rq.get("via") in ("공식", "커피챗", "게시판") else {})}
             ru = p.get("rule")
             if i == "comp_1" and isinstance(ru, dict) and ru.get("book") in ("charter", "work", "guide") and ru.get("article") and isinstance(ru.get("text"), list) and ru["text"] and ru.get("why"):
-                clean["rule"] = {"book": ru["book"], "article": str(ru["article"])[:30], "text": [str(x)[:200] for x in ru["text"][:3]], "why": str(ru["why"])[:200]}
+                clean["rule"] = {"book": ru["book"], "article": str(ru["article"])[:30], "text": [clip(x, 200) for x in ru["text"][:3]], "why": clip(ru["why"], 200)}
             tf_ = p.get("tf")
             if isinstance(tf_, dict) and tf_.get("name") and tf_.get("task") and tf_.get("why") and isinstance(tf_.get("members"), list):
                 mem = [c for c in dict.fromkeys(tf_["members"]) if c in roster and c != i][:5]
                 if len(mem) >= 2:
-                    clean["tf"] = {"name": str(tf_["name"])[:16], "task": str(tf_["task"])[:120], "why": str(tf_["why"])[:120], "members": mem, "days": max(3, min(15, int(tf_.get("days") or 5)))}
+                    clean["tf"] = {"name": str(tf_["name"])[:16], "task": clip(tf_["task"], 120), "why": clip(tf_["why"], 120), "members": mem, "days": max(3, min(15, int(tf_.get("days") or 5)))}
             nt, task = p.get("note"), next((q.get("note_task") for q in b["people"] if q["id"] == i), None)
             if task and isinstance(nt, dict) and nt.get("title") and 300 <= len(str(nt.get("body") or "")) <= 2600:
                 import flow
@@ -351,17 +382,17 @@ def check(day=None):
                 if extra:
                     bad.append(f"{f.name}: 연구 노트에 자료에 없는 숫자 {sorted(extra)[:4]} (노트는 싣지 않는다)")
                 else:
-                    clean["note"] = {"title": str(nt["title"])[:70], "body": str(nt["body"]), "limits": str(nt.get("limits") or "")[:200]}
+                    clean["note"] = {"title": str(nt["title"])[:70], "body": str(nt["body"]), "limits": clip(nt.get("limits") or "", 200)}
             mm = p.get("memo")
             if isinstance(mm, dict) and mm.get("to") in ok and mm.get("to") in roster and mm.get("body"):
-                clean["memo"] = {"to": mm["to"], "title": str(mm.get("title") or "쪽지")[:24], "body": str(mm["body"])[:160]}
+                clean["memo"] = {"to": mm["to"], "title": str(mm.get("title") or "쪽지")[:24], "body": clip(mm["body"], 160)}
             clean["chats"] = [{"with": c["with"], "topic": str(c.get("topic", ""))[:20], "lines": script(c.get("lines"), 4)} for c in p.get("chats") or []
                               if isinstance(c, dict) and c.get("with") in ok and c.get("with") in roster and script(c.get("lines"), 4)][:2]
             bd = p.get("board")
             if isinstance(bd, dict) and bd.get("cat") in ("칭찬", "불만", "제안", "질문", "잡담"):
-                clean["board"] = {"cat": bd["cat"], "title": str(bd.get("title", ""))[:40], "body": str(bd.get("body", ""))[:160]}
+                clean["board"] = {"cat": bd["cat"], "title": str(bd.get("title", ""))[:40], "body": clip(bd.get("body", ""), 160)}
             mine = set(roster[i].get("cover") or [])
-            clean["views"] = [{"ticker": v["ticker"], "hz": v["hz"], "tilt": max(-2, min(2, int(v["tilt"]))), "reason": str(v.get("reason", ""))[:80]}
+            clean["views"] = [{"ticker": v["ticker"], "hz": v["hz"], "tilt": max(-2, min(2, int(v["tilt"]))), "reason": clip(v.get("reason", ""), 80)}
                               for v in p.get("views") or [] if isinstance(v, dict) and v.get("ticker") in mine and v.get("hz") in ("1m", "3m", "12m")
                               and isinstance(v.get("tilt"), (int, float)) and v.get("reason")][:6]
             merged[i] = clean
@@ -388,8 +419,13 @@ def load(day):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "brief"
-    day = dt.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else None
-    if cmd == "brief":
+    day = dt.date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 and cmd != "spent" else None
+    if cmd == "spent":  # python scripts/agents.py spent <토큰 합계> <에이전트 수>
+        spent(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 0)
+    elif cmd == "scope":
+        s = scope()
+        print(f"낮 판단 시각 {', '.join(f'{h:02d}:40' for h in s['hours'])} · 한 번에 {s['people']}명까지 · 지난 근무일 {s['last'] or '기록 없음'} 토큰")
+    elif cmd == "brief":
         print("brief", brief(day), "명")
     elif cmd == "todo":
         for kind, i in todo(day, int(sys.argv[3]) if len(sys.argv) > 3 else None, "night" in sys.argv[4:]):

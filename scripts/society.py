@@ -1995,6 +1995,9 @@ def simulate(day, roster, stocks, cut=None):
         flow_on = old.get("pending", []) + [m for m in D.msgs if m["t"] > t0 and began(m) > t0]
         rec["messenger"] = sorted([m for m in old["messenger"] if m["t"] <= t0] + [m for m in flow_on if past(m)], key=lambda x: x["t"])
         rec["pending"] = [m for m in flow_on if not past(m) and past({"t": began(m)})]
+        for k in TWICE:
+            rec[k] = once(k, rec[k])  # 일정을 다시 짜면서 같은 일이 다른 시각에 또 잡힌 것을 뺀다
+        mend(rec, D.ai)
         council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
     remarks.apply(D, rec["notices"], iso)  # 글에 맞는 댓글을 성격에 맞는 사람이 단다
@@ -2007,6 +2010,46 @@ def simulate(day, roster, stocks, cut=None):
         st["through"] = iso
         write_json(p_state, people.reseat(st, day + dt.timedelta(days=1)))  # 내일 자리를 옮기는 사람의 기분과 관계는 사람을 따라간다
     return events, rec
+
+
+TWICE = ("log", "messenger", "board", "meetings", "notices", "trainings", "events")
+
+
+def once(k, L):
+    """하루에 같은 일은 한 번만 적는다. L 은 시각순이고, 먼저 있었던 것을 남긴다."""
+    seen, out = set(), []
+    for x in L:
+        if k == "log":
+            key = ("갈등", *sorted(x.get("who", []))) if x.get("cat") == "갈등" else x["text"]
+        elif k == "messenger":
+            key = (x["ch"], x["from"], x["text"]) if len(x["text"]) > 14 else None  # "네, 확인했습니다" 같은 짧은 말은 여러 번 할 수 있다
+        elif k == "events":
+            key = (x["type"], x["actor"], x.get("target"), x["text"]) if x["type"] in ("coffee", "lunch", "dinner", "rest", "praise", "reprimand", "consult") else None
+        elif k == "meetings":
+            key = (x["title"], x["chair"])
+        else:
+            key = x["title"]
+        if key is None or key not in seen:
+            seen.add(key)
+            out.append(x)
+    return out
+
+
+def mend(rec, ai):
+    """글자 수에 잘려 끝나지 않은 말을 그 사람이 쓴 온전한 말로 되돌린다 (2027-01-01 이전에 48자에서 잘린 것)."""
+    full = {}
+    old = read_json(DATA / "agents" / "decide" / rec["date"] / "_full.json") or []  # 앞선 실행에서 쓴 말 (뒤의 결정에 덮여 지금 결정에는 없다)
+    for t in old + [t for d in ai.values() for L in [(d.get("dm") or {}).get("lines") or [], *(c["lines"] for c in d.get("chats") or [])] for _, t in L]:
+        if len(t) > 48:
+            cut = t[:48].rstrip()
+            full[cut[-16:]] = t[len(cut):]
+    fix = lambda t: t.rstrip() + full[t.rstrip()[-16:]] if len(t) >= 40 and t.rstrip()[-16:] in full else t
+    for m in rec["messenger"]:
+        m["text"] = fix(m["text"])
+    for e in rec["events"]:
+        e["text"] = fix(e.get("text") or "")
+        if e.get("dlg"):
+            e["dlg"] = [[w, fix(t)] for w, t in e["dlg"]]
 
 
 def evmod_min(e):

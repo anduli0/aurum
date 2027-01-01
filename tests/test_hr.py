@@ -78,6 +78,19 @@ class Remarks(unittest.TestCase):
         self.assertTrue(any("비빔밥" in x for x in menu))
 
 
+class Whole(unittest.TestCase):
+    def test_clip_ends_at_a_sentence(self):
+        import agents
+        long = "재무 담당님, 아침에 여쭌 달러 지수 건, 환율 몫과 수요 몫을 나눈 표가 나왔나요?"
+        self.assertEqual(agents.clip(long, 48), long)
+        self.assertTrue(agents.clip("한 문장이 끝났습니다. " * 12, 48).endswith("."))
+
+    def test_same_thing_once(self):
+        import society
+        L = [{"t": "15:26", "cat": "갈등", "who": ["a", "b"], "text": "x"}, {"t": "16:26", "cat": "갈등", "who": ["b", "a"], "text": "y"}, {"t": "17:00", "cat": "보고", "who": ["a"], "text": "z"}]
+        self.assertEqual([x["t"] for x in society.once("log", L)], ["15:26", "17:00"])
+
+
 class Polite(unittest.TestCase):
     def test_polite(self):
         import council
