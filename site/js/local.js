@@ -123,7 +123,8 @@ export function seatGroups(r, fid) {
   const [x, y, w, h] = r.rect, L = r.type === 'pantry' && PANTRYLOOK[fid], at = (X, Y, g) => g.map(([a, b, face, sit]) => ({ x: X + a, y: Y + b + (sit ? 8 : 0), face, sit: !!sit }));
   if (L) return SIT[L[7]].map(g => at(x + w / 2, y + h - 68, g));
   if (r.type === 'pantry') return pantryTables(r.rect).map(([X, Y]) => at(X, Y, CAFE));
-  if (r.type === 'lounge') return [70, w / 2, w - 70].map(k => at(x + k, y + 54, [[-19, 0, 'front', 1], [19, 0, 'front', 1], [0, 36, 'back', 0]]));
+  if (r.type === 'lounge') return [70, w / 2, w - 70].map(k => at(x + k, r.row === 'bot' ? y + h - 66 : y + 54, // 문이 위에 있는 방은 소파를 안쪽(아래)에 둔다: 문 바로 앞을 막지 않는다
+    [[-19, 0, 'front', 1], [19, 0, 'front', 1], [0, 36, 'back', 0]]));
   return null;
 }
 // 본사 탕비실의 원탁 자리: 방 폭에 맞춰 여러 개, 두세 줄 (company.py spots() 의 탕비실 자리와 같은 식)

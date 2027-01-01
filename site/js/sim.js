@@ -149,7 +149,8 @@ function buildBreaks(W, TL) {
         if (k < 0.55 && wc && free(id, s, s + d2)) { // 남자는 소변기에 서거나 칸에 들어간다. 이미 쓰는 자리는 피한다
           const U = wc.spots.urinal || [], all = [...U.map(p => [p, 1]), ...U.map(p => [p, 1]), ...wc.spots.stand.map(p => [p, 0])].filter(([p]) => !(TL.wcUse || []).some(u => u.x === p[0] && u.y === p[1] && u.f === f.id && u.s < s + d2 + 1 && u.e > s - 1)), k2 = r();
           if (all.length) { const [p, stand] = all[Math.floor(k2 * all.length)], e = s + (stand ? d2 * .6 : d2); (TL.wcUse ||= []).push({ x: p[0], y: p[1], f: f.id, s, e }); put(id, { s, e, kind: 'wc', x: p[0], y: p[1], stand: !!stand, face: stand ? 'back' : undefined }); } }
-        else if (k < 0.85 && free(id, s, s + 2.5)) { const kind = r() < 0.5 ? 'window' : 'stretch', L = SOLO[kind]; put(id, { s, e: s + 2.5, kind, me: 'A', dlg: [['A', tint(W.staff.get(id), L[Math.floor(r() * L.length)])]] }); }
+        else if (k < 0.85 && free(id, s, s + 2.5)) { const h0 = W.seatOf(id), rm = h0.room, top = rm.row === 'top', out = !rm.narrow || rm.rect[0] + rm.rect[2] >= f.w - 16; // 창밖 얘기는 바깥벽이 있는 방에서만 하고, 그 벽 앞에 가서 한다 (세로 배치에서는 오른쪽 벽이 바깥벽)
+          const kind = out && r() < 0.5 ? 'window' : 'stretch', L = SOLO[kind]; put(id, { s, e: s + 2.5, kind, me: 'A', ...(kind === 'window' ? (rm.narrow ? { x: rm.rect[0] + rm.rect[2] - 14, y: h0.seat.y, face: 'right' } : { x: h0.seat.x, y: top ? rm.rect[1] + 34 : rm.rect[1] + rm.rect[3] - 12, face: top ? 'back' : 'front' }) : {}), dlg: [['A', tint(W.staff.get(id), L[Math.floor(r() * L.length)])]] }); }
       }
     }
     const pick = (r, list, s, e, n) => { const c = list.filter(id => free(id, s, e)), out = []; while (c.length && out.length < n) out.push(c.splice(Math.floor(r() * c.length), 1)[0]); return out; };
@@ -261,7 +262,7 @@ export function stateAt(W, TL, id, T) {
     if (b.kind === 'lunch') return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: '점심 외출' };
     if (b.kind === 'chatted') return at(seat.x, seat.y, true, null, { ...ex, filler: 'chat' });
     if (b.kind === 'stretch') return at(seat.x, seat.y, false, null, { ...ex, cheer: true });
-    if (b.kind === 'window') { const rm = home.room, top = rm.row === 'top'; return at(seat.x, top ? rm.rect[1] + 34 : rm.rect[1] + rm.rect[3] - 12, false, null, { ...ex, cup: true, face: top ? 'back' : 'front', why: '자리 비움' }); }
+    if (b.kind === 'window') return at(b.x, b.y, false, null, { ...ex, cup: true, why: '자리 비움' });
     return at(b.x, b.y, !!b.sit, null, { ...ex, cup: b.kind === 'coffee', talk: b.kind === 'chat' && !!ln, inside: b.kind === 'wc' && !b.stand, ...(b.stand ? { face: 'back' } : {}), why: { coffee: '커피타임', wc: '자리 비움', chat: '옆자리' }[b.kind] });
   }
   return at(seat.x, seat.y, true, null, { type: hash(id + Math.floor(T / 7)) % 3 > 0 }); // 평소에는 자판을 두드리다 쉬다 한다

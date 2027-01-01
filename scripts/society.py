@@ -1140,16 +1140,41 @@ def hires(D):
     import needs
     G = {}
     for h in needs.load():
-        if h["date"] == D.day.isoformat() and h["id"] in D.S and h["by"] in D.S:
+        if h["date"] == D.day.isoformat() and h["by"] in D.S:  # 뽑힌 사람은 다음 근무일에 나오므로 아직 명부에 없다
             G.setdefault((h["by"], h["room"]), []).append(h)
     for (boss, _), hs in G.items():
         m, new, where, why, T = hs[0]["at"], [h["id"] for h in hs], hs[0]["where"], hs[0]["why"], D.S[boss]["title"]
         D.memo(m, boss, "hr_0", f"인력 요청: {where}", f"{why} {len(new)}명을 요청드립니다.", cc=["vc", "hr_3"], att=[("조직도와 현재 인원", "#/org")])
         D.dm(m + 3, "hr_0", boss, [("hr_0", "요청 확인했습니다. 오늘 안으로 채용 절차를 마치겠습니다."), (boss, "고맙습니다. 자리가 비어 있는 동안 불편이 없게 서둘러 주세요."), ("hr_0", "네, 배치까지 제가 직접 챙기겠습니다.")])
-        D.memo(m + 12, "hr_0", "hr_5", "채용 일정", f"{where} {len(new)}명 채용 건입니다. 면접 일정과 입사 안내를 맡아 주세요.")
-        D.memo(m + 18, "hr_5", "hr_0", "Re: 채용 일정", "넵! 면접 일정 잡고 입사 안내 자료 준비해 두겠습니다.")
-        D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(D.S[i]['title'] for i in new)}.", ["hr_0", boss] + new)
-        D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청을 CPO가 승인했다. {', '.join(D.S[i]['title'] + ' ' + D.S[i]['name'] for i in new)}."})
+        m = recruit(D, m + 10, boss, hs)  # 채용 담당 Miru가 서류, 면접, 임원 면접을 거쳐 결재를 받는다
+        D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", ["hr_0", "hr_5", boss])
+        D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청에 따라 서류 심사와 두 차례 면접을 거쳐 CPO가 결재했다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}."})
+
+
+def recruit(D, m, boss, hs):
+    """채용 절차 (취업규칙 제16조). 채용 담당 Miru가 면접위원 두세 명을 꾸리고 늘 직접 들어간다.
+    1차 서류 심사 → 2차 면접(회의실을 빌려서) → 3차 그 라인 임원 면접 → CPO 결재. 돌려주는 것: 결재가 끝난 시각(분)"""
+    S, me, r = D.S, "hr_5", rng("recruit", D.day.isoformat(), hs[0]["id"])
+    if me not in S:
+        return m
+    n, where, dept = len(hs), hs[0]["where"], hs[0].get("dept", "")
+    line = next((x for k, x in (("연구소", "lab_head"), ("퀀트", "qh"), ("기술적", "qh"), ("컴플라이언스", "audit_head"), ("거시", "ce"), ("HR", "vc"), ("행정", "vc"), ("건물", "vc")) if k in dept and x in S), "cio" if "cio" in S else "hr_0")
+    pool, short = n * r.randint(6, 11), n * r.randint(2, 3)
+    D.memo(m, "hr_0", me, "채용 진행", f"{where} {n}명 채용 건입니다. 면접위원을 꾸리고 서류부터 봐 주세요.")
+    D.add(m + 4, "work_start", me, None, f"{where} 지원서 {pool}건을 읽고 {short}명을 추렸습니다.", dur=18, tag="1차 서류 심사")
+    panel = [me] + ([boss] if boss != "hr_0" and boss in S else []) + [r.choice([i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S])]
+    m2 = m + 26
+    room = next((x for x in ("edu_room", "f3_meeting", "f4_meeting", "f5_meeting") if not room_busy(D, x, m2, 25)), "edu_room")
+    D.memo(m + 23, me, panel[1], f"면접 안내: {where}", f"서류를 통과한 {short}명을 {m2 // 60:02d}:{m2 % 60:02d}에 면접합니다. 회의실은 제가 잡아 두었습니다. 면접위원은 {', '.join(S[i]['title'] for i in panel)}입니다.", cc=panel[2:])
+    D.add(m2, "meeting", me, room, "2차 면접을 시작하겠습니다.", dur=25, with_=panel[1:], title=f"{where} 2차 면접", kind="면접",
+          dlg=[["A", f"서류를 통과한 {short}명을 차례로 모십니다. 질문은 맡으신 분야부터 부탁드립니다."], ["0", "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."], ["A", "저는 같이 일할 팀과 맞는지를 보겠습니다."], ["0", f"{n}명으로 좁혔습니다. 임원 면접으로 넘기시죠."]])
+    m3 = m2 + 30
+    D.add(m3, "consult", me, line, f"{where} 최종 후보 {n}명, 3차 임원 면접 부탁드립니다.", dur=10, tag="3차 임원 면접",
+          dlg=[["A", f"{where} 최종 후보 {n}명입니다. 2차 면접 기록을 함께 올립니다."], ["B", "기록은 봤습니다. 제가 직접 만나 보고 답을 드리겠습니다."], ["B", "좋습니다. 이대로 결재 올리세요."]])
+    m4 = m3 + 14
+    D.memo(m4, me, "hr_0", f"채용 품의: {where} {n}명", f"지원 {pool}건 가운데 서류로 {short}명, 2차 면접으로 {n}명을 골랐고 {S[line]['title']}의 3차 면접을 마쳤습니다. 결재 부탁드립니다.", cc=[boss, line])
+    D.add(m4 + 4, "approve", "hr_0", me, "절차대로 했네요. 결재합니다.", dur=1)
+    return m4 - 20
 
 
 def intake(D):

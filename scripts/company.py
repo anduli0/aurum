@@ -12,8 +12,8 @@ X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
 FLOORS = [
     ("13F", "구내식당 · 스카이 라운지", "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지", [
-        ("top", "canteen", "구내식당", "canteen", 620),
-        ("top", "kitchen", "주방", "kitchen", 190),  # 주방장과 조리사가 식당을 맡는다
+        ("top", "canteen", "구내식당", "canteen", 715),  # 주방을 절반으로 줄인 만큼 식탁을 더 놓는다 (오너 지시)
+        ("top", "kitchen", "주방", "kitchen", 95),  # 주방장과 조리사가 식당을 맡는다
         ("top", "cafe_bar", "카페 바", "pantry", 300),
         ("bot", "dining_room", "프라이빗 다이닝룸", "canteen", 420),
         ("bot", "sky_lounge", "스카이 라운지", "lounge", 420),
@@ -462,7 +462,7 @@ def build():
     m["quirk"], m["pride"] = '"넵!", "혹시..."', "작은 일도 끝까지 해내는 게 제 자랑입니다."
     m["speech"] = "대답은 늘 '넵!'으로 한다. 질문이나 부탁은 '혹시...'로 조심스럽게 꺼낸다."
     m["hobby"] = [{"새벽 러닝": "러닝"}.get(h, h) for h in m["hobby"]]
-    m["keywords"] = ["채용 일정 조율", "입사자 안내", "교육 운영 지원", "인사 서류 관리"]  # 맡은 업무만. 경력과 평판은 각자 제자리에
+    m["keywords"] = ["채용 담당 (서류 심사·면접 주관)", "입사자 안내", "교육 운영 지원", "인사 서류 관리"]  # 맡은 업무만. 경력과 평판은 각자 제자리에
     m["bio"] = "고려대 국제학부를 졸업하고 LSE에서 인사·조직 석사를 마쳤다. 부쉐론 HR팀에서 일하다 AURUM으로 옮겼다. 채용 일정과 입사자 안내, 교육 운영을 맡는다."
     m["in_team"] = "HR 막내지만 회사가 가장 기대하는 유망주다. 조용히 일을 똑부러지게 해내 팀에서 귀여움을 받는다."
     m["power"] = max(m["power"], 44)
@@ -676,8 +676,8 @@ def layout_portrait(by):
                 units.append([s_, off])
                 used |= {s_, off}
             elif rid == "canteen" and "kitchen" in size:
-                size["canteen"], size["kitchen"] = [PW - 160, 460], [150, 460]
-                units.append(["canteen", "kitchen"])
+                size["canteen"], size["kitchen"] = [PW, 460], [(PW - 10) // 2, LOW]  # 주방을 절반으로 줄이고 식당이 한 줄을 다 쓴다 (오너 지시)
+                units += [["canteen"], ["kitchen"]]
                 used |= {"canteen", "kitchen"}
             elif rtype == "wc":
                 units.append([r_[1] for r_ in rooms if r_[3] == "wc"])
@@ -685,6 +685,10 @@ def layout_portrait(by):
             else:
                 units.append([rid])
                 used.add(rid)
+        if fid not in BR and sum(max(size[i][1] for i in u) + AISLE + 8 for u in units) > 1700:  # 길어지는 층은 회의실과 탕비실을 반 폭으로 줄여 한 줄에 나란히 둔다 (큰 회의는 다른 층 회의실을 쓴다)
+            for u in units:
+                if len(u) == 1 and kind[u[0]] in ("meeting", "pantry") and u[0] not in GATED.values():
+                    size[u[0]][0] = (PW - 10) // 2
         uw = lambda u: sum(size[i][0] for i in u) + 10 * (len(u) - 1)
         # 2) 줄에 채워 넣는다: 넓은 묶음부터, 들어갈 수 있는 첫 줄에 (빈칸이 가장 적게 남는다)
         lines = []
@@ -712,7 +716,9 @@ def layout_portrait(by):
                 rect = [x, row_y + AISLE, w2, h2]
                 room = {"id": rid, "name": nm[rid], "type": rtype, "row": "bot", "rect": rect, "door": [x + w2 // 2, rect[1]], "cy": row_y + AISLE // 2, "narrow": True}
                 if rtype == "hall" and ln is not lines[-1]:  # 강당은 단상 맞은편(뒤쪽)으로 드나든다: 문을 아래 복도 쪽에 낸다
-                    room.update(row="top", door=[x + 84, rect[1] + h2], cy=row_y + AISLE + row_h + 8 + AISLE // 2)
+                    room.update(row="top", door=[x + w2 - 84, rect[1] + h2], cy=row_y + AISLE + row_h + 8 + AISLE // 2)
+                if rid == "hall_foyer":  # 홀 로비의 문은 왼쪽 복도 가까이에 낸다 (오너 지시)
+                    room["door"] = [x + 44, rect[1]]
                 if rid in staffing.VIBE:
                     v = staffing.VIBE[rid]
                     room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}
