@@ -12,7 +12,7 @@ import feeds
 import flow
 import market
 import quant
-from common import DATA, DISCLAIMER, HORIZONS, now_kst, read_json, write_json
+from common import COMPANY, DATA, DISCLAIMER, HORIZONS, now_kst, read_json, write_json
 
 HZN = {h[0]: h[1] + (" 후" if re.search(r"(주|개월|년)$", h[1]) else "") for h in HORIZONS}
 P = lambda v: f"{v:+.1f}%"
