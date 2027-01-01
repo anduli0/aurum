@@ -18,7 +18,9 @@ export function world(roster, floors) {
   const staff = new Map(roster.staff.map(s => [s.id, s]));
   const room = new Map(), roomFloor = new Map();
   for (const f of floors.floors) for (const r of f.rooms) { room.set(r.id, r); roomFloor.set(r.id, f.id); }
-  const seatOf = id => { const s = staff.get(id); if (!s || !s.seat) return null; const r = room.get(s.seat[0]); return { room: r, seat: r.seats[s.seat[1]], floor: roomFloor.get(r.id) }; };
+  // 손님(면접 지원자)은 자리가 없다. 1층 라운지의 빈 곳이 기다리는 자리다
+  const wait = s => { const r = room.get('client_lounge') || floors.floors.find(f => f.id === '1F').rooms[0]; return { room: r, seat: { x: r.rect[0] + 50 + (s.k % 6) * 46, y: r.rect[1] + 110 + Math.floor(s.k / 6) * 44 }, floor: roomFloor.get(r.id) }; };
+  const seatOf = id => { const s = staff.get(id); if (s?.guest) return wait(s); if (!s || !s.seat) return null; const r = room.get(s.seat[0]); return { room: r, seat: r.seats[s.seat[1]], floor: roomFloor.get(r.id) }; };
   const lobby = floors.floors.find(f => f.id === '1F'), lab = floors.floors.find(f => f.id === 'A1');
   const mid = f => f.corridor[0] + f.corridor[1] / 2, G = f => f.gate || [f.w - 34, mid(f)], L = f => f.spine ? [f.elevator[0], f.elevator[1] + 34] : [40, mid(f)]; // 세로 배치에서는 층 자료의 정문·엘리베이터 자리를 쓴다
   // 연구소는 독립성을 위해 별관 A1에 따로 정문을 둔다. 연구소 사람은 그 문으로 드나든다
@@ -27,6 +29,12 @@ export function world(roster, floors) {
 }
 
 // 이벤트 → 구간. role: 연출 종류, me: 대본에서 이 사람의 배역(A 보고자, B 상대, 숫자 참석자)
+// 그날의 손님을 세계에 들인다 (전날 손님은 내보낸다)
+export function guests(W, ev) {
+  for (const [i, s] of W.staff) if (s.guest) W.staff.delete(i);
+  for (const e of ev) (e.guests || []).forEach((g, k) => W.staff.set(g.id, { ...g, guest: true, k, arrive: mins(e.t) - 14, leave: mins(e.t) + (e.dur || 16) + 2, dept: '지원자', rank: '지원자', room: 'client_lounge', personality: [] }));
+}
+
 export function timeline(W, ev, day) {
   const by = new Map(), marks = [], tables = new Map(); // tables: 방마다 탁자를 쓰는 시간
   const put = (id, iv) => { if (!W.staff.has(id)) return; if (!by.has(id)) by.set(id, []); by.get(id).push(iv); };
@@ -44,6 +52,7 @@ export function timeline(W, ev, day) {
       case 'meeting': case 'rally':
         put(e.actor, { ...base, role: e.type === 'rally' ? 'podium' : 'present', at: e.target });
         (e.with || []).forEach((p, i) => put(p, { ...B, role: e.type === 'rally' ? 'cheer' : 'meet', at: e.target, chair: i, me: String(i) }));
+        (e.guests || []).forEach((g, i) => put(g.id, { ...B, s: s - 5, role: 'meet', at: e.target, chair: (e.with || []).length + i, me: 'g' + i })); // 안내를 받아 조금 먼저 걸어온다
         break;
       case 'report_queue': put(e.actor, { ...base, role: 'queue', at: e.target }); break;
       case 'report': put(e.actor, { ...base, role: 'office', at: e.target }); put(e.target, { ...B, role: 'listen', mood: 'stern' }); break;
@@ -86,6 +95,7 @@ export function timeline(W, ev, day) {
 // 근무 구간 목록 [출근, 퇴근]. 야간조(nights: 월=0…금=4)는 그날 밤에 나와 다음 날 새벽에 간다.
 function presence(W, TL, id) {
   const s = W.staff.get(id), l = TL.by.get(id) || [], r = rand('pres', id, TL.day), wd = TL.wd, out = [];
+  if (s.guest) return [[s.arrive, s.leave]];
   if (s.tz_off != null) { // 해외 지사: 현지 08:40~18:20 근무를 KST로 옮긴다. 현지 어제와 오늘 두 날을 본다
     for (const back of [0, 1]) {
       const lwd = (wd - back + 7) % 7; if (lwd === 0 || lwd === 6) continue;
@@ -139,7 +149,7 @@ function buildBreaks(W, TL) {
     for (let i = 0; i < n; i++) { const c = L[(Math.floor(k * n) + i) % n]; if (used.some(u => u.rid === c.rid && (u.ti != null && u.x == null ? u.ti === c.ti : u.x === c.x && u.y === c.y) && u.s < e + 2 && u.e > s - 2)) continue; used.push({ rid: c.rid, x: c.x, y: c.y, s, e }); return { x: c.x, y: c.y, floor: c.floor, face: c.face }; }
     return {}; };
   for (const f of W.floors) {
-    const ids = [...W.staff.values()].filter(s => W.seatOf(s.id)?.floor === f.id && !W.seatOf(s.id).seat.screen).map(s => s.id);
+    const ids = [...W.staff.values()].filter(s => !s.guest && W.seatOf(s.id)?.floor === f.id && !W.seatOf(s.id).seat.screen).map(s => s.id);
     if (!ids.length) continue;
     const pantry = f.rooms.find(r => r.type === 'pantry') || f.rooms.find(r => r.type === 'lounge'), wcs = f.rooms.filter(r => r.type === 'wc');
     for (const id of ids) { // 점심, 화장실, 기지개
@@ -214,6 +224,7 @@ export function stateAt(W, TL, id, T) {
     const N = s.nights || [], next = pres.find(([a]) => a > T);
     return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: next ? (next[0] > 1200 ? '야간조' : '출근 전') : N.includes(TL.wd - 2) ? '야간 근무 후 휴무' : '퇴근' };
   }
+  if (s.guest && !iv) return { floor: home.floor, x: seat.x, y: seat.y, sit: false, why: '면접 대기' };
   const say = iv ? lineOf(iv, iv.ev.dlg, T) : fx ? lineOf(fx, fx.ev.dlg, T) : null;
   const at = (x, y, sit, floor, extra) => ({ floor: floor ?? home.floor, x, y, sit, iv, fx, say, mood: (iv && iv.mood) || (fx && fx.mood), ...extra });
   if (iv) {
@@ -288,7 +299,7 @@ function localHour(s, T) {
 // 빌딩 화면용: 층별 인원과 진행 업무
 export function floorSummary(W, TL, T) {
   const out = new Map(W.floors.map(f => [f.id, { present: 0, tasks: [] }]));
-  for (const id of W.staff.keys()) {
+  for (const id of W.staff.keys()) { if (W.staff.get(id).guest) continue;
     const st = stateAt(W, TL, id, T);
     if (!st || st.away) continue;
     if (st.screen) { if (st.on) out.get(st.floor).present++; } else out.get(st.floor).present++;

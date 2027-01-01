@@ -1,5 +1,5 @@
 import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick } from './util.js';
-import { world, timeline, stateAt, mins, hm, hash, PACE } from './sim.js';
+import { world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
@@ -584,6 +584,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const f = await api(`events/${st.day}.json`).catch(() => ({ real: [], demo: [] }));
     evs = [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t));
     WK = await api(`work/${st.day}.json`).catch(() => ({ products: [] }));
+    guests(W, evs);
     TL = timeline(W, evs, st.day);
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
@@ -649,13 +650,12 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   main.querySelector('#lab').onchange = e => st.labels = e.target.checked;
 
   // 이 층에 나타날 수 있는 직원
-  const candidates = [...W.staff.keys()];
 
   const a0 = (id, T) => W.seatOf(id).floor === '1F' && TL.pres.get(id).some(([a]) => T - a < 3 && T >= a); // 1층 직원은 정문으로 들어온다
   function update(T, dt) {
     const jump = lastT == null || Math.abs(T - lastT) > 8;
     const sp = 52 * Math.min(8, Math.max(1, st.speed / 4)); // 걷는 속도 (조금 느리게)
-    for (const id of candidates) {
+    for (const id of W.staff.keys()) {
       const s = W.staff.get(id), home = W.seatOf(id); if (!home) continue;
       const S0 = stateAt(W, TL, id, T); if (!S0) continue;
       const here = !S0.away && S0.floor === fid && !S0.screen;
@@ -806,10 +806,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const out = ROOMBOX && (a.x < ROOMBOX[0] - 4 || a.x > ROOMBOX[2] + 4 || a.y < ROOMBOX[1] - 4 || a.y > ROOMBOX[3] + 24); // 방에 들어가 있으면 방 밖 사람의 이름표와 말은 띄우지 않는다
       const ly = named && !out ? label(c, a.x, topY - 2, s, hov, tags, nOver) : null;
       if (fav.has(a.id)) { c.font = '700 13px "Pretendard Variable"'; c.textAlign = 'center'; c.lineWidth = 2.5; c.strokeStyle = '#fff'; c.strokeText('★', a.x + 13, topY + 8); c.fillStyle = '#e8a317'; c.fillText('★', a.x + 13, topY + 8); } // 관심 직원
-      if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#c9524a'; rr(c, a.x - 20, topY - 15, 40, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, topY - 5.4); }
+      if (S0.tag && !a.moving) { c.font = '700 9.4px "Pretendard Variable"'; c.fillStyle = '#c9524a'; rr(c, a.x - 20, topY - 8, 40, 13, 6); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(S0.tag, a.x, topY + 1.6); } // 머리 바로 위에 붙인다
       soft.push([a.x - 12, topY + 3, 24, 26]);
       if (a.moving) continue;
-      const y = (ly ?? topY) - 2 - (S0.tag ? 15 : 0);
+      const y = (ly ?? topY) - 2 - (S0.tag ? 8 : 0);
       if (out) continue;
       if (tags.slice(0, nOver).some(([bx, by, bw, bh]) => a.x > bx && a.x < bx + bw && a.y - 20 > by && a.y - 20 < by + bh)) continue; // 미니맵 같은 창에 가려진 사람의 말은 띄우지 않는다
       if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title]);

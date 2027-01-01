@@ -90,6 +90,9 @@ def said():
 def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), related=(), approver="qh", extra=None, reviewer=None, facts=COMMON):
     """기안. 회사 이름으로 나가는 리포트는 여기서 바로 발행되지 않고 결재선(flow.py)에 오른다.
     facts: 검토자가 물을 만한 것과 작성자가 확인해 둔 답 [(질문, 보강할 문장, 이미 들어 있는지 볼 말)]"""
+    rank = {s["id"]: s["rank"] for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]}
+    if reviewer and rank.get(reviewer) == rank.get(author):  # 동급자끼리는 보고하지 않는다. 검토도 결재권자가 한다
+        reviewer = None
     return flow.start(rid, kind, kind_name, title, author, body, sources, tickers, related, reviewer or approver, approver, facts, extra)
 
 
@@ -320,7 +323,7 @@ def macro_rep(stocks):
 ## 출처
 """
     return publish(f"macro-{m['SPX']['d'][-1]}-{STYLE}", "trends", "거시 리포트", title, "head_macro", body, [{"n": 1, "name": "Yahoo Finance", "what": "지수·금리·환율·원자재 일봉", "url": "https://finance.yahoo.com/markets/"}],
-                   [s["ticker"] for s, _ in B[:3]], [], "cio", reviewer="ce", facts=one_day("S&P 500", m["SPX"]["c"]))
+                   [s["ticker"] for s, _ in B[:3]], [], "ce", facts=one_day("S&P 500", m["SPX"]["c"]))  # 거시과장이 쓰고 그 라인의 수석 이코노미스트가 검토와 결재를 한다
 
 
 READ = {  # 주제별로 '무엇을 노린 말인가'를 볼 때 던지는 질문과 확인 신호. 해석은 모두 가설(등급 C)
@@ -461,7 +464,7 @@ def daily(stocks, desks, bt, vo, day, prev_rows):
     mover = f"{m0[0]['name']} {P(c0)}"
     return publish(f"daily-{day.isoformat()}-{STYLE}", "daily", "AURUM 데일리", f"{up}종목 오르고 {len(R) - up}종목 내린 하루, 가장 크게 움직인 종목은 {mover}", "cio", body,
                    [{"n": 1, "name": "Yahoo Finance", "what": "종목별 일봉", "url": "https://finance.yahoo.com/"}, {"n": 2, "name": "Yahoo Finance", "what": "금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}],
-                   [x[0]["ticker"] for x in R], [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["12m"]["median"], "p_up": x[1]["12m"]["p_up"]} for x in R[:5]], "vc", reviewer="ce", facts=one_day(m0[0]["name"], m0[2]["c"]))
+                   [x[0]["ticker"] for x in R], [{"ticker": x[0]["ticker"], "hz": "12m", "median": x[1]["12m"]["median"], "p_up": x[1]["12m"]["p_up"]} for x in R[:5]], "chairman", reviewer="vc", facts=one_day(m0[0]["name"], m0[2]["c"]))  # CIO가 쓰고 부회장이 검토해 회장이 결재한다 (같은 C-Level끼리는 보고하지 않는다)
 
 
 BANNED = ["사야 한다", "팔아야 한다", "매수하라", "반드시 오른다", "확실하다", "무조건", "보장", "강력 추천", "급등 임박", "놓치면", "귀추가 주목", "지켜볼 필요가 있다",

@@ -395,8 +395,8 @@ export async function viewStatus(main) {
   let s; try { s = await api('status.json'); } catch (e) { return loadErr(main, e.message); }
   main.innerHTML = `<div class="eyebrow">운영 · ${kstDate(s.date)}</div><h1 class="title">운영</h1>
     <p class="muted">마지막 실행 ${kstTime(s.generated_at)} KST.</p>
-    <div class="grid2"><div><h2 class="sec"><span class="rn">I</span>오늘 근무 블록</h2><table class="t"><tr><th>블록</th><th>예정</th><th>실제 시작</th><th>상태</th><th>AI</th></tr>
-      ${s.blocks.map(b => `<tr><td>${esc(b.name)}${b.note ? `<div class="small faint">${esc(b.note)}</div>` : ''}</td><td class="num small">${esc(b.plan)}</td><td class="num small">${b.start || '—'}</td><td><span class="st ${b.status}">${esc(b.status)}</span></td><td class="small">${b.ai ? '사용' : '없음'}</td></tr>`).join('')}</table></div>
+    <div class="grid2"><div><h2 class="sec"><span class="rn">I</span>오늘 근무 블록</h2><table class="t"><tr><th>블록 · 예정과 실제 시작</th><th>상태</th><th>AI</th></tr>
+      ${s.blocks.map(b => `<tr><td>${esc(b.name)}${b.note ? `<div class="small faint">${esc(b.note)}</div>` : ''}<div class="num small">예정 ${esc(b.plan)}${b.start ? ` · 시작 ${b.start}` : ''}</div></td><td><span class="st ${b.status}">${esc(b.status)}</span></td><td class="small" style="white-space:nowrap">${b.ai ? '사용' : '없음'}</td></tr>`).join('')}</table></div>
     <div><h2 class="sec"><span class="rn">II</span>비서실 브리핑</h2><ol class="brief">${s.briefing.map(l => `<li>${esc(l)}</li>`).join('')}</ol>
       <h2 class="sec" style="margin-top:26px"><span class="rn">III</span>데이터 제공처</h2><table class="t">${s.providers.map(p => `<tr><td>${esc(p.name)}</td><td><span class="st ${p.state}">${esc(p.state)}</span></td><td class="num small faint">${p.last ? kstTime(p.last) : ''} ${esc(p.detail || '')}</td></tr>`).join('')}</table></div></div>
     <hr class="rule"><h2 class="sec"><span class="rn">IV</span>실행 기록 (마지막 실행)</h2>

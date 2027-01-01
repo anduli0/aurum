@@ -1189,9 +1189,23 @@ def recruit(D, m, boss, hs, rid=None, brisk=False):
     if rid and (D.cut is None or D.cut >= m2 + d2 + 14):  # 면접이 끝나면 녹화가 남는다
         import interview
         D.recs = getattr(D, "recs", set()) | {interview.record(rid, at(D.day, m2), room, where, where, panel, line, hs, S, pool, short, d2)}
+    import company
+    guides = [i for i in S if S[i].get("room") == "info_desk"] or [i for i in ("admin_1", "admin_2", "admin_0") if i in S]
     for q in range(k):
         c, z = min(6, short - q * 6), q % nr
-        D.add(slot(q), "meeting", chairs[z], free[z], "2차 면접을 시작하겠습니다.", dur=d2, with_=panel[1:] if z == 0 else [], title=f"{where} 2차 면접" + (f" {q + 1}조" if k > 1 else ""), kind="면접", **({"rec": rid} if q == 0 else {}),
+        gs = []  # 지원자는 직원이 아니라 손님이다: 1층 라운지에서 기다리다 안내를 받아 면접장으로 온다 (층 화면에 그려진다)
+        for j in range(c):
+            g = r.choice("mf")
+            nm = f"{r.choice(company.FIRST_M if g == 'm' else company.FIRST_F)} {r.choice(company.LAST)}"
+            gs.append({"id": f"g-{rid}-{q}-{j}", "name": nm, "title": "지원자 " + nm.split(" ")[0], "look": company.staffing.look(g, False, r)})
+        if q < nr:  # 면접위원은 먼저 와서 앉아 기다린다
+            for p in [chairs[z]] + (panel[1:] if z == 0 else []):
+                D.add(slot(q) - 8, "work_start", p, free[z], "면접장에서 지원자를 기다립니다.", dur=8, tag="면접 준비")
+        if guides:
+            gd = guides[z % len(guides)]
+            D.add(slot(q) - 9, "work_start", gd, "client_lounge", "면접 보러 오신 분들, 면접장으로 모시겠습니다.", dur=4, tag="면접 안내")
+            D.add(slot(q) - 5, "work_start", gd, free[z], "이쪽입니다. 안에서 기다리고 계십니다.", dur=5, tag="면접 안내")
+        D.add(slot(q), "meeting", chairs[z], free[z], "2차 면접을 시작하겠습니다.", dur=d2, with_=panel[1:] if z == 0 else [], title=f"{where} 2차 면접" + (f" {q + 1}조" if k > 1 else ""), kind="면접", guests=gs, **({"rec": rid} if q == 0 else {}),
               dlg=[["A", (f"서류를 통과한 {short}명 가운데 {q + 1}조 {c}명을 모십니다." if k > 1 else f"서류를 통과한 {short}명을 차례로 모십니다.") + " 질문은 맡으신 분야부터 부탁드립니다."]] +
                   ([["0", "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."], ["A", "저는 같이 일할 팀과 맞는지를 보겠습니다."], ["0", f"{n}명으로 좁혔습니다. 임원 면접으로 넘기시죠." if q >= k - nr else "이 조에서 눈에 띈 분은 표시해 두었습니다. 다음 조 모시죠."]] if z == 0 else [["A", "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."]]))
     m2 = slot(k - 1)
