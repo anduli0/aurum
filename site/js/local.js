@@ -13,8 +13,16 @@ const ART = {
   NYC(c, x, y) { frame(c, x, y, 130, 34, '#f0c98f'); skyline(c, x, y, 130, 34, '#2f3a48', 3); c.fillStyle = '#2f3a48'; c.fillRect(x + 60, y + 6, 8, 28); poly(c, '#2f3a48', [[x + 60, y + 6], [x + 64, y - 1], [x + 68, y + 6]]); },
   FRA(c, x, y) { frame(c, x, y, 130, 34, '#dbe4ec'); for (let i = 0; i < 4; i++) { const X = x + 8 + i * 22; c.fillStyle = '#f3ead8'; c.fillRect(X, y + 14, 18, 20); poly(c, '#8a3b2a', [[X - 2, y + 14], [X + 9, y + 4], [X + 20, y + 14]]); c.strokeStyle = '#4a3324'; c.lineWidth = 1; c.strokeRect(X, y + 14, 18, 20); c.beginPath(); c.moveTo(X, y + 14); c.lineTo(X + 18, y + 34); c.moveTo(X + 18, y + 14); c.lineTo(X, y + 34); c.stroke(); }
     skyline(c, x + 96, y, 34, 34, '#5d6f80', 4); },
-  SIN(c, x, y) { frame(c, x, y, 130, 34, '#f2b88a'); c.fillStyle = '#4b5a6a'; for (const X of [44, 62, 80]) c.fillRect(x + X, y + 8, 7, 26); c.fillRect(x + 40, y + 5, 52, 4); c.fillStyle = '#2f7a5a';
-    for (const X of [14, 112]) { c.fillRect(x + X, y + 16, 2, 18); for (const a of [-1, -.4, .4, 1]) { c.beginPath(); c.ellipse(x + X + 1 + a * 5, y + 15 + Math.abs(a) * 2, 6, 2, a * .5, 0, 7); c.fill(); } } },
+  // 마리나 베이의 세 동짜리 호텔: 아래로 벌어지는 건물 셋 위에 배 모양 옥상 정원이 얹히고, 뱃머리는 왼쪽 밖으로 길게 나온다
+  SIN(c, x, y) { frame(c, x, y, 130, 40, '#f2b88a'); c.save(); c.beginPath(); c.rect(x, y, 130, 40); c.clip();
+    c.fillStyle = '#f7cfa4'; c.beginPath(); c.arc(x + 108, y + 15, 6, 0, 7); c.fill(); c.fillStyle = '#7fb0c4'; c.fillRect(x, y + 33, 130, 7); c.fillStyle = 'rgba(255,255,255,.5)'; for (const X of [8, 30, 66, 96, 116]) c.fillRect(x + X, y + 36, 9, .9);
+    for (const X of [38, 59, 80]) { // 한 동은 앞뒤 두 장이 위에서 만나고 아래에서 벌어진다
+      c.fillStyle = '#eef3f5'; c.beginPath(); c.moveTo(x + X + 2, y + 13); c.lineTo(x + X + 12, y + 13); c.quadraticCurveTo(x + X + 12.5, y + 25, x + X + 16, y + 34); c.lineTo(x + X - 1, y + 34); c.quadraticCurveTo(x + X + 2, y + 24, x + X + 2, y + 13); c.fill();
+      c.fillStyle = '#5d7f93'; for (let k = 0; k < 7; k++) c.fillRect(x + X + 2.6 - k * .25, y + 15 + k * 2.7, 9 + k * .55, 1.2); c.strokeStyle = '#9fb4bf'; c.lineWidth = .6; c.beginPath(); c.moveTo(x + X + 7, y + 13); c.quadraticCurveTo(x + X + 7.4, y + 25, x + X + 8.5, y + 34); c.stroke(); }
+    c.fillStyle = '#34495a'; c.beginPath(); c.moveTo(x + 20, y + 8.2); c.quadraticCurveTo(x + 62, y + 10.4, x + 101, y + 8.4); c.quadraticCurveTo(x + 100, y + 13.6, x + 92, y + 13.8); c.lineTo(x + 40, y + 13.8); c.quadraticCurveTo(x + 27, y + 13, x + 20, y + 8.2); c.fill(); // 배
+    c.fillStyle = '#f4f7f8'; c.beginPath(); c.moveTo(x + 20, y + 8.2); c.quadraticCurveTo(x + 62, y + 10.4, x + 101, y + 8.4); c.lineTo(x + 100.6, y + 9.8); c.quadraticCurveTo(x + 62, y + 11.8, x + 22.5, y + 9.7); c.fill(); // 난간
+    for (const X of [36, 43, 50, 64, 71, 85, 92]) { c.fillStyle = '#7a5a3c'; c.fillRect(x + X, y + 5.6, .8, 3.6); c.fillStyle = '#2f7a5a'; c.beginPath(); c.ellipse(x + X + .4, y + 5.2, 2.6, 1.7, 0, 0, 7); c.fill(); } // 옥상의 나무
+    c.restore(); },
   HCM(c, x, y) { frame(c, x, y, 130, 34, '#f6e4c2'); for (let i = 0; i < 6; i++) { const X = x + 12 + i * 21, col = ['#d7322b', '#f2b322'][i % 2]; c.strokeStyle = '#5a3a20'; c.lineWidth = .6; c.beginPath(); c.moveTo(X, y); c.lineTo(X, y + 8); c.stroke();
     c.fillStyle = col; c.beginPath(); c.ellipse(X, y + 15, 7, 8, 0, 0, 7); c.fill(); c.fillStyle = '#5a3a20'; c.fillRect(X - 3, y + 6, 6, 2); c.fillRect(X - 3, y + 22, 6, 2); } },
   SHA(c, x, y) { frame(c, x, y, 130, 34, '#f1cfa8'); skyline(c, x, y, 130, 34, '#6b4e7a', 7); c.fillStyle = '#c23a5a'; c.beginPath(); c.arc(x + 66, y + 22, 4, 0, 7); c.fill(); c.beginPath(); c.arc(x + 66, y + 10, 3, 0, 7); c.fill(); c.fillStyle = '#6b4e7a'; c.fillRect(x + 65, y, 2, 34); },

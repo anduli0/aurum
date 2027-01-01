@@ -62,7 +62,7 @@ def deadlines(out):
 
 
 NL = chr(10)
-nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", s or ""))
+nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", re.sub(r"\[도표 ?\d+\]", "", s or "")))  # 도표 번호는 수치가 아니다
 sents = lambda body: [x.strip() for ln in body.split(NL) if ln.strip() and not ln.startswith(("#", "|", "-", "[", "::")) for x in re.split(r"(?<=다\.)\s+", ln.strip()) if x.strip()]
 
 

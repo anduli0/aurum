@@ -261,17 +261,28 @@ function graph(line) {
   const T = ticks(Math.min(0, ...V), Math.max(0, ...V)), lo = T[0], hi = T.at(-1), at = v => (v - lo) / (hi - lo) * 100, grid = T.map(v => `<s style="left:${at(v)}%" class="${v === 0 ? 'z' : ''}"></s>`).join('');
   return `<figure class="gr">${cap}${L.map((x, i) => `<div class="gr-r"><span>${esc(x.n)}</span><div>${grid}<i class="${x.v < 0 ? 'neg' : ''}" style="left:${at(Math.min(0, x.v))}%;width:${Math.max(.8, Math.abs(at(x.v) - at(0)))}%;opacity:${/^20\d\d/.test(x.n) ? .5 + .5 * (i + 1) / L.length : 1}"></i></div><b>${esc(x.t)}</b></div>`).join('')}<div class="gr-r ax"><span>${esc(unit)}</span><div class="gr-ax">${T.map(v => `<span style="left:${at(v)}%">${tk(v)}</span>`).join('')}</div><b></b></div>${foot}</figure>`;
 }
+// 도표 번호: 그래프와 표에 차례로 [도표 n] 을 달고, 그것을 설명하는 문단에도 같은 번호를 단다 (글쓴이가 직접 적었으면 그대로)
+function figures(lines) {
+  const at = new Map(), ref = new Map(), plain = i => lines[i]?.trim() && !/^(::|\||## |- |\[\d+\])/.test(lines[i]), F = [];
+  lines.forEach((l, i) => { if (l.startsWith('::') ? graph(l).startsWith('<figure') : l.startsWith('|') && !lines[i - 1]?.startsWith('|')) { let e = i; if (l.startsWith('|')) while (lines[e + 1]?.startsWith('|')) e++; F.push([i, e]); at.set(i, F.length); } });
+  F.forEach(([s, e], k) => { const n = k + 1; if (lines.some(l => !l.startsWith('::') && new RegExp(`\\[도표 ?${n}\\]`).test(l))) return;
+    let p = s - 1, q = e + 1; while (p >= 0 && !lines[p].trim()) p--; while (q < lines.length && !lines[q].trim()) q++;
+    const to = plain(e + 1) ? e + 1 : plain(p) ? p : plain(q) ? q : -1; if (to >= 0) ref.set(to, [...(ref.get(to) || []), n]); }); // 바로 붙은 설명, 앞 문단, 뒤 문단 차례로 찾는다
+  return { at, ref };
+}
 function md(src, sources) {
-  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<a class="fn" href="#src-$1" data-fn="$1">[$1]</a>');
-  const out = []; let list = false, tb = null;
-  const flush = () => { if (tb) { const [h0, ...r] = tb; out.push(`<div class="scroll-x"><table class="t">${`<tr>${h0.map((x, i) => `<th class="${i ? 'n' : ''}">${inl(x)}</th>`).join('')}</tr>`}${r.map(l => `<tr>${l.map((x, i) => `<td class="${i ? 'n' : ''}">${inl(x)}</td>`).join('')}</tr>`).join('')}</table></div>`); tb = null; } };
-  for (const line of src.split('\n')) {
-    if (line.startsWith('|')) { if (!/^\|[\s|-]+$/.test(line)) (tb = tb || []).push(line.split('|').slice(1, -1).map(x => x.trim())); continue; }
+  const fig = n => `<a class="fn fig" role="button" tabindex="0" data-fig="${n}">[도표 ${n}]</a>`;
+  const inl = s => esc(s).replace(/\[도표 ?(\d+)\]/g, (m, n) => fig(n)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<a class="fn" href="#src-$1" data-fn="$1">[$1]</a>');
+  const out = []; let list = false, tb = null, no = 0;
+  const flush = () => { if (tb) { const [h0, ...r] = tb; out.push(`<figure class="gr tb" id="fig-${no}"><figcaption><span>[도표 ${no}]</span> ${esc(h0.length > 1 && h0[0] ? `${h0[0]}별 ${h0.slice(1, 4).join(', ')}` : h0.join(' '))}</figcaption><div class="scroll-x"><table class="t">${`<tr>${h0.map((x, i) => `<th class="${i ? 'n' : ''}">${inl(x)}</th>`).join('')}</tr>`}${r.map(l => `<tr>${l.map((x, i) => `<td class="${i ? 'n' : ''}">${inl(x).replace(/~/g, '~<wbr>').replace(/(\d+(?:개월|주|년|일)) (후|전)/g, '$1&nbsp;$2')}</td>`).join('')}</tr>`).join('')}</table></div></figure>`); tb = null; } };
+  const lines = src.split('\n'), { at, ref } = figures(lines);
+  for (const [i, line] of lines.entries()) {
+    if (line.startsWith('|')) { if (at.has(i)) no = at.get(i); if (!/^\|[\s|-]+$/.test(line)) (tb = tb || []).push(line.split('|').slice(1, -1).map(x => x.trim())); continue; }
     flush();
-    if (line.startsWith('::')) { if (list) { out.push('</ul>'); list = false; } out.push(graph(line)); continue; }
+    if (line.startsWith('::')) { if (list) { out.push('</ul>'); list = false; } const g = graph(line); out.push(at.has(i) ? g.replace('<figure class="gr">', `<figure class="gr" id="fig-${at.get(i)}">`).replace('<figcaption>', `<figcaption><span>[도표 ${at.get(i)}]</span> `) : g); continue; }
     if (line.startsWith('## ')) { if (list) { out.push('</ul>'); list = false; } out.push(`<h2>${inl(line.slice(3))}</h2>`); }
     else if (line.startsWith('- ')) { if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${inl(line.slice(2))}</li>`); }
-    else if (line.trim()) { if (list) { out.push('</ul>'); list = false; } out.push(line.startsWith('핵심 요약') ? `<p class="lead">${inl(line)}</p>` : `<p>${inl(line)}</p>`); }
+    else if (line.trim()) { if (list) { out.push('</ul>'); list = false; } const r = (ref.get(i) || []).map(fig).join(' '); out.push(`<p${line.startsWith('핵심 요약') ? ' class="lead"' : ''}>${inl(line)}${r ? ' ' + r : ''}</p>`); }
   }
   flush(); if (list) out.push('</ul>');
   return out.join('');
@@ -300,6 +311,7 @@ export async function viewReport(main, id) {
         <p class="route">보고 경로 · ${ap.map(a => `${esc(roleOf(a.step, r.kind))} ${esc(S.get(a.who)?.title || '')}`).join(' → ')}</p>` : ''; })()}</article>
     <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월 후', '3m': '3개월 후', '12m': '12개월 후' })[x.hz] : ''}</span><span class="num">${x.p_up ? prob(x.p_up) : '→'}</span></a>`).join('')}</div>
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)} <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">링크</a></li>`).join('')}</ol></div></aside></div>`;
+  main.querySelectorAll('[data-fig]').forEach(a => a.onclick = () => { const f = main.querySelector(`#fig-${a.dataset.fig}`); if (!f) return; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.classList.add('found'); setTimeout(() => f.classList.remove('found'), 2400); });
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   const rec = main.querySelector('#rec'); if (rec) rec.onclick = () => import('./report.js').then(m => m.playReport(r, S));
   main.querySelectorAll('[data-replay]').forEach(sg => sg.onclick = () => import('./report.js').then(m => m.playReport(r, S))); // 도장을 누르면 보고 과정을 녹화로 다시 본다 (결재 기록은 그 아래에 함께 나온다)
