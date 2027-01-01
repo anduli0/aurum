@@ -125,6 +125,7 @@ def main(offline=False):
     report = step("퀀트 일보 작성", "quant_2", "quant_room", lambda: quant_report(t0, stocks, bt))
     desks = {d["id"]: d for d in uni["desks"]}
     made = step("예측 리포트 작성", "quant_2", "quant_room", lambda: reports.write_all([s for s in stocks if market.load(s["ticker"])], desks, bt, t0.date()))
+    made = (made or []) + (step("연구 노트 접수", "lab_deputy", "library", lambda: reports.research_notes(t0.date())) or [])
     drafts = len(made) + bool(report)
     if drafts:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "admin_2", "library",

@@ -87,6 +87,24 @@ def said():
     return {k: [x for x in v if isinstance(x, dict) and str(x.get("url", "")).startswith("https://") and str(x.get("at", ""))[:10] >= since and len(str(x.get("said", ""))) >= 12][:3] for k, v in d.items() if isinstance(v, list)}
 
 
+def research_notes(day):
+    """연구실장이 쓴 연구 노트를 보고 절차에 올린다: 연구소 부소장 검토, 연구소장 결재. 글은 에이전트가 쓴 그대로다."""
+    import agents
+    S = {s["id"]: s for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]}
+    made = []
+    for i, d in sorted(((agents.load(day) or {}).get("people") or {}).items()):
+        n = d.get("note")
+        if not n or i not in S or "lab_head" not in S:
+            continue
+        body = n["body"].strip() + (f"\n\n## 이 노트가 말하지 못하는 것\n{n['limits']}\n" if n.get("limits") else "\n")
+        r = publish(f"research-{day.isoformat()}-{i}", "research", f"연구 노트 · {S[i]['title'].replace(' 연구실장', '')}", n["title"], i, body,
+                    [{"n": 1, "name": "AURUM 사내 자료", "what": "그날의 시세·거시·보도 집계와 회사 성적", "url": "#/status"}], [], [], "lab_head", reviewer="lab_deputy" if "lab_deputy" in S else None,
+                    facts=[["이 노트가 회사 예측에 어떻게 쓰이는지 적었습니까?", "이 노트는 연구 기록이다. 회사 예측에 반영할지는 퀀트와 위원회가 따로 정한다.", "연구 기록이다"]])
+        if r:
+            made.append(i)
+    return made
+
+
 def publish(rid, kind, kind_name, title, author, body, sources, tickers=(), related=(), approver="qh", extra=None, reviewer=None, facts=COMMON):
     """기안. 회사 이름으로 나가는 리포트는 여기서 바로 발행되지 않고 결재선(flow.py)에 오른다.
     facts: 검토자가 물을 만한 것과 작성자가 확인해 둔 답 [(질문, 보강할 문장, 이미 들어 있는지 볼 말)]"""

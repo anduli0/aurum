@@ -212,7 +212,7 @@ export async function viewReports(main) {
   const empty = { all: ['리포트 없음', ''], daily: ['AURUM 데일리는 아직 발행 전입니다', '결재선(애널리스트 → 수석 → 과장 → C-Level → 컴플라이언스 → 부회장 → 회장)은 로드맵 3단계에서 가동됩니다.'],
     notes: ['애널리스트 노트 없음', '종목 담당 수석이 쓴 예측 노트가 결재를 마치면 여기에 나옵니다.'],
     trends: ['동향 보고 없음', '일일 종합(규제·뉴스, 거시), 해외 사무소 주간 동향, 주간 외신 동향은 3단계와 6단계에서 가동됩니다.'],
-    research: ['연구 노트 없음', '연구소는 아직 연구 노트를 내지 않습니다. 연구 노트 세미나의 기록은 사내 회의록에 있습니다.'] };
+    research: ['연구 노트 없음', '연구실장 아홉 명이 요일을 나눠 한 주에 한 편씩 씁니다. 부소장 검토와 연구소장 결재를 마치면 여기에 실립니다.'] };
   main.innerHTML = `<div class="eyebrow">리포트</div><h1 class="title">리포트</h1>
     ${tabsHtml(tabs, 'all')}<div id="list"></div>`;
   const draw = k => {
