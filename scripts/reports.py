@@ -19,6 +19,20 @@ P = lambda v: f"{v:+.1f}%"
 money = lambda v, cur: f"{'€' if cur == 'EUR' else '$'}{v:,.2f}"
 
 
+def band_table(L, cur, hs):
+    """가격 범위 예측표 (사내 양식, 업무지침 19). 발행한 분포(가운데 값과 절반 확률 범위)에서 10%·30% 자리를 읽는다. 새 예측을 만드는 것이 아니다."""
+    from statistics import NormalDist
+    q = lambda h, p: money(h["median"] * math.exp(NormalDist().inv_cdf(p) * math.log(h["hi"] / h["median"]) / quant.ZB), cur)
+    rows = "\n".join(f"| {HZN[h]} | {q(L[h], .1)} | {q(L[h], .3)} | {money(L[h]['median'], cur)} | {q(L[h], .7)} | {q(L[h], .9)} |" for h in hs if h in L and L[h].get("median") and L[h].get("hi", 0) > L[h]["median"])
+    return f"""가격 범위 예측표
+
+| 기간 | 하위 10% | 하위 30% | 목표가 | 상위 30% | 상위 10% |
+| --- | --- | --- | --- | --- | --- |
+{rows}
+
+목표가는 예측 분포의 가운데 값이다. 하위 10%는 열 번에 한 번꼴로 가격이 그 아래에서 끝난다는 뜻이고, 상위 10%는 열 번에 한 번꼴로 그 위에서 끝난다는 뜻이다. 하위 30%와 상위 30%도 같은 식으로 읽는다.""" if rows else ""
+
+
 def josa(w, a, b):
     """받침에 따라 조사를 고른다."""
     c = w[-1]
@@ -177,6 +191,8 @@ def note(s, bt, peers, vo, all_rank=None):
 {rows}
 
 표의 절반 확률 범위는 실제 가격이 그 안에 들어올 확률이 절반이 되도록 잡은 범위다. 그러므로 가격이 구간을 벗어나는 날이 절반쯤 나오는 것은 정상이며, 그것만으로 예측이 틀렸다고 보지 않는다.
+
+{band_table(L, cur, ("1m", "3m", "6m", "12m"))}
 
 ## 3. 변동성은 최근 연 {ew:.0f}%, 평소 연 {lg:.0f}%다
 {vol} {sens_txt}
@@ -500,6 +516,8 @@ def personal(s, author, A, heard, tone, head, verdict, day):
 
 ## 2. 숫자가 말하는 것
 {nm}의 종가는 {money(c[-1], cur)}이고, 1개월 절반 확률 범위는 {money(m['lo'], cur)}~{money(m['hi'], cur)}다 [1]. 1개월 상승 확률은 {m['p_up']}%, 12개월은 {y['p_up']}%다. 즉 산식은 짧은 기간에서는 방향을 거의 말하지 않고, 긴 기간에서만 오르는 쪽으로 기운다.
+
+{band_table({"1m": m, "12m": y}, cur, ("1m", "12m"))}
 
 ## 3. 작성자의 판단과 근거
 본 리포트의 판단은 산식보다 {'낙관적으로' if more else '신중하게'} 보는 것이 타당하다는 것이다. 첫째, {first} {second} 셋째, 작성자는 {style}이다. 이 성향은 판단에 영향을 주므로 독자가 감안할 수 있도록 밝혀 둔다. 참고로 이번 주 사내 회의의 결론은 {josa("'" + tone + "'", '이었다', '였다')}.

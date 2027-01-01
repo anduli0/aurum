@@ -690,3 +690,6 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 .top .find, .top .lamp { background: rgba(255,255,255,.08); border-color: rgba(226,194,122,.45); color: #eef1f6; } .top .find svg { stroke: #e2c27a; } .top .lamp span { color: #eef1f6; }
 :root { --sat: env(safe-area-inset-top, 0px); } @media (max-width: 760px) { .floor-wrap.all { padding-top: env(safe-area-inset-top); box-sizing: border-box; } } /* 한눈에 보기: 맨 위의 엘리베이터가 상태 표시줄에 가리지 않게 */
 .pop { z-index: 95; } /* 한눈에 보기(90) 위에 엘리베이터 층 버튼 창이 뜬다 */
+/* 녹화 창: 화면을 다 덮지 않고 살짝 작은 팝업으로 뜬다 */
+.modal:has(.sheet.wide) { padding: 16px; } .sheet.wide { width: min(1120px, 90vw); max-height: 88vh; border-radius: 12px; box-shadow: 0 24px 70px rgba(17,24,39,.35); }
+@media (max-width: 760px) { .modal:has(.sheet.wide) { padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)); place-items: center; } .sheet.wide { width: 100%; max-height: calc(100dvh - 90px); border-radius: 14px; border: 1px solid var(--acc-d); } }
