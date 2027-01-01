@@ -17,6 +17,7 @@ const FLOOR_FILL = {
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
 let KEEPALL = false; // 한눈에 보기 상태로 층을 옮겼는가
+window.addEventListener('hashchange', () => document.body.classList.remove('noscroll')); // 한눈에 보기에서 뒤로 가기로 나가면 스크롤 잠금이 남아 하단 메뉴가 떠올랐다
 let BLOCK = []; // 말풍선과 이름표가 가리면 안 되는 자리 [x, y, w, h]: 방 명판, 팀 팻말, 현수막
 let KEEP = null; // 다시 보기 중인 날짜와 시각. 실시간을 누르기 전까지 층을 옮겨도 이어진다
 let PK = 1; // 방 명판의 배율: 화면에서 13px쯤으로 읽히게 한다
