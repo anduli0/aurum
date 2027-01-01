@@ -396,3 +396,24 @@ document.addEventListener('click', e => {
   const y = sm.getBoundingClientRect().top; on.forEach(x => { x.open = false; });
   requestAnimationFrame(() => { const box = d.closest('.sheet'), dy = sm.getBoundingClientRect().top - y; if (box) box.scrollTop += dy; else window.scrollBy(0, dy); });
 });
+
+// ---------------- 사이트 안 접수 ----------------
+// 이 사이트는 글을 저장할 서버가 없다. 오너가 자기 기기에 접수용 토큰(이 저장소의 이슈 쓰기만 되는 것)을 한 번 넣어 두면 여기서 바로 접수한다.
+// 토큰은 그 기기의 브라우저에만 남고 저장소에는 올라가지 않는다 (업무지침 제16조의 오너 승인 예외).
+const TK = 'aurum_desk_token', NEW_TOKEN = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'AURUM 접수', description: 'AURUM 사이트 안에서 종목 요청, 질의, 승인을 접수한다', target_name: 'anduli0', expires_in: '90', issues: 'write' });
+export async function fileIssue(box, it, tk) {
+  try { tk = tk || localStorage.getItem(TK); } catch { }
+  if (!tk) {
+    box.innerHTML = `<form class="tok"><b>처음 한 번만 이 기기를 연결합니다</b><ol><li><a href="${NEW_TOKEN}" target="_blank" rel="noopener">접수용 토큰 만들기</a>를 열어, 저장소는 <b>aurum 하나만</b>, 권한은 <b>Issues: Read and write</b>로 만듭니다.</li><li>만든 토큰을 아래에 붙여 넣습니다.</li></ol>
+      <div class="desk-f"><input type="password" name="tk" autocomplete="off" required placeholder="github_pat_…" aria-label="접수용 토큰"><button class="btn on">연결하고 접수</button></div><p class="small faint">토큰은 이 기기의 브라우저에만 저장됩니다. 지우려면 더보기 &gt; 오너 서한 아래의 '이 기기 연결 끊기'를 누릅니다.</p></form>`;
+    box.querySelector('form').onsubmit = e => { e.preventDefault(); const v = new FormData(e.target).get('tk').trim(); if (!v) return; try { localStorage.setItem(TK, v); } catch { } fileIssue(box, it, v); };
+    return false;
+  }
+  box.innerHTML = '<p class="small muted">접수하는 중</p>';
+  const r = await fetch('https://api.github.com/repos/anduli0/aurum/issues', { method: 'POST', headers: { Authorization: `Bearer ${tk}`, Accept: 'application/vnd.github+json' }, body: JSON.stringify({ title: it.title, body: it.body || '', labels: [it.label] }) }).catch(() => null);
+  if (r?.status === 201) { box.innerHTML = `<p class="tok-ok">접수했습니다. ${esc(it.done || '다음 갱신(약 5분) 때 반영됩니다.')}</p>`; return true; }
+  if (r && [401, 403, 404].includes(r.status)) { try { localStorage.removeItem(TK); } catch { } box.innerHTML = '<p class="small" style="color:var(--dn)">토큰이 맞지 않거나 권한이 모자랍니다(저장소 aurum, Issues 쓰기). 다시 연결해 주세요.</p>'; return false; }
+  box.innerHTML = '<p class="small" style="color:var(--dn)">접수하지 못했습니다. 연결 상태를 확인하고 다시 눌러 주세요.</p>'; return false;
+}
+export const deskLinked = () => { try { return !!localStorage.getItem(TK); } catch { return false; } };
+export const deskUnlink = () => { try { localStorage.removeItem(TK); } catch { } };

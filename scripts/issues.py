@@ -115,10 +115,15 @@ def of(s, stocks):
     for w, ks in MACRO:
         if t.startswith(w) or (w in t and len(w) > 2):
             out += [x for k in ks for x in macro(k)]
+            import watchers
+            out += watchers.issue(ks)  # 오너의 다른 관측소가 같은 지표에 낸 판단
             break
     if d == "산업 동향 분석" or s["room"] in ("industry_desk", "sector_desk") or s["rank"] == "과장":
         desk = s.get("desk") or next((k for k, n in (("bigtech", "빅테크"), ("semi", "반도체"), ("growth", "신성장"), ("consumer", "소비재"), ("health", "헬스케어")) if n in t), None)
         out += industry(desk) if desk else [x for k in ("bigtech", "semi", "growth", "consumer", "health") for x in industry(k)][:2]
+    if "럭셔리" in t:
+        import watchers
+        out += watchers.issue(title=t)
     if d == "여론 분석" or s["room"] == "sns_desk":
         k = {"빅테크": ("AI", "반도체", "자금"), "정책": ("관세", "금리", "규제")}
         out += voices(next((v for w, v in k.items() if w in t), None))[:3]

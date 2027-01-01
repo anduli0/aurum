@@ -1153,7 +1153,7 @@ def hires(D):
         rid = f"{D.day.isoformat()}-{kind}"
         m = recruit(D, m + 10, boss, [{**hs[0], "where": where}, *hs[1:]], rid, brisk)  # 채용 담당 Miru가 서류, 면접, 임원 면접을 거쳐 결재를 받는다
         D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", ["hr_0", "hr_5", boss])
-        D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청에 따라 서류 심사와 두 차례 면접을 거쳐 CPO가 결재했다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", **({"rec": [rid]} if rid in getattr(D, "recs", ()) else {})})
+        D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청에 따라 서류 심사와 두 차례 면접을 거쳐 CPO가 결재했다. " + (f"1차 서류 심사에서 채용 담당 Miru가 지원 {D.screen[rid][0]}건 가운데 {D.screen[rid][1]}명을 추려 면접에 올렸다. " if rid in getattr(D, "screen", {}) else "") + f"{', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", **({"rec": [rid]} if rid in getattr(D, "recs", ()) else {})})
     if len(G) >= 4 and getattr(D, "recs", None):  # 한꺼번에 많이 뽑은 날은 오후에 한 번 모아 알린다
         recs = sorted(x for x in D.recs if x)
         D.notices.append({"t": at(D.day, max(15 * 60 + 40, busy + 55)), "cat": "인사", "title": f"[인사] 오늘의 채용 결과 {sum(map(len, G.values()))}명", "body": f"{len(G)}건의 인력 요청에 서류 심사와 두 차례 면접을 마쳤다. 입사는 {next(iter(G.values()))[0]['start']}.", "rec": recs})
@@ -1168,6 +1168,7 @@ def recruit(D, m, boss, hs, rid=None, brisk=False):
     n, where, dept = len(hs), hs[0]["where"], hs[0].get("dept", "")
     line = next((x for k, x in (("연구소", "lab_head"), ("퀀트", "qh"), ("기술적", "qh"), ("컴플라이언스", "audit_head"), ("거시", "ce"), ("HR", "vc"), ("행정", "vc"), ("건물", "vc")) if k in dept and x in S), "cio" if "cio" in S else "hr_0")
     pool, short = n * r.randint(6, 11), n * r.randint(2, 3)
+    D.screen = {**getattr(D, "screen", {}), rid: (pool, short)}  # 공지에 1차 서류 심사 결과를 적는다
     D.memo(m, "hr_0", me, "채용 진행", f"{where} {n}명 채용 건입니다. 면접위원을 꾸리고 서류부터 봐 주세요.")
     D.add(m + 4, "work_start", me, None, f"{where} 지원서 {pool}건을 읽고 {short}명을 추렸습니다.", dur=18, tag="1차 서류 심사")
     panel = [me] + ([boss] if boss != "hr_0" and boss in S else []) + [r.choice([i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S])]
