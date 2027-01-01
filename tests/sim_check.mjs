@@ -30,7 +30,8 @@ for (const f of readdirSync(new URL('../data/events', import.meta.url)).slice(-5
       assert(s && Number.isFinite(s.x) && Number.isFinite(s.y), `${d.date} ${T} ${id}`);
       if (s.filler) seen.add(s.filler); if (s.why) seen.add(s.why); if (s.say) talk++;
     }
-    if (T > 700 && T < 1050) assert.equal(commuters(W, TL, T).length, 0, `${d.date} ${T}: 근무 시간에 거리를 걷는 사람`);
+    if (T > 700 && T < 1050) assert.equal(commuters(W, TL, T).filter(c => !W.staff.get(c.id)?.guest).length, 0, // 면접 보러 온 손님은 낮에도 드나든다
+       `${d.date} ${T}: 근무 시간에 거리를 걷는 사람`);
   }
   const live = d.date === new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 진행 중인 날은 지금까지의 일만 있다
   assert(!live || d.demo.every(e => mins(e.t) <= new Date(Date.now() + 9 * 3600e3).getUTCHours() * 60 + new Date(Date.now() + 9 * 3600e3).getUTCMinutes() + 1), `${d.date}: 아직 오지 않은 시각의 이벤트가 공개됨`);

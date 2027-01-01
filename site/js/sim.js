@@ -258,7 +258,8 @@ export function stateAt(W, TL, id, T) {
       }
       case 'present': if (r?.spots?.presenter) return at(r.spots.presenter[0], r.spots.presenter[1], false, W.roomFloor.get(r.id), { face: 'right', point: true, why: '회의 중' }); break;
       case 'meet': if (r?.spots?.chairs) { const n = iv.chair - r.spots.chairs.length; // 의자가 모자라면 뒤쪽에 보조 의자를 한 줄 놓는다 (겹쳐 앉지 않는다)
-        if (n >= 0) return at(r.rect[0] + r.rect[2] / 2 + ((n % 6) - 2.5) * 34, r.rect[1] + r.rect[3] - 44 - Math.floor(n / 6) * 30, true, W.roomFloor.get(r.id), { chair: true, face: 'back', why: '회의 중' });
+        const extra = (iv.ev.with || []).length + (iv.ev.guests || []).length - r.spots.chairs.length, row = Math.min(6, extra - Math.floor(n / 6) * 6); // 보조 의자 줄은 방 가운데에 맞춘다
+        if (n >= 0) return at(r.rect[0] + r.rect[2] / 2 + ((n % 6) - (row - 1) / 2) * 34, r.rect[1] + r.rect[3] - 44 - Math.floor(n / 6) * 30, true, W.roomFloor.get(r.id), { chair: true, face: 'back', why: '회의 중' });
         const c = r.spots.chairs[iv.chair]; return at(c[0], c[1], true, W.roomFloor.get(r.id), { chair: true, face: iv.chair % 2 && !say ? 'back' : 'front', why: '회의 중' }); } break;
       case 'gather': if (r) {
         const why = { lunch: '점심', dinner: '저녁 식사', coffee: '커피챗', rest: '휴게실' }[iv.ev.type], f = W.roomFloor.get(r.id);

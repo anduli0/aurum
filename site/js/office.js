@@ -370,7 +370,7 @@ function hallDress(c, r, title) {
   if (award) for (const k of [-1, 0, 1]) { const tx = cx + k * 16 + 30, ty = y + 70; c.fillStyle = '#e2c27a'; c.fillRect(tx - 3, ty - 9, 6, 6); c.fillRect(tx - 1, ty - 3, 2, 4); c.fillStyle = '#4b3424'; c.fillRect(tx - 4, ty + 1, 8, 2.5); } // 단상 위의 상패
   else for (const k of [-1, 1]) { const fx = cx + k * (w / 2 - 70), fy = y + 64; c.strokeStyle = '#6b4a2b'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(fx - 6, fy + 24); c.lineTo(fx, fy); c.lineTo(fx + 6, fy + 24); c.stroke(); for (let j = 0; j < 7; j++) { c.fillStyle = ['#d9534f', '#f4ecd6', '#e2c27a'][j % 3]; c.beginPath(); c.arc(fx + Math.cos(j * .9) * 8, fy + Math.sin(j * .9) * 8, 4.2, 0, 7); c.fill(); } } // 화환
 }
-function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
+function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '', head = y) { // head: 말하는 사람의 머리 높이. 이름표가 위로 밀려도 꼬리는 머리를 가리킨다
   const V = ROOMBOX || VIEW || [0, 0, fw, 1e4];
   c.font = '500 11.6px "Pretendard Variable"';
   const lines = []; let cur = '';
@@ -401,7 +401,7 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
     c.beginPath(); c.moveTo(tx - 4.5, ey); c.lineTo(x, tipY); c.lineTo(tx + 4.5, ey); c.fill(); c.stroke(); c.fillStyle = bg; c.fillRect(tx - 4, below ? by - 0.2 : by + hh - 1.6, 8, 1.8);
   } else if (who) { // 멀리 띄운 말풍선: 가는 꼬리로 화자를 가리키고, 누구 말인지 이름도 단다
     const ax = Math.max(bx + 8, Math.min(bx + w - 8, x)), ay = y - 14 < by ? by : y - 14 > by + hh ? by + hh : Math.max(by + 6, Math.min(by + hh - 6, y - 14)), sx = x < bx ? bx : x > bx + w ? bx + w : ax, side = sx !== ax;
-    const px = side ? sx : ax, py = side ? ay : (ay === by ? by : by + hh), hx = x + (px < x ? -5 : px > x ? 5 : 0), hy = y + 2, L = Math.hypot(hx - px, hy - py) || 1, nx = -(hy - py) / L * 4.6, ny = (hx - px) / L * 4.6; // 꼬리 끝은 머리에 닿는다 (머리 위에서 끊기면 옆 사람 이름표를 가리키는 것처럼 보인다)
+    const px = side ? sx : ax, py = side ? ay : (ay === by ? by : by + hh), hx = x + (px < x ? -5 : px > x ? 5 : 0), hy = head + 4, L = Math.hypot(hx - px, hy - py) || 1, nx = -(hy - py) / L * 4.6, ny = (hx - px) / L * 4.6; // 꼬리 끝은 머리에 닿는다 (머리 위에서 끊기면 옆 사람 이름표를 가리키는 것처럼 보인다)
     c.beginPath(); c.moveTo(px + nx, py + ny); c.lineTo(hx, hy); c.lineTo(px - nx, py - ny); c.closePath(); c.fillStyle = bg; c.fill(); c.stroke();
     c.font = '700 9.6px "Pretendard Variable"'; const nw = c.measureText(who).width + 10; c.fillStyle = line; rr(c, bx + 8, by - 8, nw, 13, 4); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(who, bx + 13, by + 1.6); c.font = '500 11.6px "Pretendard Variable"'; }
   c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));
@@ -815,10 +815,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const y = (ly ?? topY) - 2 - (S0.tag ? 8 : 0);
       if (out) continue;
       if (tags.slice(0, nOver).some(([bx, by, bw, bh]) => a.x > bx && a.x < bx + bw && a.y - 20 > by && a.y - 20 < by + bh)) continue; // 미니맵 같은 창에 가려진 사람의 말은 띄우지 않는다
-      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title]);
-      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, s.title]);
+      if (S0.say && !S0.say.quiet) talks.push([S0.iv ? 0 : 2, a.x, y, S0.say.text, S0.say.all ? 'cheer' : S0.mood, s.title, topY]);
+      else if (active && !S0.iv.ev.dlg && T - S0.iv.s < win && S0.iv.ev.text) talks.push([1, a.x, y, S0.iv.ev.text, S0.mood, s.title, topY]);
     }
-    talks.sort((p, q) => p[0] - q[0]).forEach(([, x, y, tx, tone, who]) => bubble(c, x, y, tx, tone, fl.w, tags, soft, who));
+    talks.sort((p, q) => p[0] - q[0]).forEach(([, x, y, tx, tone, who, head]) => bubble(c, x, y, tx, tone, fl.w, tags, soft, who, head));
     // 밤
     const present = [...actors.values()].filter(a => a.vis).length;
     if (hour < 6 || hour >= 20) {
