@@ -1,21 +1,21 @@
 {
  "date": "2027-01-01",
  "weekday": "금",
- "generated_at": "2027-01-01T10:14+09:00",
+ "generated_at": "2027-01-01T10:30+09:00",
  "publish": {
   "state": "green",
-  "label": "1.1 10:15 기준 예측 게시",
+  "label": "1.1 10:31 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
  "daily_note": "",
  "headline": {
-  "id": "daily-2026-12-31-s4",
+  "id": "daily-2027-01-01-s4",
   "kind": "daily",
   "kind_name": "AURUM 데일리",
-  "title": "4종목 오르고 19종목 내린 하루, 가장 크게 움직인 종목은 엔비디아 -2.5%",
-  "date": "2026-12-31",
-  "published_at": "2026-12-31T16:24+09:00",
+  "title": "5종목 오르고 18종목 내린 하루, 가장 크게 움직인 종목은 엔비디아 -2.5%",
+  "date": "2027-01-01",
+  "published_at": "2027-01-01T10:30+09:00",
   "author": "cio",
   "tickers": [
    "LLY",
@@ -85,75 +85,75 @@
  ],
  "notes": [
   {
-   "id": "note-ker-2026-12-30-b50-s4",
+   "id": "note-intc-2026-12-31-b50-s4",
    "kind": "notes",
-   "kind_name": "케링 예측 노트",
-   "title": "케링, 1년 저점 부근이지만 12개월 상승 확률은 55%로 유지된다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T18:26+09:00",
-   "author": "ker_sr",
+   "kind_name": "인텔 예측 노트",
+   "title": "인텔, 석 달 동안 지수보다 44%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "intc_sr",
    "tickers": [
-    "KER"
+    "INTC"
    ]
   },
   {
-   "id": "note-mc-2026-12-30-b50-s4",
+   "id": "note-ant-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "앤트로픽 예측 노트",
+   "title": "앤트로픽, 12개월 상승 확률은 52%이나 한 달 안의 방향은 반반에 가깝다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "ant_sr",
+   "tickers": [
+    "ANT"
+   ]
+  },
+  {
+   "id": "note-mu-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "마이크론 예측 노트",
+   "title": "마이크론, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "mu_sr",
+   "tickers": [
+    "MU"
+   ]
+  },
+  {
+   "id": "note-jnj-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "존슨앤존슨 예측 노트",
+   "title": "존슨앤존슨, 12개월 상승 확률은 66%이나 한 달 안의 방향은 반반에 가깝다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "jnj_sr",
+   "tickers": [
+    "JNJ"
+   ]
+  },
+  {
+   "id": "note-mc-2026-12-31-b50-s4",
    "kind": "notes",
    "kind_name": "LVMH 예측 노트",
    "title": "LVMH, 1년 저점 부근이지만 12개월 상승 확률은 61%로 유지된다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T18:26+09:00",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
    "author": "mc_sr",
    "tickers": [
     "MC"
    ]
   },
   {
-   "id": "note-or-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "로레알 예측 노트",
-   "title": "로레알, 1년 고점까지 2.4% 남겨 둔 채 12개월 상승 확률은 67%",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T18:26+09:00",
-   "author": "or_sr",
-   "tickers": [
-    "OR"
-   ]
-  },
-  {
-   "id": "note-aapl-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "애플 예측 노트",
-   "title": "애플, 평소보다 조용한 흐름 속에 한 달 구간이 10% 폭으로 좁아졌다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "aapl_sr",
-   "tickers": [
-    "AAPL"
-   ]
-  },
-  {
-   "id": "note-alab-2026-12-30-b50-s4",
+   "id": "note-alab-2026-12-31-b50-s4",
    "kind": "notes",
    "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스, 석 달 동안 지수보다 40%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
+   "title": "아스테라랩스, 석 달 동안 지수보다 43%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
    "author": "alab_sr",
    "tickers": [
     "ALAB"
-   ]
-  },
-  {
-   "id": "note-amd-2026-12-30-b50-s4",
-   "kind": "notes",
-   "kind_name": "AMD 예측 노트",
-   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
-   "date": "2026-12-31",
-   "published_at": "2026-12-31T16:41+09:00",
-   "author": "amd_sr",
-   "tickers": [
-    "AMD"
    ]
   }
  ],
