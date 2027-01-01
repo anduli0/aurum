@@ -163,6 +163,8 @@ def polite(s):
         return s[:-2] + "습니다."
     if s.endswith("다") and c == 4:  # 한다, 본다: ㄴ 받침을 ㅂ 으로
         return s[:-2] + chr(ord(b) + 13) + "니다."
+    if s.endswith("다") and c == 20:  # 움직였다, 했다, 있다
+        return s[:-1] + "습니다."
     return s + "."
 
 

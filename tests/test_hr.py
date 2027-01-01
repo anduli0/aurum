@@ -46,11 +46,21 @@ class TestPeople(unittest.TestCase):
         self.assertEqual(old, [("b", "2027-01-11", "b"), ("a", "2027-01-11", "a"), ("b", "2027-02-01", "a"), ("c", "2027-02-01", "c")])
 
 
+class Schedule(unittest.TestCase):
+    def test_cap(self):
+        import needs
+        H = [{"id": f"a{k}", "by": f"b{k}", "room": f"r{k}", "date": "2027-01-04"} for k in range(3)]
+        new = [{"id": "n0", "by": "b0", "room": "r0", "date": "2027-01-04", "at": 600, "start": "2027-01-05"}, {"id": "n1", "by": "x", "room": "y", "date": "2027-01-04", "at": 600, "start": "2027-01-05"}]
+        needs.schedule(H, new)
+        self.assertEqual((new[0]["date"], new[0]["start"]), ("2027-01-04", "2027-01-05"))  # 이미 잡힌 건에 붙는 사람은 그날
+        self.assertEqual((new[1]["date"], new[1]["start"], new[1]["at"]), ("2027-01-05", "2027-01-06", 570))  # 넷째 건은 다음 근무일
+
+
 class Polite(unittest.TestCase):
     def test_polite(self):
         import council
         for a, b in (("확정은 미루자", "확정은 미루시죠."), ("표에 넣자.", "표에 넣으시죠."), ("하나로 만들자", "하나로 만드시죠."), ("의견을 유지한다", "의견을 유지합니다."),
-                     ("지금이 고점이다", "지금이 고점입니다."), ("근거를 넣는다", "근거를 넣습니다."), ("유지하겠습니다.", "유지하겠습니다.")):
+                     ("지금이 고점이다", "지금이 고점입니다."), ("근거를 넣는다", "근거를 넣습니다."), ("유지하겠습니다.", "유지하겠습니다."), ("0.12%p 움직였다.", "0.12%p 움직였습니다.")):
             self.assertEqual(council.polite(a), b)
 
 

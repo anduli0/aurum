@@ -125,8 +125,27 @@ def detect(now=None):
     if done:
         write_json(DATA / "needs" / f"{now.date().isoformat()}.json", done)
     if new:
+        schedule(H, new)
         write_json(PATH, H + new)
     return new
+
+
+CAP = 3  # 하루에 볼 수 있는 채용 건수. 채용 담당이 모든 면접에 들어가고 회의실도 한정돼 있다
+
+
+def schedule(H, new):
+    """채용 일정: 하루에 CAP 건까지만 잡고, 넘치는 건은 다음 근무일로 미룬다. 출근일도 면접 다음 근무일로 따라 옮긴다."""
+    key = lambda h: "chart" if h["id"].endswith("_chart") else (h["by"], h["room"])
+    load = {}
+    for h in H:
+        load.setdefault(h["date"], set()).add(key(h))
+    for h in new:
+        d = dt.date.fromisoformat(h["date"])
+        while key(h) not in load.get(d.isoformat(), set()) and len(load.get(d.isoformat(), set())) >= CAP:
+            d = workday(d, 1)
+        if d.isoformat() != h["date"]:
+            h["date"], h["at"], h["start"] = d.isoformat(), 9 * 60 + 30 + 100 * len(load.get(d.isoformat(), set())), workday(d, 1).isoformat()
+        load.setdefault(h["date"], set()).add(key(h))
 
 
 def sync(now=None):

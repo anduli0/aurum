@@ -1152,6 +1152,8 @@ def hires(D):
         D.dm(m + 3, "hr_0", boss, [("hr_0", "요청 확인했습니다. 오늘 안으로 채용 절차를 마치겠습니다."), (boss, "고맙습니다. 자리가 비어 있는 동안 불편이 없게 서둘러 주세요."), ("hr_0", "네, 배치까지 제가 직접 챙기겠습니다.")])
         rid = f"{D.day.isoformat()}-{kind}"
         m = recruit(D, m + 10, boss, [{**hs[0], "where": where}, *hs[1:]], rid, brisk)  # 채용 담당 Miru가 서류, 면접, 임원 면접을 거쳐 결재를 받는다
+        if not brisk:  # 조를 나눠 길어진 면접이 끝난 뒤에 다음 건을 본다 (하루 세 건까지만 잡히므로 근무 시간 안에 끝난다)
+            busy = max(busy, m + 26)
         D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", ["hr_0", "hr_5", boss])
         D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청에 따라 서류 심사와 두 차례 면접을 거쳐 CPO가 결재했다. " + (f"1차 서류 심사에서 채용 담당 Miru가 지원 {D.screen[rid][0]}건 가운데 {D.screen[rid][1]}명을 추려 면접에 올렸다. " if rid in getattr(D, "screen", {}) else "") + f"{', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", **({"rec": [rid]} if rid in getattr(D, "recs", ()) else {})})
     if len(G) >= 4 and getattr(D, "recs", None):  # 한꺼번에 많이 뽑은 날은 오후에 한 번 모아 알린다
@@ -1174,12 +1176,25 @@ def recruit(D, m, boss, hs, rid=None, brisk=False):
     panel = [me] + ([boss] if boss != "hr_0" and boss in S else []) + [r.choice([i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S])]
     m2, d2 = m + 26, 16 if brisk else 25
     room = next((x for x in ("edu_room", "f3_meeting", "f4_meeting", "f5_meeting") if not room_busy(D, x, m2, d2)), "edu_room")
-    D.memo(m + 23, me, panel[1], f"면접 안내: {where}", f"서류를 통과한 {short}명을 {m2 // 60:02d}:{m2 % 60:02d}에 면접합니다. 회의실은 제가 잡아 두었습니다. 면접위원은 {', '.join(S[i]['title'] for i in panel)}입니다.", cc=panel[2:])
+    # 회의실 하나에는 한 번에 여섯 명까지만 부른다. 서류 통과자가 많으면 조를 나누고, 빈 회의실 여러 곳에서 HR 담당들이 나눠 본다 (Miru는 늘 한 방에 들어간다)
+    k = -(-short // 6)
+    free = [x for x in ("edu_room", "f3_meeting", "f4_meeting", "f5_meeting") if not room_busy(D, x, m2, 3 * (d2 + 2))] or [room]
+    chairs = [me] + [i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S and i not in panel]
+    nr = max(1, min(len(free), len(chairs), k))
+    rounds, slot = -(-k // nr), lambda q: m2 + (q // nr) * (d2 + 2)
+    room = free[0]
+    how = (f"{short}명을 {m2 // 60:02d}:{m2 % 60:02d}에 면접합니다" if k == 1 else
+           f"{short}명을 여섯 명씩 {k}조로 나눠 {m2 // 60:02d}:{m2 % 60:02d}부터 {slot(k - 1) // 60:02d}:{slot(k - 1) % 60:02d}까지 " + (f"회의실 {nr}곳에서 " if nr > 1 else "") + "차례로 면접합니다")
+    D.memo(m + 23, me, panel[1], f"면접 안내: {where}", f"서류를 통과한 {how}. 회의실은 제가 잡아 두었습니다. 면접위원은 {', '.join(S[i]['title'] for i in panel)}입니다.", cc=panel[2:] + chairs[1:nr])
     if rid and (D.cut is None or D.cut >= m2 + d2 + 14):  # 면접이 끝나면 녹화가 남는다
         import interview
         D.recs = getattr(D, "recs", set()) | {interview.record(rid, at(D.day, m2), room, where, where, panel, line, hs, S, pool, short, d2)}
-    D.add(m2, "meeting", me, room, "2차 면접을 시작하겠습니다.", dur=d2, with_=panel[1:], title=f"{where} 2차 면접", kind="면접", rec=rid,
-          dlg=[["A", f"서류를 통과한 {short}명을 차례로 모십니다. 질문은 맡으신 분야부터 부탁드립니다."], ["0", "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."], ["A", "저는 같이 일할 팀과 맞는지를 보겠습니다."], ["0", f"{n}명으로 좁혔습니다. 임원 면접으로 넘기시죠."]])
+    for q in range(k):
+        c, z = min(6, short - q * 6), q % nr
+        D.add(slot(q), "meeting", chairs[z], free[z], "2차 면접을 시작하겠습니다.", dur=d2, with_=panel[1:] if z == 0 else [], title=f"{where} 2차 면접" + (f" {q + 1}조" if k > 1 else ""), kind="면접", **({"rec": rid} if q == 0 else {}),
+              dlg=[["A", (f"서류를 통과한 {short}명 가운데 {q + 1}조 {c}명을 모십니다." if k > 1 else f"서류를 통과한 {short}명을 차례로 모십니다.") + " 질문은 맡으신 분야부터 부탁드립니다."]] +
+                  ([["0", "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."], ["A", "저는 같이 일할 팀과 맞는지를 보겠습니다."], ["0", f"{n}명으로 좁혔습니다. 임원 면접으로 넘기시죠." if q >= k - nr else "이 조에서 눈에 띈 분은 표시해 두었습니다. 다음 조 모시죠."]] if z == 0 else [["A", "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."]]))
+    m2 = slot(k - 1)
     m3 = m2 + d2 + (1 if brisk else 5)
     D.add(m3, "consult", me, line, f"{where} 최종 후보 {n}명, 3차 임원 면접 부탁드립니다.", dur=8 if brisk else 10, tag="3차 임원 면접",
           dlg=[["A", f"{where} 최종 후보 {n}명입니다. 2차 면접 기록을 함께 올립니다."], ["B", "기록은 봤습니다. 제가 직접 만나 보고 답을 드리겠습니다."], ["B", "좋습니다. 이대로 결재 올리세요."]])
