@@ -122,6 +122,9 @@ def latest(t):
 STYLE = "s4"  # 2026-12-31 문체 개편(s2), 결재선 가동·기간/분석 대상 종목 표기(s3), 단계별 보고 절차(s4). 같은 날 같은 종류는 새 판만 목록에 보인다(옛 판은 주소로 남는다)
 
 
+AGAIN = {"NVDA": "2026-12-31"}  # 같은 시세로 한 번 더 쓰는 노트 (오너 지시 2027-01-01: 규칙이 쓴 것을 에이전트가 새로 쓴 것과 견주어 본다)
+
+
 def note(s, bt, peers, vo, all_rank=None):
     t, nm, cur, px = s["ticker"], s["name"], s["currency"], market.load(s["ticker"])
     c, last, L = px["c"], px["c"][-1], latest(s["ticker"])
@@ -246,7 +249,7 @@ def note(s, bt, peers, vo, all_rank=None):
              ["이 판단이 틀렸다고 볼 조건이 본문에 있습니까?", f"종가가 1개월 구간({money(m['lo'], cur)}~{money(m['hi'], cur)})을 벗어나면 이 노트의 전제를 다시 본다.", "이 노트의 전제를 다시 본다"]]
     k = sum(map(ord, t)) % 3
     facts = facts[k:] + facts[:k]  # 종목마다 검토자가 먼저 묻는 것이 다르다
-    return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}-{STYLE}", "notes", f"{nm} 예측 노트", f"{nm}, {head}", s["senior"], body, src, [t],
+    return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}-{STYLE}{'-r' if AGAIN.get(t) == px['d'][-1] else ''}", "notes", f"{nm} 예측 노트", f"{nm}, {head}", s["senior"], body, src, [t],
                    [{"ticker": t, "hz": h, "median": L[h]["median"], "p_up": L[h]["p_up"]} for h in ("1m", "3m", "12m")], "cio", {"chart": t}, reviewer=f"head_{s['desk']}", facts=facts)
 
 

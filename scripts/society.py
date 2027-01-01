@@ -1572,7 +1572,7 @@ def report_line(D):
     아직 처리되지 않은 단계는 아무 일도 일어나지 않는다."""
     S, A = D.S, D.A
     iso = D.day.isoformat()
-    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "research", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x and x.get("date") == iso]
+    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "research", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x and (x.get("date") == iso or any((z.get("at") or "")[:10] == iso for z in x.get("steps") or x.get("approval") or []))]  # 저녁에 결재하고 다음 날 아침에 나가는 문서도 일한 날에 보인다
     signed = {}
     for k, x in enumerate(docs):
         steps, title = x.get("steps") or x.get("approval") or [], x["title"][:28]

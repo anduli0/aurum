@@ -126,7 +126,7 @@ function presence(W, TL, id) {
   if (night) out.push([1235 + r() * 30, 1450]); // 20:35부터: 유럽 장을 이어 보고 개장을 준비한다
   return out;
 }
-const WALK = 1.6, STREET = 1.2; // 로비를 지나는 시간, 거리에서 정문까지 걷는 시간(분)
+const WALK = .6, STREET = .45; // 로비를 지나는 시간, 거리에서 정문까지 걷는 시간(분)
 
 // 빌딩 앞 거리: 지금 출근하거나 퇴근하는 사람만. f 는 0(길 끝) → 1(정문)
 export function commuters(W, TL, T) {

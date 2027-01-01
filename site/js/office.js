@@ -744,10 +744,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       else if (key !== a.key) { a.key = key; a.path = route(fl, [a.x, a.y], tgt); if (here) a.vis = true; }
       a.moving = false;
       if (a.path.length) {
-        const p = a.path[0], dx = p[0] - a.x, dy = p[1] - a.y, d = Math.hypot(dx, dy), step = sp * dt;
+        const p = a.path[0], dx = p[0] - a.x, dy = p[1] - a.y, d = Math.hypot(dx, dy), hurry = S0.commute || a.leave ? 2.3 : 1, step = sp * dt * hurry; // 출퇴근길에는 걸음이 빠르다
         if (d <= step) { a.x = p[0]; a.y = p[1]; a.path.shift(); }
         else { a.x += dx / d * step; a.y += dy / d * step; a.moving = true; a.dir = Math.abs(dx) > Math.abs(dy) ? 'side' : dy < 0 ? 'back' : 'front'; a.flip = dx < 0; }
-        a.phase += dt * 4.4;
+        a.phase += dt * 4.4 * (S0.commute || a.leave ? 1.7 : 1);
       }
       if (!a.path.length && (!here || S0.commute && !S0.seat)) a.vis = false; // 정문에 닿으면 나가고 엘리베이터에 닿으면 탄다. 시간이 남았다고 그 앞에 서 있지 않는다
       a.state = S0; a.here = here;

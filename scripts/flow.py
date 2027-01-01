@@ -73,10 +73,12 @@ def start(rid, kind, kind_name, title, author, body, sources, tickers, related, 
     now = now_kst()
     name, out = slot(now, edition_of(kind, rid, list(tickers)))
     plan = schedule(now, out)
-    write_json(FLOW / f"{rid}.json", {
+    f = {
         "id": rid, "kind": kind, "kind_name": kind_name, "title": title, "author": author, "reviewer": reviewer, "partner": "comp_1", "approver": approver,
         "date": now.date().isoformat(), "drafted_at": now.isoformat(timespec="minutes"), "stage": "기안", "plan": plan, "edition": name, "late": deadlines(out), "tickers": list(tickers), "related": list(related),
-        "sources": sources, "facts": [list(f) for f in facts], "extra": extra or {}, "body": body, "versions": [], "steps": []})
+        "sources": sources, "facts": [list(f) for f in facts], "extra": extra or {}, "body": body, "versions": [], "steps": []}
+    _enrich(f)  # 기안하는 사람이 숫자 밖의 재료, 상사의 성향, 자기 글버릇을 처음부터 받는다. 여기서 굳혀 두어야 나중에 숫자를 대조할 때 같은 자료를 본다
+    write_json(FLOW / f"{rid}.json", f)
     return rid
 
 
@@ -396,7 +398,7 @@ def publish(f, now=None):
             f["body"] = _qa_in(f["body"], f"{coach.people()[q['by']]['title']}: {q['q']}{NL}{NL}{coach.people()[f['author']]['title']}: {q['a']}")
     write_json(ROOT / f["kind"] / f"{f['id']}.json", {
         **{k: f[k] for k in ("id", "kind", "kind_name", "title", "date", "drafted_at", "author", "tickers", "sources", "related", "body")},
-        "published_at": at, "edition": f.get("edition"), "disclaimer": DISCLAIMER, "approval": f["steps"], "coach": f.get("coach"), "draft": f["versions"][0]["body"] if len(f["versions"]) > 1 else None, **f["extra"]})
+        "date": at[:10], "published_at": at, "edition": f.get("edition"), "disclaimer": DISCLAIMER, "approval": f["steps"], "coach": f.get("coach"), "draft": f["versions"][0]["body"] if len(f["versions"]) > 1 else None, **f["extra"]})
     p.unlink(missing_ok=True)
     for d in (FLOW / "decide").glob(f"{f['id']}.*.json"):  # 다 쓴 결정 파일. 내용은 결재 기록에 남았다
         d.unlink()
@@ -442,6 +444,9 @@ def todo():
     """에이전트에게 줄 지금 차례의 일감. 단계와 담당자별로 묶는다."""
     out = {}
     for f in (f for f in open_flows() if f["stage"] in STEP):
+        if "pen" not in f or (f["kind"] == "notes" and "material" not in f):
+            _enrich(f)
+            write_json(FLOW / f"{f['id']}.json", f)
         out.setdefault(f"{f['stage']}|{f[WHO[f['stage']]]}", []).append(str((FLOW / f"{f['id']}.json").relative_to(DATA.parent)).replace("\\", "/"))
     return out
 
