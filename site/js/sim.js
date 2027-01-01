@@ -125,7 +125,7 @@ function buildBreaks(W, TL) {
   const put = (id, iv) => { if (!TL.fill.has(id)) TL.fill.set(id, []); TL.fill.get(id).push(iv); };
   const free = (id, s, e) => TL.pres.get(id).some(([a, b]) => s > a + 6 && e < b - 4)
     && !(TL.by.get(id) || []).some(x => x.s < e + 2 && x.e > s - 1) && !(TL.fill.get(id) || []).some(x => x.s < e + 3 && x.e > s - 3);
-  // 점심 자리: 본사와 연구소는 12F 식당, 지사는 자기 층 탕비실. 약속이 잡힌 식탁은 비워 두고, 자리가 다 차면 밖에서 먹는다
+  // 점심 자리: 본사와 연구소는 13F 식당, 지사는 자기 층 탕비실. 약속이 잡힌 식탁은 비워 두고, 자리가 다 차면 밖에서 먹는다
   const chairs = new Map(), used = [];
   const seatsAt = key => { if (chairs.has(key)) return chairs.get(key); const L = [];
     if (key === 'HQ') for (const rid of ['canteen', 'dining_room']) { const rm = W.room.get(rid); (rm?.spots?.tables || []).forEach((tb, ti) => tb.chairs.forEach((ch, ci) => L.push({ rid, ti, x: ch[0], y: ch[1], floor: W.roomFloor.get(rid), face: ci >= tb.chairs.length / 2 ? 'back' : 'front' }))); }
@@ -178,9 +178,13 @@ function buildBreaks(W, TL) {
 }
 
 // 지금 이 사람이 말하는 줄. 대본을 구간 길이로 고르게 나눈다
+export const PACE = { x: 1 }; // 화면이 흐르는 빠르기(실시간 1). office.js 가 알려 준다
 function lineOf(iv, dlg, T) {
   if (!dlg || !dlg.length) return null;
-  const k = Math.min(dlg.length - 1, Math.floor((T - iv.s) / (iv.e - iv.s) * dlg.length)), [who, text] = dlg[k];
+  // 한 마디는 실제 시간으로 4.5초쯤. 실시간에서 다음 말까지 몇 분씩 비지 않게 하고, 다 말하면 잠깐 쉬었다가 다시 나눈다
+  const n = dlg.length, step = Math.min((iv.e - iv.s) / n, 4.5 * PACE.x / 60), k = Math.floor(((T - iv.s) % (step * n + 12 * PACE.x / 60)) / step);
+  if (k >= n || k < 0) return null;
+  const [who, text] = dlg[k];
   if (who === iv.me) return { text, k };
   if (who === '*' && iv.me !== 'A') return { text, k, all: true, quiet: +iv.me % 5 !== 0 };
   return null;

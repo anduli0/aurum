@@ -560,7 +560,7 @@ def socials(D):
                         D.add(m - 3, "work_start", "cafe_0", None, r.choice(["라떼 두 잔 나갑니다.", "아메리카노 준비됐어요.", "오늘 원두 괜찮아요."]), dur=3)
                     else:
                         chat(g, m, 8, pantry[f], "coffee")
-    # 점심: 12F 구내식당. 친한 사람끼리 식탁을 잡는다. 메신저로 먼저 약속한다
+    # 점심: 13F 구내식당. 친한 사람끼리 식탁을 잡는다. 메신저로 먼저 약속한다
     if D.wd < 5:
         for base in (11 * 60 + 30, 12 * 60 + 10):
             for _ in range(len(hq) // 14):
@@ -589,7 +589,7 @@ def socials(D):
             m = 18 * 60 + 40 + r.randint(0, 15)
             if chat(g, m, 70, "dining_room", "dinner"):
                 D.dm(m - 150, a, g[1], talk.invite(r, "저녁", S, a, g[1]))
-    # 연구소 공동 티타임 (금요일 15:00, 12F 스카이 라운지): 연구소와 본부가 섞이도록 짝을 맞춘다
+    # 연구소 공동 티타임 (금요일 15:00, 13F 스카이 라운지): 연구소와 본부가 섞이도록 짝을 맞춘다
     if D.wd == 4:
         lab = [i for i in hq if S[i]["dept"] == "연구소" and D.free(i, 900, 940)]
         hqp = [i for i in hq if S[i]["dept"] != "연구소" and S[i]["rank"] not in ("리서치 어시스턴트",) and D.free(i, 900, 940)]
@@ -599,7 +599,7 @@ def socials(D):
             if b:
                 hqp.remove(b)
                 chat([a, b], 900 + k * 3, 30, "sky_lounge", "tea")
-        D.say(900, "티타임", "연구소·본부 공동 티타임이 12F 스카이 라운지에서 열렸다.", ["lab_head", "cio"])
+        D.say(900, "티타임", "연구소·본부 공동 티타임이 13F 스카이 라운지에서 열렸다.", ["lab_head", "cio"])
 
 
 def rest(D):
@@ -738,7 +738,7 @@ def training_and_notices(D):
             D.trainings.append({"t": at(D.day, 1050), "title": "반려 줄이기 (출처·근거 체크리스트)", "kind": "수시", "target": f"오늘 2회 이상 반려 {len(att)}명", "lecturer": S["brief_2"]["title"], "n": len(att), "room": "2F 교육실"})
             D.say(1050, "교육", f"오늘 반려가 몰린 {len(att)}명을 대상으로 수시 보수교육이 열렸다.", att[:3])
     menu = r.choice(["한식 뷔페, 갈비찜", "파스타와 샐러드 바", "연어 덮밥", "쌀국수와 반미", "스테이크 정식", "비빔밥과 된장국"])
-    D.notices.append({"t": at(D.day, 420), "cat": "식당", "title": f"[구내식당] 오늘 점심: {menu}", "body": "12F 구내식당 11:30~13:30. 저녁은 18:30부터 프라이빗 다이닝룸 예약제."})
+    D.notices.append({"t": at(D.day, 420), "cat": "식당", "title": f"[구내식당] 오늘 점심: {menu}", "body": "13F 구내식당 11:30~13:30. 저녁은 18:30부터 프라이빗 다이닝룸 예약제."})
 
 
 BRIEF_CONCEPTS = [
@@ -904,7 +904,7 @@ def newyear(D):
     k = lambda i: sum(map(ord, i)) % 3
     wish = {i: tone(i, W[0][k(i)], W[1][k(i)], W[2][k(i)]) for i in ("vc", "cio", "ce", "qh", "lab_head", "audit_head", "hr_0") if i in S}
     if (day.month, day.day) == (1, 1):
-        D.notices.append({"t": at(day, 9 * 60), "cat": "신년사", "title": f"[신년사] {day.year}년을 열며", "body": f"회장입니다. {fact} 맞힌 것보다 틀린 것을 지우지 않은 것이 우리의 자산입니다. 올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적겠습니다. {S['chairman']['name']} 드림. 시무식은 {first.month}월 {first.day}일 09:10 10층 AURUM 홀에서 엽니다."})
+        D.notices.append({"t": at(day, 9 * 60), "cat": "신년사", "title": f"[신년사] {day.year}년을 열며", "body": f"회장입니다. {fact} 맞힌 것보다 틀린 것을 지우지 않은 것이 우리의 자산입니다. 올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적겠습니다. {S['chairman']['name']} 드림. 시무식은 {first.month}월 {first.day}일 09:10 11층 AURUM 홀에서 엽니다."})
         D.say(9 * 60, "행사", f"회장이 {day.year}년 신년사를 냈다. 시무식은 {first.month}월 {first.day}일 아침 AURUM 홀에서 연다.", ["chairman"])
         mem = ["chairman"] + list(wish)
         D.dm(9 * 60 + 6, "chairman", None, [("chairman", "새해입니다. 신년사는 공지에 올렸습니다. 올해도 숫자로 말합시다.")] + [(i, w) for i, w in wish.items()], ch="grp:새해-chairman", members=mem)
@@ -919,7 +919,7 @@ def newyear(D):
     lines = [["A", f"{day.year}년 시무식을 시작하겠습니다."], ["A", fact], ["A", "올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적습니다. 그것 하나만 지킵시다."]]
     lines += [[str(k), wish[i]] for k, i in enumerate(stage) if i in wish][:3] + [["A", "새해 복 많이 받으십시오. 이상입니다."], ["*", "새해 복 많이 받으세요!"]]
     D.add(m0, "ceremony", "chairman", hall, lines[0][1], dur=18, with_=stage + crowd, title=f"{day.year}년 시무식", dlg=lines, winners=len(stage))
-    D.say(m0, "행사", f"{day.year}년 시무식이 10F AURUM 홀에서 열렸다. 회장과 임원 {len(stage)}명이 단상에 섰고 {len(crowd)}명이 함께했다.", ["chairman"] + stage)
+    D.say(m0, "행사", f"{day.year}년 시무식이 11F AURUM 홀에서 열렸다. 회장과 임원 {len(stage)}명이 단상에 섰고 {len(crowd)}명이 함께했다.", ["chairman"] + stage)
     for i in A:
         A[i]["mood"] = min(1, A[i]["mood"] + .02)
 
@@ -1082,7 +1082,7 @@ def awards(D):
     att = [i for i in ["vc", "cio", "ce", "qh", "lab_head", "audit_head"] + top if D.free(i, pick_m, pick_m + 25)]
     D.add(pick_m, "meeting", "chairman", pick_room, f"{D.day.month}월 우수 직원을 정하겠습니다.", dur=25, with_=att, title=f"{D.day.month}월 우수 직원 선정 회의", kind="정기",
           dlg=[["A", f"{D.day.month}월 우수 직원을 정하겠습니다. 이달 기록부터 봅시다."]] + [["A", f"{m}은 {S[i]['title']}. {reason(i)}."] for m, i, _ in medals] + [["A", "저녁에 AURUM 홀에서 시상하겠습니다."]])
-    # 시상식: 일과를 마치고 10F AURUM 홀에 모인다. 동상부터 부르고, 수상자가 단상에 올라 한마디 한다
+    # 시상식: 일과를 마치고 11F AURUM 홀에 모인다. 동상부터 부르고, 수상자가 단상에 올라 한마디 한다
     m0, hall = 18 * 60 + 20, "event_hall"
     mates = [j for i in top for j in S if S[j]["room"] == S[i]["room"] and j not in top]
     heads = [i for i in S if S[i]["rank"] in ("부회장", "C-Level", "연구소장", "감사본부장", "과장")]
@@ -1094,7 +1094,7 @@ def awards(D):
     lines.append(["A", "다음 달에도 숫자로 증명합시다. 이상입니다."])
     if hall in {s["room"] for s in S.values()} or True:
         D.add(m0, "ceremony", "chairman", hall, lines[0][1], dur=20, with_=[i for i in top if D.free(i, m0, m0 + 22)] + crowd, title=f"{D.day.month}월 우수 직원 시상식", dlg=lines, winners=len(top))
-        D.say(m0, "포상", f"{D.day.month}월 시상식이 10F AURUM 홀에서 열렸다. " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + f". {len(crowd)}명이 함께 축하했다.", top)
+        D.say(m0, "포상", f"{D.day.month}월 시상식이 11F AURUM 홀에서 열렸다. " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + f". {len(crowd)}명이 함께 축하했다.", top)
     for i in A:
         A[i]["month"] = 0
     D.notices.append({"t": at(D.day, 1000), "cat": "포상", "title": f"[포상] {D.day.month}월 우수 직원 금·은·동상", "body": " / ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ". 수상자에게 파워 가산점이 붙어 다음 달 회의 발언 순서와 리포트 게재 순서에 반영된다."})
@@ -1244,6 +1244,25 @@ def counsel(D):
             D.memo(16 * 60 + 25, "hr_4", "hr_0", "정기 상담 일일 보고", f"오늘 {n1}명을 만났습니다. 누가 무슨 말을 했는지는 적지 않습니다. 이 가운데 오늘 돌려받은 보고는 모두 {back}건입니다." + (" 보고가 되돌아오는 일이 겹친 사람이 있어 배정을 한 번 봐 주시면 좋겠습니다." if back >= 2 else ""))
     if D.wd == 0:
         D.notices.append({"t": at(D.day, 425), "cat": "HR", "title": "[정기 상담] 이번 주 상담 창구", "body": "HR 조직문화 담당: 날마다 14:00, 14:30, 15:00 (2F). 감사본부 직원 고충 담당: 화·목 15:30, 16:00 (9F). 예약 없이 와도 되고, 내용은 기록하지 않습니다."})
+
+
+def lab_hr(D):
+    """본부 HR이 연구소 인사도 맡는다 (오너 지시). 수요일마다 조직·채용 담당이 연구실별 인원과 부하를 보고 충원과 연구실 신설이 필요한지 연구소장에게 알린다."""
+    import needs
+    S = D.S
+    if D.wd != 2 or "hr_3" not in S or "lab_head" not in S:
+        return
+    rows = [(next((s["title"].split(" ")[0] for s in S.values() if s["room"] == r), r), *x, r) for r in needs.LAB_ROOMS for x in [needs.lab_load(S, D.A, r)] if x]
+    if not rows:
+        return
+    top, big = max(rows, key=lambda x: x[2]), max(rows, key=lambda x: x[1])
+    names = {"labs": "연구실 I", "labs_b": "연구실 II", "situation_room": "상황실"}
+    body = " ".join(f"{names[r]} {n}명, 평균 스트레스 지수 {v:.0f}점." for _, n, v, r in rows)
+    hire = (f"기준({needs.LAB_LIMIT}점)을 넘은 곳은 {names[top[3]]}입니다. 연구원 한 명을 뽑겠습니다." if top[2] >= needs.LAB_LIMIT and top[3] == "situation_room" else
+            f"기준({needs.LAB_LIMIT}점)을 넘은 곳은 {names[top[3]]}입니다. 연구실은 실장, 선임, 연구원 셋이 한 조라 한 명만 더하지 않고, 연구실 하나를 새로 만드는 안을 오너께 올리겠습니다." if top[2] >= needs.LAB_LIMIT else f"기준({needs.LAB_LIMIT}점)을 넘는 곳이 없어 이번 주 충원은 없습니다.")
+    split = f"가장 큰 곳은 {names[big[3]]}({big[1]}명)입니다. " + ("16명을 넘어 연구실을 나누는 안을 올리겠습니다." if big[1] > 16 else "16명을 넘으면 연구실을 나누는 안을 올리겠습니다.")
+    D.memo(10 * 60 + 40, "hr_3", "lab_head", "연구소 주간 인력 검토", f"{body} {hire} {split} 필요한 전공이 따로 있으면 알려 주십시오.", cc=["hr_0", "lab_deputy"])
+    D.say(10 * 60 + 40, "인사", f"[연구소 인력 검토] {hire}", ["hr_3", "lab_head"])
 
 
 def teamwork(D):
@@ -1446,7 +1465,7 @@ def exec_people(D):
                  ["0", "자료 정리가 늦어지는 게 제일 힘듭니다."],
                  ["A", "그건 제가 챙기겠습니다. 다들 잘하고 있어요." if warm else "알겠습니다. 다음 주까지 방법을 찾죠."],
                  ["1", "감사합니다. 힘이 나네요."]]
-        ask, bye = ("오늘 점심 제가 살게요. 12층에서 같이 먹어요.", f"좋아요. {m // 60}시 {m % 60}분에 봐요.") if lunch else ("잠깐 커피 한잔해요. 1층 카페로 오세요.", "네, 먼저 가 있을게요.")
+        ask, bye = ("오늘 점심 제가 살게요. 13층에서 같이 먹어요.", f"좋아요. {m // 60}시 {m % 60}분에 봐요.") if lunch else ("잠깐 커피 한잔해요. 1층 카페로 오세요.", "네, 먼저 가 있을게요.")
         D.dm(m - 30, x, None, [(x, ask)] + list(zip(g, ["좋습니다. 시간 맞춰 가겠습니다.", "감사합니다. 저도 가겠습니다.", "네, 하던 것만 마치고 바로 가겠습니다."])) + [(x, bye)], ch=f"grp:{'점심' if lunch else '커피'}-{x}", members=[x] + g)
         D.add(m, "lunch" if lunch else "coffee", x, place, lines[0][1], dur=dur, with_=g, dlg=lines, topic="회사 이야기")
         for i in g:
@@ -1774,6 +1793,7 @@ def simulate(day, roster, stocks, cut=None):
         industry_work(D)
         teamwork(D)
         counsel(D)
+        lab_hr(D)
         material(D)
         requests(D)
         miru(D)

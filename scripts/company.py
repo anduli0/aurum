@@ -11,7 +11,7 @@ X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
 FLOORS = [
-    ("12F", "구내식당 · 스카이 라운지", "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지", [
+    ("13F", "구내식당 · 스카이 라운지", "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지", [
         ("top", "canteen", "구내식당", "canteen", 620),
         ("top", "kitchen", "주방", "kitchen", 190),  # 주방장과 조리사가 식당을 맡는다
         ("top", "cafe_bar", "카페 바", "pantry", 300),
@@ -23,14 +23,14 @@ FLOORS = [
         ("top", "chair_office", "회장 집무실", "office", 470),
         ("top", "reception_room", "접견실", "meeting", 330),
         ("bot", "ph_lounge", "라운지", "pantry", 300)]),
-    ("11F", "임원층", "부회장실, C-Level 2실", [
+    ("12F", "임원층", "부회장실, C-Level 2실", [
         ("bot", "exec_meeting", "임원 회의실", "meeting", 320),  # 사람이 모이는 방을 앞에 둔다 (세로 배치에서 맨 위)
         ("top", "vc_sec", "부회장 비서실", "team", 200),  # 부회장실 바로 앞 작은 방: 비서실을 거쳐 들어간다
         ("top", "vc_office", "부회장실", "office", 320),
         ("top", "cio_office", "CIO실", "office", 240),
         ("top", "ce_office", "수석 이코노미스트실", "office", 240),
         ("bot", "qh_office", "퀀트 총괄실", "office", 260)]),
-    ("H", "AURUM 홀", "강당. 시무식, 시상식, 설명회, 사내 행사를 여는 층", [
+    ("11F", "AURUM 홀", "강당. 시무식, 시상식, 설명회, 사내 행사를 여는 층", [
         ("top", "event_hall", "AURUM 홀", "hall", 1080),  # 한 층을 거의 다 쓰는 강당
         ("bot", "hall_foyer", "홀 로비", "lounge", 620),
         ("bot", "hall_green", "행사 준비실", "meeting", 340)]),
@@ -515,7 +515,7 @@ def build():
             {"date": staffing.HIRED, "title": "HR 조직개편: 거시 데스크 3개 팀", "text": "HR이 업무 묶음을 검토해 거시 데스크를 통화·금리팀(FED·지표통계·외환), 자본시장팀(M&A·밸류에이션·배당·지수·펀드), 리스크·실물팀(거시 Risk·선물·섹터·부동산)으로 나누고 낮은 칸막이로 구획했다. 연구소 경제학 연구실의 의견을 받았다."},
             {"date": staffing.HIRED, "title": "기록연구팀 신설", "text": "B1에 기록연구팀 4명을 뽑았다. 기록을 보존하고, 그날만 필요한 임시 자료와 겹쳐 저장된 자료를 정리하며, 정리 결과를 매일 실제 수치로 보고한다. 예측 원장, 리포트, 이벤트 기록은 지우지 않는다."},
             {"date": staffing.HIRED, "title": "1F AURUM 카페 개장", "text": "로비에 카페를 열고 바리스타 한 명을 뽑았다. 층이 다른 직원끼리 만나는 커피챗은 주로 이곳에서 열린다."},
-            {"date": staffing.HIRED, "title": "정보공유팀 신설·구내식당 개장", "text": "2F에 정보공유팀 4명을 뽑아 매일 시사 분석과 교육자료를 낸다. 12F에 구내식당과 스카이 라운지를 열었다."},
+            {"date": staffing.HIRED, "title": "정보공유팀 신설·구내식당 개장", "text": "2F에 정보공유팀 4명을 뽑아 매일 시사 분석과 교육자료를 낸다. 13F에 구내식당과 스카이 라운지를 열었다."},
             {"date": staffing.HIRED, "title": f"리서치 어시스턴트 {len(helped)}명 채용", "text": "애널리스트마다 한 명씩 붙여 자료 수집과 기초 분석을 나눠 맡긴다."},
             {"date": staffing.HIRED, "title": "업무와 전공·경력 재배치", "text": "전 직원의 전공과 경력을 맡은 일에 맞췄다. 금융감독당국, 중앙은행, 경제학·통계학 교수, 반도체 엔지니어, 스타트업 출신이 해당 업무에 배치됐다."}]})
     return roster, floors
@@ -711,6 +711,8 @@ def layout_portrait(by):
                 h2 -= pad
                 rect = [x, row_y + AISLE, w2, h2]
                 room = {"id": rid, "name": nm[rid], "type": rtype, "row": "bot", "rect": rect, "door": [x + w2 // 2, rect[1]], "cy": row_y + AISLE // 2, "narrow": True}
+                if rtype == "hall" and ln is not lines[-1]:  # 강당은 단상 맞은편(뒤쪽)으로 드나든다: 문을 아래 복도 쪽에 낸다
+                    room.update(row="top", door=[x + 84, rect[1] + h2], cy=row_y + AISLE + row_h + 8 + AISLE // 2)
                 if rid in staffing.VIBE:
                     v = staffing.VIBE[rid]
                     room["vibe"] = {"chat": v[0], "mood": v[1], "lines": v[2]}

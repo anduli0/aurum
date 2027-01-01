@@ -33,6 +33,15 @@ GROW = {"ta_desk": ([("차트 패턴 분석 담당", "애널리스트"), ("매�
 OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0"}
 
 
+LAB_ROOMS, LAB_LIMIT = ("labs", "labs_b", "situation_room"), 50
+
+
+def lab_load(roster, st, room):
+    """연구실 한 곳의 (인원, 평균 스트레스 지수). 사람이 없으면 None"""
+    v = [st[i]["stress"] for i, s in roster.items() if s["room"] == room and i in st]
+    return (len(v), sum(v) / len(v) * 100) if v else None
+
+
 def load():
     return read_json(PATH) or []
 
@@ -80,6 +89,12 @@ def detect(now=None):
                         "start": workday(day, 1).isoformat(), "by": s["senior"], "where": f"{s['name']} 팀", "why": "오너 지시입니다. 종목팀마다 차트와 거래량을 보는 사람이 있어야 합니다. 재무와 사업만으로는 지금 값이 어디에 있는지 말하지 못합니다."})
     import agents
     st = (read_json(DATA / "society" / "state.json") or {}).get("agents", {})
+    for room in LAB_ROOMS[2:] if day.weekday() == 2 else ():  # 연구실 I·II는 셋이 한 조라 한 명씩 더하지 않는다 (신설안으로 올린다)  # 본부 HR이 연구소 인사도 맡는다 (오너 지시): 수요일마다 연구실의 부하를 보고 모자라면 뽑는다
+        load_ = lab_load(roster, st, room)
+        if load_ and load_[1] >= LAB_LIMIT and not any(h["room"] == room and h["date"] >= (day - dt.timedelta(days=30)).isoformat() for h in H + new):
+            n = sum(h["room"] == room for h in H + new)
+            new.append({"id": f"{room}_h{n}", "title": "연구소 연구원", "rank": "연구원", "dept": "연구소", "room": room, "date": day.isoformat(), "at": at + 40, "start": workday(day, 1).isoformat(), "by": "hr_3", "where": "연구소",
+                        "why": f"HR의 주간 연구소 인력 검토에서 상황실 {load_[0]}명의 평균 스트레스 지수가 {load_[1]:.0f}점으로 기준({LAB_LIMIT}점)을 넘었습니다."})
     done = read_json(DATA / "needs" / f"{now.date().isoformat()}.json") or []
     seen = {x["by"] for x in done}
     for i, d in ((agents.load(now.date()) or {}).get("people") or {}).items():

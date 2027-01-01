@@ -102,7 +102,7 @@ def place(desk, stocks, desks):
             return rid, None, None
     free = {}
     for fid, _, _, rs in C.FLOORS:
-        if any(b[0] == fid for b in C.BRANCHES) or fid.startswith("A") or fid in ("PH", "12F", "B1", "1F"):
+        if any(b[0] == fid for b in C.BRANCHES) or fid.startswith("A") or fid in ("PH", "13F", "B1", "1F"):
             continue
         rs = rs + [tuple(x) for x in extra.get(fid, [])]
         for row in ("top", "bot"):

@@ -3,7 +3,7 @@ import { world, timeline, floorSummary, commuters, mins, hm, hash } from './sim.
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
 
-const ABOVE = ['12F', 'PH', '11F', 'H', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F'];
+const ABOVE = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F'];
 const GROUND = 880, TX = 200, TW = 360, AX = 650, AW = 190;
 const FH = id => id === 'PH' ? 64 : id === '1F' ? 70 : 52;
 
@@ -108,7 +108,7 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
   for (const id of [...ABOVE].reverse()) { const fh = FH(id); y -= fh; pos[id] = [TX, y, TW, fh]; }
   pos.B1 = [TX, GROUND + 4, TW, 50];
   pos.A1 = [AX, GROUND - 70, AW, 70]; pos.A2 = [AX, GROUND - 70 - 54, AW, 54]; pos.A3 = [AX, GROUND - 70 - 108, AW, 54]; pos.A4 = [AX, GROUND - 70 - 162, AW, 54];
-  const top = pos[ABOVE[0]][1]; // 맨 위층(12F) 지붕
+  const top = pos[ABOVE[0]][1]; // 맨 위층(13F) 지붕
 
   const win = (x, y, w, hh, lit, act, i, n) => {
     const glass = lit ? (act ? '#ffe3a1' : '#f2cf86') : night ? '#1b2438' : mode === 'day' ? '#9dbcd2' : '#6d6f86';
@@ -263,10 +263,10 @@ function logoSign(cx, base, night, lab = false) { // lab: 연구소 간판. 같�
 }
 
 function renderDir(el, floors, sum) {
-  const order = ['12F', 'PH', '11F', 'H', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+  const order = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   el.innerHTML = `<h3>층 안내</h3>` + order.map(id => {
-    const f = sum.get(id), fl = by[id], head = id === '12F' ? '<div class="dir-h">본부</div>' : id === 'A4' ? '<div class="dir-h">별관 · 연구소</div>' : '';
+    const f = sum.get(id), fl = by[id], head = id === '13F' ? '<div class="dir-h">본부</div>' : id === 'A4' ? '<div class="dir-h">별관 · 연구소</div>' : '';
     return `${head}<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id}</span><span>${esc(fl.name)}</span>
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;
   }).join('') + `<div class="dir-h">해외</div><div class="dir-row" data-world="1" role="link" tabindex="0"><span class="fl">해외</span><span>해외 지사 13곳 (지구본)</span><span class="cnt">${floors.floors.filter(f => f.branch).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0)}명</span></div>`;

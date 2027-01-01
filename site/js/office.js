@@ -1,11 +1,11 @@
 import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick } from './util.js';
-import { world, timeline, stateAt, mins, hm, hash } from './sim.js';
+import { world, timeline, stateAt, mins, hm, hash, PACE } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
 import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART, PANTRYLOOK, drawPantry } from './local.js';
 
-const ORDER = ['12F', 'PH', '11F', 'H', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+const ORDER = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 
 // ---------- 정적 배경 ----------
@@ -359,6 +359,15 @@ function drawDesk(c, s, on, t, big, why, plate, doll, where, two) { // two: 이�
 
 }
 
+// 강당 꾸미기: 행사 이름을 현수막에 걸고, 행사에 맞는 장식을 단다 (시상식은 금색 깃발과 상패, 시무식은 화환)
+function hallDress(c, r, title) {
+  const [x, y, w] = r.rect, cx = x + w / 2, award = /시상/.test(title);
+  c.fillStyle = award ? '#7a2a2f' : '#17223d'; rr(c, x + 24, y + 8, w - 48, 30, 3); c.fill(); c.strokeStyle = '#e2c27a'; c.lineWidth = 1.6; c.stroke();
+  c.fillStyle = '#f4e3b0'; c.textAlign = 'center'; c.font = '700 15px "Pretendard Variable"'; c.fillText(title, cx, y + 28, w - 70);
+  for (let i = x + 30, k = 0; i < x + w - 36; i += 18, k++) { c.fillStyle = award ? ['#e2c27a', '#f4ecd6'][k % 2] : ['#e2c27a', '#9fb4d8', '#f4ecd6'][k % 3]; c.beginPath(); c.moveTo(i, y + 39); c.lineTo(i + 12, y + 39); c.lineTo(i + 6, y + 49); c.fill(); } // 깃발 줄
+  if (award) for (const k of [-1, 0, 1]) { const tx = cx + k * 16 + 30, ty = y + 70; c.fillStyle = '#e2c27a'; c.fillRect(tx - 3, ty - 9, 6, 6); c.fillRect(tx - 1, ty - 3, 2, 4); c.fillStyle = '#4b3424'; c.fillRect(tx - 4, ty + 1, 8, 2.5); } // 단상 위의 상패
+  else for (const k of [-1, 1]) { const fx = cx + k * (w / 2 - 70), fy = y + 64; c.strokeStyle = '#6b4a2b'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(fx - 6, fy + 24); c.lineTo(fx, fy); c.lineTo(fx + 6, fy + 24); c.stroke(); for (let j = 0; j < 7; j++) { c.fillStyle = ['#d9534f', '#f4ecd6', '#e2c27a'][j % 3]; c.beginPath(); c.arc(fx + Math.cos(j * .9) * 8, fy + Math.sin(j * .9) * 8, 4.2, 0, 7); c.fill(); } } // 화환
+}
 function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
   const V = ROOMBOX || VIEW || [0, 0, fw, 1e4];
   c.font = '500 11.6px "Pretendard Variable"';
@@ -388,7 +397,10 @@ function bubble(c, x, y, text, tone, fw, taken, soft = [], who = '') {
   const tx = Math.max(bx + 9, Math.min(bx + w - 9, x)), below = by > y, ey = below ? by + 0.7 : by + hh - 0.7, tipY = below ? y + 4 : y;
   if (Math.abs(ey - tipY) <= 30 && Math.abs(tx - x) <= 14) { // 가까우면 꼬리로 화자를 가리킨다
     c.beginPath(); c.moveTo(tx - 4.5, ey); c.lineTo(x, tipY); c.lineTo(tx + 4.5, ey); c.fill(); c.stroke(); c.fillStyle = bg; c.fillRect(tx - 4, below ? by - 0.2 : by + hh - 1.6, 8, 1.8);
-  } else if (who) { // 멀리 띄운 말풍선은 긴 꼬리로 남의 얼굴과 이름표를 가로지르지 않고, 누구 말인지 이름을 단다
+  } else if (who) { // 멀리 띄운 말풍선: 가는 꼬리로 화자를 가리키고, 누구 말인지 이름도 단다
+    const ax = Math.max(bx + 8, Math.min(bx + w - 8, x)), ay = y - 14 < by ? by : y - 14 > by + hh ? by + hh : Math.max(by + 6, Math.min(by + hh - 6, y - 14)), sx = x < bx ? bx : x > bx + w ? bx + w : ax, side = sx !== ax;
+    const px = side ? sx : ax, py = side ? ay : (ay === by ? by : by + hh), hx = x + (px < x ? -9 : px > x ? 9 : 0), hy = y - 14, L = Math.hypot(hx - px, hy - py) || 1, nx = -(hy - py) / L * 3.6, ny = (hx - px) / L * 3.6;
+    c.beginPath(); c.moveTo(px + nx, py + ny); c.lineTo(hx, hy); c.lineTo(px - nx, py - ny); c.closePath(); c.fillStyle = bg; c.fill(); c.stroke();
     c.font = '700 9.6px "Pretendard Variable"'; const nw = c.measureText(who).width + 10; c.fillStyle = line; rr(c, bx + 8, by - 8, nw, 13, 4); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(who, bx + 13, by + 1.6); c.font = '500 11.6px "Pretendard Variable"'; }
   c.fillStyle = '#2a201a'; c.textAlign = 'left'; lines.forEach((l, i) => c.fillText(l, bx + 8, by + 15 + i * 14));
 }
@@ -775,6 +787,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       c.fillStyle = use ? '#d05555' : '#5fd39a'; c.beginPath(); c.arc(px, py - 45, 2.6, 0, 7); c.fill();
     }
     // 이름표와 말풍선은 맨 위에. 업무 대화가 잡담보다 먼저 자리를 잡는다
+    { const hr = fl.rooms.find(r => r.type === 'hall'), hm2 = e => +e.t.slice(11, 13) * 60 + +e.t.slice(14, 16), he = hr && evs.find(e => e.target === hr.id && e.title && T >= hm2(e) - 40 && T <= hm2(e) + (e.dur || 20) + 15); if (he) hallDress(c, hr, he.title); } // 행사 앞뒤로 강당을 그 행사에 맞게 꾸민다
     const win = Math.max(1.6, st.speed * 5 / 60), tags = [...BLOCK, ...(miniBox ? [miniBox] : [])], talks = [], soft = []; // soft: 사람 얼굴과 팻말. 자리가 있으면 피한다
     for (const r of fl.rooms) { if (r.id === 'quant_room' || r.id === 'macro_desk') soft.push([r.rect[0], r.rect[1], r.rect[2], 46]); if (fl.spine) for (const s of r.seats) if (!s.screen) soft.push([s.x - 28, s.y + 3, 56, 23]); } // 벽 화면과 책상 이름표
     if (focus) { const [ex, ey] = focus.door; tags.push([ex - 32, ey - 54, 64, 108]); }
@@ -870,9 +883,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   const showPerson = (a, e) => { tip(null); if (!touch()) return openProfile(a.id); popover(personCard(W.staff.get(a.id), doing(a.state || {}), soc?.people?.[a.id], true), e.clientX, e.clientY); };
   cv.onclick = e => {
     const { a, x, y, pi } = pick(e);
+    if (st.all && !atLift(x, y)) return; // 한눈에 보기에서는 엘리베이터만 눌린다
     if (a && !focus && (a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
     if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
-    if (!a && atLift(x, y)) { // 엘리베이터: 층 버튼 창
+    if ((!a || st.all) && atLift(x, y)) { // 엘리베이터: 층 버튼 창
       KEEPALL = !!st.all;
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
       popover(`<div class="eyebrow">${br ? '해외 지사 이동' : fid[0] === 'A' ? '연구소 엘리베이터' : '엘리베이터 · 층 이동'}</div><div class="lift">${fl2.map(f => `<a href="#/floor/${f.id}" class="${f.id === fid ? 'on' : ''}"><b>${f.id}</b><span>${esc(f.name)}</span></a>`).join('')}</div>
@@ -942,6 +956,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   function frame(now) {
     if (!document.body.contains(cv)) { window.removeEventListener('resize', fit); return; }
     const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
+    PACE.x = st.mode === 'live' ? 1 : st.mode === 'replay' && !st.paused ? st.speed : 1e6; // 멈춰 놓고 볼 때는 그 시각의 말이 그대로 보인다
     KEEP = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
     { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } }
     if (st.mode === 'live' && st.day === today) { const n = nowKst(); st.T = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; }

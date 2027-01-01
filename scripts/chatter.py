@@ -99,11 +99,11 @@ def invite(r, kind, S, a, b, group=None):
     up = lambda x: S[x].get("power_base", S[x]["power"]) - S[a].get("power_base", S[a]["power"]) >= 12  # 윗사람에게 청할 때
     if group:
         top = S[a].get("power_base", S[a]["power"]) >= BOSS
-        return [(a, f"오늘 {kind} 같이 합시다. 12층에서 봅시다." if top else f"오늘 {kind} 함께하실 분 계신가요? 12층에서 뵙겠습니다." if any(up(x) for x in group[1:]) else f"오늘 {kind} 같이 하실 분! 12층에서 봬요.")] +             [(x, accept(r, S, x, a)) for x in group[1:]] + [(a, f"{len(group)}명이군요. 자리는 잡아 두라고 하겠습니다." if top else f"{len(group)}명이네요. 제가 자리 잡아 두겠습니다.")]
+        return [(a, f"오늘 {kind} 같이 합시다. 13층에서 봅시다." if top else f"오늘 {kind} 함께하실 분 계신가요? 13층에서 뵙겠습니다." if any(up(x) for x in group[1:]) else f"오늘 {kind} 같이 하실 분! 13층에서 봬요.")] +             [(x, accept(r, S, x, a)) for x in group[1:]] + [(a, f"{len(group)}명이군요. 자리는 잡아 두라고 하겠습니다." if top else f"{len(group)}명이네요. 제가 자리 잡아 두겠습니다.")]
     if kind == "저녁":
         ask = "오늘 저녁 시간 괜찮으십니까? 드릴 말씀도 있습니다." if up(b) else r.choice(["오늘 저녁 시간 돼요? 한잔 살게요.", "퇴근하고 저녁 어때요? 할 얘기도 있고요."])
         return [(a, ask), (b, accept(r, S, b, a) if abs(S[a].get("power_base", S[a]["power"]) - S[b].get("power_base", S[b]["power"])) >= 12 or S[b].get("power_base", S[b]["power"]) >= BOSS else r.choice(["좋아요. 일곱 시쯤?", "오늘 딱 그게 필요했어요."]))]
-    ask = f"오늘 {kind} 함께하실 시간 있으십니까?" if up(b) else r.choice([f"오늘 {kind} 같이 해요?", "12층 식당 같이 가요?", "점심 약속 있어요?"])
+    ask = f"오늘 {kind} 함께하실 시간 있으십니까?" if up(b) else r.choice([f"오늘 {kind} 같이 해요?", "13층 식당 같이 가요?", "점심 약속 있어요?"])
     return [(a, ask), (b, accept(r, S, b, a) if abs(S[a].get("power_base", S[a]["power"]) - S[b].get("power_base", S[b]["power"])) >= 12 or S[b].get("power_base", S[b]["power"]) >= BOSS else r.choice(["좋아요! 11시 반?", "콜이요.", "네, 거기서 봬요."]))]
 
 
@@ -207,7 +207,7 @@ def board_post(r, cat, S, i, mates, meetings, outcome):
     if cat == "질문":
         return r.choice([{"title": "포상 기준이 궁금합니다", "body": "금은동상은 결재 통과만 보나요, 정보 공유도 보나요? 기준을 공지해 주시면 좋겠어요."},
                          {"title": "구내식당 저녁 예약은 어디서 하나요", "body": "다이닝룸 예약 방법을 못 찾겠어요."}])
-    return r.choice([{"title": "12층 노을 보셨어요", "body": "스카이 라운지에서 본 노을이 오늘 제일 좋은 일이었습니다."},
+    return r.choice([{"title": "13층 노을 보셨어요", "body": "스카이 라운지에서 본 노을이 오늘 제일 좋은 일이었습니다."},
                      {"title": "엘리베이터에서 회장님 뵀어요", "body": "근거가 뭐냐고 물으셨는데 인사였던 것 같아요."}])
 
 
