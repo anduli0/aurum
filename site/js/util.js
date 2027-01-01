@@ -216,6 +216,21 @@ export function popover(html, x, y) {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('pop'); if (p) p.hidden = true; } });
 window.addEventListener('hashchange', () => { const p = document.getElementById('pop'); if (p) p.hidden = true; });
 
+// 누르려고 한 손짓만 누른 것으로 친다. 미끄러지는 화면을 멈추려고 댄 것, 끈 것, 두 손가락, 작은 창을 닫으려고 바깥을 누른 것은 아니다
+let TAP = null, SLID = -1e9;
+document.addEventListener('scroll', e => { if (e.target.id === 'page' || e.target.classList?.contains('office-stage') || e.target.classList?.contains('bld-stage')) SLID = performance.now(); }, { passive: true, capture: true });
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch') { TAP = null; return; }
+  const p = document.getElementById('pop');
+  TAP = { x: e.clientX, y: e.clientY, t: performance.now(), bad: !e.isPrimary || performance.now() - SLID < 200 || !!(p && !p.hidden && !p.contains(e.target)) };
+}, true);
+document.addEventListener('pointermove', e => { if (TAP && Math.hypot(e.clientX - TAP.x, e.clientY - TAP.y) > 10) TAP.bad = true; }, { passive: true, capture: true });
+document.addEventListener('click', e => {
+  const k = TAP; TAP = null;
+  if (!k || !e.isTrusted || !e.target.closest?.('#page')) return;
+  if (k.bad || (performance.now() - k.t > 700 && e.target.closest('.office-stage, .bld-stage'))) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+
 // 휴대폰: 더 움직일 것이 없는 곳(머리줄, 아래 메뉴, 떠 있는 작은 창)을 밀면 화면 전체가 고무줄처럼 당겨진다. 그런 밀기는 먹지 않게 한다
 let T0 = null;
 document.addEventListener('touchstart', e => { T0 = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
