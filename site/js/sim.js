@@ -96,7 +96,7 @@ function presence(W, TL, id) {
   if (N.includes(wd - 2)) out.push([-9, 405 + r() * 35]);          // 어제 밤 당번: 마감(06:00)을 정리하고 넘겨준 뒤 퇴근한다
   const night = N.includes(wd - 1), off = night || N.includes(wd - 2);
   const day = l.filter(x => x.s < 1240);
-  if (wd === 6) { if (day.length) out.push([day[0].s - 20 - r() * 10, day[day.length - 1].e + 10 + r() * 20]); }
+  if (wd === 6 || wd === 0) { if (day.length) out.push([day[0].s - 20 - r() * 10, day[day.length - 1].e + 10 + r() * 20]); }
   else if (wd > 0 && !off) {
     const hh = s.hours; // 평소 출퇴근 시각은 성격이 정한다 (scripts/habits.py). 앞뒤로 잡힌 일이 있으면 그 일에 맞춘다
     const a = Math.min(hh[0] - 8 + r() * 16, day.length ? day[0].s - 5 - r() * 4 : 1e9);

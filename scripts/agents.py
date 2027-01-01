@@ -41,7 +41,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "meeting_stance": "agree 또는 hold", "meeting_line": "회의에서 낼 판단 그 자체(60자 이내). 무엇을 어떻게 하자는지 들어 있어야 한다. '제 판단은 이렇습니다'처럼 내용 없는 말은 쓰지 않는다", "meeting_why": "그 판단의 이유. brief 에 있는 숫자나 사실(90자 이내)", "meeting_flip": "내 판단이 틀렸다고 볼 조건(70자 이내)",
  "dm": null 또는 {"to": "id", "lines": [["me", "메신저 대화창에 보낼 말"], ["you", "상대 답"], ... 2~8줄]},
  "memo": null 또는 {"to": "id", "title": "쪽지 제목(20자 이내)", "body": "쪽지 본문. 대화창보다 조금 격식 있게 한두 문장"},
- "request": null 또는 {"kind": "인력|교육|장비|일정", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다"},
+ "request": null 또는 {"kind": "인력|교육|장비|일정|인사", "text": "무엇이 왜 필요한지 한두 문장. 정말 필요할 때만 낸다. 받는 부서가 실제 상태를 보고 정한다. 인사: 자리나 팀을 옮기고 싶다, 평가가 납득되지 않는다, 주말 근무가 잦다, 승진을 원한다 같은 것을 HR에 말한다"},
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"},
  "rest": true 또는 false,
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
@@ -176,10 +176,11 @@ def todo(day=None, limit=None, night=False):
     day = day or now_kst().date()
     S = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
     out, score, hour = [], {}, now_kst().strftime("%Y%m%d%H")
+    duty = ((read_json(ROOT.parent / "society" / "state.json") or {}).get("weekend") or {}).get("days", {}).get(day.isoformat()) if day.weekday() >= 5 else None  # 주말에는 HR이 부른 사람만 에이전트가 돈다
     kind = lambda i: "aurum-exec" if S[i]["rank"] in EXEC else "aurum-lead" if S[i]["rank"] in LEAD else "aurum-staff"
     for p in sorted((ROOT / "brief" / day.isoformat()).glob("*.json")):
         i = p.stem
-        if i not in S or (night and not (day.weekday() in S[i].get("nights", []) or S[i]["room"] == "night_desk" or S[i].get("branch"))):
+        if i not in S or (duty is not None and i not in duty and not S[i].get("branch")) or (night and not (day.weekday() in S[i].get("nights", []) or S[i]["room"] == "night_desk" or S[i].get("branch"))):
             continue
         b, d = read_json(p), read_json(ROOT / "decide" / day.isoformat() / p.name)
         if d and d.get("sig") == b["sig"]:
@@ -246,7 +247,7 @@ def check(day=None):
             if isinstance(dm, dict) and dm.get("to") in ok and dm.get("to") in roster:
                 clean["dm"] = {"to": dm["to"], "text": str(dm.get("text", ""))[:40], "lines": script(dm.get("lines"), 2)}
             rq = p.get("request")
-            if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정") and rq.get("text"):
+            if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정", "인사") and rq.get("text"):
                 clean["request"] = {"kind": rq["kind"], "text": str(rq["text"])[:160]}
             mm = p.get("memo")
             if isinstance(mm, dict) and mm.get("to") in ok and mm.get("to") in roster and mm.get("body"):

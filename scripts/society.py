@@ -1709,6 +1709,11 @@ def hr_review(D):
             D.memo(14 * 60 + 34, "hr_0", i, f"{city} 지사 순환 근무", f"그동안 애쓴 것을 압니다. {nxt.month}월 {nxt.day}일부터 2주 동안 {city} 지사에서 일해 주세요. 그쪽 {S[j]['title']}가 그 기간 본사로 옵니다. 쉬어 가며 일하고, 현지에서 본 것을 돌아와 나눠 주세요.", cc=[S[i]["rel"]["mentor"]] if S[i]["rel"]["mentor"] else [])
             D.memo(14 * 60 + 41, i, "hr_0", f"Re: {city} 지사 순환 근무", habit(S[i], "감사합니다. 인수인계는 이번 주 안에 마치겠습니다."))
             acts.append(("해외 순환 근무", f"{josa(S[i]['title'], '을', '를')} {nxt.month}월 {nxt.day}일부터 2주 동안 {city} 지사로 보내고, {S[j]['title']}가 그 기간 본사에서 일한다.", [i, j]))
+    # 직원에게서 들은 인사 요청 (에이전트가 낸 request 가운데 '인사'). 이번 주에 받은 것을 모아 CPO에게 올린다
+    asks = [x for n in range(7) for x in (read_json(DATA / "needs" / f"{(D.day - dt.timedelta(days=n)).isoformat()}.json") or []) if x.get("kind") == "인사" and x.get("by") in S]
+    if asks:
+        D.memo(14 * 60 + 20, "hr_3", "hr_0", "이번 주 직원 인사 요청", f"이번 주에 직원에게서 받은 인사 요청은 {len(asks)}건입니다. " + " ".join(f"{S[x['by']]['title']}: {x['text']}" for x in asks[:3]) + (" 나머지는 목록으로 붙입니다." if len(asks) > 3 else ""))
+        acts.append(("직원 요청 검토", f"직원이 낸 인사 요청 {len(asks)}건을 검토했다. 배치와 평가에 반영할 것은 다음 분기 인사에 넣는다.", [x["by"] for x in asks[:3]]))
     if not acts:
         return
     big = any(k == "자리 재배치" for k, *_ in acts)
@@ -1721,6 +1726,107 @@ def hr_review(D):
         D.say(14 * 60 + 30, "인사", f"[CPO 결정] {kind}: {text}", ["hr_0"] + who)
     D.notices.append({"t": at(D.day, 14 * 60 + 40), "cat": "인사", "title": f"[인사] 이번 주 CPO 인사 조정 {len(acts)}건", "body": " / ".join(f"{k}: {t}" for k, t, _ in acts)})
     st.setdefault("hr_actions", []).extend({"date": D.day.isoformat(), "kind": k, "text": t} for k, t, _ in acts)
+
+
+def weekend_plan(D):
+    """금요일에 HR이 주말 근무자를 정한다. 장은 쉬어도 이슈는 생기니, 이번 주에 크게 움직인 종목의 팀과 거시, 그리고 당직(컴플라이언스, HR, 서무)만 나온다.
+    토요일은 이슈 팀 전원, 일요일은 그 팀의 수석과 당직만. 나머지는 쉰다. 에이전트도 나온 사람만 돈다(agents.todo)."""
+    if D.wd != 4:
+        return
+    S, st, k = D.S, D.st, D.day.toordinal() // 7
+    chg = D.mk.get("chg") or {}
+    hot = sorted((s for s in D.soc.stocks if s["ticker"] in chg), key=lambda s: -abs(chg[s["ticker"]]))[:3]
+    why, sun = {}, []
+    for s in hot:
+        for n, i in enumerate(x for a in s["team"] for x in (a, a + "_ra") if x in S and not S[x].get("away")):
+            why[i] = f"{josa(s['name'], '이', '가')} 이번 주 마지막 거래일에 {chg[s['ticker']]:+.1f}% 움직였다"
+            if n == 0:
+                sun.append(i)
+    mac = [i for i in sorted(S) if S[i]["room"] in ("macro_desk", "oil_desk") and not i.endswith("_ra") and S[i]["rank"] != "과장"]
+    for i in (mac[k % len(mac)], mac[(k + 5) % len(mac)]) if mac else ():
+        why[i] = "주말 사이의 금리·유가·환율 소식을 본다"
+    duty = [g[k % len(g)] for g in ([f"comp_{n}" for n in range(5) if f"comp_{n}" in S], [f"hr_{n}" for n in range(1, 6) if f"hr_{n}" in S], [f"admin_{n}" for n in range(3) if f"admin_{n}" in S]) if g]
+    for i in duty:
+        why[i] = "주말 당직"
+    sat, sund = D.day + dt.timedelta(days=1), D.day + dt.timedelta(days=2)
+    st["weekend"] = {"days": {sat.isoformat(): sorted(why), sund.isoformat(): sorted(set(sun + duty + mac[k % len(mac):k % len(mac) + 1]))}, "why": why, "decided": D.day.isoformat()}
+    teams = ", ".join(f"{s['name']} 팀({chg[s['ticker']]:+.1f}%)" for s in hot) or "이슈 종목 없음"
+    D.memo(15 * 60 + 5, "hr_3", "hr_0", "주말 근무 편성안", f"이번 주에 크게 움직인 {teams}과 거시 2명, 당직 {len(duty)}명으로 잡았습니다. 토요일 {len(why)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명이고 나머지는 쉽니다.")
+    D.add(15 * 60 + 12, "approve", "hr_0", "hr_3", "이슈가 있는 팀만 부르는 편성이네요. 그대로 합시다.", dur=1)
+    D.say(15 * 60 + 14, "인사", f"[CPO 결정] 주말 근무: 토요일 {len(why)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명. {teams}, 거시, 당직.", ["hr_0", "hr_3"] + sun)
+    D.notices.append({"t": at(D.day, 15 * 60 + 20), "cat": "인사", "title": f"[인사] 이번 주말 근무 {len(why)}명", "body": f"장은 쉬지만 이슈는 이어진다. {teams}, 거시, 당직이 나온다. 나머지는 쉰다. 근무자: {', '.join(S[i]['title'] for i in sorted(why))}."})
+
+
+def weekend_work(D):
+    """주말에 나온 사람의 일. 맡은 이슈를 자료에서 다시 보고 월요일에 쓸 것을 당직에게 넘긴다."""
+    import council
+    S, day = D.S, D.day.isoformat()
+    if D.wd < 5:
+        return
+    W = D.st.get("weekend") or {}
+    who = [i for i in W.get("days", {}).get(day, []) if i in S]
+    if not who:
+        return
+    duty = next((i for i in who if i.startswith("comp_")), who[0])
+    got = 0
+    for k, i in enumerate(who):
+        m = 9 * 60 + 10 + (k % 6) * 4
+        j = None if W["why"].get(i) == "주말 당직" else council.judge(D, i, set())
+        D.add(m, "work_start", i, None, j["why"] if j else "당직 점검표를 돌립니다. 밤사이 들어온 소식과 발행 예정 문서를 봅니다.", dur=110, tag="주말 근무")
+        if j and i != duty:
+            D.memo(m + 115, i, duty, f"주말 확인: {j.get('subj', S[i]['title'])}", f"{j['why']} {j['pos'] if isinstance(j['pos'], str) else j['pos'][0]} 월요일 아침 보고에 넣겠습니다.")
+            got += 1
+    D.say(11 * 60 + 30, "근무", f"[주말 근무] {len(who)}명이 나와 {got}건을 확인해 당직에게 넘겼다. {W['why'].get(who[0], '')}.", who[:6])
+
+
+def promote(D):
+    """승진과 강등. 분기 첫 금요일에 HR이 성과(결재 통과, 평판, 예측 정산)와 근속을 보고 정한다. 기록은 company/moves.json, 명부는 다음 실행부터 바뀐다.
+    승진: 선임으로 올린다(직급과 실질 파워가 오른다). 강등: 선임이던 사람이 반려가 통과보다 많으면 선임을 뗀다."""
+    from common import COMPANY
+    if not (D.wd == 4 and D.day.day <= 7 and D.day.month in (1, 4, 7, 10)):
+        return
+    S, A = D.S, D.A
+    p = COMPANY / "moves.json"
+    M = read_json(p) or []
+    if D.st.get("eval_done") == D.day.isoformat()[:7]:
+        return
+    D.st["eval_done"] = D.day.isoformat()[:7]
+    # 분기 평가: 결재 성과와 평판으로 네 등급. 두 분기 잇달아 가장 낮은 등급이면 내보낸다(요청으로 뽑은 자리만. 조직의 기본 자리는 비우지 않는다)
+    score = lambda i: A[i]["rep"] + 2 * A[i]["ok"] - 3 * A[i]["no"]
+    rated = sorted((i for i in A if i in S and not S[i].get("new") and S[i]["rank"] not in ("회장", "부회장")), key=score, reverse=True)
+    grade = {i: "S" if n < len(rated) * .1 else "A" if n < len(rated) * .4 else "B" if n < len(rated) * .9 else "C" for n, i in enumerate(rated)}
+    warn = D.st.setdefault("warn", {})
+    for i in rated:
+        warn[i] = warn.get(i, 0) + 1 if grade[i] == "C" and A[i]["no"] > A[i]["ok"] else 0
+    hired = {h["id"] for h in read_json(COMPANY / "hires.json") or []}
+    out = [i for i in rated if warn[i] >= 2 and i in hired][:2]
+    cnt = {g: sum(v == g for v in grade.values()) for g in "SABC"}
+    D.memo(15 * 60 + 40, "hr_1", "hr_0", "분기 성과 평가", f"평가 대상 {len(rated)}명: S {cnt['S']}명, A {cnt['A']}명, B {cnt['B']}명, C {cnt['C']}명입니다. 기준은 평판에 결재 통과 2점, 반려 -3점입니다. 경고 대상은 {sum(v == 1 for v in warn.values())}명, 두 번째 경고는 {sum(v >= 2 for v in warn.values())}명입니다.", cc=["vc"])
+    D.notices.append({"t": at(D.day, 15 * 60 + 50), "cat": "인사", "title": "[인사] 분기 성과 평가", "body": f"대상 {len(rated)}명. S {cnt['S']}, A {cnt['A']}, B {cnt['B']}, C {cnt['C']}. 등급은 본인에게만 알린다. 가장 낮은 등급이 두 분기 이어지면 CPO가 면담 뒤 거취를 정한다."})
+    if out:
+        write_json(COMPANY / "hires.json", [h for h in read_json(COMPANY / "hires.json") if h["id"] not in out])
+        M += [{"id": i, "kind": "해고", "date": D.day.isoformat(), "title": S[i]["title"], "why": f"두 분기 잇달아 가장 낮은 등급, 반려 {A[i]['no']}건에 통과 {A[i]['ok']}건"} for i in out]
+        write_json(p, M)
+        for i in out:
+            D.memo(16 * 60 + 30, "hr_0", i, "면담 결과", "두 분기의 평가와 면담을 거쳐 함께 가기 어렵다고 판단했습니다. 인수인계와 퇴직 절차는 HR이 돕겠습니다.")
+        D.say(16 * 60 + 32, "인사", f"[CPO 결정] 분기 평가에 따라 {len(out)}명과 계약을 끝냈다: {', '.join(S[i]['title'] for i in out)}.", ["hr_0"])
+    senior = {m["id"] for m in M if m["kind"] == "승진"} - {m["id"] for m in M if m["kind"] == "강등"}
+    ok = lambda i: S[i]["rank"] in ("애널리스트", "리서치 어시스턴트", "매니저", "연구원") and not S[i].get("new") and S[i]["joined"] <= (D.day - dt.timedelta(days=90)).isoformat()
+    up = sorted((i for i in A if i in S and ok(i) and i not in senior and A[i]["ok"] >= 5 and A[i]["ok"] >= 3 * max(1, A[i]["no"]) and A[i]["rep"] >= 60), key=lambda i: -(A[i]["rep"] + A[i]["ok"]))[:3]
+    down = sorted((i for i in senior if i in A and A[i]["no"] > A[i]["ok"] and A[i]["rep"] < 45), key=lambda i: A[i]["rep"])[:1]
+    new = [{"id": i, "kind": "승진", "date": D.day.isoformat(), "why": f"결재 통과 {A[i]['ok']}건에 반려 {A[i]['no']}건, 평판 {A[i]['rep']:.0f}점"} for i in up] + \
+          [{"id": i, "kind": "강등", "date": D.day.isoformat(), "why": f"반려 {A[i]['no']}건이 통과 {A[i]['ok']}건보다 많고 평판 {A[i]['rep']:.0f}점"} for i in down]
+    if not new:
+        D.say(16 * 60, "인사", "[CPO 결정] 분기 인사: 이번 분기에는 승진과 강등 대상이 없다. 기준은 결재 통과 5건 이상에 반려의 세 배, 평판 60점, 근속 석 달이다.", ["hr_0", "hr_1"])
+        return
+    write_json(p, M + new)
+    for m in new:
+        i = m["id"]
+        D.memo(16 * 60 + 2, "hr_1", "hr_0", f"{m['kind']} 품의: {S[i]['title']}", f"{m['why']}입니다. {'선임으로 올리는' if m['kind'] == '승진' else '선임을 떼는'} 안을 올립니다.")
+        D.memo(16 * 60 + 12, "hr_0", i, f"{m['kind']} 통보", f"{m['why']}을 보고 정했습니다. " + ("다음 근무일부터 선임입니다. 축하합니다." if m["kind"] == "승진" else "다음 근무일부터 선임을 뗍니다. 다음 분기에 다시 보겠습니다."))
+        A[i]["mood"] = max(0, min(1, A[i]["mood"] + (.15 if m["kind"] == "승진" else -.2)))
+    D.say(16 * 60 + 15, "인사", "[CPO 결정] 분기 인사: " + ", ".join(f"{S[m['id']]['title']} {m['kind']}" for m in new) + ".", ["hr_0"] + [m["id"] for m in new])
+    D.notices.append({"t": at(D.day, 16 * 60 + 20), "cat": "인사", "title": f"[인사] 분기 승진·강등 {len(new)}건", "body": " / ".join(f"{S[m['id']]['title']} {m['kind']}: {m['why']}" for m in new)})
 
 
 def scout_review(D):
@@ -1802,6 +1908,7 @@ def simulate(day, roster, stocks, cut=None):
     D.work = base_ev
     for e in base_ev:  # 업무 일정이 잡힌 시간에는 다른 약속을 잡지 않는다
         D.mark([e["actor"]] + e.get("with_", []) + ([e["target"]] if e.get("target") in soc.S else []), evmod_min(e), evmod_min(e) + e.get("dur", 3))
+    weekend_work(D)
     if D.wd < 6:
         meetings(D)
         chains(D)
@@ -1827,6 +1934,8 @@ def simulate(day, roster, stocks, cut=None):
         rest(D)
         secretaries(D)
         hr_review(D)
+        weekend_plan(D)
+        promote(D)
         scout_review(D)
         briefing(D)
         training_and_notices(D)

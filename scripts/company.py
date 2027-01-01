@@ -486,6 +486,14 @@ def build():
             x["role"] = (core + " RA").strip() if core else "RA"
         elif x["rank"] == "매니저" and core:
             x["role"] = core
+    senior = {}
+    for m in read_json(COMPANY / "moves.json") or []:  # HR의 승진·강등 (society.promote). 결정한 다음 날부터 명부에 드러난다
+        if m["date"] < now_kst().date().isoformat() and m["kind"] in ("승진", "강등"):
+            senior[m["id"]] = m["kind"] == "승진"
+    for x in staff:
+        if senior.get(x["id"]) and not x["title"].startswith("선임"):
+            x["grade"], x["power"] = "선임", min(99, x["power"] + 4)
+            x["title"] = x["title"].replace("리서치 어시스턴트", "선임 리서치 어시스턴트") if "리서치 어시스턴트" in x["title"] else x["title"].replace("애널리스트", "선임 애널리스트") if "애널리스트" in x["title"] else "선임 " + x["title"]
     import habits
     for x in staff:
         x["hours"] = habits.hours(x)  # 일하는 방식에 따른 출퇴근 시각 차이(분)
