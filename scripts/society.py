@@ -906,7 +906,7 @@ def newyear(D):
     k = lambda i: sum(map(ord, i)) % 3
     wish = {i: tone(i, W[0][k(i)], W[1][k(i)], W[2][k(i)]) for i in ("vc", "cio", "ce", "qh", "lab_head", "audit_head", "hr_0") if i in S}
     if (day.month, day.day) == (1, 1):
-        D.notices.append({"t": at(day, 9 * 60), "cat": "신년사", "title": f"[신년사] {day.year}년을 열며", "body": f"회장입니다. {fact} 맞힌 것보다 틀린 것을 지우지 않은 것이 우리의 자산입니다. 올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적겠습니다. {S['chairman']['name']} 드림. 시무식은 {first.month}월 {first.day}일 09:10 11층 AURUM 홀에서 엽니다."})
+        D.notices.append({"t": at(day, 9 * 60), "cat": "신년사", "pin": (day + dt.timedelta(days=9)).isoformat(), "title": f"[신년사] {day.year}년을 열며", "body": f"회장입니다. {fact} 맞힌 것보다 틀린 것을 지우지 않은 것이 우리의 자산입니다. 올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적겠습니다. {S['chairman']['name']} 드림. 시무식은 {first.month}월 {first.day}일 09:10 11층 AURUM 홀에서 엽니다."})
         D.say(9 * 60, "행사", f"회장이 {day.year}년 신년사를 냈다. 시무식은 {first.month}월 {first.day}일 아침 AURUM 홀에서 연다.", ["chairman"])
         mem = ["chairman"] + list(wish)
         D.dm(9 * 60 + 6, "chairman", None, [("chairman", "새해입니다. 신년사는 공지에 올렸습니다. 올해도 숫자로 말합시다.")] + [(i, w) for i, w in wish.items()], ch="grp:새해-chairman", members=mem)

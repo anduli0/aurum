@@ -213,16 +213,28 @@ export async function searchStaff(q) {
 }
 export function openSearch(q0 = '') {
   const HINT = ['유가', '트럼프', '반도체', '금리', '회계', '통계학 교수', '금융감독', '스타트업', '하버드', '신약'];
-  openModal(`<div class="sheet-body"><h2 class="title" style="font-size:22px;margin:4px 0 12px">직원 찾기</h2>
-    <input class="search-in" id="sq" type="search" placeholder="이름, 업무, 종목, 학교, 경력으로 찾기" aria-label="직원 검색" value="${esc(q0)}">
+  openModal(`<div class="sheet-body"><h2 class="title" style="font-size:22px;margin:4px 0 12px">찾기</h2>
+    <input class="search-in" id="sq" type="search" placeholder="직원, 종목, 리포트, 공지, 사규, 화면 이름" aria-label="사이트 전체 검색" value="${esc(q0)}">
     <div class="chips" style="margin:12px 0">${HINT.map(x => `<button data-hint="${x}">${x}</button>`).join('')}</div><div id="sr" aria-live="polite"></div></div>`, el => {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
+    // 직원 말고도 화면, 종목, 리포트, 공지, 사규를 함께 찾는다
+    const PAGES = [['빌딩', '#/'], ['사내 인트라넷', '#/company'], ['활동 일지', '#/company?tab=log'], ['사내 메신저', '#/company?tab=msg'], ['익명 게시판', '#/company?tab=board'], ['공지·브리핑', '#/company?tab=notice'], ['결재 기록', '#/company?tab=flow'], ['회의록·회의 녹화', '#/company?tab=minutes'],
+      ['종목 보드', '#/stocks'], ['리포트', '#/reports'], ['성적표', '#/track'], ['정관·취업규칙·업무지침', '#/rules'], ['회사 소개', '#/about'], ['조직도·파워 순위', '#/org'], ['해외 지사', '#/world'], ['답신함', '#/inbox'], ['오너 서한', '#/owner'], ['초대 서한', '#/invite'], ['운영 현황', '#/status'], ['이용 가이드', '#/guide']];
+    const data = Promise.all([api('universe.json'), api('reports/index.json'), api('org/rules.json'), api('society/index.json').then(d => api(`society/${d.at(-1)}.json`)), api('society/pinned.json')].map(p => p.catch(() => null)));
+    const link = (href, b, sub) => `<a class="sr-row" data-close href="${esc(href)}"><span><b>${esc(b)}</b>${sub ? `<br><span class="small muted">${esc(sub)}</span>` : ''}</span></a>`;
+    const others = async v => { const [uni, reps, rules, soc, pin] = await data, W = v.toLowerCase().split(/\s+/).filter(Boolean), hit = s => W.every(w => String(s).toLowerCase().includes(w)), sec = (t, L) => L.length ? `<h3 class="ph">${t} ${L.length}</h3>${L.slice(0, 8).join('')}` : '';
+      const nts = [...(pin || []), ...((soc?.notices || []).filter(n => Date.parse(n.t) <= Date.now()).reverse())].filter((n, k, a) => a.findIndex(x => x.t + x.title === n.t + n.title) === k);
+      return sec('화면', PAGES.filter(p => hit(p[0])).map(p => link(p[1], p[0])))
+        + sec('종목', (uni?.stocks || []).filter(s => hit([s.name, s.en, s.ticker].join(' '))).map(s => link(`#/stock/${s.ticker}`, s.name, `${s.ticker} · ${s.exchange}`)))
+        + sec('리포트', (reps || []).filter(r => hit([r.title, r.kind_name, (r.tickers || []).join(' ')].join(' '))).map(r => link(`#/report/${r.id}`, r.title, `${r.kind_name} · ${r.date}`)))
+        + sec('공지', nts.filter(n => hit(n.title + ' ' + n.body)).map(n => link(`#/company?tab=notice&d=${n.t.slice(0, 10)}`, n.title.replace(/^\[[^\]]+\]\s*/, ''), `${n.t.slice(5, 10).replace('-', '.')} · ${n.body.slice(0, 50)}`)))
+        + sec('사규', (rules?.books || []).flatMap(b => b.chapters.flatMap(c => c.articles.filter(a => hit(a.join(' '))).map(a => link('#/rules', `${b.name} ${a[0]}`, a[1].slice(0, 60)))))); };
     const run = async () => {
-      const l = await searchStaff(i.value), v = i.value.trim();
+      const l = await searchStaff(i.value), v = i.value.trim(), more = v ? await others(v) : '';
       const S = await staff(), mine = [...S.values()].filter(s => fav.has(s.id));
       out.innerHTML = !v ? `<h3 class="ph">관심 직원 ${mine.length}</h3>` + (mine.map(s => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span></span></button>`).join('') || '<p class="small muted">프로필에서 ☆을 누르면 여기에 모입니다.</p>')
-        : l.length ? `<p class="small muted">${l.length}명</p>` + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('')
-        : `<div class="empty"><b>"${esc(v)}" 담당 직원이 없습니다</b>다른 낱말로 찾아 보세요.</div>`;
+        : l.length || more ? more + (l.length ? `<h3 class="ph">직원 ${l.length}</h3>` : '') + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('')
+        : `<div class="empty"><b>"${esc(v)}"에 맞는 것이 없습니다</b>다른 낱말로 찾아 보세요.</div>`;
     };
     i.oninput = run; el.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { i.value = b.dataset.hint; run(); i.focus(); });
     run(); i.focus();

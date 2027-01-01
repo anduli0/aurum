@@ -347,6 +347,10 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     industry.export(read_json(COMPANY / "universe.json")["stocks"])
     import rulebook
     rulebook.export(t0)  # 사규(시행한 개정 포함)와 오너 서한
+    now_ = t0.isoformat(timespec="minutes")  # 필독 공지: 요 며칠 공지 가운데 맨 위에 걸어 둘 것(pin 은 걸어 두는 마지막 날)
+    import datetime as _dt
+    pin = lambda n: n.get("pin") or (n.get("cat") == "신년사" and (_dt.date.fromisoformat(n["t"][:10]) + _dt.timedelta(days=9)).isoformat())  # 이미 나간 신년사에는 pin 이 없어 여기서 붙인다
+    write_json(API / "society" / "pinned.json", [{**n, "pin": pin(n)} for f in sorted((API / "society").glob("20*.json"))[-14:] for n in (read_json(f) or {}).get("notices", []) if pin(n) and n["t"] <= now_])
     import invite
     invite.export()  # 초대장 목록(해시)과 서한 본문
     w = read_json(DATA / "raw" / "weather.json")

@@ -162,9 +162,10 @@ async function news(el, D, P, S, seen, live) {
   const EV = ((await api(`events/${D.date}.json`).catch(() => ({}))).demo || []).filter(e => seen(e) && e.dlg?.length && (e.type === 'ceremony' || (e.type === 'meeting' && /사내 교육|보수교육/.test(e.title || '')))); // 영상으로 다시 볼 수 있는 행사와 교육
   const three = D.notices.some(n => /점심 세 가지|오늘 점심: .+,.+,/.test(n.title)), N = D.notices.filter(n => seen(n) && !(three && n.title.startsWith('[구내식당]'))).slice().reverse(), // 예전에는 점심 공지가 두 번 나가 서로 달랐다. 실제로 낸 세 가지만 보인다
     T = D.trainings || [], kind = n => GROUP.find(g => g[2]?.(n))?.[0], by = k => N.filter(n => kind(n) === k), vids = k => EV.filter(e => (k === 'event' && e.type === 'ceremony') || (k === 'edu' && e.type === 'meeting'));
+  const PIN = (await api('society/pinned.json').catch(() => [])).filter(n => n.pin >= D.date && n.t.slice(0, 10) <= D.date && seen(n)).reverse(); // 필독: 걸어 둔 날까지 어느 갈래에서든 맨 위에
   const L = GROUP.map(([k, l]) => [k, l, k === 'brief' ? (D.briefing ? 1 : 0) : by(k).length + (k === 'edu' ? T.length : k === 'event' && !by(k).length ? vids(k).length : 0)]).filter(x => x[2]);
   if (!L.some(x => x[0] === NEWS)) NEWS = L[0]?.[0] || 'brief';
-  el.innerHTML = `<div class="chips tabrow news-t">${L.map(([k, l, n]) => `<button data-g="${k}" class="${k === NEWS ? 'on' : ''}">${l}${k === 'brief' ? '' : ` ${n}`}</button>`).join('')}</div><div id="news"></div>${pending(D.notices.length - N.length, live)}`;
+  el.innerHTML = `${PIN.map((n, i) => `<details class="acc news-i pin" ${i ? '' : 'open'}><summary><i class="tag red">필독</i><b>${esc(n.title.replace(/^\[[^\]]+\]\s*/, ''))}</b><span class="num small faint">${kstTime(n.t).split(' ')[0]}</span></summary><div class="news-b"><p>${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}</div></details>`).join('')}<div class="chips tabrow news-t">${L.map(([k, l, n]) => `<button data-g="${k}" class="${k === NEWS ? 'on' : ''}">${l}${k === 'brief' ? '' : ` ${n}`}</button>`).join('')}</div><div id="news"></div>${pending(D.notices.length - N.length, live)}`;
   const box = el.querySelector('#news');
   const draw = () => {
     if (NEWS === 'brief') return brief(box, D);

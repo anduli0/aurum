@@ -76,10 +76,10 @@ def step(D):
     D.memo(m + 40, "audit_head", DRAFTER, f"Re: [결재] {what} 개정", "오너 승인 사항입니다. 오너 서한으로 올리세요." if own else "전결합니다. 공지하고 시행하세요.")
     if own:
         _put(LETTERS, {"id": rid, "at": t(45), "from": DRAFTER, "title": f"{what} 개정 승인 요청", "book": p["book"], "article": p["article"], "text": p["text"], "why": p["why"], "status": "대기"})
-        D.notices.append({"t": t(45), "cat": "규정", "title": f"[컴플라이언스] {what} 개정안, 오너 승인 요청", "body": p["why"] + " 심의 회의와 감사본부장 검토를 마쳤고, 오너의 승인을 받으면 시행한다.", "ref": "#/owner"})
+        D.notices.append({"t": t(45), "cat": "규정", "pin": (D.day + __import__("datetime").timedelta(days=3)).isoformat(), "title": f"[컴플라이언스] {what} 개정안, 오너 승인 요청", "body": p["why"] + " 심의 회의와 감사본부장 검토를 마쳤고, 오너의 승인을 받으면 시행한다.", "ref": "#/owner"})
     else:
         _put(LEDGER, {"id": rid, "at": t(45), "book": p["book"], "article": p["article"], "text": p["text"], "why": p["why"], "by": DRAFTER, "sign": "감사본부장 전결"})
-        D.notices.append({"t": t(45), "cat": "규정", "title": f"[컴플라이언스] {what} 개정", "body": p["why"] + " 심의 회의와 감사본부장 전결을 거쳐 오늘부터 시행한다.", "ref": "#/rules"})
+        D.notices.append({"t": t(45), "cat": "규정", "pin": (D.day + __import__("datetime").timedelta(days=3)).isoformat(), "title": f"[컴플라이언스] {what} 개정", "body": p["why"] + " 심의 회의와 감사본부장 전결을 거쳐 오늘부터 시행한다.", "ref": "#/rules"})
     D.say(m + 45, "규정", f"{what} 개정안이 심의와 결재를 거쳤다" + (" (오너 승인 대기)." if own else "."), [DRAFTER, "audit_head"])
 
 
