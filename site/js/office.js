@@ -3,9 +3,10 @@ import { REPLAY, world, timeline, stateAt, mins, hm, hash, PACE , guests } from 
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
+import { drawGarden, gardenLife, gardenStage } from './garden.js';
 import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART, PANTRYLOOK, drawPantry } from './local.js';
 
-const ORDER = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+const ORDER = ['RF', '13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 
 // ---------- 정적 배경 ----------
@@ -16,6 +17,7 @@ const FLOOR_FILL = {
 };
 function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 
+let GD = null; // 옥상정원을 그릴 조건: 공사 단계, 달, 시각, 날씨
 let KEEPALL = false; // 한눈에 보기 상태로 층을 옮겼는가
 window.addEventListener('hashchange', () => document.body.classList.remove('noscroll')); // 한눈에 보기에서 뒤로 가기로 나가면 스크롤 잠금이 남아 하단 메뉴가 떠올랐다
 let BLOCK = []; // 말풍선과 이름표가 가리면 안 되는 자리 [x, y, w, h]: 방 명판, 팀 팻말, 현수막
@@ -126,9 +128,11 @@ function plank(c, x, y, w, hh, [a, b], vertical) {
 }
 
 function paintRoom(c, r, fl, books) {
+  if (r.type === 'garden') drawGarden(c, r, GD);
   const [x, y, w, hh] = r.rect, RL = ROOMLOOK[r.id], pal = RL?.pal || (r.type === 'pantry' && PANTRYLOOK[fl.id]) || THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
   const fp = RL?.pat || FLOORPAT[fl.id]?.[r.type];
-  if (fp) floorPattern(c, fp, x, y, w, hh, pal); // 지사: 나라마다 다른 바닥재
+  if (r.type === 'garden') { /* 하늘 아래라 바닥도 벽지도 없다 */ }
+  else if (fp) floorPattern(c, fp, x, y, w, hh, pal); // 지사: 나라마다 다른 바닥재
   else if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc' || r.type === 'canteen' || r.type === 'cafe' || r.type === 'kitchen') {
     for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < hh; j++) { c.fillStyle = (i + j) % 2 ? pal[0] : pal[1]; c.fillRect(x + i * 20, y + j * 20, Math.min(20, w - i * 20), Math.min(20, hh - j * 20)); }
   } else if (r.type === 'meeting' || r.type === 'lounge') {
@@ -544,7 +548,7 @@ export async function viewFloor(main, fid, q) {
   const idx = ORDER.indexOf(fid), br = fl.branch;
   const near = k => idx >= 0 && ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
-  const today = todayKst();
+  const today = todayKst(), garden = fid === 'RF' ? await api('org/garden.json').catch(() => ({ steps: [] })) : null;
   const keep = !q.get('t') && REPLAY.at && days.includes(REPLAY.at.day) ? REPLAY.at : null; // 다시 보던 시각이 있으면 다른 층에서도 그 시각을 이어 본다
   const st = { day: today, // 오늘 자료가 아직 없어도(자정 직후) 오늘이다: 지난날을 실시간이라고 보이지 않는다
     mode: 'live', speed: 60, T: 0, labels: false, hl: q.get('hl'), hover: null };
@@ -557,7 +561,7 @@ export async function viewFloor(main, fid, q) {
     </div>
     <div class="office-wrap">
       <div>
-        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button><div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allf" id="allf" hidden>한눈에 보기</button><button class="livef" id="livef" hidden>실시간</button><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${br ? esc(fl.name.replace(' 지사', '')) : fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
+        <button class="skip" id="unfocus" hidden></button><div class="stage-top"><button class="btn" id="allv">한눈에 보기</button>${garden && gardenStage(garden, `${todayKst()}T${hm(nowKst().getHours() * 60 + nowKst().getMinutes())}`) < 5 ? '<button class="btn" id="plan">완성 조감도</button>' : ''}<div class="stage-date" id="sdate"></div></div><div class="floor-wrap" id="fwrap"><button class="allf" id="allf" hidden>한눈에 보기</button><button class="livef" id="livef" hidden>실시간</button><button class="allx" id="allx" aria-label="한눈에 보기 닫기">×</button><div class="office-stage" id="stage"><canvas id="cv" aria-label="${fid} 오피스 평면. 같은 내용이 오른쪽 패널에 글로 제공됩니다."></canvas></div><div class="minimap" id="mbox"><b>${br ? esc(fl.name.replace(' 지사', '')) : fid}</b><canvas id="mini" aria-label="${fid} 층 지도"></canvas></div></div>
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
@@ -721,6 +725,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   // 실시간: 지난날을 보던 중이면 오늘로 돌아와 지금을 보인다
   const goLive = async () => { if (st.day !== today) { st.day = today; const s = main.querySelector('#day'); s.value = today; s.dispatchEvent(new Event('sync')); await loadDay(); } lastT = null; setMode('live'); };
   main.querySelector('#livef').onclick = goLive;
+  if (main.querySelector('#plan')) main.querySelector('#plan').onclick = e => { st.preview = !st.preview; bg = null; e.target.textContent = st.preview ? '지금 모습' : '완성 조감도'; e.target.classList.toggle('on', st.preview); };
   main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { if (b.dataset.m === 'live') return goLive(); if (b.dataset.m === 'replay') scrubbed = false; setMode(b.dataset.m); });
   main.querySelectorAll('#spd button').forEach(b => b.onclick = () => { st.speed = +b.dataset.s; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x === b)); });
   const rng = main.querySelector('#rng');
@@ -777,6 +782,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   function render(T, now) {
     const hour = Math.floor(local(T) / 60);
     const w = wx(br ? fid : 'SEL', st.day, T), wk = hour + (w?.kind || '');
+    if (garden) { const stage = st.preview ? 5 : gardenStage(garden, `${st.day}T${hm(T)}`), month = +st.day.slice(5, 7); if (GD?.stage !== stage || GD?.month !== month) bg = null;
+      const show = [...TL.by.values()].some(l => l.some(iv => iv.at === 'roof_terrace' && iv.role === 'crowd' && T >= iv.s && T < iv.e));
+      const cutter = evs.find(e => e.type === 'ceremony' && e.target === 'roof_terrace' && /개소식/.test(e.title || '') && T >= mins(e.t) - 6 && T < mins(e.t) + (e.dur || 15));
+      GD = { cut: cutter ? (T - mins(cutter.t) - .6) * 5 < 0 ? 0 : (T - mins(cutter.t) - .6) * 5 : null, stage, month, hour, w, style: garden.style || '숲', name: garden.name || (st.preview ? '옥상정원' : ''), fire: show || hour >= 17, grill: show && /바비큐/.test(TL.marks.length ? '' : evs.find(e => e.target === 'roof_terrace')?.title || '') }; }
     if (!bg || bgHour !== wk) { bg = paintBackground(fl, hour, books, w); bgHour = wk; }
     c.clearRect(0, 0, fl.w, fl.h);
     c.drawImage(bg, 0, 0, fl.w, fl.h);
@@ -784,6 +793,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     // 특수 방: 전광판, 서버 LED, 화상 벽, 라이브러리
     for (const r of fl.rooms) {
       const [x, y, w] = r.rect;
+      if (r.type === 'garden') gardenLife(c, r, t, GD);
       if (r.type === 'board' && summary) {
         c.fillStyle = '#0b0d10'; c.fillRect(x + 20, y + 6, w - 40, 20);
         const flash = TL.marks.some(m => m.kind === 'forecast_publish' && T >= m.s && T < m.s + 4);
@@ -859,7 +869,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
           if (st.hl === a.id) { c.strokeStyle = `rgba(27,79,156,${0.65 + Math.sin(t * 5) * 0.35})`; c.lineWidth = 2.6; c.beginPath(); c.ellipse(0, 0, 18, 6, 0, 0, 7); c.stroke(); const by = -58 + Math.sin(t * 4) * 3; c.fillStyle = '#1b4f9c'; c.beginPath(); c.moveTo(-7, by - 9); c.lineTo(7, by - 9); c.lineTo(0, by); c.closePath(); c.fill(); } // 찾아온 사람: 머리 위 화살표
           const dir = a.moving ? a.dir : seated && S0.face === 'back' ? 'back' : S0.face === 'back' ? 'back' : S0.face === 'left' || S0.face === 'right' ? 'side' : 'front';
           const still = !a.moving;
-          drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, bag: !!S0.commute, ...(S0.commute ? outfit(wx(br ? fid : 'SEL', st.day, T)) : {}), t: t + (hash(a.id) % 50) / 7, sit: seated,
+          drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, bag: !!S0.commute, ...(S0.commute ? outfit(wx(br ? fid : 'SEL', st.day, T)) : garden ? { ...outfit(wx('SEL', st.day, T)), umbrella: null } : {}), t: t + (hash(a.id) % 50) / 7, sit: seated,
             type: seated && S0.type, hold: still ? S0.hold : S0.iv?.role === 'office' || S0.iv?.role === 'queue', cup: still && S0.cup, cheer: still && S0.cheer, talk: still && S0.talk, point: still && S0.point && !S0.say,
             mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : liveMood.get(a.id) });
           if (still && !S0.fx && temper(a.id) === 'sad' && soc.people[a.id].stress > .62 && Math.sin(t * 0.7 + hash(a.id)) > 0.6) drawEmote(c, 'sweat', t); // 많이 지친 사람은 가끔 진땀
@@ -910,11 +920,12 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     say.sort((p, q) => q.far - p.far).forEach(b => b.draw()); // 꼬리가 긴 것부터 그려, 긴 꼬리가 남의 말을 가리지 않고 뒤로 지나가게 한다
     // 밤
     const present = [...actors.values()].filter(a => a.vis).length;
-    if (hour < 6 || hour >= 20) {
+    if (!garden && (hour < 6 || hour >= 20)) { // 옥상은 제 밤하늘과 불빛이 있다
       c.fillStyle = 'rgba(8,10,22,.26)'; c.fillRect(0, 0, fl.w, fl.h);
       for (const a of actors.values()) if (a.vis && !a.path.length) { const g = c.createRadialGradient(a.x, a.y - 20, 2, a.x, a.y - 20, 50); g.addColorStop(0, 'rgba(255,214,140,.2)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(a.x - 50, a.y - 70, 100, 100); }
     }
-    if (!present && fl.spine) { // 세로 배치: 엘리베이터 홀 벽에 적는다 (자리와 이름표를 가리지 않게)
+    if (!present && garden) { c.fillStyle = '#b9ad97'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; if (fl.spine) c.fillText(['건물관리본부가 설계를 앞두고 있습니다', '설계안을 바닥에 옮기는 중입니다', '방수와 데크 공사 중입니다', '나무와 꽃을 심는 중입니다', '불을 달고 마무리하는 중입니다', '지금은 올라온 사람이 없습니다'][GD.stage], fl.spine[0] + fl.spine[1] + 14, 64); }
+    else if (!present && fl.spine) { // 세로 배치: 엘리베이터 홀 벽에 적는다 (자리와 이름표를 가리지 않게)
       c.fillStyle = '#ffb35c'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(TL.wd === 0 ? '일요일, 사무실이 비어 있습니다' : fl.branch ? '지금은 모두 퇴근했습니다' : '지금은 이 층에 아무도 없습니다', fl.spine[0] + fl.spine[1] + 14, 64);
     } else if (!present && fid !== 'A2') {
       c.fillStyle = 'rgba(15,14,12,.72)'; rr(c, fl.w / 2 - 170, fl.h / 2 - 28, 340, 56, 4); c.fill();

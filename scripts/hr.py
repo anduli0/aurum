@@ -393,6 +393,52 @@ def hello(D, i, k=0):
     return HELLO[max("ECNO", key=lambda x: (t[x], x))][k % 2].format(n=D.S[i]["name"].split(" ")[0])
 
 
+def onboard(D, new):
+    """온보딩. 첫날 오후에 회사를 배우고, 둘째 날 실제 원장으로 연습하고, 첫 주가 끝나는 날 HR이 안부를 묻는다."""
+    import needs
+    import society
+    S, iso = D.S, D.day.isoformat()
+    H = [(h["start"], h["id"]) for h in read_json(COMPANY / "hires.json") or []] + [(m["date"], m["to"]) for m in people.ledger() if m["kind"] == "채용" and m.get("to")]
+    ago = lambda n: [i for s, i in H if i in S and not S[i].get("branch") and s < iso and needs.workday(dt.date.fromisoformat(s), n) == D.day]
+    for T, m0, title, L in (([i for i in new if not S[i].get("branch")], 13 * 60 + 40, "온보딩 첫날: 회사가 일하는 법",
+                             [["A", "환영합니다. 오늘은 외울 것이 없습니다. 이 회사가 하지 않는 일 세 가지만 기억하시면 됩니다."], ["A", "없는 기록을 만들지 않고, 지난 예측을 고치지 않고, 모르는 것을 안다고 하지 않습니다."], ["0", "틀렸을 때는 어떻게 하나요?"],
+                              ["A", "틀렸다고 적고 이유를 붙입니다. 여기서는 그게 제일 잘한 일입니다."], ["1", "처음 한 달은 누구에게 물어보면 됩니까?"], ["A", "사수에게 먼저 묻고, 사수에게 묻기 어려운 건 HR로 오세요. 그럴 때가 꼭 있습니다."]]),
+                            (ago(1), 11 * 60, "온보딩 둘째 날: 예측 원장 읽기",
+                             [["A", "오늘은 실제 원장을 펴 놓고 읽어 보겠습니다. 숫자보다 날짜부터 보세요."], ["0", "절반 확률 범위를 벗어난 날도 그대로 남아 있네요."], ["A", "그 줄이 제일 좋은 교재입니다. 왜 벗어났을지 한 문장씩 적어 볼까요?"], ["1", "원인을 적으려니 추측이 섞입니다."], ["A", "그럼 추측이라고 적으시면 됩니다. 구분하는 것이 오늘의 숙제입니다."]])):
+        rooms, hosts = ["edu_room", "f3_meeting", "f4_meeting", "f5_meeting"], [h for h in ("hr_2", "hr_3", "hr_1", "hr_4", "hr_5") if h in S]
+        groups, done = [T[k:k + 18] for k in range(0, len(T), 18)], 0
+        for k, G in enumerate(groups):
+            spot = next(((m, rm, h) for m in (m0, m0 + 45, m0 + 90, m0 + 135) for rm in rooms if not society.room_busy(D, rm, m, 40) for h in hosts if D.free(h, m, m + 40)), None)
+            if not spot:
+                continue
+            m, rm, h = spot
+            G = [i for i in G if D.free(i, m, m + 40)]
+            if len(G) < 2:
+                continue
+            D.add(m, "meeting", h, rm, L[0][1], dur=40, with_=G, title=title, kind="교육", dlg=L)
+            D.trainings.append({"t": f"{iso}T{m // 60:02d}:{m % 60:02d}+09:00", "title": title, "kind": "온보딩", "target": f"새 동료 {len(G)}명", "lecturer": S[h]["title"], "n": len(G), "room": "2F 교육실" if rm == "edu_room" else "회의실"})
+            done += len(G)
+            came = getattr(D, "_class", {})
+            came.setdefault((title, h), []).extend(G)
+            D._class = came
+            for i in G:
+                D.A[i]["stress"] = max(0, D.A[i]["stress"] - .03)
+        if done:
+            D.say(m0, "교육", f"HR이 새 동료 {done}명과 '{title}'을 했다.", [h for h in hosts[:2]] + T[:3])
+    for (title, h), G in getattr(D, "_class", {}).items():
+        import learn
+        learn.teach(D, title, h, G, f"{iso}T14:30+09:00")
+    week = ago(4)
+    for k, i in enumerate(week[:8]):  # 첫 주의 안부: 사람마다 답이 다르다
+        ask = next((h for h in ("hr_5", "hr_4") if h in S), None)
+        t = D.tr[i]
+        re_ = "정신없이 지나갔는데 생각보다 재밌었어요!" if t["E"] > .6 else "아직 용어가 낯섭니다. 모르는 말을 표로 모으고 있습니다." if t["C"] > .6 else "괜찮습니다. 점심은 아직 조금 어색합니다." if t["E"] < .4 else "옆자리 분이 많이 도와주셨어요."
+        if ask:
+            D.dm(15 * 60 + k * 4, ask, i, [(ask, "첫 주 어떠셨어요? 불편한 것 하나만 꼽아 주세요."), (i, re_), (ask, "말씀해 주셔서 고마워요. 다음 주에 한 번 더 여쭤볼게요.")])
+    if week:
+        D.say(15 * 60, "인사", f"HR이 입사 첫 주를 마친 {len(week)}명에게 안부를 물었다.", week[:4])
+
+
 def welcome(D, new):
     """입사 첫날. HR이 팀별로 데리고 다니며 인사를 시키고, 오후에 환영식을 연다."""
     S, r = D.S, rng("welcome", D.day.isoformat())
@@ -456,6 +502,8 @@ def arrivals(D):
     new = [h["id"] for h in read_json(COMPANY / "hires.json") or [] if h["start"] == iso and h["id"] in S] + [m["to"] for m in came if m["kind"] == "채용"]
     if new and D.wd < 5:
         welcome(D, new)
+    if D.wd < 5:
+        onboard(D, new)
     for k, m in enumerate(came[:10]):
         i, t = m["to"], 9 * 60 + 5 + k * 6
         boss = S[i]["rel"]["mentor"]

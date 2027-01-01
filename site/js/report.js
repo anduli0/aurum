@@ -31,7 +31,7 @@ function script(d, S) {
     const role = roleOf(s.step, d.kind); if (role === '기안') continue;
     // 말이 남아 있지 않은 옛 기록: 그 단계에 적힌 확인 내용(note)으로 장면을 잇는다
     if (!s.talk?.length && !s.changes?.length) { if (!s.note && !s.result) continue; s = { ...s, talk: s.who === au ? [['author', `${role}합니다. ${s.note || ''}`.trim()]] : [['author', '보고서 올립니다. 확인 부탁드립니다.'], ['x', `${s.note || '확인했습니다'}. ${s.result === '반려' ? '돌려보냅니다.' : '넘기겠습니다.'}`]] }; }
-    const who = w => ({ author: au, reviewer: rv, partner: 'comp_1', approver: s.who })[w] || s.who, sc0 = { role, step: s, host: role === '수정' ? au : s.who, guest: role === '수정' || s.who === au ? null : au, s: t, marks: [] }; let sc = sc0; t += role === '수정' ? 1 : IN;
+    const who = w => ({ author: au, reviewer: rv, partner: d.partner || s.who, approver: s.who })[w] || s.who, sc0 = { role, step: s, host: role === '수정' ? au : s.who, guest: role === '수정' || s.who === au ? null : au, s: t, marks: [] }; let sc = sc0; t += role === '수정' ? 1 : IN;
     const say = (id, text, mark) => { text = spoken(text); const l = { id, text, s: t, e: t + read(text), sc }; if (mark) { l.mark = mark; sc.marks.push(l); l.e += 1.4; } lines.push(l); t = l.e + .4; };
     const fix = () => { for (const c of s.changes || []) say(au, c.before && c.after ? `이 문장을 고칩니다. ${c.why}` : c.before ? `이 문장은 뺍니다. ${c.why}` : `설명을 보탭니다. ${c.why}`, c); }; if (role === '수정') fix();
     if (role === '수정') { sc.edit = true; const other = (s.talk || []).map(([w]) => who(w)).find(i => i !== au);

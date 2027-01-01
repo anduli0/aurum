@@ -214,6 +214,8 @@ function lineOf(iv, dlg, T) {
   return null;
 }
 
+// 행사 테라스는 난간 너머 하늘만큼 무대가 아래로 내려온다
+const roofY = r => r.type === 'garden' ? Math.round(r.rect[3] * (r.rect[2] > r.rect[3] * 1.5 ? .2 : .16)) - 46 : 0;
 // T 시각의 상태: {floor, x, y, sit, iv, fx, mood, filler, say, away, why}
 export function stateAt(W, TL, id, T) {
   const s = W.staff.get(id), home = W.seatOf(id);
@@ -250,9 +252,9 @@ export function stateAt(W, TL, id, T) {
         // 대본에서 '금상, 아무개' 하고 부르는 줄이 그 사람 차례다. 회장은 그 사람 앞으로 가서 상을 건넨다
         const calls = D.map((d, i) => /^(금상|은상|동상),/.test(d[1]) ? [i, ['금상', '은상', '동상'].indexOf(d[1].slice(0, 2))] : null).filter(Boolean), i0 = say ? D.findIndex(d => d[1] === say.text) : -1; if (i0 >= 0) ev._cur = i0;
         const cur = calls.filter(([i]) => i <= (ev._cur ?? -1)).at(-1), last = calls.at(-1), busy = cur && !((ev._cur ?? 0) > last[0] + 2) ? cur[1] : null;
-        if (iv.k < 0) return at(busy != null && busy < n ? cx + slot[busy % 4] + (slot[busy % 4] < 0 ? 30 : -30) : cx, r.rect[1] + (busy != null ? 84 : 78), false, W.roomFloor.get(r.id), { face: busy == null ? 'front' : slot[busy % 4] < 0 ? 'left' : 'right', award: busy != null && ev._cur === cur[0], talk: !!say && !say.all, why: '시상식', mood: 'smile' });
-        return at(cx + slot[iv.k % 4], r.rect[1] + 78, false, W.roomFloor.get(r.id), { face: 'front', award: calls.some(([i, w]) => w === iv.k && i < (ev._cur ?? -1)), talk: !!say && !say.all, cheer: !!(say && say.all) && iv.k !== busy, why: '시상식', mood: 'smile' }); } break;
-      case 'crowd': if (r) { const cols = Math.max(4, Math.floor((r.rect[2] - 56) / 30)), row = Math.floor(iv.k / cols); return at(r.rect[0] + 34 + (iv.k % cols) * 30 + (row % 2) * 12, r.rect[1] + 132 + row * Math.min(30, (r.rect[3] - 150) / Math.max(1, Math.ceil((iv.of || 1) / cols) - 1 || 1)), false, W.roomFloor.get(r.id), { face: 'back', cheer: !!(say && say.all), why: '시상식', mood: 'smile' }); } break;
+        if (iv.k < 0) return at(busy != null && busy < n ? cx + slot[busy % 4] + (slot[busy % 4] < 0 ? 30 : -30) : cx, r.rect[1] + roofY(r) + (busy != null ? 84 : 78), false, W.roomFloor.get(r.id), { face: busy == null ? 'front' : slot[busy % 4] < 0 ? 'left' : 'right', award: busy != null && ev._cur === cur[0], talk: !!say && !say.all, why: '시상식', mood: 'smile' });
+        return at(cx + slot[iv.k % 4], r.rect[1] + roofY(r) + 78, false, W.roomFloor.get(r.id), { face: 'front', award: calls.some(([i, w]) => w === iv.k && i < (ev._cur ?? -1)), talk: !!say && !say.all, cheer: !!(say && say.all) && iv.k !== busy, why: '시상식', mood: 'smile' }); } break;
+      case 'crowd': if (r) { const cols = Math.max(4, Math.floor((r.rect[2] - 56) / 30)), row = Math.floor(iv.k / cols); return at(r.rect[0] + 34 + (iv.k % cols) * 30 + (row % 2) * 12, r.rect[1] + roofY(r) + 132 + row * Math.min(30, (r.rect[3] - roofY(r) - 150) / Math.max(1, Math.ceil((iv.of || 1) / cols) - 1 || 1)), false, W.roomFloor.get(r.id), { face: 'back', cheer: !!(say && say.all), why: '시상식', mood: 'smile' }); } break;
       case 'podium': if (r) return at(r.rect[0] + r.rect[2] / 2, r.rect[1] + r.rect[3] - 8, false, W.roomFloor.get(r.id), { talk: true, cheer: !say }); break;
       case 'tour': { const t = W.seatOf(iv.at); if (!t) break; return at(t.seat.x + [0, -24, 24, -48, 48][iv.k % 5], t.seat.y + 40, false, t.floor, { face: 'back', talk: !!say, mood: 'smile', why: '입사 인사 중' }); }
       case 'visit': {
@@ -276,8 +278,9 @@ export function stateAt(W, TL, id, T) {
         const why = { lunch: '점심', dinner: '저녁 식사', coffee: '커피챗', rest: '휴게실' }[iv.ev.type], f = W.roomFloor.get(r.id);
         const G = seatGroups(r, f);
         if (G && iv.ev.type === 'rest') { const h = hash(iv.ev.actor), s = G[h % G.length][(h >>> 3) % 2]; return at(s.x, s.y, s.sit, f, { face: s.face, why, mood: 'smile' }); }
-        if (iv.ev.type === 'rest') { const sp = r.spots?.stand || [], p = sp[hash(iv.ev.actor) % Math.max(1, sp.length)] || r.door; return at(p[0], p[1], true, f, { face: 'front', why, mood: 'smile' }); }
-        if (r.spots?.tables) { const tb = r.spots.tables[(iv.ev.table ?? hash(iv.ev.t + iv.ev.actor)) % r.spots.tables.length], ci = iv.k % tb.chairs.length, ch = tb.chairs[ci]; return at(ch[0], ch[1], true, f, { chair: true, face: ci >= tb.chairs.length / 2 ? 'back' : 'front', talk: !!say, why }); }
+        if (iv.ev.type === 'rest' && r.spots?.view && hash(iv.ev.actor + iv.ev.t) % 2) { const p = r.spots.view[hash(iv.ev.t + iv.ev.actor) % r.spots.view.length]; return at(p[0], p[1], false, f, { face: 'back', why: '옥상정원' }); } // 난간 앞에서 도시를 본다
+        if (iv.ev.type === 'rest') { const sp = r.spots?.stand || [], p = sp[hash(iv.ev.actor) % Math.max(1, sp.length)] || r.door; return at(p[0], p[1], true, f, { face: 'front', why: r.type === 'garden' ? '옥상정원' : why, mood: 'smile' }); }
+        if (r.spots?.tables) { const tb = r.spots.tables[(iv.ev.table ?? hash(iv.ev.t + iv.ev.actor)) % r.spots.tables.length], ci = iv.k % tb.chairs.length, ch = tb.chairs[ci]; return at(ch[0], ch[1], true, f, { chair: true, cup: iv.ev.type === 'coffee', face: ci >= tb.chairs.length / 2 ? 'back' : 'front', talk: !!say, why }); }
         if (G) { const g = G[(iv.g ?? hash(iv.ev.t + iv.ev.actor)) % G.length], s = g[iv.k % g.length], more = Math.floor(iv.k / g.length); return at(s.x + more * 17, s.y + more * 9, more ? false : s.sit, f, { cup: true, talk: !!say, face: s.face, why }); } // 의자보다 사람이 많으면 옆에 선다 // 의자에 앉거나 탁자 옆에 선다
         const sp = r.spots?.stand || [], p = sp[hash(iv.ev.t + iv.ev.actor) % Math.max(1, sp.length)] || r.door;
         return at(p[0] + [-19, 19, 0, -19, 19][iv.k % 5], p[1] + (iv.k > 1 ? 34 : 0), false, f, { cup: true, talk: !!say, face: iv.k % 2 ? 'left' : 'right', why });

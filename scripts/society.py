@@ -25,6 +25,9 @@ import coach
 import hr
 import attend
 import orgnews
+import garden
+import learn
+import party
 import remarks
 import rulebook
 import tf
@@ -569,6 +572,10 @@ def socials(D):
                 m = base + r.randint(0, 25)
                 g = [a] + group(a, ids + ([x for x in hq if r.random() < .05 + .15 * D.tr[a]["O"]]), 1 if r.random() < .6 else 2, m, m + 9)  # 호기심 많은 사람은 다른 층 사람도 부른다
                 if len(g) > 1:
+                    if garden.goes(D, g, m) and D.free(a, m - 6, m) and D.free("cafe_0", m - 5, m - 2) and chat(g, m, 14, "roof_garden", "coffee"):  # 커피를 사 들고 옥상으로
+                        D.add(m - 6, "work_start", a, "lobby_cafe", "옥상에 들고 올라갈 거예요. 뚜껑 덮어 주세요.", dur=4, tag="커피 사는 중")
+                        D.add(m - 5, "work_start", "cafe_0", None, "네, 식지 않게 담아 드릴게요.", dur=3)
+                        continue
                     away = len({floor_of.get(x) for x in g}) > 1 or r.random() < .2  # 층이 다르면 1F 카페에서 만난다
                     if away and D.free("cafe_0", m - 3, m) and chat(g, m, 10, "lobby_cafe", "coffee"):
                         D.add(m - 3, "work_start", "cafe_0", None, r.choice(["라떼 두 잔 나갑니다.", "아메리카노 준비됐어요.", "오늘 원두 괜찮아요."]), dur=3)
@@ -641,6 +648,12 @@ def rest(D):
             continue
         dur = 6 if watch else r.randint(10, 15)
         if not D.free(i, m, m + dur):
+            continue
+        if garden.goes(D, [i], m):  # 휴게실 대신 옥상에서 바람을 쐰다
+            D.add(m, "rest", i, "roof_garden", "바람 좀 쐬고 올게요.", dur=dur, dlg=[["0", r.choice(["하아… 공기가 다르네.", "멀리 보니까 좀 낫다.", "잠깐만 이러고 있자.", "저 구름은 꼭 고래 같네."])], ["0", "좋아, 다시 해 보자."]])
+            a["stress"] = max(0, a["stress"] - .1)
+            a["mood"] = min(1, a["mood"] + .05)
+            D.say(m, "휴게", f"{josa(s['title'], '이', '가')} 옥상정원에서 {dur}분 바람을 쐬었다.", [i])
             continue
         place = "rest_b1" if room_floor.get(s["room"]) in ("B1", "1F") else "rest_12"
         D.add(m, "rest", i, place, "잠깐 쉬었다 갈게요.", dur=dur, dlg=[["0", r.choice(["10분만 쉬자.", "눈 좀 붙이자.", "잠깐 숨 돌리고."])], ["0", "이제 들어가 봐야지."]])
@@ -742,6 +755,7 @@ def training_and_notices(D):
         for i in att:
             D.A[i]["stress"] = max(0, D.A[i]["stress"] - .01)
             D.A[i]["rep"] = min(99, D.A[i]["rep"] + .2)
+        learn.teach(D, topic, lect if ext else "brief_2", att, at(D.day, 1035))
         D.trainings.append({"t": at(D.day, 990), "title": topic, "kind": "정기", "target": who, "lecturer": lect, "n": len(att), "room": "2F 교육실"})
         D.notices.append({"t": at(D.day, 480), "cat": "교육", "title": f"[정기 교육] {topic}", "body": f"오늘 16:30 2F 교육실. 대상 {who}. 강사 {lect}."})
     if rej and D.r.random() < .7:  # 수시 보수교육: 같은 날 두 번 이상 반려된 사람
@@ -749,6 +763,7 @@ def training_and_notices(D):
         if att:
             D.add(1050, "meeting", "brief_2", "edu_room", "반려 사유 공통점부터 보겠습니다.", dur=30, with_=att, title="수시 보수교육: 반려 줄이기", kind="수시",
                   dlg=[["A", "반려 사유 공통점부터 보겠습니다."], ["0", "출처 날짜가 제일 많네요."], ["A", "체크리스트 하나로 막을 수 있어요."]])
+            learn.teach(D, "수시 보수교육: 반려 줄이기", "brief_2", att, at(D.day, 1080))
             D.trainings.append({"t": at(D.day, 1050), "title": "반려 줄이기 (출처·근거 체크리스트)", "kind": "수시", "target": f"오늘 2회 이상 반려 {len(att)}명", "lecturer": S["brief_2"]["title"], "n": len(att), "room": "2F 교육실"})
             D.say(1050, "교육", f"오늘 반려가 몰린 {len(att)}명을 대상으로 수시 보수교육이 열렸다.", att[:3])
 
@@ -815,6 +830,7 @@ def board(D):
         n += 1
     if mine:
         cand = []
+    gone = {p["title"] for f in (ROOT / "days").glob("20*.json") if f.stem < D.day.isoformat() for p in (read_json(f) or {}).get("board", [])} if cand else set()  # 대본에서 나온 글은 한 번 쓴 제목을 다시 쓰지 않는다
     for i in cand:
         if n >= 6 or r.random() > .35:
             continue
@@ -823,7 +839,7 @@ def board(D):
                "제안": .3 + D.tr[i]["O"] * .3, "잡담": .25 + D.tr[i]["E"] * .3, "질문": .2}
         cat = r.choices(list(wts), weights=list(wts.values()))[0]
         mates = sorted((j for j in S if j != i and key(i, j) in D.st["rel"]), key=lambda j: -D.st["rel"][key(i, j)]["aff"])
-        seen_t = {p["title"] for p in D.board} | {p["title"] for p in D.st.get("board_tail", [])[-30:]}
+        seen_t = {p["title"] for p in D.board} | gone
         post = next((p for p in (talk.board_post(r, cat, S, i, mates[:3], D.meetings, D.outcome) for _ in range(6)) if p and p["title"] not in seen_t), None)  # 이미 올라온 글은 다시 쓰지 않는다
         if not post:
             continue
@@ -1608,7 +1624,7 @@ def report_line(D):
             if not st.get("at") or st["at"][:10] != iso or st["who"] not in S :
                 continue
             who, au, m = st["who"], x["author"], int(st["at"][11:13]) * 60 + int(st["at"][14:16])
-            people = {"author": au, "reviewer": x.get("reviewer") or next((z["who"] for z in steps if z["step"] == "검토"), who), "partner": "comp_1", "approver": who}
+            people = {"author": au, "reviewer": x.get("reviewer") or next((z["who"] for z in steps if z["step"] == "검토"), who), "partner": x.get("partner") or next((z["who"] for z in steps if z["step"] == "협조"), "comp_1"), "approver": who}
             if st["step"] == "기안":
                 D.say(m, "보고", f"[기안] {josa(S[au]['title'], '이', '가')} '{title}' 초안을 써서 {S[x['reviewer']]['title'] if x.get('reviewer') in S else '검토자'}에게 올렸다.", [au])
                 continue
@@ -2044,6 +2060,7 @@ def simulate(day, roster, stocks, cut=None):
         intake(D)
         inquiries(D)
         facility(D)
+        garden.build(D)
         altdesk(D)
         industry_work(D)
         teamwork(D)
@@ -2054,6 +2071,9 @@ def simulate(day, roster, stocks, cut=None):
         rulebook.step(D)
         tf.step(D, room_busy)
         orgnews.step(D)
+        learn.review(D)
+        learn.monthly(D, room_busy)
+        party.step(D)
         miru(D)
         habits.daily(D)
         socials(D)
@@ -2281,7 +2301,7 @@ def export(api, roster, stocks):
             continue
         mine = [(next(x for x in k.split("|") if x != i), v) for k, v in st["rel"].items() if i in k.split("|")]
         people[i] = {"mood": A["mood"], "stress": A["stress"], "rep": round(A["rep"], 1), "view": A["view"], "ok": A["ok"], "no": A["no"],
-                     "praise": A["praise"], "shared": A["shared"], "bonus": st["bonus"].get(i, 0), **({} if soc.S[i].get("branch") else {"ot": A.get("ot", 0), "leave": attend.left(A, soc.S[i], int(st["through"][:4]) if st.get("through") else 2027)}),
+                     "skill": [[k, round(v * 100)] for k, v in sorted((A.get("skill") or {}).items(), key=lambda kv: -kv[1])[:4] if v >= .05], "praise": A["praise"], "shared": A["shared"], "bonus": st["bonus"].get(i, 0), **({} if soc.S[i].get("branch") else {"ot": A.get("ot", 0), "leave": attend.left(A, soc.S[i], int(st["through"][:4]) if st.get("through") else 2027)}),
                      "close": [{"id": j, "aff": v["aff"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["aff"])[:5]],
                      "rivals": [{"id": j, "riv": v["riv"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["riv"])[:3] if v["riv"] >= 25],
                      "reputation": reputation(soc, st, i), "traits": {k: round(v, 2) for k, v in soc.tr[i].items()}}
@@ -2295,13 +2315,24 @@ def export(api, roster, stocks):
     write_json(api / "society" / "index.json", days)
     for p in (ROOT / "interviews").glob("*.json"):  # 면접 녹화: 사내 공지에서 이용자가 재생한다
         write_json(api / "interviews" / p.name, read_json(p))
+    told = set()
+    SPAN = {"검토": 5, "협조": 3, "결재": 3, "수정": 5}
     for d in days:
         rec = read_json(ROOT / "days" / f"{d}.json")
+        rec["board"] = [p for p in rec.get("board", []) if not (p["title"] in told or told.add(p["title"]))]  # 에이전트가 붙기 전 대본이 같은 글을 되풀이한 날들이 있다: 처음 것만 보인다
         rec.pop("events", None)
         rec.pop("pending", None)  # 아직 오지 않은 답장과 아직 올리지 않은 글은 공개하지 않는다
         rec.pop("board_due", None)
         said = [(p["id"], p["dm"]["to"], p["dm"]["lines"]) for f in sorted((DATA / "agents" / "decide" / d).glob("*.json")) if f.name[0] != "_" for p in (read_json(f) or {}).get("people", []) if (p.get("dm") or {}).get("lines") and p["dm"].get("to")]
         refill(rec.get("messenger", []), said, rec.get("live") and d == days[-1])
+        busy = {}
+        for l in sorted(rec.get("log", []), key=lambda l: l["t"]):  # 한 사람이 같은 분에 여러 건을 본 것으로 적힌 지난 기록: 한 건씩 차례로 본 시각으로 편다
+            k = re.match(r"\[(검토|협조|결재|수정)\]", l["text"])
+            if k and l.get("who"):
+                m = max(int(l["t"][11:13]) * 60 + int(l["t"][14:16]), busy.get(l["who"][0], 0))
+                busy[l["who"][0]] = m + SPAN[k[1]]
+                l["t"] = f"{l['t'][:11]}{min(m, 1439) // 60:02d}:{min(m, 1439) % 60:02d}{l['t'][16:]}"
+        rec.get("log", []).sort(key=lambda l: l["t"])
         voice.level([], rec.get("messenger", []))  # 이미 나간 날의 말끝도 지금의 기준으로 보인다
         for p in rec.get("board", []):
             p["comments"] = remarks.board(p, d)

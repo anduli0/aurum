@@ -2,6 +2,309 @@
  "generated_from": "scripts/company.py layout_portrait (좁은 화면용 세로 배치)",
  "floors": [
   {
+   "id": "RF",
+   "name": "옥상정원",
+   "desc": "옥상정원과 행사 테라스. 건물관리본부가 설계하고 가꾼다 (오너 지시)",
+   "w": 506,
+   "h": 1312,
+   "corridor": [
+    76,
+    46
+   ],
+   "elevator": [
+    33,
+    40
+   ],
+   "spine": [
+    8,
+    50
+   ],
+   "aisles": [
+    99,
+    713
+   ],
+   "rooms": [
+    {
+     "id": "roof_garden",
+     "name": "옥상정원",
+     "type": "garden",
+     "row": "bot",
+     "rect": [
+      66,
+      122,
+      430,
+      560
+     ],
+     "door": [
+      281,
+      122
+     ],
+     "cy": 99,
+     "narrow": true,
+     "seats": [],
+     "spots": {
+      "tables": [
+       {
+        "rect": [
+         132,
+         376,
+         40,
+         18
+        ],
+        "chairs": [
+         [
+          135,
+          372
+         ],
+         [
+          169,
+          372
+         ],
+         [
+          135,
+          415
+         ],
+         [
+          169,
+          415
+         ]
+        ]
+       },
+       {
+        "rect": [
+         248,
+         421,
+         40,
+         18
+        ],
+        "chairs": [
+         [
+          251,
+          417
+         ],
+         [
+          285,
+          417
+         ],
+         [
+          251,
+          460
+         ],
+         [
+          285,
+          460
+         ]
+        ]
+       },
+       {
+        "rect": [
+         132,
+         494,
+         40,
+         18
+        ],
+        "chairs": [
+         [
+          135,
+          490
+         ],
+         [
+          169,
+          490
+         ],
+         [
+          135,
+          533
+         ],
+         [
+          169,
+          533
+         ]
+        ]
+       },
+       {
+        "rect": [
+         261,
+         539,
+         40,
+         18
+        ],
+        "chairs": [
+         [
+          264,
+          535
+         ],
+         [
+          298,
+          535
+         ],
+         [
+          264,
+          578
+         ],
+         [
+          298,
+          578
+         ]
+        ]
+       },
+       {
+        "rect": [
+         399,
+         516,
+         40,
+         18
+        ],
+        "chairs": [
+         [
+          402,
+          512
+         ],
+         [
+          436,
+          512
+         ],
+         [
+          402,
+          555
+         ],
+         [
+          436,
+          555
+         ]
+        ]
+       }
+      ],
+      "stand": [
+       [
+        128,
+        615
+       ],
+       [
+        158,
+        615
+       ],
+       [
+        266,
+        643
+       ],
+       [
+        296,
+        643
+       ],
+       [
+        404,
+        626
+       ],
+       [
+        434,
+        626
+       ],
+       [
+        313,
+        315
+       ],
+       [
+        343,
+        315
+       ],
+       [
+        137,
+        310
+       ],
+       [
+        167,
+        310
+       ]
+      ],
+      "benches": [
+       [
+        143,
+        615
+       ],
+       [
+        281,
+        643
+       ],
+       [
+        419,
+        626
+       ],
+       [
+        328,
+        315
+       ],
+       [
+        152,
+        310
+       ]
+      ],
+      "view": [
+       [
+        109,
+        240
+       ],
+       [
+        174,
+        240
+       ],
+       [
+        388,
+        240
+       ],
+       [
+        453,
+        240
+       ]
+      ]
+     }
+    },
+    {
+     "id": "roof_terrace",
+     "name": "행사 테라스",
+     "type": "garden",
+     "row": "bot",
+     "rect": [
+      66,
+      736,
+      430,
+      560
+     ],
+     "door": [
+      281,
+      736
+     ],
+     "cy": 713,
+     "narrow": true,
+     "seats": [],
+     "spots": {
+      "stand": [
+       [
+        118,
+        1240
+       ],
+       [
+        195,
+        1240
+       ],
+       [
+        281,
+        1240
+       ],
+       [
+        367,
+        1240
+       ],
+       [
+        444,
+        1240
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
    "id": "13F",
    "name": "구내식당 · 스카이 라운지",
    "desc": "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지",
@@ -5132,54 +5435,8 @@
        "box": true
       },
       {
-       "id": "aapl_sr",
-       "x": 107,
-       "y": 352,
-       "pod": "AAPL",
-       "grp": "aapl_sr",
-       "gname": "애플 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "aapl_fin",
-       "x": 179,
-       "y": 352,
-       "pod": null,
-       "grp": "aapl_sr",
-       "gname": "애플 팀",
-       "box": true
-      },
-      {
-       "id": "aapl_biz",
-       "x": 241,
-       "y": 352,
-       "pod": null,
-       "grp": "aapl_sr",
-       "gname": "애플 팀",
-       "box": true
-      },
-      {
-       "id": "aapl_fin_ra",
-       "x": 179,
-       "y": 426,
-       "pod": null,
-       "grp": "aapl_sr",
-       "gname": "애플 팀",
-       "box": true
-      },
-      {
-       "id": "aapl_biz_ra",
-       "x": 241,
-       "y": 426,
-       "pod": null,
-       "grp": "aapl_sr",
-       "gname": "애플 팀",
-       "box": true
-      },
-      {
        "id": "msft_sr",
-       "x": 310,
+       "x": 107,
        "y": 352,
        "pod": "MSFT",
        "grp": "msft_sr",
@@ -5189,7 +5446,7 @@
       },
       {
        "id": "msft_fin",
-       "x": 382,
+       "x": 179,
        "y": 352,
        "pod": null,
        "grp": "msft_sr",
@@ -5198,7 +5455,7 @@
       },
       {
        "id": "msft_biz",
-       "x": 444,
+       "x": 241,
        "y": 352,
        "pod": null,
        "grp": "msft_sr",
@@ -5207,7 +5464,7 @@
       },
       {
        "id": "msft_fin_ra",
-       "x": 382,
+       "x": 179,
        "y": 426,
        "pod": null,
        "grp": "msft_sr",
@@ -5216,11 +5473,57 @@
       },
       {
        "id": "msft_biz_ra",
-       "x": 444,
+       "x": 241,
        "y": 426,
        "pod": null,
        "grp": "msft_sr",
        "gname": "마이크로소프트 팀",
+       "box": true
+      },
+      {
+       "id": "aapl_sr",
+       "x": 310,
+       "y": 352,
+       "pod": "AAPL",
+       "grp": "aapl_sr",
+       "gname": "애플 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "aapl_fin",
+       "x": 382,
+       "y": 352,
+       "pod": null,
+       "grp": "aapl_sr",
+       "gname": "애플 팀",
+       "box": true
+      },
+      {
+       "id": "aapl_biz",
+       "x": 444,
+       "y": 352,
+       "pod": null,
+       "grp": "aapl_sr",
+       "gname": "애플 팀",
+       "box": true
+      },
+      {
+       "id": "aapl_fin_ra",
+       "x": 382,
+       "y": 426,
+       "pod": null,
+       "grp": "aapl_sr",
+       "gname": "애플 팀",
+       "box": true
+      },
+      {
+       "id": "aapl_biz_ra",
+       "x": 444,
+       "y": 426,
+       "pod": null,
+       "grp": "aapl_sr",
+       "gname": "애플 팀",
        "box": true
       },
       {
@@ -6048,55 +6351,9 @@
        "box": true
       },
       {
-       "id": "cost_sr",
+       "id": "ker_sr",
        "x": 310,
        "y": 352,
-       "pod": "COST",
-       "grp": "cost_sr",
-       "gname": "코스트코 팀",
-       "box": true,
-       "lead": true
-      },
-      {
-       "id": "cost_fin",
-       "x": 382,
-       "y": 352,
-       "pod": null,
-       "grp": "cost_sr",
-       "gname": "코스트코 팀",
-       "box": true
-      },
-      {
-       "id": "cost_biz",
-       "x": 444,
-       "y": 352,
-       "pod": null,
-       "grp": "cost_sr",
-       "gname": "코스트코 팀",
-       "box": true
-      },
-      {
-       "id": "cost_fin_ra",
-       "x": 382,
-       "y": 426,
-       "pod": null,
-       "grp": "cost_sr",
-       "gname": "코스트코 팀",
-       "box": true
-      },
-      {
-       "id": "cost_biz_ra",
-       "x": 444,
-       "y": 426,
-       "pod": null,
-       "grp": "cost_sr",
-       "gname": "코스트코 팀",
-       "box": true
-      },
-      {
-       "id": "ker_sr",
-       "x": 209,
-       "y": 508,
        "pod": "KER",
        "grp": "ker_sr",
        "gname": "케링 팀",
@@ -6105,8 +6362,8 @@
       },
       {
        "id": "ker_fin",
-       "x": 281,
-       "y": 508,
+       "x": 382,
+       "y": 352,
        "pod": null,
        "grp": "ker_sr",
        "gname": "케링 팀",
@@ -6114,8 +6371,8 @@
       },
       {
        "id": "ker_biz",
-       "x": 343,
-       "y": 508,
+       "x": 444,
+       "y": 352,
        "pod": null,
        "grp": "ker_sr",
        "gname": "케링 팀",
@@ -6123,8 +6380,8 @@
       },
       {
        "id": "ker_fin_ra",
-       "x": 281,
-       "y": 582,
+       "x": 382,
+       "y": 426,
        "pod": null,
        "grp": "ker_sr",
        "gname": "케링 팀",
@@ -6132,11 +6389,57 @@
       },
       {
        "id": "ker_biz_ra",
-       "x": 343,
-       "y": 582,
+       "x": 444,
+       "y": 426,
        "pod": null,
        "grp": "ker_sr",
        "gname": "케링 팀",
+       "box": true
+      },
+      {
+       "id": "cost_sr",
+       "x": 209,
+       "y": 508,
+       "pod": "COST",
+       "grp": "cost_sr",
+       "gname": "코스트코 팀",
+       "box": true,
+       "lead": true
+      },
+      {
+       "id": "cost_fin",
+       "x": 281,
+       "y": 508,
+       "pod": null,
+       "grp": "cost_sr",
+       "gname": "코스트코 팀",
+       "box": true
+      },
+      {
+       "id": "cost_biz",
+       "x": 343,
+       "y": 508,
+       "pod": null,
+       "grp": "cost_sr",
+       "gname": "코스트코 팀",
+       "box": true
+      },
+      {
+       "id": "cost_fin_ra",
+       "x": 281,
+       "y": 582,
+       "pod": null,
+       "grp": "cost_sr",
+       "gname": "코스트코 팀",
+       "box": true
+      },
+      {
+       "id": "cost_biz_ra",
+       "x": 343,
+       "y": 582,
+       "pod": null,
+       "grp": "cost_sr",
+       "gname": "코스트코 팀",
        "box": true
       }
      ]
@@ -10531,7 +10834,7 @@
      "art": true,
      "seats": [
       {
-       "id": "office_0_ops",
+       "id": "office_0_d",
        "x": 179,
        "y": 498,
        "pod": null,
@@ -10539,7 +10842,7 @@
        "gname": null
       },
       {
-       "id": "office_0_d",
+       "id": "office_0_ops",
        "x": 382,
        "y": 498,
        "pod": null,

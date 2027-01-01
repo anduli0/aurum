@@ -7,11 +7,14 @@ from common import DATA, COMPANY, now_kst, read_json, rng, write_json
 W = 1300                  # 층 평면의 최대 너비
 CORR_H = 70               # 복도
 TALL, LOW = 352, 222      # 방 높이: 자리가 여러 줄인 층과 아닌 층
-TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "F", "PH"}, {"5F", "F"}
+TALL_TOP, TALL_BOT = {"7F", "6F", "5F", "F", "PH", "RF"}, {"5F", "F", "RF"}
 X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
 FLOORS = [
+    ("RF", "옥상정원", "옥상정원과 행사 테라스. 건물관리본부가 설계하고 가꾼다 (오너 지시)", [
+        ("top", "roof_garden", "옥상정원", "garden", 1190),
+        ("bot", "roof_terrace", "행사 테라스", "garden", 1190)]),
     ("13F", "구내식당 · 스카이 라운지", "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지", [
         ("top", "canteen", "구내식당", "canteen", 715),  # 주방을 절반으로 줄인 만큼 식탁을 더 놓는다 (오너 지시)
         ("top", "kitchen", "주방", "kitchen", 95),  # 주방장과 조리사가 식당을 맡는다
@@ -579,6 +582,11 @@ def unique_faces(staff):
         seen.add(tuple(L.get(f) for f in F))
 
 
+def wcs(fid):
+    """층마다 남녀 화장실. 옥상에는 없다 (바로 아래층 것을 쓴다)."""
+    return [] if fid == "RF" else [("bot", f"wc_m_{fid}", "남자 화장실", "wc", WC[0]), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", WC[0])]
+
+
 def layout(by):
     """방 직사각형, 자리 좌표, 문, 대기 의자, 회의 좌석을 정한다."""
     room_members = {}
@@ -592,7 +600,7 @@ def layout(by):
         CORR_Y = 20 + (TALL if fid in TALL_TOP else LOW)
         H = CORR_Y + CORR_H + (TALL if fid in TALL_BOT else LOW) + 20
         rs = []
-        for row, rid, rname, rtype, w in rooms + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", WC[0]), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", WC[0])]:
+        for row, rid, rname, rtype, w in rooms + wcs(fid):
             if row == "top":
                 rect = [x_top, 20, w, CORR_Y - 20]
                 x_top += w + 10
@@ -621,7 +629,7 @@ def layout(by):
             if rid.startswith("wc_"):
                 room["pad"] = pad
                 room["gender"] = rid[3]
-            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall"):
+            if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall", "garden"):
                 room["spots"] = spots(room)
             rs.append(room)
         gate_rooms(rs)
@@ -694,7 +702,7 @@ def layout_portrait(by):
     X0p, out = SPX + SPW + 8, []
     BR = {b[0] for b in BRANCHES}
     for fid, name, desc, rooms in FLOORS:
-        rooms = rooms + [tuple(r) for r in extra.get(fid, [])] + [("bot", f"wc_m_{fid}", "남자 화장실", "wc", WC[0]), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", WC[0])]
+        rooms = rooms + [tuple(r) for r in extra.get(fid, [])] + wcs(fid)
         # 1) 방마다 필요한 크기. 비서실과 집무실은 한 묶음으로 한 줄을 다 쓴다. 남녀 화장실도 한 묶음
         size, kind, nm = {}, {}, {}
         for row, rid, rname, rtype, w in rooms:
@@ -779,7 +787,7 @@ def layout_portrait(by):
                 if rid.startswith("wc_"):
                     room["pad"] = pad
                     room["gender"] = rid[3]
-                if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall"):
+                if rtype in ("meeting", "board", "lounge", "video", "library", "pantry", "reception", "server", "wc", "canteen", "cafe", "kitchen", "hall", "garden"):
                     room["spots"] = spots(room)
                 rs.append(room)
                 x += w2 + 10
@@ -993,6 +1001,15 @@ def spots(room):
         bot = [[cx - tw // 2 + 17 + i * 34, cy + 38] for i in range(n)]
         return {"table": [cx - tw // 2, cy - 18, tw, 40], "chairs": [p for ab in zip(top, bot) for p in ab],
                 "presenter": [x + 40, cy + 8], "screen": [x + 12, cy - 40, 10, 80]}
+    if room["type"] == "garden":  # 탁자와 벤치, 난간 앞 자리. 그림(site/js/garden.js)이 이 좌표에 가구를 놓는다
+        at = lambda a, b: [round(x + w * a), round(y + h * b)]
+        wide = w > h * 1.5
+        if room["id"] == "roof_terrace":
+            return {"stand": [at(a, .9) for a in (.12, .3, .5, .7, .88)]}
+        T = [at(*p) for p in (((.30, .50), (.41, .76), (.53, .50), (.86, .52), (.93, .80)) if wide else ((.20, .47), (.47, .55), (.20, .68), (.50, .76), (.82, .72)))]
+        B = [at(*p) for p in (((.20, .84), (.62, .86), (.78, .84), (.68, .33), (.46, .93)) if wide else ((.18, .88), (.50, .93), (.82, .90), (.61, .345), (.20, .335)))]  # 벤치
+        return {"tables": [{"rect": [tx - 20, ty - 9, 40, 18], "chairs": [[tx - 17, ty - 13], [tx + 17, ty - 13], [tx - 17, ty + 30], [tx + 17, ty + 30]]} for tx, ty in T],
+                "stand": [[bx + k, by] for bx, by in B for k in (-15, 15)], "benches": B, "view": [at(a, .25 if wide else .21) for a in ((.07, .22, .36, .64, .78, .93) if wide else (.10, .25, .75, .90))]}
     if room["type"] == "wc":
         n_ = max(2, (w - 4) // 36)  # 칸 하나의 폭 36: 넓은 화장실일수록 여러 칸
         cols = [x + 20 + k * (w - 40) // (n_ - 1) for k in range(n_)]

@@ -1,11 +1,12 @@
 import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob } from './util.js';
+import { gardenStage, roofSvg } from './garden.js';
 import { REPLAY, world, timeline, floorSummary, commuters, PACE, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
 
 const ABOVE = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F'];
 const GROUND = 880, TX = 200, TW = 360, AX = 650, AW = 190;
-const FH = id => id === 'PH' ? 64 : id === '1F' ? 70 : 52;
+const FH = id => id === 'PH' ? 64 : id === '1F' ? 70 : 49; // 옥상정원이 보이게 층 높이를 조금 낮췄다
 
 function sky(hour) {
   if (hour < 5 || hour >= 20) return ['#070b18', '#18213a', 'night'];
@@ -28,6 +29,7 @@ export async function viewBuilding(main) {
   catch (e) { return loadErr(main, e.message); }
   const W = world(roster, floors), S = await staff();
   const today = todayKst(), day = days.includes(today) ? today : null;
+  const garden = await api('org/garden.json').catch(() => ({ steps: [] }));
   const load = async d => { const f = d ? await api(`events/${d}.json`).catch(() => ({ real: [], demo: [] })) : { real: [], demo: [] }; return { evf: f, TL: timeline(W, [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t)), d || today), day: d || today }; };
   await loadWeather();
   let live = await load(day);
@@ -63,7 +65,7 @@ export async function viewBuilding(main) {
   };
   const draw = () => {
     const T = now(), TL = cur.TL, evf = cur.evf, sum = floorSummary(W, TL, T); last = T;
-    renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T));
+    renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T), [gardenStage(garden, `${cur.day}T${hm(T)}`), +cur.day.slice(5, 7)]);
     renderDir(main.querySelector('#dir'), floors, sum);
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
@@ -115,7 +117,7 @@ export async function viewBuilding(main) {
   { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = sg.scrollWidth; } // 휴대폰: 본관부터 오른쪽 위 지구본과 연구소까지 보이게
 }
 
-function renderTower(el, floors, sum, hour, roster, T, w) {
+function renderTower(el, floors, sum, hour, roster, T, w, [gStage, gMonth]) {
   const [s1, s2, mode] = sky(hour), night = mode === 'night';
   const byId = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   let y = GROUND, out = [];
@@ -199,11 +201,14 @@ function renderTower(el, floors, sum, hour, roster, T, w) {
 
   // 왕관 장식과 첨탑
   out.push(`<g><rect x="${TX - 6}" y="${top - 10}" width="${TW + 12}" height="10" fill="url(#gold)"/>
-    ${logoSign(TX + TW / 2, top - 12, night)}
-    <line x1="${TX + TW / 2}" y1="${top - 76}" x2="${TX + TW / 2}" y2="${top - 110}" stroke="#c9a24b" stroke-width="2"/>
-    <circle class="beacon" cx="${TX + TW / 2}" cy="${top - 112}" r="3" fill="#ff6b5b"/>
-    <path d="M${TX + TW / 2} ${top - 104} l22 6 l-22 6z" fill="#c9a24b" class="flag"/>
-    ${[TX + 14, TX + 34, TX + TW - 34, TX + TW - 14].map(x => `<rect x="${x - 4}" y="${top - 18}" width="8" height="8" fill="#5b4632"/><circle cx="${x}" cy="${top - 24}" r="9" fill="#3e6b4a"/><circle cx="${x - 3}" cy="${top - 27}" r="4" fill="#5d8f63"/>`).join('')}</g>`);
+    ${[-88, 88].map(d => `<rect x="${TX + TW / 2 + d - 1.5}" y="${top - 46}" width="3" height="36" fill="#2a241d"/>`).join('')}
+    ${logoSign(TX + TW / 2, top - 44, night)}
+    <line x1="${TX + TW / 2}" y1="${top - 108}" x2="${TX + TW / 2}" y2="${top - 136}" stroke="#c9a24b" stroke-width="2"/>
+    <circle class="beacon" cx="${TX + TW / 2}" cy="${top - 138}" r="3" fill="#ff6b5b"/>
+    <path d="M${TX + TW / 2} ${top - 132} l20 5.5 l-20 5.5z" fill="#c9a24b" class="flag"/></g>`);
+  { const f = sum.get('RF') || { present: 0, tasks: [] }, nm = gStage >= 5 ? '옥상정원' : gStage ? '정원 공사 중' : '옥상', lw = 46 + nm.length * 12.6 + (f.present ? 30 : 0), lx = TX - 10 - lw, y0 = top - 42; // 옥상: 누르면 정원으로
+    if (byId.RF) out.push(`<g class="floor-hit" data-floor="RF" tabindex="0" role="link" aria-label="RF 옥상정원"><rect x="${TX}" y="${top - 46}" width="${TW}" height="46" fill="transparent"/>${roofSvg(TX, TW, top, gStage, gMonth, night)}
+      <rect x="${lx}" y="${y0 + 8}" width="${lw}" height="22" rx="3" fill="rgba(12,11,9,.78)" stroke="#8a7440" stroke-width=".6"/><text x="${lx + 8}" y="${y0 + 24}" font-family="Pretendard Variable, sans-serif" font-size="14" font-weight="600" fill="#e2c27a">RF</text><text x="${lx + 42}" y="${y0 + 23.5}" font-family="Pretendard Variable, sans-serif" font-size="12.5" fill="#f4eee2">${nm}${f.present ? ` <tspan fill="#a39a86" font-size="10.5">${f.present}명</tspan>` : ''}</text></g>`); }
 
   for (const id of ABOVE) out.push(floorG(id, pos[id]));
   // 별관과 구름다리
@@ -279,10 +284,10 @@ function logoSign(cx, base, night, lab = false) { // lab: 연구소 간판. 같�
 }
 
 function renderDir(el, floors, sum) {
-  const order = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+  const order = ['RF', '13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   el.innerHTML = `<h3>층 안내</h3>` + order.map(id => {
-    const f = sum.get(id), fl = by[id], head = id === '13F' ? '<div class="dir-h">본부</div>' : id === 'A4' ? '<div class="dir-h">별관 · 연구소</div>' : '';
+    const f = sum.get(id), fl = by[id], head = id === 'RF' ? '<div class="dir-h">본부</div>' : id === 'A4' ? '<div class="dir-h">별관 · 연구소</div>' : '';
     return `${head}<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id}</span><span>${esc(fl.name)}</span>
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;
   }).join('') + `<div class="dir-h">해외</div><div class="dir-row" data-world="1" role="link" tabindex="0"><span class="fl">해외</span><span>해외 지사 13곳 (지구본)</span><span class="cnt">${floors.floors.filter(f => f.branch).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0)}명</span></div>`;

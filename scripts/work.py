@@ -9,8 +9,9 @@ import datetime as dt
 
 import coach
 import habits
+import learn
 import council
-from common import API, DATA, read_json, write_json
+from common import API, DATA, read_json, rng, write_json
 
 ROOT = DATA / "work"
 
@@ -63,6 +64,14 @@ def submit(D, a, b):
     p = make(D, a, mine)
     if not p:
         return True
+    if rng("ready", D.day.isoformat(), a, len(D.products)).random() < learn.ready(D, a):  # 교육에서 익힌 대로 내기 전에 스스로 점검한다: 걸릴 것이 보이면 더 나은 자료로 바꿔 간다
+        for _ in range(3):
+            if check(D, p, b)[0]:
+                break
+            q = make(D, a, mine | {p["key"]})
+            if not q:
+                break
+            mine, p = mine | {p["key"]}, q
     ok, word = check(D, p, b)
     D.products.append({**p, "to": b, "ok": ok, "word": word, "t": None})
     if not ok:

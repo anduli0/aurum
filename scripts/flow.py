@@ -354,6 +354,27 @@ def _clean(f, stage, d, banned):
     return {**out, "result": "반려" if d.get("result") == "반려" else "결재"}
 
 
+TAKES = {"기안": 0, "검토": 5, "수정": 5, "협조": 3, "결재": 3}  # 한 건을 보는 데 걸리는 분
+DESK = ("comp_1", "comp_3", "comp_4", "comp_0")  # 협조를 나눠 맡는 컴플라이언스 사람들
+
+
+def turn(f, stage, now):
+    """이 문서를 볼 차례의 시각. 한 사람은 한 번에 한 건만 본다: 앞의 것을 마칠 때까지 기다린다. 협조는 손이 가장 먼저 비는 사람이 맡는다."""
+    T, busy = now.isoformat(timespec="minutes"), {}
+    for p in [*FLOW.glob("*.json"), *ROOT.glob(f"*/*{now.date().isoformat()}*.json")] if FLOW.exists() else []:
+        x = read_json(p)
+        if isinstance(x, dict) and x.get("id") != f["id"]:
+            for s in x.get("steps") or x.get("approval") or []:
+                if s.get("at", "")[:10] == T[:10] and s["step"] in TAKES and s["step"] != "기안":
+                    end = (dt.datetime.fromisoformat(s["at"]) + dt.timedelta(minutes=TAKES[s["step"]])).isoformat(timespec="minutes")
+                    busy[s["who"]] = max(busy.get(s["who"], ""), end)
+    last = f["steps"][-1]["at"] if f["steps"] else T
+    if stage == "협조" and not any(s["step"] == "협조" for s in f["steps"]):
+        import coach
+        f["partner"] = min((i for i in DESK if i in coach.people()), key=lambda i: (max(busy.get(i, ""), T), DESK.index(i)), default=f["partner"])
+    return T if stage == "기안" else max(T, last, busy.get(f[WHO[stage]], ""))
+
+
 def act(f, decision=None, now=None):
     """지금 차례인 단계 하나를 처리하고 다음 단계로 넘긴다. 돌려주는 것: 처리한 단계 이름."""
     from reports import lint
@@ -362,7 +383,7 @@ def act(f, decision=None, now=None):
     if stage == "결재" and _gap(f) and not any(s["result"] == "보완 요청" for s in f["steps"]):  # 협조를 이미 지난 문서도 근거가 없으면 결재하지 않는다
         stage, decision = "협조", None
     d = (_clean(f, stage, decision, lint) if decision else None) or AUTO[stage](f, lint)
-    at = now.isoformat(timespec="minutes")
+    at = turn(f, stage, now)
     s = {"who": f[WHO[stage]], "step": stage, "at": at, "by": "rule", **{k: v for k, v in d.items() if k not in ("title", "body", "qa")}}  # by: 에이전트가 썼으면 agent, 규칙이 대신했으면 rule
     if d.get("qa"):  # 물음에 한 답은 말로 끝나지 않는다. 그 자리에서 본문에 적고, 고친 곳으로 남긴다
         import coach
@@ -411,7 +432,7 @@ def act(f, decision=None, now=None):
             f["edition"], x = slot(now, None, 0)
             f["plan"]["발행"] = x.isoformat(timespec="minutes")
         write_json(p, f)
-        if f["plan"]["발행"] <= at:
+        if f["plan"]["발행"] <= now.isoformat(timespec="minutes") and at <= now.isoformat(timespec="minutes"):
             publish(f, now)
     elif f["stage"] == "발행":
         publish(f, now)
@@ -454,13 +475,14 @@ def advance(now=None):
             ready = (FLOW / "decide" / f"{f['id']}.{key(f)}.json").exists()
             f["plan"], f["late"] = {**f["plan"], **schedule(now, out, left, now if ready else None)}, deadlines(out)
             write_json(FLOW / f"{f['id']}.json", f)
-        while f["stage"] in STEP and f["plan"][f["stage"]] <= T:
+        ready_ = lambda: not f["steps"] or f["steps"][-1]["at"] <= T  # 앞 단계가 아직 끝나지 않았으면 기다린다
+        while f["stage"] in STEP and f["plan"][f["stage"]] <= T and ready_():
             dec, late = read_json(FLOW / "decide" / f"{f['id']}.{key(f)}.json"), f["late"][f["stage"]]
             if not dec and late > T:
                 break  # 리포트는 담당 직원(에이전트)이 쓴다. 발행 시각에 대려면 더 기다릴 수 없을 때만 규칙이 대신한다 (오너 지시)
             act(f, dec, now)
             n += 1
-        if f["stage"] == "발행" and (FLOW / f"{f['id']}.json").exists() and f["plan"]["발행"] <= T:
+        if f["stage"] == "발행" and (FLOW / f"{f['id']}.json").exists() and f["plan"]["발행"] <= T and ready_():
             publish(f, now)
             n += 1
     return n

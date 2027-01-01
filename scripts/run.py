@@ -374,6 +374,8 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         if b:
             board.append({"t": f"{f.stem}T06:40+09:00", "title": b["title"], "cat": "브리핑", "body": "", "brief": True})
         board += [{"t": x["t"], "title": f"[교육] {x['title']}", "cat": "교육", "body": f"{x['kind']} 교육. 대상 {x['target']}, 강사 {x['lecturer']}, {x['n']}명 참석."} for x in d.get("trainings", []) if not any(x["title"] in n["title"] for n in N)]
+    import garden
+    garden.export(API)
     write_json(API / "notices.json", sorted(board, key=lambda n: n["t"], reverse=True))
     vids = []  # 찾기에서 쓰는 영상 목록: 행사는 모두, 회의·교육·면접은 최근 30일 치
     for k, f in enumerate(sorted((DATA / "events").glob("20*.json"), reverse=True)):

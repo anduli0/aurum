@@ -2,6 +2,7 @@
 // 녹화 자료는 그날의 회의 이벤트(참석자, 회의실, 발언 순서와 발언 내용)다.
 import { api, esc, kstTime, openModal, shortTitle } from './util.js';
 import { drawChar } from './chars.js';
+import { drawGarden, gardenLife, ribbon } from './garden.js';
 import { THEME, FLOORPAT, floorPattern } from './local.js';
 
 const WALK = 2.6;
@@ -116,19 +117,23 @@ export function playCeremony(ev, S, info = {}) {
   const small = window.innerWidth <= 760, W = small ? 600 : 1040, H = small ? 680 : 580, K = small ? 2 : 2.1, KC = small ? 1.45 : 1.5, award = /시상/.test(ev.title || ''), nm = i => S.get(i)?.title || '';
   const who = k => k === 'A' ? chair : k === '*' ? null : (ev.with || ev.with_ || [])[+k], FY = small ? 330 : 318, cx = W / 2;
   const gap = Math.min(small ? 112 : 150, (W - (small ? 210 : 300)) / Math.max(1, n)), x0 = cx - gap * (n - 1) / 2 + (small ? 62 : 80), pos = up.map((_, k) => x0 + k * gap), podium = small ? 78 : 170;
+  // 옥상에서 연 행사: 강당 대신 정원의 테라스가 뒤로 보인다. 그날의 달과 시각을 쓴다
+  const roof = (ev.target || '').startsWith('roof'), bg = roof && Object.assign(document.createElement('canvas'), { width: W * 2, height: H * 2 }), gr = { id: 'roof_terrace', rect: [0, 0, W / 1.5, H / 1.5], spots: {} }, go = { stage: 5, month: +ev.t.slice(5, 7), hour: +ev.t.slice(11, 13), style: '숲', fire: true, grill: /바비큐/.test(ev.title || '') };
+  if (roof) { const b = bg.getContext('2d'); b.scale(3, 3); drawGarden(b, gr, go); }
   const call = P.lines.map((l, i) => { const m = award && l.who === 'A' && l.text.match(/^(금상|은상|동상),/); return m ? [i, ['금상', '은상', '동상'].indexOf(m[1])] : null; }).filter(Boolean); // 이름이 불리는 대목
-  player({ eyebrow: `행사 영상 · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || '행사', sub: `${esc(info.room || '11F AURUM 홀')} · 진행 ${esc(nm(chair))} · 객석 ${crowd.length}명`, P, W, H, name: l => l.who === '*' ? '모두' : nm(who(l.who)), scene });
+  player({ eyebrow: `행사 영상 · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || '행사', sub: `${esc(roof ? '옥상정원 행사 테라스' : info.room || '11F AURUM 홀')} · 진행 ${esc(nm(chair))} · 객석 ${crowd.length}명`, P, W, H, name: l => l.who === '*' ? '모두' : nm(who(l.who)), scene });
 
   function scene(c, t, now, line) {
     const inn = Math.max(0, Math.min(1, t / (WALK - .4))), out = t >= P.out ? Math.min(1, (t - P.out) / (WALK - .6)) : 0, ease = x => x * x * (3 - 2 * x), cheer = line?.who === '*', li = line ? P.lines.indexOf(line) : P.lines.findLastIndex(l => t >= l.e);
     const g = c.createLinearGradient(0, 0, 0, FY); g.addColorStop(0, '#141d33'); g.addColorStop(1, '#25345a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    for (const s of [0, 1]) { c.fillStyle = '#6d2328'; c.fillRect(s ? W - 46 : 0, 0, 46, FY); c.fillStyle = 'rgba(0,0,0,.22)'; for (let k = 0; k < 3; k++) c.fillRect((s ? W - 46 : 0) + 6 + k * 15, 0, 5, FY); } // 막
+    if (roof) { c.drawImage(bg, 0, 0, W, H); c.save(); c.scale(1.5, 1.5); gardenLife(c, gr, now, go); c.restore(); }
+    else for (const s of [0, 1]) { c.fillStyle = '#6d2328'; c.fillRect(s ? W - 46 : 0, 0, 46, FY); c.fillStyle = 'rgba(0,0,0,.22)'; for (let k = 0; k < 3; k++) c.fillRect((s ? W - 46 : 0) + 6 + k * 15, 0, 5, FY); } // 막
     c.fillStyle = award ? '#7a2a2f' : '#1b2a4d'; c.beginPath(); c.roundRect(62, 24, W - 124, 62, 6); c.fill(); c.strokeStyle = '#e2c27a'; c.lineWidth = 2; c.stroke();
     c.fillStyle = '#f4e3b0'; c.textAlign = 'center'; c.font = `700 ${small ? 27 : 30}px "Pretendard Variable"`; c.fillText(ev.title || '행사', cx, 65, W - 150);
     for (let i = 66, k = 0; i < W - 80; i += 30, k++) { c.fillStyle = (award ? ['#e2c27a', '#f4ecd6'] : ['#e2c27a', '#9fb4d8', '#f4ecd6'])[k % (award ? 2 : 3)]; c.beginPath(); c.moveTo(i, 90); c.lineTo(i + 20, 90); c.lineTo(i + 10, 106 + Math.sin(now * 1.6 + k) * 1.5); c.fill(); }
     const sp = line && line.who !== '*' ? (line.who === 'A' ? podium : pos[up.indexOf(who(line.who))]) : null; // 말하는 사람에게 조명
     if (sp != null) { const q = c.createRadialGradient(sp, FY - 50, 10, sp, FY - 50, 190); q.addColorStop(0, 'rgba(255,238,180,.38)'); q.addColorStop(1, 'rgba(255,238,180,0)'); c.fillStyle = q; c.fillRect(0, 100, W, FY); }
-    c.fillStyle = '#8a3a3c'; c.fillRect(0, FY - 26, W, 46); c.fillStyle = '#a8484a'; c.fillRect(0, FY - 26, W, 5); c.fillStyle = '#e2c27a'; for (let i = 14; i < W; i += 40) c.fillRect(i, FY + 12, 22, 2.4); // 단상
+    c.fillStyle = roof ? '#a8764b' : '#8a3a3c'; c.fillRect(0, FY - 26, W, 46); c.fillStyle = roof ? '#bb8a5d' : '#a8484a'; c.fillRect(0, FY - 26, W, 5); c.fillStyle = '#e2c27a'; for (let i = 14; i < W; i += 40) c.fillRect(i, FY + 12, 22, 2.4); // 단상
     const cup = (x, y, k) => { c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#e8b84a'; c.beginPath(); c.moveTo(-7, -14); c.lineTo(7, -14); c.quadraticCurveTo(6, -3, 0, -2); c.quadraticCurveTo(-6, -3, -7, -14); c.fill(); c.strokeStyle = '#e8b84a'; c.lineWidth = 2; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 8, -10, 3.4, 0, 7); c.stroke(); } c.fillRect(-1.5, -3, 3, 5); c.fillStyle = '#4b3424'; c.fillRect(-6, 2, 12, 4); c.restore(); };
     const tg = [], person = (id, x, k, o) => { c.save(); c.translate(x, FY); c.scale(k, k); drawChar(c, S.get(id).look, { t: now + x, ...o }); c.restore(); tg.push({ text: nm(id), x, y: FY + 18, me: line && who(line.who) === id }); };
     const cur = call.filter(([i]) => i <= li).at(-1), got = k => call.some(([i, w]) => w === k && i < li), walk = f => f > 0 && f < 1;
@@ -138,10 +143,13 @@ export function playCeremony(ev, S, info = {}) {
     { const f = ease(out ? 1 - out : inn), tx = cur && !out && up[cur[1]] && li - cur[0] < 3 && li >= cur[0] && line?.who !== 'A' ? pos[cur[1]] - gap * .52 : podium, prev = scene.x ?? podium; scene.x = Math.abs(tx - prev) < 2 ? tx : prev + (tx - prev) * .07; // 상을 건네러 그 사람 앞으로 간다
       const mv = Math.abs(tx - scene.x) > 3; if (f > 0) person(chair, -40 + (scene.x + 40) * f, K, { dir: walk(f) || mv ? 'side' : 'front', flip: mv ? tx < scene.x : !!out, walk: walk(f) || mv ? now * 6 : null, mood: line?.who === 'A' ? 'talk' : 'smile' }); }
     c.fillStyle = '#4b3424'; c.beginPath(); c.roundRect(podium - 30, FY - 34, 60, 50, 4); c.fill(); c.fillStyle = '#6e4a30'; c.fillRect(podium - 34, FY - 38, 68, 8); c.fillStyle = '#e2c27a'; c.font = '700 20px "Cormorant Garamond", serif'; c.textAlign = 'center'; c.fillText('A', podium, FY - 4); // 연단
+    const tape = /개소식/.test(ev.title || '') && P.lines.findIndex(l => /테이프/.test(l.text)); // 테이프 커팅: 말이 끝날 무렵 다 같이 자르고, 잘린 테이프가 양쪽으로 떨어진다
+    if (tape !== false && tape >= 0 && !out) { const at_ = P.lines[tape].e - .35, f = t < at_ ? 0 : (t - at_) / .9; ribbon(c, small ? 120 : 250, W - 26, FY - 10, f, pos.filter(() => inn > .9), now, small ? 1.15 : 1.1);
+      if (f > 0 && f < 3.4) for (let i = 0; i < 60; i++) { const q = (i * 97) % 101 / 101, y2 = ((now * (110 + i % 5 * 26) + i * 53) % (FY + 60)) - 20; c.save(); c.translate((i * 61 + Math.sin(now * 2 + i) * 24) % W, y2); c.rotate(now * 3 + i); c.fillStyle = ['#e2c27a', '#d9364a', '#ffffff', '#8fb3f0'][i % 4]; c.fillRect(-4, -2.4, 8 * (.6 + q), 4.6); c.restore(); } }
     // 객석: 뒷모습. 박수칠 때 들썩인다
-    c.fillStyle = '#1a1512'; c.fillRect(0, FY + 48, W, H - FY - 48); const cols = small ? 8 : 15, rows = Math.ceil((H - FY - 60) / (small ? 62 : 56));
+    c.fillStyle = roof ? '#6f9a5a' : '#1a1512'; c.fillRect(0, FY + 20 + (roof ? 0 : 28), W, H - FY); const cols = small ? 8 : 15, rows = Math.ceil((H - FY - 60) / (small ? 62 : 56));
     for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { const i = r * cols + k, x = (k + .5) * W / cols + (r % 2 ? W / cols / 2 : 0) - W / cols / 4, y = FY + 118 + r * (small ? 62 : 56), id = crowd[i];
-      c.fillStyle = '#4b181c'; c.beginPath(); c.roundRect(x - 24, y - 26, 48, 40, 8); c.fill(); if (!id || inn < .15 + (i % 7) * .08) continue;
+      c.fillStyle = roof ? '#e9e3d6' : '#4b181c'; c.beginPath(); c.roundRect(x - 24, y - 26, 48, 40, 8); c.fill(); if (!id || inn < .15 + (i % 7) * .08) continue;
       c.save(); c.translate(x, y + (cheer ? -Math.abs(Math.sin(now * 7 + i)) * 7 : 0)); c.scale(KC, KC); drawChar(c, S.get(id).look, { dir: 'back', t: now + i, cheer, sit: !cheer }); c.restore(); }
     nameTags(c, tg, 14);
     if (cheer || (t >= P.out - .8 && !out)) for (let i = 0; i < 46; i++) { const y = ((now * (90 + i % 5 * 24) + i * 53) % (H + 40)) - 20, x = (i * 97 + Math.sin(now * 2 + i) * 26) % W; c.save(); c.translate(x, y); c.rotate(now * 3 + i); c.fillStyle = ['#e2c27a', '#f4ecd6', '#d9534f', '#9fb4d8'][i % 4]; c.fillRect(-4, -2, 8, 4); c.restore(); } // 색종이

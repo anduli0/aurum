@@ -353,6 +353,7 @@ export async function openProfile(key) {
         <div class="tend"><span>스트레스</span><div class="pbar warn"><i style="width:${Math.round(P.stress * 100)}%"></i></div><span class="num">${Math.round(P.stress * 100)}</span></div>
         <div class="tend"><span>시장 관점</span><div class="pbar"><i style="width:${Math.round((P.view + 1) * 50)}%"></i></div><span class="num">${P.view > .15 ? '낙관' : P.view < -.15 ? '신중' : '중립'}</span></div>
         ${P.ot != null ? `<p class="small muted">이번 달 야근 ${P.ot ? `${Math.floor(P.ot / 60) ? Math.floor(P.ot / 60) + '시간 ' : ''}${P.ot % 60}분` : '없음'} · 남은 연차 ${P.leave}일</p>` : ''}
+        ${P.skill?.length ? `<h3 class="ph">교육에서 익힌 것</h3>${P.skill.map(([k, v]) => `<div class="tend"><span>${esc(k)}</span><div class="pbar"><i style="width:${v}%"></i></div><span class="num">${v}</span></div>`).join('')}` : ''}
         <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
         <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
       return `${sim}<h3 class="ph">조직상 관계</h3><dl class="kv2">${line('사수', [rel.mentor])}${line('부사수·어시스턴트', rel.mentees)}${line('지정 경쟁 상대', [rel.rival])}${line('협의 동료', rel.collab)}</dl>`;
@@ -466,7 +467,7 @@ export const roleOf = (step, kind) => /전결/.test(step) ? '전결' : /퇴고/.
 // 보고 절차 기록: 단계마다 누가 언제 처리했고, 어떤 말과 의견이 오갔고, 문장이 어떻게 바뀌었는지
 export function signLog(d, S) {
   const st = d.steps || d.approval || [], au = d.author, name = i => S.get(i)?.title || i, rv = d.reviewer || st.find(x => /검토/.test(x.step))?.who;
-  const said = (w, s) => name({ author: au, reviewer: rv, partner: 'comp_1', approver: s.who }[w] || s.who);
+  const said = (w, s) => name({ author: au, reviewer: rv, partner: s.step === '협조' ? s.who : 'comp_1', approver: s.who }[w] || s.who);
   const style = (d.coach || []).filter((c, i, a) => S.get(c.boss) && a.findIndex(x => x.boss === c.boss) === i).map(c => `<p class="sl-n" style="margin:10px 16px 0"><b>${esc(name(c.boss))}</b> ${esc(c.looks_for)}.${c.past?.length ? ` 작성자가 기억해 둔 지난 지적 ${c.past.length}가지.` : ''}</p>`).join('');
   return `${style}<ol class="sl">${st.map(s => `<li><div class="sl-h"><b class="sl-r ${s.result === '반려' ? 'no' : ''}">${roleOf(s.step, d.kind)}</b>${who(S.get(s.who))}<span class="muted small">${s.at ? kstTime(s.at) : ''} ${esc(s.result === roleOf(s.step, d.kind) ? '' : s.result)}${s.by === 'rule' ? ' · 규칙 대행' : ''}</span></div>
     ${s.talk?.length ? `<ul class="sl-t">${s.talk.map(([w, x]) => `<li><b>${esc(said(w, s))}</b> ${esc(x)}</li>`).join('')}</ul>` : ''}

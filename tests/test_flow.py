@@ -161,5 +161,30 @@ class FlowTest(unittest.TestCase):
         self.assertLess(f["plan"]["기안"], f["plan"]["검토"])
 
 
+class OneAtATime(unittest.TestCase):
+    """한 사람은 같은 시각에 두 건을 보지 않는다."""
+    def test_queue(self):
+        import datetime as dt
+        import json
+        import pathlib
+        import tempfile
+        from unittest import mock
+        import flow
+        now = dt.datetime(2027, 1, 4, 10, 1, tzinfo=dt.timezone(dt.timedelta(hours=9)))
+        with tempfile.TemporaryDirectory() as d:
+            R = pathlib.Path(d)
+            (R / "_flow").mkdir()
+            with mock.patch.object(flow, "ROOT", R), mock.patch.object(flow, "FLOW", R / "_flow"):
+                at = []
+                for k in range(10):
+                    f = {"id": f"n{k}", "partner": "comp_1", "reviewer": "head", "author": "a", "approver": "cio", "steps": [{"who": "head", "step": "검토", "at": "2027-01-04T09:00+09:00"}]}
+                    t = flow.turn(f, "협조", now)
+                    f["steps"].append({"who": f["partner"], "step": "협조", "at": t})
+                    (R / "_flow" / f"n{k}.json").write_text(json.dumps(f), encoding="utf-8")
+                    at.append((f["partner"], t[11:16]))
+        self.assertEqual(len(set(at)), 10)  # 같은 사람이 같은 분에 두 건을 보지 않는다
+        self.assertEqual(at[0], ("comp_1", "10:01"))
+        self.assertGreater(len({w for w, _ in at}), 2)  # 여럿이 나눠 본다
+
 if __name__ == "__main__":
     unittest.main()

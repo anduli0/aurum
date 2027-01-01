@@ -96,5 +96,83 @@ class RefillTest(unittest.TestCase):
         self.assertEqual(len(society.refill(base(), said, False)), 5)
         self.assertEqual(len(society.refill(society.refill(base(), said, False), said, False)), 5)  # 두 번 채우지 않는다
 
+
+class PartyTest(unittest.TestCase):
+    """HR의 행사와 옥상정원."""
+    def test_calendar_is_not_crowded(self):
+        import party
+        D = sorted(party.fixed(2027))
+        self.assertTrue(all(d.weekday() < 5 for d in D))
+        self.assertGreaterEqual(min((b - a).days for a, b in zip(D, D[1:])), 4)  # 한 주에 하나
+
+    def test_venue_follows_the_weather(self):
+        from types import SimpleNamespace as N
+        from unittest import mock
+        import datetime as dt
+        import garden
+        import party
+        e = {"kind": "mingle", "place": "any", "m": 990}
+        at = lambda temp, **w: N(day=dt.date(2027, 5, 20), mk={"wx": {"temp": temp, **w}})
+        with mock.patch.object(garden, "opened", lambda *a: True):
+            self.assertEqual(party.venue(at(12), e)[0], party.ROOF)
+            self.assertEqual(party.venue(at(12, rain=True), e)[0], party.HALL)
+            self.assertEqual(party.venue(at(-9), e)[0], party.HALL)
+            self.assertEqual(party.venue(at(12), {**e, "place": "hall"})[0], party.HALL)
+        with mock.patch.object(garden, "opened", lambda *a: False):
+            self.assertEqual(party.venue(at(12), e)[0], party.HALL)
+
+    def test_weather_feels_different(self):
+        from types import SimpleNamespace as N
+        import datetime as dt
+        import garden
+        D = N(day=dt.date(2027, 1, 20), mk={"wx": {"temp": -9}}, S={"a": {"personality": ["대담함"], "hobby": ["등산"]}, "b": {"personality": ["차분함"], "hobby": []}})
+        self.assertGreater(garden.comfort(D, "a"), garden.comfort(D, "b"))
+        D.mk["wx"]["snow"] = True
+        self.assertEqual(garden.comfort(D, "b"), 0)
+
+
+class LearnTest(unittest.TestCase):
+    """교육은 사람마다 다르게 남고, 배운 사람은 내기 전에 점검하고, 지적은 다음 교육에서 고쳐진다."""
+    def day(self, O=.8, C=.8, stress=.2):
+        from types import SimpleNamespace as N
+        import datetime as dt
+        ids = [f"p{k}" for k in range(12)] + ["hr_2", "hr_0", "brief_2"]
+        seen = N(msgs=[], notices=[])
+        D = N(S={i: {"title": i, "personality": ["꼼꼼함"]} for i in ids}, A={i: {"stress": stress, "ok": 0, "no": 0, "rep": 50, "mood": .6} for i in ids}, tr={i: {"O": O, "C": C, "A": .5, "E": .5, "N": .5} for i in ids}, ai={}, st={}, wd=2,
+              day=dt.date(2027, 1, 6), notices=seen.notices, free=lambda *a: True, add=lambda *a, **k: None, say=lambda *a, **k: None, dm=lambda *a, **k: seen.msgs.append(a))
+        return D, ids[:12]
+
+    def test_it_sticks_differently(self):
+        import learn
+        got = {}
+        for name, kw in (("open", {}), ("tired", {"stress": .8}), ("closed", {"O": .25, "C": .3})):
+            D, T = self.day(**kw)
+            learn.teach(D, "출처 표기와 근거 등급", "brief_2", T, "")
+            got[name] = sum(D.A[i]["skill"].get("근거 적기", 0) for i in T)
+        self.assertGreater(got["open"], got["closed"])
+        self.assertEqual(got["tired"], 0)
+
+    def test_survey_makes_the_next_one_better(self):
+        import datetime as dt
+        import learn
+        D, T = self.day()
+        learn.teach(D, "출처 표기와 근거 등급", "brief_2", T, "")
+        self.assertEqual(len(D.st["edu"]["ask"][0]["score"]), 12)
+        self.assertGreater(learn.ready(D, "p0"), 0)
+        D.day = dt.date(2027, 1, 7)
+        learn.review(D)
+        self.assertGreater(D.st["edu"]["q"]["hr_2"], .5)
+        self.assertEqual(D.st["edu"]["ask"], [])
+        self.assertIn("5점 만점에", D.notices[0]["title"])
+
+    def test_agent_answer_comes_first(self):
+        import learn
+        D, T = self.day()
+        D.ai = {"p0": {"survey": {"score": 1, "good": "", "fix": "사례가 하나도 없었습니다."}}}
+        learn.teach(D, "출처 표기와 근거 등급", "brief_2", T, "")
+        x = D.st["edu"]["ask"][0]
+        self.assertEqual(x["score"][0], 1)
+        self.assertIn(("사례", "사례가 하나도 없었습니다."), x["fix"])
+
 if __name__ == "__main__":
     unittest.main()

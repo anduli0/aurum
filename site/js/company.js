@@ -107,33 +107,34 @@ const FEED = [['보고·결재', ['보고', '업무']], ['회의·일정', ['회
 const SLOT = [[0, '새벽', '00~06시'], [360, '아침', '06~09시'], [540, '오전', '09~12시'], [720, '점심 무렵', '12~14시'], [840, '오후', '14~18시'], [1080, '저녁', '18~21시'], [1260, '밤', '21~24시']];
 async function log(el, D, P, S, seen, live) {
   const L = D.log.filter(seen), setOf = x => FEED.find(f => f[1].includes(x.cat))?.[0] || '그 밖', [evs, flow, idx] = await Promise.all([api(`events/${D.date}.json`).catch(() => ({})), api('reports/flow.json').catch(() => []), api('reports/index.json').catch(() => [])]), E = evs.demo || [], docs = [...flow, ...idx];
-  const rel = D.relations || [];
-  const up = rel.filter(r => r.d_aff >= 5).slice(0, 5), riv = rel.filter(r => r.d_riv >= 4).slice(0, 4), down = rel.filter(r => r.d_aff <= -5).slice(0, 3);
-  const pair = r => `${t2(S.get(r.pair[0]))} · ${t2(S.get(r.pair[1]))}`;
-  const card = (ttl, list, f) => list.length ? `<div class="panel co-card"><div class="eyebrow">${ttl}</div><ul class="co-ul">${list.map(f).join('')}</ul></div>` : '';
+  // 오늘 달라진 사이: 한 쌍은 한 줄로. 누르면 까닭과 지금의 정도가 펼쳐진다
+  const rel = (D.relations || []).filter(r => S.get(r.pair[0]) && S.get(r.pair[1]) && (Math.abs(r.d_aff) >= 5 || r.d_riv >= 4)), far = r => r.d_aff <= -5 || r.d_riv >= 4, TIES = [['가까워진 사이', rel.filter(r => !far(r)).sort((a, b) => b.d_aff - a.d_aff)], ['멀어지거나 겨룬 사이', rel.filter(far).sort((a, b) => a.d_aff - b.d_aff)]];
+  const meter = (l, v, cls) => `<div class="tend"><span>${l}</span><div class="pbar ${cls}"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></div><span class="num">${Math.round(v)}</span></div>`;
+  const tie = r => `<details class="tie"><summary><span class="tie-f">${face(S.get(r.pair[0]))}${face(S.get(r.pair[1]))}</span><span class="tie-n">${esc(t2(S.get(r.pair[0])))}<br>${esc(t2(S.get(r.pair[1])))}</span><span class="tie-d">${r.d_aff ? `<b class="${r.d_aff > 0 ? 'hot' : 'cold'}">친밀 ${r.d_aff > 0 ? '+' : '−'}${Math.abs(r.d_aff)}</b>` : ''}${r.d_riv >= 4 ? `<b class="duel">경쟁 +${r.d_riv}</b>` : ''}</span></summary>
+      <div class="tie-b">${r.why ? `<p class="small">${esc(r.why)}</p>` : ''}${meter('친밀', r.aff, '')}${meter('경쟁', r.riv, 'warn')}<p>${r.pair.map(i => `<button class="btn sm" data-staff="${i}">${esc(t2(S.get(i)))}</button>`).join(' ')}</p></div></details>`;
   const SETS = [...FEED.map(f => f[0]), '그 밖'].map(k => [k, L.filter(x => setOf(x) === k).length]).filter(x => x[1]), mine = L.filter(x => (x.who || []).some(i => fav.has(i))).length;
   const mark = x => { const doc = docOf(docs, x), ev = !doc && sceneOf(E, x); return doc || ['report', 'meeting', 'ceremony'].includes(ev?.type) ? '<span class="tag vid">▶ 영상</span>' : ev ? '<span class="tag">대화</span>' : ''; };
   const text = x => { const d = docOf(docs, x), c = d?.title.slice(0, 28); return (d && !x.text.includes(`'${d.title}'`) ? x.text.replace(`'${c}'`, `'${d.title}'`) : x.text).replace(/\.\.$/, '.'); }; // 제목이 잘린 옛 줄은 온전한 제목으로 보인다
   const row = x => `<li data-i="${L.indexOf(x)}" style="cursor:pointer"><span class="tm num">${kstTime(x.t)}</span><i class="dot" style="background:${CAT[x.cat] || '#888'}"></i>
           <div><b class="small">${esc(x.cat)}</b> ${mark(x)}${x.kind === '수시' ? ' <span class="tag red">수시 소집</span>' : x.kind === '정기' ? ' <span class="tag">정기</span>' : ''}${x.info ? ' <span class="tag gold">정보 교류</span>' : ''}<br>${esc(text(x))}
           <div class="faces">${(x.who || []).slice(0, 4).map(i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}</button>`).join('')}</div></div></li>`;
+  const won = D.awards && seen({ t: D.awards.date + 'T16:00' }) ? D.awards.winners : [], news = D.items || [], nTie = rel.length + won.length;
   el.innerHTML = `
-    <div class="co-grid">
-      <div>
+    <div class="co-sets three" id="lt" role="tablist">${[['log', '기록', L.length], ['tie', '사람 사이', nTie], ['in', '들어온 소식', news.length]].map(([k, l, n], i) => `<button data-p="${k}" role="tab" class="${i ? '' : 'on'}" aria-selected="${!i}">${l} <small>${n}</small></button>`).join('')}</div>
+    <div data-pane="log">
         <input class="search-in" id="lq" type="search" placeholder="이름, 직책, 내용으로 좁히기" aria-label="활동 일지에서 찾기">
         <div class="chips wrap" id="lf"><button data-g="" class="on">전체 ${L.length}</button>${SETS.map(([k, n]) => `<button data-g="${k}">${k} ${n}</button>`).join('')}${mine ? `<button data-g="★">★ 관심 직원 ${mine}</button>` : ''}</div><div class="chips wrap sub" id="lc"></div>
         <div id="feed"></div>
         ${pending(D.log.length - L.length, live)}
-      </div>
-      <aside>
-        ${D.awards && seen({ t: D.awards.date + 'T16:00' }) ? `<div class="panel gilt co-card"><div class="eyebrow">이달의 포상</div>${D.awards.winners.map(w => `<p><b class="medal m-${w.medal}">${w.medal}</b> ${w.left ? `<b>${esc(w.left)}</b>` : `<button class="facebtn" data-staff="${w.id}">${face(S.get(w.id))}<span>${t2(S.get(w.id))}</span></button>`}<br><span class="small faint">${esc(w.reason)} · 파워 +${w.bonus}</span></p>`).join('')}</div>` : ''}
-        ${card('오늘 가까워진 사이', up, r => `<li>${pair(r)} <span class="num up">친밀 +${r.d_aff}</span><br><span class="small faint">${esc(r.why || '')} · 지금 ${r.aff}</span></li>`)}
-        ${card('경쟁이 깊어진 사이', riv, r => `<li>${pair(r)} <span class="num down">경쟁 +${r.d_riv}</span><br><span class="small faint">${esc(r.why || '')} · 지금 ${r.riv}</span></li>`)}
-        ${card('서먹해진 사이', down, r => `<li>${pair(r)} <span class="num down">친밀 ${r.d_aff}</span><br><span class="small faint">${esc(r.why || '')}</span></li>`)}
-        <div class="panel co-card"><div class="eyebrow">오늘 회사에 들어온 소식 (실제 자료)</div><ul class="co-ul">${(D.items || []).map(it => `<li>${esc(it.text)}<br><span class="small faint">사내에서 ${it.reach}명에게 퍼졌다</span></li>`).join('') || '<li class="muted small">큰 움직임이 없었다.</li>'}</ul></div>
+    </div>
+    <div data-pane="tie" hidden>
+        ${won.length ? `<div class="panel gilt co-card"><div class="eyebrow">이달의 포상</div>${won.map(w => `<p><b class="medal m-${w.medal}">${w.medal}</b> ${w.left ? `<b>${esc(w.left)}</b>` : `<button class="facebtn" data-staff="${w.id}">${face(S.get(w.id))}<span>${t2(S.get(w.id))}</span></button>`}<br><span class="small faint">${esc(w.reason)} · 파워 +${w.bonus}</span></p>`).join('')}</div>` : ''}
+        ${TIES.filter(([, v]) => v.length).map(([k, v]) => `<section class="ties"><h3>${k} <span class="faint">${v.length}</span></h3>${v.slice(0, 5).map(tie).join('')}${v.length > 5 ? `<details class="more"><summary>${v.length - 5}쌍 더 보기</summary>${v.slice(5).map(tie).join('')}</details>` : ''}</section>`).join('') || (won.length ? '' : `<div class="empty"><b>크게 달라진 사이가 없습니다</b>${live ? '하루가 끝나면 그날의 변화를 정리합니다.' : ''}</div>`)}
         ${D.dissent ? `<div class="panel co-card"><div class="eyebrow">연구소 이견</div><p class="small">본부(평균 관점 ${D.dissent[0].toFixed(2)})와 연구소(${D.dissent[1].toFixed(2)})의 시장 관점 차이가 커져 조율 회의가 수시로 소집됐다.</p></div>` : ''}
-      </aside>
-    </div>`;
+    </div>
+    <div data-pane="in" hidden><p class="small muted">그날 아침 회사가 실제로 모은 자료입니다. 오른쪽은 사내에서 이 소식을 들은 사람의 수입니다.</p>
+        ${news.length ? `<ul class="in-l">${news.slice().sort((a, b) => b.reach - a.reach).map(it => `<li><span>${esc(it.text)}</span><b class="num">${it.reach}명</b></li>`).join('')}</ul>` : '<div class="empty"><b>큰 움직임이 없었습니다</b></div>'}</div>`;
+  el.querySelectorAll('#lt button').forEach(b => b.onclick = () => { el.querySelectorAll('#lt button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); el.querySelectorAll('[data-pane]').forEach(x => { x.hidden = x.dataset.pane !== b.dataset.p; }); });
   const st = { g: '', c: '', q: '' }, box = el.querySelector('#feed'), sub = el.querySelector('#lc');
   const draw = () => {
     const in1 = L.filter(x => !st.g || (st.g === '★' ? (x.who || []).some(i => fav.has(i)) : setOf(x) === st.g)), cs = st.g && st.g !== '★' ? [...new Set(in1.map(x => x.cat))] : [];

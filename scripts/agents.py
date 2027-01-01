@@ -17,6 +17,8 @@ import random
 import re
 import sys
 
+import garden
+import learn
 import people
 import voice
 from common import COMPANY, DATA, now_kst, read_json, write_json
@@ -50,6 +52,9 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "rule": brief 에 rule_book 이 있는 사람(내부규칙 심의 담당)만. null 또는 {"book": "charter|work|guide", "article": "고칠 조문의 제목 그대로. 새 조문이면 (이름)만", "text": ["조문 본문. 한 항에 한 문장씩, 세 항까지"], "why": "왜 고쳐야 하는지 한두 문장. rule_asks(직원들의 규정 요청)나 오늘 실제로 본 일에서 나와야 한다"}. 고칠 까닭이 분명할 때만 내고 대개는 null 이다. 낸 개정안은 심의 회의와 감사본부장 결재를 거쳐 시행되고, 정관이나 예측 방법·공개 범위·보안에 닿으면 오너의 승인을 받는다. request 의 규정은 다른 직원이 사규를 고쳤으면 할 때 내는 것이다,
  "tf": null 또는 {"name": "TF 이름(12자 이내, 예: 관세 영향 점검)", "task": "맡을 일 한 문장", "members": ["함께할 사람의 id 2~5명. candidates 에 있는 사람, 다른 부서 사람이 한 명 이상"], "days": 근무일 3~15, "why": "왜 부서를 넘어 함께 풀어야 하는지 한 문장. world 나 오늘 실제로 본 일에서 나와야 한다"}. 내 팀만으로는 못 푸는 일이 실제로 있을 때만 내고 대개는 null 이다. HR이 상태를 보고 정한다. brief 에 tf 가 있으면 너는 지금 그 TF에 들어가 있다: 본업과 함께 그 일을 생각하고 TF 회의에서 그 일의 판단을 낸다,
  "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. 질문은 네 전공이 늘 묻는 것(note_task.asks)에서 나와야 한다. 다른 연구실이 써도 이상하지 않은 글이면 질문을 다시 고른다. note_task.material 의 앞쪽이 네 전공의 자료다. 거기서 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
+ "survey": null 또는 (brief 에 class 가 있을 때만. 방금 들은 사내 교육의 설문) {"score": 1~5, "good": "실제로 도움이 된 것 한 문장(없으면 빈 문자열)", "fix": "다음에 고쳤으면 하는 것 한 문장(없으면 빈 문자열)"}. 예의로 높은 점수를 주지 않는다. 네 성격과 일에 비추어 와닿지 않았으면 그렇게 적는다. 교육 담당이 이 답을 읽고 다음 교육을 고친다,
+ "roof": true|false|null (brief 에 garden 이 있을 때만. 오늘 옥상정원에 올라가 쉬거나 커피를 마실 마음이 있는가. 네 성격과 취미, 오늘 날씨를 보고 정한다. 밖이 싫으면 false, 아무래도 좋으면 null),
+ "event": null 또는 (HR 사람만) {"name": "행사 이름(14자 이내)", "date": "YYYY-MM-DD 이틀 뒤부터 30일 안의 평일", "at": "HH:MM 11:00~18:00", "dur": 분 10~60, "place": "홀|옥상|날씨 보고", "about": "무엇을 왜 하는지 한두 문장", "open": "여는 말 한 문장", "lines": ["온 사람들이 할 법한 말 2~4개"]}. brief 의 party 에 있는 일정과 겹치지 않게, 지금 직원들에게 정말 필요하거나 즐거울 일이 떠오를 때만 낸다. 승인을 받지 않고 HR이 스스로 정해 연다. 계절과 날씨, 요즘의 기분을 생각한다. 실제로 쓸 돈이 드는 약속이나 회사 밖 사람을 부르는 일은 넣지 않는다,
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"}. 익명이라 편하게 쓴다,
  "comments": [] 또는 [{"on": "brief 의 notices 에 있는 공지 제목이나 board 에 있는 게시글 제목 그대로", "text": "그 글을 읽고 다는 댓글 한두 문장(60자 이내)"}] 최대 1개. board 는 익명 게시판이라 편하게 써도 된다: 웃음과 기호는 네 성격대로 쓴다. ㅋㅋㅋ, ㅎㅎ, ^^, ㅠㅠ, ~, !!, :), ;; 무엇이든 좋고 하나도 안 써도 된다. 정해진 것은 없으니 남들과 같은 것을 습관처럼 붙이지 않는다. 농담이나 짧은 한마디도 좋다. 다만 반말은 쓰지 않고, 그 글에 나온 바로 그 이야기에 답한다(아무 글에나 붙는 "공감해요", "좋은 의견이에요"는 쓰지 않는다). 그 글의 내용에 대한 네 생각이나 질문이어야 하고, 네 성격이 드러나야 한다. 인사말뿐인 댓글은 쓰지 않는다. 할 말이 없으면 빈 목록,
  "rest": true 또는 false,
@@ -59,7 +64,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치나 world 에 있는 경영진·주요 인사 보도)"}]}
 한국어: 번역한 글처럼 쓰지 않는다. 긴 명사구 대신 동사로 풀고, 피동을 쓰지 않는다. 숫자를 쓸 때는 무엇의 얼마인지 함께 적는다("73%"가 아니라 "1년 뒤 올라 있을 확률 73%"). 말투와 글버릇은 네 성격을 따른다.
 world 는 네가 맡은 일에 지금 실제로 벌어지는 일이다(회사가 모은 진짜 자료). 오늘의 생각과 판단은 여기서 출발한다. career_here 는 네가 이 회사에서 거쳐 온 자리다. 자리를 옮겼다면 예전 일의 눈으로 새 일을 본다.
-정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, tendency 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다. quirk 와 speech 는 들어올 때의 말버릇이라 자랄 수 있다: seasoned(0~100, 다닌 날과 해낸 일)가 오르면 머뭇거리는 말(혹시..., 저기…)은 네 성격에 따라 줄거나, 사라지거나, 너다운 다른 말로 바뀌어도 되고, 아끼는 버릇이면 남겨도 된다. 하루아침에 바꾸지 말고, 바꾼 것은 lesson 에 적어 다음 날 이어 간다.
+정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, tendency 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. learned 는 사내 교육에서 네가 익힌 것이다. 퍼센트만큼 몸에 밴 것이니, 보고의 말과 글에서 그 방식을 실제로 쓴다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다. quirk 와 speech 는 들어올 때의 말버릇이라 자랄 수 있다: seasoned(0~100, 다닌 날과 해낸 일)가 오르면 머뭇거리는 말(혹시..., 저기…)은 네 성격에 따라 줄거나, 사라지거나, 너다운 다른 말로 바뀌어도 되고, 아끼는 버릇이면 남겨도 된다. 하루아침에 바꾸지 말고, 바꾼 것은 lesson 에 적어 다음 날 이어 간다.
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
 분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 이 회사가 무엇을 누구에게 팔아 버는지, 그 사업이 지금 잘 되는지, 사는 사람들의 반응이 어떤지(평점, 관심도, 재구매, 불만, 대체재), 경쟁사와 견주어 나은지, 산업과 규제가 어디로 가는지를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
 world 에 "관측소의 판단"이 있으면 그것은 오너의 다른 분석 사이트가 낸 의견이다. 근거의 하나로 견주어 보되 그대로 따르지 않는다. 네 판단과 다르면 다르다고 적는다.
@@ -285,7 +290,20 @@ def brief(day=None):
         me = people[0]
         me["mates"] = [voice_of(S[c]) for c in list(me["candidates"])[:5] if c in S]  # 대화 상대의 말투
         me["memory"], me["feedback"], me["talks"] = memory(g, day)[-7:], feedback(g, day), talks(g, day, S)
+        mine_ = (st.get("agents") or {}).get(g) or {}
+        if learn.brief(st, g, mine_):
+            me["learned"] = learn.brief(st, g, mine_)  # 사내 교육에서 익힌 것. 보고와 글에 실제로 쓴다
+        if day.weekday() == 2 and not S[g].get("branch"):
+            me["class"] = "오늘 16:30 사내 교육이 있다. 참석하게 되면 survey 로 설문에 답한다"
+        if g in ("hr_2", "brief_2") and (st.get("edu") or {}).get("hist"):
+            me["edu"] = {"지난 설문": st["edu"]["hist"][-4:], "고치기로 한 것": st["edu"]["fixed"][-4:]}
         me["seasoned"] = round(voice.ease(S[g], day) * 100)
+        if garden.opened(day) and not S[g].get("branch"):
+            t_, wet_ = garden.outdoors(type("W", (), {"mk": {"wx": (read_json(DATA / "society" / "inputs" / f"{day.isoformat()}.json") or {}).get("wx")}, "day": day}))
+            me["garden"] = f"옥상정원이 열려 있다. 오늘 낮은 {t_}도쯤{', 밤사이 눈비가 왔다' if wet_ else ''}"
+        if g.startswith("hr_"):
+            import party
+            me["party"] = party.coming(day)
         me["world"] = [x[2] for x in issues.of(S[g], stocks)]  # 맡은 일에 지금 실제로 벌어지는 일 (회사가 모은 진짜 자료)
         me["career_here"] = [f"{k['date']} {k['kind']}: {k.get('from_title', '입사')} → {k.get('to_title', '')}" for k in S[g].get("track", [])][-4:]
         if g == "comp_1":  # 사규의 소관: 조문 목록과 직원들의 규정 요청
@@ -437,7 +455,8 @@ def check(day=None):
                      "coffee_with": [c for c in p.get("coffee_with", []) if c in ok and c in roster][:2],
                      "lunch_with": [c for c in p.get("lunch_with", []) if c in ok and c in roster][:3],
                                           "meeting_topic": str(p.get("meeting_topic") or "")[:20], "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": clip(p.get("meeting_line", ""), 70), "meeting_why": clip(p.get("meeting_why", ""), 110), "meeting_flip": clip(p.get("meeting_flip", ""), 90),
-                     "rest": bool(p.get("rest")), "lesson": clip(p.get("lesson") or "", 80)}
+                     "survey": {"score": int(p["survey"]["score"]), "good": clip(p["survey"].get("good") or "", 60), "fix": clip(p["survey"].get("fix") or "", 60)} if isinstance(p.get("survey"), dict) and str(p["survey"].get("score")) in "12345" and p["survey"].get("score") else None,
+                     "rest": bool(p.get("rest")), "roof": p.get("roof") if isinstance(p.get("roof"), bool) else None, "lesson": clip(p.get("lesson") or "", 80)}
             wk = p.get("work")
             if isinstance(wk, dict) and str(wk.get("finding") or "").strip():
                 clean["work"] = {k: clip(wk.get(k) or "", 160) for k in ("finding", "read", "ask")}
@@ -451,6 +470,11 @@ def check(day=None):
                 lm = int(hh[1]) * 60 + int(hh[2]) if hh else {"야근": 1230, "조기 퇴근": 1020, "오후 반차": 780}[lv["kind"]]
                 if {"야근": 1200 <= lm <= 1320, "조기 퇴근": 900 <= lm <= 1140, "오후 반차": 720 <= lm <= 900}[lv["kind"]]:
                     clean["leave"] = {"kind": lv["kind"], "m": lm, "why": clip(lv.get("why") or "", 60)}
+            ev_ = p.get("event")
+            if i.startswith("hr_") and isinstance(ev_, dict) and ev_.get("name") and ev_.get("about") and re.fullmatch(r"\d{4}-\d\d-\d\d", str(ev_.get("date") or "")):
+                hh = re.match(r"(\d{1,2}):(\d{2})", str(ev_.get("at") or "15:00"))
+                clean["event"] = {"name": str(ev_["name"])[:18], "date": ev_["date"], "m": max(660, min(1080, int(hh[1]) * 60 + int(hh[2]) if hh else 900)), "dur": max(10, min(60, int(ev_.get("dur") or 30))), "place": ev_.get("place") if ev_.get("place") in ("홀", "옥상") else "날씨 보고",
+                                  "about": clip(ev_["about"], 120), "open": clip(ev_.get("open") or "", 60), "lines": [clip(x, 50) for x in ev_.get("lines") or [] if str(x).strip()][:4]}
             rq = p.get("request")
             if isinstance(rq, dict) and rq.get("kind") in ("인력", "교육", "장비", "일정", "인사", "규정") and rq.get("text"):
                 clean["request"] = {"kind": rq["kind"], "text": clip(rq["text"], 160), **({"via": rq["via"]} if rq.get("via") in ("공식", "커피챗", "게시판") else {})}
