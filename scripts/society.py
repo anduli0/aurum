@@ -92,7 +92,12 @@ class Society:
         return {"through": None, "agents": ag, "rel": rel, "awards": [], "bonus": {}, "board_tail": []}
 
     def ensure(self, st):
-        """명부에 새로 들어온 직원에게 처음 상태를 준다."""
+        """명부에 새로 들어온 직원에게 처음 상태를 주고, 자리가 없어진 사람의 것은 지운다."""
+        for k in people.PER_PERSON:
+            if isinstance(st.get(k), dict):
+                st[k] = {i: v for i, v in st[k].items() if i in self.S}
+        st["rel"] = {k: v for k, v in st["rel"].items() if all(i in self.S for i in k.split("|"))}
+        st["wishes"] = [w for w in st.get("wishes", []) if w["by"] in self.S]
         base = self.fresh()
         for i, a in base["agents"].items():
             st["agents"].setdefault(i, a)
@@ -422,6 +427,7 @@ def run(D, title, kind, chair, room, m, dur, att):
 
 def socials(D):
     """커피챗(오전·오후), 점심, 저녁. 누구와 갈지는 각자 친밀도, 외향성, 인맥을 넓히려는 욕구로 고른다."""
+    ctx = {"day": D.day, "wx": D.mk.get("wx"), "menu": getattr(D, "menu", None), "off": {i for i, x in attend.load(D.day - dt.timedelta(days=1)).items() if x["kind"] == "연차"}}
     if D.wd == 6:
         return
     S, A, r = D.S, D.A, D.r
@@ -497,7 +503,7 @@ def socials(D):
         ks = [it for it in (D.items[x] for x in D.know.get(a, set())) if any(it["id"] not in D.know.get(j, set()) for j in g[1:])]
         it = max(ks, key=lambda x: abs(x["sent"]) + r.random() * .3) if ks else None
         D.threads = getattr(D, "threads", set())
-        personal = talk.personal(r, S, A, g, D.threads, m, D.wd)
+        personal = talk.personal(r, S, A, g, D.threads, m, D.wd, ctx)
         mine = next(((x, c) for x in g for c in D.ai.get(x, {}).get("chats", []) if c["with"] in g and (x, c["with"], c["topic"]) not in D.threads), None)
         if mine:  # 에이전트가 두 사람의 대화를 통째로 쓴 만남
             x, c = mine
@@ -512,9 +518,9 @@ def socials(D):
         if kind == "lunch" and place == "canteen" and getattr(D, "menu", None):  # 구내식당: 세 가지 중 하나씩 고르며 이야기한다
             pick = lambda x: D.menu[(hash_id(x + D.day.isoformat()) + (1 if A[x]["stress"] > .55 else 0)) % 3]
             ch = [(k, pick(x)) for k, x in enumerate(g[:3])]
-            ml = [(ch[0][0], f"저는 {josa(ch[0][1], '으로', '로')} 할게요.")] + ([(ch[1][0], f"{ch[1][1]}도 괜찮아 보여요. 저는 그걸로요." if ch[1][1] != ch[0][1] else "저도 같은 걸로요. 오늘 그게 제일 나아 보이네요.")] if len(ch) > 1 else [])
+            ml = talk.vary(r, talk.threads.order(ch[0][1], ch[1][1], josa)) if len(ch) > 1 else []
             k0, x0 = lines[0]
-            lines = ml + [(k0, ('그나저나 ' + x0)[:48])] + lines[1:]
+            lines = ml + [(k0, (r.choice(talk.threads.SEGUE) + x0)[:48])] + lines[1:]
         lines = [(k, habit(S.get(g[k]) if isinstance(k, int) and k < len(g) else None, x)) for k, x in lines]
         for j in g[1:]:
             if it:
@@ -1228,9 +1234,16 @@ def intake(D):
         if x["at"][:10] != D.day.isoformat():
             continue
         m, q = int(x["at"][11:13]) * 60 + int(x["at"][14:16]), x.get("name") or x["q"]
-        D.add(m, "client_request", "client_1", "window_desk", f"오너 지시 접수: {q} 분석.", dur=6)
-        D.memo(m + 2, "client_1", "client_head", "오너 지시 접수", f"오너가 {q} 분석을 지시했습니다. 종목 확인 결과: {x['reason']}.")
-        if x["status"] != "편입":
+        word = "분석 중단" if x["kind"] == "편출" else "분석"
+        D.add(m, "client_request", "client_1", "window_desk", f"오너 지시 접수: {q} {word}.", dur=6)
+        D.memo(m + 2, "client_1", "client_head", "오너 지시 접수", f"오너가 {q} {word}을 지시했습니다. 확인 결과: {x['reason']}.")
+        if x["status"] == "편출":
+            head = f"head_{x['desk']}"
+            D.dm(m + 9, "hr_0", head, [("hr_0", f"오너 지시로 {josa(q, '을', '를')} 내일부터 분석 대상에서 뺍니다. 담당 팀 {x['people']}명은 오늘까지 일하고 자리를 정리합니다."), (head, "알겠습니다. 쓰던 글은 거두고, 낸 예측은 만기까지 채점이 이어지는지 확인하겠습니다.")])
+            D.say(m + 15, "인사", f"[CPO 결정] 팀 정리: 오너 지시로 {q}({x['ticker']})를 내일부터 분석 대상에서 빼고 {x['desk_name']} 데스크의 담당 팀 {x['people']}명 자리를 없앤다.", ["hr_0", head])
+            D.notices.append({"t": at(D.day, m + 20), "cat": "인사", "title": f"[인사] {q} 팀 정리", "body": f"오너 지시로 {q}({x['ticker']})를 내일부터 분석 대상에서 뺀다. 담당 팀 {x['people']}명은 오늘까지 일한다. 예측 원장과 지난 리포트는 그대로 남고, 이미 낸 예측은 만기까지 채점한다."})
+            continue
+        if x["status"] != "편입" or x.get("keep"):
             D.say(m + 6, "신종목", f"[오너 지시] {q}: {x['status']}. {x['reason']}.", ["client_1", "client_head"])
             continue
         team, head, nr = [i for i in D.S if i.startswith(x["ticker"].lower() + "_")], f"head_{x['desk']}", x.get("new_room")
@@ -1846,6 +1859,17 @@ def scout_review(D):
     D.notices.append({"t": at(D.day, m + 45), "cat": "신종목", "title": "[신종목] 이번 달 편입 후보 검토 결과", "body": " / ".join(f"{n}({t}): {'편입 추천 (오너 승인 대기)' if v > -0.05 and hr_ok else '보류'}" for t, n, sec, v in decided)})
 
 
+def dawn(day):
+    """서울의 그날 새벽 6시 기온과 전날 같은 시각의 기온, 밤사이 온 눈·비 (수집한 날씨 자료). 없으면 None."""
+    w = ((read_json(DATA / "raw" / "weather.json") or {}).get("cities") or {}).get("SEL") or {}
+    at6 = {x: k for k, x in enumerate(w.get("time", []))}
+    k, p = at6.get(f"{day.isoformat()}T06:00"), at6.get(f"{(day - dt.timedelta(days=1)).isoformat()}T06:00")
+    if k is None or p is None:
+        return None
+    night = [c for c, mm in zip(w["weather_code"][max(0, k - 7):k + 1], w["precipitation"][max(0, k - 7):k + 1]) if mm > 0]
+    return {"temp": round(w["temperature_2m"][k]), "prev": round(w["temperature_2m"][p]), "snow": any(70 <= c < 80 or c in (85, 86) for c in night), "rain": any(50 <= c < 70 or 80 <= c < 83 for c in night)}
+
+
 def frozen_inputs(D, cut=None):
     """그날의 바깥 소식(실제 수집 자료)은 미국 장 마감 뒤(06:30) 첫 실행 때 고정한다. 어젯밤 종가로 아침을 연다. 같은 날 다시 돌려도 이미 공개한 과거가 바뀌지 않게 하기 위해서다.
     shortcut: 낮에 새로 들어온 종가·보도는 다음 날 아침 소식으로 반영된다. 장중 수시 반영은 아직 없다."""
@@ -1857,15 +1881,17 @@ def frozen_inputs(D, cut=None):
             for o in owners:
                 D.know.setdefault(o, set()).add(it["id"])
         D.mk.update({k: f[k] for k in ("chg", "macro") if k in f})
+        D.mk["wx"] = f.get("wx")
         D.st["seen"] = {**D.st.get("seen", {}), **f.get("seen", {})}
         D.mk["briefing_frozen"] = f.get("briefing")
         return
     news_items(D)
+    D.mk["wx"] = dawn(D.day)
     owners = [[o for o, ks in D.know.items() if it["id"] in ks] for it in D.items]
     briefing(D)
     if cut is None or cut >= 6 * 60 + 30:
         write_json(p, {"items": D.items, "owners": owners, "chg": D.mk.get("chg", {}), "macro": D.mk.get("macro", {}),
-                   "seen": D.st.get("seen", {}), "briefing": D.mk.get("briefing")})
+                   "seen": D.st.get("seen", {}), "briefing": D.mk.get("briefing"), "wx": D.mk["wx"]})
     D.mk["briefing_frozen"] = D.mk.get("briefing")
     D.E, D.notices, D.busy = [], [], {}  # 브리핑 내용만 고정하고, 게시 장면은 아래 일과에서 한 번만 만든다
     for it in D.items:

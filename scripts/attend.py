@@ -12,7 +12,7 @@ from common import DATA, read_json, rng, write_json
 ROOT = DATA / "society" / "attend"
 HOME = 19 * 60 + 30
 RANKS = ("애널리스트", "수석 애널리스트", "리서치 어시스턴트", "매니저", "연구원", "선임연구원", "비서")  # 규칙이 쉬는 날을 정해 주는 범위. 나머지는 본인이 정한다
-HERE = ("comp_1", "audit_head", "hr_0", "hr_3", "hr_5", "brief_0", "brief_2")  # 그날 절차가 이 자리를 거친다
+HERE = ("client_1", "comp_1", "audit_head", "hr_0", "hr_3", "hr_5", "brief_0", "brief_2")  # 그날 절차가 이 자리를 거친다
 LATE = ["이 부분만 마저 고치고 가겠습니다.", "내일 아침에 볼 자료라 오늘 끝내 두겠습니다.", "돌려받은 문장부터 다시 쓰고 갑니다.", "숫자 대조가 조금 남았습니다.", "먼저 들어가세요. 저는 조금 더 보고 가겠습니다."]
 hm = lambda m: f"{m // 60:02d}:{m % 60:02d}"
 
@@ -24,6 +24,20 @@ def load(day):
 def _hq(D, i):
     s = D.S[i]
     return "seat" in s and not s.get("branch") and s.get("tz_off") is None and not {D.wd, D.wd - 1} & set(s.get("nights", []))
+
+
+def at_work(now, *staff):
+    """지금 모두 자리에 나와 있는가. 평일 근무 시간이고, 그날 쉬거나 야간조로 빠지지 않았을 때."""
+    wd, m, off = now.weekday(), now.hour * 60 + now.minute, load(now.date())
+    if wd >= 5:
+        return False
+    for s in staff:
+        x, (a, b) = off.get(s["id"]), s["hours"]
+        if {wd, wd - 1} & set(s.get("nights", [])) or not a + 8 <= m < b - 5:  # 화면의 출근 시각은 사람마다 몇 분씩 다르다
+            return False
+        if x and (x["kind"] == "연차" or (m < x["m"] if x["kind"] == "오전 반차" else m >= x["m"])):
+            return False
+    return True
 
 
 def step(D):

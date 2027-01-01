@@ -181,11 +181,19 @@ LAST = ["Ainsworth", "Blackwood", "Carrow", "Davenport", "Ellery", "Fairfax", "G
         "Okafor", "Park", "Takeda", "Moreau", "Lindqvist", "Novak", "Haddad", "Castellano", "Reyes", "Kowalski"]
 
 
+def everyone(uni):
+    """뺀 종목까지 처음 순서대로. 이름과 얼굴은 이 순서로 정해지므로, 종목을 빼도 남은 직원이 바뀌지 않는다."""
+    L = list(uni["stocks"])
+    for s in sorted(uni.get("removed", []), key=lambda s: s["pos"]):
+        L.insert(s["pos"], s)
+    return L
+
+
 def build(day=None, dry=False):
     uni = read_json(COMPANY / "universe.json")
     today = day or now_kst().date()
     stocks, desks = uni["stocks"], {d["id"]: d for d in uni["desks"]}
-    core, late = [s for s in stocks if not s.get("added")], [s for s in stocks if s.get("added")]  # late: 오너 지시로 나중에 편입한 종목 (intake.py)
+    core, late = [s for s in everyone(uni) if not s.get("added")], [s for s in everyone(uni) if s.get("added")]  # late: 오너 지시로 나중에 편입한 종목 (intake.py)
     staff, used = [], {"Silas Ainsworth"}  # CPO가 Jessie로 바뀌기 전 이름. 다른 직원 이름·이력이 연쇄로 바뀌지 않게 비워 둔다
 
     def name(gender, r):
@@ -318,7 +326,7 @@ def build(day=None, dry=False):
     for s in helped:
         t = s["title"].replace(" 애널리스트", "").replace(" 담당 퀀트", " 퀀트").replace(" 담당", "")
         add(f"{s['id']}_ra", f"{t} 리서치 어시스턴트", "리서치 어시스턴트", s["dept"], s["room"], cover=s["cover"],
-            desk=next((x["desk"] for x in stocks if x["ticker"] in s["cover"]), None))
+            desk=next((x["desk"] for x in everyone(uni) if x["ticker"] in s["cover"]), None))
     by = {s["id"]: s for s in staff}
     # 야간조: 미국 장(22:30~05:00 KST)을 두 종목에 한 명꼴로 돌아가며 지킨다. nights 는 근무하는 밤의 요일(월=0 … 금=4)
     for i, s in enumerate(x for x in core if x["market"] == "US"):
@@ -475,6 +483,15 @@ def build(day=None, dry=False):
     # 사람과 자리를 나눈다 (people.py). 인사 기록에 따라 자리마다 오늘의 사람을 앉힌다
     M = people.ledger()
     P = {x["id"]: people.bundle(x) for x in staff} | {m["pid"]: m["person"] for m in M if m.get("person")}
+    gone = {s["ticker"] for s in uni.get("removed", [])}
+    out = {x["id"] for x in staff if x["cover"] and set(x["cover"]) <= gone}  # 분석 대상에서 뺀 종목의 팀은 자리가 없다
+    if out:
+        staff[:] = [x for x in staff if x["id"] not in out]
+        for i in out:
+            by.pop(i, None)
+        for x in staff:
+            q = x["rel"]
+            q.update({k: None for k in ("mentor", "rival") if q[k] in out}, **{k: [i for i in q[k] if i not in out] for k in ("mentees", "collab")})
     for x in staff:
         x["pid"] = x["id"]
     people.put(staff, P, today, M)

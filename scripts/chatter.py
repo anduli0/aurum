@@ -2,6 +2,8 @@
 
 말풍선은 40자 이내(voice-style.md C-1). 사람은 직책으로 부른다. 소식(시장 수치)은 실제 수집 자료에서 온 것만 말한다.
 """
+import re
+
 import threads
 
 def josa(w, a, b):
@@ -16,12 +18,28 @@ def josa(w, a, b):
 TONE = {"낙관": "회의는 조금 낙관 쪽으로 기울었다.", "신중": "회의는 신중론으로 기울었다.", "중립": "회의는 기존 판단을 유지하기로 했다."}
 
 
-def personal(r, S, A, g, used=None, m=None, wd=None):
+def vary(r, lines):
+    """{가|나}는 하나를 고르고 {x=가|나}로 고른 말은 {x}, {x:을/를}로 다시 쓴다. 같은 이야기도 그때마다 조금씩 다르게 나온다."""
+    mem = {}
+
+    def one(m):
+        b = m[1]
+        if "|" in b:
+            k, _, o = b.rpartition("=")
+            mem[k] = r.choice(o.split("|"))
+            return mem[k]
+        k, _, p = b.partition(":")
+        return josa(mem[k], *p.split("/")) if p else mem[k]
+    tidy = lambda x: re.sub(r"([?!])\.", r"\1", x if x[-1] in ".?!…" else x + ".")  # 고른 말의 끝에 맞춰 마침표를 떼거나 붙인다
+    return [(k, tidy(re.sub(r"\{([^{}]*)\}", one, x))) for k, x in lines]
+
+
+def personal(r, S, A, g, used=None, m=None, wd=None, ctx=None):
     """때에 맞는 이야기를 고른다: 그 시각·요일에 할 수 없는 말이 든 대화는 바꿔 말하거나 다른 대화를 고른다 (timely.py)."""
     import timely
     res = None
     for _ in range(10):
-        res = _personal(r, S, A, g, used)
+        res = _personal(r, S, A, g, used, m, wd, ctx)
         if m is None:
             return res
         lines = [(k, timely.adapt(x, m, wd)) for k, x in res["lines"]]
@@ -30,17 +48,24 @@ def personal(r, S, A, g, used=None, m=None, wd=None):
     return {**res, "lines": [(k, x) for k, x in res["lines"] if timely.fits(x, m, wd)] or res["lines"]}
 
 
-def _personal(r, S, A, g, used=None):
+def _personal(r, S, A, g, used=None, m=None, wd=None, ctx=None):
     """사적인 이야기 한 편. 한 사람이 꺼내면 상대가 그 말을 받아 이어 간다 (threads.py).
     돌려주는 것: 말 목록 [(화자 번호, 말)], 주제, 위로받은 사람. used 는 오늘 이미 나온 대화라 다시 쓰지 않는다."""
     used = used if used is not None else set()
     a, b = g[0], g[1]
     flip = lambda th: [(1 - k if k < 2 else k, x) for k, x in th]
-    out = lambda th, topic, vent=None: {"lines": [(k, x) for k, x in th if k < len(g)], "topic": topic, "vent": vent}
+    told = lambda i: A[i].setdefault("told", [])  # 이 사람이 최근에 나눈 이야기. 같은 사람이 며칠 사이에 같은 말을 또 하지 않는다
+    key = lambda t: str(t[1][0][1] if isinstance(t, tuple) else t[0][1])[:14]
+
+    def out(th, topic, vent=None):
+        for i in (a, b):
+            A[i]["told"] = (told(i) + [key(th)])[-16:]
+        return {"lines": [(k, x) for k, x in vary(r, th) if k < len(g)], "topic": topic, "vent": vent}
 
     def fresh(ths):
-        left = [t for t in ths if str(t) not in used] or ths
-        t = r.choice(left)
+        mine = {*told(a), *told(b)}
+        new = [t for t in ths if key(t) not in mine]
+        t = r.choice([t for t in new if str(t) not in used] or new or ths)
         used.add(str(t))
         return t
     stressed = max((a, b), key=lambda i: A[i]["stress"])
@@ -48,16 +73,25 @@ def _personal(r, S, A, g, used=None):
         th = fresh(threads.VENT)
         return out(th if stressed == b else flip(th), "고민 상담", stressed)
     if S[b]["rel"]["mentor"] == a or S[a]["rel"]["mentor"] == b:
-        if r.random() < .5:
+        if r.random() < .3:
             th = fresh(threads.MENTOR)
             return out(th if S[a]["rel"]["mentor"] == b else flip(th), "일 배우기")
-    if S[b].get("new") and not S[a].get("new") and r.random() < .3:
+    if S[b].get("new") and not S[a].get("new") and r.random() < .2:
         return out(fresh(threads.NEWBIE), "신입 적응")
-    hob = [h for h in S[b]["hobby"] if h in threads.HOBBY and h not in used]
-    if hob and r.random() < .45:
-        h = r.choice(hob)
-        used.add(h)
-        return out([(k % 2, x) for k, x in enumerate(threads.HOBBY[h])], h)
+    if ctx and b in ctx.get("off", ()) and r.random() < .7:
+        t = threads.back(r)
+        return out(t[1], t[0])
+    now = [t for t in threads.timely_threads(ctx or {}, m, wd) if str(t) not in used or r.random() < .06] if m is not None else []  # 오늘이라서 하는 이야기: 날씨, 식단, 요일, 계절
+    now = [t for t in now if key(t) not in {*told(a), *told(b)}]
+    if now and r.random() < .4:
+        t = fresh(now)
+        return out(t[1], t[0])
+    alt = lambda L: [(k % 2, x) for k, x in enumerate(L)]
+    hob = [(h, alt(L)) for h in S[b]["hobby"] for L in (threads.HOBBY.get(h), threads.MORE_HOBBY.get(h)) if L]
+    hob = [t for t in hob if str(t) not in used and key(t) not in {*told(a), *told(b)}]
+    if hob and r.random() < .4:
+        t = fresh(hob)
+        return out(t[1], t[0])
     pool = [t for t in threads.THREADS if t[0] != "다른 팀 사정" or S[a]["dept"] != S[b]["dept"]]
     t = fresh(pool)
     return out(t[1], t[0])
@@ -77,7 +111,7 @@ def tone(A, tr, i, line):
 
 def info_lines(r, it):
     """소식을 주고받는 대화. 수치는 실제 수집 자료의 것."""
-    return [(k, x[:48]) for k, x in threads.info(r, it["short"], it["sent"] > 0)]
+    return [(k, x[:48]) for k, x in vary(r, threads.info(r, it["short"], it["sent"] > 0))]
 
 
 BOSS = 70  # 이 파워부터는 임원: 말에 격이 있어야 한다

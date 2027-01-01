@@ -52,7 +52,7 @@ def parse(res, market):
 def collect():
     uni = read_json(COMPANY / "universe.json")
     ok, fail = [], []
-    for s in uni["stocks"]:
+    for s in uni["stocks"] + uni.get("removed", []):  # 뺀 종목도 이미 낸 예측의 만기까지 시세가 필요하다
         try:
             data = parse(fetch(s["yahoo"]), s["market"])
             if data["quote"]["currency"] != s["currency"]:

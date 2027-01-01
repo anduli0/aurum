@@ -9,6 +9,7 @@
 import json
 import re
 
+import attend
 import coach
 import council
 import evidence
@@ -20,6 +21,7 @@ from chatter import josa
 from common import API, COMPANY, DATA, now_kst, read_json, write_json
 
 ROOT = DATA / "inquiries"
+WAIT = []  # 담당자가 출근하기를 기다리는 질의 (run.py 가 화면에 싣는다)
 MACRO = [(r"금리|연준|fed|fomc|국채", "US10Y", "FED"), (r"환율|달러|원화|외환", "DXY", "외환"), (r"유가|원유|wti|브렌트|석유", "WTI", None), (r"변동성|vix|공포", "VIX", "거시 Risk"),
          (r"s&p|지수|시장 전체|증시", "SPX", "지수"), (r"반도체 지수|sox|반도체 업종", "SOX", "섹터·산업"), (r"금값|금 가격|골드|은값", "GOLD", "금·귀금속"), (r"비트코인|코인|가상자산|가상화폐|암호화폐|이더리움|크립토|crypto|btc|eth", "BTC", "비트코인")]
 LENS = [("cash", r"현금|이익의 질|회계|분식"), ("margin", r"마진|이익률|수익성"), ("invest", r"투자|연구개발|r&d|설비|capex"), ("debt", r"부채|빚|차입|재무 건전|금리"), ("tail", r"위험|리스크|하락|최악|폭락|손실"), ("price", r"주가|실적|매출|성장|왜 (떨어|올|내)|고평가|저평가")]
@@ -114,9 +116,10 @@ def answer_company(q, S):
 
 def process(now=None):
     now = now or now_kst()
-    out = intake.gh("issue", "list", "--label", "inquiry", "--state", "open", "--json", "number,title,body,author", "-L", "20")
+    out = intake.gh("issue", "list", "--label", "inquiry", "--state", "open", "--json", "number,title,body,author,createdAt", "-L", "20")
     owner = intake.REPO.split("/")[0]
     todo = [x for x in json.loads(out or "[]") if (x.get("author") or {}).get("login") == owner]
+    WAIT[:], n = [], 0
     if not todo:
         return 0
     uni = read_json(COMPANY / "universe.json")
@@ -124,6 +127,14 @@ def process(now=None):
     for it in todo:
         q = re.sub(r"\s+", " ", (intake.field(it.get("body") or "", "질문") or re.sub(r"^\[[^\]]*\]\s*", "", it.get("title") or ""))).strip()[:200]
         kind, tgt, ra, ex, head = route(q, uni, S)
+        here = lambda i: attend.at_work(now, S[i])
+        if kind == "stock" and not here(ex):  # 담당이 쉬는 날에는 수석이 대신 답한다
+            ex = tgt["senior"]
+        ra = ra if here(ra) else ex
+        if not all(map(here, ("client_1", ex, head))):  # 접수도 회신도 사람이 자리에 있을 때 한다
+            WAIT.append(intake.waiting(it, "질의", q))
+            continue
+        n += 1
         deep = bool(re.search(DEEP, q)) or len(q) >= 28
         E = S[ex]
         a = answer_stock(q, tgt, E, deep) if kind == "stock" else answer_macro(tgt, E, deep) if kind == "macro" else answer_quant(deep) if kind == "quant" else None
@@ -138,7 +149,7 @@ def process(now=None):
         md = f"**{rec['level']} · {S[ex]['title']} 검토, {S[head]['title']} 전결**\n\n{a['summary']}\n\n" + "\n".join(f"- {b}" for b in a["basis"]) + (f"\n\n생각을 바꿀 조건: {' '.join(a['flip'])}" if a["flip"] else "") + (f"\n\n{a['gaps']}" if a["gaps"] else "") + "\n\nAURUM의 회신은 AI가 만든 추정이며 투자 권유가 아닙니다."
         intake.gh("issue", "comment", str(it["number"]), "--body", md)
         intake.gh("issue", "close", str(it["number"]))
-    return len(todo)
+    return n
 
 
 def export():

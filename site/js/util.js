@@ -72,7 +72,7 @@ export const kstDate = iso => {
   const d = new Date(iso.length <= 10 ? iso + 'T12:00:00+09:00' : iso);
   return `${iso.slice(0, 10)} (${'일월화수목금토'[new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Seoul' })).getDay()]})`;
 };
-export const nowKst = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Seoul' })); return d; };
+export const nowKst = () => { const t = Date.now(), d = new Date(new Date(t).toLocaleString('en-US', { timeZone: 'Asia/Seoul' })); d.setMilliseconds(t % 1000); return d; }; // 1초보다 잘게: 걷는 사람이 초마다 끊기지 않는다
 export const todayKst = () => { const d = nowKst(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 export function loadErr(main, what, last) {
@@ -122,7 +122,20 @@ export function openModal(html, onMount) {
       bar.style.cssText = `display:block;left:${r.right - 7}px;top:${r.top + 6 + (r.height - h - 12) * sh.scrollTop / over}px;height:${h}px`; };
     sh.addEventListener('scroll', upd, { passive: true }); new ResizeObserver(upd).observe(sh); new MutationObserver(upd).observe(sh, { childList: true, subtree: true }); requestAnimationFrame(upd); }
 }
-export function closeModal() { const m = modal(); m.hidden = true; m.innerHTML = ''; lastFocus && lastFocus.focus && lastFocus.focus(); }
+export function closeModal() { const m = modal(); if (m.contains(document.activeElement)) document.activeElement.blur(); m.hidden = true; m.innerHTML = ''; lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); } // 입력칸을 지우기 전에 키보드부터 내린다
+// 아이폰은 키보드를 내린 뒤 화면 기준점을 제자리로 돌려놓지 않을 때가 있다. 그러면 머리줄은 위로 사라지고 아래 메뉴는 떠오른다. 어긋난 만큼 되돌린다
+if (window.visualViewport) {
+  const vv = window.visualViewport, typing = () => document.activeElement?.matches?.('textarea, select, input:not([type=range], [type=checkbox], [type=radio])');
+  const settle = () => { const off = typing() || vv.scale > 1.01 ? 0 : Math.round(vv.offsetTop); document.body.classList.toggle('vv-off', off > 1); document.documentElement.style.setProperty('--vvy', `${off}px`); };
+  vv.addEventListener('resize', settle); vv.addEventListener('scroll', settle);
+  document.addEventListener('focusout', () => setTimeout(() => { if (!typing() && vv.offsetTop > 1 && vv.scale < 1.01) { window.scrollBy(0, 1); window.scrollBy(0, -1); } settle(); }, 350)); // 키보드가 다 내려간 뒤 한 번 건드리면 대개 제자리로 온다
+}
+// 찾기에서 고른 글: 접혀 있으면 펴고, 그 자리로 가서 잠깐 표시한다
+export function reveal(el) {
+  if (!el) return; const d = el.closest('details'); if (d) d.open = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => { el.scrollIntoView({ block: 'start' }); el.classList.add('found'); setTimeout(() => el.classList.remove('found'), 2400); }));
+}
+export const hashArg = k => new URLSearchParams(location.hash.split('?')[1] || '').get(k);
 document.addEventListener('click', e => {
   if (e.target.closest('[data-close]') || e.target.id === 'modal') closeModal();
   const sb = e.target.closest('[data-staff]');
@@ -230,8 +243,8 @@ export function openSearch(q0 = '') {
       return sec('화면', PAGES.filter(p => hit(p[0])).map(p => link(p[1], p[0])))
         + sec('종목', (uni?.stocks || []).filter(s => hit([s.name, s.en, s.ticker].join(' '))).map(s => link(`#/stock/${s.ticker}`, s.name, `${s.ticker} · ${s.exchange}`)))
         + sec('리포트', (reps || []).filter(r => hit([r.title, r.kind_name, (r.tickers || []).join(' ')].join(' '))).map(r => link(`#/report/${r.id}`, r.title, `${r.kind_name} · ${r.date}`)))
-        + sec('공지', nts.filter(n => hit(n.title + ' ' + n.body)).map(n => link(`#/company?tab=notice&d=${n.t.slice(0, 10)}`, n.title.replace(/^\[[^\]]+\]\s*/, ''), `${n.t.slice(5, 10).replace('-', '.')} · ${n.body.slice(0, 50)}`)))
-        + sec('사규', (rules?.books || []).flatMap(b => b.chapters.flatMap(c => c.articles.filter(a => hit(a.join(' '))).map(a => link('#/rules', `${b.name} ${a[0]}`, a[1].slice(0, 60)))))); };
+        + sec('공지', nts.filter(n => hit(n.title + ' ' + n.body)).map(n => link(`#/company?tab=notice&d=${n.t.slice(0, 10)}&n=${encodeURIComponent(n.t + n.title)}`, n.title.replace(/^\[[^\]]+\]\s*/, ''), `${n.t.slice(5, 10).replace('-', '.')} · ${n.body.slice(0, 50)}`)))
+        + sec('사규', (rules?.books || []).flatMap(b => b.chapters.flatMap(c => c.articles.filter(a => hit(a.join(' '))).map(a => link(`#/rules?a=${encodeURIComponent(b.id + '~' + a[0])}`, `${b.name} ${a[0]}`, a[1].slice(0, 60)))))); };
     const run = async () => {
       const l = await searchStaff(i.value), v = i.value.trim(), more = v ? await others(v) : '';
       const S = await staff(), mine = [...S.values()].filter(s => fav.has(s.id));
@@ -239,6 +252,7 @@ export function openSearch(q0 = '') {
         : l.length || more ? more + (l.length ? `<h3 class="ph">직원 ${l.length}</h3>` : '') + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('')
         : `<div class="empty"><b>"${esc(v)}"에 맞는 것이 없습니다</b>다른 낱말로 찾아 보세요.</div>`;
     };
+    out.addEventListener('click', e => { if (e.target.closest('a.sr-row')?.getAttribute('href') === location.hash) dispatchEvent(new HashChangeEvent('hashchange')); }); // 보던 화면 안의 글을 골라도 그 글로 간다
     i.oninput = run; el.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { i.value = b.dataset.hint; run(); i.focus(); });
     run(); i.focus();
   });

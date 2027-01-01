@@ -44,7 +44,7 @@ def main(offline=False):
         rulebook.answers(t0)  # 오너 서한의 승인·반려
     import needs
     needs.sync(t0)  # 비어 있는 자리, 직원이 낸 요청을 살피고 채용을 명부에 반영한다
-    stocks = uni["stocks"]
+    stocks, gone = uni["stocks"], [s for s in uni.get("removed", []) if market.load(s["ticker"])]  # gone: 분석 대상에서 뺀 종목. 새 예측은 없고 낸 예측의 채점만 잇는다
     log, real = [], []
     last = max((p.stem for p in (DATA / "runs").glob("*.json")), default="")
     # 5분마다 도는 실행의 시작·끝을 모두 적으면 하루 수천 건이 된다. 25분에 한 번만 기록하고, 실패와 발행은 늘 기록한다
@@ -74,11 +74,11 @@ def main(offline=False):
         mac = step("유가·거시 시세 수집", "oil_1", "oil_desk", feeds.collect_macro)
         voi = step("주요 인사 보도 수집", "sns_3", "sns_desk", feeds.collect_voices)
         import evidence
-        step("재무제표·종목 보도 수집", "nvda_fin", "semi_desk", lambda: evidence.collect(stocks))
+        step("재무제표·종목 보도 수집", stocks[0]["team"][1], f"{stocks[0]['desk']}_desk", lambda: evidence.collect(stocks))
         import industry
-        step("산업 보도 흐름 집계", "nvda_biz", "semi_desk", industry.collect)
+        step("산업 보도 흐름 집계", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", industry.collect)
         import sources
-        step("담당자별 자료 조사", "nvda_biz", "semi_desk", lambda: sources.collect(stocks))
+        step("담당자별 자료 조사", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: sources.collect(stocks))
         step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
         import watchers
         wat = step("오너 관측소 신호 수집", "macro_0" if any(s["id"] == "macro_0" for s in read_json(COMPANY / "roster.json")["staff"]) else "admin_1", "server_room", watchers.collect)
@@ -101,7 +101,7 @@ def main(offline=False):
     def do_house():  # 종목팀 의견을 파워로 가중해 회사 판단을 낸다. 의견이 없는 날은 0건
         v = house.collect(t0.date())
         n = sum(len(house.issue(s, v, t0)) for s in stocks if market.load(s["ticker"]))
-        hits.extend(x["hit"] for x in house.settle(stocks))
+        hits.extend(x["hit"] for x in house.settle(stocks + gone))
         return n
 
     n_house = step("회사 판단 (위원회 집계)", "cio", "cio_office", do_house)
@@ -119,6 +119,8 @@ def main(offline=False):
             if market.load(s["ticker"]):
                 scores[s["ticker"]] = quant.score_ledger(s)
                 bt[s["ticker"]] = quant.backtest(s)
+        for s in gone:
+            scores[s["ticker"]] = quant.score_ledger(s)
         return sum(len(v) for v in scores.values())
 
     step("만기 예측 채점·백테스트", "quant_1", "quant_room", do_score)
@@ -165,6 +167,8 @@ def main(offline=False):
     copy_events()
     if not quiet or any(not l["ok"] for l in log):
         write_json(DATA / "runs" / f"{t0.strftime('%Y%m%d-%H%M%S')}.json", log)
+    import intake
+    intake.depart(t0)  # 빼기로 한 날이 된 종목을 내보낸다 (어제의 마감이 끝난 뒤)
     return log
 
 
@@ -292,6 +296,11 @@ def export(t0, uni, scores, bt, notes, log, col, real):
                       "desk": s["desk"], "senior": s["senior"], "price": price, "chg": quotes[-1]["chg"], "tags": tags,
                       "close": g("close"), "m12": g("12m"), "m1": g("1m")})
 
+    for s in uni.get("removed", []):  # 종목 화면은 남겨 지난 예측을 볼 수 있게 한다
+        fc = read_json(API / "forecast" / f"{s['ticker']}.json")
+        if fc and not fc.get("removed"):
+            write_json(API / "forecast" / f"{s['ticker']}.json", {**fc, "removed": s["removed"]})
+
     # 성적표
     allbt = [r for v in bt.values() for r in v]
     live = [r for v in scores.values() for r in v]
@@ -309,7 +318,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     write_json(API / "track" / "summary.json", {
         "as_of": t0.isoformat(timespec="minutes"),
         "live": {"overall": quant.aggregate(live), "by_hz": by_hz(live),
-                 "ledger_rows": sum(len(quant.read_ledger(s["ticker"])) for s in stocks)},
+                 "ledger_rows": sum(len(quant.read_ledger(s["ticker"])) for s in stocks + uni.get("removed", []))},
         "backtest": {"overall": quant.aggregate([r for r in allbt if r["hz"] != "open"]), "by_hz": by_hz(allbt),
                      "by_ticker": by_tk, "by_desk": by_desk, "calibration": quant.calibration([r for r in allbt if r["hz"] in ("1m", "3m")]),
                      "note": "소급 산출: 과거 각 날짜에 그날까지의 자료만으로 기준 예측을 냈다고 보고 채점한 값. 예측 원장과 섞지 않는다."},
@@ -357,7 +366,9 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     w = read_json(DATA / "raw" / "weather.json")
     if w:
         write_json(API / "weather.json", w)
-    write_json(API / "requests.json", {"note": "1F 창구에서 종목을 적어 올리면 다음 갱신(약 5분) 때 처리한다.", "items": [{k: x.get(k) for k in ("q", "kind", "at", "status", "reason", "ticker", "name")} for x in (read_json(DATA / "intake" / "log.json") or [])][::-1][:30]})
+    import inquiry
+    import intake
+    write_json(API / "requests.json", {"note": "접수는 언제든 되고, 처리는 민원 창구 담당이 근무할 때 한다.", "waiting": intake.WAIT + inquiry.WAIT, "items": [{k: x.get(k) for k in ("q", "kind", "at", "status", "reason", "ticker", "name")} for x in (read_json(DATA / "intake" / "log.json") or [])][::-1][:30]})
     (API / "org").mkdir(parents=True, exist_ok=True)
     ro = read_json(COMPANY / "roster.json")
     import company

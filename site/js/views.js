@@ -1,4 +1,4 @@
-import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink } from './util.js';
+import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg } from './util.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => String(i + 1);
@@ -20,12 +20,12 @@ export async function viewStocks(main) {
       <details class="acc opt"><summary><span>거래소 · 정렬</span><span class="muted small" id="optv">전 거래소 · 데스크순</span></summary>
         <div class="opt-b"><div class="chips" id="f-ex"><button data-v="all" class="on">전 거래소</button><button data-v="US">미국</button><button data-v="PA">파리</button></div>
         <div class="chips" id="f-sort"><button data-v="desk" class="on">데스크순</button><button data-v="p">상승 확률순</button><button data-v="conf">신뢰도순</button></div></div></details>
-      <span style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="req">종목 요청</button>
+      <span style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="req">종목 추가·삭제</button>
       </span>
     </div>
     <div id="board"></div>
     <hr class="rule"><h2 class="sec"><span class="rn">REQ</span>종목 요청 현황</h2>
-    ${req.items.length ? `<div class="scroll-x"><table class="t"><tr><th>접수</th><th>종목</th><th>결과</th><th>내용</th></tr>${req.items.map(x => `<tr><td class="num small">${kstTime(x.at)}</td><td>${x.ticker && x.status === '편입' ? `<a href="#/stock/${x.ticker}" style="color:var(--acc)">${esc(x.name || x.q)}</a>` : esc(x.name || x.q)}</td><td><span class="tag ${x.status === '편입' ? 'green' : x.status === '보류' ? 'gold' : 'red'}">${esc(x.status)}</span></td><td class="small">${esc(x.reason)}</td></tr>`).join('')}</table></div>` : `<div class="empty"><b>접수된 요청이 없습니다</b>${esc(req.note)}</div>`}`;
+    ${req.items.length ? `<div class="scroll-x"><table class="t"><tr><th>접수</th><th>종목</th><th>결과</th><th>내용</th></tr>${req.items.map(x => `<tr><td class="num small">${kstTime(x.at)}</td><td>${x.ticker && x.status === '편입' ? `<a href="#/stock/${x.ticker}" style="color:var(--acc)">${esc(x.name || x.q)}</a>` : esc(x.name || x.q)}</td><td>${reqTag(x.status)}</td><td class="small">${esc(x.reason)}</td></tr>`).join('')}</table></div>` : `<div class="empty"><b>접수된 요청이 없습니다</b>${esc(req.note)}</div>`}`;
   const desks = Object.fromEntries(uni.desks.map(d => [d.id, d]));
   const card = c => {
     const s = S.get(c.senior), cl = c.close, m = c.m12;
@@ -83,7 +83,7 @@ export async function viewStock(main, tk) {
       <div class="eyebrow">${esc(f.desk_name)} 데스크 · ${esc(f.exchange)} · ${f.currency}</div>
       <h1 class="title">${esc(f.name)} <span class="num faint" style="font-size:20px">${f.ticker}</span></h1>
       <div class="team-line">${who(S.get(f.senior))}${f.team.slice(1).map(x => who(S.get(x))).join('')}${who(S.get(f.head))}</div>
-      <p class="small muted" style="margin:10px 0 0">다음 실적 발표: ${esc(f.next_event)} ${f.tags.map(t => `<span class="tag gold">${esc(t)}</span>`).join(' ')}</p>
+      ${f.removed ? `<p class="desk-now"><b>분석 대상에서 뺀 종목</b>${+f.removed.slice(5, 7)}월 ${+f.removed.slice(8)}일에 뺐습니다. 새 예측은 내지 않고, 이미 낸 예측은 만기까지 채점합니다.</p>` : ''}<p class="small muted" style="margin:10px 0 0">다음 실적 발표: ${esc(f.next_event)} ${f.tags.map(t => `<span class="tag gold">${esc(t)}</span>`).join(' ')}</p>
     </div><div style="text-align:right"><div class="px">${price(f.price, cur)}</div><div class="small muted">${f.live ? '장중 지연 시세' : f.price_date + ' 종가 · 지연 시세'} ${kstTime(f.quote_time)} KST</div></div></div>
     ${tabsHtml([['fc', '예측'], ['rep', '리포트'], ['src', '근거 자료'], ['score', '성적']], 'fc')}<div id="body"></div>`;
   const body = main.querySelector('#body');
@@ -411,12 +411,14 @@ export async function viewRules(main) {
   main.innerHTML = `<div class="eyebrow">사내 규정</div><h1 class="title">정관과 내규</h1>${tabsHtml(R.books.map(b => [b.id, b.name]), R.books[0].id)}<div id="rb"></div>`;
   // 법조문 꼴로 보인다: 장은 가운데, 조는 제목 뒤에 본문이 이어지고, 문단이 여럿이면 ①②③ 항으로 센다. 끝에 부칙
   const ymd = d => d.split('-').map(Number), hang = n => String.fromCharCode(0x2460 + n);
-  const art = a => { const P = a.slice(1), [, no, nm] = a[0].match(/^(제\d+조)\s*\((.+)\)$/) || [, a[0], '']; return `<div class="art"><p><b>${esc(no)}${nm ? `(${esc(nm)})` : ''}</b> ${P.length > 1 ? `${hang(0)} ` : ''}${esc(P[0] || '')}</p>${P.slice(1).map((x, n) => `<p class="hang">${hang(n + 1)} ${esc(x)}</p>`).join('')}</div>`; };
+  const art = a => { const P = a.slice(1), [, no, nm] = a[0].match(/^(제\d+조)\s*\((.+)\)$/) || [, a[0], '']; return `<div class="art" data-a="${esc(a[0])}"><p><b>${esc(no)}${nm ? `(${esc(nm)})` : ''}</b> ${P.length > 1 ? `${hang(0)} ` : ''}${esc(P[0] || '')}</p>${P.slice(1).map((x, n) => `<p class="hang">${hang(n + 1)} ${esc(x)}</p>`).join('')}</div>`; };
   const draw = k => { const b = R.books.find(x => x.id === k), [y, m, d] = ymd(b.from), all = b.chapters.reduce((n, c) => n + c.articles.length, 0);
     main.querySelector('#rb').innerHTML = `<article class="law"><header><h2>${esc(b.name)}</h2><p>[시행 ${y}. ${m}. ${d}.] 전문 ${b.chapters.length}장 ${all}조 · 소관 ${esc(R.owner || '컴플라이언스')}</p></header><p class="law-a">${esc(b.about)}.</p>
       ${b.chapters.map((c, n) => `<details class="acc law-c" ${n ? '' : 'open'}><summary><b>${esc(c.title)}</b><span class="small muted">${esc(c.articles[0][0].match(/제\d+조/)?.[0] || '')}${c.articles.length > 1 ? `~${esc(c.articles.at(-1)[0].match(/제\d+조/)?.[0] || '')}` : ''}</span></summary><div class="law-b">${c.articles.map(art).join('')}</div></details>`).join('')}
       <section class="law-e"><h3>부칙</h3><p><b>제1조(시행일)</b> 이 ${esc(b.name === '정관' ? '정관' : b.name === '취업규칙' ? '규칙' : '지침')}은 ${y}년 ${m}월 ${d}일부터 시행한다.</p>${(b.history || []).length ? `<p><b>제2조(개정 연혁)</b></p>${b.history.map(h => `<p class="hang">${esc(h)}</p>`).join('')}` : ''}</section></article>`; };
-  bindTabs(main, draw); draw(R.books[0].id); keepTab(main);
+  bindTabs(main, draw); draw(R.books[0].id);
+  const [bk, at] = (hashArg('a') || '').split('~'); // 찾기에서 고른 조문
+  if (at) { main.querySelector(`[data-tab="${CSS.escape(bk)}"]`)?.click(); reveal([...main.querySelectorAll('[data-a]')].find(x => x.dataset.a === at)); } else keepTab(main);
 }
 
 document.addEventListener('click', e => { if (e.target.closest('#req')) openDesk(); }); // 종목 보드의 종목 요청도 민원 창구에서 받는다
@@ -435,19 +437,34 @@ export async function viewOwner(main) {
 }
 
 // ---------------- 1F 민원 데스크 ----------------
+const reqTag = s => `<span class="tag ${s === '편입' ? 'green' : s === '반려' ? 'red' : 'gold'}">${esc({ 편입: '추가', 편출: '삭제' }[s] || s)}</span>`;
+// 창구 담당의 근무시간: 지금 자리에 있는지, 아니면 언제 나오는지 (평일만 근무한다)
+function deskHours(s) {
+  const n = nowKst(), m = n.getHours() * 60 + n.getMinutes(), [a, b] = s?.hours || [540, 1170], work = d => d % 7 > 0 && d % 7 < 6, d = n.getDay();
+  if (work(d) && m >= a + 8 && m < b - 5) return { open: true, say: '약 5분 안에 창구 담당이 처리합니다.' };
+  let k = work(d) && m < a + 8 ? 0 : 1; while (!work(d + k)) k++;
+  return { open: false, say: `창구 담당이 ${k === 0 ? '오늘' : k === 1 ? '내일' : '일월화수목금토'[(d + k) % 7] + '요일'} ${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}쯤 출근하면 처리합니다.` };
+}
 export async function openDesk() {
-  const [req, inq] = await Promise.all([api('requests.json').catch(() => ({ items: [] })), api('inquiries.json').catch(() => [])]);
-  const tag = s => `<span class="tag ${s === '편입' ? 'green' : s === '보류' ? 'gold' : 'red'}">${esc(s)}</span>`;
+  const [req, inq, uni, S] = await Promise.all([api('requests.json').catch(() => ({ items: [] })), api('inquiries.json').catch(() => []), api('universe.json').catch(() => ({ stocks: [] })), staff()]);
+  const when = deskHours(S.get('client_1')), wait = req.waiting || [], team = t => [...S.values()].filter(s => s.cover?.length === 1 && s.cover[0] === t).length;
   openModal(`<div class="sheet-body"><div class="eyebrow">1F · 민원 창구</div><h2 class="title" style="font-size:22px">무엇을 도와드릴까요</h2>
+    <p class="desk-now ${when.open ? 'on' : ''}"><b>${when.open ? '창구 담당 근무 중' : '창구 담당 퇴근'}</b>접수는 언제든 됩니다. ${when.say}</p>
+    ${wait.length ? `<h3 class="ph">처리를 기다리는 접수 ${wait.length}건</h3><ul class="nl">${wait.map(x => `<li><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)} 접수</span></li>`).join('')}</ul>` : ''}
     <h3 class="ph">질의</h3><form id="iq" class="desk-f"><textarea name="q" required maxlength="200" rows="2" placeholder="예: 엔비디아 현금흐름은 믿을 만한가 / 금리가 더 오르면 어떤 종목이 힘든가" aria-label="질문"></textarea><button class="btn on">질의 접수</button></form><div id="iqs"></div>
-    <p class="small muted">맞는 부서로 보내, 담당 어시스턴트가 기안하고 전문가가 검토해 과장 전결로 회신합니다. 다음 갱신(약 5분) 때 나옵니다.</p>
+    <p class="small muted">맞는 부서로 보내, 담당 어시스턴트가 기안하고 전문가가 검토해 과장 전결로 회신합니다. 맡은 사람이 자리에 있을 때 답합니다.</p>
     <p><a class="btn" data-close href="#/inbox">답신함 ${inq.length}통</a></p>${inq.length ? `<ul class="nl">${inq.slice(0, 3).map(x => `<li><a data-close href="#/inquiry/${x.id}"><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)}</span></a></li>`).join('')}</ul>` : ''}
-    <h3 class="ph" style="margin-top:22px">종목 분석 지시</h3><form id="rq" class="desk-f"><input name="q" required maxlength="40" placeholder="종목명 또는 티커 (예: Netflix, NFLX)" aria-label="종목명 또는 티커"><button class="btn on">접수</button></form><div id="rqs"></div>
+    <h3 class="ph" style="margin-top:22px">종목 분석 지시</h3><p class="small" style="margin:0"><b>종목 추가</b></p><form id="rq" class="desk-f"><input name="q" required maxlength="40" placeholder="종목명 또는 티커 (예: Netflix, NFLX)" aria-label="종목명 또는 티커"><button class="btn on">접수</button></form><div id="rqs"></div>
     <p class="small muted">종목을 확인하면 HR이 담당 팀을 신설하고, 자리가 모자라면 건물관리본부가 방을 새로 냅니다. 미국과 파리 상장 종목을 받습니다.</p>
-    ${req.items.length ? `<ul class="nl">${req.items.slice(0, 6).map(x => `<li>${tag(x.status)} <b>${esc(x.name || x.q)}</b> <span class="num faint small">${kstTime(x.at)}</span><br><span class="small">${esc(x.reason)}</span></li>`).join('')}</ul>` : ''}
+    <details class="acc cat-s"><summary><b>종목 삭제</b><span class="tag">${uni.stocks.length}종목에서 고르기</span></summary><div style="padding:12px"><div class="chips" id="dl">${uni.stocks.map(s => `<button type="button" data-t="${s.ticker}">${esc(s.name)}</button>`).join('')}</div><div id="dls"></div></div></details>
+    ${req.items.length ? `<ul class="nl">${req.items.slice(0, 6).map(x => `<li>${reqTag(x.status)} <b>${esc(x.name || x.q)}</b> <span class="num faint small">${kstTime(x.at)}</span><br><span class="small">${esc(x.reason)}</span></li>`).join('')}</ul>` : ''}
     <p class="small faint" style="margin-top:14px">이 화면에서 바로 접수됩니다. 처음 한 번만 오너의 기기를 연결합니다.</p></div>`, sh => {
-    sh.querySelector('#iq').onsubmit = async e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q && await fileIssue(sh.querySelector('#iqs'), { title: `[질의] ${q.slice(0, 60)}`, body: `### 질문\n\n${q}`, label: 'inquiry', done: '약 5분 뒤 답신함에 회신이 옵니다.' })) e.target.reset(); };
-    sh.querySelector('#rq').onsubmit = async e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q && await fileIssue(sh.querySelector('#rqs'), { title: `[종목 요청] ${q}`, body: `### 요청 종류\n\n편입\n\n### 종목명\n\n${q}\n\n### 티커\n\n${q}\n\n### 이유\n\n오너 지시`, label: 'stock-request', done: '약 5분 뒤 HR이 종목을 확인해 팀을 꾸립니다.' })) e.target.reset(); };
+    sh.querySelector('#iq').onsubmit = async e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q && await fileIssue(sh.querySelector('#iqs'), { title: `[질의] ${q.slice(0, 60)}`, body: `### 질문\n\n${q}`, label: 'inquiry', done: `${when.say} 회신은 답신함으로 옵니다.` })) e.target.reset(); };
+    sh.querySelector('#rq').onsubmit = async e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q && await fileIssue(sh.querySelector('#rqs'), { title: `[종목 요청] ${q}`, body: `### 요청 종류\n\n편입\n\n### 종목명\n\n${q}\n\n### 티커\n\n${q}\n\n### 이유\n\n오너 지시`, label: 'stock-request', done: `${when.say} 종목을 확인하면 HR이 팀을 꾸립니다.` })) e.target.reset(); };
+    sh.querySelectorAll('#dl button').forEach(b => b.onclick = () => { const s = uni.stocks.find(x => x.ticker === b.dataset.t), box = sh.querySelector('#dls');
+      sh.querySelectorAll('#dl button').forEach(x => x.classList.toggle('on', x === b));
+      box.innerHTML = `<p class="small"><b>${esc(s.name)}(${s.ticker})</b> 분석을 멈춥니다. 접수한 다음 날부터 새 예측을 내지 않고, 담당 팀 ${team(s.ticker)}명의 자리도 없어집니다. 지난 예측과 리포트는 남고, 이미 낸 예측은 만기까지 채점합니다. 나중에 다시 추가할 수 있습니다.</p><button class="btn on">${esc(s.name)} 삭제 지시</button><div></div>`;
+      box.querySelector('.btn').onclick = async e => { const go = e.currentTarget; go.disabled = true; if (!await fileIssue(box.lastElementChild, { title: `[종목 삭제] ${s.name}`, body: `### 요청 종류\n\n편출\n\n### 종목명\n\n${s.name}\n\n### 티커\n\n${s.ticker}\n\n### 이유\n\n오너 지시`, label: 'stock-request', done: when.say })) go.disabled = false; }; });
   });
 }
 

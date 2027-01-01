@@ -692,7 +692,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   if (q.get('t') || keep) { st.mode = 'replay'; st.T = keep ? keep.T : +q.get('t') + .2; st.speed = keep ? keep.speed : 10; st.paused = !!keep?.paused; const sp0 = String(st.speed); setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === sp0)); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
-  const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
+  const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
   const prevDay = () => days.filter(d => d < today).pop();
   let scrubbed = false;
   const playLabel = () => { const p = main.querySelector('#play'); p.hidden = st.mode === 'live'; p.textContent = scrubbed ? '▶ 여기서부터 재생' : st.paused ? '▶ 이어서 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !scrubbed && !st.paused); };
@@ -1042,7 +1042,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     PACE.x = st.mode === 'live' ? 1 : st.mode === 'replay' && !st.paused ? st.speed : 1e6; // 멈춰 놓고 볼 때는 그 시각의 말이 그대로 보인다
     KEEP = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
     { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } }
-    if (st.mode === 'live' && st.day === today) { const n = nowKst(); st.T = n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; }
+    if (st.mode === 'live' && st.day === today) { st.T = realT(); }
     else if (st.mode === 'live') st.mode = 'replay';
     else if (st.mode === 'replay') { if (!st.paused) st.T = Math.min(1439, st.T + dt * st.speed / 60); if (st.day === today && st.T >= realT()) setMode('live'); } // 지금을 따라잡으면 실시간으로
     update(st.T, dt); lastT = st.T;

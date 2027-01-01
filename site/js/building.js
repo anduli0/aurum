@@ -46,11 +46,11 @@ export async function viewBuilding(main) {
       </div>
     </div>`;
 
-  const S_ = { svg: main.querySelector('#stage') };
+  const S_ = { svg: main.querySelector('#stage') }, doorX = id => W.door(W.staff.get(id)).floor === 'A1' ? AX + AW * .68 : TX + TW / 2; // 연구소 사람은 연구소 문으로 드나든다
   renderHeadline(main.querySelector('#headline'), summary, S);
   // 시각: 실시간이거나, 장면 단추를 누르면 그 시각부터 15배속
   let shift = null, last = 0;
-  const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60; };
+  const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
   const now = () => {
     if (!shift) return real();
     const T = Math.min(1439, shift.t + (performance.now() - shift.p) / 4000);
@@ -78,9 +78,9 @@ export async function viewBuilding(main) {
     const w = S_.svg.clientWidth, k = w / 900, dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(950 * k * dpr); cv.style.width = w + 'px'; cv.style.height = 950 * k + 'px'; }
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, 900, 950);
-    const l = commuters(W, TL, T), door = TX + TW / 2;
+    const l = commuters(W, TL, T);
     for (const p of l) {
-      const h = hash(p.id), left = h % 2, far = left ? -20 : 920, x = far + (door - far) * p.f, y = GROUND - 1 + h % 9, toRight = (p.dir === 'in') === !!left;
+      const h = hash(p.id), left = h % 2, far = left ? -20 : 920, x = far + (doorX(p.id) - far) * p.f, y = GROUND - 1 + h % 9, toRight = (p.dir === 'in') === !!left;
       c.save(); c.translate(x, y); c.scale(0.95, 0.95); c.globalAlpha = Math.min(1, (1 - p.f) * 12);
       drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 0.9 : 5) + h % 10, mood: 'smile', bag: true, ...outfit(wx('SEL', cur.day, T)) }); c.restore();
     }
@@ -93,7 +93,7 @@ export async function viewBuilding(main) {
   onFresh(cv, async () => { const was = cur === live; live = await load(day); if (was) { cur = live; draw(); } });
   // 거리에서 출퇴근하는 사람을 누르면 그 사람이 뜬다 (뒤의 로비로 들어가지 않는다)
   const hitWalker = e => { const b = S_.svg.getBoundingClientRect(), k = b.width / 900, x = (e.clientX - b.left) / k, y = (e.clientY - b.top) / k; let best = null;
-    for (const p of commuters(W, cur.TL, now())) { const h = hash(p.id), far = h % 2 ? -20 : 920, px = far + (TX + TW / 2 - far) * p.f, py = GROUND - 1 + h % 9, d = Math.abs(px - x); if (d < 30 && y > py - 62 && y < py + 16 && (!best || d < best.d)) best = { id: p.id, d, dir: p.dir }; } return best; };
+    for (const p of commuters(W, cur.TL, now())) { const h = hash(p.id), far = h % 2 ? -20 : 920, px = far + (doorX(p.id) - far) * p.f, py = GROUND - 1 + h % 9, d = Math.abs(px - x); if (d < 30 && y > py - 62 && y < py + 16 && (!best || d < best.d)) best = { id: p.id, d, dir: p.dir }; } return best; };
   const stg = main.querySelector('.bld-stage');
   stg.addEventListener('click', e => { const p = hitWalker(e); if (!p) return; e.stopPropagation(); e.preventDefault(); const s = W.staff.get(p.id); if (touch()) popover(personCard(s, p.dir === 'in' ? '출근하는 길' : '퇴근하는 길', null, true), e.clientX, e.clientY); else openProfile(p.id); }, true);
   stg.addEventListener('mousemove', e => stg.classList.toggle('on-walker', !!hitWalker(e)));

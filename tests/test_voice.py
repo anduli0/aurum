@@ -10,5 +10,44 @@ class Polite(unittest.TestCase):
             self.assertEqual(voice.polite(a), b)
 
 
+
+class SmallTalk(unittest.TestCase):
+    def test_every_variation_reads_clean(self):
+        import datetime as dt
+        import random
+        import chatter
+        import threads
+        L = [x[1] for x in threads.THREADS] + threads.VENT + threads.MENTOR + threads.NEWBIE + [threads.back(None)[1], threads.order("갈비탕", "규동", chatter.josa), threads.order("규동", "규동", chatter.josa)]
+        L += [[(k % 2, x) for k, x in enumerate(v)] for D in (threads.HOBBY, threads.MORE_HOBBY) for v in D.values()]
+        for month in range(1, 13):
+            for wd in range(5):
+                for m in range(0, 1440, 45):
+                    for wx in ({"temp": -12, "prev": -5, "snow": True}, {"temp": 27, "prev": 20, "rain": True}):
+                        L += [x[1] for x in threads.timely_threads({"day": dt.date(2027, month, 28 if wd else 3), "wx": wx, "menu": ["갈비탕", "규동", "포케 볼"]}, m, wd)] if m % 90 == 0 else []
+        r = random.Random(1)
+        for th in {str(x): x for x in L}.values():
+            for _ in range(12):
+                for _, x in chatter.vary(r, th):
+                    self.assertNotRegex(x, r"[{}|=]|[?!]\.|\.\.(?!\.)|  ")
+                    self.assertLessEqual(len(x), 44, x)
+                    self.assertRegex(x, r"[.?!…]$")
+
+    def test_people_do_not_repeat_themselves(self):
+        import collections
+        import datetime as dt
+        import random
+        import chatter
+        S = {i: {"rel": {"mentor": None}, "hobby": ["등산", "체스"], "dept": "x"} for i in "abcdef"}
+        A, r, n = {i: {"stress": .3} for i in S}, random.Random(3), collections.Counter()
+        for d in range(4, 9):
+            used = set()
+            for m in (605, 700, 800, 930, 1000):
+                g = r.sample(sorted(S), 2)
+                x = chatter.personal(r, S, A, g, used, m, d - 4, {"day": dt.date(2027, 1, d), "menu": ["갈비탕", "규동", "포케 볼"]})
+                for i in g:
+                    n[i, x["lines"][0][1]] += 1
+        self.assertEqual(max(n.values()), 1, n.most_common(1))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -297,7 +297,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .ppl, .led, .twinkle, .clouds g, .beacon, .flag { animation: none; } }
 
 /* 거리, 직원 찾기, 이력 */
-#street { position: absolute; left: 0; top: 0; pointer-events: none; }
+#street { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; }
 .scene-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 10px 2px 0; } .scene-bar .num { font-size: 20.5px; color: var(--acc2); min-width: 52px; }
 .find { display: flex; align-items: center; gap: 7px; font-size: 14.5px; color: var(--dim); border: 1px solid var(--line2); border-radius: 20px; padding: 5px 12px; white-space: nowrap; } .find:hover { color: var(--acc2); border-color: var(--acc-d); }
 .find svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
@@ -723,3 +723,7 @@ html { touch-action: pan-x pan-y; } /* 두 손가락으로 화면 전체가 커�
 a.sr-row { display: flex; text-decoration: none; color: inherit; } .news-i.pin { border-color: #c9524a; margin-bottom: 10px; } .news-i.pin > summary { display: flex; align-items: center; gap: 8px; } .news-i.pin > summary b { flex: 1; }
 @media (max-width: 760px) { .top .find { margin-left: auto; } }
 .allnav { display: none; } @media (max-width: 760px) { .floor-wrap.all .allnav { display: grid; place-items: center; position: absolute; right: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(229,232,236,.62); color: rgba(51,61,75,.8); font-size: 17px; z-index: 2; } .floor-wrap.all .allnav.up { top: calc(66px + env(safe-area-inset-top)); } .floor-wrap.all .allnav.dn { top: calc(118px + env(safe-area-inset-top)); } }
+.desk-now { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; background: var(--panel2); font-size: 15px; } .desk-now b { display: block; }
+body.vv-off .top, body.vv-off .tabbar, body.vv-off .minimap { translate: 0 var(--vvy, 0px); }
+.found { animation: found 2.4s ease-out; } @keyframes found { 0%, 55% { box-shadow: 0 0 0 3px rgba(201,162,75,.75); background: #fffaf0; } 100% { box-shadow: 0 0 0 3px rgba(201,162,75,0); } } .news-i, .art { scroll-margin-top: calc(var(--top-h, 110px) + 52px); }
+#dl { flex-wrap: wrap !important; overflow: visible; } .team-line + .desk-now { margin-top: 14px; }

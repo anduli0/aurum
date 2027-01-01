@@ -158,7 +158,8 @@ def sync(now=None):
     moved = {s["id"] for s in R if s.get("away")} != {t["who"] for t in company.rotations(now.date())}  # 순환 근무가 시작되거나 끝났으면 자리를 다시 놓는다
     R0 = read_json(COMPANY / "roster.json") or {}
     moved = moved or R0.get("moves", 0) != len(people.due(now.date()))  # 오늘 시행되는 인사가 있다
-    if moved or any(h["start"] <= now.date().isoformat() and h["id"] not in have and h["id"] not in people.closed(now.date()) for h in load()):
+    gone = {s["ticker"] for s in read_json(COMPANY / "universe.json").get("removed", [])}  # 뺀 종목의 팀원은 명부에 없는 것이 맞다
+    if moved or any(h["start"] <= now.date().isoformat() and h["id"] not in have and h["id"] not in people.closed(now.date()) and not (h.get("cover") and set(h["cover"]) <= gone) for h in load()):
         import company
         company.build()
     return len(new)

@@ -29,7 +29,7 @@ jobs:
           git config user.name "aurum-bot"; git config user.email "actions@users.noreply.github.com"
           last=$(git show HEAD:site/api/summary.json | python3 -c 'import json,sys,datetime as d; print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(sys.stdin)["generated_at"])).total_seconds()//60))')
           git add -A data site/api company
-          if [ "$last" -ge 60 ] || ! git diff --cached --quiet -- data/forecasts data/reports; then
+          if [ "$last" -ge 60 ] || ! git diff --cached --quiet -- data/forecasts data/reports company/universe.json company/rooms.json; then
             git diff --cached --quiet || git commit -q -m "refresh $(date -u +%FT%TZ)"
             git pull -q --rebase origin main   # 실행 중에 에이전트 결정이 먼저 올라와도 밀리지 않게
             git push -q origin HEAD:main
