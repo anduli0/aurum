@@ -1,5 +1,5 @@
 {
-  "sig": "5626a6992930",
+  "sig": "89102a94e258",
   "decided_by": "claude-code agent",
   "people": [
     {
@@ -35,7 +35,7 @@
       "request": null,
       "board": null,
       "rest": false,
-      "lesson": "넘기기 전에 내가 맡을 몫부터 먼저 찾아야 마음이 편하다.",
+      "lesson": "숫자가 두 개면 기준 날짜부터 맞춘 뒤에 원인을 찾는다.",
       "views": []
     }
   ]
