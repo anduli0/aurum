@@ -113,7 +113,7 @@ PRACTICE = [
                "사후 점검: 편입 뒤 100일, 이후 분기마다 처음 논거가 살아 있는지 다시 본다"]},
 ]
 
-# 발언 추적 대상. 공개 발언의 보도를 뉴스 검색 RSS로 모은다(scripts/voices.py). X·Threads 원문 직접 수집은 유료 API라 미연동.
+# 발언 추적 대상. 공개 발언의 보도를 뉴스 검색 RSS로 모은다(scripts/voices.py). X·Threads 원문 직접 수집은 유료 API라 미연동이고, 열려 있는 커뮤니티(feeds.community)로 대신한다.
 WATCHLIST = [  # (이름, 구분, 검색어, 관련 종목)
     ("도널드 트럼프", "정책·정치", '"Trump" (tariff OR Fed OR chips OR "Truth Social") markets', []),
     ("연준 의장·위원", "정책·정치", '"Fed" (chair OR governor) says rates', []),

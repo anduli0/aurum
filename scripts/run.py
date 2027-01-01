@@ -428,7 +428,9 @@ def write_status(t0, stocks, log, col, notes, extra):
            "detail": f"성공 {len(x['ok'])}, 실패 {len(x['fail'])}" if (x := extra.get(k)) else None}
           for k, n in (("macro", "유가·금리·환율 · Yahoo Finance"), ("voices", "주요 인사 보도 · Google 뉴스 RSS"))],
         {"name": "재무제표 · Yahoo Finance 재무 시계열", "state": "연동", "last": max((read_json(p)["at"] for p in (DATA / "raw" / "evidence").glob("*.json")), default=None), "detail": f"{len(list((DATA / 'raw' / 'evidence').glob('*.json')))}종목"},
-        {"name": "X·Threads 원문", "state": "미연동"}, *([] if any(a == "EDGAR 공시" for a, _ in SRC) else [{"name": "공시 원문 · SEC EDGAR", "state": "미연동", "detail": "SEC는 연락처를 밝힌 요청만 받는다"}]), *[{"name": f"{a} · {b}", "state": "연동", "last": at, "detail": "담당자가 고른 자료"} for (a, b), at in SRC.items()], {"name": "실적 일정", "state": "미연동"},
+        {"name": "커뮤니티 · Hacker News, Bluesky, StockTwits", "state": "연동" if (c := (extra.get("voices") or {}).get("community")) and (c["ok"] or c["crowd"]) else ("실패" if extra else "이번 실행 건너뜀"), "last": (extra.get("voices") or {}).get("at"),
+         "detail": f"인물 {c['ok']}명의 글 {c['posts']}건, 종목 흐름 {c['crowd']}곳" + (f", 실패 {len(c['fail'])}건" if c["fail"] else "") if c else None},
+        {"name": "X·Threads 원문", "state": "미연동", "detail": "공식 통로에 인증과 비용이 필요해 커뮤니티 수집으로 대신한다"}, *([] if any(a == "EDGAR 공시" for a, _ in SRC) else [{"name": "공시 원문 · SEC EDGAR", "state": "미연동", "detail": "SEC는 연락처를 밝힌 요청만 받는다"}]), *[{"name": f"{a} · {b}", "state": "연동", "last": at, "detail": "담당자가 고른 자료"} for (a, b), at in SRC.items()], {"name": "실적 일정", "state": "미연동"},
         {"name": "알림 · 이메일", "state": "미연동"}, {"name": "알림 · 텔레그램", "state": "미연동"},
     ]
     hist_p = DATA / "status_log.jsonl"

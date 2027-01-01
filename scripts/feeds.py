@@ -2,6 +2,7 @@
 
 보도는 뉴스 검색 RSS에서 모은다. 기사 제목과 본문은 저장하지 않고 주제, 어조, 매체, 시각, 링크만 남긴다.
 """
+import json
 import datetime as dt
 import email.utils
 import re
@@ -70,8 +71,54 @@ def classify(title):
     return tp[:3], len(POS.findall(t)) - len(NEG.findall(t))
 
 
+def _json(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "AURUM-research/1.0"}), timeout=20) as r:
+        return json.loads(r.read())
+
+
+def community(q, now):
+    """공개 커뮤니티에서 이 사람이 얼마나, 어떤 주제로, 어떤 어조로 이야기되는지. X·Threads 원문을 직접 못 받는 자리를 메운다.
+    키 없이 열려 있는 곳만 쓴다(Hacker News 검색, Bluesky 공개 검색). 글 내용은 저장하지 않고 시각, 주소, 주제, 어조만 남긴다."""
+    m = re.search(r'"([^"]+)"', q)
+    if not m or len(m[1]) < 5:  # "Fed" 같은 짧은 말은 엉뚱한 글이 너무 많이 걸린다
+        return None
+    name, since, items, bad = urllib.parse.quote(f'"{m[1]}"'), now - dt.timedelta(days=2), [], []
+    def add(src, at, url, text):
+        if at >= since:
+            tp, tone = classify(text or "")
+            items.append({"at": at.astimezone(KST).isoformat(timespec="minutes"), "source": src, "url": url, "topics": tp, "tone": tone})
+    try:
+        for h in _json(f"https://hn.algolia.com/api/v1/search_by_date?query={name}&tags=story&hitsPerPage=50&numericFilters=created_at_i>{int(since.timestamp())}")["hits"]:
+            add("Hacker News", dt.datetime.fromtimestamp(h["created_at_i"], dt.timezone.utc), f"https://news.ycombinator.com/item?id={h['objectID']}", h.get("title"))
+    except Exception as e:
+        bad.append(f"Hacker News: {str(e)[:60]}")
+    try:
+        for p in _json(f"https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q={name}&limit=50&sort=latest").get("posts", []):
+            add("Bluesky", dt.datetime.fromisoformat(p["record"]["createdAt"].replace("Z", "+00:00")), f"https://bsky.app/profile/{p['author']['handle']}/post/{p['uri'].rsplit('/', 1)[-1]}", p["record"].get("text"))
+    except Exception as e:
+        bad.append(f"Bluesky: {str(e)[:60]}")
+    if len(bad) == 2:
+        raise RuntimeError("; ".join(bad))
+    items.sort(key=lambda x: x["at"], reverse=True)
+    n, cnt, by = len(items), {}, {}
+    for x in items:
+        by[x["source"]] = by.get(x["source"], 0) + 1
+        for t in x["topics"]:
+            cnt[t] = cnt.get(t, 0) + 1
+    top = sorted((t for t in cnt if t != "기타"), key=lambda t: -cnt[t])[:3]
+    return {"n": n, "by": by, "topics": [{"topic": t, "n": cnt[t], "share": round(cnt[t] / n * 100)} for t in top],
+            "tone": round(sum((x["tone"] > 0) - (x["tone"] < 0) for x in items) / n, 2) if n else 0, "links": [x for x in items if x["topics"] != ["기타"]][:5], "fail": bad}
+
+
+def crowd(ticker):
+    """StockTwits 의 종목 글 흐름: 글쓴이가 스스로 단 상승·하락 표시를 센다 (최근 30건)."""
+    ms = _json(f"https://api.stocktwits.com/api/2/streams/symbol/{ticker}.json")["messages"]
+    tag = [((x.get("entities") or {}).get("sentiment") or {}).get("basic") for x in ms]
+    return {"n": len(ms), "bull": tag.count("Bullish"), "bear": tag.count("Bearish"), "from": min(x["created_at"] for x in ms) if ms else None}
+
+
 def collect_voices():
-    now, out, fail = now_kst(), [], []
+    now, out, fail, cfail, crowds = now_kst(), [], [], [], {}
     for name, group, q, tickers in staffing.WATCHLIST:
         try:
             items = []
@@ -93,13 +140,27 @@ def collect_voices():
                         "topics": [{"topic": t, "n": cnt[t], "share": round(cnt[t] / n * 100)} for t in top],
                         "tone": round(sum((x["tone"] > 0) - (x["tone"] < 0) for x in items) / n, 2) if n else 0,
                         "links": [x for x in items if x["topics"] != ["기타"]][:5]})
+            try:  # 커뮤니티가 막혀도 보도 수집은 그대로 남는다
+                c = community(q, now)
+                if c:
+                    out[-1]["community"] = c
+                    cfail += c.pop("fail")
+            except Exception as e:
+                cfail.append(f"{name}: {str(e)[:100]}")
+            for t in tickers:
+                if t not in crowds:
+                    try:
+                        crowds[t] = crowd(t)
+                    except Exception:
+                        crowds[t] = None  # 그곳에 없는 종목(비상장 등)
         except Exception as e:
             fail.append({"ticker": name, "error": str(e)[:120]})
         time.sleep(2.5)
     if not out:
         raise RuntimeError(f"보도를 하나도 받지 못함: {fail[0]['error']}")
-    write_json(DATA / "voices" / f"{now.date().isoformat()}.json", {"at": now.isoformat(timespec="minutes"), "people": out, "fail": fail})
-    return {"ok": [x["name"] for x in out], "fail": fail, "at": now.isoformat(timespec="seconds")}
+    write_json(DATA / "voices" / f"{now.date().isoformat()}.json", {"at": now.isoformat(timespec="minutes"), "people": out, "fail": fail, "crowd": {t: c for t, c in crowds.items() if c}})
+    return {"ok": [x["name"] for x in out], "fail": fail, "at": now.isoformat(timespec="seconds"),
+            "community": {"ok": sum("community" in x for x in out), "posts": sum(x.get("community", {}).get("n", 0) for x in out), "crowd": sum(bool(c) for c in crowds.values()), "fail": cfail[:5]}}
 
 
 def voices():

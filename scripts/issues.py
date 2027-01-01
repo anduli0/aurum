@@ -95,8 +95,11 @@ def figure(t):
     for p in (read_json(API / "voices.json") or {}).get("people", []):
         if t in p.get("tickers", []) and p.get("topics"):
             top, tone = p["topics"][0], p.get("tone") or 0
+            c, cw = p.get("community") or {}, ((read_json(API / "voices.json") or {}).get("crowd") or {}).get(t)
+            more = (f". 커뮤니티 글은 {c['n']}건, 어조는 {'어두운 쪽' if c['tone'] <= -.2 else '밝은 쪽' if c['tone'] >= .2 else '어느 쪽도 아님'}" if c.get("n") else "") + \
+                   (f". StockTwits 최근 {cw['n']}건 가운데 상승 표시 {cw['bull']}건, 하락 표시 {cw['bear']}건" if cw and cw["bull"] + cw["bear"] else "")
             out.append((min(22, 6 + p["n"] / 8 + ("소송" in top["topic"]) * 6 + (tone <= -.2) * 6), f"{p['name']}|{top['topic']}|{'-' if tone <= -.2 else '+' if tone >= .2 else '0'}",
-                        f"{p['name']} 관련 보도 {p['n']}건 가운데 '{top['topic']}'이 {top['share']}%, 어조는 {'어두운 쪽' if tone <= -.2 else '밝은 쪽' if tone >= .2 else '어느 쪽도 아님'}"))
+                        f"{p['name']} 관련 보도 {p['n']}건 가운데 '{top['topic']}'이 {top['share']}%, 어조는 {'어두운 쪽' if tone <= -.2 else '밝은 쪽' if tone >= .2 else '어느 쪽도 아님'}" + more))
     return out
 
 
