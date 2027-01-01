@@ -362,7 +362,7 @@ export async function viewOrg(main) {
         pl.innerHTML = l.map((s, i) => q.every(w => hay(s).includes(w)) ? row(s, i) : '').join('') || '<div class="empty">맞는 직원이 없습니다</div>'; };
       ob.querySelector('#pq').oninput = show; show();
     }
-    if (k === 'hr') ob.innerHTML = `${cul.hr_news.map(n => `<div class="hrn"><span class="num faint">${n.date}</span><span><b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span></span></div>`).join('')}
+    if (k === 'hr') ob.innerHTML = `${cul.hr_news.map(n => `<div class="hrn"><span class="num faint">${n.date}</span><span><b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span>${n.by && S.get(n.by) ? `<br><span class="small faint">올린 사람 · ${esc(S.get(n.by).title)}</span>` : ''}</span></div>`).join('')}
       <h2 class="sec" style="margin-top:26px">이번에 합류한 팀</h2><div style="display:flex;flex-wrap:wrap;gap:8px">${all.filter(s => s.new && s.rank !== '리서치 어시스턴트').map(who).join('')}</div>
       `;
     if (k === 'rel') ob.innerHTML = relGraph(S);

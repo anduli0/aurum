@@ -364,6 +364,8 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     write_json(API / "org" / "roster.json", ro)
     shutil.copy(COMPANY / "floors.json", API / "org" / "floors.json")
     shutil.copy(COMPANY / "floors_m.json", API / "org" / "floors_m.json")
+    import orgnews
+    write_json(API / "org" / "culture.json", {**(read_json(COMPANY / "culture.json") or {}), "hr_news": orgnews.items(t0.date().isoformat())})  # 인사 소식: 조직·배치 담당이 기록에서 모아 올린다
     events.write_day(t0.date(), real)
     for k in range(1, 6):  # 시연 시나리오가 있는 지난 날짜도 다시 볼 수 있게
         d = t0.date() - dt.timedelta(days=k)

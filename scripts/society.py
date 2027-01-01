@@ -23,6 +23,7 @@ import voice
 import chatter as talk
 import coach
 import hr
+import orgnews
 import rulebook
 import tf
 import people
@@ -1921,6 +1922,7 @@ def simulate(day, roster, stocks, cut=None):
         requests(D)
         rulebook.step(D)
         tf.step(D, room_busy)
+        orgnews.step(D)
         miru(D)
         habits.daily(D)
         socials(D)
