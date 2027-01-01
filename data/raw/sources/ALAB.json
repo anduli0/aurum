@@ -1,7 +1,7 @@
 {
- "at": "2027-01-01T21:11+09:00",
+ "at": "2027-01-01T22:37+09:00",
  "by": "alab_fin",
- "how": "self",
+ "how": "agent",
  "got": [
   {
    "id": "fedreg",
@@ -10,14 +10,6 @@
    "fact": "최근 60일 미국 연방관보에 반도체 수출통제 관련 문서가 16건 실렸다. 가장 최근 것은 2026-12-22자다.",
    "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
    "why": "아직 가격에 덜 비친 규제 변화"
-  },
-  {
-   "id": "fedpress",
-   "name": "연준 보도자료",
-   "publisher": "미국 연방준비제도",
-   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
-   "why": "정책과 감독의 움직임"
   },
   {
    "id": "finra",
@@ -29,5 +21,11 @@
   }
  ],
  "miss": [],
- "decision": {}
+ "decision": {
+  "pick": [
+   "fedreg",
+   "finra"
+  ],
+  "web": []
+ }
 }

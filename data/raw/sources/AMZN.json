@@ -1,23 +1,23 @@
 {
- "at": "2027-01-01T21:03+09:00",
+ "at": "2027-01-01T22:37+09:00",
  "by": "amzn_fin",
- "how": "self",
+ "how": "agent",
  "got": [
   {
-   "id": "finra",
-   "name": "일별 공매도 거래량",
-   "publisher": "미국 금융산업규제국(FINRA)",
-   "fact": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 41.0%다.",
-   "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
-   "why": "하락에 거는 거래가 늘었는지"
+   "id": "treasury",
+   "name": "국채 수익률 곡선",
+   "publisher": "미국 재무부",
+   "fact": "미국 국채 금리는 12/30/2026 기준 2년 4.83%, 10년 5.06%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+   "why": "할인율과 경기 신호"
   },
   {
-   "id": "fedpress",
-   "name": "연준 보도자료",
-   "publisher": "미국 연방준비제도",
-   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
-   "why": "정책과 감독의 움직임"
+   "id": "fred",
+   "name": "FRED 경제통계",
+   "publisher": "세인트루이스 연방준비은행",
+   "fact": "미국 10년 국채 금리: 2026-12-30 기준 5.06%, 그 전(2026-12-29)에는 5.07%였다.",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "why": "이 업종에 먼저 닿는 경제지표"
   },
   {
    "id": "fedreg",
@@ -26,8 +26,24 @@
    "fact": "최근 60일 미국 연방관보에 인공지능·디지털 플랫폼 관련 문서가 16건 실렸다. 가장 최근 것은 2026-12-29자다.",
    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
    "why": "아직 가격에 덜 비친 규제 변화"
+  },
+  {
+   "id": "finra",
+   "name": "일별 공매도 거래량",
+   "publisher": "미국 금융산업규제국(FINRA)",
+   "fact": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 41.0%다.",
+   "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
+   "why": "하락에 거는 거래가 늘었는지"
   }
  ],
  "miss": [],
- "decision": {}
+ "decision": {
+  "pick": [
+   "treasury",
+   "fred",
+   "fedreg",
+   "finra"
+  ],
+  "web": []
+ }
 }
