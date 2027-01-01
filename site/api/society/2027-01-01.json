@@ -1,8 +1,8 @@
 {
  "date": "2027-01-01",
  "label": "사내 시뮬레이션 (규칙 기반 에이전트). 시장 수치는 실제 수집 자료",
- "live": true,
- "as_of": "23:41",
+ "live": false,
+ "as_of": "24:00",
  "log": [
   {
    "t": "2027-01-01T06:41+09:00",
@@ -15074,6 +15074,26 @@
      ]
     }
    ]
+  },
+  {
+   "t": "2027-01-01T23:55+09:00",
+   "cat": "잡담",
+   "title": "천 조각 퍼즐 완성",
+   "body": "드디어 다 맞췄는데 조각 하나가 남습니다. 혹시 퍼즐 조각 잃어버리신 분 계시면 알려 주세요.",
+   "likes": 8,
+   "comments": [
+    "저도 궁금했어요."
+   ]
+  },
+  {
+   "t": "2027-01-01T23:55+09:00",
+   "cat": "제안",
+   "title": "감사본부장 보고 대기 표",
+   "body": "오후부터 비서실 문 앞에 보고 대기 순서와 시각을 적은 표를 붙입니다. 읽기 어려운 칸이 있으면 바로 알려 주십시오.",
+   "likes": 8,
+   "comments": [
+    "저도 궁금했어요."
+   ]
   }
  ],
  "meetings": [],
@@ -16588,7 +16608,272 @@
    "reach": 7
   }
  ],
- "relations": [],
+ "relations": [
+  {
+   "pair": [
+    "amd_sr",
+    "nvda_sr"
+   ],
+   "aff": 27.2,
+   "riv": 76.0,
+   "d_aff": -7.0,
+   "d_riv": 5.0,
+   "why": "다툰 뒤의 대화"
+  },
+  {
+   "pair": [
+    "alab_sr",
+    "nvda_sr"
+   ],
+   "aff": 19.9,
+   "riv": 82.0,
+   "d_aff": -7.0,
+   "d_riv": 5.0,
+   "why": "엔비디아 12개월 의견 의견 충돌"
+  },
+  {
+   "pair": [
+    "lly_sr",
+    "pfe_sr"
+   ],
+   "aff": 25.3,
+   "riv": 81,
+   "d_aff": -8.0,
+   "d_riv": 4,
+   "why": "일라이릴리 판단 의견 충돌"
+  },
+  {
+   "pair": [
+    "lab_0_r",
+    "lab_1_s"
+   ],
+   "aff": 67.1,
+   "riv": 4.0,
+   "d_aff": 10.5,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "brief_1",
+    "cafe_0"
+   ],
+   "aff": 46.0,
+   "riv": 4.0,
+   "d_aff": 9.4,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "ant_sr",
+    "head_growth"
+   ],
+   "aff": 89.3,
+   "riv": 8.5,
+   "d_aff": 6.6,
+   "d_riv": 2.5,
+   "why": "메신저로 위로"
+  },
+  {
+   "pair": [
+    "kr_biz",
+    "kr_sr"
+   ],
+   "aff": 77.1,
+   "riv": 6.0,
+   "d_aff": 9.0,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "macro_11",
+    "macro_4_ra"
+   ],
+   "aff": 74.1,
+   "riv": 4.0,
+   "d_aff": 9.0,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "stress_0",
+    "stress_1"
+   ],
+   "aff": 65.9,
+   "riv": 6.0,
+   "d_aff": 8.7,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "macro_7",
+    "macro_7_ra"
+   ],
+   "aff": 93.2,
+   "riv": 6.0,
+   "d_aff": 8.4,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "lab_intl_1",
+    "lab_intl_2"
+   ],
+   "aff": 93.8,
+   "riv": 16.0,
+   "d_aff": 8.4,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "sns_1_ra",
+    "sns_2_ra"
+   ],
+   "aff": 83.2,
+   "riv": 4.0,
+   "d_aff": 8.4,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "stress_2",
+    "stress_2_ra"
+   ],
+   "aff": 66.6,
+   "riv": 6.0,
+   "d_aff": 7.5,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "ant_sr",
+    "pltr_fin_ra"
+   ],
+   "aff": 59.7,
+   "riv": 4.0,
+   "d_aff": 7.4,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "jnj_fin",
+    "or_biz"
+   ],
+   "aff": 57.2,
+   "riv": 16.0,
+   "d_aff": 7.4,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "lab_6_r",
+    "lab_7_s"
+   ],
+   "aff": 62.1,
+   "riv": 4.0,
+   "d_aff": 7.1,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "lly_fin",
+    "lly_fin_ra"
+   ],
+   "aff": 62.7,
+   "riv": 6.0,
+   "d_aff": 6.9,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "macro_10_ra",
+    "oil_2_ra"
+   ],
+   "aff": 53.1,
+   "riv": 4.0,
+   "d_aff": 6.6,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "amd_fin_ra",
+    "mu_biz_ra"
+   ],
+   "aff": 53.4,
+   "riv": 4.0,
+   "d_aff": 6.6,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "lly_fin",
+    "lly_sr"
+   ],
+   "aff": 60.3,
+   "riv": 6.0,
+   "d_aff": 6.5,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "lab_7_r",
+    "lab_7_s"
+   ],
+   "aff": 68.9,
+   "riv": 6.0,
+   "d_aff": 6.5,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "oil_1_ra",
+    "oil_2_ra"
+   ],
+   "aff": 56.0,
+   "riv": 4.0,
+   "d_aff": 6.5,
+   "d_riv": 0.0,
+   "why": "점심"
+  },
+  {
+   "pair": [
+    "lab_1",
+    "lab_1_s"
+   ],
+   "aff": 96.6,
+   "riv": 6.0,
+   "d_aff": 6.2,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  },
+  {
+   "pair": [
+    "amzn_biz",
+    "msft_sr"
+   ],
+   "aff": 79.5,
+   "riv": 4.0,
+   "d_aff": 6.2,
+   "d_riv": 0.0,
+   "why": "커피챗"
+  }
+ ],
  "awards": null,
  "dissent": null,
  "ai": {
