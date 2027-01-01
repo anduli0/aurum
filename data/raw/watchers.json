@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T01:16:34+09:00",
+ "at": "2027-01-02T02:17:12+09:00",
  "sites": [
   {
    "name": "자산시장 종합 관측소",
@@ -17,7 +17,7 @@
    "name": "럭셔리 관측소",
    "url": "https://anduli0.github.io/gucci-intel-site/",
    "ok": true,
-   "as_of": "2027-01-01"
+   "as_of": "2027-01-02"
   },
   {
    "name": "금리 관측소",
@@ -141,29 +141,29 @@
   "confidence": 47
  },
  "luxury": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "groups": {
-   "Beauty": 10,
+   "Beauty": 11,
    "Gucci": 7,
-   "Hermes-Chanel": 6,
-   "Independents": 7,
-   "Jewelry": 7,
-   "Kering": 8,
-   "LVMH": 6
+   "Hermes-Chanel": 8,
+   "Independents": 10,
+   "Jewelry": 8,
+   "Kering": 10,
+   "LVMH": 8
   },
   "brands": [
    "Balenciaga",
    "Bottega Veneta",
    "Brunello Cucinelli",
-   "Bulgari",
    "Burberry",
-   "Cartier / Van Cleef & Arpels / Chanel",
+   "Cartier",
+   "Celine",
    "Chanel",
-   "Chanel Beauty",
+   "De Beers (A Diamond Is Forever)",
    "Dior",
    "Dior Beauty",
-   "Gucci",
-   "Guerlain"
+   "Emporio Armani",
+   "Extrait de parfum (category)"
   ]
  }
 }
