@@ -265,31 +265,42 @@ export async function searchStaff(q) {
   return INDEX.map(({ s, main, all }) => { let p = 0; for (const w of ws) { if (s.title.toLowerCase().includes(w)) p += 5; else if (main.includes(w)) p += 3; else if (all.includes(w)) p += 1; else return null; } return { s, p, hit: s.keywords.filter(k => ws.some(w => k.toLowerCase().includes(w))) }; })
     .filter(Boolean).sort((a, b) => b.p - a.p || b.s.power - a.s.power);
 }
+// 연관 추천: 한 줄 안의 말은 서로 바꿔 써도 찾는다
+const KIN = ['포상 시상 수상 우수 표창 금상 은상 동상 상패', '채용 면접 입사 신입 지원자 환영식', '인사 발령 승진 이동 임명 후임', '교육 강의 연수 강사', '회의 미팅 회의록 의견', '급여 연봉 수당 성과급 보너스 정산', '휴가 연차 반차 휴무 주말', '식당 점심 식단 메뉴 구내식당',
+  '반려 보완 재검토', '결재 승인 기안 검토', '신년 새해 신년사 시무식', '유가 원유 석유 정유 에너지', '금리 연준 채권 국채 통화정책', '반도체 메모리 칩 엔비디아 파운드리', '규정 사규 정관 취업규칙 컴플라이언스', '상담 고충 스트레스 조직문화', '퇴사 퇴직 이직 사직', '평가 성과 등급 고과', '신약 제약 바이오 임상', '예측 전망 확률 성적표'].map(x => x.split(' '));
+export const kin = w => w.length < 2 ? [] : [...new Set(KIN.filter(g => g.some(x => x.startsWith(w) || w.startsWith(x))).flat())].filter(x => x !== w);
 export function openSearch(q0 = '') {
   const HINT = ['유가', '트럼프', '반도체', '금리', '회계', '통계학 교수', '금융감독', '스타트업', '하버드', '신약'];
   openModal(`<div class="sheet-body"><h2 class="title" style="font-size:22px;margin:4px 0 12px">찾기</h2>
-    <input class="search-in" id="sq" type="search" placeholder="직원, 종목, 리포트, 공지, 사규, 화면 이름" aria-label="사이트 전체 검색" value="${esc(q0)}">
+    <input class="search-in" id="sq" type="search" placeholder="직원, 종목, 리포트, 공지, 영상, 사규" aria-label="사이트 전체 검색" value="${esc(q0)}">
     <div class="chips" style="margin:12px 0">${HINT.map(x => `<button data-hint="${x}">${x}</button>`).join('')}</div><div id="sr" aria-live="polite"></div></div>`, el => {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
     // 직원 말고도 화면, 종목, 리포트, 공지, 사규를 함께 찾는다
     const PAGES = [['빌딩', '#/'], ['사내 인트라넷', '#/company'], ['활동 일지', '#/company?tab=log'], ['사내 메신저', '#/company?tab=msg'], ['익명 게시판', '#/company?tab=board'], ['공지·브리핑', '#/company?tab=notice'], ['결재 기록', '#/company?tab=flow'], ['회의록·회의 녹화', '#/company?tab=minutes'],
       ['종목 보드', '#/stocks'], ['리포트', '#/reports'], ['성적표', '#/track'], ['정관·취업규칙·업무지침', '#/rules'], ['회사 소개', '#/about'], ['조직도·파워·평판·스트레스 순위', '#/org'], ['해외 지사', '#/world'], ['답신함', '#/inbox'], ['오너 서한', '#/owner'], ['초대 서한', '#/invite'], ['운영 현황', '#/status'], ['이용 가이드', '#/guide']];
-    const data = Promise.all([api('universe.json'), api('reports/index.json'), api('org/rules.json'), api('society/index.json').then(d => api(`society/${d.at(-1)}.json`)), api('society/pinned.json')].map(p => p.catch(() => null)));
+    const data = Promise.all([api('universe.json'), api('reports/index.json'), api('org/rules.json'), api('notices.json').catch(() => api('society/index.json').then(d => api(`society/${d.at(-1)}.json`)).then(x => x.notices)), api('recordings.json'), staff()].map(p => p.catch(() => null)));
     const link = (href, b, sub) => `<a class="sr-row" data-close href="${esc(href)}"><span><b>${esc(b)}</b>${sub ? `<br><span class="small muted">${esc(sub)}</span>` : ''}</span></a>`;
-    const others = async v => { const [uni, reps, rules, soc, pin] = await data, W = v.toLowerCase().split(/\s+/).filter(Boolean), hit = s => W.every(w => String(s).toLowerCase().includes(w)), sec = (t, L) => L.length ? `<h3 class="ph">${t} ${L.length}</h3>${L.slice(0, 8).join('')}` : '';
-      const nts = [...(pin || []), ...((soc?.notices || []).filter(n => Date.parse(n.t) <= Date.now()).reverse())].filter((n, k, a) => a.findIndex(x => x.t + x.title === n.t + n.title) === k);
-      return sec('화면', PAGES.filter(p => hit(p[0])).map(p => link(p[1], p[0])))
+    let vids = [];
+    const others = async v => { const [uni, reps, rules, nts, recs, S] = await data, W = v.toLowerCase().split(/\s+/).filter(Boolean), now = Date.now();
+      const has = (s, w) => s.includes(w), exact = s => { s = String(s).toLowerCase(); return W.every(w => has(s, w)); }, near = s => { s = String(s).toLowerCase(); return !exact(s) && W.every(w => [w, ...kin(w)].some(k => has(s, k))); };
+      const sec = (t, L) => L.length ? `<h3 class="ph">${t} ${L.length}</h3>${L.slice(0, 8).join('')}` : ''; vids = (recs || []).filter(e => Date.parse(e.t) <= now);
+      const film = e => `${e.title} ${e.kind || ''} ${e.type === 'ceremony' ? '행사' : ''} ${/시상|우수 직원/.test(e.title) ? '포상 시상 수상' : ''} ${v.length > 1 ? '영상 녹화' : ''} ${S?.get(e.by)?.title || ''}`;
+      const all = hit => sec('화면', PAGES.filter(p => hit(p[0])).map(p => link(p[1], p[0])))
+        + sec('영상', vids.filter(e => hit(film(e))).map(e => `<button class="sr-row" data-vid="${vids.indexOf(e)}"><span><b>${esc(e.title)}</b> <span class="tag vid">▶ 영상</span><br><span class="small muted">${kstTime(e.t)} · 주재 ${esc(S?.get(e.by)?.title || '')}</span></span></button>`))
         + sec('종목', (uni?.stocks || []).filter(s => hit([s.name, s.en, s.ticker].join(' '))).map(s => link(`#/stock/${s.ticker}`, s.name, `${s.ticker} · ${s.exchange}`)))
         + sec('리포트', (reps || []).filter(r => hit([r.title, r.kind_name, (r.tickers || []).join(' ')].join(' '))).map(r => link(`#/report/${r.id}`, r.title, `${r.kind_name} · ${r.date}`)))
-        + sec('공지', nts.filter(n => hit(n.title + ' ' + n.body)).map(n => link(`#/company?tab=notice&d=${n.t.slice(0, 10)}&n=${encodeURIComponent(n.t + n.title)}`, n.title.replace(/^\[[^\]]+\]\s*/, ''), `${n.t.slice(5, 10).replace('-', '.')} · ${n.body.slice(0, 50)}`)))
-        + sec('사규', (rules?.books || []).flatMap(b => b.chapters.flatMap(c => c.articles.filter(a => hit(a.join(' '))).map(a => link(`#/rules?a=${encodeURIComponent(b.id + '~' + a[0])}`, `${b.name} ${a[0]}`, a[1].slice(0, 60)))))); };
+        + sec('공지', (nts || []).filter(n => Date.parse(n.t) <= now && hit(n.title + ' ' + n.body)).map(n => link(`#/company?tab=notice&d=${n.t.slice(0, 10)}&n=${encodeURIComponent(n.t + n.title)}`, n.title.replace(/^\[[^\]]+\]\s*/, ''), `${n.t.slice(5, 10).replace('-', '.')} · ${n.body.slice(0, 50)}`)))
+        + sec('사규', (rules?.books || []).flatMap(b => b.chapters.flatMap(c => c.articles.filter(a => hit(a.join(' '))).map(a => link(`#/rules?a=${encodeURIComponent(b.id + '~' + a[0])}`, `${b.name} ${a[0]}`, a[1].slice(0, 60))))));
+      const words = [...new Set(W.flatMap(kin))].slice(0, 6); return [all(exact), all(near), words.length ? `<div class="chips" style="margin:4px 0 8px"><span class="small muted">연관</span>${words.map(x => `<button data-hint="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : '']; };
     const run = async () => {
-      const l = await searchStaff(i.value), v = i.value.trim(), more = v ? await others(v) : '';
+      const l = await searchStaff(i.value), v = i.value.trim(), [more, rel, words] = v ? await others(v) : ['', '', '']; if (v !== i.value.trim()) return;
       const S = await staff(), mine = [...S.values()].filter(s => fav.has(s.id));
       out.innerHTML = !v ? `<h3 class="ph">관심 직원 ${mine.length}</h3>` + (mine.map(s => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span></span></button>`).join('') || '<p class="small muted">프로필에서 ☆을 누르면 여기에 모입니다.</p>')
-        : l.length || more ? more + (l.length ? `<h3 class="ph">직원 ${l.length}</h3>` : '') + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('')
+        : l.length || more || rel ? words + more + (l.length ? `<h3 class="ph">직원 ${l.length}</h3>` : '') + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('') + (rel ? `<h3 class="sec" style="margin-top:22px">연관 추천</h3>${rel}` : '')
         : `<div class="empty"><b>"${esc(v)}"에 맞는 것이 없습니다</b>다른 낱말로 찾아 보세요.</div>`;
     };
+    out.addEventListener('click', async e => { const b = e.target.closest('[data-vid]'), h = e.target.closest('[data-hint]'); if (h) { i.value = h.dataset.hint; return run(); } if (!b) return;
+      const x = vids[+b.dataset.vid], f = await api(`events/${x.t.slice(0, 10)}.json`).catch(() => null), ev = f?.demo.find(k => k.t === x.t && k.actor === x.by && k.type === x.type && k.dlg); if (ev) (await import('./meeting.js')).playEvent(ev, await staff()); });
     out.addEventListener('click', e => { if (e.target.closest('a.sr-row')?.getAttribute('href') === location.hash) dispatchEvent(new HashChangeEvent('hashchange')); }); // 보던 화면 안의 글을 골라도 그 글로 간다
     i.oninput = run; el.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { i.value = b.dataset.hint; run(); i.focus(); });
     run(); i.focus();

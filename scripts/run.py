@@ -374,6 +374,11 @@ def export(t0, uni, scores, bt, notes, log, col, real):
             board.append({"t": f"{f.stem}T06:40+09:00", "title": b["title"], "cat": "브리핑", "body": "", "brief": True})
         board += [{"t": x["t"], "title": f"[교육] {x['title']}", "cat": "교육", "body": f"{x['kind']} 교육. 대상 {x['target']}, 강사 {x['lecturer']}, {x['n']}명 참석."} for x in d.get("trainings", []) if not any(x["title"] in n["title"] for n in N)]
     write_json(API / "notices.json", sorted(board, key=lambda n: n["t"], reverse=True))
+    vids = []  # 찾기에서 쓰는 영상 목록: 행사는 모두, 회의·교육·면접은 최근 30일 치
+    for k, f in enumerate(sorted((DATA / "events").glob("20*.json"), reverse=True)):
+        vids += [{"t": e["t"], "type": e["type"], "title": e.get("title") or "회의", "by": e["actor"], **({"kind": e["kind"]} if e.get("kind") else {})} for e in (read_json(f) or {}).get("demo", [])
+                 if e.get("dlg") and (e["type"] == "ceremony" or k < 30 and e["type"] == "meeting" and (e.get("kind") != "면접" or e.get("rec")))]
+    write_json(API / "recordings.json", sorted(vids, key=lambda e: e["t"], reverse=True))
     import invite
     invite.export()  # 초대장 목록(해시)과 서한 본문
     w = read_json(DATA / "raw" / "weather.json")

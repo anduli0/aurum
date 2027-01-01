@@ -922,7 +922,7 @@ def newyear(D):
     k = lambda i: sum(map(ord, i)) % 3
     wish = {i: tone(i, W[0][k(i)], W[1][k(i)], W[2][k(i)]) for i in ("vc", "cio", "ce", "qh", "lab_head", "audit_head", "hr_0") if i in S}
     if (day.month, day.day) == (1, 1):
-        D.notices.append({"t": at(day, 9 * 60), "cat": "신년사", "pin": (day + dt.timedelta(days=9)).isoformat(), "title": f"[신년사] {day.year}년을 열며", "body": f"회장입니다. {fact} 맞힌 것보다 틀린 것을 지우지 않은 것이 우리의 자산입니다. 올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적겠습니다. {S['chairman']['name']} 드림. 시무식은 {first.month}월 {first.day}일 09:10 11층 AURUM 홀에서 엽니다."})
+        D.notices.append({"t": at(day, 9 * 60), "cat": "신년사", "by": pen(D, "chairman", 8 * 60 + 20, "신년사"), "pin": (day + dt.timedelta(days=9)).isoformat(), "title": f"[신년사] {day.year}년을 열며", "body": f"회장입니다. {fact} 맞힌 것보다 틀린 것을 지우지 않은 것이 우리의 자산입니다. 올해도 틀리면 틀렸다고 적고, 모르면 모른다고 적겠습니다. {S['chairman']['name']} 드림. 시무식은 {first.month}월 {first.day}일 09:10 11층 AURUM 홀에서 엽니다."})
         D.say(9 * 60, "행사", f"회장이 {day.year}년 신년사를 냈다. 시무식은 {first.month}월 {first.day}일 아침 AURUM 홀에서 연다.", ["chairman"])
         mem = ["chairman"] + list(wish)
         D.dm(9 * 60 + 6, "chairman", None, [("chairman", "새해입니다. 신년사는 공지에 올렸습니다. 올해도 숫자로 말합시다.")] + [(i, w) for i, w in wish.items()], ch="grp:새해-chairman", members=mem)
@@ -979,7 +979,7 @@ def occasions(D):
             body = (f"회장입니다. {q}분기를 닫고 적습니다. 같은 산식으로 되짚어 채점한 방향 적중률은 {o['hit']}%, 예상 범위에 든 비율은 {o['cover']}%입니다. "
                     + ("범위에 든 비율이 절반에 가까운 것은 우리가 폭을 정직하게 잡고 있다는 뜻입니다. " if abs(o["cover"] - 50) <= 5 else "범위에 든 비율이 절반에서 멀어졌습니다. 폭을 다시 봐야 합니다. ")
                     + "잘 맞힌 분기보다 틀린 이유를 적어 둔 분기가 오래 남습니다. 이번 분기에도 틀리면 틀렸다고 적읍시다.")
-            D.notices.append({"t": at(day, 9 * 60), "cat": "서한", "title": f"[회장 서한] {day.year}년 {q}분기를 닫으며", "body": body})
+            D.notices.append({"t": at(day, 9 * 60), "cat": "서한", "by": pen(D, "chairman", 8 * 60 + 20, "분기 서한"), "title": f"[회장 서한] {day.year}년 {q}분기를 닫으며", "body": body})
             if D.tr["vc"]["E"] + D.tr["vc"]["A"] > .9:
                 D.dm(9 * 60 + 20, "vc", "chairman", [("vc", "서한 읽었습니다. 틀린 이유를 적자는 말, 본부 회의에서 한 번 더 하겠습니다."), ("chairman", "그렇게 하세요. 길게 말할 것 없습니다.")])
             D.say(9 * 60, "행사", f"회장이 {q}분기를 닫는 서한을 냈다.", ["chairman"])
@@ -1115,7 +1115,7 @@ def awards(D):
         D.say(m0, "포상", f"{D.day.month}월 시상식이 11F AURUM 홀에서 열렸다. " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + f". {len(crowd)}명이 함께 축하했다.", top)
     for i in A:
         A[i]["month"] = 0
-    D.notices.append({"t": at(D.day, 1000), "cat": "포상", "title": f"[포상] {D.day.month}월 우수 직원 금·은·동상", "body": " / ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ". 수상자에게 파워 가산점이 붙어 다음 달 회의 발언 순서와 리포트 게재 순서에 반영된다."})
+    D.notices.append({"t": at(D.day, 1000), "cat": "포상", "by": pen(D, "chairman", 985, "우수 직원 공지", routine=True), "title": f"[포상] {D.day.month}월 우수 직원 금·은·동상", "body": " / ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ". 수상자에게 파워 가산점이 붙어 다음 달 회의 발언 순서와 리포트 게재 순서에 반영된다."})
     D.say(pick_m, "포상", f"{D.day.month}월 시상식: " + ", ".join(f"{m} {S[i]['title']}" for m, i, _ in medals) + ".", top)
     return rec
 
@@ -1697,6 +1697,16 @@ def habit(s, x):
 
 SECRETARY = {"chairman": "chair_sec1", "vc": "vc_sec1", "lab_head": "lab_sec1", "audit_head": "audit_sec1",
              "cio": "vc_sec2", "ce": "vc_sec2", "qh": "vc_sec2", "hr_0": "vc_sec2"}
+
+
+def pen(D, boss, m, what, routine=False):
+    """윗사람 이름으로 나가는 공지를 누가 쓰나. 늘 나가는 공지는 비서가 쓴다. 서한은 말하기 좋아하는 사람이면 직접, 꼼꼼한 사람이면 비서의 초안을 고쳐서, 나머지는 비서에게 맡긴다."""
+    S, sec = D.S, "chair_sec3" if boss == "chairman" else SECRETARY.get(boss)
+    if sec not in S or not D.free(sec, m, m + 5) or (not routine and D.tr[boss]["E"] > .6):
+        return S[boss]["title"]
+    own = not routine and D.tr[boss]["C"] > .6
+    D.dm(m, sec, boss, [(sec, f"{what} 초안 올립니다. 보시고 말씀 주십시오." if own else f"{what} 써 두었습니다. 이대로 올려도 될까요?"), (boss, "몇 군데 고쳤습니다. 고친 대로 올리세요." if own else "그대로 올리세요.")])
+    return f"{S[sec]['title']} 초안, {S[boss]['title']} 수정" if own else S[sec]["title"]
 
 
 def secretaries(D):

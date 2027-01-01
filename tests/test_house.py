@@ -33,5 +33,21 @@ class HouseTest(unittest.TestCase):
             self.assertTrue(.7 <= x["q"] <= 1.3 and -2 <= x["adj"] <= 2)
 
 
+class PenTest(unittest.TestCase):
+    """윗사람 이름의 공지를 누가 쓰나: 성격과 공지의 종류를 따른다."""
+    def who(self, E, C, routine=False, free=True):
+        from types import SimpleNamespace as N
+        import society
+        sent = []
+        D = N(S={"chairman": {"title": "회장"}, "chair_sec3": {"title": "업무 보고 비서"}}, tr={"chairman": {"E": E, "C": C}}, free=lambda *a: free, dm=lambda *a, **k: sent.append(a))
+        return society.pen(D, "chairman", 500, "서한", routine), len(sent)
+
+    def test_pen(self):
+        self.assertEqual(self.who(.75, .5), ("회장", 0))
+        self.assertEqual(self.who(.5, .75), ("업무 보고 비서 초안, 회장 수정", 1))
+        self.assertEqual(self.who(.5, .5), ("업무 보고 비서", 1))
+        self.assertEqual(self.who(.75, .75, routine=True), ("업무 보고 비서", 1))
+        self.assertEqual(self.who(.5, .5, free=False), ("회장", 0))  # 비서가 자리에 없으면 직접 쓴다
+
 if __name__ == "__main__":
     unittest.main()
