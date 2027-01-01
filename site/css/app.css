@@ -400,7 +400,7 @@ img, svg, canvas, table { max-width: 100%; }
   .feed li { grid-template-columns: 40px 10px 1fr; font-size: 15.5px; }
   .co-bar select { min-height: 38px; }
   .sheet { max-height: calc(100vh - 80px); }
-  .pop { left: 8px !important; right: 8px; width: auto !important; top: auto !important; bottom: calc(68px + env(safe-area-inset-bottom)); max-height: 60vh; }
+  .pop { left: 8px !important; right: 8px; width: auto !important; top: auto !important; bottom: calc(68px + env(safe-area-inset-bottom)); max-height: calc(100vh - 220px); }
   .zoom { display: flex !important; }
 }
 .zoom { display: none; gap: 6px; }
@@ -540,6 +540,7 @@ h1.title[lang="en"] { font: 400 46px/1.15 "Pinyon Script", "Cormorant Garamond",
 #page { display: contents; }
 /* 휴대폰: 머리줄과 아래 메뉴는 제자리에 있고 가운데(#page)만 움직인다. 빠르게 밀거나 끝에서 튕겨도 흔들리지 않는다 */
 @media (max-width: 760px) {
+  html, body { overscroll-behavior: none; } .pop, .sheet, .modal { overscroll-behavior: contain; }
   body { position: fixed; inset: 0; min-height: 0; padding-bottom: 0; overflow: hidden; }
   #page { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior-y: contain; }
   #page > * { flex-shrink: 0; } #page > main { flex: 1 0 auto; }

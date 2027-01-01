@@ -216,6 +216,21 @@ export function popover(html, x, y) {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const p = document.getElementById('pop'); if (p) p.hidden = true; } });
 window.addEventListener('hashchange', () => { const p = document.getElementById('pop'); if (p) p.hidden = true; });
 
+// 휴대폰: 더 움직일 것이 없는 곳(머리줄, 아래 메뉴, 떠 있는 작은 창)을 밀면 화면 전체가 고무줄처럼 당겨진다. 그런 밀기는 먹지 않게 한다
+let T0 = null;
+document.addEventListener('touchstart', e => { T0 = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (!T0 || e.touches.length !== 1 || !e.cancelable || pager() === document.scrollingElement || e.target.closest?.('input, textarea, select')) return;
+  const dx = e.touches[0].clientX - T0[0], dy = e.touches[0].clientY - T0[1], side = Math.abs(dx) > Math.abs(dy);
+  for (let n = e.target; n && n !== document.body; n = n.parentElement) {
+    const c = getComputedStyle(n), room = side ? n.scrollWidth - n.clientWidth : n.scrollHeight - n.clientHeight;
+    if (!/auto|scroll/.test(side ? c.overflowX : c.overflowY) || room < 1) continue;
+    const at = side ? n.scrollLeft : n.scrollTop, go = side ? dx : dy;
+    if (go > 0 ? at > 0 : at < room - 1) return; // 그 방향으로 더 움직일 수 있는 것이 있으면 그대로 둔다
+  }
+  e.preventDefault();
+}, { passive: false });
+
 // 이름, 직함, 업무 키워드, 학교, 전공, 경력, 성격, 종목으로 찾는다. 단어를 여러 개 적으면 모두 맞는 사람만 남긴다
 let INDEX = null;
 export async function searchStaff(q) {
