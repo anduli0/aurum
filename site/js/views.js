@@ -241,6 +241,7 @@ function md(src, sources) {
 export async function viewReport(main, id) {
   let r, uni; const S = await staff();
   try { [r, uni] = await Promise.all([api(`reports/${id}.json`), api('universe.json')]); } catch (e) { return loadErr(main, `${id}: ${e.message}`); }
+  r.approval.sort((a, b) => /^전결/.test(a.step) - /^전결/.test(b.step)); // 협조는 중간 경로, 전결이 마지막이다
   const body = r.body.split('\n## 출처')[0];
   let html = md(body);
   const fc = r.chart ? await api(`forecast/${r.chart}.json`).catch(() => null) : null;

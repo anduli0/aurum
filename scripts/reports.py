@@ -537,6 +537,7 @@ def personal(s, author, A, heard, tone, head, verdict, day):
             {"who": author["id"], "step": "자체 퇴고 (금지 표현 검사)", "result": "수정" if hits else "통과", "note": f"금지 표현 {len(hits)}건" + (f": {', '.join(hits)}" if hits else "")}]
     for step, res, note_ in verdict:
         appr.append({"who": head if "과장" in step else "comp_1", "step": ("전결" if "과장" in step and res != "반려" else "검토" if "과장" in step else "협조 (컴플라이언스)") + " (사내 시뮬레이션)", "result": res, "note": f"{step}: {note_}"})  # 개인 리포트는 과장 전결
+    appr.sort(key=lambda a: a["step"].startswith("전결"))  # 협조는 중간 경로, 전결이 마지막이다 (오너 지시)
     rid = f"personal-{t.lower()}-{day.isoformat()}-{author['id']}"
     p = DATA / "reports" / "personal" / f"{rid}.json"
     if p.exists():

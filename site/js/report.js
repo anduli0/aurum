@@ -12,7 +12,7 @@ const READ = ['과묵함', '조용함', '분석적', '꼼꼼함', '신중함', '
 const takes = s => { const p = s?.personality || [], n = p.filter(x => READ.includes(x)).length - p.filter(x => HEAR.includes(x)).length; return n > 0 ? 'read' : n < 0 ? 'hear' : 'along'; };
 const gist = d => (d.draft || d.body || '').replace(/^핵심 요약:\s*/, '').replace(/\s*\[\d+\]/g, '').split(/(?<=다\.)\s/)[0].slice(0, 130);
 function script(d, S) {
-  const st = d.steps || d.approval, au = d.author, rv = d.reviewer || st.find(s => /검토/.test(s.step))?.who, scenes = [], lines = []; let t = .4;
+  const st = [...(d.steps || d.approval)].sort((a, b) => /^전결/.test(a.step) - /^전결/.test(b.step)), au = d.author, rv = d.reviewer || st.find(s => /검토/.test(s.step))?.who, scenes = [], lines = []; let t = .4;
   { const g = gist(d), sc = { role: '기안', step: st[0] || {}, host: au, guest: null, edit: true, s: t, marks: [] }; t += 1; // 기안: 자기 자리에서 초안을 쓴다
     const l = { id: au, text: `초안을 씁니다. ${d.title}`, s: t, e: t + 4 + g.length * .03, sc, mark: { before: '', after: `${d.title}. ${g}` } }; sc.marks.push(l); lines.push(l); t = l.e + .5; sc.out = t; sc.e = t + .4; t = sc.e + .3; scenes.push(sc); }
   for (let s of st) {
@@ -34,7 +34,7 @@ function script(d, S) {
       for (const [w, x] of rest) say(who(w), x);
     }
     if (role !== '수정') fix();
-    if (/결재|협조/.test(role) && s.result !== '보완 요청') { sc.stamp = t; t += 1.8; }
+    if (/결재|전결|협조/.test(role) && s.result !== '보완 요청') { sc.stamp = t; t += 1.8; }
     sc.out = t; t += OUT; sc.e = t; t += .3; scenes.push(sc);
   }
   return { scenes, P: { lines, end: t } };
