@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T16:13+09:00",
+ "at": "2027-01-01T16:03+09:00",
  "fin": {
   "annualFreeCashFlow": [
    [
@@ -170,28 +170,6 @@
     "USD"
    ]
   ],
-  "annualOperatingIncome": [
-   [
-    "2022-12-31",
-    38117000000.0,
-    "USD"
-   ],
-   [
-    "2023-12-31",
-    4417000000.0,
-    "USD"
-   ],
-   [
-    "2024-12-31",
-    14938000000.0,
-    "USD"
-   ],
-   [
-    "2025-12-31",
-    17407000000.0,
-    "USD"
-   ]
-  ],
   "annualTotalDebt": [
    [
     "2022-12-31",
@@ -214,6 +192,28 @@
     "USD"
    ]
   ],
+  "annualOperatingIncome": [
+   [
+    "2022-12-31",
+    38117000000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    4417000000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    14938000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    17407000000.0,
+    "USD"
+   ]
+  ],
   "annualRepurchaseOfCapitalStock": [
    [
     "2022-12-31",
@@ -228,28 +228,6 @@
    [
     "2024-12-31",
     0.0,
-    "USD"
-   ]
-  ],
-  "annualCapitalExpenditure": [
-   [
-    "2022-12-31",
-    -3236000000.0,
-    "USD"
-   ],
-   [
-    "2023-12-31",
-    -3907000000.0,
-    "USD"
-   ],
-   [
-    "2024-12-31",
-    -2909000000.0,
-    "USD"
-   ],
-   [
-    "2025-12-31",
-    -2629000000.0,
     "USD"
    ]
   ],
@@ -272,6 +250,28 @@
    [
     "2025-12-31",
     62579000000.0,
+    "USD"
+   ]
+  ],
+  "annualCapitalExpenditure": [
+   [
+    "2022-12-31",
+    -3236000000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    -3907000000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    -2909000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    -2629000000.0,
     "USD"
    ]
   ],
@@ -302,33 +302,6 @@
     "USD"
    ]
   ],
-  "quarterlyTotalDebt": [
-   [
-    "2025-09-30",
-    60848000000.0,
-    "USD"
-   ],
-   [
-    "2025-12-31",
-    63961000000.0,
-    "USD"
-   ],
-   [
-    "2026-03-31",
-    63730000000.0,
-    "USD"
-   ],
-   [
-    "2026-06-30",
-    63194000000.0,
-    "USD"
-   ],
-   [
-    "2026-09-30",
-    62671000000.0,
-    "USD"
-   ]
-  ],
   "quarterlyCashAndCashEquivalents": [
    [
     "2025-09-30",
@@ -356,25 +329,30 @@
     "USD"
    ]
   ],
-  "annualResearchAndDevelopment": [
+  "quarterlyTotalDebt": [
    [
-    "2022-12-31",
-    11428000000.0,
-    "USD"
-   ],
-   [
-    "2023-12-31",
-    10679000000.0,
-    "USD"
-   ],
-   [
-    "2024-12-31",
-    10822000000.0,
+    "2025-09-30",
+    60848000000.0,
     "USD"
    ],
    [
     "2025-12-31",
-    10437000000.0,
+    63961000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    63730000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    63194000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    62671000000.0,
     "USD"
    ]
   ],
@@ -397,6 +375,28 @@
    [
     "2025-12-31",
     11704000000.0,
+    "USD"
+   ]
+  ],
+  "annualResearchAndDevelopment": [
+   [
+    "2022-12-31",
+    11428000000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    10679000000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    10822000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    10437000000.0,
     "USD"
    ]
   ],
@@ -613,8 +613,13 @@
    "links": []
   },
   "실적·가이던스": {
-   "n": 16,
+   "n": 12,
    "links": [
+    {
+     "at": "2026-12-31T11:39+00:00",
+     "source": "scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSFFjU0Q0WjdndDR0NGFKOHNLeUlITDVUX0lBR2tSMGMxcHRNLWkxOTA2VzRTYzFjSFh0N0hkTTh1REFIY0MteUdGazhxdDFHSlJzcjZtd2RUelphUjdQQzdHZ0RZejRwX0g4THJJQVRycnF1NTVFcjZnMVVUQVVha3JtTWRYQWZ3X1ZaYUdYbWV0Si01eFdxWU9xdEtjZXBRWGtMUHFZdklsd21RSUxrYWtFLUs?oc=5"
+    },
     {
      "at": "2026-12-29T11:48+00:00",
      "source": "Trefis",
@@ -624,16 +629,11 @@
      "at": "2026-12-27T08:00+00:00",
      "source": "24/7 Wall St.",
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTUJPYTlsQlljbXN0V2YxbzN0eUhJVk5ZaHZLeDR5cVBSb1VtbXA2bng2eDgxSkRiUklNWDRmazI0U3R1TGh2aTFOVi1PZUhIb0xjcGlPNG1yZEhzT1FiaDBzNllqbzZQVzFyOGhTUFEzRV9nbHNhMVlOb005M2p3cUhRdDI4MUpNeUtSN29tcVg?oc=5"
-    },
-    {
-     "at": "2026-12-25T08:00+00:00",
-     "source": "LiteFinance",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQ1ZyLVdYVDVNaE1MUThWNENrNXFhaW5mS01QSTg2NkYzd3JPaEt1U0VsMF9aakJEOG95MVBINGxPZnBqdm93eUVhNjlYRFJHMUxwR1U2ZElWeDZZUHp0dHhoUXp4bmFGZ0Q0Zmd6Mk1TNmhJU1Ewdmk4cC1vS2ZCYk5NSGxqOEtTSFUxN0U0NlBJSFpjd0FpNTR3?oc=5"
     }
    ]
   },
   "신기술·산업": {
-   "n": 16,
+   "n": 11,
    "links": [
     {
      "at": "2026-12-30T18:15+00:00",
@@ -668,5 +668,5 @@
    ]
   }
  },
- "news_n": 65
+ "news_n": 61
 }

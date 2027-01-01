@@ -417,7 +417,7 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 104억 달러, 매출의 16.7%. 최근 14일 관련 보도 16건을 분류했다.",
+   "note": "연구개발비 104억 달러, 매출의 16.7%. 최근 14일 관련 보도 11건을 분류했다.",
    "links": [
     {
      "at": "2026-12-30T18:15+00:00",
@@ -439,8 +439,13 @@
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 166억 달러, 1년 전보다 0% 줄었다. 최근 14일 관련 보도 16건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 166억 달러, 1년 전보다 0% 줄었다. 최근 14일 관련 보도 12건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
+    {
+     "at": "2026-12-31T11:39+00:00",
+     "source": "scanx.trade",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSFFjU0Q0WjdndDR0NGFKOHNLeUlITDVUX0lBR2tSMGMxcHRNLWkxOTA2VzRTYzFjSFh0N0hkTTh1REFIY0MteUdGazhxdDFHSlJzcjZtd2RUelphUjdQQzdHZ0RZejRwX0g4THJJQVRycnF1NTVFcjZnMVVUQVVha3JtTWRYQWZ3X1ZaYUdYbWV0Si01eFdxWU9xdEtjZXBRWGtMUHFZdklsd21RSUxrYWtFLUs?oc=5"
+    },
     {
      "at": "2026-12-29T11:48+00:00",
      "source": "Trefis",
@@ -450,18 +455,13 @@
      "at": "2026-12-27T08:00+00:00",
      "source": "24/7 Wall St.",
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTUJPYTlsQlljbXN0V2YxbzN0eUhJVk5ZaHZLeDR5cVBSb1VtbXA2bng2eDgxSkRiUklNWDRmazI0U3R1TGh2aTFOVi1PZUhIb0xjcGlPNG1yZEhzT1FiaDBzNllqbzZQVzFyOGhTUFEzRV9nbHNhMVlOb005M2p3cUhRdDI4MUpNeUtSN29tcVg?oc=5"
-    },
-    {
-     "at": "2026-12-25T08:00+00:00",
-     "source": "LiteFinance",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQ1ZyLVdYVDVNaE1MUThWNENrNXFhaW5mS01QSTg2NkYzd3JPaEt1U0VsMF9aakJEOG95MVBINGxPZnBqdm93eUVhNjlYRFJHMUxwR1U2ZElWeDZZUHp0dHhoUXp4bmFGZ0Q0Zmd6Mk1TNmhJU1Ewdmk4cC1vS2ZCYk5NSGxqOEtTSFUxN0U0NlBJSFpjd0FpNTR3?oc=5"
     }
    ]
   },
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 65건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 61건으로 흐름만 봤다.",
    "links": []
   },
   {
