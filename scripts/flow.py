@@ -46,6 +46,7 @@ def _enrich(f):
     """검토와 결재에서 쓸 것: 재무 근거, 인사이트 질문거리, 상사의 스타일과 지난 지적."""
     import coach
     f["coach"] = [coach.brief(f[w], f["author"], f["id"]) for w in ("reviewer", "approver")]
+    f["pen"] = {w: coach.pen(f[w]) for w in ("author", "reviewer", "approver")}  # 글과 말은 그 사람의 글버릇대로 (docs/voice-style.md A-2)
     if f["kind"] == "notes" and "ask" not in f and f["tickers"]:
         import evidence
         s = next((x for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] == f["tickers"][0]), None)
@@ -224,7 +225,7 @@ def _sign(f, banned):
     import coach
     n, boss = sum(len(s.get("changes", [])) for s in f["steps"]), f["approver"]
     x = _question(f, boss)
-    talk = [["author", coach.STYLES[coach.style(boss)][4] + " " + f["title"].split(", ", 1)[-1] + "."]]
+    talk = [["author", coach.STYLES[coach.style(boss)][4] + f" 결론은 한 줄입니다. '{f['title']}'"]]
     talk += [["approver", x["q"]], ["author", x["a"]]] if x else [["approver", f"검토에서 {n}건을 고쳤군요. 남은 걱정은 없습니까?" if n else "고친 곳이 없네요. 검토자는 뭐라던가요?"], ["author", "확인하지 못한 것은 본문에 못 했다고 적었습니다." if n else "막히는 곳이 없다고 했습니다."]]
     return {"result": "결재", "note": (f"고친 곳 {n}건을 확인하고" if n else "고친 곳 없이 올라온 것을 읽고") + (", 물음에 한 답을 본문에 적게 한 뒤 결재했다" if x else " 결재했다"), "talk": talk + [["approver", coach.line(boss, 6, f["id"])]], **({"qa": x} if x else {})}
 

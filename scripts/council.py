@@ -222,7 +222,8 @@ def judge(D, i, used, focus=None, want=None):
         ts = sorted((x["ticker"] for x in D.soc.stocks), key=lambda t: -_day(t))[:4]
         cand = [stock(D, t) for t in ts]
     cand += [macro(k) for k in ("US10Y", "VIX", "SPX", "DXY", "GOLD")]
-    return (want and next((c for c in cand if c and c["key"] == want), None)) or next((c for c in cand if c and c["key"] not in used), None)
+    x = (want and next((c for c in cand if c and c["key"] == want), None)) or next((c for c in cand if c and c["key"] not in used), None)
+    return x and {"dec": f"{x['subj']}에 관한 판단 기록", "do": f"{x['subj']} 다음 주에 다시 확인", **x}  # 차트·퀀트·산업·섹터 쪽 판단에는 결정과 할 일이 따로 없다
 
 
 def script(D, e):

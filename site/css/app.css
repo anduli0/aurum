@@ -696,3 +696,14 @@ select, select option { scrollbar-color: #c9a24b #f6f3ea; scrollbar-width: thin;
 .modal { z-index: 96; } .pop { z-index: 97; } /* 한눈에 보기(90) 위에 프로필, 프로필 위에 작은 창 */
 /* 한눈에 보기: 스크롤바를 보이지 않는다 */
 html:has(body.noscroll) { scrollbar-width: none; } /* html 에 overflow: hidden 을 걸면 아이폰에서 하단 메뉴가 떠오른다 */ html:has(body.noscroll)::-webkit-scrollbar, .floor-wrap.all .office-stage::-webkit-scrollbar { display: none; } .floor-wrap.all .office-stage { scrollbar-width: none; }
+/* 휴대폰의 펼친 메뉴: 남색 머리줄 위에서 읽히는 글자색 */
+@media (max-width: 760px) { body.menu-open .top .menu a { color: #f4ead0; border-color: rgba(226,194,122,.45); background: rgba(255,255,255,.06); } body.menu-open .top .menu a.on { color: #14213d; background: #e2c27a; border-color: #e2c27a; font-weight: 600; } }
+.cv .cv-m { opacity: .9; } .cv .cv-m .num { color: var(--faint); }
+/* 공지·브리핑: 갈래 단추와 접히는 글 */
+.news-t { margin-bottom: 14px; } .news-i { margin-bottom: 10px; } .news-i > summary { display: flex; align-items: center; gap: 10px; } .news-i > summary b { flex: 1; min-width: 0; font-size: 17px; line-height: 1.4; } .news-b { padding: 4px 16px 14px; } .news-b p { margin: 8px 0; }
+.who-l { list-style: none; margin: 4px 0 0; padding: 0; } .who-l li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); } .who-l li:last-child { border: 0; } .who-l span { color: var(--dim); font-size: 15px; } .who-l em { font-style: normal; color: var(--acc2); }
+/* 대댓글 */
+.cm .re { list-style: none; margin: 4px 0 6px; padding: 2px 0 2px 14px; border-left: 2px solid var(--line2); font-size: 14px; } .cm .re li::before { content: '↳ '; color: var(--faint); }
+/* 사내 공지의 면접 녹화 */
+.recs { margin: 12px 0 4px; border-top: 1px dashed var(--line2); padding-top: 10px; } .recs-h { font-size: 15.5px; }
+.recs [data-iv] { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); } .recs [data-iv] span { display: flex; gap: 6px; } .recs .btn.sm { padding: 7px 12px; font-size: 14.5px; }

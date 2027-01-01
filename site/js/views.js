@@ -1,4 +1,4 @@
-import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after } from './util.js';
+import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after } from './util.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => String(i + 1);
@@ -239,8 +239,9 @@ function md(src, sources) {
 }
 
 export async function viewReport(main, id) {
-  let r, uni; const S = await staff();
+  let r, uni, S;
   try { [r, uni] = await Promise.all([api(`reports/${id}.json`), api('universe.json')]); } catch (e) { return loadErr(main, `${id}: ${e.message}`); }
+  S = await staffAt((r.date || r.published_at).slice(0, 10)); // 그 리포트를 쓰고 결재한 사람들
   r.approval.sort((a, b) => /^전결/.test(a.step) - /^전결/.test(b.step)); // 협조는 중간 경로, 전결이 마지막이다
   const body = r.body.split('\n## 출처')[0];
   let html = md(body);
@@ -381,7 +382,7 @@ function relGraph(S) {
       <image href="${facePng(s)}" x="${x - 28}" y="${y - 22}" width="56" height="50" clip-path="url(#c-${id})"/><text x="${x}" y="${y + 40}" text-anchor="middle" font-size="11.5" fill="#191f28">${esc(s.title.replace('·플랫폼', ''))}</text></g>`; }).join('')}</svg></div>`;
 }
 import { portrait } from './chars.js';
-const facePng = s => portrait(s.look, s.id);
+const facePng = s => portrait(s.look, s.pid || s.id);
 
 // ---------------- 운영 ----------------
 export async function viewStatus(main) {

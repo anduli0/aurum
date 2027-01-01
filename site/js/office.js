@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick } from './util.js';
 import { world, timeline, stateAt, mins, hm, hash, PACE } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -580,6 +580,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
 
   async function loadDay() {
+    { const P = await staffAt(st.day); for (const [i, s] of P) { const w = W.staff.get(i); if (w && w.pid !== s.pid) W.staff.set(i, { ...w, name: s.name, look: s.look, pid: s.pid, personality: s.personality }); } } // 지난날을 볼 때는 그때 그 자리에 있던 사람이 앉아 있다
     const f = await api(`events/${st.day}.json`).catch(() => ({ real: [], demo: [] }));
     evs = [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t));
     WK = await api(`work/${st.day}.json`).catch(() => ({ products: [] }));
@@ -587,7 +588,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     actors = new Map(); lastT = null;
     const onFloor = evs.filter(e => [e.actor, e.target, ...(e.with || [])].some(id => W.seatOf(id)?.floor === fid || W.roomFloor.get(id) === fid));
     // 이 층에서 있었던 일을 분류별로. 누르면 그 시각, 그 일이 벌어지는 자리로 간다
-    const CAT = [['하루 흐름', []], ['보고·회의', ['report', 'approve', 'reject', 'report_queue', 'meeting', 'consult', 'praise', 'reprimand', 'rally']], ['이벤트', ['ceremony']], ['커피챗·식사', ['coffee', 'lunch', 'dinner', 'rest']],
+    const CAT = [['하루 흐름', []], ['보고·회의', ['report', 'approve', 'reject', 'report_queue', 'meeting', 'consult', 'tour', 'praise', 'reprimand', 'rally']], ['이벤트', ['ceremony']], ['커피챗·식사', ['coffee', 'lunch', 'dinner', 'rest']],
       ['업무·발행', ['work_start', 'work_done', 'forecast_publish', 'report_publish', 'client_request']]];
     const KIND = { report: '보고', approve: '결재', reject: '반려', report_queue: '보고 대기', meeting: '회의', consult: '협의', praise: '칭찬', reprimand: '질책', rally: '아침 구호', ceremony: '행사', coffee: '커피챗', lunch: '점심', dinner: '저녁', rest: '휴게', work_start: '업무', work_done: '업무 완료', forecast_publish: '예측 발행', report_publish: '리포트 발행', client_request: '접수' };
     const nm = id => S.get(id)?.title || '', where = e => fl.rooms.find(r => r.id === e.target)?.name || (S.get(e.target) ? nm(e.target) : '');

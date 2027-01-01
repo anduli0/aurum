@@ -38,11 +38,13 @@ export const personCard = (s, now, p, more) => { const mood = p ? (p.stress > .6
     ${now ? `<p class="pc-now">${esc(now)}</p>` : ''}${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
     <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>${more ? `<button class="btn on pc-go" data-staff="${s.id}">프로필 상세보기</button>` : ''}`; };
 // 날짜 고르기: 최근 닷새는 단추로, 그 앞 날짜는 접어 둔 목록으로. 원래의 select 는 숨겨 두고 값을 그대로 쓴다
+let PICKED = null; // 이전 날짜 칸은 거기서 막 고른 날에만 열려 있다. 옆 탭으로 가면 닫힌다
+document.addEventListener('click', e => { if (e.target.closest('[role=tablist] button, .tabbar a, .menu a')) PICKED = null; else { const b = e.target.closest('.dp-more [data-d]'); if (b) PICKED = b.dataset.d; } }, true);
 export function dayPick(sel) {
   const days = [...sel.options].map(o => o.value), lab = d => `${+d.slice(5, 7)}.${+d.slice(8)} <small>${'일월화수목금토'[new Date(d + 'T12:00:00+09:00').getDay()]}</small>`;
   const box = document.createElement('div'); box.className = 'daypick'; sel.hidden = true; sel.after(box);
   const draw = () => { const cur = sel.value, near = days.slice(0, 5), old = days.slice(5);
-    box.innerHTML = `<div class="dp-row">${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<details class="dp-more" ${old.includes(cur) ? 'open' : ''}><summary>이전 날짜 ${old.length}일${old.includes(cur) ? ` · ${+cur.slice(5, 7)}.${+cur.slice(8)} 보는 중` : ''}</summary><div class="dp-row">${old.map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div></details>` : ''}`;
+    box.innerHTML = `<div class="dp-row">${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<details class="dp-more" ${PICKED === cur && old.includes(cur) ? 'open' : ''}><summary>이전 날짜 ${old.length}일</summary><div class="dp-row">${old.map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div></details>` : ''}`;
     box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { sel.value = b.dataset.d; sel.dispatchEvent(new Event('change')); draw(); }); };
   sel.addEventListener('sync', draw); draw();
 }
@@ -77,14 +79,22 @@ export function loadErr(main, what, last) {
 // ---------- 직원 ----------
 let W = null;
 export async function staff() {
-  if (!W) { const r = await api('org/roster.json'); W = new Map(r.staff.map(s => [s.id, s])); W.note = r.power_note; }
+  if (!W) { const r = await api('org/roster.json'); W = new Map(r.staff.map(s => [s.id, s])); W.note = r.power_note; W.past = r.past || []; }
   return W;
+}
+// 그날의 직원: 자리를 옮기기 전의 기록은 그때 그 자리에 있던 사람의 얼굴과 이름으로 보인다
+export async function staffAt(day) {
+  const S = await staff(), old = S.past.filter(p => p.until > day); if (!old.length) return S;
+  const M = new Map(S); M.past = S.past;
+  for (const p of old.reverse()) if (S.get(p.id)) M.set(p.id, { ...S.get(p.id), ...p.person, at: day }); // 그날 뒤의 가장 이른 교체가 마지막에 남는다
+  return M;
 }
 // 관심 직원: 이 기기에 저장한다. 프로필의 별로 켜고 끄고, 직원 찾기 첫 화면과 활동 일지, 층 화면에 표시된다
 export const fav = { key: 'aurum_fav', set: null,
   all() { if (!this.set) { try { this.set = new Set(JSON.parse(localStorage.getItem(this.key)) || []); } catch { this.set = new Set(); } } return this.set; },
-  has(id) { return this.all().has(id); },
-  toggle(id) { const s = this.all(); s.has(id) ? s.delete(id) : s.add(id); try { localStorage.setItem(this.key, JSON.stringify([...s])); } catch { } return s.has(id); } };
+  pid(id) { return W?.get(id)?.pid || id; }, // 별은 자리가 아니라 사람에게 단다
+  has(id) { return this.all().has(this.pid(id)); },
+  toggle(x) { const id = this.pid(x), s = this.all(); s.has(id) ? s.delete(id) : s.add(id); try { localStorage.setItem(this.key, JSON.stringify([...s])); } catch { } return s.has(id); } };
 // 표정: 층 화면에서 지금 짓고 있는 표정(liveMood)이 먼저, 없으면 성과로 바뀐 기분이 성격에 따라 드러난 평소 표정
 export const liveMood = new Map();
 const baseMood = new Map();
@@ -92,8 +102,8 @@ export const temperOf = p => { if (!p) return null; const t = p.traits || {}, sh
   if (show < .38) return null; if (p.stress > .58 || p.mood < .38) return 'sad'; return p.mood > .74 ? 'smile' : null; };
 export const moodNow = id => liveMood.has(id) ? liveMood.get(id) : baseMood.get(id) ?? null;
 fetch('api/society/people.json').then(r => r.json()).then(d => { for (const [i, p] of Object.entries(d.people)) baseMood.set(i, temperOf(p)); }).catch(() => { });
-export const face = (s, cls = '') => s ? `<span class="face ${cls}" style="background-image:url(${portrait(s.look, s.id, { mood: moodNow(s.id) })})" aria-hidden="true"></span>` : '';
-export const who = s => s ? `<button class="facebtn" data-staff="${s.id}">${face(s)}<span>${esc(s.title)}</span></button>` : '';
+export const face = (s, cls = '') => s ? `<span class="face ${cls}" style="background-image:url(${portrait(s.look, s.pid || s.id, { mood: moodNow(s.id) })})" aria-hidden="true"></span>` : '';
+export const who = s => s ? `<button class="facebtn" data-staff="${s.id}${s.at ? '@' + s.at : ''}">${face(s)}<span>${esc(s.title)}</span></button>` : '';
 
 // ---------- 팝업 ----------
 const modal = () => document.getElementById('modal');
@@ -145,7 +155,7 @@ async function history(id) {
   return out.slice(0, 20);
 }
 
-const KIND = { report: '보고', approve: '승인', reject: '반려', consult: '협의', meeting: '회의', praise: '칭찬', reprimand: '질책', work_start: '작업', work_done: '완료',
+const KIND = { report: '보고', approve: '승인', reject: '반려', consult: '협의', tour: '입사 인사', meeting: '회의', praise: '칭찬', reprimand: '질책', work_start: '작업', work_done: '완료',
   coffee: '커피챗', lunch: '점심', dinner: '저녁 식사', rest: '휴게', report_queue: '보고 대기', report_publish: '발행', forecast_publish: '예측 게시', rally: '아침 구호', alert: '실패' };
 const mm = t => +t.slice(11, 13) * 60 + +t.slice(14, 16);
 // 한 행적이 어떻게 이뤄졌는지: 같은 두 사람 사이의 앞뒤 일(보고 → 반려 → 수정 → 재보고 → 승인)과 그때 오간 말
@@ -209,7 +219,7 @@ export function openSearch(q0 = '') {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
     const run = async () => {
       const l = await searchStaff(i.value), v = i.value.trim();
-      const S = await staff(), mine = [...fav.all()].map(i => S.get(i)).filter(Boolean);
+      const S = await staff(), mine = [...S.values()].filter(s => fav.has(s.id));
       out.innerHTML = !v ? `<h3 class="ph">관심 직원 ${mine.length}</h3>` + (mine.map(s => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span></span></button>`).join('') || '<p class="small muted">프로필에서 ☆을 누르면 여기에 모입니다.</p>')
         : l.length ? `<p class="small muted">${l.length}명</p>` + l.slice(0, 40).map(({ s, hit }) => `<button class="sr-row" data-staff="${s.id}">${face(s)}<span><b>${esc(s.title)}</b> <span class="num faint small">${esc(s.name)}</span><br><span class="small muted">${esc(s.edu[0].school)} · ${esc(s.career)}${hit.length ? ' · ' + hit.slice(0, 3).map(k => `<mark>${esc(k)}</mark>`).join(' ') : ''}</span></span></button>`).join('')
         : `<div class="empty"><b>"${esc(v)}" 담당 직원이 없습니다</b>다른 낱말로 찾아 보세요.</div>`;
@@ -221,8 +231,17 @@ export function openSearch(q0 = '') {
 
 const TEND = (v, a, b) => v > 0.25 ? a : v < -0.25 ? b : '중립';
 
-export async function openProfile(id) {
-  const S = await staff(), s = S.get(id); if (!s) return;
+// 이 회사에서 맡은 자리들. 인사 기록(track)에서 옮긴 날을 잇는다
+const posts = s => {
+  const T = s.track || [], out = [], ym = d => d.slice(0, 7).replace('-', '.'); let from = s.joined, now = T.find(k => k.from_title)?.from_title || T[0]?.to_title || s.title;
+  for (const k of T) { if (/^선임/.test(k.kind)) { out.push({ a: k.date, b: null, t: k.kind, why: k.why, mark: 1 }); continue; }
+    if (!k.to_title) continue; if (k.kind !== '채용') out.push({ a: from, b: k.date, t: now }); from = k.date; now = k.to_title; out.push({ mark: 1, a: k.date, t: k.kind, why: k.why }); }
+  out.push({ a: from, b: null, t: s.title, now: 1 });
+  return out.reverse().map(x => x.mark ? `<li class="cv-m"><span class="num">${ym(x.a)}</span><span class="small muted">${esc(x.t)}${x.why ? ` · ${esc(x.why)}` : ''}</span></li>` : `<li><span class="num">${ym(x.a)}~${x.b ? `<br>${ym(x.b)}` : ''}</span><span><b>AURUM</b><br>${esc(x.t)}${s.team && x.now ? ` · ${esc(s.team.name)}` : ''}</span></li>`).join('');
+};
+export async function openProfile(key) {
+  const [id, at] = key.split('@');
+  const S = at ? await staffAt(at) : await staff(), s = S.get(id); if (!s) return;
   const floors = await api('org/floors.json');
   const fl = floors.floors.find(f => f.rooms.some(r => r.id === s.room));
   const room = fl?.rooms.find(r => r.id === s.room);
@@ -235,7 +254,7 @@ export async function openProfile(id) {
       <h3 class="ph">맡은 업무</h3><p>${(s.duties || s.keywords).map(k => `<button class="tag" data-kw="${esc(k)}">${esc(k)}</button>`).join(' ')}</p>
       ${s.cover.length ? `<h3 class="ph">담당 종목</h3><p>${s.cover.map(t => `<a class="tag gold" href="#/stock/${t}" data-close>${t}</a>`).join(' ')}</p>` : ''}
       <h3 class="ph">학력</h3><ul class="cv">${s.edu.map(e => `<li><span class="num">${e.year}</span><span><b>${esc(e.school)}</b><br>${esc([e.major, e.degree].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul>
-      <h3 class="ph">경력</h3><ul class="cv"><li><span class="num">${s.joined.slice(0, 7)}~</span><span><b>AURUM</b><br>${esc(s.title)}</span></li>${s.career_list.slice().reverse().map(c => `<li><span class="num">${c.years}</span><span>${esc(c.org)}</span></li>`).join('')}</ul>
+      <h3 class="ph">경력</h3><ul class="cv">${posts(s)}${s.career_list.slice().reverse().map(c => `<li><span class="num">${c.years}</span><span>${esc(c.org)}</span></li>`).join('')}</ul>
       ${s.awards.length ? `<h3 class="ph">자격·수상</h3><p>${s.awards.map(a => `<span class="tag gold">${esc(a)}</span>`).join(' ')}</p>` : ''}`,
     person: `<dl class="kv2"><dt>성격</dt><dd>${s.personality.map(esc).join(' · ')}</dd><dt>일하는 방식</dt><dd>${esc(s.work_style)}</dd><dt>강점</dt><dd>${esc(s.strength)}</dd><dt>약점</dt><dd>${esc(s.weakness)}</dd>
       <dt>취미</dt><dd>${s.hobby.map(esc).join(' · ')}</dd><dt>말버릇</dt><dd>${esc(s.quirk)}</dd>${s.in_team ? `<dt>팀에서는</dt><dd>${esc(s.in_team)}</dd>` : ''}<dt>자부심</dt><dd>${esc(s.pride)}</dd>
@@ -263,7 +282,7 @@ export async function openProfile(id) {
   };
   openModal(`
     <div class="prof-top">
-      <div class="prof-fig"><img alt="${esc(s.title)} 전신" id="prof-img" src="${portrait(s.look, s.id, { full: true, mood: moodNow(s.id) })}"></div>
+      <div class="prof-fig"><img alt="${esc(s.title)} 전신" id="prof-img" src="${portrait(s.look, s.pid || s.id, { full: true, mood: moodNow(s.id) })}"></div>
       <div><div class="eyebrow">${esc(s.dept)} · ${esc(s.rank)}</div>
         <h2 class="ttl">${esc(s.title)} <button id="fav" class="fav ${fav.has(id) ? 'on' : ''}" aria-pressed="${fav.has(id)}" aria-label="관심 직원">${fav.has(id) ? '★' : '☆'}</button></h2><div class="nm">${esc(s.name)}${s.new ? ' <span class="tag green">신규 채용</span>' : ''}</div>
         <dl class="kv2">${s.age ? `<dt>나이</dt><dd>${s.age}세</dd>` : ''}<dt>자리</dt><dd>${fl ? `${fl.id} ${esc(room?.name || '')}` : '—'}</dd><dt>출신</dt><dd>${esc(s.edu[0].school)} · ${esc(s.career)}</dd></dl></div>
@@ -282,7 +301,7 @@ export async function openProfile(id) {
     sheet.addEventListener('click', e => { const k = e.target.closest('[data-kw]'); if (k) openSearch(k.dataset.kw); });
     sheet.querySelector('#fav').onclick = e => { const on = fav.toggle(id), b = e.currentTarget; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆'; };
     const img = sheet.querySelector('#prof-img'); let last = moodNow(id); // 열어 둔 사이 표정이 바뀌면 프로필도 따라 바뀐다
-    const sync = setInterval(() => { if (!img.isConnected) return clearInterval(sync); const m = moodNow(id); if (m !== last) { last = m; img.src = portrait(s.look, s.id, { full: true, mood: m }); } }, 500);
+    const sync = setInterval(() => { if (!img.isConnected) return clearInterval(sync); const m = moodNow(id); if (m !== last) { last = m; img.src = portrait(s.look, s.pid || s.id, { full: true, mood: m }); } }, 500);
     sheet.querySelectorAll('[data-t]').forEach(b => b.onclick = async () => {
       sheet.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('on', x === b));
       const body = sheet.querySelector('#prof-body');
@@ -369,3 +388,11 @@ export function signLog(d, S) {
     ${s.note ? `<p class="sl-n">${esc(s.note)}</p>` : ''}</li>`).join('')}
     ${d.stage && d.stage !== '반려' ? `<li class="wait"><div class="sl-h"><b class="sl-r off">${esc(d.stage)}</b>${who(S.get(d.next))}<span class="muted small">차례를 기다리는 중 (예정 ${kstTime(d.plan[d.stage])})</span></div></li>` : ''}</ol>`;
 }
+
+// 아코디언: 하나를 열면 같은 목록에서 열려 있던 것은 닫힌다. 위쪽이 접히면서 누른 제목이 화면 밖으로 밀리지 않게 자리를 맞춘다
+document.addEventListener('click', e => {
+  const sm = e.target.closest('summary'), d = sm?.parentElement; if (!d?.matches('details.acc') || d.open || e.target.closest('button, a')) return;
+  const on = [...d.parentElement.children].filter(x => x !== d && x.matches('details.acc[open]')); if (!on.length) return;
+  const y = sm.getBoundingClientRect().top; on.forEach(x => { x.open = false; });
+  requestAnimationFrame(() => { const box = d.closest('.sheet'), dy = sm.getBoundingClientRect().top - y; if (box) box.scrollTop += dy; else window.scrollBy(0, dy); });
+});

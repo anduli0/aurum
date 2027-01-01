@@ -1,0 +1,477 @@
+"""HR의 인사. 내규(취업규칙 제14·16·18조)의 틀 안에서 필요할 때 스스로 정한다. 오너의 지시를 기다리지 않는다.
+
+날마다: 직원의 속마음을 듣는다(공식 면담 요청, 커피챗, 익명 게시판). 시행일이 된 인사를 맞는다.
+금요일 14:20: 이번 주에 들은 것과 성과, 관계, 팀 크기를 보고 이동·승진·계약 종료·팀 분리와 통합을 정한다. 필요가 없으면 아무것도 하지 않는다.
+분기 첫 금요일: 전 직원 평가(S·A·B·C)와 선임 승진.
+
+정한 것은 data/society/moves.json 에 쌓고(추가 전용), 사람이 실제로 옮기는 것은 시행일에 people.py 가 한다."""
+import datetime as dt
+
+import people
+from common import COMPANY, DATA, read_json, rng, write_json
+from needs import workday
+
+T0 = 14 * 60  # 금요일 인사 검토가 시작되는 시각. 이때 한 번 정하면 그날은 바꾸지 않는다
+KEEP = {"chairman", "vc", "hr_0", "hr_5"}  # 오너가 직접 정한 사람: HR이 옮기거나 내보내지 않는다
+EXEC = ("C-Level", "연구소장", "부소장", "감사본부장")  # 임원의 거취는 회장이 정한다
+SUPPORT = ("HR", "행정/서무", "정보공유", "기록연구", "클라이언트", "컴플라이언스", "건물관리")
+SOLO = {"valid_desk"}  # 모델 검증팀은 예측 쪽과 섞지 않는다
+MAX_SWAP, MAX_LEAVE, TEAM_MAX, TEAM_MIN, SETTLE = 2, 1, 9, 3, 30
+# 팀을 나눌 때의 이름과 가르는 말. 없는 방은 1팀·2팀으로 나눈다
+SPLIT = {"quant_room": [("채점·집계팀", ("집계", "채점", "구간")), ("매매모형팀", ("알고리즘", "인공지능", "머신러닝", "계량", "매매"))],
+         "ta_desk": [("차트팀", ("차트", "수석", "기술적분석")), ("수급·지표팀", ("매물대", "거래량", "추세", "지표", "모멘텀"))],
+         "scout_desk": [("국내외 조사팀", ("산업", "해외")), ("심사팀", ("재무", "심사", "팀장"))]}
+
+
+def josa(w, a, b):
+    c = ord(w[-1]) - 0xAC00 if w else -1
+    return w + (a if 0 <= c < 11172 and c % 28 else b)
+
+
+def family(s):
+    """직군. 이동은 같은 직군 안에서만 한다."""
+    if s.get("branch") or s.get("away") or s["rank"] in ("비서", "회장", "부회장", "지사장") or s["room"] in ("kitchen", "lobby_cafe", "lab_cafe", "cafe_2", "lab_lobby", "info_desk"):
+        return None
+    return "연구소" if s["dept"] == "연구소" else "지원" if s["dept"] in SUPPORT else "리서치"
+
+
+def score(a):
+    return a["rep"] + 2 * a["ok"] - 3 * a["no"]
+
+
+def nm(s):
+    return s["title"]
+
+
+# ---------- 직원의 목소리 ----------
+VOICE = {
+    "이동": {"공식": ["다른 팀에서 일해 보고 싶습니다. 지금 자리에서 배울 것은 거의 배웠다고 생각합니다.", "업무가 저와 맞지 않는다고 느낍니다. 자리를 옮길 수 있는지 면담을 부탁드립니다."],
+             "커피챗": [("요즘 일은 좀 어떠세요?", "솔직히… 다른 팀 일이 자꾸 눈에 들어와요. 말씀드려도 되는 건지 모르겠네요."), ("얼굴이 좀 피곤해 보이세요.", "매일 같은 표만 보니까요. 옆 팀은 어떤가 싶고요. 아직 저희 수석님껜 말 못 했어요.")],
+             "게시판": [("팀을 옮기고 싶다는 말, 다들 어떻게 꺼내세요?", "말하는 순간 마음 떠난 사람이 될까 봐 못 하고 있습니다. 조용히 신청할 길이 있으면 좋겠어요.")]},
+    "평가": {"공식": ["이번 평가에서 반려 건수만 보신 것 같습니다. 고쳐서 통과한 것도 함께 봐 주셨으면 합니다."],
+             "커피챗": [("평가 얘기는 들으셨어요?", "네… 제가 부족한 건 아는데, 어디서 깎였는지는 모르겠더라고요."), ("요즘 보고는 잘 풀리세요?", "통과는 되는데 티가 안 나요. 누가 보긴 하나 싶을 때가 있어요.")],
+             "게시판": [("평가 기준을 숫자로 보여 주시면 좋겠습니다", "등급만 통보받으면 무엇을 고쳐야 하는지 알 수가 없어요. 항목별로라도 알려 주세요.")]},
+    "승진": {"공식": ["맡은 일의 범위가 직책보다 넓어졌습니다. 다음 인사에서 승진을 검토해 주십시오."],
+             "커피챗": [("요즘 성과 좋으시던데요?", "에이, 아니에요. 그런데… 선임은 보통 언제쯤 보시나요? 그냥 궁금해서요."), ("다음 목표 같은 거 있으세요?", "언젠가 팀을 맡아 보고 싶긴 해요. 아직 이르죠?")],
+             "게시판": [("승진 시기는 어떻게 정해지나요", "잘하면 알아서 올려 주신다는데, 그 '알아서'가 언제인지 아는 사람이 없네요.")]},
+    "주말": {"공식": ["이번 달 주말 근무가 이어졌습니다. 순번을 조정해 주시면 감사하겠습니다."],
+             "커피챗": [("주말엔 좀 쉬셨어요?", "아, 나왔어요. 괜찮아요. 괜찮은데… 다음엔 미리 알면 좋겠다 싶긴 했어요.")],
+             "게시판": [("주말 근무, 늘 나오는 사람만 나오는 것 같아요", "종목이 크게 움직이면 그 팀이 또 나옵니다. 하루쯤은 나눠 맡으면 안 될까요.")]}}
+BACK = {"이동": "알려 주셔서 고맙습니다. 금요일 인사 검토에서 맞는 자리가 있는지 찾아보겠습니다. 팀에는 먼저 말하지 않겠습니다.", "평가": "항목별 점수를 정리해 드리고, 금요일 검토에서 다시 보겠습니다.",
+        "승진": "기준과 지금 위치를 정리해 드리겠습니다. 금요일 검토에 올려 두겠습니다.", "주말": "이번 주 편성부터 순번을 다시 보겠습니다."}
+
+
+def nerve(t, s):
+    """윗선에 대놓고 말할 배짱 (0~1). 눈치를 많이 볼수록 낮다."""
+    return max(0, min(1, .45 + (t["E"] - .5) * .5 - (t["A"] - .5) * .5 - (t["N"] - .5) * .5 + (.25 if {"직설적", "솔직함", "고집 셈", "대담함"} & set(s["personality"]) else 0) - (.1 if s["rank"] == "리서치 어시스턴트" else 0)))
+
+
+def want_of(D, i):
+    """지금 이 사람이 마음에 두고 있을 일과 그 세기. 없으면 None"""
+    s, a, st = D.S[i], D.A[i], D.st
+    c = []
+    if i in ((st.get("weekend") or {}).get("why") or {}) and st["weekend"]["why"][i] != "주말 당직":
+        c.append((.35 + a["stress"] * .5, "주말"))
+    if a["stress"] > .45 or a["mood"] < .45:
+        c.append((a["stress"] * .7 + (1 - a["mood"]) * .5, "이동"))
+    if a["no"] >= 5 and a["ok"] > a["no"] and a["mood"] < .6:
+        c.append((.5, "평가"))
+    if a["ok"] >= 8 and a["ok"] >= 2 * a["no"] and a["rep"] >= 50:
+        c.append((.3 + a["rep"] / 200, "승진"))
+    if not c:
+        return None
+    r = rng("hr_want", D.day.isoformat(), i)
+    return r.choices(c, weights=[x[0] for x in c])[0]
+
+
+def listen(D):
+    """직원이 HR에 속마음을 전한다. 대놓고 요청하는 사람은 적고, 커피 한 잔에 흘리거나 익명으로 쓰는 사람이 많다."""
+    S, st, r = D.S, D.st, rng("hr_listen", D.day.isoformat())
+    if D.wd > 4 or "hr_3" not in S:
+        return
+    W, seen, B = st.setdefault("wishes", []), st.setdefault("wished", {}), st.setdefault("board_hr", [])
+    st["wishes"] = W = [w for w in W if (D.day - dt.date.fromisoformat(w["date"])).days <= 28]
+    st["board_hr"] = B = [b for b in B if (D.day - dt.date.fromisoformat(b["date"])).days <= 14]
+    iso, todo = D.day.isoformat(), []
+    for i in sorted(D.ai):  # 에이전트가 스스로 꺼낸 것
+        q = D.ai[i].get("request") or {}
+        if q.get("kind") == "인사" and i in S:
+            todo.append((i, next((k for k, ws in (("이동", ("옮기", "이동", "다른 팀")), ("주말", ("주말",)), ("승진", ("승진", "선임")), ("평가", ("평가", "반려", "등급"))) if any(w in q["text"] for w in ws)), "이동"), q.get("via") or "공식", q["text"]))
+    mine = {x[0] for x in todo}
+    fresh = lambda i: i not in seen or (D.day - dt.date.fromisoformat(seen[i])).days > 21
+    pool = sorted(((w[0] + r.random() * .25, i, w[1]) for i in D.A if i in S and i not in mine and family(S[i]) and fresh(i) and S[i]["dept"] != "HR" for w in [want_of(D, i)] if w), reverse=True)
+    for _, i, kind in pool[:3]:
+        n = nerve(D.tr[i], S[i]) + r.uniform(-.15, .15)
+        todo.append((i, kind, "공식" if n >= .82 else "커피챗" if n >= .4 else "게시판", None))
+    for k, (i, kind, via, text) in enumerate(todo[:8]):
+        seen[i] = iso
+        m = 10 * 60 + 20 + k * 47 + r.randint(0, 20)
+        if via == "공식":
+            W.append({"by": i, "kind": kind, "via": via, "date": iso, "text": text or ""})
+            D.memo(m, i, "hr_3", "면담 요청", text or r.choice(VOICE[kind]["공식"]))
+            D.memo(m + 25, "hr_3", i, "Re: 면담 요청", BACK[kind])
+        elif via == "커피챗":
+            h = next((h for h in r.sample(["hr_3", "hr_4", "hr_5"], 3) if h in S and D.free(h, m, m + 15)), None)
+            if not h or not D.free(i, m, m + 15):
+                continue
+            W.append({"by": i, "kind": kind, "via": via, "date": iso, "text": text or ""})
+            ask, say = r.choice(VOICE[kind]["커피챗"])
+            D.add(m, "coffee", h, "lobby_cafe", ask, dur=14, with_=[i], topic="요즘 일", tag="HR 커피챗",
+                  dlg=[["0", ask], ["1", (text or say)[:60]], ["0", "편하게 말씀해 주셔서 좋아요. 여기서 들은 건 저만 알고 있을게요."], ["1", "네, 공식으로 올린 건 아니에요."]])
+            D.soc.bump(D.st, i, h, aff=2.5, why="HR 커피챗", day=D.day)
+            D.A[i]["stress"] = max(0, D.A[i]["stress"] - .03)
+            if h != "hr_3":
+                D.memo(m + 40, h, "hr_3", "커피 마시며 들은 이야기", f"{josa(nm(S[i]), '이', '가')} {'자리를 옮기고 싶은' if kind == '이동' else '평가가 마음에 걸리는' if kind == '평가' else '승진을 궁금해하는' if kind == '승진' else '주말 근무가 힘든'} 눈치입니다. 공식 요청은 아니니 티 내지 말고 봐 주세요.")
+        else:  # 익명 게시판: 누가 썼는지는 HR도 모른다. 주제만 남는다
+            B.append({"kind": kind, "date": iso})
+            t, b = r.choice(VOICE[kind]["게시판"])
+            if t not in {p["title"] for p in D.st.get("board_tail", [])[-60:]} | {p["title"] for p in D.board}:
+                D.board.append({"t": f"{iso}T{19 + k % 4}:{10 + r.randint(0, 45)}+09:00", "cat": "지원 요청", "title": t, "body": text or b, "likes": r.randint(6, 34), "comments": ["저도 궁금했어요.", "HR이 이 글은 꼭 봤으면 좋겠네요."][:r.randint(1, 2)]})
+
+
+# ---------- 금요일의 결정 ----------
+class Plan:
+    """한 주의 인사안. 기록에 올리기 전에 한 자리에 한 사람인지 늘 확인한다."""
+
+    def __init__(self, D):
+        self.D, self.S, self.A, self.st, self.day = D, D.S, D.A, D.st, D.day
+        self.M, self.new, self.iso = people.ledger(), [], D.day.isoformat()
+        self.pid = {i: s.get("pid", i) for i, s in D.S.items()}
+        self.home = {p: i for i, p in self.pid.items()}
+        cool = (D.day - dt.timedelta(days=SETTLE)).isoformat()
+        moving = {m.get("pid") for m in self.M if m["date"] > cool and m["kind"] not in ("선임 승진", "선임 해제")}
+        self.lock = {i for i, p in self.pid.items() if p in moving} | {m.get("to") for m in self.M if m["date"] > self.iso} | {x for t in self.st.get("rotations", []) if t["to"] >= self.iso for x in (t["who"], t["with"])}
+        self.next = workday(D.day, 1).isoformat()                                # 이동: 다음 월요일
+        self.later = (workday(D.day, 1) + dt.timedelta(days=7)).isoformat()      # 떠나는 사람: 인수인계 한 주를 두고
+
+    def ok(self, i):
+        return i in self.S and i in self.A and i not in self.lock and self.pid[i] not in KEEP and family(self.S[i]) is not None and self.S[i]["rank"] not in EXEC
+
+    def put(self, kind, i, to, date, why, **kw):
+        """i 자리의 사람을 to 자리로."""
+        e = {"pid": self.pid[i], "kind": kind, "from": i, "date": date, "decided": self.iso, "why": why, "from_title": self.S[i]["seat_title"], **kw}
+        if to:
+            e |= {"to": to, "to_title": self.S[to]["seat_title"]}
+        self.new.append(e)
+        self.lock |= {i, to}
+
+    def hire(self, seat, date, why):
+        """빈자리에 새 사람. 면접은 다음 수요일에 Miru가 본다."""
+        import company
+        s = self.S[seat]
+        pid = f"{seat}-{date.replace('-', '')}"
+        taken = {x["name"] for x in self.S.values()} | {m["person"]["name"] for m in self.M + self.new if m.get("person")}
+        self.new.append({"pid": pid, "kind": "채용", "to": seat, "to_title": s["seat_title"], "date": date, "decided": self.iso, "why": why,
+                         "interview": (self.day + dt.timedelta(days=5)).isoformat(), "person": company.newcomer(s, pid, date, taken)})
+        self.lock.add(seat)
+
+    def heir(self, seat):
+        """이 자리를 이을 내부 사람. 같은 팀 바로 아래에서 가장 잘하는 사람. 마땅한 사람이 없으면 None(밖에서 뽑는다)."""
+        s, S = self.S[seat], self.S
+        if s["rank"] == "과장":
+            c = [i for i in S if S[i]["rank"] == "수석 애널리스트" and S[i].get("desk") == s.get("desk")]
+        elif seat.endswith("_sr"):
+            c = [i for i in S if i.startswith(seat[:-2]) and S[i]["rank"] == "애널리스트"]
+        elif f"{seat}_ra" in S:
+            c = [f"{seat}_ra"]
+        else:
+            c = [i for i in s["rel"]["mentees"] if i in S and S[i]["room"] == s["room"]]
+        top = s["rank"] in ("과장", "수석 애널리스트", "팀장")  # 사람을 이끄는 자리는 낸 결과가 있어야 오른다
+        c = [i for i in c if self.ok(i) and i != seat and self.A[i]["rep"] >= (45 if top else 38) and self.A[i]["ok"] >= max(5 if top else 0, self.A[i]["no"])]
+        return max(c, key=lambda i: score(self.A[i]) + (15 if S[i].get("grade") else 0), default=None)
+
+    def fill(self, seat, date, why):
+        """빈자리를 아래에서부터 올려 채우고, 마지막에 남는 자리는 새로 뽑는다."""
+        for _ in range(4):
+            h = self.heir(seat)
+            if not h:
+                break
+            self.put("승진", h, seat, date, f"{why}. " + (f"결재 통과 {self.A[h]['ok']}건, " if self.A[h]["ok"] else "") + f"평판 {self.A[h]['rep']:.0f}점으로 이을 사람 가운데 가장 낫다")
+            seat = h
+        hires = read_json(COMPANY / "hires.json") or []
+        room = self.S[seat]["room"]
+        mates = [i for i in self.S if self.S[i]["room"] == room and i in self.A]
+        calm = sum(self.A[i]["stress"] for i in mates) / max(1, len(mates)) < .25
+        if calm and len(mates) > 4 and any(h["id"] == seat for h in hires):  # 일이 한가한 팀의 증원 자리는 채우지 않고 없앤다 (효율화)
+            self.new.append({"kind": "자리 폐지", "room": room, "seat": seat, "title": self.S[seat]["seat_title"], "date": date, "decided": self.iso, "why": "팀의 일이 한가해 사람을 더 뽑지 않는다"})
+        else:
+            self.hire(seat, date, why)
+
+    def fit(self, i, seat, wish=""):
+        """이 사람이 그 자리에 얼마나 맞는가. 직무만이 아니라 그 팀 사람들과의 사이도 본다."""
+        s, t = self.S[i], self.S[seat]
+        team = [j for j in self.S if self.S[j]["room"] == t["room"] and j not in (i, seat)]
+        ties = [self.st["rel"].get("|".join(sorted((i, j)))) for j in team]
+        ties = [v for v in ties if v]
+        edu = " ".join(e["major"] for e in s["edu"]) + s["career"]
+        return ((30 if s["dept"] == t["dept"] else 0) + (10 if s.get("desk") and s.get("desk") == t.get("desk") else 0)
+                + (25 if wish and any(w in wish for w in (t["dept"], t["seat_title"].split(" ")[0])) else 0)
+                + sum(4 for k in t["keywords"] if k[:2] in edu) + (sum(v["aff"] - v["riv"] for v in ties) / len(ties) * .4 if ties else 0))
+
+    def swap(self, i, why, wish="", avoid=()):
+        """같은 직급, 같은 직군, 다른 방의 사람과 자리를 맞바꾼다."""
+        S = self.S
+        keen = {w["by"] for w in self.st.get("wishes", []) if w["kind"] == "이동"}
+        c = [j for j in S if j != i and self.ok(j) and S[j]["rank"] == S[i]["rank"] and family(S[j]) == family(S[i]) and S[j]["room"] not in (S[i]["room"], *avoid) and (S[j]["dept"] == S[i]["dept"] or S[i]["rank"] not in ("수석 애널리스트", "팀장", "과장", "연구실장")) and not {S[i]["room"], S[j]["room"]} & SOLO
+             and (j in keen or score(self.A[j]) < 75)]
+        if not c:
+            return None
+        j = max(c, key=lambda j: self.fit(i, j, wish) + self.fit(j, i) + (30 if j in keen else 0))
+        self.put("이동", i, j, self.next, why)
+        self.new[-1]["with"] = j
+        self.put("이동", j, i, self.next, "옮기고 싶어 하던 차에 맞는 자리가 났다" if j in keen else f"{josa(nm(S[i]), '과', '와')} 자리를 맞바꾼다")
+        self.new[-1]["with"] = i
+        return j
+
+
+def quarter(P):
+    """분기 평가와 선임 승진·해제, 직책 교체."""
+    S, A, st = P.S, P.A, P.st
+    rated = sorted((i for i in A if i in S and S[i]["joined"] <= (P.day - dt.timedelta(days=14)).isoformat() and S[i]["rank"] not in ("회장", "부회장")), key=lambda i: score(A[i]), reverse=True)
+    n = len(rated)
+    G = {i: "S" if k < n * .1 else "A" if k < n * .4 else "B" if k < n * .9 else "C" for k, i in enumerate(rated)}
+    warn = st.setdefault("warn", {})
+    for i in rated:
+        warn[i] = warn.get(i, 0) + 1 if G[i] == "C" and A[i]["no"] > A[i]["ok"] else 0
+    st["grades"] = G
+    old = lambda i: S[i]["joined"] <= (P.day - dt.timedelta(days=90)).isoformat()
+    up = [i for i in rated if P.ok(i) and old(i) and not S[i].get("grade") and S[i]["rank"] in ("애널리스트", "리서치 어시스턴트", "매니저", "연구원") and A[i]["ok"] >= 5 and A[i]["ok"] >= 3 * max(1, A[i]["no"]) and A[i]["rep"] >= 60][:5]
+    down = [i for i in rated if S[i].get("grade") and A[i]["no"] > A[i]["ok"] and A[i]["rep"] < 45]
+    for i, kind in [(i, "선임 승진") for i in up] + [(i, "선임 해제") for i in down]:
+        P.new.append({"pid": P.pid[i], "kind": kind, "seat": i, "date": P.next, "decided": P.iso, "from_title": S[i]["seat_title"], "why": f"결재 통과 {A[i]['ok']}건에 반려 {A[i]['no']}건, 평판 {A[i]['rep']:.0f}점"})
+    for i in [i for i in rated if G[i] == "C" and A[i]["rep"] < 35 and S[i]["rank"] in ("수석 애널리스트", "팀장", "과장") and P.ok(i)][:1]:  # 직책 교체: 아래에서 잘하는 사람과 자리를 바꾼다
+        h = P.heir(i)
+        if h and old(h) and A[h]["rep"] - A[i]["rep"] >= 20 and G.get(h) in ("S", "A"):
+            P.put("승진", h, i, P.next, f"평가 {G[h]}등급, 평판 {A[h]['rep']:.0f}점으로 윗자리를 맡을 때가 됐다")
+            P.put("강등", i, h, P.next, f"평가 C등급, 평판 {A[i]['rep']:.0f}점이라 한 단계 내려 다시 시작한다")
+    c = {g: sum(v == g for v in G.values()) for g in "SABC"}
+    return f"평가 대상 {n}명: S {c['S']}명, A {c['A']}명, B {c['B']}명, C {c['C']}명. 선임 승진 {len(up)}명, 해제 {len(down)}명."
+
+
+def reshape(P):
+    """조직 진단: 팀장 한 사람이 볼 수 있는 크기를 넘은 팀은 나누고, 너무 작아진 팀은 합친다."""
+    S, A, out = P.S, P.A, []
+    split, into = people.teams(P.day + dt.timedelta(days=14), P.M)
+    rooms = {}
+    for i, s in S.items():
+        if family(s) and not i.endswith(("_sr", "_fin", "_biz", "_chart")) and s["room"] not in ("macro_desk", "labs", "labs_b", "situation_room") and s["rank"] not in EXEC + ("과장",) and not s.get("desk"):
+            rooms.setdefault(s["room"], []).append(i)
+    coming = {h["room"] for h in read_json(COMPANY / "hires.json") or [] if h["start"] > P.iso}  # 사람을 뽑는 중인 팀은 작아 보여도 합치지 않는다
+    lead = lambda T: max((i for i in T if not i.endswith("_ra")), key=lambda i: (S[i]["rank"] in ("팀장", "수석 애널리스트"), score(A[i]) if i in A else 0, i))
+    for room, T in sorted(rooms.items()):
+        T = sorted(T)
+        name = lambda i: S[i]["seat_title"]
+        if room in split:
+            now = [[i for i in t["members"] if i in T] for t in split[room]]
+            if min(map(len, now)) < TEAM_MIN:  # 나눈 팀이 쪼그라들면 다시 합친다
+                P.new.append({"kind": "팀 통합", "room": room, "date": P.next, "decided": P.iso, "why": f"{min(map(len, now))}명만 남은 팀이 있어 다시 한 팀으로 묶는다"})
+                out.append(f"{', '.join(t['name'] for t in split[room])}을 다시 한 팀으로 합친다")
+            continue
+        if len(T) > TEAM_MAX:
+            heads = [i for i in T if not i.endswith("_ra")]
+            g = [[], []]
+            for i in heads:
+                k = next((k for k, (_, ws) in enumerate(SPLIT.get(room, [])) if any(w in name(i) for w in ws)), None)
+                g[k if k is not None else (0 if len(g[0]) <= len(g[1]) else 1)].append(i)
+            while min(map(len, g)) < 2 and max(map(len, g)) > 2:  # 한쪽으로 쏠리면 고르게
+                big = g[0] if len(g[0]) > len(g[1]) else g[1]
+                (g[1] if big is g[0] else g[0]).append(big.pop())
+            base = S[T[0]]["dept"]
+            label = [n for n, _ in SPLIT.get(room, [])] or [f"{base} 1팀", f"{base} 2팀"]
+            teams = [{"name": label[k], "members": x + [f"{i}_ra" for i in x if f"{i}_ra" in T], "lead": lead(x)} for k, x in enumerate(g)]
+            P.new.append({"kind": "팀 분리", "room": room, "teams": teams, "date": P.next, "decided": P.iso, "why": f"{len(T)}명으로 늘어 한 사람이 챙기기 어렵다"})
+            out.append(f"{base} {len(T)}명을 {' / '.join(t['name'] + ' ' + str(len(t['members'])) + '명' for t in teams)}으로 나눈다. 팀장은 {', '.join(nm(S[t['lead']]) for t in teams)}")
+    small = [(r_, T) for r_, T in rooms.items() if 0 < len(T) < TEAM_MIN and r_ not in split and r_ not in SOLO and r_ not in coming and family(S[T[0]]) == "리서치"]
+    for r_, T in small[:1]:  # 혼자 서기 어려워진 팀은 사이가 가장 좋은 이웃 팀으로 들어간다
+        near = [(sum(P.fit(i, j) for i in T for j in U[:3]), q) for q, U in rooms.items() if q != r_ and q not in SOLO and family(S[U[0]]) == "리서치" and len(U) + len(T) <= TEAM_MAX]
+        if near:
+            q = max(near)[1]
+            P.new.append({"kind": "팀 통합", "room": r_, "into": q, "date": P.next, "decided": P.iso, "why": f"{len(T)}명만 남아 혼자 일을 나누기 어렵다"})
+            out.append(f"{S[T[0]]['dept']} {len(T)}명이 {S[rooms[q][0]]['dept']} 팀으로 들어간다")
+    return out
+
+
+def decide(D):
+    """이번 주 인사안을 만든다. 돌려주는 것: {"moves", "quarter", "org", ...}"""
+    P = Plan(D)
+    S, A, st = P.S, P.A, P.st
+    q = quarter(P) if D.day.day <= 7 and D.day.month in (1, 4, 7, 10) else None
+    org = reshape(P)
+    # 떠나는 사람: 자리를 바꿔 기회를 줬는데도 나아지지 않았거나, 가장 낮은 등급이 두 분기 이어진 사람
+    ch = st.setdefault("chance", {})
+    month = sum(m["kind"] == "계약 종료" and m["decided"][:7] == P.iso[:7] for m in P.M)
+    bad = [i for i, c in ch.items() if P.ok(i) and (D.day - dt.date.fromisoformat(c["date"])).days >= SETTLE and A[i]["no"] - c["no"] >= 4 and A[i]["no"] - c["no"] > A[i]["ok"] - c["ok"]]
+    bad += [i for i, n in st.get("warn", {}).items() if n >= 2 and P.ok(i) and i not in bad]
+    for i in sorted(bad, key=lambda i: score(A[i]))[:max(0, min(MAX_LEAVE, 2 - month))]:
+        why = f"자리를 옮겨 다시 시작했지만 반려가 통과보다 많았다 (통과 {A[i]['ok']}건, 반려 {A[i]['no']}건)" if i in ch else "가장 낮은 평가가 두 분기 이어졌다"
+        P.put("계약 종료", i, None, P.later, why)
+        P.fill(i, P.later, f"{nm(S[i])} 자리가 비었다")
+    # 옮기는 사람: 깊어진 갈등, 맞지 않는 일, 본인의 바람
+    todo = []
+    war = [k.split("|") for k, v in sorted(st["rel"].items(), key=lambda kv: -kv[1]["riv"]) if v["riv"] >= 80 and v["aff"] <= 32 and all(x in S for x in k.split("|")) and len({S[x]["room"] for x in k.split("|")}) == 1]
+    for a, b in war:  # 한 주에 하나만 푼다. 여러 갈등에 얽힌 사람을 먼저 떼어 놓고, 그 사람을 옮길 수 없으면 상대를 옮긴다
+        i = next((x for x in sorted((a, b), key=lambda x: (-sum(x in w for w in war), S[x]["power"])) if P.ok(x)), None)
+        if i:
+            todo.append((i, f"{josa(nm(S[b if i == a else a]), '과', '와')}의 갈등이 깊어 떨어져 일하게 한다", "", False))
+            break
+    for i in sorted((i for i in A if i in S and A[i]["ok"] + A[i]["no"] >= 8 and A[i]["no"] >= A[i]["ok"] and A[i]["rep"] < 38 and i not in ch), key=lambda i: score(A[i])):
+        todo.append((i, f"통과 {A[i]['ok']}건에 반려 {A[i]['no']}건. 사람보다 자리가 맞지 않는다고 보고 다른 일을 맡겨 본다", "", True))
+    for w in sorted((w for w in st.get("wishes", []) if w["kind"] == "이동"), key=lambda w: (w["via"] != "공식", w["date"])):
+        if w["by"] in A and A[w["by"]]["rep"] >= 38:
+            todo.append((w["by"], "본인이 면담에서 이동을 바랐다" if w["via"] == "공식" else "본인 적성과 경력을 보고 HR이 먼저 권했다", w.get("text", ""), False))  # 커피챗에서 들은 것은 밖에 드러내지 않는다
+    n = 0
+    for i, why, wish, chance in todo:
+        if n >= MAX_SWAP:
+            break
+        if P.ok(i) and P.swap(i, why, wish):
+            n += 1
+            if chance:
+                ch[i] = {"date": P.next, "ok": A[i]["ok"], "no": A[i]["no"]}
+    if not people.sound(P.M + P.new, list(S)):  # 한 사람이 두 자리에 앉는 안은 시행하지 않는다
+        P.new, org = [m for m in P.new if not m.get("pid") or m["kind"].startswith("선임")], org
+    return {"moves": P.new, "quarter": q, "org": org, "chance": ch, "warn": st.get("warn", {}), "grades": st.get("grades", {})}
+
+
+def friday(D):
+    """금요일 인사 검토. 14:00에 한 번 정해 기록하고, 그 뒤의 실행은 기록을 그대로 읽는다."""
+    S, st = D.S, D.st
+    if D.wd != 4 or "hr_0" not in S or "hr_3" not in S:
+        return
+    p = DATA / "society" / "hr" / f"{D.day.isoformat()}.json"
+    X = read_json(p)
+    if not X:
+        X = decide(D)
+        if D.cut is None or D.cut >= T0:
+            write_json(p, X)
+            if X["moves"]:
+                write_json(people.PATH, people.ledger() + X["moves"])
+    st["chance"], st["warn"], st["grades"] = X["chance"], X["warn"], X["grades"]
+    W = [w for w in st.get("wishes", []) if (D.day - dt.date.fromisoformat(w["date"])).days < 7]
+    B = [b for b in st.get("board_hr", []) if (D.day - dt.date.fromisoformat(b["date"])).days < 7]
+    c = lambda L, k: sum(x["kind"] == k for x in L)
+    part = lambda L: ", ".join(f"{k} {c(L, k)}건" for k in ("이동", "평가", "승진", "주말") if c(L, k)) or "없음"
+    D.memo(T0 + 20, "hr_3", "hr_0", "이번 주 직원의 목소리", f"공식 면담 요청 {sum(w['via'] == '공식' for w in W)}건, 커피챗에서 들은 것 {sum(w['via'] == '커피챗' for w in W)}건({part(W)}). 익명 게시판의 인사 이야기는 {len(B)}건({part(B)})입니다. 커피챗에서 들은 것은 이름을 밝히지 않고 배치에만 참고하겠습니다.")
+    if X["quarter"]:
+        D.memo(T0 + 28, "hr_1", "hr_0", "분기 성과 평가", X["quarter"] + " 기준은 평판에 결재 통과 2점, 반려 -3점입니다.", cc=["vc"])
+        D.notices.append({"t": f"{D.day.isoformat()}T15:50+09:00", "cat": "인사", "title": "[인사] 분기 성과 평가", "body": X["quarter"] + " 등급과 항목별 점수는 본인에게만 알린다."})
+    for k, t in enumerate(X["org"]):
+        D.memo(T0 + 32 + k * 3, "hr_3", "hr_0", "조직 개편안", t + ".")
+        D.say(T0 + 50 + k, "인사", f"[CPO 결정] 조직 개편: {t}.", ["hr_0", "hr_3"])
+    M = X["moves"]
+    who = [m for m in M if m.get("pid") and m["kind"] != "채용"]
+    for k, m in enumerate(who):
+        i, t = m.get("from") or m["seat"], T0 + 36 + k * 4
+        if i not in S:
+            continue
+        d = f"{int(m['date'][5:7])}월 {int(m['date'][8:])}일"
+        if S[i]["rank"] == "과장" and m["kind"] in ("계약 종료", "강등"):
+            D.add(t, "approve", "chairman", "hr_0", "과장 인사는 제가 봐야지요. 사유가 분명하니 그렇게 합시다.", dur=1)
+        if m["kind"] == "이동":
+            D.memo(t, "hr_0", i, "자리 이동", f"{d}부터 {m['to_title']} 자리를 맡아 주세요. {m['why']}. 하던 일은 이번 주 안에 인수인계해 주세요.")
+        elif m["kind"] == "계약 종료":
+            D.add(t, "consult", i, "hr_0", "면담", dur=15, tag="인사 면담", dlg=[["B", "어려운 이야기를 드려야 합니다."], ["A", "짐작은 하고 있었습니다."], ["B", "마지막 날까지 HR이 돕겠습니다."]])
+            D.memo(t + 16, "hr_0", i, "면담 결과", f"{m['why']}. {d}에 계약을 마칩니다. 인수인계와 퇴직 절차는 HR이 돕겠습니다.")
+        else:
+            D.memo(t, "hr_0", i, f"{m['kind']} 통보", f"{m['why']}. {d}부터 " + {"승진": f"{m.get('to_title', '')} 자리를 맡습니다. 축하합니다.", "강등": f"{m.get('to_title', '')} 자리에서 다시 시작합니다.", "선임 승진": "선임입니다. 축하합니다.", "선임 해제": "선임을 뗍니다. 다음 분기에 다시 보겠습니다."}[m["kind"]])
+        if i in D.A:
+            D.A[i]["mood"] = max(0, min(1, D.A[i]["mood"] + {"승진": .18, "선임 승진": .15, "이동": .03, "강등": -.2, "선임 해제": -.15, "계약 종료": -.3}[m["kind"]]))
+    line = lambda m: (f"{m['from_title']} → {m['to_title']} ({m['kind']})" if m.get("to") and m.get("from") else f"{m['to_title']} 후임 채용" if m["kind"] == "채용" else f"{m.get('from_title', '')} {m['kind']}")
+    L = [line(m) for m in M if m.get("pid")] + [f"{m['title']} 자리 폐지" for m in M if m["kind"] == "자리 폐지"]
+    if L:
+        D.say(T0 + 75, "인사", f"[CPO 결정] 인사 {len(L)}건: {', '.join(L)}.", ["hr_0"] + [m["from"] for m in who if m.get("from") in S][:4])
+        D.notices.append({"t": f"{D.day.isoformat()}T15:20+09:00", "cat": "인사", "title": f"[인사] 이번 주 인사 {len(L)}건", "body": " / ".join(L) + ". 시행일은 개별로 알린다."})
+    elif not X["org"]:
+        D.say(T0 + 75, "인사", "[CPO 결정] 이번 주 인사 검토: 자리를 옮기거나 팀을 바꿀 만한 사유가 없어 지금 배치를 유지한다.", ["hr_0", "hr_3"])
+
+
+HELLO = {"E": ["안녕하세요! {n}입니다. 점심 같이 드실 분, 언제든 불러 주세요!", "반갑습니다! {n}입니다. 이름부터 얼른 외우겠습니다!"], "C": ["{n}입니다. 배울 것을 적어 왔습니다. 잘 부탁드립니다.", "{n}입니다. 폐 끼치지 않게 준비하겠습니다."],
+         "N": ["{n}입니다. 조금 떨리네요. 잘 부탁드립니다.", "안녕하세요… {n}입니다. 천천히 적응하겠습니다."], "O": ["{n}입니다. 여기서는 어떤 질문까지 해도 되는지 궁금합니다.", "{n}입니다. 저만의 방식이 하나쯤 생기면 좋겠습니다."]}
+
+
+def hello(D, i, k=0):
+    t = D.tr[i]
+    return HELLO[max("ECNO", key=lambda x: (t[x], x))][k % 2].format(n=D.S[i]["name"].split(" ")[0])
+
+
+def welcome(D, new):
+    """입사 첫날. HR이 팀별로 데리고 다니며 인사를 시키고, 오후에 환영식을 연다."""
+    S, r = D.S, rng("welcome", D.day.isoformat())
+    teams = {}
+    for i in new:
+        teams.setdefault(S[i]["room"], []).append(i)
+    guides = [g for g in ("hr_5", "hr_4", "hr_3", "hr_2", "hr_1") if g in S]
+    clock = {g: 9 * 60 + 40 for g in guides}
+    for room, T in sorted(teams.items(), key=lambda kv: -len(kv[1])):
+        g = min(guides, key=clock.get)
+        first = T[0]
+        kin = sorted({x for i in T for x in S[i]["rel"]["collab"] + [S[i]["rel"]["mentor"]] if x in S and x not in T})
+        stops = [x for x in dict.fromkeys([S[first]["rel"]["mentor"], *kin, "cio" if family(S[first]) == "리서치" else "vc", "comp_1", "records_0", "admin_0"]) if x in S and x not in T and x != g and not S[x].get("branch")][:4]
+        seen = []
+        for x in stops:  # 부서마다 몇 분씩 들러 인사한다
+            m = clock[g]
+            while m < 12 * 60 and not (D.free(x, m, m + 5) and D.free(g, m, m + 5)):
+                m += 5
+            if m >= 12 * 60:
+                break
+            who = T[len(seen) % min(5, len(T))]
+            hi = r.choice(["어서 오세요. 기다리고 있었습니다.", "반갑습니다. 첫 주는 질문만 하셔도 됩니다.", "드디어 오셨네요. 자리는 마음에 드세요?", "잘 오셨습니다. 막히면 저한테 먼저 물어보세요."])
+            say = {"comp_1": "원고는 마지막에 제가 봅니다. 출처만 꼭 달아 주세요.", "records_0": "지난 리포트와 회의록은 여기 다 있습니다. 편하게 오세요.", "admin_0": "장비나 비품은 저에게 말씀하시면 됩니다."}.get(x, hi)
+            D.add(m, "tour", g, x, f"새로 온 {S[who]['title']} 인사시켜 드립니다.", dur=5, with_=T[:5], tag="입사 인사",
+                  dlg=[["A", ("넵, " if g == "hr_5" else "") + f"오늘 입사한 {S[first]['title']}{' 외 ' + str(len(T) - 1) + '명' if len(T) > 1 else ''}입니다."], ["B", say], [str(T.index(who)), hello(D, who, len(seen))]])
+            for i in T[:5]:
+                D.soc.bump(D.st, i, x, aff=2, why="입사 인사", day=D.day)
+            clock[g] = m + 8
+            seen.append(x)
+        if seen:
+            D.say(clock[g] - 8, "인사", f"[입사 첫날] {josa(nm(S[g]), '이', '가')} {S[first]['dept']} 새 직원 {len(T)}명을 데리고 {', '.join(nm(S[x]) for x in seen)}에게 인사를 다녔다.", [g] + T[:3])
+    m = 16 * 60 + 30  # 환영식: 많으면 홀에서, 적으면 1층 카페에서 다과로
+    if len(new) >= 6:
+        host, top = "hr_0", next((x for x in ("chairman", "vc") if x in S and D.free(x, m, m + 20)), None)
+        stage = sorted((i for i in new if D.free(i, m, m + 20)), key=lambda i: -S[i]["power"])[:4 - bool(top)]
+        up = ([top] if top else []) + stage
+        crowd = [i for i in new if i not in up and D.free(i, m, m + 20)] + [i for i in sorted(S, key=lambda i: -S[i]["power"]) if i not in new and i not in (host, top) and not S[i].get("branch") and D.free(i, m, m + 20)][:24]
+        if stage and D.free(host, m, m + 20):
+            L = [["A", f"오늘 새 동료 {len(new)}명이 함께하게 됐습니다. 큰 박수로 맞아 주십시오."], ["*", "환영합니다!"]] + ([["0", "여러분을 뽑은 이유는 하나입니다. 모르는 것을 모른다고 말한 사람들이기 때문입니다."]] if top else [])
+            L += [[str(k), hello(D, i, k)] for k, i in enumerate(up) if i != top] + [["A", "다과를 준비했습니다. 오늘은 일 얘기 말고 이름 외우기입니다."], ["*", "반갑습니다!"]]
+            D.add(m, "ceremony", host, "event_hall", L[0][1], dur=20, with_=up + crowd, title="새 동료 환영식", dlg=L, winners=len(up))
+            D.say(m, "행사", f"11F AURUM 홀에서 새 동료 {len(new)}명의 환영식이 열렸다. {len(crowd)}명이 자리를 채웠다.", [host] + up)
+            D.notices.append({"t": f"{D.day.isoformat()}T09:30+09:00", "cat": "행사", "title": f"[행사] 새 동료 {len(new)}명 환영식", "body": "오늘 16:30 11F AURUM 홀. 다과가 있습니다. 바쁘지 않은 분은 얼굴을 보러 와 주세요."})
+            for i in new:
+                D.A[i]["mood"] = min(1, D.A[i]["mood"] + .06)
+    else:
+        for room, T in teams.items():
+            mates = [x for x in S if S[x]["room"] == room and x not in T and D.free(x, m, m + 15)][:4]
+            g = next((g for g in ("hr_5", "hr_4") if g in S and D.free(g, m, m + 15)), None)
+            if mates and g and D.free(T[0], m, m + 15):
+                D.add(m, "coffee", g, "lobby_cafe", "케이크는 제가 준비했어요.", dur=15, with_=T[:2] + mates, topic="환영", tag="환영 다과",
+                      dlg=[["0", "혹시... 케이크 괜찮으세요? 환영의 뜻이에요."], ["1", hello(D, T[0])], [str(min(len(T), 2) + 1), "잘 오셨어요. 이제 커피 내기에 한 명 늘었네요."]])
+                D.say(m, "행사", f"{josa(nm(S[T[0]]), '을', '를')} 맞아 팀 동료 {len(mates)}명이 1층 카페에서 환영 다과를 했다.", [g, T[0]] + mates[:2])
+                m += 20
+
+
+def arrivals(D):
+    """시행일: 새 자리에 온 사람을 맞는다. 면접일: 후임을 뽑는다."""
+    S, iso, M = D.S, D.day.isoformat(), people.ledger()
+    came = [m for m in M if m["date"] == iso and m.get("to") in S]
+    new = [h["id"] for h in read_json(COMPANY / "hires.json") or [] if h["start"] == iso and h["id"] in S] + [m["to"] for m in came if m["kind"] == "채용"]
+    if new and D.wd < 5:
+        welcome(D, new)
+    for k, m in enumerate(came[:10]):
+        i, t = m["to"], 9 * 60 + 5 + k * 6
+        boss = S[i]["rel"]["mentor"]
+        if m["kind"] == "채용":
+            hi, re = "오늘부터 함께 일하게 됐습니다. 잘 부탁드립니다.", "반갑습니다. 오전에는 자료 위치부터 알려 드릴게요."
+        elif m["kind"] == "승진":
+            hi, re = "맡겨 주신 자리, 잘 해내 보겠습니다.", "하던 대로만 하시면 됩니다. 막히면 바로 말씀하세요."
+        else:
+            hi, re = f"{m['from_title']} 일을 하다 왔습니다. 이 팀 일은 처음부터 배우겠습니다.", "그 팀에서 본 눈이 여기서 도움이 될 겁니다."
+        if boss in S and D.free(i, t, t + 6) and D.free(boss, t, t + 6):
+            D.add(t, "consult", i, boss, "첫인사", dur=6, tag="첫 출근" if m["kind"] == "채용" else "자리 이동", dlg=[["A", hi], ["B", re]])
+            D.soc.bump(D.st, i, boss, aff=3, why="첫인사", day=D.day)
+        D.say(t, "인사", f"[인사 시행] {S[i]['name']}, {m['to_title']} 자리에서 일을 시작했다 ({m['kind']}).", [i])
+    for m in M:
+        if m.get("interview") == iso and m["to"] in S:
+            import society
+            s = S[m["to"]]
+            society.recruit(D, 10 * 60, s["rel"]["mentor"] if s["rel"]["mentor"] in S else "hr_3", [{"id": m["pid"], "where": m["to_title"] + " 후임", "dept": s["dept"], "start": m["date"]}], rid=f"{iso}-{m['to']}")
+            D.notices.append({"t": f"{iso}T11:20+09:00", "cat": "인사", "title": f"[인사] {m['to_title']} 후임 결정", "body": f"서류 심사와 두 차례 면접을 거쳐 CPO가 결재했다. 입사는 {m['date']}.", **({"rec": [f"{iso}-{m['to']}"]} if f"{iso}-{m['to']}" in getattr(D, "recs", ()) else {})})

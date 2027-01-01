@@ -7,6 +7,7 @@
 기록: company/hires.json (채용), data/needs/<날짜>.json (그날 처리한 요청)"""
 import datetime as dt
 
+import people
 from common import COMPANY, DATA, now_kst, read_json, write_json
 
 PATH = COMPANY / "hires.json"
@@ -30,7 +31,7 @@ GROW = {"ta_desk": ([("차트 패턴 분석 담당", "애널리스트"), ("매�
                        "오너 지시입니다. 지금 퀀트는 집계와 채점만 합니다. 규칙 매매 시험, 닮은 국면 찾기, 종목 간 순위처럼 계량으로 종목을 보는 사람이 필요합니다. 처음 기획에 있던 팀입니다."),
         "scout_desk": ([("신종목발굴 산업 조사 담당", "매니저"), ("신종목발굴 재무 심사 담당", "매니저"), ("신종목발굴 해외 상장 조사 담당", "매니저"), ("신종목발굴 리서치 어시스턴트", "매니저")], "신종목발굴", "scout_0",
                        "둘이서 후보를 찾고 심사 자료까지 만들기에는 손이 모자랍니다. 산업 조사, 재무 심사, 해외 상장 조사를 나눠 맡을 사람이 필요합니다.")}
-OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0", "인사": "hr_3"}
+OWNER = {"인력": "hr_0", "교육": "brief_2", "장비": "admin_0", "일정": "admin_0"}
 
 
 LAB_ROOMS, LAB_LIMIT = ("labs", "labs_b", "situation_room"), 50
@@ -71,11 +72,12 @@ def detect(now=None):
     roster = {s["id"]: s for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]}
     floors = (read_json(COMPANY / "floors.json") or {"floors": []})["floors"]
     asked = {h["room"] for h in H}
+    gone = people.teams(now.date())[1]  # HR이 다른 팀과 합쳐 비운 방에는 사람을 뽑지 않는다
     day, at = slot(now)
     for fl in floors:
         for r in fl["rooms"]:
             spec = GROW.get(r["id"]) or (None if r["seats"] else ROOMS.get(r["id"]) or ROLES.get(r["type"]))
-            if not spec or r["id"] in asked:
+            if not spec or r["id"] in asked or r["id"] in gone:
                 continue
             roles, dept, boss, why = spec
             boss = boss or ("lab_head" if fl["id"].startswith("A") else "admin_0")
@@ -102,6 +104,8 @@ def detect(now=None):
         if not q or i in seen or i not in roster:
             continue
         s, kind = roster[i], q["kind"]
+        if kind == "인사":  # 인사 이야기는 본인이 고른 길(공식, 커피챗, 게시판)로 HR에 간다 (hr.listen)
+            continue
         x = {"by": i, "kind": kind, "text": q["text"], "to": OWNER.get(kind, "admin_0"), "at": slot(now)[1]}
         if kind == "인력":
             mates = [st[j]["stress"] for j, m in roster.items() if m["room"] == s["room"] and j in st]
@@ -115,7 +119,7 @@ def detect(now=None):
                 new.append({"id": f"{s['room']}_h{n}", "title": f"{s['title'].split(' ')[0]} 지원 담당", "rank": "매니저", "dept": s["dept"], "room": s["room"], "date": now.date().isoformat(), "at": x["at"],
                             "start": workday(now.date(), 1).isoformat(), "by": i, "where": s["title"].split(" ")[0] + " 팀", "why": q["text"]})
         else:
-            x["ok"], x["reply"] = True, {"교육": "다음 교육 일정에 넣겠습니다.", "장비": "오늘 안에 처리하겠습니다.", "일정": "일정 조정해 두었습니다.", "인사": "접수했습니다. 금요일 인사 검토에서 다루고 결과를 알려 드리겠습니다."}.get(kind, "확인했습니다.")
+            x["ok"], x["reply"] = True, {"교육": "다음 교육 일정에 넣겠습니다.", "장비": "오늘 안에 처리하겠습니다.", "일정": "일정 조정해 두었습니다."}.get(kind, "확인했습니다.")
         done.append(x)
         seen.add(i)
     if done:
@@ -133,7 +137,9 @@ def sync(now=None):
     import company
     R = (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]
     moved = {s["id"] for s in R if s.get("away")} != {t["who"] for t in company.rotations(now.date())}  # 순환 근무가 시작되거나 끝났으면 자리를 다시 놓는다
-    if moved or any(h["start"] <= now.date().isoformat() and h["id"] not in have for h in load()):
+    R0 = read_json(COMPANY / "roster.json") or {}
+    moved = moved or R0.get("moves", 0) != len(people.due(now.date()))  # 오늘 시행되는 인사가 있다
+    if moved or any(h["start"] <= now.date().isoformat() and h["id"] not in have and h["id"] not in people.closed(now.date()) for h in load()):
         import company
         company.build()
     return len(new)

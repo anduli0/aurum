@@ -122,17 +122,17 @@ def note(s, bt, peers, vo, all_rank=None):
     N, rk = len(all_rank), all_rank.index(t) + 1
     # 제목: 판정을 앞에, 그 판정을 만든 사실을 뒤에 둔다
     if ew > lg * 1.35:
-        head = f"흔들림이 평소의 {ew / lg:.1f}배로 커져 짧은 기간의 구간부터 다시 봐야 한다"
+        head = f"흔들림이 평소의 {ew / lg:.1f}배로 커져 짧은 기간의 예상 가격 범위부터 넓혀 잡았다"
     elif dd > -4:
-        head = f"1년 고점까지 {abs(dd):.1f}% 남겨 둔 채 12개월 상승 확률은 {p12}%"
+        head = f"1년 고점까지 {abs(dd):.1f}% 남았고, 1년 뒤 지금보다 올라 있을 확률은 {p12}%로 본다"
     elif pos < 15:
-        head = f"1년 저점 부근이지만 12개월 상승 확률은 {p12}%로 유지된다"
+        head = f"1년 저점 가까이 내려왔지만 1년 뒤 지금보다 올라 있을 확률은 {p12}%로 본다"
     elif r60 is not None and s60 is not None and abs(r60 - s60) > 12:
-        head = f"석 달 동안 지수보다 {abs(r60 - s60):.0f}%p {'앞섰지만' if r60 > s60 else '뒤처졌지만'} 한 달 방향은 반반에 가깝다"
+        head = f"석 달 동안 지수보다 {abs(r60 - s60):.0f}%p {'앞섰지만' if r60 > s60 else '뒤처졌지만'} 한 달 뒤 오를지 내릴지는 반반에 가깝다"
     elif ew < lg * 0.75:
-        head = f"평소보다 조용한 흐름 속에 한 달 구간이 {width:.0f}% 폭으로 좁아졌다"
+        head = f"주가가 평소보다 조용해, 한 달 뒤 예상 가격의 폭을 {width:.0f}%로 좁혀 잡았다"
     else:
-        head = f"12개월 상승 확률은 {p12}%이나 한 달 안의 방향은 반반에 가깝다"
+        head = f"1년 뒤 지금보다 올라 있을 확률은 {p12}%지만, 한 달 뒤는 반반에 가깝다"
     hz = {h: L[h]["p_up"] for h, *_ in HORIZONS if h in L and h not in ("open", "close")}
     rising = hz.get("6m", 0) - hz.get("1w", 0) >= 8
     rows = "\n".join(f"| {HZN[h]} | {money(L[h]['median'], cur)} | {money(L[h]['lo'], cur)}~{money(L[h]['hi'], cur)} | {L[h]['p_up']}% | {L[h]['conf']}{' (과거 적중 %s%%)' % L[h]['conf_hit'] if L[h].get('conf_hit') else ''} |"
@@ -242,7 +242,7 @@ def oil(stocks, day):
     crack = g["c"][-1] * 42 - c[-1] if g else None
     ma = sum(c[-200:]) / len(c[-200:])
     r20 = ret(c, 20)
-    title = f"WTI는 20거래일 동안 {P(r20)} 움직여 ${c[-1]:.2f}, 한 달 절반 확률 범위는 ${rng_['1m'][0]:.0f}~${rng_['1m'][1]:.0f}"
+    title = f"WTI 유가는 최근 20거래일 동안 {P(r20)} 움직여 ${c[-1]:.2f}, 한 달 뒤에는 ${rng_['1m'][0]:.0f}~${rng_['1m'][1]:.0f} 안에 있을 확률이 절반이다"
     row = lambda n, x: f"| {n} | ${x[-1]:.2f} | {P(ret(x, 1))} | {P(ret(x, 5))} | {P(ret(x, 20))} | {P(ret(x, 250))} |"
     body = f"""핵심 요약: WTI는 ${c[-1]:.2f}, 브렌트유는 ${d[-1]:.2f}다 [1]. WTI는 200일 평균 ${ma:.2f}보다 {abs((c[-1] / ma - 1) * 100):.1f}% {'위' if c[-1] >= ma else '아래'}에 있다. 한 달 뒤 가격이 ${rng_['1m'][0]:.2f}~${rng_['1m'][1]:.2f} 안에 있을 확률은 절반으로 추정한다. 방향은 내지 않는다.
 
@@ -295,7 +295,7 @@ def macro_rep(stocks):
     vix = x.get("VIX", [0])[-1]
     pct = sum(v <= vix for v in x["VIX"]) / len(x["VIX"]) * 100 if "VIX" in x else None
     ty = x["US10Y"][-1] - x["US10Y"][-21] if "US10Y" in x else 0
-    title = f"금리 {x['US10Y'][-1]:.2f}%, 변동성 지수 {vix:.1f}. 분석 대상 종목 {len(stocks)}개 가운데 {len(above)}종목이 200일선 위"
+    title = f"미국 10년물 금리 {x['US10Y'][-1]:.2f}%, 변동성 지수(VIX) {vix:.1f}. 분석 대상 {len(stocks)}종목 가운데 {len(above)}종목이 200일 평균보다 높다"
     B = sorted(((s, beta(market.load(s["ticker"]), "US10Y")) for s in stocks), key=lambda z: z[1][1] if z[1] else 0)
     B = [(s, b) for s, b in B if b]
     body = f"""핵심 요약: 미국 10년물 금리는 {x['US10Y'][-1]:.2f}%로 20거래일 동안 {ty:+.2f}%p 움직였다 [1]. 변동성 지수는 {vix:.1f}로 최근 3년 가운데 {pct:.0f}% 지점이다. 분석 대상 종목의 {len(above) / len(stocks) * 100:.0f}%가 200일 평균 위에 있다.
@@ -493,7 +493,7 @@ def personal(s, author, A, heard, tone, head, verdict, day):
     t_title = author["title"]
     tt = josa(t_title, "은", "는")
     dirw = "조금 더 낙관적으로" if more else "한 걸음 물러서서"
-    title = f"{nm}, 산식의 12개월 상승 확률 {y['p_up']}%보다 {dirw} 본다"
+    title = f"{josa(nm, '이', '가')} 1년 뒤 지금보다 올라 있을 확률, 산식은 {y['p_up']}%라지만 나는 {dirw} 본다"
     strong = r60 is not None and s60 is not None and r60 > s60
     gap60 = abs(r60 - s60) if r60 is not None and s60 is not None else None
     if gap60 is None:

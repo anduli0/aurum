@@ -32,8 +32,7 @@ export async function viewCompany(main, q) {
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day'));
   { const on = main.querySelector('.tabs .on'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 40; } // 고른 탭이 줄 밖으로 밀려나지 않게
   const body = main.querySelector('#co-body');
-  const both = (el, ...a) => { el.innerHTML = '<div></div><hr class="rule"><div></div>'; brief(el.children[0], ...a); notice(el.children[2], ...a); }; // 정보공유팀이 내는 시사 브리핑과 공지·교육을 한 탭에
-  const R = { home, plan, log, msg, board, notice: both, brief: both, sign, work, minutes, people }[tab] || log;
+  const R = { home, plan, log, msg, board, notice: news, brief: news, sign, work, minutes, people }[tab] || log;
   R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7));
 }
 
@@ -109,7 +108,7 @@ function log(el, D, P, S, seen, live) {
         ${pending(D.log.length - L.length, live)}
       </div>
       <aside>
-        ${D.awards && seen({ t: D.awards.date + 'T16:00' }) ? `<div class="panel gilt co-card"><div class="eyebrow">이달의 포상</div>${D.awards.winners.map(w => `<p><b class="medal m-${w.medal}">${w.medal}</b> <button class="facebtn" data-staff="${w.id}">${face(S.get(w.id))}<span>${t2(S.get(w.id))}</span></button><br><span class="small faint">${esc(w.reason)} · 파워 +${w.bonus}</span></p>`).join('')}</div>` : ''}
+        ${D.awards && seen({ t: D.awards.date + 'T16:00' }) ? `<div class="panel gilt co-card"><div class="eyebrow">이달의 포상</div>${D.awards.winners.map(w => `<p><b class="medal m-${w.medal}">${w.medal}</b> ${w.left ? `<b>${esc(w.left)}</b>` : `<button class="facebtn" data-staff="${w.id}">${face(S.get(w.id))}<span>${t2(S.get(w.id))}</span></button>`}<br><span class="small faint">${esc(w.reason)} · 파워 +${w.bonus}</span></p>`).join('')}</div>` : ''}
         ${card('오늘 가까워진 사이', up, r => `<li>${pair(r)} <span class="num up">친밀 +${r.d_aff}</span><br><span class="small faint">${esc(r.why || '')} · 지금 ${r.aff}</span></li>`)}
         ${card('경쟁이 깊어진 사이', riv, r => `<li>${pair(r)} <span class="num down">경쟁 +${r.d_riv}</span><br><span class="small faint">${esc(r.why || '')} · 지금 ${r.riv}</span></li>`)}
         ${card('서먹해진 사이', down, r => `<li>${pair(r)} <span class="num down">친밀 ${r.d_aff}</span><br><span class="small faint">${esc(r.why || '')}</span></li>`)}
@@ -140,29 +139,51 @@ function board(el, D, P, S, seen, live) {
   const tone = { 불만: 'red', 고충: 'red', '지원 요청': 'gold', 칭찬: 'green', 제안: 'gold', 질문: '', 잡담: '' };
   el.innerHTML = `
     <div class="posts">${B.slice().reverse().map(p => `<article class="panel post"><div><span class="tag ${tone[p.cat] || ''}">${esc(p.cat)}</span> <span class="small faint num">${kstTime(p.t)} · 익명</span></div>
-      <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${p.comments.length ? `<ul class="cm">${p.comments.map(c => `<li>익명 · ${esc(c)}</li>`).join('')}</ul>` : ''}<div data-react="b${esc(p.t + p.title)}" data-likes="${p.likes}" data-comments="${p.comments.length}"></div></article>`).join('') || '<div class="empty"><b>아직 올라온 글이 없습니다</b></div>'}</div>${pending(D.board.length - B.length, live)}`;
+      <h3>${esc(p.title)}</h3><p>${esc(p.body)}</p>${cms(p.comments, S)}<div data-react="b${esc(p.t + p.title)}" data-likes="${p.likes}" data-comments="${nCm(p.comments)}"></div></article>`).join('') || '<div class="empty"><b>아직 올라온 글이 없습니다</b></div>'}</div>${pending(D.board.length - B.length, live)}`;
   reactions(el);
 }
 
-function notice(el, D, P, S, seen, live) {
-  const N = D.notices.filter(seen), T = D.trainings || [];
-  el.innerHTML = `<div class="co-grid"><div><div class="eyebrow">사내 공지</div>
-    ${N.slice().reverse().map(n => `<div class="panel notice-row"><span class="tag gold">${esc(n.cat)}</span> <span class="num small faint">${kstTime(n.t)}</span><h3>${esc(n.title)}</h3><p class="small">${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}${(n.comments || []).length ? `<ul class="cm">${n.comments.map(c => `<li><b>${esc(t2(S.get(c.by)) || '')}</b> ${esc(c.text)}</li>`).join('')}</ul>` : ''}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${n.likes}" data-comments="${(n.comments || []).length}"` : ''}></div></div>`).join('') || '<div class="empty">공지 없음</div>'}
-    ${pending(D.notices.length - N.length, live)}</div>
-    <aside><div class="eyebrow">교육훈련</div>
-      
-      ${T.map(t => `<div class="panel co-card"><span class="tag ${t.kind === '수시' ? 'red' : ''}">${esc(t.kind)}</span> <span class="num small faint">${kstTime(t.t)} · ${esc(t.room)}</span><h3 style="margin:6px 0">${esc(t.title)}</h3><p class="small">대상 ${esc(t.target)} · 강사 ${esc(t.lecturer)} · ${t.n}명 참석</p></div>`).join('') || '<p class="small muted">오늘은 교육 일정이 없습니다.</p>'}
-    </aside></div>`;
-  reactions(el);
+// 공지·브리핑: 길게 늘어놓지 않고 갈래마다 단추로 나눈다. 글은 제목만 보이고 누르면 펼쳐진다
+const GROUP = [['brief', '시사 브리핑', null], ['hire', '채용', n => /채용|후임/.test(n.title)], ['hr', '인사', n => ['인사', 'HR'].includes(n.cat)], ['event', '행사·포상', n => ['행사', '포상', '신년사'].includes(n.cat)],
+  ['food', '식당', n => n.cat === '식당'], ['edu', '교육', n => n.cat === '교육'], ['etc', '그 밖', n => n.cat !== '브리핑']];
+let NEWS = 'brief'; // 고른 갈래는 화면이 새로 그려져도 그대로 둔다
+const cms = (L, S) => L.length ? `<ul class="cm">${L.map(c => { const o = typeof c === 'string' ? { text: c } : c, nm = x => x.by ? `<b>${esc(t2(S.get(x.by)) || '')}</b>` : '익명 ·';
+  return `<li>${nm(o)} ${esc(o.text)}${o.re?.length ? `<ul class="re">${o.re.map(x => { const q = typeof x === 'string' ? { text: x } : x; return `<li>${nm(q)} ${esc(q.text)}</li>`; }).join('')}</ul>` : ''}</li>`; }).join('')}</ul>` : '';
+const nCm = L => L.reduce((n, c) => n + 1 + (c.re?.length || 0), 0);
+
+function news(el, D, P, S, seen, live) {
+  const N = D.notices.filter(seen).slice().reverse(), T = D.trainings || [], kind = n => GROUP.find(g => g[2]?.(n))?.[0], by = k => N.filter(n => kind(n) === k);
+  const L = GROUP.map(([k, l]) => [k, l, k === 'brief' ? (D.briefing ? 1 : 0) : by(k).length + (k === 'edu' ? T.length : 0)]).filter(x => x[2]);
+  if (!L.some(x => x[0] === NEWS)) NEWS = L[0]?.[0] || 'brief';
+  el.innerHTML = `<div class="chips tabrow news-t">${L.map(([k, l, n]) => `<button data-g="${k}" class="${k === NEWS ? 'on' : ''}">${l}${k === 'brief' ? '' : ` ${n}`}</button>`).join('')}</div><div id="news"></div>${pending(D.notices.length - N.length, live)}`;
+  const box = el.querySelector('#news');
+  const draw = () => {
+    if (NEWS === 'brief') return brief(box, D);
+    const same = {}; by(NEWS).forEach(n => { (same[n.t + /팀 직원 1명 채용$/.test(n.title)] ||= []).push(n); }); // 같은 시각에 쏟아진 한 사람짜리 채용 공지는 한 줄로 묶는다
+    const items = Object.values(same).flatMap(g => g.length > 3 && /팀 직원 1명 채용$/.test(g[0].title) ? [{ ...g[0], title: `종목팀 ${g.length}곳 직원 ${g.length}명 채용`, body: g.map(n => n.title.replace(/^\[[^\]]+\]\s*| 팀 직원 1명 채용$/g, '')).join(', ') + ' 팀에 차트 분석 담당 애널리스트를 한 명씩 뽑았다.' }] : g);
+    box.innerHTML = items.map((n, i) => `<details class="acc news-i" ${i ? '' : 'open'}><summary><b>${esc(n.title.replace(/^\[[^\]]+\]\s*/, ''))}</b><span class="num small faint">${kstTime(n.t).slice(-5)}</span></summary><div class="news-b"><p>${esc(n.body)}</p>${n.ref ? `<a class="small" style="color:var(--acc)" href="${esc(n.ref)}">자세히 →</a>` : ''}
+        ${n.rec?.length ? `<div class="recs"><b class="recs-h">면접 녹화</b>${n.rec.map(x => `<div data-iv="${esc(x)}"></div>`).join('')}</div>` : ''}${cms(n.comments || [], S)}<div data-react="n${esc(n.t + n.title)}" ${n.likes != null ? `data-likes="${n.likes}" data-comments="${nCm(n.comments || [])}"` : ''}></div></div></details>`).join('')
+      + (NEWS === 'edu' ? T.map(t => `<div class="panel co-card"><span class="tag ${t.kind === '수시' ? 'red' : ''}">${esc(t.kind)}</span> <span class="num small faint">${kstTime(t.t)} · ${esc(t.room)}</span><h3 style="margin:6px 0">${esc(t.title)}</h3><p class="small">대상 ${esc(t.target)} · 강사 ${esc(t.lecturer)} · ${t.n}명 참석</p></div>`).join('') : '');
+    reactions(box);
+    box.querySelectorAll('[data-iv]').forEach(async b => { // 면접 녹화: 이용자가 보는 것이다. 단추를 누르면 팝업으로 재생한다
+      const x = await api(`interviews/${b.dataset.iv}.json`).catch(() => null); if (!x) return b.remove();
+      b.innerHTML = `<b>${esc(x.where)}</b><span>${x.rounds.map((v, i) => `<button class="btn sm" data-r="${i}">▶ ${i ? '임원 면접' : '2차 면접'}</button>`).join('')}</span>`;
+      const SS = new Map([...S, ...x.cast.map(c => [c.id, c])]);
+      b.querySelectorAll('[data-r]').forEach(k => k.onclick = async () => { const v = x.rounds[+k.dataset.r]; playMeeting(v, SS, { title: v.title, minutes: v.minutes, room: await roomName(v.target), kind: '면접 녹화', head: '면접 기록' }); });
+    });
+  };
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { NEWS = b.dataset.g; el.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  draw();
 }
 
+// 시사 브리핑: 한 덩어리로 늘어놓지 않고 종목·거시·인물·개념으로 나눈다
 function brief(el, D) {
-  const b = D.briefing;
-  el.innerHTML = b ? `<article class="panel gilt prose" style="max-width:820px"><div class="eyebrow">정보공유팀 · 사내 시사 브리핑</div><h2 style="margin:6px 0 14px">${esc(b.title)}</h2>
-    ${b.lines.map(l => `<p>${esc(l)}</p>`).join('')}
-    <h3>오늘의 개념: ${esc(b.concept.name)}</h3><p>${esc(b.concept.text)}</p>
-    <p class="small faint">${esc(b.note)} <span class="tag green">실제 자료</span></p></article>
-    ` : '<div class="empty">이날 브리핑 없음</div>';
+  const b = D.briefing; if (!b) { el.innerHTML = '<div class="empty">이날 브리핑 없음</div>'; return; }
+  const k = l => /관련 보도/.test(l) ? '인물' : /종목/.test(l) ? '종목' : '거시', G = [['종목', []], ['거시', []], ['인물', []]]; b.lines.forEach(l => G.find(g => g[0] === k(l))[1].push(l));
+  const P = [...G.filter(g => g[1].length).map(([n, L]) => [n === '종목' ? '종목의 움직임' : n === '거시' ? '거시 지표' : '주요 인물 보도', n === '인물'
+    ? `<ul class="who-l">${L.map(l => { const m = l.match(/^(.+?) 관련 보도[는은] (\d+)건.*주제는 (.+?)(이었|였)다/); return m ? `<li><b>${esc(m[1])}</b><span>${esc(m[3])}</span><em class="num">${m[2]}건</em></li>` : `<li>${esc(l)}</li>`; }).join('')}</ul>` : L.map(l => `<p>${esc(l)}</p>`).join('')]),
+    [`오늘의 개념: ${esc(b.concept.name)}`, `<p>${esc(b.concept.text)}</p>`]];
+  el.innerHTML = `<h2 class="sec" style="margin:4px 0 12px">${esc(b.title)}</h2>${P.map(([h, x], i) => `<details class="acc news-i" ${i ? '' : 'open'}><summary><b>${h}</b></summary><div class="news-b">${x}</div></details>`).join('')}<p class="small faint">${esc(b.note)} <span class="tag green">실제 자료</span></p>`;
 }
 
 // 결재 기록: 지금 결재선에 있는 문서와, 그날 결재가 끝난 리포트가 어떤 의견과 수정을 거쳤는지
@@ -216,7 +237,7 @@ function people(el, D, P, S) {
   const thru = P.through ? `${+P.through.slice(5, 7)}.${+P.through.slice(8)}` : '', rank = (ttl, col, k, f, per) => `<div class="panel co-card"><div class="eyebrow">${ttl}</div><p class="small faint" style="margin:2px 0 6px">${per}</p><table class="t rk"><thead><tr><th>순위</th><th>직원</th><th class="n">${col}</th></tr></thead><tbody>${top(k).map((i, n) => `<tr><td class="num">${n + 1}</td><td>${who(i)}</td><td class="n">${f(P.people[i][k])}</td></tr>`).join('')}</tbody></table></div>`;
   el.innerHTML = `<div class="co-grid"><div>
     <div class="eyebrow" style="margin-bottom:2px">월간 포상 이력</div><p class="small faint" style="margin:0 0 8px">받은 이유의 횟수는 그 달 1일부터 시상일까지 센 것</p>
-    ${(P.awards = P.awards.length ? P.awards : D.awards ? [D.awards] : []).length ? `<div class="panel co-card scroll-x"><table class="t rk"><thead><tr><th>달</th><th>상</th><th>직원</th><th>받은 이유</th><th class="n">파워 가점</th></tr></thead><tbody>${P.awards.slice().reverse().flatMap(a => a.winners.map((w, n) => `<tr><td class="num">${n ? '' : esc(a.month)}</td><td><b class="medal m-${w.medal}">${w.medal}</b></td><td>${who(w.id)}</td><td>${esc(w.reason)}</td><td class="n">+${w.bonus}점</td></tr>`)).join('')}</tbody></table></div>` : '<div class="empty">아직 포상이 없습니다. 매달 마지막 영업일에 시상합니다.</div>'}
+    ${(P.awards = P.awards.length ? P.awards : D.awards ? [D.awards] : []).length ? `<div class="panel co-card scroll-x"><table class="t rk"><thead><tr><th>달</th><th>상</th><th>직원</th><th>받은 이유</th><th class="n">파워 가점</th></tr></thead><tbody>${P.awards.slice().reverse().flatMap(a => a.winners.map((w, n) => `<tr><td class="num">${n ? '' : esc(a.month)}</td><td><b class="medal m-${w.medal}">${w.medal}</b></td><td>${w.left ? esc(w.left) : who(w.id)}</td><td>${esc(w.reason)}</td><td class="n">+${w.bonus}점</td></tr>`)).join('')}</tbody></table></div>` : '<div class="empty">아직 포상이 없습니다. 매달 마지막 영업일에 시상합니다.</div>'}
     </div>
     <aside>${rank('평판 상위', '평판 (100점 만점)', 'rep', v => v.toFixed(0) + '점', `${thru} 저녁 기준 · 결재와 칭찬, 포상이 쌓인 값`)}
       ${rank('사내 정보통', '소식 전달 횟수', 'shared', v => v + '회', `집계 기간 12.14~${thru} · 회의와 대화에서 소식을 전한 횟수`)}

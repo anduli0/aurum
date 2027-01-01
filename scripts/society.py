@@ -10,6 +10,7 @@
 """
 import datetime as dt
 import math
+import re
 
 import events as evmod
 import feeds
@@ -21,6 +22,8 @@ import work
 import voice
 import chatter as talk
 import coach
+import hr
+import people
 import council
 from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
@@ -1141,17 +1144,23 @@ def hires(D):
     G = {}
     for h in needs.load():
         if h["date"] == D.day.isoformat() and h["by"] in D.S:  # 뽑힌 사람은 다음 근무일에 나오므로 아직 명부에 없다
-            G.setdefault((h["by"], h["room"]), []).append(h)
-    for (boss, _), hs in G.items():
-        m, new, where, why, T = hs[0]["at"], [h["id"] for h in hs], hs[0]["where"], hs[0]["why"], D.S[boss]["title"]
+            G.setdefault(("ta_0", "chart") if h["id"].endswith("_chart") and "ta_0" in D.S else (h["by"], h["room"]), []).append(h)  # 종목팀 차트 담당은 한꺼번에 뽑는다
+    busy, brisk = 0, len(G) >= 4  # Miru가 모든 면접에 들어가므로 여러 건이면 차례로 본다. 많은 날은 한 건을 짧게 본다
+    for (boss, kind), hs in sorted(G.items(), key=lambda kv: kv[1][0]["at"]):
+        m, new, where, why, T = max(hs[0]["at"], busy), [h["id"] for h in hs], "종목팀 차트 분석" if kind == "chart" else re.sub(r"^\w{1,3} (?=\S)", "", hs[0]["where"]) if re.match(r"(\d+F|[AB]\d|F|PH) ", hs[0]["where"]) else hs[0]["where"], hs[0]["why"], D.S[boss]["title"]
+        busy = m + (27 if brisk else 50)
         D.memo(m, boss, "hr_0", f"인력 요청: {where}", f"{why} {len(new)}명을 요청드립니다.", cc=["vc", "hr_3"], att=[("조직도와 현재 인원", "#/org")])
         D.dm(m + 3, "hr_0", boss, [("hr_0", "요청 확인했습니다. 오늘 안으로 채용 절차를 마치겠습니다."), (boss, "고맙습니다. 자리가 비어 있는 동안 불편이 없게 서둘러 주세요."), ("hr_0", "네, 배치까지 제가 직접 챙기겠습니다.")])
-        m = recruit(D, m + 10, boss, hs)  # 채용 담당 Miru가 서류, 면접, 임원 면접을 거쳐 결재를 받는다
+        rid = f"{D.day.isoformat()}-{kind}"
+        m = recruit(D, m + 10, boss, [{**hs[0], "where": where}, *hs[1:]], rid, brisk)  # 채용 담당 Miru가 서류, 면접, 임원 면접을 거쳐 결재를 받는다
         D.say(m + 25, "인사", f"[CPO 결정] 채용: {josa(T, '이', '가')} 요청한 {where} 직원 {len(new)}명을 뽑았다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", ["hr_0", "hr_5", boss])
-        D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청에 따라 서류 심사와 두 차례 면접을 거쳐 CPO가 결재했다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}."})
+        D.notices.append({"t": at(D.day, m + 30), "cat": "인사", "title": f"[인사] {where} 직원 {len(new)}명 채용", "body": f"{T}의 인력 요청에 따라 서류 심사와 두 차례 면접을 거쳐 CPO가 결재했다. {', '.join(h['title'] for h in hs)}. 입사는 {hs[0]['start']}.", **({"rec": [rid]} if rid in getattr(D, "recs", ()) else {})})
+    if len(G) >= 4 and getattr(D, "recs", None):  # 한꺼번에 많이 뽑은 날은 오후에 한 번 모아 알린다
+        recs = sorted(x for x in D.recs if x)
+        D.notices.append({"t": at(D.day, max(15 * 60 + 40, busy + 55)), "cat": "인사", "title": f"[인사] 오늘의 채용 결과 {sum(map(len, G.values()))}명", "body": f"{len(G)}건의 인력 요청에 서류 심사와 두 차례 면접을 마쳤다. 입사는 {next(iter(G.values()))[0]['start']}.", "rec": recs})
 
 
-def recruit(D, m, boss, hs):
+def recruit(D, m, boss, hs, rid=None, brisk=False):
     """채용 절차 (취업규칙 제16조). 채용 담당 Miru가 면접위원 두세 명을 꾸리고 늘 직접 들어간다.
     1차 서류 심사 → 2차 면접(회의실을 빌려서) → 3차 그 라인 임원 면접 → CPO 결재. 돌려주는 것: 결재가 끝난 시각(분)"""
     S, me, r = D.S, "hr_5", rng("recruit", D.day.isoformat(), hs[0]["id"])
@@ -1163,15 +1172,18 @@ def recruit(D, m, boss, hs):
     D.memo(m, "hr_0", me, "채용 진행", f"{where} {n}명 채용 건입니다. 면접위원을 꾸리고 서류부터 봐 주세요.")
     D.add(m + 4, "work_start", me, None, f"{where} 지원서 {pool}건을 읽고 {short}명을 추렸습니다.", dur=18, tag="1차 서류 심사")
     panel = [me] + ([boss] if boss != "hr_0" and boss in S else []) + [r.choice([i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S])]
-    m2 = m + 26
-    room = next((x for x in ("edu_room", "f3_meeting", "f4_meeting", "f5_meeting") if not room_busy(D, x, m2, 25)), "edu_room")
+    m2, d2 = m + 26, 16 if brisk else 25
+    room = next((x for x in ("edu_room", "f3_meeting", "f4_meeting", "f5_meeting") if not room_busy(D, x, m2, d2)), "edu_room")
     D.memo(m + 23, me, panel[1], f"면접 안내: {where}", f"서류를 통과한 {short}명을 {m2 // 60:02d}:{m2 % 60:02d}에 면접합니다. 회의실은 제가 잡아 두었습니다. 면접위원은 {', '.join(S[i]['title'] for i in panel)}입니다.", cc=panel[2:])
-    D.add(m2, "meeting", me, room, "2차 면접을 시작하겠습니다.", dur=25, with_=panel[1:], title=f"{where} 2차 면접", kind="면접",
+    if rid and (D.cut is None or D.cut >= m2 + d2 + 14):  # 면접이 끝나면 녹화가 남는다
+        import interview
+        D.recs = getattr(D, "recs", set()) | {interview.record(rid, at(D.day, m2), room, where, where, panel, line, hs, S, pool, short, d2)}
+    D.add(m2, "meeting", me, room, "2차 면접을 시작하겠습니다.", dur=d2, with_=panel[1:], title=f"{where} 2차 면접", kind="면접",
           dlg=[["A", f"서류를 통과한 {short}명을 차례로 모십니다. 질문은 맡으신 분야부터 부탁드립니다."], ["0", "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."], ["A", "저는 같이 일할 팀과 맞는지를 보겠습니다."], ["0", f"{n}명으로 좁혔습니다. 임원 면접으로 넘기시죠."]])
-    m3 = m2 + 30
-    D.add(m3, "consult", me, line, f"{where} 최종 후보 {n}명, 3차 임원 면접 부탁드립니다.", dur=10, tag="3차 임원 면접",
+    m3 = m2 + d2 + (1 if brisk else 5)
+    D.add(m3, "consult", me, line, f"{where} 최종 후보 {n}명, 3차 임원 면접 부탁드립니다.", dur=8 if brisk else 10, tag="3차 임원 면접",
           dlg=[["A", f"{where} 최종 후보 {n}명입니다. 2차 면접 기록을 함께 올립니다."], ["B", "기록은 봤습니다. 제가 직접 만나 보고 답을 드리겠습니다."], ["B", "좋습니다. 이대로 결재 올리세요."]])
-    m4 = m3 + 14
+    m4 = m3 + (9 if brisk else 14)
     D.memo(m4, me, "hr_0", f"채용 품의: {where} {n}명", f"지원 {pool}건 가운데 서류로 {short}명, 2차 면접으로 {n}명을 골랐고 {S[line]['title']}의 3차 면접을 마쳤습니다. 결재 부탁드립니다.", cc=[boss, line])
     D.add(m4 + 4, "approve", "hr_0", me, "절차대로 했네요. 결재합니다.", dur=1)
     return m4 - 20
@@ -1678,7 +1690,7 @@ def hr_review(D):
         a, b = k.split("|")
         if v["riv"] >= 80 and v["aff"] <= 32 and S[a]["dept"] == S[b]["dept"]:
             v["riv"] = round(v["riv"] - 15, 1)
-            acts.append(("자리 재배치", f"{S[a]['title']}와 {S[b]['title']}의 갈등이 깊어 두 사람의 협업 배치를 분리했다.", [a, b]))
+            acts.append(("자리 재배치", f"{S[a]['title']}와 {S[b]['title']}의 갈등이 깊어 같이 하는 일을 줄이고, 자리를 옮길지 이번 인사에서 본다.", [a, b]))
         if len(acts) >= 2:
             break
     tired = sorted((i for i in A if A[i]["stress"] > .62 and not S[i].get("branch")), key=lambda i: -A[i]["stress"])[:3]
@@ -1690,7 +1702,7 @@ def hr_review(D):
     for i in weak:
         m = S[i]["rel"]["mentor"]
         D.soc.bump(st, i, m, aff=3, why="HR 사수 면담 배정", day=D.day)
-        acts.append(("사수 면담", f"{josa(S[i]['title'], '은', '는')} 반려가 잦아 {S[m]['title']}와 주 1회 면담을 잡았다.", [i, m]))
+        acts.append(("사수 면담", f"{josa(S[i]['title'], '은', '는')} 반려가 잦아 {josa(S[m]['title'], '과', '와')} 주 1회 면담을 잡았다.", [i, m]))
     # 해외 순환 근무: 고생한 사람을 지사로 보내 쉬어 가며 일하게 하고, 그 자리는 지사 직원이 와서 본사를 겪는다. 누구를 어디로 보낼지는 CPO가 정한다
     rot = st.setdefault("rotations", [])
     nxt = D.day + dt.timedelta(days=3)  # 다음 월요일부터 2주
@@ -1709,11 +1721,6 @@ def hr_review(D):
             D.memo(14 * 60 + 34, "hr_0", i, f"{city} 지사 순환 근무", f"그동안 애쓴 것을 압니다. {nxt.month}월 {nxt.day}일부터 2주 동안 {city} 지사에서 일해 주세요. 그쪽 {S[j]['title']}가 그 기간 본사로 옵니다. 쉬어 가며 일하고, 현지에서 본 것을 돌아와 나눠 주세요.", cc=[S[i]["rel"]["mentor"]] if S[i]["rel"]["mentor"] else [])
             D.memo(14 * 60 + 41, i, "hr_0", f"Re: {city} 지사 순환 근무", habit(S[i], "감사합니다. 인수인계는 이번 주 안에 마치겠습니다."))
             acts.append(("해외 순환 근무", f"{josa(S[i]['title'], '을', '를')} {nxt.month}월 {nxt.day}일부터 2주 동안 {city} 지사로 보내고, {S[j]['title']}가 그 기간 본사에서 일한다.", [i, j]))
-    # 직원에게서 들은 인사 요청 (에이전트가 낸 request 가운데 '인사'). 이번 주에 받은 것을 모아 CPO에게 올린다
-    asks = [x for n in range(7) for x in (read_json(DATA / "needs" / f"{(D.day - dt.timedelta(days=n)).isoformat()}.json") or []) if x.get("kind") == "인사" and x.get("by") in S]
-    if asks:
-        D.memo(14 * 60 + 20, "hr_3", "hr_0", "이번 주 직원 인사 요청", f"이번 주에 직원에게서 받은 인사 요청은 {len(asks)}건입니다. " + " ".join(f"{S[x['by']]['title']}: {x['text']}" for x in asks[:3]) + (" 나머지는 목록으로 붙입니다." if len(asks) > 3 else ""))
-        acts.append(("직원 요청 검토", f"직원이 낸 인사 요청 {len(asks)}건을 검토했다. 배치와 평가에 반영할 것은 다음 분기 인사에 넣는다.", [x["by"] for x in asks[:3]]))
     if not acts:
         return
     big = any(k == "자리 재배치" for k, *_ in acts)
@@ -1735,7 +1742,7 @@ def weekend_plan(D):
         return
     S, st, k = D.S, D.st, D.day.toordinal() // 7
     chg = D.mk.get("chg") or {}
-    hot = sorted((s for s in D.soc.stocks if s["ticker"] in chg), key=lambda s: -abs(chg[s["ticker"]]))[:3]
+    hot = sorted((s for s in D.soc.stocks if s["ticker"] in chg), key=lambda s: -abs(chg[s["ticker"]]))[:2 if sum(b["kind"] == "주말" for b in st.get("board_hr", []) + st.get("wishes", [])) >= 3 else 3]  # 주말 근무가 힘들다는 말이 쌓이면 한 팀을 덜 부른다
     why, sun = {}, []
     for s in hot:
         for n, i in enumerate(x for a in s["team"] for x in (a, a + "_ra") if x in S and not S[x].get("away")):
@@ -1777,56 +1784,6 @@ def weekend_work(D):
             D.memo(m + 115, i, duty, f"주말 확인: {j.get('subj', S[i]['title'])}", f"{j['why']} {j['pos'] if isinstance(j['pos'], str) else j['pos'][0]} 월요일 아침 보고에 넣겠습니다.")
             got += 1
     D.say(11 * 60 + 30, "근무", f"[주말 근무] {len(who)}명이 나와 {got}건을 확인해 당직에게 넘겼다. {W['why'].get(who[0], '')}.", who[:6])
-
-
-def promote(D):
-    """승진과 강등. 분기 첫 금요일에 HR이 성과(결재 통과, 평판, 예측 정산)와 근속을 보고 정한다. 기록은 company/moves.json, 명부는 다음 실행부터 바뀐다.
-    승진: 선임으로 올린다(직급과 실질 파워가 오른다). 강등: 선임이던 사람이 반려가 통과보다 많으면 선임을 뗀다."""
-    from common import COMPANY
-    if not (D.wd == 4 and D.day.day <= 7 and D.day.month in (1, 4, 7, 10)):
-        return
-    S, A = D.S, D.A
-    p = COMPANY / "moves.json"
-    M = read_json(p) or []
-    if D.st.get("eval_done") == D.day.isoformat()[:7]:
-        return
-    D.st["eval_done"] = D.day.isoformat()[:7]
-    # 분기 평가: 결재 성과와 평판으로 네 등급. 두 분기 잇달아 가장 낮은 등급이면 내보낸다(요청으로 뽑은 자리만. 조직의 기본 자리는 비우지 않는다)
-    score = lambda i: A[i]["rep"] + 2 * A[i]["ok"] - 3 * A[i]["no"]
-    rated = sorted((i for i in A if i in S and not S[i].get("new") and S[i]["rank"] not in ("회장", "부회장")), key=score, reverse=True)
-    grade = {i: "S" if n < len(rated) * .1 else "A" if n < len(rated) * .4 else "B" if n < len(rated) * .9 else "C" for n, i in enumerate(rated)}
-    warn = D.st.setdefault("warn", {})
-    for i in rated:
-        warn[i] = warn.get(i, 0) + 1 if grade[i] == "C" and A[i]["no"] > A[i]["ok"] else 0
-    hired = {h["id"] for h in read_json(COMPANY / "hires.json") or []}
-    out = [i for i in rated if warn[i] >= 2 and i in hired][:2]
-    cnt = {g: sum(v == g for v in grade.values()) for g in "SABC"}
-    D.memo(15 * 60 + 40, "hr_1", "hr_0", "분기 성과 평가", f"평가 대상 {len(rated)}명: S {cnt['S']}명, A {cnt['A']}명, B {cnt['B']}명, C {cnt['C']}명입니다. 기준은 평판에 결재 통과 2점, 반려 -3점입니다. 경고 대상은 {sum(v == 1 for v in warn.values())}명, 두 번째 경고는 {sum(v >= 2 for v in warn.values())}명입니다.", cc=["vc"])
-    D.notices.append({"t": at(D.day, 15 * 60 + 50), "cat": "인사", "title": "[인사] 분기 성과 평가", "body": f"대상 {len(rated)}명. S {cnt['S']}, A {cnt['A']}, B {cnt['B']}, C {cnt['C']}. 등급은 본인에게만 알린다. 가장 낮은 등급이 두 분기 이어지면 CPO가 면담 뒤 거취를 정한다."})
-    if out:
-        write_json(COMPANY / "hires.json", [h for h in read_json(COMPANY / "hires.json") if h["id"] not in out])
-        M += [{"id": i, "kind": "해고", "date": D.day.isoformat(), "title": S[i]["title"], "why": f"두 분기 잇달아 가장 낮은 등급, 반려 {A[i]['no']}건에 통과 {A[i]['ok']}건"} for i in out]
-        write_json(p, M)
-        for i in out:
-            D.memo(16 * 60 + 30, "hr_0", i, "면담 결과", "두 분기의 평가와 면담을 거쳐 함께 가기 어렵다고 판단했습니다. 인수인계와 퇴직 절차는 HR이 돕겠습니다.")
-        D.say(16 * 60 + 32, "인사", f"[CPO 결정] 분기 평가에 따라 {len(out)}명과 계약을 끝냈다: {', '.join(S[i]['title'] for i in out)}.", ["hr_0"])
-    senior = {m["id"] for m in M if m["kind"] == "승진"} - {m["id"] for m in M if m["kind"] == "강등"}
-    ok = lambda i: S[i]["rank"] in ("애널리스트", "리서치 어시스턴트", "매니저", "연구원") and not S[i].get("new") and S[i]["joined"] <= (D.day - dt.timedelta(days=90)).isoformat()
-    up = sorted((i for i in A if i in S and ok(i) and i not in senior and A[i]["ok"] >= 5 and A[i]["ok"] >= 3 * max(1, A[i]["no"]) and A[i]["rep"] >= 60), key=lambda i: -(A[i]["rep"] + A[i]["ok"]))[:3]
-    down = sorted((i for i in senior if i in A and A[i]["no"] > A[i]["ok"] and A[i]["rep"] < 45), key=lambda i: A[i]["rep"])[:1]
-    new = [{"id": i, "kind": "승진", "date": D.day.isoformat(), "why": f"결재 통과 {A[i]['ok']}건에 반려 {A[i]['no']}건, 평판 {A[i]['rep']:.0f}점"} for i in up] + \
-          [{"id": i, "kind": "강등", "date": D.day.isoformat(), "why": f"반려 {A[i]['no']}건이 통과 {A[i]['ok']}건보다 많고 평판 {A[i]['rep']:.0f}점"} for i in down]
-    if not new:
-        D.say(16 * 60, "인사", "[CPO 결정] 분기 인사: 이번 분기에는 승진과 강등 대상이 없다. 기준은 결재 통과 5건 이상에 반려의 세 배, 평판 60점, 근속 석 달이다.", ["hr_0", "hr_1"])
-        return
-    write_json(p, M + new)
-    for m in new:
-        i = m["id"]
-        D.memo(16 * 60 + 2, "hr_1", "hr_0", f"{m['kind']} 품의: {S[i]['title']}", f"{m['why']}입니다. {'선임으로 올리는' if m['kind'] == '승진' else '선임을 떼는'} 안을 올립니다.")
-        D.memo(16 * 60 + 12, "hr_0", i, f"{m['kind']} 통보", f"{m['why']}을 보고 정했습니다. " + ("다음 근무일부터 선임입니다. 축하합니다." if m["kind"] == "승진" else "다음 근무일부터 선임을 뗍니다. 다음 분기에 다시 보겠습니다."))
-        A[i]["mood"] = max(0, min(1, A[i]["mood"] + (.15 if m["kind"] == "승진" else -.2)))
-    D.say(16 * 60 + 15, "인사", "[CPO 결정] 분기 인사: " + ", ".join(f"{S[m['id']]['title']} {m['kind']}" for m in new) + ".", ["hr_0"] + [m["id"] for m in new])
-    D.notices.append({"t": at(D.day, 16 * 60 + 20), "cat": "인사", "title": f"[인사] 분기 승진·강등 {len(new)}건", "body": " / ".join(f"{S[m['id']]['title']} {m['kind']}: {m['why']}" for m in new)})
 
 
 def scout_review(D):
@@ -1889,6 +1846,7 @@ def simulate(day, roster, stocks, cut=None):
     - 진행 중인 날(cut=지금 분): 지금까지 일어난 일만 기록·공개한다. 상태는 하루가 끝난 뒤에만 확정한다.
       직원의 결정은 전날 상태와 그날 아침 고정한 소식에서 나오므로, 나중에 다시 돌려도 이미 공개한 과거는 그대로다.
     """
+    roster = people.roster_at(roster, day)
     soc = Society(roster, stocks)
     p_state = ROOT / "state.json"
     st0 = read_json(p_state)
@@ -1898,10 +1856,11 @@ def simulate(day, roster, stocks, cut=None):
         if rec and "events" not in rec:  # 기록연구팀이 겹친 이벤트를 data/events 로 정리했다
             rec["events"] = (read_json(DATA / "events" / f"{iso}.json") or {}).get("demo", [])
         return (rec or {}).get("events", []), rec
-    base = soc.ensure(st0) if st0 else soc.fresh()
+    base = soc.ensure(people.reseat(st0, day)) if st0 else soc.fresh()
     import copy
     st = copy.deepcopy(base)
     D = Day(soc, st, day, {})
+    D.cut = cut
     frozen_inputs(D, cut)
     morning(D)
     base_ev = evmod.demo_day(day, D)
@@ -1918,6 +1877,8 @@ def simulate(day, roster, stocks, cut=None):
         records_routine(D)
         exec_people(D)
         hires(D)
+        hr.arrivals(D)
+        hr.listen(D)
         intake(D)
         inquiries(D)
         facility(D)
@@ -1935,7 +1896,7 @@ def simulate(day, roster, stocks, cut=None):
         secretaries(D)
         hr_review(D)
         weekend_plan(D)
-        promote(D)
+        hr.friday(D)
         scout_review(D)
         briefing(D)
         training_and_notices(D)
@@ -1965,6 +1926,16 @@ def simulate(day, roster, stocks, cut=None):
             who = r2.sample([i for i in soc.S if not soc.S[i].get("branch")], 2)
             say = {"식당": ["B 메뉴 줄이 길겠네요.", "오늘은 한식으로 갑니다."], "포상": ["축하드립니다!", "받을 분이 받으셨네요."], "인사": ["환영합니다.", "자리 안내는 누가 하나요?"], "HR": ["답변 감사합니다.", "결과도 공지해 주세요."], "교육": ["신청했습니다.", "녹화본도 부탁드려요."]}.get(n_["cat"], ["확인했습니다.", "공유 감사합니다."])
             n_["comments"] = [{"by": w, "text": t_} for w, t_ in zip(who, say)][:r2.randint(1, 2)]
+            # 대댓글: 공지를 낸 부서가 답하고, 처음 쓴 사람이 다시 잇기도 한다
+            host = {"식당": "admin_0", "교육": "brief_2"}.get(n_["cat"], "hr_4")
+            back = {"식당": ["두 줄로 나눠 드리겠습니다. 12시 반이 가장 한가합니다.", "다음 주 식단도 금요일에 올리겠습니다."], "포상": ["수상 소감은 사내 기록에 올려 두었습니다.", "다음 달도 기대하겠습니다."],
+                    "인사": ["자리 안내는 HR이 함께 다닙니다.", "궁금한 점은 2층 HR로 오시면 됩니다."]}.get(n_["cat"], ["의견 고맙습니다. 반영하겠습니다.", "자세한 것은 쪽지로 답드리겠습니다."])
+            for k_, c_ in enumerate(n_["comments"]):
+                if host in soc.S and c_["by"] != host and r2.random() < .65:
+                    c_["re"] = [{"by": host, "text": back[k_ % len(back)]}] + ([{"by": c_["by"], "text": r2.choice(["네, 고맙습니다!", "확인했습니다.", "빠르시네요. 감사합니다."])}] if r2.random() < .5 else [])
+    for p_ in D.board:  # 게시판의 대댓글
+        r3 = rng("board_re", iso, p_["title"])
+        p_["comments"] = [{"text": c_, "re": [talk.reply(r3, p_["cat"]) for _ in range(r3.randint(1, 2))]} if isinstance(c_, str) and not c_.startswith("HR") and r3.random() < .45 else c_ for c_ in p_.get("comments", [])]
     council.apply(D, base_ev + D.E, D.meetings)  # 회의마다 실제 자료로 판단과 이유가 오가는 대본
     work.save(D, cut)
     past = (lambda x: x["t"][11:16] <= f"{cut // 60:02d}:{cut % 60:02d}") if cut is not None else (lambda x: True)
@@ -2005,7 +1976,7 @@ def simulate(day, roster, stocks, cut=None):
     if cut is None:
         st["board_tail"] = (st.get("board_tail", []) + D.board)[-60:]
         st["through"] = iso
-        write_json(p_state, st)
+        write_json(p_state, people.reseat(st, day + dt.timedelta(days=1)))  # 내일 자리를 옮기는 사람의 기분과 관계는 사람을 따라간다
     return events, rec
 
 
@@ -2047,6 +2018,8 @@ def export(api, roster, stocks):
     write_json(api / "society" / "people.json", {"through": st["through"], "people": people, "awards": st["awards"][-12:], "ai": last.get("ai"),
                                                  "note": "성격·관계·평판은 사내 시뮬레이션의 상태이며 회사 판단의 가중에 들어간다. 퀀트 기준 예측에는 들어가지 않는다."})
     write_json(api / "society" / "index.json", days)
+    for p in (ROOT / "interviews").glob("*.json"):  # 면접 녹화: 사내 공지에서 이용자가 재생한다
+        write_json(api / "interviews" / p.name, read_json(p))
     for d in days:
         rec = read_json(ROOT / "days" / f"{d}.json")
         rec.pop("events", None)

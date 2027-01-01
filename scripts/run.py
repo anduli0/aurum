@@ -187,8 +187,8 @@ def quant_report(t0, stocks, bt):
     hz_name = dict((h[0], h[1]) for h in HORIZONS)
     lose = [hz_name[h] for h, a in agg.items() if a.get("skill") is not None and a["skill"] < 0]
     win = [hz_name[h] for h, a in agg.items() if a.get("skill") is not None and a["skill"] > 0]
-    title = (f"12개월 기준 예측 상단은 {top[0]['name']} {top[1]['p_up']}%·"
-             f"하단은 {bot[0]['name']} {bot[1]['p_up']}%")
+    ga = lambda w: w + ("이" if "가" <= w[-1] <= "힣" and (ord(w[-1]) - 0xAC00) % 28 else "가")
+    title = f"1년 뒤 지금보다 올라 있을 확률, {ga(top[0]['name'])} {top[1]['p_up']}%로 가장 높고 {ga(bot[0]['name'])} {bot[1]['p_up']}%로 가장 낮다"
     us_open = todays_session("US", t0)
     body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목에 대한 의견은 아직 들어가지 않았다.
 

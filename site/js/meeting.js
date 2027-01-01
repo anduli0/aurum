@@ -56,8 +56,8 @@ export function playMeeting(ev, S, info = {}) {
   const door = [W - 30, H - 46];
   const seats = [{ id: chair, x: tx - (small ? 26 : 50), y: YT + 58, dir: 'side' }];
   att.slice(0, most).forEach((id, i) => { const top = i % 2 === 0, k = i >> 1, m = top ? up : dn; seats.push({ id, x: CX + (k - (m - 1) / 2) * gap, y: top ? Y1 : Y2, dir: top ? 'front' : 'back' }); });
-  player({ eyebrow: `회의 녹화 · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || info.title || '회의', sub: `${esc(info.room || '')} · 주재 ${esc(nm(chair))} · 참석 ${att.length}명${att.length > most ? ` (화면에는 ${most}명까지)` : ''}`,
-    P, W, H, name: l => nm(who(l.who)), scene, extra: info.minutes?.length ? `<h3 class="ph">회의록</h3><ol class="minutes">${info.minutes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '' });
+  player({ eyebrow: `${info.kind || '회의 녹화'} · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || info.title || '회의', sub: `${esc(info.room || '')} · 주재 ${esc(nm(chair))} · 참석 ${att.length}명${att.length > most ? ` (화면에는 ${most}명까지)` : ''}`,
+    P, W, H, name: l => nm(who(l.who)), scene, extra: info.minutes?.length ? `<h3 class="ph">${info.head || '회의록'}</h3><ol class="minutes">${info.minutes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '' });
 
   function scene(c, t, now, line) {
     // 방: 벽, 창, 화면, 바닥

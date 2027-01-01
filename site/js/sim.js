@@ -38,6 +38,9 @@ export function timeline(W, ev, day) {
       case 'work_start': put(e.actor, { ...base, role: away ? 'room' : 'work', at: tgtRoom }); break;
       case 'work_done': put(e.actor, { ...base, role: away ? 'room' : 'hold', at: tgtRoom }); break;
       case 'consult': put(e.actor, { ...base, role: 'visit', at: e.target }); put(e.target, { ...B, role: 'listen' }); break;
+      case 'tour': // 입사 인사: HR이 앞에 서고 새 직원들이 뒤에 나란히 선다
+        put(e.actor, { ...base, role: 'visit', at: e.target }); put(e.target, { ...B, role: 'listen' });
+        (e.with || []).forEach((p, i) => put(p, { ...B, role: 'tour', at: e.target, me: String(i), k: i })); break;
       case 'meeting': case 'rally':
         put(e.actor, { ...base, role: e.type === 'rally' ? 'podium' : 'present', at: e.target });
         (e.with || []).forEach((p, i) => put(p, { ...B, role: e.type === 'rally' ? 'cheer' : 'meet', at: e.target, chair: i, me: String(i) }));
@@ -59,7 +62,7 @@ export function timeline(W, ev, day) {
         put(e.actor, { ...base, role: away ? 'room' : 'work', at: tgtRoom }); break;
       case 'ceremony': { const n = e.winners ?? 3; // 시상식: 주재자와 수상자는 단상, 나머지는 객석
         put(e.actor, { ...base, role: 'stage', at: e.target, k: -1 });
-        (e.with || []).forEach((p, i) => put(p, { ...B, role: i < n ? 'stage' : 'crowd', at: e.target, me: String(i), k: i < n ? i : i - n, bubble: i < n })); break; }
+        (e.with || []).forEach((p, i) => put(p, { ...B, role: i < n ? 'stage' : 'crowd', at: e.target, me: String(i), k: i < n ? i : i - n, of: (e.with || []).length - n, bubble: i < n })); break; }
       case 'coffee': case 'lunch': case 'dinner': case 'rest': // 사내 시뮬레이션의 모임: 탕비실·구내식당·다이닝룸에 둘러앉는다
         { const rm = W.room.get(e.target), G = rm && !rm.spots?.tables ? seatGroups(rm, W.roomFloor.get(rm.id)) : null; let g; // 비어 있는 탁자를 잡는다
           if (G) { const L = tables.get(rm.id) || tables.set(rm.id, []).get(rm.id), used = new Set(L.filter(x => x.s < base.e && x.e > base.s).map(x => x.g)); g = G.findIndex((_, i) => !used.has(i)); if (g < 0) g = L.length % G.length; L.push({ s: base.s, e: base.e, g }); }
@@ -226,8 +229,9 @@ export function stateAt(W, TL, id, T) {
         const cur = calls.filter(([i]) => i <= (ev._cur ?? -1)).at(-1), last = calls.at(-1), busy = cur && !((ev._cur ?? 0) > last[0] + 2) ? cur[1] : null;
         if (iv.k < 0) return at(busy != null && busy < n ? cx + slot[busy % 4] + (slot[busy % 4] < 0 ? 30 : -30) : cx, r.rect[1] + (busy != null ? 84 : 78), false, W.roomFloor.get(r.id), { face: busy == null ? 'front' : slot[busy % 4] < 0 ? 'left' : 'right', award: busy != null && ev._cur === cur[0], talk: !!say && !say.all, why: '시상식', mood: 'smile' });
         return at(cx + slot[iv.k % 4], r.rect[1] + 78, false, W.roomFloor.get(r.id), { face: 'front', award: calls.some(([i, w]) => w === iv.k && i < (ev._cur ?? -1)), talk: !!say && !say.all, cheer: !!(say && say.all) && iv.k !== busy, why: '시상식', mood: 'smile' }); } break;
-      case 'crowd': if (r) { const cols = Math.max(4, Math.floor((r.rect[2] - 56) / 30)), row = Math.floor(iv.k / cols); return at(r.rect[0] + 34 + (iv.k % cols) * 30 + (row % 2) * 12, r.rect[1] + 132 + row * 30, false, W.roomFloor.get(r.id), { face: 'back', cheer: !!(say && say.all), why: '시상식', mood: 'smile' }); } break;
+      case 'crowd': if (r) { const cols = Math.max(4, Math.floor((r.rect[2] - 56) / 30)), row = Math.floor(iv.k / cols); return at(r.rect[0] + 34 + (iv.k % cols) * 30 + (row % 2) * 12, r.rect[1] + 132 + row * Math.min(30, (r.rect[3] - 150) / Math.max(1, Math.ceil((iv.of || 1) / cols) - 1 || 1)), false, W.roomFloor.get(r.id), { face: 'back', cheer: !!(say && say.all), why: '시상식', mood: 'smile' }); } break;
       case 'podium': if (r) return at(r.rect[0] + r.rect[2] / 2, r.rect[1] + r.rect[3] - 8, false, W.roomFloor.get(r.id), { talk: true, cheer: !say }); break;
+      case 'tour': { const t = W.seatOf(iv.at); if (!t) break; return at(t.seat.x + [0, -24, 24, -48, 48][iv.k % 5], t.seat.y + 40, false, t.floor, { face: 'back', talk: !!say, mood: 'smile', why: '입사 인사 중' }); }
       case 'visit': {
         const t = W.seatOf(iv.at); if (!t) break;
         const side = (hash(id + iv.at) % 2) ? 1 : -1;

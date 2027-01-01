@@ -31,6 +31,27 @@ def style(boss):
     return k
 
 
+PEN = {  # 성격 축마다의 글버릇 (높음, 낮음)
+    "C": ("숫자를 먼저 놓고 말은 아낀다. 문장이 짧고 각주를 빠뜨리지 않는다", "생각이 흘러간 순서대로 쓴다. 곁가지가 하나쯤 있어도 지우지 않는다"),
+    "E": ("옆 사람에게 설명하듯 쓴다. 독자에게 먼저 묻고 답한다", "말수가 적다. 꼭 필요한 문장만 남기고 수식어를 뺀다"),
+    "O": ("남들이 이미 한 말을 피하고, 다르게 본 대목에서 글을 연다. 비유 대신 다른 회사의 사례를 가져온다", "익숙한 틀을 지킨다. 결론, 근거, 반론의 차례를 바꾸지 않는다"),
+    "N": ("틀릴 수 있는 조건을 먼저 적고 나서 판단을 말한다. 단정하는 말을 꺼린다", "판단을 앞에 두고 흔들리지 않는다. 단서는 한 번만 단다"),
+    "A": ("반대 의견을 공정하게 소개한 뒤 자기 생각을 말한다", "돌려 말하지 않는다. 동의하지 않는 것은 동의하지 않는다고 쓴다")}
+
+
+def pen(i):
+    """이 사람의 글버릇. 성격에서 두드러진 두 축과 말버릇, 일하는 방식에서 나온다."""
+    p = people().get(i)
+    if not p:
+        return {}
+    t = p["tr"]
+    top = sorted(PEN, key=lambda k: (-abs(t[k] - .5), sum(map(ord, p.get("pid", i) + k)) % 97))[:2]
+    d = p.get("tendency") or {}
+    return {"habits": [PEN[k][0 if t[k] >= .5 else 1] for k in top], "personality": p["personality"], "work_style": p["work_style"], "strength": p["strength"], "quirk": p["quirk"],
+            "length": "짧게 쓴다" if "한 장" in p["work_style"] or t["E"] < .4 else "길어도 끝까지 푼다" if t["C"] > .7 or "깊게" in p["work_style"] else "내용이 정하는 만큼 쓴다",
+            "lean": ("밝게 읽는 편" if d.get("optimism", 0) > .2 else "어둡게 읽는 편" if d.get("optimism", 0) < -.2 else "치우치지 않는 편") + ", " + ("추세를 따른다" if d.get("trend", 0) > 0 else "추세를 의심한다")}
+
+
 def line(boss, part, seed, **kw):
     """part: 5 묻는 말투, 6 받아들일 때"""
     o = STYLES[style(boss)][part]
@@ -46,21 +67,32 @@ def history():
                 continue
             f = read_json(p) or {}
             for s in f.get("approval") or f.get("steps") or []:
-                out += [(s["who"], f["author"], o["text"], f["id"], f["date"]) for o in s.get("opinions", []) if o.get("text")]
+                out += [(_who(s["who"], f["date"]), _who(f["author"], f["date"]), o["text"], f["id"], f["date"]) for o in s.get("opinions", []) if o.get("text")]
         _c["h"] = out
     return _c["h"]
 
 
+def _who(i, d=None):
+    """그날 그 자리에 있던 사람. 배운 것은 자리가 아니라 사람에게 남는다."""
+    import datetime as dt
+    import people as pe
+    from common import now_kst
+    if "m" not in _c:
+        _c["m"] = pe.ledger()
+    return pe.seated(dt.date.fromisoformat(d[:10]) if d else now_kst().date(), _c["m"]).get(i, i) if _c["m"] else i
+
+
 def learned(boss, author, q, rid=None):
+    boss, author = _who(boss), _who(author)
     h = [x for x in history() if x[0] == boss and x[2] == q and x[3] != rid]
     return any(x[1] == author for x in h) or len(h) >= 3
 
 
 def brief(boss, author, rid=None):
     """작성자가 그 상사에게 올리기 전에 떠올리는 것. 에이전트에게도 그대로 준다."""
-    k, seen = style(boss), {}
+    k, seen, at, boss, author = style(boss), {}, boss, _who(boss), _who(author)
     for b, a, q, r, d in history():
         if b == boss and r != rid:
             seen.setdefault(q, [0, 0])[0 if a == author else 1] += 1
     top = sorted(seen.items(), key=lambda x: (-x[1][0], -x[1][1]))[:4]
-    return {"boss": boss, "style": k, "looks_for": STYLES[k][2], "past": [{"q": q, "mine": n[0], "peers": n[1]} for q, n in top]}
+    return {"boss": at, "style": k, "looks_for": STYLES[k][2], "past": [{"q": q, "mine": n[0], "peers": n[1]} for q, n in top]}

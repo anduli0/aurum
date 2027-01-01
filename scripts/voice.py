@@ -41,7 +41,7 @@ def assign(staff):
     """사람마다 말투를 정한다. 말버릇은 (말 꺼내는 버릇, 입버릇) 짝이 겹치지 않는다."""
     seen = set()
     for s in staff:
-        P, h = s["personality"], _h(s["id"])
+        P, h = s["personality"], _h(s.get("pid", s["id"]))
         own = [x for p in P for x in OPEN.get(p, [])] or ["음,"]
         reg = "격식" if len(FORMAL & set(P)) >= 2 or (FORMAL & set(P) and not (BRIGHT | SHY) & set(P)) else "밝게" if BRIGHT & set(P) else "조심" if SHY & set(P) else "담백"
         opens = [own[h % len(own)], own[(h // 7 + 1) % len(own)]]
@@ -63,7 +63,7 @@ def say(s, x, seed=""):
     v = s.get("voice")
     if not v or not x or s.get("speech"):
         return x
-    h = _h(s["id"] + x + seed)
+    h = _h(s.get("pid", s["id"]) + x + seed)
     if x in SAME:
         x = ([x] + SAME[x])[h % (len(SAME[x]) + 1)]
     if v["reg"] == "격식":

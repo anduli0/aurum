@@ -1,4 +1,5 @@
 """직원 명부(roster.json)와 층 구성(floors.json)을 만든다. 같은 입력이면 언제나 같은 결과."""
+import people
 import staffing
 import voice
 from common import DATA, COMPANY, now_kst, read_json, rng, write_json
@@ -180,8 +181,9 @@ LAST = ["Ainsworth", "Blackwood", "Carrow", "Davenport", "Ellery", "Fairfax", "G
         "Okafor", "Park", "Takeda", "Moreau", "Lindqvist", "Novak", "Haddad", "Castellano", "Reyes", "Kowalski"]
 
 
-def build():
+def build(day=None, dry=False):
     uni = read_json(COMPANY / "universe.json")
+    today = day or now_kst().date()
     stocks, desks = uni["stocks"], {d["id"]: d for d in uni["desks"]}
     core, late = [s for s in stocks if not s.get("added")], [s for s in stocks if s.get("added")]  # late: 오너 지시로 나중에 편입한 종목 (intake.py)
     staff, used = [], {"Silas Ainsworth"}  # CPO가 Jessie로 바뀌기 전 이름. 다른 직원 이름·이력이 연쇄로 바뀌지 않게 비워 둔다
@@ -213,7 +215,7 @@ def build():
             "tendency": {"optimism": round(r.uniform(-1, 1), 2), "trend": round(r.uniform(-1, 1), 2),
                          "risk": round(r.uniform(0, 1), 2), "conviction": round(r.uniform(0, 1), 2)},
             "look": look,
-            "cover": cover or [], "power": max(5, min(99, base + r.randint(-5, 5))),
+            "desk": desk, "cover": cover or [], "power": max(5, min(99, base + r.randint(-5, 5))),
             "rel": {"mentor": None, "mentees": [], "rival": None, "collab": []},
         })
         return sid
@@ -418,8 +420,9 @@ def build():
         by[a1]["rel"]["collab"].append(a2), by[a2]["rel"]["collab"].append(a1)
         by[sr]["rel"]["rival"] = next((x["senior"] for x in core if x["desk"] == did), None)
     # 요청으로 뽑은 사람들 (needs.py 가 company/hires.json 에 쌓는다). 기존 직원의 이름과 얼굴이 바뀌지 않게 맨 뒤에 더한다
+    shut = people.closed(today)  # HR이 없앤 자리
     for h in read_json(COMPANY / "hires.json") or []:
-        if h["start"] <= now_kst().date().isoformat():
+        if h["start"] <= today.isoformat() and h["id"] not in shut:
             add(h["id"], h["title"], h["rank"], h["dept"], h["room"], gender=h.get("gender"), new_hire=True, cover=h.get("cover"), desk=h.get("desk"))
             staff[-1]["joined"] = h["start"]
             if h["id"].endswith("_chart") and h["by"] in by:  # 종목팀의 차트 분석 담당: 수석 밑으로 들어간다
@@ -469,8 +472,27 @@ def build():
     for x in staff:  # 나이: 학사 졸업을 23~24세로 보고 계산한다 (2026년 기준, 이력과 맞물리게)
         x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]  # 박사 학위 없는 사람에게 박사 논문상은 없다
         x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, x["id"])) % 2
+    # 사람과 자리를 나눈다 (people.py). 인사 기록에 따라 자리마다 오늘의 사람을 앉힌다
+    M = people.ledger()
+    P = {x["id"]: people.bundle(x) for x in staff} | {m["pid"]: m["person"] for m in M if m.get("person")}
+    for x in staff:
+        x["pid"] = x["id"]
+    people.put(staff, P, today, M)
+    split, into = people.teams(today, M)
+    for x in staff:
+        x["room"] = into.get(x["room"], x["room"])
+    for T in split.values():  # 나눈 팀: 팀장이 팀원의 사수가 된다
+        for t_ in T:
+            for i in t_["members"]:
+                if i != t_["lead"] and i in by and t_["lead"] in by and not i.endswith("_ra"):
+                    old = by[i]["rel"]["mentor"]
+                    if old and i in by[old]["rel"]["mentees"]:
+                        by[old]["rel"]["mentees"].remove(i)
+                    link(t_["lead"], i)
+    if not dry:
+        write_json(COMPANY / "people.json", P)
     real_power(staff)
-    for t in rotations(now_kst().date()):  # HR이 정한 해외 순환 근무 (society.hr_review). 기간이 끝나면 저절로 돌아온다
+    for t in rotations(today):  # HR이 정한 해외 순환 근무 (society.hr_review). 기간이 끝나면 저절로 돌아온다
         a, b = by.get(t["who"]), by.get(t["with"])
         if a and b and b.get("branch"):
             a["room"], b["room"] = b["room"], a["room"]
@@ -478,7 +500,7 @@ def build():
             b["guest"] = {"from": t["city"], "until": t["to"]}
             del b["branch"], b["tz_off"]
     for x in staff:  # 자리 이름표에 적는 일: '분석', 'RA' 가 아니라 무엇을 분석하는지
-        t, nm = x["title"], next((s_["name"] for s_ in stocks if s_["ticker"] in (x.get("cover") or []) and x["id"].split("_")[0] == s_["ticker"].lower()), "")
+        t, nm = x["seat_title"], next((s_["name"] for s_ in stocks if s_["ticker"] in (x.get("cover") or []) and x["id"].split("_")[0] == s_["ticker"].lower()), "")
         core = t.replace(nm, "").replace("리서치 어시스턴트", "").replace("담당 애널리스트", "").replace("애널리스트", "").replace("담당 퀀트", "").replace("담당", "").replace("매니저", "").strip(" ·")
         if x["rank"] in ("애널리스트", "현지 애널리스트", "선임연구원", "연구원"):
             x["role"] = (core if core.endswith(("분석", "연구")) else core + (" 연구" if "연구" in x["rank"] else " 분석")).strip() if core else None
@@ -486,14 +508,6 @@ def build():
             x["role"] = (core + " RA").strip() if core else "RA"
         elif x["rank"] == "매니저" and core:
             x["role"] = core
-    senior = {}
-    for m in read_json(COMPANY / "moves.json") or []:  # HR의 승진·강등 (society.promote). 결정한 다음 날부터 명부에 드러난다
-        if m["date"] < now_kst().date().isoformat() and m["kind"] in ("승진", "강등"):
-            senior[m["id"]] = m["kind"] == "승진"
-    for x in staff:
-        if senior.get(x["id"]) and not x["title"].startswith("선임"):
-            x["grade"], x["power"] = "선임", min(99, x["power"] + 4)
-            x["title"] = x["title"].replace("리서치 어시스턴트", "선임 리서치 어시스턴트") if "리서치 어시스턴트" in x["title"] else x["title"].replace("애널리스트", "선임 애널리스트") if "애널리스트" in x["title"] else "선임 " + x["title"]
     import habits
     for x in staff:
         x["hours"] = habits.hours(x)  # 일하는 방식에 따른 출퇴근 시각 차이(분)
@@ -502,7 +516,9 @@ def build():
     voice.assign(staff)  # 사람마다 다른 말투와 말버릇
     floors = layout(by)
     roster = {"generated_from": "my-company.md §2, §10 / scripts/company.py", "power_note": "실질 파워 = 직급 50% + 평판 25% + 결재 성과 15% + 사내 신망 10% + 포상 가산점",
-              "staff": staff}
+              "staff": staff, "past": people.past(P, today, M), "moves": len(people.due(today, M))}
+    if dry:  # 그날의 명부만 미리 본다 (interview.py)
+        return roster, floors
     write_json(COMPANY / "roster.json", roster)
     write_json(COMPANY / "floors.json", floors)
     write_json(COMPANY / "floors_m.json", layout_portrait(by))  # 자리 번호는 같고 좌표만 다르다
@@ -762,10 +778,26 @@ def layout_portrait(by):
     return {"generated_from": "scripts/company.py layout_portrait (좁은 화면용 세로 배치)", "floors": out}
 
 
+def newcomer(seat, pid, joined, taken):
+    """자리에 새로 올 사람의 신원. 한 번 만들면 인사 기록(moves.json)에 그대로 남아 바뀌지 않는다."""
+    r = rng("staff", pid)
+    g = r.choice("mf")
+    nm = next(n for n in (f"{r.choice(FIRST_M if g == 'm' else FIRST_F)} {r.choice(LAST)}" for _ in range(9999)) if n not in taken)
+    look = staffing.look(g, False, r)
+    if seat["dept"] == "연구소":
+        staffing.casual(look, pid, seat["rank"])
+    x = {"id": seat["id"], "name": nm, "new": True, "look": look, **staffing.make(seat["id"], seat["seat_title"], seat["rank"], seat["dept"], seat.get("desk"), r, True),
+         "tendency": {"optimism": round(r.uniform(-1, 1), 2), "trend": round(r.uniform(-1, 1), 2), "risk": round(r.uniform(0, 1), 2), "conviction": round(r.uniform(0, 1), 2)}}
+    x["joined"] = joined
+    x["awards"] = [a for a in x["awards"] if "박사" not in a or any("박사" in e["degree"] for e in x["edu"])]
+    x["age"] = 2026 - x["edu"][0]["year"] + 23 + sum(map(ord, pid)) % 2
+    return people.bundle(x)
+
+
 def real_power(staff, st=None):
     """실질 파워. 직함은 중요한 고려 요소일 뿐이다: 직급 50% + 평판 25% + 결재 성과 15% + 사내 신망 10%, 여기에 포상 가산점.
     평판은 칭찬·질책과 예측 정산으로, 결재 성과는 올린 보고가 통과된 비율로, 신망은 가깝게 지내는 사람 수에서 등 돌린 사람 수를 뺀 것으로 잰다."""
-    st = st if st is not None else (read_json(DATA / "society" / "state.json") or {})
+    st = people.reseat(st if st is not None else (read_json(DATA / "society" / "state.json") or {}), now_kst().date())
     A, near, foe = st.get("agents", {}), {}, {}
     for k, v in st.get("rel", {}).items():
         for i in k.split("|"):
@@ -797,7 +829,7 @@ def leads_apart(room, by):
     """팀 안에서 수석·팀장 자리를 표시한다. 화면은 이 자리를 얇은 칸막이로 두르고 책상을 크게 그린다."""
     if room["type"] == "team" and len(room["seats"]) > 1:
         for s in room["seats"]:
-            if by[s["id"]]["rank"] in LEAD:
+            if by[s["id"]]["rank"] in LEAD or by[s["id"]].get("team", {}).get("lead"):
                 s["lead"] = True
                 if room.get("narrow"):
                     s["x"] -= 10
@@ -829,7 +861,9 @@ def seats(room, members, by):
     lab_room = room["id"] in ("labs", "labs_b")
     macro_room = room["id"] == "macro_desk"
     if macro_room:  # 2026-12-31 HR 조직개편: 거시 데스크를 세 팀으로 나눠 앉힌다
-        leads.sort(key=lambda m: (MACRO_TEAM.get(by[m]["title"].replace(" 담당", ""), 9), m))
+        leads.sort(key=lambda m: (MACRO_TEAM.get(by[m]["seat_title"].replace(" 담당", ""), 9), m))
+    if not stock_room and any(by[m].get("team") for m in leads):  # HR이 나눈 팀끼리 붙어 앉고, 팀장이 맨 앞이다
+        leads.sort(key=lambda m: (by[m].get("team", {}).get("id", "~"), not by[m].get("team", {}).get("lead")))
     if lab_room:  # 연구실끼리 붙어 앉아야 파티션으로 나눌 수 있다
         leads.sort(key=lambda m: (int(m.split("_")[1]), {"": 0, "s": 1, "r": 2}[(m.split("_") + [""])[2]]))
     if stock_room:
@@ -845,7 +879,7 @@ def seats(room, members, by):
             units, unit_w = [leads[i:i + 3] for i in range(0, len(leads), 3)], 2 * step + 40
     per_row = max(1, (w - 30) // unit_w)
     if macro_room and not room.get("narrow"):  # 팀마다 네모난 구획: 팀을 나란히 세우고 팀 안에서는 세로 3줄로 앉힌다 (칸막이로 사방을 두른다)
-        team = lambda u: MACRO_TEAM.get(by[u[0]]["title"].replace(" 담당", ""), 9)
+        team = lambda u: MACRO_TEAM.get(by[u[0]]["seat_title"].replace(" 담당", ""), 9)
         T = {}
         for u in units:
             T.setdefault(team(u), []).append(u)
@@ -862,7 +896,7 @@ def seats(room, members, by):
             cx += cols[k] * unit_w + gx
         return out
     if macro_room:  # 좁은 방: 팀 구획을 위아래로 쌓는다
-        team = lambda u: MACRO_TEAM.get(by[u[0]]["title"].replace(" 담당", ""), 9)
+        team = lambda u: MACRO_TEAM.get(by[u[0]]["seat_title"].replace(" 담당", ""), 9)
         T = {}
         for u in units:
             T.setdefault(team(u), []).append(u)
@@ -901,13 +935,15 @@ def seats(room, members, by):
             by[sid]["seat"] = [room["id"], len(out)]
             grp = gname = None
             if stock_room:
-                grp, gname = unit[0], by[unit[0]]["title"].replace(" 수석", " 팀")
+                grp, gname = unit[0], by[unit[0]]["seat_title"].replace(" 수석", " 팀")
             elif lab_room:
                 k = int(sid.split("_")[1])
                 grp, gname = f"lab_{k}", LABS[k] + " 연구실"
             elif macro_room:
-                k = MACRO_TEAM.get(by[unit[0]]["title"].replace(" 담당", ""), 9)
+                k = MACRO_TEAM.get(by[unit[0]]["seat_title"].replace(" 담당", ""), 9)
                 grp, gname = f"macro_{k}", MACRO_NAMES[k]
+            elif by[unit[0]].get("team"):
+                grp, gname = by[unit[0]]["team"]["id"], by[unit[0]]["team"]["name"]
             out.append({"id": sid, "x": sx, "y": uy + line * (74 if wide else 66), "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname, **({"box": True} if grp else {})})  # 연구실은 저마다 네모난 구획
     return out
 
