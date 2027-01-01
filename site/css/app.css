@@ -716,3 +716,4 @@ html:has(body.noscroll) { scrollbar-width: none; } /* html 에 overflow: hidden 
 .law-e { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line2); } .law-e h3 { text-align: center; letter-spacing: .5em; text-indent: .5em; font-size: 17px; margin: 0 0 10px; } .law-e p { font-size: 16px; line-height: 1.85; }
 .vbtn { flex: none; padding: 5px 11px; border: 1px solid #1b4f9c; border-radius: 999px; color: #1b4f9c; background: #fff; font-weight: 600; font-size: 13.5px; white-space: nowrap; }
 @media (max-width: 760px) { .goback:not([hidden]) { position: sticky; top: calc(var(--top-h, 110px) + 8px); z-index: 40; box-shadow: 0 2px 10px rgba(17,24,39,.16); } }
+@media (max-width: 760px) { body.stage-view .goback:not([hidden]) { position: static; box-shadow: none; } } /* 빌딩과 층 화면에는 떠 있는 단추(한눈에 보기)가 따로 있어 뒤로 단추는 따라오지 않는다 */
