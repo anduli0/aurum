@@ -810,7 +810,7 @@ def board(D):
             continue
         m = r.randint(9 * 60, 22 * 60) if D.cut is None or D.cut < 9 * 60 else min(1435, D.cut + r.randint(6, max(60, min(240, 22 * 60 - D.cut))))  # 쓰기로 한 뒤에 올린다
         likes = sum(1 for j in r.sample(list(S), 80) if r.random() < ({"불만": A[j]["stress"] * .7, "칭찬": .25 + A[j]["mood"] * .2}.get(b["cat"], .12)))
-        D.board.append({"t": at(D.day, m), "cat": b["cat"], "title": b["title"], "body": b["body"], "likes": likes, "comments": [talk.board_comment(r, b["cat"]) for _ in range(r.randint(0, 3))]})
+        D.board.append({"t": at(D.day, m), "cat": b["cat"], "title": b["title"], "body": b["body"], "likes": likes, "comments": []})
         A[i]["stress"] = max(0, A[i]["stress"] - .05)
         n += 1
     if mine:
@@ -829,7 +829,7 @@ def board(D):
             continue
         m = r.randint(9 * 60, 22 * 60)
         likes = sum(1 for j in r.sample(list(S), 80) if r.random() < ({"불만": A[j]["stress"] * .7, "고충": .15 + A[j]["stress"] * .6, "지원 요청": A[j]["stress"] * .6, "칭찬": .25 + A[j]["mood"] * .2}.get(cat, .12)))
-        cm = [talk.board_comment(r, cat) for _ in range(r.randint(1, 3) if cat in ("고충", "지원 요청") else r.randint(0, 3))]
+        cm = []  # 댓글은 글의 내용에 맞춰 내보낼 때 단다 (remarks.board)
         if cat in ("고충", "지원 요청"):  # 털어놓고 공감을 받으면 마음이 가벼워진다. 공감이 많을수록 더
             A[i]["stress"] = max(0, A[i]["stress"] - min(.1, likes / 300))
             A[i]["mood"] = min(1, A[i]["mood"] + .03)
@@ -2090,9 +2090,6 @@ def simulate(day, roster, stocks, cut=None):
         if "likes" not in n_:
             r2 = rng("notice", iso, n_["title"])
             n_["likes"] = r2.randint(*{"식당": (30, 70), "포상": (70, 140), "인사": (20, 60), "HR": (25, 60), "교육": (8, 24)}.get(n_["cat"], (5, 30)))
-    for p_ in D.board:  # 게시판의 대댓글
-        r3 = rng("board_re", iso, p_["title"])
-        p_["comments"] = [{"text": c_, "re": [talk.reply(r3, p_["cat"]) for _ in range(r3.randint(1, 2))]} if isinstance(c_, str) and not c_.startswith("HR") and r3.random() < .45 else c_ for c_ in p_.get("comments", [])]
     council.apply(D, base_ev + D.E, D.meetings)  # 회의마다 실제 자료로 판단과 이유가 오가는 대본
     work.save(D, cut)
     past = (lambda x: x["t"][11:16] <= f"{cut // 60:02d}:{cut % 60:02d}") if cut is not None else (lambda x: True)
@@ -2136,6 +2133,7 @@ def simulate(day, roster, stocks, cut=None):
         council.apply(D, rec["events"], rec["meetings"])  # 앞서 공개한 회의 가운데 판단 없이 요약만 있던 것도 대본을 채운다
         events = rec["events"]
     council.own_voice(rec["events"], soc.S)
+    remarks.said(D, rec["board"])
     remarks.apply(D, rec["notices"], iso)  # 글에 맞는 댓글을 성격에 맞는 사람이 단다
     if dec:
         rec["ai"]["from"] = (old or {}).get("ai", {}).get("from") or dec["decided_at"]
@@ -2277,4 +2275,8 @@ def export(api, roster, stocks):
         rec.pop("events", None)
         rec.pop("pending", None)  # 아직 오지 않은 답장과 아직 올리지 않은 글은 공개하지 않는다
         rec.pop("board_due", None)
+        voice.level([], rec.get("messenger", []))  # 이미 나간 날의 말끝도 지금의 기준으로 보인다
+        for p in rec.get("board", []):
+            p["comments"] = remarks.board(p, d)
+            p.pop("said", None)
         write_json(api / "society" / f"{d}.json", rec)

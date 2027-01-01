@@ -19,7 +19,7 @@ export function player({ eyebrow, title, sub, P, W, H, name, scene, extra, at = 
   openModal(`<div class="mt-play"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(title)}</h2>
     <p class="small muted">${sub} <span class="tag demo">시뮬레이션</span></p>
     <div class="mt-stage"><canvas id="mtc" aria-label="녹화 화면. 발언 내용은 아래 목록에 글로 있습니다."></canvas><button class="mt-big" aria-label="재생">▶</button></div>
-    <div class="mt-bar"><button class="btn on" id="mtp">❚❚ 일시정지</button><button class="btn" id="mtb" aria-label="5초 되감기">↺ 5초</button><button class="btn" id="mtr" aria-label="처음부터 다시 재생">⏮ 처음부터</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span><button class="btn" id="mtx">1.5배</button></div>
+    <div class="mt-bar"><button class="btn on" id="mtp">❚❚ 일시정지</button><button class="btn" id="mtb" aria-label="5초 되감기">↺ 5초</button><button class="btn" id="mtr" aria-label="처음부터 다시 재생">처음부터</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span><button class="btn" id="mtx">1.5배</button></div>
     <ol class="mt-lines">${P.lines.map((l, i) => `<li data-i="${i}"><button><span class="num">${fmt(l.s)}</span><b>${esc(name(l))}</b><span>${esc(l.text)}</span></button></li>`).join('')}</ol>
     ${extra || ''}</div>`, sheet => {
     sheet.classList.add('wide');

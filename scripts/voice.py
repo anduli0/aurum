@@ -158,17 +158,43 @@ def _polite(m):
     return ch + "습니다"  # 했다 → 했습니다, 적다 → 적습니다
 
 
-def polite(text):
-    """글말('-다')로 끝난 문장을 존댓말로. 이미 존댓말이거나 명사로 끝난 말은 그대로 둔다."""
-    return _END.sub(_polite, text) if isinstance(text, str) else text
+# 권하는 말 '-자' → '-ㅂ시다'. '투자', '담당자'처럼 '자'로 끝난 이름씨는 건드리지 않는다
+_STOP = r"(?=[.!?…]+(?:\s|$)|$)"
+_LETS = re.compile(r"(\S*?)(하|리|루|추|기|키|꾸|치|우|내|보|두|쓰|가|놓|넣|찾|읽|받|묶|잡|적|맡|남|나누|세우|빼|떼|재|꺼내|싣|말|르|달)자" + _STOP)
+_NOUN = re.compile(r"(투|관리|대리|처리|심리|수리|배우|소지|유지|참가|평가|전문가|작가|사용|담보|후보|정보|기|흑|적|숫|이|주|독|환|소비|연기|경기|전기|선두|피해|가해|이해관계)자$")
+_LAST = r"(?=[.!?…]*$|[.!?]+\s)"  # 말을 흐리며 이어 가는 '…' 뒤에 말이 더 있으면 끝이 아니다
+_TAIL = [(re.compile(r"((?:는|은|인|던|텐|닌|한|된|른|쁜|큰|긴)데|거든|잖아|지만)" + _LAST), r"\1요"), (re.compile(r"더라" + _LAST), "더라고요"), (re.compile(r"(?<!뭐)(겠|았|었|였|했|됐|랬|렇|하|맞)지" + _LAST), r"\1죠"), (re.compile(r"야지" + _LAST), "야죠"), (re.compile(r"구나" + _LAST), "군요")]
+_ME = re.compile(r"(^|[.!?,] )(나는|난|나도|내가|나한테)(?= )")
+
+
+def _lets(m):
+    a, v = m.group(1), m.group(2)
+    if _NOUN.search(a + v + "자") and not (v in "적가보" and re.search(r"(?:[을를게도만이로에]|줄|눠) $", m.string[:m.start()])):
+        return m.group(0)
+    if v in "말싣":  # 말자 → 맙시다, 싣자 → 실읍시다
+        return a + {"말": "맙시다", "싣": "실읍시다"}[v]
+    jong = (ord(v[-1]) - 0xAC00) % 28
+    return a + (v + "읍시다" if jong else v[:-1] + chr(ord(v[-1]) + 17) + "시다")
+
+
+def polite(text, talk=False):
+    """글말('-다')과 권하는 반말('-자')로 끝난 문장을 존댓말로. 이미 존댓말이거나 명사로 끝난 말은 그대로 둔다. talk: 사람에게 하는 말이면 흐리는 말끝('-는데')에도 '요'를 붙인다."""
+    if not isinstance(text, str):
+        return text
+    text = _LETS.sub(_lets, _END.sub(_polite, text))
+    if talk:
+        for a, b in _TAIL:
+            text = a.sub(b, text)
+        text = _ME.sub(lambda m: m.group(1) + {"나는": "저는", "난": "전", "나도": "저도", "내가": "제가", "나한테": "저한테"}[m.group(2)], text)
+    return text
 
 
 def level(events, msgs):
     """대화와 메신저의 말끝을 한 가지(존댓말)로 맞춘다. 고친 문장을 인용하는 쪽지(교체·추가)는 원문을 건드리지 않는다."""
     for e in events:
         if e.get("dlg"):
-            e["dlg"] = [[w, polite(x)] for w, x in e["dlg"]]
+            e["dlg"] = [[w, polite(x, True)] for w, x in e["dlg"]] if e["type"] != "rest" else e["dlg"]  # 혼자 쉬며 하는 말은 그대로
     for m in msgs:
         if not (m.get("kind") == "memo" and re.search(r"교체: |추가: |요지는 이렇습니다", m["text"])):
-            m["text"] = polite(m["text"])
+            m["text"] = polite(m["text"], True)
     return events, msgs

@@ -16,6 +16,7 @@ import quant
 import reports
 import diagnose
 import society
+import voice
 from common import API, COMPANY, DATA, DISCLAIMER, HORIZONS, KST, now_kst, read_json, todays_session, write_json
 
 WD = "월화수목금토일"
@@ -432,7 +433,9 @@ def copy_events():
     files = sorted((DATA / "events").glob("*.json"))
     (API / "events").mkdir(parents=True, exist_ok=True)
     for p in files:
-        shutil.copy(p, API / "events" / p.name)
+        day_ = read_json(p)
+        voice.level(day_.get("demo", []), [])
+        write_json(API / "events" / p.name, day_)
     write_json(API / "events" / "index.json", [p.stem for p in files][-14:])
 
 

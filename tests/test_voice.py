@@ -11,6 +11,25 @@ class Polite(unittest.TestCase):
 
 
 
+class Lets(unittest.TestCase):
+    def test_no_plain_speech_at_work(self):
+        for a, b in (("출처 표가 찰 때까지 확정은 미루자", "출처 표가 찰 때까지 확정은 미룹시다"), ("12개월은 두자", "12개월은 둡시다"), ("이유를 한 줄 적자", "이유를 한 줄 적읍시다"), ("표부터 맞추자!", "표부터 맞춥시다!"), ("같이 보자.", "같이 봅시다."),
+                     ("핵심은 설비 투자", "핵심은 설비 투자"), ("확인은 담당자.", "확인은 담당자."), ("2년 연속 적자", "2년 연속 적자"), ("자료는 관리자", "자료는 관리자"), ("근거를 먼저 찾자", "근거를 먼저 찾읍시다"), ("한 달은 올리지 말자", "한 달은 올리지 맙시다"), ("노트에 싣자", "노트에 실읍시다"), ("기준을 따르자", "기준을 따릅시다"), ("반증 조건을 같이 적자", "반증 조건을 같이 적읍시다")):
+            self.assertEqual(voice.polite(a), b)
+        for a, b in (("그건 아닌데…", "그건 아닌데요…"), ("어제도 그랬지.", "어제도 그랬죠."), ("가운데", "가운데"), ("받긴 했는데… 표가 셋입니다.", "받긴 했는데… 표가 셋입니다."), ("천 조각을요. 나는 포기했어요.", "천 조각을요. 저는 포기했어요."), ("어, 뭐였지.", "어, 뭐였지."), ("맞는 말이더라.", "맞는 말이더라고요."), ("확인했지만", "확인했지만요"), ("먼저 봐야지.", "먼저 봐야죠.")):
+            self.assertEqual(voice.polite(a, True), b)
+
+    def test_board_comments_answer_the_post(self):
+        import remarks
+        p = {"title": "새해 첫 글씨", "body": "'끈기'를 썼는데 먹이 번져 '끈적'이 됐습니다.", "comments": ["좋은 의견이에요."]}
+        L = remarks.board(p, "2027-01-01")
+        self.assertTrue(L and all("끈" in c["text"] for c in L))
+        self.assertEqual(remarks.board({"title": "xyz", "body": "abc", "comments": ["ㅎㅎ 공감", "HR입니다. 확인하겠습니다."]}, "2027-01-01"), ["HR입니다. 확인하겠습니다."])
+        self.assertEqual(remarks.board({**p, "said": ["먹 냄새가 여기까지 납니다ㅋㅋㅋ"]}, "2027-01-01")[0]["text"], "먹 냄새가 여기까지 납니다ㅋㅋㅋ")
+        for _, v in remarks.BOARD:
+            self.assertTrue({k for k, *_ in v} <= set(remarks.TEMPER))
+
+
 class Growth(unittest.TestCase):
     def test_hedges_fade_with_experience(self):
         new = {"id": "a", "joined": "2026-12-31", "personality": ["조용함", "꼼꼼함", "똑부러짐"], "power_parts": {"평판": 47}}
