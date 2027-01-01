@@ -551,18 +551,6 @@
    "links": []
   },
   {
-   "item": "연준 보도자료",
-   "state": "확인",
-   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "links": [
-    {
-     "at": "",
-     "source": "연준 보도자료 · 미국 연방준비제도",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
-    }
-   ]
-  },
-  {
    "item": "일별 공매도 거래량",
    "state": "확인",
    "note": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 43.8%다.",
@@ -583,6 +571,42 @@
      "at": "",
      "source": "연방관보 · 미국 연방정부",
      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 모델 Y 문서를 최근 4주 동안 본 횟수는 25,647회로, 한 해 전 같은 4주보다 5% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 32%p 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Tesla_Model_Y"
+    }
+   ]
+  },
+  {
+   "item": "앱 평점",
+   "state": "확인",
+   "note": "미국 앱스토어에서 테슬라 앱의 평점은 5점 만점에 4.7점, 평가한 사람은 138,538명이다.",
+   "links": [
+    {
+     "at": "",
+     "source": "앱 평점 · 애플 앱스토어",
+     "url": "https://apps.apple.com/us/app/id582007913"
+    }
+   ]
+  },
+  {
+   "item": "국채 수익률 곡선",
+   "state": "확인",
+   "note": "미국 국채 금리는 12/31/2026 기준 2년 4.98%, 10년 5.21%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "국채 수익률 곡선 · 미국 재무부",
+     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
     }
    ]
   }

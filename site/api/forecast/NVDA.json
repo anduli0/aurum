@@ -544,24 +544,12 @@
   {
    "item": "연방관보",
    "state": "확인",
-   "note": "최근 60일 미국 연방관보에 반도체 수출통제 관련 문서가 16건 실렸다. 가장 최근 것은 2026-12-22자다.",
+   "note": "최근 60일 미국 연방관보에 반도체 수출통제 관련 문서가 15건 실렸다. 가장 최근 것은 2026-12-22자다.",
    "links": [
     {
      "at": "",
      "source": "연방관보 · 미국 연방정부",
      "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list"
-    }
-   ]
-  },
-  {
-   "item": "연준 보도자료",
-   "state": "확인",
-   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "links": [
-    {
-     "at": "",
-     "source": "연준 보도자료 · 미국 연방준비제도",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
     }
    ]
   },
@@ -574,6 +562,18 @@
      "at": "",
      "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
      "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 엔비디아 RTX 문서를 최근 4주 동안 본 횟수는 8,464회로, 한 해 전 같은 4주보다 27% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 10%p 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Nvidia_RTX"
     }
    ]
   }

@@ -527,50 +527,14 @@
    "links": []
   },
   {
-   "item": "연방관보",
+   "item": "앱 평점",
    "state": "확인",
-   "note": "최근 60일 미국 연방관보에 인공지능·디지털 플랫폼 관련 문서가 16건 실렸다. 가장 최근 것은 2026-12-29자다.",
+   "note": "미국 앱스토어에서 마이크로소프트 코파일럿 앱의 평점은 5점 만점에 4.7점, 평가한 사람은 1,422,879명이다.",
    "links": [
     {
      "at": "",
-     "source": "연방관보 · 미국 연방정부",
-     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
-    }
-   ]
-  },
-  {
-   "item": "국채 수익률 곡선",
-   "state": "확인",
-   "note": "미국 국채 금리는 12/30/2026 기준 2년 4.83%, 10년 5.06%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
-   "links": [
-    {
-     "at": "",
-     "source": "국채 수익률 곡선 · 미국 재무부",
-     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
-    }
-   ]
-  },
-  {
-   "item": "연준 보도자료",
-   "state": "확인",
-   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "links": [
-    {
-     "at": "",
-     "source": "연준 보도자료 · 미국 연방준비제도",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
-    }
-   ]
-  },
-  {
-   "item": "소비자물가와 고용",
-   "state": "확인",
-   "note": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
-   "links": [
-    {
-     "at": "",
-     "source": "소비자물가와 고용 · 미국 노동통계국(BLS)",
-     "url": "https://www.bls.gov/cpi/"
+     "source": "앱 평점 · 애플 앱스토어",
+     "url": "https://apps.apple.com/us/app/id541164041"
     }
    ]
   },
@@ -583,6 +547,54 @@
      "at": "",
      "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
      "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+    }
+   ]
+  },
+  {
+   "item": "국채 수익률 곡선",
+   "state": "확인",
+   "note": "미국 국채 금리는 12/31/2026 기준 2년 4.98%, 10년 5.21%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "국채 수익률 곡선 · 미국 재무부",
+     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 마이크로소프트 코파일럿 문서를 최근 4주 동안 본 횟수는 20,460회로, 한 해 전 같은 4주보다 51% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 14%p 낮다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Microsoft_Copilot"
+    }
+   ]
+  },
+  {
+   "item": "FY2027 1분기 실적 설명회",
+   "state": "확인",
+   "note": "회사는 2분기 Azure 성장률을 고정환율 기준 49~50%, 설비투자를 $50 billion 초과로 안내했고 역년 기준 지출은 약 $170 billion이라고 밝혔다.",
+   "links": [
+    {
+     "at": "",
+     "source": "FY2027 1분기 실적 설명회 · Microsoft",
+     "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+    }
+   ]
+  },
+  {
+   "item": "FY2027 1분기 실적 설명회(M365 좌석)",
+   "state": "확인",
+   "note": "유료 M365 상업용 좌석은 영업 실행 부진의 영향을 일부 받으며 5% 늘었다고 회사가 설명했다.",
+   "links": [
+    {
+     "at": "",
+     "source": "FY2027 1분기 실적 설명회(M365 좌석) · Microsoft",
+     "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
     }
    ]
   }

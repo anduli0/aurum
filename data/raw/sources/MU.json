@@ -1,15 +1,15 @@
 {
- "at": "2027-01-01T21:11+09:00",
- "by": "mu_fin",
- "how": "self",
+ "at": "2027-01-02T06:56+09:00",
+ "by": "mu_biz",
+ "how": "agent",
  "got": [
   {
-   "id": "fedpress",
-   "name": "연준 보도자료",
-   "publisher": "미국 연방준비제도",
-   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
-   "why": "정책과 감독의 움직임"
+   "id": "fedreg",
+   "name": "연방관보",
+   "publisher": "미국 연방정부",
+   "fact": "최근 60일 미국 연방관보에 반도체 수출통제 관련 문서가 15건 실렸다. 가장 최근 것은 2026-12-22자다.",
+   "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
+   "why": "아직 가격에 덜 비친 규제 변화"
   },
   {
    "id": "finra",
@@ -20,22 +20,30 @@
    "why": "하락에 거는 거래가 늘었는지"
   },
   {
-   "id": "fedreg",
-   "name": "연방관보",
-   "publisher": "미국 연방정부",
-   "fact": "최근 60일 미국 연방관보에 반도체 수출통제 관련 문서가 16건 실렸다. 가장 최근 것은 2026-12-22자다.",
-   "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
-   "why": "아직 가격에 덜 비친 규제 변화"
+   "id": "fred",
+   "name": "FRED 경제통계",
+   "publisher": "세인트루이스 연방준비은행",
+   "fact": "미국 반도체·전자부품 산업생산지수: 2026-11-01 기준 137.20, 그 전(2026-10-01)에는 136.06였다.",
+   "url": "https://fred.stlouisfed.org/series/IPG3344S",
+   "why": "이 업종에 먼저 닿는 경제지표"
   },
   {
-   "id": "bls",
-   "name": "소비자물가와 고용",
-   "publisher": "미국 노동통계국(BLS)",
-   "fact": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
-   "url": "https://www.bls.gov/cpi/",
-   "why": "소비 여력과 금리 방향"
+   "id": "interest",
+   "name": "제품 관심도",
+   "publisher": "위키미디어 재단 조회 통계",
+   "fact": "영문 위키백과의 고대역폭 메모리(HBM) 문서를 최근 4주 동안 본 횟수는 10,114회로, 한 해 전 같은 4주보다 48% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 11%p 낮다.",
+   "url": "https://en.wikipedia.org/wiki/High_Bandwidth_Memory",
+   "why": "사람들이 이 제품을 전보다 더 찾아보는지"
   }
  ],
  "miss": [],
- "decision": {}
+ "decision": {
+  "pick": [
+   "fedreg",
+   "finra",
+   "ratings",
+   "fred"
+  ],
+  "web": []
+ }
 }
