@@ -8028,6 +8028,354 @@
    "target": "records_desk",
    "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
    "run_t": "2027-01-01T16:03:51+09:00"
+  },
+  {
+   "t": "2027-01-01T17:00+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "시세 수집 시작합니다.",
+   "run_t": "2027-01-01T17:00:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:00+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "시세 수집 끝났습니다.",
+   "run_t": "2027-01-01T17:00:32+09:00"
+  },
+  {
+   "t": "2027-01-01T17:00+09:00",
+   "type": "work_start",
+   "actor": "oil_1",
+   "target": "oil_desk",
+   "text": "유가·거시 시세 수집 시작합니다.",
+   "run_t": "2027-01-01T17:00:32+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:00+09:00",
+   "type": "work_done",
+   "actor": "oil_1",
+   "target": "oil_desk",
+   "text": "유가·거시 시세 수집 끝났습니다.",
+   "run_t": "2027-01-01T17:00:36+09:00"
+  },
+  {
+   "t": "2027-01-01T17:00+09:00",
+   "type": "work_start",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 시작합니다.",
+   "run_t": "2027-01-01T17:00:36+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 끝났습니다.",
+   "run_t": "2027-01-01T17:02:24+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "nvda_fin",
+   "target": "semi_desk",
+   "text": "재무제표·종목 보도 수집 시작합니다.",
+   "run_t": "2027-01-01T17:02:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "nvda_fin",
+   "target": "semi_desk",
+   "text": "재무제표·종목 보도 수집 끝났습니다.",
+   "run_t": "2027-01-01T17:02:24+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "nvda_biz",
+   "target": "semi_desk",
+   "text": "산업 보도 흐름 집계 시작합니다.",
+   "run_t": "2027-01-01T17:02:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "nvda_biz",
+   "target": "semi_desk",
+   "text": "산업 보도 흐름 집계 끝났습니다.",
+   "run_t": "2027-01-01T17:02:24+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "nvda_biz",
+   "target": "semi_desk",
+   "text": "담당자별 자료 조사 시작합니다.",
+   "run_t": "2027-01-01T17:02:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "nvda_biz",
+   "target": "semi_desk",
+   "text": "담당자별 자료 조사 끝났습니다.",
+   "run_t": "2027-01-01T17:02:24+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "날씨 수집 시작합니다.",
+   "run_t": "2027-01-01T17:02:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "날씨 수집 끝났습니다.",
+   "run_t": "2027-01-01T17:02:25+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "오너 관측소 신호 수집 시작합니다.",
+   "run_t": "2027-01-01T17:02:25+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "오너 관측소 신호 수집 끝났습니다.",
+   "run_t": "2027-01-01T17:02:26+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2027-01-01T17:02:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2027-01-01T17:02:26+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 시작합니다.",
+   "run_t": "2027-01-01T17:02:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "cio",
+   "target": "cio_office",
+   "text": "회사 판단 (위원회 집계) 끝났습니다.",
+   "run_t": "2027-01-01T17:02:26+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2027-01-01T17:02:26+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2027-01-01T17:02:27+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2027-01-01T17:02:27+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2027-01-01T17:02:27+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2027-01-01T17:02:27+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2027-01-01T17:02:29+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "comp_1",
+   "target": "compliance",
+   "text": "보고 절차 진행 (검토·수정·협조·결재) 시작합니다.",
+   "run_t": "2027-01-01T17:02:29+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "comp_1",
+   "target": "compliance",
+   "text": "보고 절차 진행 (검토·수정·협조·결재) 끝났습니다.",
+   "run_t": "2027-01-01T17:02:29+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "valid_1",
+   "target": "valid_desk",
+   "text": "예측 오차 진단 (모델 검증팀) 시작합니다.",
+   "run_t": "2027-01-01T17:02:29+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "valid_1",
+   "target": "valid_desk",
+   "text": "예측 오차 진단 (모델 검증팀) 끝났습니다.",
+   "run_t": "2027-01-01T17:02:30+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "valid_0",
+   "target": "valid_desk",
+   "text": "자체 개선 점검 (보정 채택·철회) 시작합니다.",
+   "run_t": "2027-01-01T17:02:30+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "valid_0",
+   "target": "valid_desk",
+   "text": "자체 개선 점검 (보정 채택·철회) 끝났습니다.",
+   "run_t": "2027-01-01T17:02:30+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "stress_1",
+   "target": "stress_desk",
+   "text": "스트레스 시나리오 산출 시작합니다.",
+   "run_t": "2027-01-01T17:02:30+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "stress_1",
+   "target": "stress_desk",
+   "text": "스트레스 시나리오 산출 끝났습니다.",
+   "run_t": "2027-01-01T17:02:30+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2027-01-01T17:02:30+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2027-01-01T17:02:33+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2027-01-01T17:02:33+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2027-01-01T17:02:33+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2027-01-01T17:02:36+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2027-01-01T17:02:36+09:00"
+  },
+  {
+   "t": "2027-01-01T17:02+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2027-01-01T17:02:36+09:00"
   }
  ],
  "demo": [
@@ -40347,6 +40695,1236 @@
    "guests": [
     {
      "id": "g-2027-01-01-chart-8-0",
+     "name": "Nadia Bramwell",
+     "title": "지원자 Nadia",
+     "look": {
+      "g": "f",
+      "skin": "#e6b48c",
+      "hair": "#2e211a",
+      "style": "long",
+      "eyes": "#3a2a20",
+      "eye": "round",
+      "brow": "soft",
+      "mouth": "small",
+      "face": "soft",
+      "h": 0.99,
+      "suit": "#e8d5a0",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#3a7a8a",
+      "tie_kind": "none",
+      "shoes": "#ece4d4",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f7b0a0",
+      "hairpin": "band",
+      "glasses": "round",
+      "acc": [
+       "brooch",
+       "cuff"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-8-1",
+     "name": "Vivienne Takeda",
+     "title": "지원자 Vivienne",
+     "look": {
+      "g": "f",
+      "skin": "#e6b48c",
+      "hair": "#4a3324",
+      "style": "bun",
+      "eyes": "#55505e",
+      "eye": "sharp",
+      "brow": "soft",
+      "mouth": "open",
+      "face": "round",
+      "h": 1.01,
+      "suit": "#f0b8a8",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#5a2a5e",
+      "tie_kind": "none",
+      "shoes": "#6b1f2a",
+      "bottom": "skirt",
+      "beard": "none",
+      "freckles": true,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": "band",
+      "glasses": "round",
+      "acc": [
+       "earrings",
+       "scarf"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-8-2",
+     "name": "Una Reyes",
+     "title": "지원자 Una",
+     "look": {
+      "g": "f",
+      "skin": "#fde6d6",
+      "hair": "#e3cfa0",
+      "style": "half",
+      "eyes": "#3e6b52",
+      "eye": "round",
+      "brow": "soft",
+      "mouth": "open",
+      "face": "long",
+      "h": 1.03,
+      "suit": "#e8d5a0",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#7a1f2b",
+      "tie_kind": "none",
+      "shoes": "#c99a7a",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": "ribbon",
+      "glasses": null,
+      "acc": [
+       "cuff",
+       "square"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-8-3",
+     "name": "Ellis Reyes",
+     "title": "지원자 Ellis",
+     "look": {
+      "g": "m",
+      "skin": "#fde6d6",
+      "hair": "#4a3324",
+      "style": "quiff",
+      "eyes": "#6b4a2a",
+      "eye": "round",
+      "brow": "arched",
+      "mouth": "small",
+      "face": "round",
+      "h": 0.94,
+      "suit": "#2d3038",
+      "pattern": "check",
+      "vest": false,
+      "tie": "#8b8f99",
+      "tie_kind": "bow",
+      "shoes": "#3a2418",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f7b0a0",
+      "hairpin": null,
+      "glasses": "round",
+      "acc": [
+       "cuff",
+       "square"
+      ]
+     }
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 9조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "0",
+     "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."
+    ],
+    [
+     "A",
+     "저는 같이 일할 팀과 맞는지를 보겠습니다."
+    ],
+    [
+     "0",
+     "이 조에서 눈에 띈 분은 표시해 두었습니다. 다음 조 모시죠."
+    ]
+   ],
+   "with": [
+    "ta_0",
+    "hr_4"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:06+09:00",
+   "type": "meeting",
+   "actor": "hr_1",
+   "target": "f3_meeting",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 10조",
+   "kind": "면접",
+   "guests": [
+    {
+     "id": "g-2027-01-01-chart-9-0",
+     "name": "Verity Thorne",
+     "title": "지원자 Verity",
+     "look": {
+      "g": "f",
+      "skin": "#fde6d6",
+      "hair": "#7b3b2a",
+      "style": "bob",
+      "eyes": "#6b4a2a",
+      "eye": "sparkle",
+      "brow": "worried",
+      "mouth": "small",
+      "face": "round",
+      "h": 0.94,
+      "suit": "#22304a",
+      "pattern": "check",
+      "vest": false,
+      "tie": "#d06a4a",
+      "tie_kind": "none",
+      "shoes": "#c99a7a",
+      "bottom": "skirt",
+      "beard": "none",
+      "freckles": true,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": null,
+      "glasses": "square",
+      "acc": [
+       "square",
+       "watch"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-9-1",
+     "name": "Bram Yardley",
+     "title": "지원자 Bram",
+     "look": {
+      "g": "m",
+      "skin": "#fde6d6",
+      "hair": "#c9a46a",
+      "style": "wavy",
+      "eyes": "#3e6b52",
+      "eye": "sparkle",
+      "brow": "soft",
+      "mouth": "cat",
+      "face": "round",
+      "h": 0.93,
+      "suit": "#3f3329",
+      "pattern": "plain",
+      "vest": true,
+      "tie": "#7a1f2b",
+      "tie_kind": "bow",
+      "shoes": "#17181c",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f7b0a0",
+      "hairpin": null,
+      "glasses": null,
+      "acc": [
+       "cuff",
+       "watch"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-9-2",
+     "name": "Una Fairfax",
+     "title": "지원자 Una",
+     "look": {
+      "g": "f",
+      "skin": "#f2c9a8",
+      "hair": "#3a3a44",
+      "style": "curl",
+      "eyes": "#4a3526",
+      "eye": "round",
+      "brow": "worried",
+      "mouth": "smile",
+      "face": "round",
+      "h": 1.01,
+      "suit": "#d9c7e0",
+      "pattern": "check",
+      "vest": false,
+      "tie": "#3a7a8a",
+      "tie_kind": "none",
+      "shoes": "#17181c",
+      "bottom": "skirt",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f7b0a0",
+      "hairpin": "ribbon",
+      "glasses": "square",
+      "acc": [
+       "cuff",
+       "square"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-9-3",
+     "name": "Rowan Hale",
+     "title": "지원자 Rowan",
+     "look": {
+      "g": "m",
+      "skin": "#f2c9a8",
+      "hair": "#7b3b2a",
+      "style": "mop",
+      "eyes": "#6b4a2a",
+      "eye": "round",
+      "brow": "worried",
+      "mouth": "smile",
+      "face": "round",
+      "h": 0.98,
+      "suit": "#2f4038",
+      "pattern": "pinstripe",
+      "vest": false,
+      "tie": "#8b8f99",
+      "tie_kind": "tie",
+      "shoes": "#5b3a24",
+      "bottom": "pants",
+      "beard": "mustache",
+      "freckles": false,
+      "mole": true,
+      "blush": "#f4a39a",
+      "hairpin": null,
+      "glasses": null,
+      "acc": [
+       "cuff",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 10조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "A",
+     "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."
+    ]
+   ],
+   "with": []
+  },
+  {
+   "t": "2027-01-01T16:06+09:00",
+   "type": "meeting",
+   "actor": "hr_2",
+   "target": "f4_meeting",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 11조",
+   "kind": "면접",
+   "guests": [
+    {
+     "id": "g-2027-01-01-chart-10-0",
+     "name": "Kieran Haddad",
+     "title": "지원자 Kieran",
+     "look": {
+      "g": "m",
+      "skin": "#f2c9a8",
+      "hair": "#7b3b2a",
+      "style": "bald",
+      "eyes": "#4a3526",
+      "eye": "sparkle",
+      "brow": "arched",
+      "mouth": "cat",
+      "face": "long",
+      "h": 0.95,
+      "suit": "#17181c",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#d06a4a",
+      "tie_kind": "tie",
+      "shoes": "#17181c",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": true,
+      "blush": "#f29aa8",
+      "hairpin": null,
+      "glasses": "round",
+      "acc": [
+       "cuff",
+       "watch"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-10-1",
+     "name": "Nolan Ellery",
+     "title": "지원자 Nolan",
+     "look": {
+      "g": "m",
+      "skin": "#a8714b",
+      "hair": "#4a3324",
+      "style": "bald",
+      "eyes": "#1f1a18",
+      "eye": "sparkle",
+      "brow": "thick",
+      "mouth": "cat",
+      "face": "long",
+      "h": 1.0,
+      "suit": "#1f2a44",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#7a1f2b",
+      "tie_kind": "tie",
+      "shoes": "#5b3a24",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": null,
+      "glasses": null,
+      "acc": [
+       "cuff",
+       "watch"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-10-2",
+     "name": "Rowan Wexford",
+     "title": "지원자 Rowan",
+     "look": {
+      "g": "m",
+      "skin": "#f9d9c2",
+      "hair": "#4a3324",
+      "style": "quiff",
+      "eyes": "#55505e",
+      "eye": "smile",
+      "brow": "worried",
+      "mouth": "cat",
+      "face": "round",
+      "h": 0.94,
+      "suit": "#4d515a",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#d06a4a",
+      "tie_kind": "bow",
+      "shoes": "#5b3a24",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": null,
+      "glasses": null,
+      "acc": [
+       "cuff",
+       "square"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-10-3",
+     "name": "Camille Vale",
+     "title": "지원자 Camille",
+     "look": {
+      "g": "f",
+      "skin": "#fde6d6",
+      "hair": "#9c7346",
+      "style": "bob",
+      "eyes": "#4a3526",
+      "eye": "sharp",
+      "brow": "worried",
+      "mouth": "smile",
+      "face": "round",
+      "h": 1.02,
+      "suit": "#b48d5c",
+      "pattern": "check",
+      "vest": false,
+      "tie": "#5a2a5e",
+      "tie_kind": "none",
+      "shoes": "#c99a7a",
+      "bottom": "skirt",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": "band",
+      "glasses": "half",
+      "acc": [
+       "scarf",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 11조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "A",
+     "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."
+    ]
+   ],
+   "with": []
+  },
+  {
+   "t": "2027-01-01T16:06+09:00",
+   "type": "meeting",
+   "actor": "hr_3",
+   "target": "f5_meeting",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 12조",
+   "kind": "면접",
+   "guests": [
+    {
+     "id": "g-2027-01-01-chart-11-0",
+     "name": "Harrison Dunmore",
+     "title": "지원자 Harrison",
+     "look": {
+      "g": "m",
+      "skin": "#fde6d6",
+      "hair": "#4a3324",
+      "style": "slick",
+      "eyes": "#6b4a2a",
+      "eye": "sharp",
+      "brow": "arched",
+      "mouth": "open",
+      "face": "round",
+      "h": 1.06,
+      "suit": "#17181c",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#c9a24b",
+      "tie_kind": "tie",
+      "shoes": "#5b3a24",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f7b0a0",
+      "hairpin": null,
+      "glasses": null,
+      "acc": [
+       "cuff",
+       "square"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-11-1",
+     "name": "Romy Iverson",
+     "title": "지원자 Romy",
+     "look": {
+      "g": "f",
+      "skin": "#f9d9c2",
+      "hair": "#c9a46a",
+      "style": "pony",
+      "eyes": "#2f4a6b",
+      "eye": "sharp",
+      "brow": "worried",
+      "mouth": "smile",
+      "face": "round",
+      "h": 0.99,
+      "suit": "#c99a94",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#7a1f2b",
+      "tie_kind": "ribbon",
+      "shoes": "#17181c",
+      "bottom": "skirt",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f29aa8",
+      "hairpin": "ribbon",
+      "glasses": null,
+      "acc": [
+       "pearls",
+       "watch"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-11-2",
+     "name": "Lorelei Yardley",
+     "title": "지원자 Lorelei",
+     "look": {
+      "g": "f",
+      "skin": "#e6b48c",
+      "hair": "#3a3a44",
+      "style": "bob",
+      "eyes": "#4a3526",
+      "eye": "smile",
+      "brow": "arched",
+      "mouth": "smile",
+      "face": "round",
+      "h": 1.05,
+      "suit": "#c99a94",
+      "pattern": "check",
+      "vest": false,
+      "tie": "#2f5a3f",
+      "tie_kind": "ribbon",
+      "shoes": "#17181c",
+      "bottom": "pants",
+      "beard": "none",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": null,
+      "glasses": null,
+      "acc": [
+       "brooch",
+       "scarf"
+      ]
+     }
+    },
+    {
+     "id": "g-2027-01-01-chart-11-3",
+     "name": "Leander Haddad",
+     "title": "지원자 Leander",
+     "look": {
+      "g": "m",
+      "skin": "#f2c9a8",
+      "hair": "#4a3324",
+      "style": "bald",
+      "eyes": "#2f4a6b",
+      "eye": "round",
+      "brow": "arched",
+      "mouth": "open",
+      "face": "round",
+      "h": 0.96,
+      "suit": "#17181c",
+      "pattern": "plain",
+      "vest": false,
+      "tie": "#5a2a5e",
+      "tie_kind": "bow",
+      "shoes": "#3a2418",
+      "bottom": "pants",
+      "beard": "mustache",
+      "freckles": false,
+      "mole": false,
+      "blush": "#f4a39a",
+      "hairpin": null,
+      "glasses": "round",
+      "acc": [
+       "cuff",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 12조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "A",
+     "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."
+    ]
+   ],
+   "with": []
+  },
+  {
+   "t": "2027-01-01T16:10+09:00",
+   "type": "coffee",
+   "actor": "lab_8_s",
+   "target": "a2_pantry",
+   "text": "실장님, 유가 +5.6%와 금리 5.20%를 한 줄에 둡니까?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "실장님, 유가 +5.6%와 금리 5.20%를 한 줄에 둡니까?"
+    ],
+    [
+     "1",
+     "나란히 두는 것까지는 무방하다고 봅니다."
+    ],
+    [
+     "0",
+     "나란히 두면 읽는 쪽이 인과로 읽지 않겠습니까?"
+    ],
+    [
+     "1",
+     "독자의 오독까지 책임지자는 말씀입니까."
+    ],
+    [
+     "0",
+     "저라면 뺄게요. 접속사 하나가 주장이 되니까요."
+    ],
+    [
+     "1",
+     "그러면 문장이 둘이 됩니다. 줄이는 게 장기 아닙니까."
+    ],
+    [
+     "0",
+     "줄여서 틀릴 바에는 두 문장이 낫습니다."
+    ],
+    [
+     "1",
+     "그 고집은 바둑판에서 다시 따져 보겠습니다."
+    ]
+   ],
+   "info": null,
+   "topic": "한 문장의 한계",
+   "with": [
+    "lab_8"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:13+09:00",
+   "type": "coffee",
+   "actor": "hr_0",
+   "target": "lobby_cafe",
+   "text": "연휴에 읽을 SF 소설을 고르는 중입니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "연휴에 읽을 SF 소설을 고르는 중입니다."
+    ],
+    [
+     "1",
+     "저, 혹시 시간 여행 이야기도 괜찮으실까요?"
+    ],
+    [
+     "0",
+     "좋아합니다. 다만 규칙이 허술하면 덮게 돼요."
+    ],
+    [
+     "1",
+     "저도 그래요. 앞뒤가 안 맞으면 잠이 안 와서요."
+    ],
+    [
+     "0",
+     "기록을 다루는 분다운 독서법이시네요."
+    ],
+    [
+     "1",
+     "직업병 같아 조금 민망합니다. 요리는 여전하세요?"
+    ],
+    [
+     "0",
+     "오늘 저녁은 양파 수프입니다. 오래 볶아야 하죠."
+    ],
+    [
+     "1",
+     "그럼 볶으시는 동안 읽을 단편을 골라 드릴게요."
+    ]
+   ],
+   "info": null,
+   "topic": "SF 소설과 새해 요리",
+   "with": [
+    "records_0"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:15+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "client_lounge",
+   "text": "면접 보러 오신 분들, 면접장으로 모시겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 4,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:15+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "client_lounge",
+   "text": "면접 보러 오신 분들, 면접장으로 모시겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 4,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:15+09:00",
+   "type": "work_start",
+   "actor": "admin_0",
+   "target": "client_lounge",
+   "text": "면접 보러 오신 분들, 면접장으로 모시겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 4,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:15+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "client_lounge",
+   "text": "면접 보러 오신 분들, 면접장으로 모시겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 4,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:15+09:00",
+   "type": "coffee",
+   "actor": "lab_sec2",
+   "target": "a4_pantry",
+   "text": "선임님, 아까 누가 휴가 언제 쓰냐고 묻더라고요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "선임님, 아까 누가 휴가 언제 쓰냐고 묻더라고요."
+    ],
+    [
+     "1",
+     "그래서 무엇이라고 답하셨습니까."
+    ],
+    [
+     "0",
+     "못 했어요! 틀을 깨 보면, 저 계획이 아예 없어요."
+    ],
+    [
+     "1",
+     "계획이 없는 것도 하나의 계획이기는 합니다."
+    ],
+    [
+     "0",
+     "선임님은요? 달력에 다 적어 두셨죠?"
+    ],
+    [
+     "1",
+     "분기마다 하루씩 정해 두었습니다. 습관입니다."
+    ],
+    [
+     "0",
+     "그 부분이 핵심이에요. 저는 그게 안 돼요."
+    ],
+    [
+     "1",
+     "한 장으로 줄이는 분이 휴가는 못 줄이십니까."
+    ],
+    [
+     "0",
+     "아픈 데를 찌르시네요. 이번 주 안에 정할게요."
+    ]
+   ],
+   "info": null,
+   "topic": "휴가 계획",
+   "with": [
+    "lab_3_s"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:15+09:00",
+   "type": "coffee",
+   "actor": "lly_sr",
+   "target": "f4_pantry",
+   "text": "과장님, 12개월 내리신 거 들었어요. 미묘한데요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "과장님, 12개월 내리신 거 들었어요. 미묘한데요."
+    ],
+    [
+     "1",
+     "솔직히 범위가 넓어서요. 1131.03에서 1752.99."
+    ],
+    [
+     "0",
+     "넓은 건 거기까지는 동의해요. 근데 저는 둘래요."
+    ],
+    [
+     "1",
+     "이유는요? 하나씩 가요. 제일 센 것부터."
+    ],
+    [
+     "0",
+     "영업이익률 45.6%랑 모집 중 임상 133건이요."
+    ],
+    [
+     "1",
+     "현금이 이익에 못 미치는 건 어쩌고요?"
+    ],
+    [
+     "0",
+     "그래서 1·3개월은 제가 먼저 내렸잖아요."
+    ],
+    [
+     "1",
+     "농담 아니고, 그건 잘했어요. 12개월은 평행선이네요."
+    ],
+    [
+     "0",
+     "웃긴 게, 평행선이어도 밥은 같이 먹네요."
+    ]
+   ],
+   "info": null,
+   "topic": "12개월 한 칸",
+   "with": [
+    "head_health"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:15+09:00",
+   "type": "coffee",
+   "actor": "macro_2",
+   "target": "m7_pantry",
+   "text": "점심 같이 드실래요? 딱히 고를 건 없는데요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "점심 같이 드실래요? 딱히 고를 건 없는데요."
+    ],
+    [
+     "1",
+     "오, 새벽 러닝 하신다며요! 오늘도 뛰셨어요?"
+    ],
+    [
+     "0",
+     "네, 여섯 시쯤요. 정리하면 몸이 먼저 깨는 편이에요."
+    ],
+    [
+     "1",
+     "와 대단합니다. 저는 그 시간에 자고 있어요, 하하."
+    ],
+    [
+     "0",
+     "그럴 줄 알았어요. 그럼 점심은 제가 고를게요. 국밥 괜찮죠?"
+    ],
+    [
+     "1",
+     "국밥 좋죠! 근데 오늘 금리 얘기 들었어요? 다들 난리던데."
+    ],
+    [
+     "0",
+     "네, 14bp요. 오전엔 유가 얘기가 제일 많았던 것 같아요."
+    ],
+    [
+     "1",
+     "오후에 뭐 하실 거예요? 정리해서 보내실 거죠?"
+    ],
+    [
+     "0",
+     "네, 오후에 Risk 담당님께 드릴 답부터 쓸게요."
+    ]
+   ],
+   "info": null,
+   "topic": "새벽 러닝과 국밥",
+   "with": [
+    "macro_1_ra"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:16+09:00",
+   "type": "coffee",
+   "actor": "lab_2_s",
+   "target": "a4_pantry",
+   "text": "아까 휴가 언제 쓰냐고 물었는데, 정하셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "아까 휴가 언제 쓰냐고 물었는데, 정하셨어요?"
+    ],
+    [
+     "1",
+     "아, 잠깐만요. 아직입니다. 왜 물으셨습니까?"
+    ],
+    [
+     "0",
+     "겹치면 제가 커피 타 줄 사람이 없어서요!"
+    ],
+    [
+     "1",
+     "저만 걸리나요? 제가 타 드린 적은 없는데요."
+    ],
+    [
+     "0",
+     "짐작은 했는데 기억력이 좋으시네요. 그럼 제가 타죠."
+    ],
+    [
+     "1",
+     "그렇다면 저는 월요일을 피해서 쓰겠습니다."
+    ],
+    [
+     "0",
+     "월요일 아침엔 말도 안 하시면서 휴가는 피해요?"
+    ],
+    [
+     "1",
+     "말이 없을 뿐 나오기는 합니다. 역시 그렇죠?"
+    ],
+    [
+     "0",
+     "하하, 그 문장 붓으로 써서 자리에 붙여 드릴게요."
+    ]
+   ],
+   "info": null,
+   "topic": "휴가와 붓글씨",
+   "with": [
+    "lab_0_s"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:17+09:00",
+   "type": "work_start",
+   "actor": "mc_sr",
+   "target": null,
+   "text": "LVMH 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2027-01-01T16:17+09:00",
+   "type": "coffee",
+   "actor": "lab_8_r",
+   "target": "a2_pantry",
+   "text": "실장님, 저기… 식당 옆에 타르트 가게가 생겼대요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "실장님, 저기… 식당 옆에 타르트 가게가 생겼대요."
+    ],
+    [
+     "1",
+     "아… 저도 봤습니다. 줄이 길더군요."
+    ],
+    [
+     "0",
+     "저는 그런 데를 못 지나쳐서요. 같이 가 주실래요?"
+    ],
+    [
+     "1",
+     "저는 단 것을 잘 못 먹지만… 따라는 가겠습니다."
+    ],
+    [
+     "0",
+     "감사합니다. 대신 바둑 얘기 들어 드릴게요."
+    ],
+    [
+     "1",
+     "어제 끝내기에서 반 집을 졌습니다. 아직 생각납니다."
+    ],
+    [
+     "0",
+     "반 집이면… 밤에 잠이 안 오셨겠어요. 고생했어요."
+    ],
+    [
+     "1",
+     "네. 그래서 오늘도 한 판 두려고 합니다."
+    ]
+   ],
+   "info": null,
+   "topic": "바둑과 디저트",
+   "with": [
+    "lab_5"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:18+09:00",
+   "type": "work_start",
+   "actor": "ker_sr",
+   "target": null,
+   "text": "케링 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2027-01-01T16:19+09:00",
+   "type": "work_start",
+   "actor": "or_sr",
+   "target": null,
+   "text": "로레알 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2027-01-01T16:19+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "edu_room",
+   "text": "이쪽입니다. 안에서 기다리고 계십니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:19+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "f3_meeting",
+   "text": "이쪽입니다. 안에서 기다리고 계십니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:19+09:00",
+   "type": "work_start",
+   "actor": "admin_0",
+   "target": "f4_meeting",
+   "text": "이쪽입니다. 안에서 기다리고 계십니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:19+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "f5_meeting",
+   "text": "이쪽입니다. 안에서 기다리고 계십니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:20+09:00",
+   "type": "praise",
+   "actor": "head_bigtech",
+   "target": "amzn_sr",
+   "text": "방금 그 답변 좋았어요. 준비한 티가 납니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "방금 그 답변 좋았어요. 준비한 티가 납니다."
+    ],
+    [
+     "B",
+     "감사합니다! 더 잘하겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T16:20+09:00",
+   "type": "consult",
+   "actor": "nvda_sr",
+   "target": "alab_sr",
+   "text": "엔비디아 12개월 의견 이견",
+   "demo": true,
+   "sim": true,
+   "dur": 6,
+   "dlg": [
+    [
+     "A",
+     "엔비디아 12개월 의견 건, 그렇게 보시면 곤란합니다. 12개월 한 칸 올림은 지키고, 한 달만 한 칸 내리겠습니다."
+    ],
+    [
+     "B",
+     "저는 동의 못 하겠습니다. 반대 신호도 있습니다. 수출통제가 엔비디아 매출 지역에 직접 닿는다고 확인되면 12개월 상향을 거둡니다"
+    ],
+    [
+     "A",
+     "말씀을 하실 거면 끝까지 하세요."
+    ],
+    [
+     "B",
+     "...됐습니다. 제 의견은 적어서 올리겠습니다."
+    ]
+   ],
+   "tag": "의견 충돌"
+  },
+  {
+   "t": "2027-01-01T16:21+09:00",
+   "type": "coffee",
+   "actor": "valid_2_ra",
+   "target": "q8_pantry",
+   "text": "음, 불고기 정식은 후식이 약과라고 합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "음, 불고기 정식은 후식이 약과라고 합니다."
+    ],
+    [
+     "1",
+     "들어 보세요. 그것 때문에 고른 겁니까?"
+    ],
+    [
+     "0",
+     "조심스럽지만, 절반은 그렇습니다."
+    ],
+    [
+     "1",
+     "하하. 소식 다섯 줄은 끝까지 읽어 봤습니까?"
+    ],
+    [
+     "0",
+     "네. 종가 기준일이 두 줄에만 적혀 있었습니다."
+    ],
+    [
+     "1",
+     "그 차이가 검산에 걸립니까?"
+    ],
+    [
+     "0",
+     "걸립니다. 날짜 없는 세 줄은 입력일을 못 맞춥니다."
+    ],
+    [
+     "1",
+     "그러면 맞춘 것과 못 맞춘 것을 갈라 내십시오."
+    ],
+    [
+     "0",
+     "그리하겠습니다. 세 번째 검산 뒤에 드리겠습니다."
+    ]
+   ],
+   "info": null,
+   "topic": "소식 끝까지 읽기",
+   "with": [
+    "valid_1"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:24+09:00",
+   "type": "meeting",
+   "actor": "hr_5",
+   "target": "edu_room",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 13조",
+   "kind": "면접",
+   "guests": [
+    {
+     "id": "g-2027-01-01-chart-12-0",
      "name": "Katarina Greaves",
      "title": "지원자 Katarina",
      "look": {
@@ -40380,7 +41958,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-8-1",
+     "id": "g-2027-01-01-chart-12-1",
      "name": "Iris Ferrars",
      "title": "지원자 Iris",
      "look": {
@@ -40414,7 +41992,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-8-2",
+     "id": "g-2027-01-01-chart-12-2",
      "name": "Cyril Vance",
      "title": "지원자 Cyril",
      "look": {
@@ -40448,7 +42026,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-8-3",
+     "id": "g-2027-01-01-chart-12-3",
      "name": "Anselm Carrow",
      "title": "지원자 Anselm",
      "look": {
@@ -40480,9 +42058,45 @@
        "watch"
       ]
      }
-    },
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 13조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "0",
+     "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."
+    ],
+    [
+     "A",
+     "저는 같이 일할 팀과 맞는지를 보겠습니다."
+    ],
+    [
+     "0",
+     "이 조에서 눈에 띈 분은 표시해 두었습니다. 다음 조 모시죠."
+    ]
+   ],
+   "with": [
+    "ta_0",
+    "hr_4"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:24+09:00",
+   "type": "meeting",
+   "actor": "hr_1",
+   "target": "f3_meeting",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 14조",
+   "kind": "면접",
+   "guests": [
     {
-     "id": "g-2027-01-01-chart-8-4",
+     "id": "g-2027-01-01-chart-13-0",
      "name": "Romy Lindqvist",
      "title": "지원자 Romy",
      "look": {
@@ -40516,7 +42130,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-8-5",
+     "id": "g-2027-01-01-chart-13-1",
      "name": "Elliot Lockhart",
      "title": "지원자 Elliot",
      "look": {
@@ -40548,45 +42162,9 @@
        "watch"
       ]
      }
-    }
-   ],
-   "dlg": [
-    [
-     "A",
-     "서류를 통과한 69명 가운데 9조 6명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
-    ],
-    [
-     "0",
-     "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."
-    ],
-    [
-     "A",
-     "저는 같이 일할 팀과 맞는지를 보겠습니다."
-    ],
-    [
-     "0",
-     "23명으로 좁혔습니다. 임원 면접으로 넘기시죠."
-    ]
-   ],
-   "with": [
-    "ta_0",
-    "hr_4"
-   ]
-  },
-  {
-   "t": "2027-01-01T16:06+09:00",
-   "type": "meeting",
-   "actor": "hr_1",
-   "target": "f3_meeting",
-   "text": "2차 면접을 시작하겠습니다.",
-   "demo": true,
-   "sim": true,
-   "dur": 16,
-   "title": "종목팀 차트 분석 2차 면접 10조",
-   "kind": "면접",
-   "guests": [
+    },
     {
-     "id": "g-2027-01-01-chart-9-0",
+     "id": "g-2027-01-01-chart-13-2",
      "name": "Ulric Ingram",
      "title": "지원자 Ulric",
      "look": {
@@ -40620,7 +42198,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-9-1",
+     "id": "g-2027-01-01-chart-13-3",
      "name": "Percival Castellano",
      "title": "지원자 Percival",
      "look": {
@@ -40652,9 +42230,34 @@
        "watch"
       ]
      }
-    },
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 14조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "A",
+     "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."
+    ]
+   ],
+   "with": []
+  },
+  {
+   "t": "2027-01-01T16:24+09:00",
+   "type": "meeting",
+   "actor": "hr_2",
+   "target": "f4_meeting",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 15조",
+   "kind": "면접",
+   "guests": [
     {
-     "id": "g-2027-01-01-chart-9-2",
+     "id": "g-2027-01-01-chart-14-0",
      "name": "Edith Halloway",
      "title": "지원자 Edith",
      "look": {
@@ -40688,7 +42291,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-9-3",
+     "id": "g-2027-01-01-chart-14-1",
      "name": "Hugo Underhill",
      "title": "지원자 Hugo",
      "look": {
@@ -40722,7 +42325,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-9-4",
+     "id": "g-2027-01-01-chart-14-2",
      "name": "Sebastian Sinclair",
      "title": "지원자 Sebastian",
      "look": {
@@ -40756,7 +42359,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-9-5",
+     "id": "g-2027-01-01-chart-14-3",
      "name": "Ulric Marchetti",
      "title": "지원자 Ulric",
      "look": {
@@ -40793,7 +42396,7 @@
    "dlg": [
     [
      "A",
-     "서류를 통과한 69명 가운데 10조 6명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+     "서류를 통과한 69명 가운데 15조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
     ],
     [
      "A",
@@ -40803,19 +42406,19 @@
    "with": []
   },
   {
-   "t": "2027-01-01T16:06+09:00",
+   "t": "2027-01-01T16:24+09:00",
    "type": "meeting",
-   "actor": "hr_2",
-   "target": "f4_meeting",
+   "actor": "hr_3",
+   "target": "f5_meeting",
    "text": "2차 면접을 시작하겠습니다.",
    "demo": true,
    "sim": true,
    "dur": 16,
-   "title": "종목팀 차트 분석 2차 면접 11조",
+   "title": "종목팀 차트 분석 2차 면접 16조",
    "kind": "면접",
    "guests": [
     {
-     "id": "g-2027-01-01-chart-10-0",
+     "id": "g-2027-01-01-chart-15-0",
      "name": "Daphne Asquith",
      "title": "지원자 Daphne",
      "look": {
@@ -40849,7 +42452,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-10-1",
+     "id": "g-2027-01-01-chart-15-1",
      "name": "Marlow Novak",
      "title": "지원자 Marlow",
      "look": {
@@ -40883,7 +42486,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-10-2",
+     "id": "g-2027-01-01-chart-15-2",
      "name": "Willa Rook",
      "title": "지원자 Willa",
      "look": {
@@ -40917,7 +42520,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-10-3",
+     "id": "g-2027-01-01-chart-15-3",
      "name": "Marisol Carrow",
      "title": "지원자 Marisol",
      "look": {
@@ -40949,9 +42552,622 @@
        "cuff"
       ]
      }
-    },
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 16조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "A",
+     "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."
+    ]
+   ],
+   "with": []
+  },
+  {
+   "t": "2027-01-01T16:24+09:00",
+   "type": "coffee",
+   "actor": "lab_7_r",
+   "target": "a2_pantry",
+   "text": "연구원님, 콩피 실패하셨다는 소문을 들었습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "연구원님, 콩피 실패하셨다는 소문을 들었습니다."
+    ],
+    [
+     "1",
+     "벌써 퍼졌습니까. 기름 온도를 놓쳤습니다."
+    ],
+    [
+     "0",
+     "저는 지난주에 그라탱을 태웠습니다. 타이머를 잊어서요."
+    ],
+    [
+     "1",
+     "승부 보죠. 누가 먼저 제대로 만드는지."
+    ],
+    [
+     "0",
+     "한 번 더 파 보면, 심판이 필요하지 않겠습니까."
+    ],
+    [
+     "1",
+     "선임들께 맡기죠. 먹는 건 다들 잘하시니까."
+    ],
+    [
+     "0",
+     "좋습니다. 어, 뭐였지, 날짜는 제가 적어 두겠습니다."
+    ],
+    [
+     "1",
+     "글자로 적으세요. 저처럼 기호로 쓰면 못 읽습니다."
+    ]
+   ],
+   "info": null,
+   "topic": "프랑스 요리",
+   "with": [
+    "lab_4_r"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:24+09:00",
+   "type": "coffee",
+   "actor": "mc_fin_ra",
+   "target": "f4_pantry",
+   "text": "저기, 연휴에 찍은 필름을 어제 맡겼어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "저기, 연휴에 찍은 필름을 어제 맡겼어요."
+    ],
+    [
+     "1",
+     "오, 뭐 찍었어요? 저 그런 거 보는 거 좋아해요!"
+    ],
+    [
+     "0",
+     "별건 아닌데요… 빈 사무실 창가만 찍었어요."
+    ],
+    [
+     "1",
+     "사무실이요? 쉬는 날에도 회사 생각이에요?"
+    ],
+    [
+     "0",
+     "빛이 좋아서요. 사람 찍는 건 아직 쑥스러워요."
+    ],
+    [
+     "1",
+     "그럼 다음엔 저 찍어 줘요! 저 포즈 잘 잡아요."
+    ],
+    [
+     "0",
+     "…노출을 틀려도 웃지 않으신다면요."
+    ],
+    [
+     "1",
+     "웃을 건데요? 그래도 인화하면 한 장 주세요!"
+    ]
+   ],
+   "info": null,
+   "topic": "필름 카메라",
+   "with": [
+    "kr_biz_ra"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:25+09:00",
+   "type": "praise",
+   "actor": "head_semi",
+   "target": "tsm_sr",
+   "text": "이 문장, 우리 회사 교본에 넣고 싶네요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "이 문장, 우리 회사 교본에 넣고 싶네요."
+    ],
+    [
+     "B",
+     "AURUM 다니는 보람이 있네요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T16:26+09:00",
+   "type": "coffee",
+   "actor": "lab_intl_4",
+   "target": "a3_pantry",
+   "text": "메모해 뒀는데요, 오늘 후식이 호두파이랍니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "메모해 뒀는데요, 오늘 후식이 호두파이랍니다."
+    ],
+    [
+     "1",
+     "그런 것까지 메모합니까. 본론은 무엇입니까."
+    ],
+    [
+     "0",
+     "본론이 그겁니다. 줄이 길어서 일찍 가야 합니다."
+    ],
+    [
+     "1",
+     "됐고, 중동 표는 점심 전에 정리됩니까."
+    ],
+    [
+     "0",
+     "기준일 칸만 달면 됩니다. 파이보다 먼저 끝냅니다."
+    ],
+    [
+     "1",
+     "우선순위는 맞습니다. 그럼 같이 내려갑시다."
+    ],
+    [
+     "0",
+     "감사합니다. 한 조각은 코디네이터님 몫으로 받겠습니다."
+    ],
+    [
+     "1",
+     "저는 커피면 됩니다. 두 조각 드십시오."
+    ]
+   ],
+   "info": null,
+   "topic": "구내식당 후식",
+   "with": [
+    "lab_intl_1"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:26+09:00",
+   "type": "coffee",
+   "actor": "or_fin_ra",
+   "target": "f4_pantry",
+   "text": "담당님, 어제 인터넷 바둑에서 반집으로 졌어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "담당님, 어제 인터넷 바둑에서 반집으로 졌어요."
+    ],
+    [
+     "1",
+     "반집이면 이긴 거나 같습니다. 끝내기에서 밀렸습니까."
+    ],
+    [
+     "0",
+     "네. 나눠 보면, 초반은 좋았는데 계가를 잘못했어요."
+    ],
+    [
+     "1",
+     "계산 틀리는 사람이 재무 자료를 맞춥니까."
+    ],
+    [
+     "0",
+     "그래서 일에서는 출처를 끝까지 봐요. LVMH는 어때요?"
+    ],
+    [
+     "1",
+     "달러가 +0.5% 올랐는데 우리 쪽은 유로 장부라 골치입니다."
+    ],
+    [
+     "0",
+     "저도 그게 걸려요. 로레알은 매출이 1%밖에 안 늘어서요."
+    ],
+    [
+     "1",
+     "그럼 환율 칸은 같이 봅시다. 밥 먹고."
+    ]
+   ],
+   "info": null,
+   "topic": "바둑과 달러",
+   "with": [
+    "mc_fin"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:28+09:00",
+   "type": "coffee",
+   "actor": "lab_1_s",
+   "target": "a4_pantry",
+   "text": "연구원님 댁 고양이는 아직 가방에 있습니까?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "연구원님 댁 고양이는 아직 가방에 있습니까?"
+    ],
+    [
+     "1",
+     "네, 아직요! 원칙대로면 제 가방인데 말이죠."
+    ],
+    [
+     "0",
+     "저희 집은 키보드입니다. 노트에 글자가 늘었어요."
+    ],
+    [
+     "1",
+     "이거 진짜예요? 고양이가 쓴 문장도 심사 가요?"
+    ],
+    [
+     "0",
+     "글쎄요… 지우기 아까워 주석으로 달까 했습니다."
+    ],
+    [
+     "1",
+     "출처에 고양이라고 쓰시면 저는 통과 못 시켜요."
+    ],
+    [
+     "0",
+     "급할 거 없죠. 이름을 적으면 되지 않겠습니까."
+    ],
+    [
+     "1",
+     "하, 그 말 좋네요. 근데 안 돼요, 선임님."
+    ]
+   ],
+   "info": null,
+   "topic": "키보드 위 고양이",
+   "with": [
+    "lab_0_r"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:28+09:00",
+   "type": "coffee",
+   "actor": "lab_7_s",
+   "target": "a2_pantry",
+   "text": "실장님, 부족하지만 한 문장을 뽑아 왔습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "실장님, 부족하지만 한 문장을 뽑아 왔습니다."
+    ],
+    [
+     "1",
+     "읽어 보십시오. 유가 건입니까?"
+    ],
+    [
+     "0",
+     "'+5.6%는 공급 지역의 일인가, 수요 심리의 일인가'입니다."
+    ],
+    [
+     "1",
+     "질문 꼴이군요. 단정하지 않은 이유가 있습니까?"
+    ],
+    [
+     "0",
+     "원인 기사가 서로 달랐고 일차 출처가 없었습니다."
+    ],
+    [
+     "1",
+     "어제 반려된 자리가 바로 그 대목이었지요."
+    ],
+    [
+     "0",
+     "아, 잠깐만요. 그 자리를 다시 세어 보니 두 곳이었습니다."
+    ],
+    [
+     "1",
+     "정확히 세셨습니다. 이번 문장은 흠잡을 데가 없습니다."
+    ],
+    [
+     "0",
+     "…그렇게 말씀하시면 다음 문장을 못 쓰겠습니다."
+    ]
+   ],
+   "info": null,
+   "topic": "질문 한 문장",
+   "with": [
+    "lab_7"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:30+09:00",
+   "type": "praise",
+   "actor": "head_growth",
+   "target": "pltr_sr",
+   "text": "이 문장, 우리 회사 교본에 넣고 싶네요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "이 문장, 우리 회사 교본에 넣고 싶네요."
+    ],
+    [
+     "B",
+     "AURUM 다니는 보람이 있네요…"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T16:30+09:00",
+   "type": "coffee",
+   "actor": "office_8_ops",
+   "target": "hkg_pantry",
+   "text": "고양이는 잘 지내요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "고양이는 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ],
+    [
+     "0",
+     "왜요, 배고파서요?"
+    ],
+    [
+     "1",
+     "밥은 있어요. 그냥 심심한가 봐요."
+    ],
+    [
+     "0",
+     "상사가 집에도 있는 셈이는군요."
+    ]
+   ],
+   "topic": "고양이 집사",
+   "with": [
+    "office_8_d"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:30+09:00",
+   "type": "coffee",
+   "actor": "office_6_ops",
+   "target": "sha_pantry",
+   "text": "이번 주말에 뭐 하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "이번 주말에 뭐 하세요?"
+    ],
+    [
+     "1",
+     "빨래요. 진심으로 기대하고 있습니다."
+    ],
+    [
+     "0",
+     "빨래를 기대해요?"
+    ],
+    [
+     "1",
+     "널어 놓고 옆에서 낮잠 자는 게 좋아서요."
+    ],
+    [
+     "0",
+     "듣고 보니 완벽한데요. 저도 그걸로 할래요."
+    ]
+   ],
+   "topic": "주말 계획",
+   "with": [
+    "office_6_l1"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:30+09:00",
+   "type": "coffee",
+   "actor": "office_1_l2",
+   "target": "sin_pantry",
+   "text": "요즘 지하철 엄청 붐비죠?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 지하철 엄청 붐비죠?"
+    ],
+    [
+     "1",
+     "전 한 정거장 걸어요. 그게 더 빨라요."
+    ],
+    [
+     "0",
+     "걷는 게 더 빠르다고요?"
+    ],
+    [
+     "1",
+     "갈아타는 데서 다 막히잖아요."
+    ],
+    [
+     "0",
+     "생각해 보니 그러네요. 내일 같이 걸어요."
+    ]
+   ],
+   "topic": "출퇴근길",
+   "with": [
+    "office_1_l1"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:30+09:00",
+   "type": "work_done",
+   "actor": "sns_1_ra",
+   "target": null,
+   "text": "점검표 5항목 모두 지웠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3,
+   "tag": "점검표 5/5"
+  },
+  {
+   "t": "2027-01-01T16:33+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "client_lounge",
+   "text": "면접 보러 오신 분들, 면접장으로 모시겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 4,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:33+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "client_lounge",
+   "text": "면접 보러 오신 분들, 면접장으로 모시겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 4,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:34+09:00",
+   "type": "work_done",
+   "actor": "msft_biz",
+   "target": null,
+   "text": "점검표 6항목 모두 지웠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3,
+   "tag": "점검표 6/6"
+  },
+  {
+   "t": "2027-01-01T16:35+09:00",
+   "type": "praise",
+   "actor": "head_consumer",
+   "target": "ker_sr",
+   "text": "방금 그 답변 좋았어요. 준비한 티가 납니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "방금 그 답변 좋았어요. 준비한 티가 납니다."
+    ],
+    [
+     "B",
+     "감사합니다! 더 잘하겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T16:37+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "edu_room",
+   "text": "이쪽입니다. 안에서 기다리고 계십니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:37+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "f3_meeting",
+   "text": "이쪽입니다. 안에서 기다리고 계십니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "tag": "면접 안내"
+  },
+  {
+   "t": "2027-01-01T16:40+09:00",
+   "type": "praise",
+   "actor": "head_health",
+   "target": "lly_sr",
+   "text": "이 문장, 우리 회사 교본에 넣고 싶네요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "이 문장, 우리 회사 교본에 넣고 싶네요."
+    ],
+    [
+     "B",
+     "AURUM 다니는 보람이 있네요!"
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T16:40+09:00",
+   "type": "forecast_publish",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "파리 3종목 장전 확정 게시.",
+   "demo": true
+  },
+  {
+   "t": "2027-01-01T16:40+09:00",
+   "type": "report",
+   "actor": "office_11_l1",
+   "target": "office_11",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "모스크바 회의는 유가 급등을 중심에 놓되, 달러 강세가 효과를 얼마나 깎는지 같이 내시죠."
+    ],
+    [
+     "A",
+     "WTI가 +5.6% 움직였고 같은 날 달러 지수가 +0.5%, 미 10년물이 5.20%가 됐습니다"
+    ],
+    [
+     "B",
+     "계산을 따라가 봤습니다. 언제 그 판단을 접겠습니까?"
+    ],
+    [
+     "A",
+     "급등 원인이 며칠짜리 공급 차질로 확인되면 중심 의제에서 내립니다"
+    ],
+    [
+     "B",
+     "숫자가 서로 맞물립니다. 됐습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T16:42+09:00",
+   "type": "meeting",
+   "actor": "hr_5",
+   "target": "edu_room",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 17조",
+   "kind": "면접",
+   "guests": [
     {
-     "id": "g-2027-01-01-chart-10-4",
+     "id": "g-2027-01-01-chart-16-0",
      "name": "Imogen Marchetti",
      "title": "지원자 Imogen",
      "look": {
@@ -40985,7 +43201,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-10-5",
+     "id": "g-2027-01-01-chart-16-1",
      "name": "Saoirse Novak",
      "title": "지원자 Saoirse",
      "look": {
@@ -41017,34 +43233,9 @@
        "scarf"
       ]
      }
-    }
-   ],
-   "dlg": [
-    [
-     "A",
-     "서류를 통과한 69명 가운데 11조 6명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
-    ],
-    [
-     "A",
-     "같이 일할 팀과 맞는지를 보겠습니다. 눈에 띈 분은 표시해 Miru님께 넘기겠습니다."
-    ]
-   ],
-   "with": []
-  },
-  {
-   "t": "2027-01-01T16:06+09:00",
-   "type": "meeting",
-   "actor": "hr_3",
-   "target": "f5_meeting",
-   "text": "2차 면접을 시작하겠습니다.",
-   "demo": true,
-   "sim": true,
-   "dur": 16,
-   "title": "종목팀 차트 분석 2차 면접 12조",
-   "kind": "면접",
-   "guests": [
+    },
     {
-     "id": "g-2027-01-01-chart-11-0",
+     "id": "g-2027-01-01-chart-16-2",
      "name": "Gideon Jessop",
      "title": "지원자 Gideon",
      "look": {
@@ -41078,7 +43269,7 @@
      }
     },
     {
-     "id": "g-2027-01-01-chart-11-1",
+     "id": "g-2027-01-01-chart-16-3",
      "name": "Tobias Bramwell",
      "title": "지원자 Tobias",
      "look": {
@@ -41110,9 +43301,45 @@
        "square"
       ]
      }
-    },
+    }
+   ],
+   "dlg": [
+    [
+     "A",
+     "서류를 통과한 69명 가운데 17조 4명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+    ],
+    [
+     "0",
+     "맡길 일을 실제로 해 본 적이 있는지부터 묻겠습니다."
+    ],
+    [
+     "A",
+     "저는 같이 일할 팀과 맞는지를 보겠습니다."
+    ],
+    [
+     "0",
+     "23명으로 좁혔습니다. 임원 면접으로 넘기시죠."
+    ]
+   ],
+   "with": [
+    "ta_0",
+    "hr_4"
+   ]
+  },
+  {
+   "t": "2027-01-01T16:42+09:00",
+   "type": "meeting",
+   "actor": "hr_1",
+   "target": "f3_meeting",
+   "text": "2차 면접을 시작하겠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "title": "종목팀 차트 분석 2차 면접 18조",
+   "kind": "면접",
+   "guests": [
     {
-     "id": "g-2027-01-01-chart-11-2",
+     "id": "g-2027-01-01-chart-17-0",
      "name": "Sebastian Bramwell",
      "title": "지원자 Sebastian",
      "look": {
@@ -41149,7 +43376,7 @@
    "dlg": [
     [
      "A",
-     "서류를 통과한 69명 가운데 12조 3명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
+     "서류를 통과한 69명 가운데 18조 1명을 모십니다. 질문은 맡으신 분야부터 부탁드립니다."
     ],
     [
      "A",
@@ -41157,6 +43384,96 @@
     ]
    ],
    "with": []
+  },
+  {
+   "t": "2027-01-01T16:42+09:00",
+   "type": "work_done",
+   "actor": "alab_biz",
+   "target": null,
+   "text": "점검표 8항목 모두 지웠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3,
+   "tag": "점검표 8/8"
+  },
+  {
+   "t": "2027-01-01T16:42+09:00",
+   "type": "work_done",
+   "actor": "hr_0",
+   "target": null,
+   "text": "점검표 7항목 모두 지웠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3,
+   "tag": "점검표 7/7"
+  },
+  {
+   "t": "2027-01-01T16:45+09:00",
+   "type": "approve",
+   "actor": "office_11",
+   "target": "office_11_l1",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2027-01-01T16:49+09:00",
+   "type": "work_done",
+   "actor": "macro_3",
+   "target": null,
+   "text": "점검표 8항목 모두 지웠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3,
+   "tag": "점검표 8/8"
+  },
+  {
+   "t": "2027-01-01T16:49+09:00",
+   "type": "work_done",
+   "actor": "intc_biz_ra",
+   "target": null,
+   "text": "점검표 5항목 모두 지웠습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3,
+   "tag": "점검표 5/5"
+  },
+  {
+   "t": "2027-01-01T16:59+09:00",
+   "type": "consult",
+   "actor": "hr_5",
+   "target": "cio",
+   "text": "종목팀 차트 분석 최종 후보 23명, 3차 임원 면접 부탁드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "tag": "3차 임원 면접",
+   "dlg": [
+    [
+     "A",
+     "종목팀 차트 분석 최종 후보 23명입니다. 2차 면접 기록을 함께 올립니다."
+    ],
+    [
+     "B",
+     "기록은 봤습니다. 제가 직접 만나 보고 답을 드리겠습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 이대로 결재 올리세요."
+    ]
+   ]
+  },
+  {
+   "t": "2027-01-01T17:05+09:00",
+   "type": "work_start",
+   "actor": "hr_4",
+   "target": null,
+   "text": "오늘 익명 게시판 글을 하나씩 읽습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 15,
+   "tag": "게시판 점검"
   }
  ]
 }
