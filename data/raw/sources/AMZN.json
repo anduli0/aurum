@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T00:41+09:00",
+ "at": "2027-01-01T21:03+09:00",
  "by": "amzn_fin",
  "how": "self",
  "got": [
@@ -7,7 +7,7 @@
    "id": "finra",
    "name": "일별 공매도 거래량",
    "publisher": "미국 금융산업규제국(FINRA)",
-   "fact": "12월 30일 장외·시설 거래 가운데 공매도로 나온 몫은 37.0%다.",
+   "fact": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 41.0%다.",
    "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
    "why": "하락에 거는 거래가 늘었는지"
   },

@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T00:41+09:00",
+ "at": "2027-01-01T21:17+09:00",
  "by": "kr_fin",
  "how": "self",
  "got": [
@@ -23,8 +23,8 @@
    "id": "fedreg",
    "name": "연방관보",
    "publisher": "미국 연방정부",
-   "fact": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 24건 실렸다. 가장 최근 것은 2026-12-09자다.",
-   "url": "https://www.federalregister.gov/documents/2026/12/09/2026-25000/prediction-markets-public-interest-determinations",
+   "fact": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 28건 실렸다. 가장 최근 것은 2027-01-04자다.",
+   "url": "https://www.federalregister.gov/documents/2027/01/04/2026-26695/carbon-steel-butt-weld-pipe-fittings-from-brazil-china-japan-taiwan-and-thailand-institution-of",
    "why": "아직 가격에 덜 비친 규제 변화"
   }
  ],
