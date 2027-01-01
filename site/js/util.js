@@ -348,7 +348,9 @@ export function messenger(el, M, S, me = null) {
     if (memo && st.room != null) { const m = memos[+st.room];
       // 답장이 오간 쪽지는 메일처럼: 맨 위에 이 쪽지, 그 아래로 구분선과 함께 앞서 오간 쪽지를 최근 것부터
       const base = t => t.replace(/^(Re: )+/, ''), pair = x => [x.from, x.to].sort().join('|');
-      const prev = memos.filter(x => x !== m && x.t < m.t && pair(x) === pair(m) && base(x.title) === base(m.title) && Date.parse(m.t) - Date.parse(x.t) < 3 * 864e5);
+      // 답장(Re:)일 때만 앞선 쪽지를 잇는다: 그 이야기를 처음 꺼낸 쪽지까지. 제목만 같은 다른 건은 따로 둔다
+      const same = memos.filter(x => x !== m && x.t < m.t && pair(x) === pair(m) && base(x.title) === base(m.title) && Date.parse(m.t) - Date.parse(x.t) < 3 * 864e5).sort((a, b) => b.t.localeCompare(a.t)), cut = same.findIndex(x => !x.title.startsWith('Re: '));
+      const prev = m.title.startsWith('Re: ') ? same.slice(0, cut < 0 ? same.length : cut + 1) : [];
       const who = i => `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(call(i))}</span></button>`;
       right = `<header><button class="ms-back" aria-label="목록으로">◀</button><b>쪽지</b></header><article class="memo"><h4>${esc(m.title)}</h4><dl><dt>보낸 사람</dt><dd>${who(m.from)}</dd><dt>받는 사람</dt><dd>${who(m.to)}</dd>${m.cc ? `<dt>참조</dt><dd>${m.cc.map(who).join(' ')}</dd>` : ''}<dt>보낸 때</dt><dd>${day(m.t)} ${kstTime(m.t).slice(-5)}</dd></dl><p>${esc(m.text)}</p>
         ${m.att ? `<div class="memo-att">${m.att.map(a => `<a href="${esc(a.href)}" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l6.5-6.5a3 3 0 0 1 4.2 4.2l-8.6 8.6a5 5 0 0 1-7-7l8.2-8.2"/></svg><span>${esc(a.name)}</span></a>`).join('')}</div>` : ''}

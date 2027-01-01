@@ -169,7 +169,11 @@ def polite(s):
 def judge(D, i, used, focus=None, want=None):
     """이 사람이 회의에서 낼 판단. 에이전트가 판단과 이유를 썼으면 그것을 쓴다. 안건 이름은 meeting_topic (topic 은 커피챗 주제라 쓰지 않는다)."""
     s, ai = D.S[i], D.ai.get(i, {})
-    if ai.get("meeting_why") and ai.get("meeting_line") and "ai" + i not in used and not want:
+    fit = True
+    if focus:  # 한 종목을 파는 회의: 에이전트의 판단이 그 종목 이야기일 때만 쓴다 (다른 종목 판단을 들고 오지 않는다)
+        nm = next((x["name"] for x in D.soc.stocks if x["ticker"] == focus), focus)
+        fit = any(w in " ".join(str(ai.get(k) or "") for k in ("meeting_topic", "meeting_line", "meeting_why")) for w in (nm, focus))
+    if fit and ai.get("meeting_why") and ai.get("meeting_line") and "ai" + i not in used and not want:
         return {"key": "ai" + i, "subj": ai.get("meeting_topic") or f"{D.S[i]['title']}의 판단", "pos": polite(ai["meeting_line"]), "why": ai["meeting_why"], "flip": ai.get("meeting_flip") or "반대 자료가 나오면 바로 말씀드리겠습니다.", "dec": polite(ai["meeting_line"]).rstrip("."), "do": "근거 자료 정리"}
     if want and ":" in want:  # 맡은 업무 지시
         c = insight(D, i, *want.split(":"))
@@ -305,7 +309,7 @@ def apply(D, events, meetings):
     """대본이 없는 회의마다 판단이 오가는 대본을 붙인다. v=2 는 이미 새 대본이 붙은 회의."""
     _cache.clear()
     for e in events:
-        if e["type"] != "meeting" or e.get("v") == 2 or e.get("title") in ("HR·연구소 조직 협의", "종목 노트 결재 회의", "신종목 후보 실무자 검토"):
+        if e["type"] != "meeting" or e.get("v") == 2 or e.get("kind") in ("면접", "심의") or e.get("title") in ("HR·연구소 조직 협의", "종목 노트 결재 회의", "신종목 후보 실무자 검토"):
             continue
         x = script(D, e)
         if not x:

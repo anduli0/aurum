@@ -1169,7 +1169,7 @@ def recruit(D, m, boss, hs, rid=None, brisk=False):
     line = next((x for k, x in (("연구소", "lab_head"), ("퀀트", "qh"), ("기술적", "qh"), ("컴플라이언스", "audit_head"), ("거시", "ce"), ("HR", "vc"), ("행정", "vc"), ("건물", "vc")) if k in dept and x in S), "cio" if "cio" in S else "hr_0")
     pool, short = n * r.randint(6, 11), n * r.randint(2, 3)
     D.screen = {**getattr(D, "screen", {}), rid: (pool, short)}  # 공지에 1차 서류 심사 결과를 적는다
-    D.memo(m, "hr_0", me, "채용 진행", f"{where} {n}명 채용 건입니다. 면접위원을 꾸리고 서류부터 봐 주세요.")
+    D.memo(m, "hr_0", me, f"채용 진행: {where}", f"{where} {n}명 채용 건입니다. 면접위원을 꾸리고 서류부터 봐 주세요.")
     D.add(m + 4, "work_start", me, None, f"{where} 지원서 {pool}건을 읽고 {short}명을 추렸습니다.", dur=18, tag="1차 서류 심사")
     panel = [me] + ([boss] if boss != "hr_0" and boss in S else []) + [r.choice([i for i in ("hr_1", "hr_2", "hr_3", "hr_4") if i in S])]
     m2, d2 = m + 26, 16 if brisk else 25
