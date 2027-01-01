@@ -212,7 +212,7 @@ export function stateAt(W, TL, id, T) {
       if (T > b && T <= b + WALK) return { floor: D.floor, x: D.gate[0], y: D.gate[1], from: D.lift, commute: 'out', f: (T - b) / WALK, why: '퇴근' };
     }
     const N = s.nights || [], next = pres.find(([a]) => a > T);
-    return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: next ? (next[0] > 1200 ? '야간조' : '출근 전') : N.includes(TL.wd - 2) ? '야간 후 휴무' : '퇴근' };
+    return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: next ? (next[0] > 1200 ? '야간조' : '출근 전') : N.includes(TL.wd - 2) ? '야간 근무 후 휴무' : '퇴근' };
   }
   const say = iv ? lineOf(iv, iv.ev.dlg, T) : fx ? lineOf(fx, fx.ev.dlg, T) : null;
   const at = (x, y, sit, floor, extra) => ({ floor: floor ?? home.floor, x, y, sit, iv, fx, say, mood: (iv && iv.mood) || (fx && fx.mood), ...extra });
