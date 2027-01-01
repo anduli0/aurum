@@ -54,7 +54,7 @@ async function route(again) {
     document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
     const y = window.scrollY;
     if (!keep) { main.innerHTML = '<p class="muted" style="padding:40px 0">불러오는 중</p>'; window.scrollTo(0, 0); }
-    try { await fn(m, q); if (keep) window.scrollTo(0, y); else if (nav === 'about') window.scrollTo(0, 0); } // 더보기에서 연 화면은 늘 맨 위부터 (휴대폰에서 밀리던 스크롤이 남는 일이 있다) catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
+    try { await fn(m, q); if (keep) window.scrollTo(0, y); else if (nav === 'about') window.scrollTo(0, 0); } /* 더보기에서 연 화면은 늘 맨 위부터 (휴대폰에서 밀리던 스크롤이 남는 일이 있다) */ catch (e) { console.error(e); main.innerHTML = `<div class="err"><b>화면을 그리지 못했습니다.</b> ${esc(e.message)}</div>`; }
     return;
   }
   main.innerHTML = '<div class="empty"><b>없는 화면입니다</b><a href="#/" style="color:var(--acc)">빌딩으로 돌아가기</a></div>';
