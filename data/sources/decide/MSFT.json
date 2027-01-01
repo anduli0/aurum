@@ -1,0 +1,30 @@
+{
+ "pick": [
+  "ratings",
+  "finra",
+  "treasury"
+ ],
+ "web": [
+  {
+   "name": "FY2027 1분기 실적 발표문",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+   "fact": "2026년 9월 30일로 끝난 분기에 Azure 매출은 $33,165 million으로 48% 늘었고, 유형자산 취득액은 1년 전 $19,394 million에서 $39,367 million으로 늘었다.",
+   "why": "핵심 성장 사업의 속도와 투자 부담을 함께 확인할 수 있는 1차 공시"
+  },
+  {
+   "name": "FY2027 1분기 실적 설명회",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+   "fact": "회사는 2분기 Azure 성장률을 고정환율 기준 49~50%, 설비투자를 $50 billion 초과로 안내했고 역년 기준 지출은 약 $170 billion이라고 밝혔다.",
+   "why": "다음 실적까지의 성장 기대치와 현금흐름 압박을 가늠하는 기준"
+  },
+  {
+   "name": "FY2027 1분기 실적 설명회(M365 좌석)",
+   "publisher": "Microsoft",
+   "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+   "fact": "유료 M365 상업용 좌석은 영업 실행 부진의 영향을 일부 받으며 5% 늘었다고 회사가 설명했다.",
+   "why": "값을 내는 고객 수의 증가세를 보여 주는 수요 쪽 점검 지표"
+  }
+ ]
+}
