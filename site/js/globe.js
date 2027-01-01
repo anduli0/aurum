@@ -1,6 +1,6 @@
 // 지구본: 드래그로 돌리고, 휠·두 손가락·단추로 확대한다. 누르면 가장 가까운 지사로 가고, 여러 곳이 붙어 있으면 그쪽을 확대한다
 export function globe(el, svg, d3, land, B, W, H) {
-  const R0 = 270, st = { k: 1, spin: true, moved: false, from: [0, 0] }, node = svg.node(), unit = () => W / (node.clientWidth || W); // unit: 화면 1px이 그림 좌표로 얼마인지
+  const R0 = 270, tags = [], st = { k: 1, spin: true, moved: false, from: [0, 0] }, node = svg.node(), unit = () => W / (node.clientWidth || W); // unit: 화면 1px이 그림 좌표로 얼마인지
   const iso = d => String(d.id).padStart(3, '0'), hasBranch = new Set(B.map(f => f.branch.iso));
   const pr = d3.geoOrthographic().scale(R0).translate([W / 2, H / 2]).rotate([-60, -25]).clipAngle(90), path = d3.geoPath(pr);
   const go = f => { location.hash = `#/world?c=${f.id}`; }, at = f => [f.branch.lon, f.branch.lat], front = f => d3.geoDistance(at(f), [-pr.rotate()[0], -pr.rotate()[1]]) < 1.45;
@@ -12,7 +12,7 @@ export function globe(el, svg, d3, land, B, W, H) {
   mk.append('text').attr('fill', '#fff').attr('font-weight', 600).attr('paint-order', 'stroke').attr('stroke', 'rgba(8,20,32,.85)').attr('font-family', 'Pretendard Variable, sans-serif').text(f => f.branch.city);
 
   const draw = () => {
-    const u = unit(), fs = (window.innerWidth <= 760 ? 19 : 15.5) * u, put = [];
+    const u = unit(), fs = (window.innerWidth <= 760 ? 19 : 15.5) * u, put = []; tags.length = 0;
     pr.scale(R0 * st.k); sea.attr('r', R0 * st.k); cs.attr('d', path); grat.attr('d', path);
     mk.style('display', f => front(f) ? null : 'none').attr('transform', f => `translate(${pr(at(f)) || [-99, -99]})`);
     mk.select('circle').attr('r', (window.innerWidth <= 760 ? 8.5 : 7) * u).attr('stroke-width', 1.2 * u);
@@ -23,7 +23,7 @@ export function globe(el, svg, d3, land, B, W, H) {
       const spots = [[g, fs * .35, 'start', x + g, y - fs * .6], [-g, fs * .35, 'end', x - g - w, y - fs * .6], [0, -g, 'middle', x - w / 2, y - g - fs], [0, g + fs * .8, 'middle', x - w / 2, y + g * .8]];
       const c = spots.find(([, , , X, Y]) => !put.some(p => X < p[0] + p[2] && X + w > p[0] && Y < p[1] + hh && Y + hh > p[1]) && !dots.some(([o, d]) => o !== f && d[0] > X - 4 * u && d[0] < X + w + 4 * u && d[1] > Y - 4 * u && d[1] < Y + hh + 4 * u));
       const t = d3.select(this).style('display', c ? null : 'none');
-      if (c) { t.attr('x', c[0]).attr('y', c[1]).attr('text-anchor', c[2]); put.push([c[3], c[4], w]); }
+      if (c) { t.attr('x', c[0]).attr('y', c[1]).attr('text-anchor', c[2]); put.push([c[3], c[4], w]); tags.push([f, c[3], c[4], w, hh]); }
     });
   };
   const fly = (lon, lat, k) => { // 그 자리로 돌리면서 확대
@@ -34,6 +34,7 @@ export function globe(el, svg, d3, land, B, W, H) {
   const zoom = k => { st.spin = false; st.k = Math.max(1, Math.min(8, k)); draw(); };
   const hit = p => {
     const u = unit(), near = B.filter(front).map(f => { const q = pr(at(f)); return [Math.hypot(q[0] - p[0], q[1] - p[1]) / u, f]; }).sort((a, b) => a[0] - b[0]), [d0, f0] = near[0] || [1e9];
+    const tag = d0 > 14 && tags.find(([, x, y, w, h]) => p[0] > x - 8 * u && p[0] < x + w + 8 * u && p[1] > y - 8 * u && p[1] < y + h + 8 * u); if (tag) return go(tag[0]); // 이름을 눌러도 그 지사로 간다
     if (d0 < 30) { // 손가락 끝(30px) 안에 붙어 있는 곳이 여럿이면 갈라질 때까지 확대한다
       const rival = near.slice(1).filter(([d]) => d < 30 && d - d0 < 12).map(x => x[1]);
       if (rival.length && st.k < 7.5) { const all = [f0, ...rival]; return fly(d3.mean(all, f => f.branch.lon), d3.mean(all, f => f.branch.lat), Math.min(8, st.k * 2.4)); }
@@ -49,7 +50,7 @@ export function globe(el, svg, d3, land, B, W, H) {
     if (!fingers.has(e.pointerId)) { st.spin = false; return; } // 커서를 올리면 멈춘다
     const [x0, y0] = fingers.get(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (fingers.size > 1) { const [a, b] = [...fingers.values()], s = Math.hypot(a[0] - b[0], a[1] - b[1]); if (span) zoom(st.k * s / span); span = s; st.moved = true; return; }
-    if (Math.hypot(e.clientX - st.from[0], e.clientY - st.from[1]) > 7) st.moved = true;
+    if (Math.hypot(e.clientX - st.from[0], e.clientY - st.from[1]) > 10) st.moved = true;
     if (!st.moved) return;
     const r = pr.rotate(), v = 58 * unit() / pr.scale(); pr.rotate([r[0] + (e.clientX - x0) * v, Math.max(-75, Math.min(75, r[1] - (e.clientY - y0) * v))]); draw();
   });

@@ -1,5 +1,5 @@
 import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager } from './util.js';
-import { world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
+import { REPLAY, world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
@@ -19,7 +19,6 @@ function rr(c, x, y, w, hh, r) { c.beginPath(); c.roundRect(x, y, w, hh, r); }
 let KEEPALL = false; // 한눈에 보기 상태로 층을 옮겼는가
 window.addEventListener('hashchange', () => document.body.classList.remove('noscroll')); // 한눈에 보기에서 뒤로 가기로 나가면 스크롤 잠금이 남아 하단 메뉴가 떠올랐다
 let BLOCK = []; // 말풍선과 이름표가 가리면 안 되는 자리 [x, y, w, h]: 방 명판, 팀 팻말, 현수막
-let KEEP = null; // 다시 보기 중인 날짜와 시각. 실시간을 누르기 전까지 층을 옮겨도 이어진다
 let PK = 1; // 방 명판의 배율: 화면에서 13px쯤으로 읽히게 한다
 let ZS = 1; // 방 안을 볼 때의 배율. 1보다 작으면 글씨를 그만큼 키워 그린다
 let VIEW = null; // 지금 화면에 보이는 범위 [x0, y0, x1, y1]
@@ -546,7 +545,7 @@ export async function viewFloor(main, fid, q) {
   const near = k => idx >= 0 && ORDER[k] && (ORDER[k][0] === 'A') === (fid[0] === 'A') ? ORDER[k] : null; // 위아래 층은 같은 건물 안에서만
   const local = T => br ? ((T + br.off * 60) % 1440 + 1440) % 1440 : T; // 해외 지사는 창밖과 시계를 현지 시각으로
   const today = todayKst();
-  const keep = !q.get('t') && KEEP && days.includes(KEEP.day) ? KEEP : null; // 다시 보던 시각이 있으면 다른 층에서도 그 시각을 이어 본다
+  const keep = !q.get('t') && REPLAY.at && days.includes(REPLAY.at.day) ? REPLAY.at : null; // 다시 보던 시각이 있으면 다른 층에서도 그 시각을 이어 본다
   const st = { day: days.includes(today) ? today : days[days.length - 1], mode: 'live', speed: 60, T: 0, labels: false, hl: q.get('hl'), hover: null };
   main.innerHTML = h`
     <div class="floor-head">
@@ -562,7 +561,7 @@ export async function viewFloor(main, fid, q) {
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
           <button class="btn" id="play" hidden></button><button class="btn" id="back5" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
-          <div class="chips" id="spd" hidden>${[10, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
+          <div class="chips" id="spd" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="0" max="1439" step="0.25" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
           <label><input type="checkbox" id="lab"> 이름표 모두</label>
@@ -688,7 +687,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     main.querySelectorAll('#cats [data-vid]').forEach(b => b.onclick = async () => { const e = onFloor[+b.dataset.vid], M = await import('./meeting.js'), r = W.room.get(e.target); M.playEvent(e, S, { room: r ? `${W.roomFloor.get(r.id)} ${r.name}` : '', minutes: e.minutes }); });
     main.querySelectorAll('#cats [data-flow]').forEach(b => b.onclick = async () => { const T = await goPast(+b.dataset.flow); setMode('replay'); st.T = T; lastT = null; stage.scrollIntoView({ block: 'nearest' }); });
     main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
-      setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; playLabel(); st.speed = 10; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '10')); // 그 장면은 천천히 본다
+      setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; playLabel(); st.speed = 15; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '15')); // 그 장면은 천천히 본다
       const S0 = stateAt(W, TL, e.actor, T + 1); st.hl = e.actor;
       if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); location.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
       const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollIntoView({ block: 'center' }); setTab(st.ct); });
@@ -698,7 +697,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   }
   if (days.includes(q.get('d'))) st.day = q.get('d'); else if (keep) st.day = keep.day; main.querySelector('#day').value = st.day; // 날짜 단추도 보고 있는 날에 맞춘다
   await loadDay(); if (st.all && st.hl) setTimeout(() => toward(st.hl)); // 다른 층에서 찾아온 사람
-  if (q.get('t') || keep) { st.mode = 'replay'; st.T = keep ? keep.T : +q.get('t') + .2; st.speed = keep ? keep.speed : 10; st.paused = !!keep?.paused; const sp0 = String(st.speed); setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === sp0)); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
+  if (q.get('t') || keep) { st.mode = 'replay'; st.T = keep ? keep.T : +q.get('t') + .2; st.speed = keep ? keep.speed : 15; st.paused = !!keep?.paused; const sp0 = String(st.speed); setTimeout(() => playLabel()); main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === sp0)); main.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === 'replay'); b.classList.toggle('ghost', b.dataset.m !== 'replay'); }); }
   onFresh(cv, async () => { if (st.day !== today) return; const a = actors, t = lastT; await loadDay(); actors = a; lastT = t; }); // 보던 자리 그대로 새 일정만 잇는다
 
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
@@ -1058,7 +1057,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const dt = Math.min(0.1, (now - lastFrame) / 1000); lastFrame = now;
     PACE.w = st.mode === 'live' ? 1 : st.speed;
     PACE.x = st.mode === 'live' ? 1 : st.mode === 'replay' && !st.paused ? st.speed : 1e6; // 멈춰 놓고 볼 때는 그 시각의 말이 그대로 보인다
-    KEEP = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
+    REPLAY.at = st.mode === 'live' ? null : { day: st.day, T: st.T, speed: st.speed, paused: !!st.paused };
     { const h = main.querySelector('#mhint'), live = st.mode === 'live' && st.day === today, tx = live ? '● 실시간' : st.paused || st.mode === 'scrub' ? '❚❚ 다시 보기 · 멈춤' : `▶ 다시 보기 · ${st.speed}배`; if (h.textContent !== tx) { h.textContent = tx; h.className = 'mhint ' + (live ? 'live' : 'rep'); } }
     if (st.mode === 'live' && st.day === today) { st.T = realT(); }
     else if (st.mode === 'live') st.mode = 'replay';

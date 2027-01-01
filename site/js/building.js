@@ -1,5 +1,5 @@
 import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob } from './util.js';
-import { world, timeline, floorSummary, commuters, PACE, mins, hm, hash } from './sim.js';
+import { REPLAY, world, timeline, floorSummary, commuters, PACE, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
 
@@ -38,10 +38,9 @@ export async function viewBuilding(main) {
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1><button class="invite-btn" id="invb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>초대 서한 보내기</button>
     <div class="bld-wrap">
       <div><div class="bld-top"><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
-        <div class="play-bar"><button class="btn on" id="bp" hidden>❚❚ 일시정지</button><button class="btn" id="bk" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn" id="bl" hidden>실시간</button><div class="chips" id="bx" hidden>${[5, 15, 30, 60].map(s => `<button data-s="${s}" class="${s === 15 ? 'on' : ''}">${s}×</button>`)}</div><input type="range" id="bg" min="0" max="1439" step="0.25" aria-label="시점 선택"></div>
+        <div class="play-bar"><button class="btn on" id="bp" hidden>❚❚ 일시정지</button><button class="btn" id="bk" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn" id="bl" hidden>실시간</button><div class="chips" id="bx" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 15 ? 'on' : ''}">${s}×</button>`)}</div><input type="range" id="bg" min="0" max="1439" step="0.25" aria-label="시점 선택"><div class="chips scenes" id="bsa" aria-label="장면 보기"><button data-t="" class="on">지금</button><button data-t="350">출근길 05:50</button><button data-t="640">한낮 10:40</button><button data-t="1174">퇴근길 19:34</button><button data-t="1312">야간조 교대 21:52</button></div></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
-        <details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l"><li><button data-t=""><span class="num">지금</span><b>실시간</b><span></span></button></li><li><button data-t="350"><span class="num">05:50</span><b>출근길</b><span></span></button></li><li><button data-t="640"><span class="num">10:40</span><b>한낮</b><span></span></button></li><li><button data-t="1174"><span class="num">19:34</span><b>퇴근길</b><span></span></button></li><li><button data-t="1312"><span class="num">21:52</span><b>야간조 교대</b><span></span></button></li></ul></details>
         <div class="directory" id="dir"></div>
         <div class="panel headline" id="headline"></div>
       </div>
@@ -52,9 +51,9 @@ export async function viewBuilding(main) {
   // 시각: 실시간이거나, 장면 단추나 게이지로 고른 시각부터 sp 배속으로 다시 본다
   let shift = null, last = 0, sp = 15, hold = false;
   const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
-  const scene = (t, name) => { main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', x.dataset.t === t)); main.querySelector('#bsn').textContent = name; };
+  const scene = t => main.querySelectorAll('#bsa button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
   const bar = () => { for (const q of ['#bp', '#bk', '#bl', '#bx']) main.querySelector(q).hidden = !shift; const p = main.querySelector('#bp'); p.textContent = hold ? '▶ 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !hold); };
-  const goLive = () => { shift = null; hold = false; cur = live; scene('', '실시간'); bar(); };
+  const goLive = () => { shift = null; hold = false; cur = live; REPLAY.at = null; scene(''); bar(); };
   const seek = t => { shift = { t: Math.max(0, t), p: performance.now() }; bar(); };
   const now = () => {
     if (!shift) return real();
@@ -75,14 +74,14 @@ export async function viewBuilding(main) {
     cur = live;
     if (t != null && t > real()) { const prev = days.filter(d => d < today).pop(); if (prev) cur = await load(prev); } // 아직 오지 않은 시각은 보여 주지 않는다
     hold = false; if (t != null) seek(t); else goLive();
-    scene(b.dataset.t, b.querySelector('b').textContent); main.querySelector('#bsa').open = false; draw(); main.querySelector('.bld-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    scene(b.dataset.t); draw(); main.querySelector('.bld-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   main.querySelector('#bp').onclick = () => { const t = now(); hold = !hold; seek(t); };
   main.querySelector('#bk').onclick = () => { seek(now() - 5 * sp / 60); draw(); }; // 지금 속도로 5초 동안 본 만큼
   main.querySelector('#bl').onclick = () => { goLive(); draw(); };
   main.querySelectorAll('#bx button').forEach(b => b.onclick = () => { const t = now(); sp = +b.dataset.s; seek(t); main.querySelectorAll('#bx button').forEach(x => x.classList.toggle('on', x === b)); });
   const gauge = main.querySelector('#bg'); let drag = false;
-  gauge.oninput = () => { drag = true; hold = true; seek(cur.day === today ? Math.min(+gauge.value, real() - .05) : +gauge.value); scene(null, '다시 보기'); };
+  gauge.oninput = () => { drag = true; hold = true; seek(cur.day === today ? Math.min(+gauge.value, real() - .05) : +gauge.value); scene(null); };
   gauge.onchange = () => { const t = now(); drag = hold = false; seek(t); }; // 손을 떼면 그 시점부터 이어서 재생한다
   function street() { // 정문 앞 보도: 왼쪽·오른쪽 길 끝과 정문 사이를 걷는다
     if (!document.body.contains(cv)) return;
@@ -91,6 +90,7 @@ export async function viewBuilding(main) {
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(950 * k * dpr); cv.style.width = w + 'px'; cv.style.height = 950 * k + 'px'; }
     c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, 900, 950);
     if (!drag) gauge.value = T;
+    REPLAY.at = shift ? { day: cur.day, T, speed: sp, paused: hold } : null; // 층으로 들어가도 이 시각부터 이어 본다
     PACE.w = shift ? sp : 1; const l = commuters(W, TL, T);
     for (const p of l) {
       const h = hash(p.id), left = h % 2, far = left ? -20 : 920, x = far + (doorX(p.id) - far) * p.f, y = GROUND - 1 + h % 9, toRight = (p.dir === 'in') === !!left;
@@ -102,6 +102,8 @@ export async function viewBuilding(main) {
     requestAnimationFrame(street);
   }
   const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
+  const was = REPLAY.at; // 층에서 다시 보던 시각이 있으면 건물도 그 시각부터
+  if (was && days.includes(was.day)) { if (was.day !== cur.day) cur = await load(was.day); sp = was.speed; hold = was.paused; scene(null); seek(was.T); main.querySelectorAll('#bx button').forEach(x => x.classList.toggle('on', +x.dataset.s === sp)); }
   draw(); requestAnimationFrame(street); tick();
   onFresh(cv, async () => { const was = cur === live; live = await load(day); if (was) { cur = live; draw(); } });
   // 거리에서 출퇴근하는 사람을 누르면 그 사람이 뜬다 (뒤의 로비로 들어가지 않는다)

@@ -200,6 +200,7 @@ function buildBreaks(W, TL) {
 
 // 지금 이 사람이 말하는 줄. 대본을 구간 길이로 고르게 나눈다
 export const PACE = { x: 1, w: 1 }; // 화면이 흐르는 빠르기(실시간 1). office.js 가 알려 준다
+export const REPLAY = { at: null }; // 다시 보기 중인 날짜·시각·속도. 실시간을 누르기 전까지 건물과 층을 오가도 이어진다
 function lineOf(iv, dlg, T) {
   if (!dlg || !dlg.length) return null;
   // 한 마디는 실제 시간으로 4.5초쯤. 실시간에서 다음 말까지 몇 분씩 비지 않게 하고, 다 말하면 잠깐 쉬었다가 다시 나눈다
