@@ -1,0 +1,222 @@
+{
+ "by": "industry_desk_f1",
+ "topic": "빅테크가 쌓아 둔 AI 클라우드 주문은 약속한 때에 약속한 만큼 돈이 될까?",
+ "claim": "AI 주문은 취소보다 미뤄지기 쉽고, 한 손님에 기댄 곳부터 흔들린다",
+ "pics": [
+  "data center",
+  "server room",
+  "cloud computing"
+ ],
+ "items": [
+  {
+   "part": "now",
+   "at": "2026-12-19",
+   "fact": "마이크로소프트, 오라클, 아마존, 알파벳, 코어위브, 네비우스가 공시한 수주 잔고는 모두 2.64 trillion 달러다. 그중 오픈AI와 앤트로픽 두 회사와 맺은 계약이 988.9 billion 달러로 37%를 차지한다고 이 조사 회사는 셌다.",
+   "read": "주문이 많다는 말과 손님이 많다는 말은 다르다. 세입자 둘이 건물의 큰 몫을 빌린 셈이라, 이 둘의 형편이 클라우드 회사들의 앞날 매출을 함께 흔든다. 계약을 처음 금액으로 센 추정치라 실제 몫은 조금 다를 수 있다.",
+   "name": "Hyperscaler and Neocloud Backlog",
+   "publisher": "American Compute",
+   "url": "https://www.amcompute.com/insights/hyperscaler-and-neocloud-backlog",
+   "seen": [
+    "Nebius",
+    "Offtake Tracker",
+    "988.9 billion"
+   ]
+  },
+  {
+   "part": "now",
+   "at": "2026-12-09",
+   "fact": "앤트로픽이 내기로 한 돈은 900.9 billion 달러이고 연환산 매출은 10월 말 약 81 billion 달러로 한 달에 10 billion 달러 늘었다. 오픈AI는 2030년까지 약 750 billion 달러를 쓸 것으로 보도됐는데 연환산 매출은 두 달째 약 50 billion 달러에 머물렀다.",
+   "read": "둘 다 지금 한 해에 버는 돈의 열 배가 넘는 지출을 앞두고 있다. 멈춘 쪽은 새 투자금이 들어와야 약속을 지키고, 크는 쪽도 이 속도를 여러 해 이어 가야 한다. 같은 주문 잔고라도 손님이 누구인지에 따라 값을 다르게 매겨야 한다.",
+   "name": "OpenAI's Stall and Anthropic's Surge",
+   "publisher": "Silicon Data",
+   "url": "https://www.silicondata.com/blog/anthropic-s1-openai-compute-commitments",
+   "seen": [
+    "run-rate",
+    "900.9 billion",
+    "stalled"
+   ]
+  },
+  {
+   "part": "now",
+   "at": "2026-12-15",
+   "fact": "오라클이 텍사스 애빌린에 오픈AI용 데이터센터를 예정보다 일찍 다 지었다. 오픈AI와 오라클은 같은 터를 더 넓히려던 계획을 3월에 접었고, 마이크로소프트가 그곳에서 약 900MW를 따로 빌리기로 했다.",
+   "read": "이미 서명한 시설은 예정대로 돌아가고, 늘리려던 계획은 접히되 다른 손님이 그 자리를 채웠다. 지금까지는 계산 시설이 모자라 빈자리가 오래 남지 않는다. 빈자리를 받아 줄 손님이 없어지는 때가 진짜 위험이 시작되는 때다.",
+   "name": "Oracle completes OpenAI's Abilene Stargate campus",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/oracle-completes-openais-abilene-stargate-campus-in-texas-ahead-of-schedule/",
+   "seen": [
+    "Abilene",
+    "900MW",
+    "dropped plans"
+   ]
+  },
+  {
+   "part": "odds",
+   "at": "2005-10",
+   "fact": "세계은행 연구진이 1989년부터 2000년까지 중남미 다섯 나라의 교통과 수도 사업 계약 307건을 살폈더니 162건이 나중에 조건을 다시 협상했다. 서명하고 평균 3.5년 만이었다.",
+   "read": "여러 해에 걸친 큰 시설 계약은 절반쯤이 처음 조건대로 가지 않았다는 기저율이다. 나라도 업종도 달라 그대로 옮길 수는 없다. 다만 긴 계약은 고쳐 쓰는 일이 흔하다는 점은 지금의 클라우드 계약을 볼 때도 출발점으로 삼을 만하다.",
+   "name": "Infrastructure Concessions in Latin America",
+   "publisher": "World Bank",
+   "url": "https://openknowledge.worldbank.org/bitstreams/fe93bc26-054d-5e24-846f-bb657181a266/download",
+   "seen": [
+    "162 out of 307",
+    "renegotiated",
+    "concession"
+   ]
+  },
+  {
+   "part": "odds",
+   "at": "2026-11-26",
+   "fact": "영국 중앙은행은 대형 클라우드 회사들의 빚과 장부 밖 계약을 합친 부담을 4 trillion 달러 남짓으로 추정했다. AI로 벌 돈의 기대가 낮아지면 이 약속들이 압박을 받을 수 있고, 돈 버는 길이 불확실한 AI 회사에서 특히 그렇다고 했다.",
+   "read": "감독 당국도 위험의 뿌리를 기술이 아니라 손님의 돈벌이로 본다. 클라우드 회사가 AI 회사에 투자하고, 그 회사가 다시 클라우드를 사는 고리가 있어 한쪽이 흔들리면 지분 값과 매출이 같이 줄어든다.",
+   "name": "Financial Stability Report November 2026",
+   "publisher": "Bank of England",
+   "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+   "seen": [
+    "circular",
+    "off-balance-sheet",
+    "path to monetisation"
+   ]
+  },
+  {
+   "part": "odds",
+   "at": "2026-12-11",
+   "fact": "11월 말 코어위브의 빚 보험료에는 다섯 해 안에 빚을 못 갚을 확률이 약 68%로 담겨 있었다고 한 옵션 전문가가 적었다. 같은 회사의 3분기 매출 98%는 쓰지 않아도 돈을 내야 하는 계약에서 나왔다.",
+   "read": "채권 시장은 계약서가 튼튼해도 빚이 많은 회사는 버티지 못할 수 있다고 본다. 보험료에서 거꾸로 셈한 값이라 실제 확률보다 높게 나오기 쉽다. 같은 주문이라도 빚이 적은 큰 회사와 빚으로 지은 작은 회사의 위험은 따로 봐야 한다.",
+   "name": "The CoreWeave panic is overdone",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/11/the-coreweave-panic-is-overdone-heres-why.html",
+   "seen": [
+    "take-or-pay",
+    "credit default swaps",
+    "68%"
+   ]
+  },
+  {
+   "part": "past",
+   "at": "1986-07",
+   "fact": "미국 가스관 회사들은 안 가져가도 돈을 내는 계약에 묶였고 1982년부터 그 부담이 드러났다. 미국 에너지부가 낸 연구는 이들이 한 번에 돈을 주고 계약을 끝내는 식으로 큰 몫을 털어 냈고, 실제 부담은 업계가 처음 내다본 것보다 훨씬 작았다고 적었다.",
+   "read": "사는 쪽에게는 다행이었지만 파는 쪽에게는 약속받은 돈을 다 받지 못한 실패다. 팔리지 않는 물건 앞에서 계약서의 금액은 지켜야 할 값이 아니라 협상의 출발점이 됐다. 클라우드 회사는 지금 그때 가스를 팔던 쪽에 서 있다.",
+   "name": "Resolving take-or-pay liabilities",
+   "publisher": "미국 에너지부 OSTI",
+   "url": "https://www.osti.gov/biblio/6891237",
+   "seen": [
+    "take-or-pay",
+    "buyouts",
+    "renegotiation"
+   ]
+  },
+  {
+   "part": "past",
+   "at": "2017-08-16",
+   "fact": "태양광 원료 회사 헴록은 독일 손님 작센과 2019년까지 정해진 값에 사 가는 계약을 맺었다. 시장 값이 폭락하자 2011년에 잠시 값을 깎아 줬고, 그 뒤 손님이 본래 값을 내지 않아 소송을 냈다. 미국 법원은 800 million 달러 가까이 물어 주라는 판결을 확정했다.",
+   "read": "계약은 법정에서 이겼지만 주문은 제때 매출이 되지 못하고 몇 해짜리 소송이 됐다. 시장 값이 계약 값보다 크게 싸지면 손님은 버틸 까닭이 생긴다. 계산 시설을 빌리는 값이 계약 값 아래로 내려가는지가 그래서 먼저 볼 신호다.",
+   "name": "Hemlock v. SolarWorld 판결문",
+   "publisher": "미국 제6연방항소법원",
+   "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/17a0184p-06.pdf",
+   "seen": [
+    "polysilicon",
+    "plummeted",
+    "take-or-pay"
+   ]
+  },
+  {
+   "part": "past",
+   "at": "2020-11-06",
+   "fact": "2020년 아홉 달 동안 미국 셰니에르의 액화 천연가스 수출 물량은 13% 줄었다. 손님들이 예정된 배를 받지 않겠다고 한 경우에도 회사는 계약에 따른 매출을 잡았고, 아홉 달 매출은 2%만 줄었다.",
+   "read": "같은 방식의 계약이 지켜진 성공 예다. 갈린 까닭은 손님의 체력이라고 본다. 물건이 필요 없어져도 낼 돈이 있는 손님은 약속을 지켰다. AI 주문도 계약서의 문구보다 손님의 현금을 먼저 봐야 한다.",
+   "name": "Cheniere Reports Third Quarter 2020 Results",
+   "publisher": "Cheniere Energy",
+   "url": "https://lngir.cheniere.com/news-events/press-releases/detail/210/cheniere-partners-reports-second-quarter-2020-results",
+   "seen": [
+    "Cargo Cancellation Revenue",
+    "not take delivery",
+    "LNG exported"
+   ]
+  },
+  {
+   "part": "market",
+   "at": "2026-10-08",
+   "fact": "오픈AI의 지난 분기 말 연환산 매출이 널리 알려진 68 billion 달러가 아니라 약 50 billion 달러로 전해진 날, 오라클은 6% 가까이, 코어위브는 8% 가까이, 엔비디아는 3% 내렸다.",
+   "read": "한 회사의 매출 소식에 시설을 빌려주는 회사들이 더 크게 흔들렸다. 시장은 이미 주문 잔고를 확정된 돈이 아니라 그 손님의 성적표로 값을 매긴다. 이 손님에게 많이 기댄 회사일수록 더 내렸다는 점이 이를 뒷받침한다.",
+   "name": "AI stocks sink on OpenAI revenue report",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/10/08/open-ai-revenue-nvidia-oracle-coreweave.html",
+   "seen": [
+    "annualized revenue",
+    "CoreWeave",
+    "fell nearly 6%"
+   ]
+  },
+  {
+   "part": "market",
+   "at": "2026-12-09",
+   "fact": "10월 26일부터 12월 5일까지 엔비디아 칩을 한 시간 빌리는 값은 H100이 10% 올라 3.18달러, B300이 14% 올라 8.61달러가 됐다. 오픈AI의 매출이 멈췄다는 보도가 나온 날 H100 값은 가장 높았다.",
+   "read": "주가는 내렸는데 빌리는 값은 올랐다. 한 손님이 약속을 줄여도 지금은 다른 손님에게 빌려줄 수 있다는 뜻이다. 이 값이 꺾이기 전까지는 주문이 사라질 걱정보다 늦춰질 걱정이 크다. 값을 재는 곳이 이 시장에 이해관계가 있다는 점은 감안한다.",
+   "name": "GPU rental prices after the OpenAI report",
+   "publisher": "Silicon Data",
+   "url": "https://www.silicondata.com/blog/anthropic-s1-openai-compute-commitments",
+   "seen": [
+    "H100",
+    "rental price",
+    "B300"
+   ]
+  },
+  {
+   "part": "rule",
+   "at": "2026-12-19",
+   "fact": "오라클의 수주 잔고는 11월 30일에 끝난 분기에 26 billion 달러 줄었다. 첨단 계산 서비스에 대한 미국의 새 규정이 막은 계약을 뺐기 때문이라고 이 조사 회사는 공시를 읽고 설명했다.",
+   "read": "잔고는 손님의 마음이 그대로여도 규제만으로 줄 수 있다. 어느 나라 손님이 들어 있는지 밝히지 않는 회사는 같은 일을 겪을 수 있다. 다른 클라우드 회사가 다음 공시에서 잔고를 깎는지 봐야 한다.",
+   "name": "Oracle Backlog and OpenAI",
+   "publisher": "American Compute",
+   "url": "https://www.amcompute.com/insights/oracle-backlog-and-openai",
+   "seen": [
+    "fell $26 billion",
+    "removed contracts",
+    "advanced computing services"
+   ]
+  },
+  {
+   "part": "rule",
+   "at": "2026-11-19",
+   "fact": "미국 상무부의 새 규정은 중국 등에 본사를 둔 회사에 큰 계산 능력을 빌려주는 데이터센터라면 세계 어디에 있든 첨단 칩을 보낼 때 허가를 받게 했다. 인도네시아, 말레이시아, 싱가포르, 태국, 브라질로 보내는 칩도 미국계 회사의 자회사를 빼면 허가 대상이다.",
+   "read": "칩만이 아니라 칩을 빌려 쓰는 길까지 막았다. 미국 밖에서 중국 손님에게 시설을 빌려주던 사업은 줄 수밖에 없다. 다섯 나라에서는 미국계 회사가 예외를 받으므로 빅테크보다 현지 사업자가 더 아플 것으로 본다.",
+   "name": "Export Controls on China AI Remote Access",
+   "publisher": "Orrick",
+   "url": "https://www.orrick.com/en/Insights/2026/11/US-Government-Establishes-Export-Controls-to-Address-China-AI-Remote-Access-Concerns",
+   "seen": [
+    "Remote Access",
+    "Malaysia",
+    "data center"
+   ]
+  },
+  {
+   "part": "next",
+   "at": "2026-12-29",
+   "fact": "아마존의 다음 실적 발표는 새해 둘째 달 4일 무렵으로 예상된다. 아마존 주가는 11월 18일부터 27일 사이 네 번이나 하루 3.75% 넘게 움직였고, 2022년 뒤로 이런 흔들림은 없었다.",
+   "read": "빅테크 실적에서 잔고의 크기보다 세 가지를 본다. 두 AI 회사를 뺀 잔고가 느는가, 한 해 안에 매출이 될 몫이 커지는가, 설비투자 계획이 그대로인가. 두 회사를 뺀 잔고가 줄면 이 글의 판단보다 나쁘게 본다.",
+   "name": "Amazon shares are doing something unusual",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/29/amazon-shares-are-doing-something-unusual.html",
+   "seen": [
+    "earnings report",
+    "Feb. 4",
+    "volatile"
+   ]
+  },
+  {
+   "part": "next",
+   "at": "2026-12-14",
+   "fact": "오라클은 다음 분기 클라우드 매출이 달러 기준 75%에서 81% 늘고, 이번 회계연도 하반기에 투자하고 남는 현금은 약 5 billion 달러 적자일 것으로 내다봤다. 현금 흑자는 2028 회계연도 하반기에 돌아온다고 했다.",
+   "read": "오픈AI에 많이 기댄 회사라 약속이 지켜지는지 먼저 드러난다. 다음 분기 발표에서 이 성장률을 지키고 손님의 선납금이 들어오면 주문이 돈으로 바뀌는 중이다. 적자가 예고보다 커지면 입금이 늦어지는 신호로 읽는다.",
+   "name": "Oracle announces Strong Q2 Results",
+   "publisher": "Oracle",
+   "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion",
+   "seen": [
+    "Guidance for Q3",
+    "free cash flow",
+    "prepayments"
+   ]
+  }
+ ]
+}
