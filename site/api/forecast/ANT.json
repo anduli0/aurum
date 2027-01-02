@@ -422,7 +422,7 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 1억 달러. 최근 14일 관련 보도 5건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 1억 달러. 최근 14일 관련 보도 4건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-31T15:51+00:00",
@@ -444,15 +444,15 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 63억 달러, 매출의 138.2%. 최근 14일 관련 보도 4건을 분류했다.",
+   "note": "연구개발비 63억 달러, 매출의 138.2%. 최근 14일 관련 보도 5건을 분류했다.",
    "links": [
     {
-     "at": "2026-12-31T00:03+00:00",
+     "at": "2026-12-30T11:14+00:00",
      "source": "Reuters",
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
     },
     {
-     "at": "2026-12-30T02:11+00:00",
+     "at": "2026-12-30T02:26+00:00",
      "source": "Yahoo Finance",
      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONnY0anRmeElHMW1sY0F3Z3k4Y2l3aUZlNi1ialQ3TTBPMzBEQ0g5aTlrb0dtakozQ3RrV1dQR1R6ZmY3TEtSdTlGY2pYclVIdVlGdEhuWURabzRRM0h4bW1pN3VqdUhFYi1VWFlpSnhHQ2ZkZGRRVjFPeTBlZVU2NHdCZnI3ZUtyWV90QzM4SldOQVF0ZkxZbEp3?oc=5"
     },
@@ -469,6 +469,11 @@
    "note": "2026년 9월 분기 매출 170억 달러, 1년 전보다 1127% 늘었다. 최근 14일 관련 보도 3건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
+     "at": "2027-01-01T21:42+00:00",
+     "source": "FXEmpire",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVUlmZ2c4SUpBdEtvOEJXVThvNnA4UlBVSGdrZGIzdEU3SEk2RmZYZmNFQ0VXeGlXTFVwckxOZDl6UUlUcjNlTkc0NWRtX2taVmlyZzQ1YjhSYU14aUVoUEJyaWpvZ2JSR3J5UUVjQXFGakQweHUwZFJ2TnU3bHItSWpRWmtJQlFiWDlwNjJHSlR4cTZhV195NU5VM1FUZk5TRFlublBGYl9jNnFtYlN0bW1FTWZmSjZ6b1RnZg?oc=5"
+    },
+    {
      "at": "2026-12-30T16:03+00:00",
      "source": "Barron's",
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOVBXaTNmTVF5S3l5dXZOUjVPdmVQTmoxSnFHSHR3d2lEVmxjd3VtUlRGYUJXdkdTTWJxTEJLRms1bWFERzNNMHpyMlp2TjZiUktBcTc5bDRra1FJbXhYS0hOUk5BajM1bDBpUmRBRWNhUVVKUWtTMFl5NlJFODBYdkFDaEZ5VU0?oc=5"
@@ -477,11 +482,6 @@
      "at": "2026-12-28T14:57+00:00",
      "source": "24/7 Wall St.",
      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcVFkTlRDLXJyaXh2cXgwekRHQVlIblRneWtCaHBZbWlhOVNMc1VIQUFNVGdNS0k4TEpGNG9sc0xILXlQUlZZZmpZWGFqQ3VjbDdZcWttNGdIQmxROGttUkZGdTc2M2xleEl2SENnSWtvWWEtekdUSEVyUXZUcTBHdGJQdHRuSzlBSjdhZDdFWFVuVVBjSHA1OTdpRHduVVh2U1JsMUZ5MWVWbUlz?oc=5"
-    },
-    {
-     "at": "2026-12-21T15:40+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQWljTWs3cG01Y3VlRmxsUmRMV2RRd3VaY0VTRndIRmJEUzdlVDFfdXFFZXRoYWx3MFI5dGhLLXdqSWpjSkRZY1ZPYmFOeFNEb0pFby00LXFXSmtjX0NoQzQ1V3VpUDZWdXFsNjk2Wlh2N3FPQVkwWUVKUFFET3RTd3ljTWozeE1mRmdIMjA4STNnbDN3MGJ1WVVDRTJSMVBTdXpZaDNqWmkwSld6WEdrNURvWHY0MDlCWWVYdEJoeHBDZ1p2Tk9v?oc=5"
     }
    ]
   },

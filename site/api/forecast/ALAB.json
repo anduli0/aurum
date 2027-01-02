@@ -434,7 +434,7 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 3억 달러, 매출의 35.7%. 최근 14일 관련 보도 14건을 분류했다.",
+   "note": "연구개발비 3억 달러, 매출의 35.7%. 최근 14일 관련 보도 13건을 분류했다.",
    "links": [
     {
      "at": "2027-01-01T03:13+00:00",
@@ -447,16 +447,16 @@
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZFpJLU4xeF84amJlTDNzNUNYazI2aE5ORU1Ibm1id3RORURGNHNuRDdkSWlyZ01ENHFHMFhrN1d5Wks3b3F6VDVYT2I3VGFQeDVzbjBUWVFmUl84MDlJd2ROWUl2dU9scW5GWWNwY0psUnZJZDN6TFdYbzgtYm04NHo2aF9WQW9MLS1rdGpEN29pbXhnZmNsOWZ6SnNYSm1FTEpqcWtQSjRjZHlJOEJHWFR1YnI0Zzl3OFZaOXp3?oc=5"
     },
     {
-     "at": "2026-12-30T13:35+00:00",
-     "source": "AOL.co.uk",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBRU2x2UGd4NUV5YzBqVnE3UFBlcG16TXhRbVhZVUluc1pKN0ZhUDJkN19JR2ZiT1VGVGJ6V202a2RIbjFuQ3FQRWxpanNjM0F3R1BHNkhEZzVPa0lKb2pjeXBMTF81Zl9oVW9oU2M2VVVSbEpFRnc?oc=5"
+     "at": "2026-12-30T13:15+00:00",
+     "source": "The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSzJ0ZzY3blVBdVJWYVI0UnhCcDEwWGNBeVNzX1JlZUJLcE5FWjRUMFQxeFdPcTl5Q2Y4Y05LVlVQWHNXV3BucUc2aHBzcUxldjhDdWdCWUUycWVrZHNVanVtVklvaWZKRTVQcW5PM0pYWHRzOEJsNncwNGNJclNDczZYczB4d1hpSFcxT0hCMndMSzNEVUphSjFObzh3aFhINkZ3MzhLblg0Zw?oc=5"
     }
    ]
   },
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 6억 달러, 1년 전보다 154% 늘었다. 최근 14일 관련 보도 4건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 6억 달러, 1년 전보다 154% 늘었다. 최근 14일 관련 보도 2건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-25T12:11+00:00",
@@ -465,20 +465,15 @@
     },
     {
      "at": "2026-12-24T13:54+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdzA3aVJqOUlyXzl2bWdUWjVCQ3ppQ2dVWEFCM3ZKOERsOElDWFpDRHFNUVYzZ1RTS0Q4bTVOUzJ6VEtuVFhic1YyUW1yMXV5T3ZHWUVkYnBEOHhIOHV4Y196Q3A5NXhCMUFVRjlDOGRuMnB5enA1RGE5UjZvaF9TUXJIZTI5RVlDQUY5NnhWckRCQVhz?oc=5"
-    },
-    {
-     "at": "2026-12-20T15:14+00:00",
-     "source": "BigGo Finance",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBWeXBVSkRxTFU5Z2VNaHdFS1dxeGpoMFl6NDZCOWs4TEcxMFNTY2hzLXowRnhDNDlxalR0Q1FWMWtucXVpNkNEbkhDQVJiMUJ3UWxtbmxRdUN3T0pINUppeHBOVnJpcEZUd2UtTG5NTzkzbmVnT3c?oc=5"
+     "source": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSGRTX3Z3X0NzUlptVW1qclduSjRoQS1DblV1TlhEOXhnUUlISGZDelUtLS1FRFpZcXAwRVpyNW1GWXEzVVB6aWdJWXBrOUI3VlFGOEIweFhhTy1IU2w0V0ZEdTh3Tmh0T0hXRkJITGRBUDFqcTNvTk5mcVM0QmFpOUhsUFg1aXk3WklyZmdNdUs5X0JlODBnSlVheXozOG53MjQ4LW9uNXNyRTBicFNnVG15T3FlMVNqRjNNcQ?oc=5"
     }
    ]
   },
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 53건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 43건으로 흐름만 봤다.",
    "links": []
   },
   {

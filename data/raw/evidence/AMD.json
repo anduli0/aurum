@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T14:05+09:00",
+ "at": "2027-01-02T10:07+09:00",
  "fin": {
   "quarterlyFreeCashFlow": [
    [
@@ -641,7 +641,7 @@
  },
  "news": {
   "오너 활동": {
-   "n": 8,
+   "n": 6,
    "links": [
     {
      "at": "2026-12-30T14:58+00:00",
@@ -661,7 +661,7 @@
    ]
   },
   "실적·가이던스": {
-   "n": 8,
+   "n": 6,
    "links": [
     {
      "at": "2026-12-29T19:51+00:00",
@@ -681,8 +681,13 @@
    ]
   },
   "신기술·산업": {
-   "n": 32,
+   "n": 29,
    "links": [
+    {
+     "at": "2027-01-01T11:37+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMGtISkp6czMxUHBXWjZKM2dpN3pCb2pIdkdsNFdOUHpLMFpoWl9mNk5ZZHY4R2t0cDlQM1V1S2NjODJNUFhydVdldl9WdFFJX0xBXzkxaERHUjItcXprYTVtaWthRDV4OVhFOTlVSW9nWXM4ZEFoTVRyQTRnR1JNM0NCR1JSZUlHT1lxVC1tQ0RsUU44TE1vSEY0RlVTZw?oc=5"
+    },
     {
      "at": "2026-12-31T21:07+00:00",
      "source": "Yahoo Finance",
@@ -692,11 +697,6 @@
      "at": "2026-12-31T14:25+00:00",
      "source": "The Globe and Mail",
      "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNTlpvWTVYaHMtRmpuZGRieWJ1RGZWNms1TmlnM2k0SG52dS1zY25NYUZBZTlUNmtwcTJyOHVpTHhxWXNCclZlcHZXWm96SHFXSnUzdk9YbGxEd1VfNXVSUm02SFBtWEh5Q1p3a2VBVWRUOVo3Z0JUbTM4d3B1WXo2Y2hhZTllZWFBQ2syQ292TkZhRkRBLUxMcEYxZVlYNExyU203S2VncmhSckI0UXJObEhJZnQ2SC1VbkpURFhXSjBmclExSmtnaW02Wkx5RW12Snl2QVFMdUF6c0NxeWNRcUFUTnJVQ3E4TFo3UFNMaUV2cFJOZGZSQTFicE1WaTktZ2lYQi1CMWtURm8taHI1RG4yTU9qUWl2WDdHMUVlNTNjal9MOTNGMzF3MFdjU0VsNDQ0OE0wdzZKUGVibk5YMXFfZzAwNFBiZGUxVWFPQQ?oc=5"
-    },
-    {
-     "at": "2026-12-31T14:05+00:00",
-     "source": "24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQMW9oMXVYNEFZZUhaSXo5bUZRazBPT2ZxdEZQbVl5clQ2cmRncXpLUTBtcm9WSUxIZHJSV2NZT1MySGJ3dUZRLTFzTlJSVUxYTlIzZkVCaWZjUm9vQ1pHOFZValNKZTVkWWdaSF9HSi1kOW1lMU82aWRJdFRMeXNUTUJBU3QxQjB1LXUyaXpkRXhmSm5xR1FuYUtrOFNndkxZRXYwaU5ROThHRWJMdnh1ZGtVdzFzcmtSdE1ZVWU0MS1yWTNpSV9YV3c0TVB1TnFScUgwV2ZIZFd4S0F6SWp4eDhhaEl6ckh0bE1DSkJjSEtGZGlSMlVnOXpPOUF5WDRjeWFYbGcxZHljai1ickNlWnpCRG1BS2Fl?oc=5"
     }
    ]
   },

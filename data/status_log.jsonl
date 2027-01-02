@@ -13,3 +13,4 @@
 {"step": "날씨 수집", "start": "2027-01-02T06:31:28+09:00", "end": "2027-01-02T06:31:28+09:00", "ok": false, "detail": "HTTP Error 429: Too Many Requests"}
 {"step": "날씨 수집", "start": "2027-01-02T06:46:15+09:00", "end": "2027-01-02T06:46:15+09:00", "ok": false, "detail": "HTTP Error 429: Too Many Requests"}
 {"step": "날씨 수집", "start": "2027-01-02T07:06:35+09:00", "end": "2027-01-02T07:06:35+09:00", "ok": false, "detail": "HTTP Error 429: Too Many Requests"}
+{"step": "주요 인사 보도 수집", "start": "2027-01-02T09:40:47+09:00", "end": "2027-01-02T09:42:28+09:00", "ok": false, "detail": "보도를 하나도 받지 못함: HTTP Error 503: Service Unavailable"}

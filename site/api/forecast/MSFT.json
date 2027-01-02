@@ -421,20 +421,19 @@
   {
    "item": "미시 Risk·시나리오",
    "state": "확인",
-   "note": "과거 최악의 한 달은 -26.3%, 하위 1% 충격은 -16.0%다. 규제·소송 보도 1건.",
-   "links": [
-    {
-     "at": "2026-12-23T03:10+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZmNIQmVJbGF5NlJhUmlqRGg1a3NzZGZNMTJqSGk0RDhGLThERHdQeGZJeGlNcVF1UEVybHhfTnZPMWRzcVFSQzNGeU9XTzRCZV96aVNzZG84SXNvX3E3aG1BYVhMVDdoWE82VWx4cEduaFk3Y0tuVFZvdFJ0bkY2bUR6MTl2RHFQcHY5YVdXQ1J0MWhqWERBRDhPU3oxYUt2OWJrNl9IZw?oc=5"
-    }
-   ]
+   "note": "과거 최악의 한 달은 -26.3%, 하위 1% 충격은 -16.0%다. 규제·소송 보도 0건.",
+   "links": []
   },
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 223억 달러. 최근 14일 관련 보도 7건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 223억 달러. 최근 14일 관련 보도 6건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
+    {
+     "at": "2027-01-01T22:23+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOOHZkRGlVUnU0cEtzbVVIMDhxeUI3OFlXelZybGJJUGF4c3U3TkRVWGR1MmU4Z25DdVIyMk96Z3lFTWxJaDlLV0ZweGFTbjdRVFlTU3NVN2dwSFljZWVxQTZCT3l4NUNnMVp6WWVzY2FDYUFxc3VZbENMQ2VGQUswaTQtcmJOQUcyNEoxXzdDZmd4blM4cEJFZlU4NzBweDdYWGJHWUE4anhIamFSMzYtX0ROcEFOdjE4cldiRk5PS0xlMHBuVnlwUnJPX0g0S1ZNY2drX3B5eWtFUWxvUnFaMEVGT1dTTnA1NlJXQmkxNTk0N3M4NXFfUDdFNmZkdjRjWkNSSnZtRlItMVlULVlUb0ZNNlRlT185c3p5NHRNYTFJMzQ1MnZaSkdDSFFtNlM0b1JJeHVqTTdxSU1vdTVLTEFxdldIWExySW41Y3VaQQ?oc=5"
+    },
     {
      "at": "2026-12-30T08:23+00:00",
      "source": "Benzinga",
@@ -444,19 +443,19 @@
      "at": "2026-12-29T04:50+00:00",
      "source": "TheStreet",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOb0NyY3dMdXhpV1hwTmQ2NERfNzF1Xy1leE9tMWt4OURtZElVVXN3b3h2NUFzRW5xbmp1OEJnWXo5X3FkeTJxSURtUFBqVlpyVlhFVHVHSGQ4Sy1mOTg0UTNHS0h4bHAybGFrQzFZejNrLVQ3cjByNWs5d19QT1NPMkhrc2VtMnE3MWg1SjlwdzdHS1BTZjA2a3ZsVjA?oc=5"
-    },
-    {
-     "at": "2026-12-28T13:52+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUWM3Zmh6bXQtMGlqWjJ4RlVTcDdESGhBQ3hfamR5QUx3VHdBYnZiVGxtcDFhcEsxeGlRVDQzNkJvVHU4WGtMMDFVTmMzOVc1TTlCRUJKckd0bkFzSmk3TW4ydEtoRkpuSTRfcDhOZzNSbTlzNHF6empWNTd5OFpFSnk5U2FZZVJzMEZsbXhPaVRJRHM4RU93RGs0c05XaHA5bm9zcG9nWQ?oc=5"
     }
    ]
   },
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 356억 달러, 매출의 10.7%. 최근 14일 관련 보도 33건을 분류했다.",
+   "note": "연구개발비 356억 달러, 매출의 10.7%. 최근 14일 관련 보도 25건을 분류했다.",
    "links": [
+    {
+     "at": "2027-01-01T13:04+00:00",
+     "source": "Seeking Alpha",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaUZ6ZWYxdjNIOXN6Smt5cU9USldncHF2eHZoZFdMbEhUYTJtRGQ2aWZDYjNWNWVrMlBKZ2Z3c1hvVGwyWFRULWJyUkhRVGQwRzBJVWxfV0Z6RlJmTkp1c3Q3NkJjN29LeGNEZWhCR05FOEtzR0ZhcWw5ajEtWXZIbVJpZkJzWUhJX1N4bWxJV1NCZFI0ekdGVW82anVERE44?oc=5"
+    },
     {
      "at": "2026-12-31T15:33+00:00",
      "source": "TradingView",
@@ -466,18 +465,13 @@
      "at": "2026-12-31T13:37+00:00",
      "source": "Yahoo Finance",
      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQb2Q2eTAyRWQzZWFqX1BuQ2s5S1VYT0QxQ24yUnlOcklZZDRVcDRfMmVtbEthQlpXQUR6UTVyaHVIODdTV0tickZpNVAzMlJqRWFyX0J4OV9FcjNySTl2am4yOFdtZlJ0SDdMN0c3NW5id3RWdW9VTzdPelpCbkh5eU9rN0p1WFE3NmtGZXJ0aF80bEg2QkJyc1Y3OXZYVHctUnFweXM1RVdkSTlxeW1yME9GeHRHa2xzaUItOW5YRENtLUNxU3VqRng4bUdOdGFUQ01zdHdfdWMzYlRrNlRHd2pZS1JPV252RUx4MQ?oc=5"
-    },
-    {
-     "at": "2026-12-31T11:16+00:00",
-     "source": "Moomoo",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSTFNLU40U21TaTRYc1IzbmRqNFJpbDBlbFdoYk5OaTJvMDQtRnAybjh3R2JaVXhRbmJ6TDZwYk85UTZpdVRnM0Z5OEdyMzdWRFE2MUdMX1BrbzhYVFlmQ1RDenZnY3RlN24wUGZzLW03WDNrTVpyeDJUb1FfeEhrcHpMMVZxcm1zZzdVRkk4eHFqUmp0cVRqNUNXbUYxVUd5T0E?oc=5"
     }
    ]
   },
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 923억 달러, 1년 전보다 19% 늘었다. 최근 14일 관련 보도 8건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 923억 달러, 1년 전보다 19% 늘었다. 최근 14일 관련 보도 7건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-31T14:58+00:00",

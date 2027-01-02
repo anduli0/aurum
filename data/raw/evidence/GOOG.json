@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T14:01+09:00",
+ "at": "2027-01-02T10:03+09:00",
  "fin": {
   "annualOperatingRevenue": [
    [
@@ -600,14 +600,8 @@
    "links": []
   },
   "실적·가이던스": {
-   "n": 1,
-   "links": [
-    {
-     "at": "2026-12-28T19:06+00:00",
-     "source": "Longbridge",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ueVBsQnl1RU5zQTNYZTloTUZDdGxOVjlScklqSVlaWnkyWElnSWw1QlNiT1pyR0xQX19kMjNIRWRGQ25UemlERk1wQWcwTHNRekE?oc=5"
-    }
-   ]
+   "n": 0,
+   "links": []
   },
   "신기술·산업": {
    "n": 2,

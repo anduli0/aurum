@@ -428,7 +428,7 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 19억 달러. 최근 14일 관련 보도 8건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 19억 달러. 최근 14일 관련 보도 6건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-30T14:58+00:00",
@@ -450,8 +450,13 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 81억 달러, 매출의 23.4%. 최근 14일 관련 보도 32건을 분류했다.",
+   "note": "연구개발비 81억 달러, 매출의 23.4%. 최근 14일 관련 보도 29건을 분류했다.",
    "links": [
+    {
+     "at": "2027-01-01T11:37+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMGtISkp6czMxUHBXWjZKM2dpN3pCb2pIdkdsNFdOUHpLMFpoWl9mNk5ZZHY4R2t0cDlQM1V1S2NjODJNUFhydVdldl9WdFFJX0xBXzkxaERHUjItcXprYTVtaWthRDV4OVhFOTlVSW9nWXM4ZEFoTVRyQTRnR1JNM0NCR1JSZUlHT1lxVC1tQ0RsUU44TE1vSEY0RlVTZw?oc=5"
+    },
     {
      "at": "2026-12-31T21:07+00:00",
      "source": "Yahoo Finance",
@@ -461,18 +466,13 @@
      "at": "2026-12-31T14:25+00:00",
      "source": "The Globe and Mail",
      "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNTlpvWTVYaHMtRmpuZGRieWJ1RGZWNms1TmlnM2k0SG52dS1zY25NYUZBZTlUNmtwcTJyOHVpTHhxWXNCclZlcHZXWm96SHFXSnUzdk9YbGxEd1VfNXVSUm02SFBtWEh5Q1p3a2VBVWRUOVo3Z0JUbTM4d3B1WXo2Y2hhZTllZWFBQ2syQ292TkZhRkRBLUxMcEYxZVlYNExyU203S2VncmhSckI0UXJObEhJZnQ2SC1VbkpURFhXSjBmclExSmtnaW02Wkx5RW12Snl2QVFMdUF6c0NxeWNRcUFUTnJVQ3E4TFo3UFNMaUV2cFJOZGZSQTFicE1WaTktZ2lYQi1CMWtURm8taHI1RG4yTU9qUWl2WDdHMUVlNTNjal9MOTNGMzF3MFdjU0VsNDQ0OE0wdzZKUGVibk5YMXFfZzAwNFBiZGUxVWFPQQ?oc=5"
-    },
-    {
-     "at": "2026-12-31T14:05+00:00",
-     "source": "24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQMW9oMXVYNEFZZUhaSXo5bUZRazBPT2ZxdEZQbVl5clQ2cmRncXpLUTBtcm9WSUxIZHJSV2NZT1MySGJ3dUZRLTFzTlJSVUxYTlIzZkVCaWZjUm9vQ1pHOFZValNKZTVkWWdaSF9HSi1kOW1lMU82aWRJdFRMeXNUTUJBU3QxQjB1LXUyaXpkRXhmSm5xR1FuYUtrOFNndkxZRXYwaU5ROThHRWJMdnh1ZGtVdzFzcmtSdE1ZVWU0MS1yWTNpSV9YV3c0TVB1TnFScUgwV2ZIZFd4S0F6SWp4eDhhaEl6ckh0bE1DSkJjSEtGZGlSMlVnOXpPOUF5WDRjeWFYbGcxZHljai1ickNlWnpCRG1BS2Fl?oc=5"
     }
    ]
   },
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 134억 달러, 1년 전보다 45% 늘었다. 최근 14일 관련 보도 8건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 134억 달러, 1년 전보다 45% 늘었다. 최근 14일 관련 보도 6건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-29T19:51+00:00",
