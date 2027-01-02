@@ -421,12 +421,13 @@ export async function viewOrg(main) {
   const all = [...S.values()];
   const node = (s, extra = '') => `<span class="node" data-staff="${s.id}" role="button" tabindex="0">${face(s)}${esc(s.title)} <small>${esc(s.name)}</small>${extra}</span>`;
   // 팀 안의 위아래: 사수가 같은 묶음에 있으면 그 아래로 들어간다. 실장 아래 선임연구원과 연구원, 지사장 아래 지사 사람들
-  const rank3 = list => { const ids = new Set(list.map(s => s.id)), kids = i => list.filter(s => s.rel?.mentor === i), all_ = i => kids(i).flatMap(k => [k, ...all_(k.id)]), row = s => { const K = kids(s.id); return `<li>${node(s)}${K.length ? `<button class="pl" aria-expanded="false" aria-label="${esc(s.title)} 아래 ${all_(s.id).length}명 펼치기">+${all_(s.id).length}</button><ul class="rail" hidden>${K.map(row).join('')}</ul>` : ''}</li>`; }; return list.filter(s => !ids.has(s.rel?.mentor)).map(row).join(''); };
-  const group = (name, list, room) => `<li><details><summary><span class="node team">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
-    <ul class="rail">${rank3(list)}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
+  const more = (s, n, inner, open) => `<li>${node(s, `<button class="pl" aria-expanded="${!!open}" aria-label="${esc(s.title)} 아래 ${n}명 펼치고 접기">${open ? '−' : '+'}</button>`)}<ul class="rail" ${open ? '' : 'hidden'}>${inner}</ul></li>`;
+  const rank3 = (list, open) => { const ids = new Set(list.map(s => s.id)), kids = i => list.filter(s => s.rel?.mentor === i), row = s => { const K = kids(s.id); return K.length ? more(s, K.length, K.map(row).join(''), open) : `<li>${node(s)}</li>`; }; return list.filter(s => !ids.has(s.rel?.mentor)).map(row).join(''); };
+  const group = (name, list, room, open) => `<li><details><summary><span class="node team">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
+    <ul class="rail">${rank3(list, open)}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
   const by = f => all.filter(f);
   // 조직도: 회장 아래 본부·연구소·컴플라이언스를 한 판씩 두고, 판 안은 책임자마다 한 칸이다. 팀장이 이끄는 팀은 임원과 같은 줄에 두지 않는다
-  const team = (name, dept, room) => { const L = by(s => s.dept === dept); return L.length ? group(name, L, room) : ''; }, rail = L => `<ul class="rail">${L.join('')}</ul>`, under = (id, L) => S.get(id) ? `<li>${node(S.get(id))}${rail(L)}</li>` : L.join('');
+  const team = (name, dept, room) => { const L = by(s => s.dept === dept); return L.length ? group(name, L, room) : ''; }, rail = L => `<ul class="rail">${L.join('')}</ul>`, lead = (id, n, inner) => S.get(id) ? more(S.get(id), n, inner) : inner; // 책임자 한 줄, 누르면 그 아래
   const col = (id, L) => `<section>${S.get(id) ? node(S.get(id)) : `<span class="node team lead">${id}</span>`}${rail(L)}</section>`, board = (id, name, cols) => `<li><div class="org-b"><header>${node(S.get(id))}<span class="tag">${name}</span></header><div class="org-g">${cols.join('')}</div></div></li>`;
   // 순위: 파워, 평판, 스트레스. 평판과 스트레스는 전날 저녁까지의 사내 시뮬레이션 상태다
   let RANK = 'power';
@@ -460,8 +461,8 @@ export async function viewOrg(main) {
   const draw = k => {
     if (k === 'tree') {
       const desks = ['bigtech', 'semi', 'growth', 'consumer', 'health'], C = {
-        cio: [...desks.map(d => under('head_' + d, [group('종목팀', by(s => s.room === d + '_desk'), d + '_desk')])), team('미국 야간 데스크', '미국 야간', 'night_desk'), team('여론 분석팀', '여론 분석', 'sns_desk'), team('규제·뉴스 데스크', '규제·뉴스', 'reg_desk'), team('신종목발굴팀', '신종목발굴', 'scout_desk'), team('산업 동향 분석팀', '산업 동향 분석', 'industry_desk'), team('섹터 분석팀', '섹터 분석', 'sector_desk')],
-        ce: [under('head_macro', [group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk'), team('유가 분석팀', '유가 분석', 'oil_desk'), team('금·가상자산 분석팀', '금·가상자산 분석', 'alt_desk')])],
+        cio: [...desks.map(d => { const L = by(s => s.desk === d && s.id !== 'head_' + d && s.room?.startsWith(d + '_desk')); return lead('head_' + d, L.length, rank3(L)); }), /* 종목 하나가 팀 하나이고 그 팀을 이끄는 사람이 수석이다 */ team('미국 야간 데스크', '미국 야간', 'night_desk'), team('여론 분석팀', '여론 분석', 'sns_desk'), team('규제·뉴스 데스크', '규제·뉴스', 'reg_desk'), team('신종목발굴팀', '신종목발굴', 'scout_desk'), team('산업 동향 분석팀', '산업 동향 분석', 'industry_desk'), team('섹터 분석팀', '섹터 분석', 'sector_desk')],
+        ce: [lead('head_macro', by(s => s.room === 'macro_desk' || ['유가 분석', '금·가상자산 분석'].includes(s.dept)).length, [group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk'), team('유가 분석팀', '유가 분석', 'oil_desk'), team('금·가상자산 분석팀', '금·가상자산 분석', 'alt_desk')].join(''))],
         qh: [team('Quant', 'Quant', 'quant_room'), team('기술적분석팀', '기술적분석', 'ta_desk')],
         hr_0: [group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk'), team('정보공유팀', '정보공유', 'brief_desk'), team('기록연구팀', '기록연구', 'records_desk'), team('행정/서무', '행정/서무', 'ops_desk')],
         '부회장 직속': [group('부회장 비서실', by(s => s.room === 'vc_sec'), 'vc_sec'), team('클라이언트팀', '클라이언트', 'client_desk'), team('건물관리본부', '건물관리', 'facility_desk')],
@@ -489,7 +490,7 @@ export async function viewOrg(main) {
       `;
     if (k === 'rel') ob.innerHTML = relGraph(S);
   };
-  ob.addEventListener('click', e => { const b = e.target.closest('.pl'); if (!b) return; const u = b.nextElementSibling; u.hidden = !u.hidden; b.setAttribute('aria-expanded', !u.hidden); b.textContent = (u.hidden ? '+' : '−') + b.textContent.slice(1); });
+  ob.addEventListener('click', e => { const b = e.target.closest('.pl'); if (!b) return; e.stopPropagation(); const u = b.closest('li').querySelector(':scope > .rail'); u.hidden = !u.hidden; b.setAttribute('aria-expanded', !u.hidden); b.textContent = u.hidden ? '+' : '−'; }, true); // 플러스는 펼치기, 이름은 프로필
   bindTabs(main, draw); draw('tree'); keepTab(main);
   ob.addEventListener('keydown', e => { const n = e.target.closest('[data-staff]'); if (n && e.key === 'Enter') n.click(); });
 }

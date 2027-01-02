@@ -30,6 +30,7 @@ const LOOK = `
   P.querySelectorAll('details').forEach(d => d.open = true); P.querySelectorAll('.pl[aria-expanded=false]').forEach(b => b.click()); await new Promise(r => setTimeout(r, 120));
   const say = (k, t) => bad.push([k, String(t).replace(/\\s+/g, ' ').trim().slice(0, 60)]);
   P.querySelectorAll('.err').forEach(e => say('오류 글', e.textContent));
+  if ((document.querySelector('#main')?.innerText || '').trim().length < 12) say('빈 화면', '본문이 그려지지 않음');
   const u = P.innerText.replace(P.querySelector('.sc')?.innerText || '@@', '').match(/.{0,20}(undefined|NaN|\\[object Object).{0,20}/); if (u) say('깨진 값', u[0]);
   if (P.scrollWidth - P.clientWidth > 1) say('가로 넘침', P.scrollWidth - P.clientWidth + 'px');
   for (const s of P.querySelectorAll('.chart-box svg, figure svg, .gr svg')) { const v = s.viewBox.baseVal; if (!v || !v.width || !vis(s)) continue;
@@ -50,6 +51,7 @@ const found = new Map(); let n = 0;
 for (const [dev, w, h, mobile] of [['휴대폰', 390, 844, true], ['컴퓨터', 1280, 900, false]]) {
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
   await send('Runtime.enable'); await send('Page.enable'); await send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/` }); await sleep(3500);
+  for (const e of errs) found.set(dev + e, { key: [dev, '처음', '실행 오류', e].join('|'), dev, view: '처음', at: '#/', kind: '실행 오류', text: e.slice(0, 80) }); // 파일을 읽다 난 오류는 첫 화면에서만 난다
   for (const [hash, tabName] of VIEWS) {
     errs = []; await ev(`if (location.hash !== ${JSON.stringify(hash)}) location.hash = ${JSON.stringify(hash)}; return 1`); await sleep(tabName ? 900 : 1500);
     if (tabName) { await ev(`[...document.querySelectorAll('#page button')].find(b => b.textContent.trim() === ${JSON.stringify(tabName)})?.click(); return 1`); await sleep(900); }

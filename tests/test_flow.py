@@ -361,6 +361,35 @@ class OpinionTest(unittest.TestCase):
         self.assertEqual(re.findall(r"c >= (\d+) \? \['매수'.*?c <= -(\d+) \? \['매도'", js), [("15", "10")])
 
 
+class SignerTest(unittest.TestCase):
+    """결재선: 간부회의가 바꾼 날부터 따르고, 쓰거나 검토한 사람은 결재하지 않는다."""
+    def test_line(self):
+        import datetime as dt
+        import reform
+        R = {"head_semi": {"rank": "과장"}, "nvda_sr": {"rank": "수석 애널리스트"}}
+        p = {"kind": "결재선", "name": "노트는 과장 전결", "what": "종목 노트는 과장이 마지막으로 결재한다", "why": "빨리 내려고", "doc": "notes", "approver": "head_semi"}
+        self.assertEqual(reform.clean(p, "cio", R)["approver"], "head_semi")
+        self.assertIsNone(reform.clean({**p, "approver": "nvda_sr"}, "cio", R))
+        self.assertIsNone(reform.clean({**p, "doc": "daily"}, "cio", R))
+        with mock.patch.object(reform, "read_json", lambda f: {"notes": {"approver": "vc", "from": "2027-01-06"}}):
+            s = lambda d, *who: reform.signer("notes", "cio", dt.date(2027, 1, d), who)
+            self.assertEqual((s(5), s(6), s(6, "vc")), ("cio", "vc", "cio"))
+
+
+class DelayTest(unittest.TestCase):
+    """공사의 계획: 늦어지는 것은 예정일이 되어야 알려지고, 그 전에는 달력에 예정대로 보인다."""
+    def test_slip_is_told_on_due_day(self):
+        import datetime as dt
+        import works
+        p = {"name": "방", "kind": "가벽 설치", "room": "zz", "op": {"do": "wall"}, "crew": 5, "from": "2027-01-06", "to": "2027-01-08", "due": "2027-01-07", "late": "자재",
+             "steps": [{"d": "2027-01-04", "m": 600, "k": "공고"}, {"d": "2027-01-05", "m": 900, "k": "계약"}, {"d": "2027-01-08", "m": 1000, "k": "준공"}]}
+        at = lambda d, h: dt.datetime(2027, 1, d, h)
+        see = lambda d, now: [x[1] for x in works.agenda(dt.date(2027, 1, d), now, [p])]
+        self.assertEqual(see(8, at(6, 10)), ["방: 오늘부터 씁니다"])
+        self.assertEqual(see(8, at(7, 16)), ["방 준공 검사", "공사: 방"])
+        self.assertEqual((see(11, at(6, 10)), see(11, at(7, 16))), ([], ["방: 오늘부터 씁니다"]))
+
+
 class TieTest(unittest.TestCase):
     def test_close_and_rival_at_once(self):
         import society

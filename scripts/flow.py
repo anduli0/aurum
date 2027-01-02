@@ -82,6 +82,8 @@ def start(rid, kind, kind_name, title, author, body, sources, tickers, related, 
         if x and x["stage"] in STEP:
             write_json(ROOT / "_held" / p.name, {**x, "stage": "거둠"})
             p.unlink()
+    import reform
+    approver = reform.signer(kind, approver, now.date(), (author, reviewer))
     name, out = slot(now, edition_of(kind, rid, list(tickers)))
     plan = schedule(now, out)
     f = {

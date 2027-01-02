@@ -215,7 +215,7 @@ async function news(el, D, P, S) {
     reactions(b);
     b.querySelectorAll('[data-iv]').forEach(async v => { // 면접 녹화: 이용자가 보는 것이다. 단추를 누르면 팝업으로 재생한다
       const x = await api(`interviews/${v.dataset.iv}.json`).catch(() => null); if (!x) return v.remove();
-      v.innerHTML = `<b>${esc(x.where)}</b><span>${x.rounds.map((_, i) => `<button class="btn sm" data-r="${i}">▶ ${i ? '임원 면접' : '2차 면접'}</button>`).join('')}</span>`;
+      const won = (x.rounds[1]?.with || []).length - 1, all = +(n.title.match(/직원 (\d+)명/)?.[1] || 0); v.innerHTML = `<b>${esc(x.where)}${won > 0 && all > won ? `<small class="iv-n">합격 ${all}명 가운데 ${won}명이 나온 한 조의 녹화입니다. 나머지 ${all - won}명은 다른 조에서 봤습니다.</small>` : ''}</b><span>${x.rounds.map((_, i) => `<button class="btn sm" data-r="${i}">▶ ${i ? '임원 면접' : '2차 면접'}</button>`).join('')}</span>`;
       const SS = new Map([...S, ...x.cast.map(c => [c.id, c])]);
       v.querySelectorAll('[data-r]').forEach(k => k.onclick = async () => { const r = x.rounds[+k.dataset.r]; playMeeting(r, SS, { title: r.title, minutes: r.minutes, room: await roomName(r.target), kind: '면접 녹화', head: '면접 기록', cand: new Set(x.cast.map(c => c.id)) }); });
     });

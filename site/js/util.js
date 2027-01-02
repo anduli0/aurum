@@ -468,7 +468,8 @@ export function messenger(el, M, S, me = null) {
 // 보는 사람이 남기는 공감과 댓글. shortcut: 정적 사이트라 이 기기에만 저장된다. 모두가 함께 보게 하려면 저장 서버가 필요하다
 // 공감과 댓글은 사내 직원들이 한다 (보는 사람이 쓰는 칸이 아니다). 그 수만 보여 준다
 export function reactions(root) {
-  root.querySelectorAll('[data-react]').forEach(el => { const l = el.dataset.likes, c = el.dataset.comments; el.innerHTML = l != null ? `<div class="rx"><span>공감 ${+l}</span>${+c ? `<span>댓글 ${+c}</span>` : ''}</div>` : ''; });
+  root.querySelectorAll('[data-react]').forEach(el => { const l = el.dataset.likes, c = el.dataset.comments; el.innerHTML = l != null ? `<div class="rx"><span>공감 ${+l}</span>${+c ? `<button aria-expanded="false">댓글 ${+c}</button>` : ''}</div>` : '';
+    const cm = el.previousElementSibling, b = el.querySelector('button'); if (!b || !cm?.classList.contains('cm')) return; cm.hidden = true; el.after(cm); b.onclick = () => { cm.hidden = !cm.hidden; b.setAttribute('aria-expanded', !cm.hidden); }; });
 }
 
 // 결재 도장에 새길 글자: 각자 맡은 역할. 개인 리포트는 과장이 전결한다. 예전 리포트의 단계 이름도 같은 역할로 읽는다

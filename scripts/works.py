@@ -316,17 +316,21 @@ def away(D):
 
 def agenda(day, now, L=None):
     """사내 달력에 올리는 그날의 공사 일정 [(분, 제목, 길이, 방, 사람 수)]. 아직 알리지 않은 앞날은 적지 않는다: 개찰은 공고한 뒤, 공사 기간은 계약한 뒤에 나온다."""
+    from needs import workday
     iso, at, out = day.isoformat(), now.strftime("%Y-%m-%d %H:%M"), []
     for p in ledger() if L is None else L:
+        p = {**p, "to": told(p, at), "steps": [{**x, "d": told(p, at)} if x["k"] == "준공" else x for x in p["steps"]]}
         when = {s["k"]: f"{s['d']} {s['m'] // 60:02d}:{s['m'] % 60:02d}" for s in p["steps"]}
-        told = lambda k: p["kind"] == "옥상정원" or when.get(k, "9") <= at  # 옥상정원은 여는 날을 미리 정해 알렸다
+        known = lambda k: p["kind"] == "옥상정원" or when.get(k, "9") <= at  # 옥상정원은 여는 날을 미리 정해 알렸다
         for s in p["steps"]:
-            if s["d"] == iso and s["k"] in ("공고", "개찰", "계약", "준공") and (when[s["k"]] <= at or told("공고" if s["k"] == "개찰" else "계약")):
+            if s["d"] == iso and s["k"] in ("공고", "개찰", "계약", "준공") and (when[s["k"]] <= at or known("공고" if s["k"] == "개찰" else "계약")):
                 out.append((s["m"], f"{p['name']} {({'공고': '견적 요청', '개찰': '견적 개봉', '계약': '업체 계약', '준공': '준공 검사'})[s['k']]}", 15, None, 0))
-        if p["from"] <= iso <= p["to"] and day.weekday() < 5 and told("계약"):
+        if p["from"] <= iso <= p["to"] and day.weekday() < 5 and known("계약"):
             if p["kind"] in SHUT and any(s.get("room") == p["room"] for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]):
                 out.append((9 * 60 + 20, "일부는 빌린 회의실에서 근무", 485, None, 0))
             out.append((9 * 60 + 30, f"공사: {p['name']}", 420, p["room"] if p["op"]["do"] in ("wall", "unwall", "widen", "none") else None, p["crew"]))
+        if p["kind"] != "옥상정원" and known("계약") and workday(dt.date.fromisoformat(p["to"]), 1) == day:
+            out.append((9 * 60, f"{p['name']}: 오늘부터 씁니다", 0, None, 0))
     return out
 
 
@@ -390,10 +394,21 @@ def open_(x, day, m, S, L):
         t(workday(day, 1) if late else day, 10 * 60 if late else m + 110, "계약")
         go = workday(day, 2 if late else 1)
     end = workday(go, win["days"] - 1)
-    t(go, 9 * 60 + 30, "착공"), t(end, 16 * 60 + 40, "준공")
     r = rng("built", pid)
+    due, slip = end, r.choices((0, 1, 2), (70 + 25 * q, 20 - 10 * q, 8 - 6 * q))[0] if size != "작은 공사" else 0  # 계획은 지키려고 하지만 솜씨가 모자란 업체일수록 늦어질 때가 있다 (오너: 반드시 지켜지지는 않는 것이 현실)
+    end = workday(due, slip) if slip else due
+    t(go, 9 * 60 + 30, "착공"), t(end, 16 * 60 + 40, "준공")
     return {"id": pid, "kind": x["kind"], "size": size, "room": x["room"], "name": x["name"], "why": x["why"].rstrip("."), "who": x["who"], "via": x["via"], "op": x["op"], "decided": day.isoformat(), "method": how, "method_why": why, "bids": B, "pick": by, "firm": win["firm"], "price": win["price"], "days": win["days"],
-            "from": go.isoformat(), "to": end.isoformat(), "crew": {"작은 공사": 3, "보통 공사": 5, "큰 공사": 8}[size], "steps": step, "score": max(55, min(98, round(100 * q + r.uniform(-9, 12)))), "done": None}
+            "from": go.isoformat(), "to": end.isoformat(), "due": due.isoformat(), **({"late": r.choice(LATE)} if slip else {}), "crew": {"작은 공사": 3, "보통 공사": 5, "큰 공사": 8}[size], "steps": step, "score": max(55, min(98, round(100 * q + r.uniform(-9, 12)))), "done": None}
+
+
+LATE = ("철거해 보니 도면에 없던 배관이 나왔다", "주문한 자재가 늦게 들어왔다", "벽 안의 전선을 옮기는 데 시간이 더 걸렸다", "마감이 고르지 않아 다시 하기로 했다")
+
+
+def told(p, at):
+    """지금(at: "YYYY-MM-DD HH:MM") 알려진 준공일. 늦어진다는 것은 예정일 오후 세 시에 알린다"""
+    due = p.get("due", p["to"])
+    return p["to"] if at >= f"{due} 15:00" else due
 
 
 # ---------- 하루 ----------
@@ -420,6 +435,10 @@ def step(D):
                 scene(D, p, s, T)
         if p["from"] <= iso <= p["to"] and p["kind"] != "옥상정원":
             watch(D, p, T, iso)
+        if p.get("late") and iso == p["due"]:
+            d = lambda v: f"{int(v[5:7])}월 {int(v[8:])}일"
+            D.say(15 * 60, "공사", f"[공사] {p['name']}: 오늘 끝내려던 공사가 {d(p['to'])}로 늦어졌다. {p['late']}.", T[:1])
+            D.notices.append({"t": f"{iso}T15:00+09:00", "cat": "공간", "title": f"[건물관리] {p['name']} 준공이 늦어집니다", "body": f"{p['late']}. 오늘로 잡았던 준공 검사를 {d(p['to'])}로 미룹니다. 불편을 드려 죄송합니다.", "ref": "#/company?tab=build"})
 
 
 def scene(D, p, s, T):
@@ -462,8 +481,9 @@ def scene(D, p, s, T):
             D.memo(m + 14, L_[-1], lead, "Re: [결재] 공사 계약", "승인합니다. 안전부터 챙기시고, 준공 검사는 직접 하세요.")
         if p["size"] != "큰 공사" and len(p["bids"]) == 1 and p["size"] == "보통 공사" and "comp_2" in S:
             D.memo(m + 20, "comp_2", lead, "수의계약 사유 확인", f"입찰을 거치지 않은 까닭을 확인했습니다. {p['method_why']}. 기록에 붙여 두겠습니다.")
+        from needs import workday
         d = lambda v: f"{int(v[5:7])}월 {int(v[8:])}일"
-        post(f"{p['name']} 공사 안내", f"{josa(firm, '이', '가')} 맡아 {d(p['from'])}" + ("부터 " + d(p["to"]) + "까지" if p["to"] != p["from"] else " 하루 동안") + f" 공사한다. 시간은 09:30부터 16:30까지다. 건물관리본부가 현장을 지킨다. 계약 방식은 {p['method']}, 금액은 {won(p['price'])}이다.")
+        post(f"{p['name']} 공사 안내", f"{josa(firm, '이', '가')} 맡아 {d(p['from'])}" + ("부터 " + d(p.get("due", p["to"])) + "까지" if p.get("due", p["to"]) != p["from"] else " 하루 동안") + f" 공사한다. {d(p.get('due', p['to']))} 오후에 준공 검사를 하고 {d(workday(dt.date.fromisoformat(p.get('due', p['to'])), 1).isoformat())}부터 쓸 계획이다. 시간은 09:30부터 16:30까지다. 건물관리본부가 현장을 지킨다. 계약 방식은 {p['method']}, 금액은 {won(p['price'])}이다.")
         if "hr_3" in S:  # 날짜가 정해지면 HR이 사내 달력에 올린다 (2027-01-02 오너 지시)
             D.dm(m + 24, lead, "hr_3", [(lead, f"{p['name']} 공사 날짜가 정해졌습니다. {d(p['from'])}에 시작합니다."), ("hr_3", "사내 달력에 올리고, 그동안 자리를 옮길 분이 있는지 제가 챙길게요.")])
         say(f"{josa(firm, '과', '와')} 계약했다. {won(p['price'])}, {p['method']}." + (f" {S[L_[-1]]['title']} 결재." if L_ else " 본부장 전결."), L_)
@@ -536,6 +556,9 @@ def export():
     now, flat = now_kst(), _flat()
     out = []
     for p in reversed(ledger()):
+        at = now.strftime("%Y-%m-%d %H:%M")
+        slow = p.get("late") if told(p, at) != p.get("due", p["to"]) else None
+        p = {**p, "to": told(p, at), "steps": [{**x, "d": told(p, at)} if x["k"] == "준공" else x for x in p["steps"]]}
         seen = [s for s in p["steps"] if f"{s['d']} {s['m'] // 60:02d}:{s['m'] % 60:02d}" <= now.strftime("%Y-%m-%d %H:%M")]
         if not seen:
             continue
@@ -543,7 +566,7 @@ def export():
         open_bid = "개찰" in K or "계약" in K  # 아직 열지 않은 견적은 보이지 않는다
         fid = p["op"].get("floor") or (flat.get(p["room"]) or ("",))[0]
         near = next((r[1] for f in company.plan_floors(rooms()) if f[0] == fid for r in reversed(f[3]) if r[0] == p["op"].get("row")), None)
-        out.append({**{k: p[k] for k in ("id", "kind", "size", "name", "why", "via", "who", "decided", "method", "method_why", "crew")}, "floor": fid, "room": p["room"], "near": near, "do": p["op"]["do"], "steps": p["steps"], "now": seen[-1]["k"], "from": p["from"] if "계약" in K else None, "to": p["to"] if "계약" in K else None,
+        out.append({**{k: p[k] for k in ("id", "kind", "size", "name", "why", "via", "who", "decided", "method", "method_why", "crew")}, "floor": fid, "room": p["room"], "near": near, "do": p["op"]["do"], "steps": p["steps"], "now": seen[-1]["k"], "from": p["from"] if "계약" in K else None, "to": p["to"] if "계약" in K else None, "due": p.get("due", p["to"]) if "계약" in K else None, "open": None if p["kind"] == "옥상정원" or "계약" not in K else __import__("needs").workday(dt.date.fromisoformat(p["to"]), 1).isoformat(), "late": slow,
                     **({"bids": p["bids"], "pick": p["pick"]} if open_bid else {}), **({"firm": p["firm"], "price": p["price"], "days": p["days"]} if "계약" in K else {}), **({"score": p["score"]} if "준공" in K else {})})
     write_json(API / "org" / "works.json", out)
     return len(out)

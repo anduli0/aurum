@@ -61,7 +61,7 @@ def _intro(p, k=0):
 def make(rid, t, room, title, where, panel, line, won, lost, S, n_pool, n_short, dur=25):
     """won: 합격자 [(자리 이름, 신원)], lost: 떨어진 사람 신원들. 돌려주는 것: 녹화 두 편"""
     r = rng("interview", rid)
-    show, job = won[:2], _q(won[0][0])
+    show, job = won[:3], _q(won[0][0])  # 한 조는 네 명까지다: 합격자 셋과 떨어진 사람 하나
     sup, k0 = job[0][0] in SUPPORT, r.randrange(3)
     cand = [(f"c{k}", p, True) for k, (_, p) in enumerate(show)] + [(f"x{k}", p, False) for k, p in enumerate(lost[:1])]
     r.shuffle(cand)

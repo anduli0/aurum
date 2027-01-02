@@ -13,10 +13,21 @@ from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
 
 PATH, MEET = DATA / "society" / "reforms.json", DATA / "society" / "meetings.json"
-KINDS = ("팀 신설", "팀 분리", "팀 통합", "회의 신설", "회의 폐지", "제도")
+KINDS = ("팀 신설", "팀 분리", "팀 통합", "회의 신설", "회의 폐지", "제도", "결재선")
 CORE = re.compile(r"원장|지난 기록|면책|비밀값|토큰|개인정보|연락처|공개 범위|저장소|유료|결제|예측 산식|방법 계약")
 VOTE = ("vc", "hr_0", "cio", "ce", "qh", "audit_head", "lab_head")
 M0 = 16 * 60 + 20
+
+
+DOCS = {"notes": "종목 예측 노트", "industry": "산업 리포트", "trends": "유가·거시·발언 보고", "quant": "퀀트 일보"}  # 결재선을 바꿀 수 있는 글
+SIGNER = ("회장", "부회장", "C-Level", "과장")
+LINES = DATA / "society" / "lines.json"
+
+
+def signer(kind, default, day, people=()):
+    """그 글을 마지막으로 결재할 사람. 간부회의가 바꾸었으면 그 사람, 아니면 지금까지의 사람. 쓰거나 검토한 사람은 결재하지 않는다"""
+    x = (read_json(LINES) or {}).get(kind)
+    return x["approver"] if x and x["from"] <= day.isoformat() and x["approver"] not in people else default
 
 
 def ledger():
@@ -30,6 +41,10 @@ def clean(p, i, roster):
     if CORE.search(" ".join(str(p.get(k) or "") for k in ("name", "what"))):
         return None
     x = {"kind": p["kind"], "name": str(p["name"])[:20], "what": str(p["what"])[:200], "why": str(p["why"])[:200]}
+    if p["kind"] == "결재선":  # 어느 글을 누가 마지막으로 결재하는가. 통합 리포트는 정관이 회장으로 정해 두었다
+        if p.get("doc") not in DOCS or (roster.get(p.get("approver")) or {}).get("rank") not in SIGNER:
+            return None
+        x |= {"doc": p["doc"], "approver": p["approver"]}
     if p["kind"] == "팀 신설":
         roles = [str(t).strip()[:24] for t in p.get("roles") or [] if str(t).strip()][:6]
         if len(roles) < 2:
@@ -68,7 +83,7 @@ def vote(D, i, x, used=()):
     tired = sum(a["stress"] for a in A.values()) / max(1, len(A)) > .4
     r = (D.st.get("rel") or {}).get("|".join(sorted((i, x["by"])))) or {}
     v += (r.get("aff", 50) - 50) / 250 - r.get("riv", 0) / 400  # 사이도 표에 섞인다
-    k, recent = {"팀 신설": "사람", "팀 분리": "사람", "회의 신설": "회의", "회의 폐지": "덜기", "팀 통합": "덜기", "제도": "제도"}[x["kind"]], 0
+    k, recent = {"팀 신설": "사람", "팀 분리": "사람", "회의 신설": "회의", "회의 폐지": "덜기", "팀 통합": "덜기", "제도": "제도", "결재선": "제도"}[x["kind"]], 0
     if k == "사람":
         recent = x["kind"] == "팀 신설" and sum(y["ok"] and y["kind"] == "팀 신설" and (D.day - dt.date.fromisoformat(y["date"])).days < 30 for y in ledger())
         v += (.12 if tired else -.03) - .15 * recent
@@ -119,7 +134,7 @@ def step(D):
           dlg=[["A", f"{x['name']} 안건을 들어 봅시다."], [at, x["what"][:60]], [at, x["why"][:60]], [str(att.index(a["who"])), a["say"]], [str(att.index(b["who"])), b["say"]], ["A", "찬성이 많습니다. 그렇게 합시다. 바뀌는 것을 빠짐없이 적어 두세요." if x["ok"] else "오늘은 접어 둡시다. 나온 걱정에 답을 달아 다시 가져오세요."]])
     n, k = sum(v["ok"] for v in x["votes"]), len(x["votes"])
     t = f"{iso}T{(M0 + 35) // 60:02d}:{(M0 + 35) % 60:02d}+09:00"
-    after = {"팀 신설": "방 공사와 채용을 시작한다.", "팀 분리": "이번 주 금요일 HR이 사람을 나눈다.", "팀 통합": "이번 주 금요일 HR이 시행한다.", "회의 신설": "다음 주부터 일정표에 넣는다.", "회의 폐지": "다음 주부터 열지 않는다.", "제도": "오늘부터 시행하고 사규에 적는다."}[x["kind"]]
+    after = {"팀 신설": "방 공사와 채용을 시작한다.", "팀 분리": "이번 주 금요일 HR이 사람을 나눈다.", "결재선": "다음 근무일에 여는 글부터 새 결재선을 따른다.", "팀 통합": "이번 주 금요일 HR이 시행한다.", "회의 신설": "다음 주부터 일정표에 넣는다.", "회의 폐지": "다음 주부터 열지 않는다.", "제도": "오늘부터 시행하고 사규에 적는다."}[x["kind"]]
     D.notices.append({"t": t, "cat": "개편", "title": f"[간부회의] {x['name']} {'의결' if x['ok'] else '부결'}", "pin": (D.day + dt.timedelta(days=3)).isoformat() if x["ok"] else None,
                       "body": f"{S[i]['title']}의 발의다. {x['what'].rstrip('.')}. 까닭: {x['why'].rstrip('.')}. 찬성 {n}명({names(True)}), 반대 {k - n}명({names(False)}). " + (after if x["ok"] else "나온 걱정을 풀어 다시 올릴 수 있다.")})
     D.say(M0 + 35, "개편", f"[간부회의] {josa(x['name'], '을', '를')} 찬성 {n}, 반대 {k - n}{'으로' if (k - n) % 10 in (0, 3, 6) else '로'} {'의결했다' if x['ok'] else '부결했다'}. {x['kind']}, 발의 {S[i]['title']}.", [i, "chairman"])
@@ -141,6 +156,8 @@ def carry(D, x):
         write_json(MEET, (read_json(MEET) or []) + [{"do": "add", "title": x["name"], "wd": x["wd"], "m": x["m"], "dur": x["dur"], "chair": x["by"], "members": x["members"], "from": workday(D.day, 1).isoformat(), "id": x["id"]}])
     elif x["kind"] == "회의 폐지":
         write_json(MEET, (read_json(MEET) or []) + [{"do": "drop", "title": x["name"], "from": workday(D.day, 1).isoformat(), "id": x["id"]}])
+    elif x["kind"] == "결재선":
+        write_json(LINES, {**(read_json(LINES) or {}), x["doc"]: {"approver": x["approver"], "from": workday(D.day, 1).isoformat(), "id": x["id"]}})
     elif x["kind"] == "제도":
         rulebook._put(rulebook.LEDGER, {"id": f"{x['id']}-reform", "at": f"{iso}T{(M0 + 35) // 60:02d}:{(M0 + 35) % 60:02d}+09:00", "book": "work", "article": x["name"], "text": [x["what"]], "why": x["why"], "by": x["by"], "sign": "간부회의 의결, 회장 결재"})
 
