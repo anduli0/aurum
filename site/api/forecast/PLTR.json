@@ -721,39 +721,80 @@
   },
   {
    "item": "무엇으로 버는가",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "2026년 3분기에 팔란티어의 미국 상업 매출은 9.8억 달러로 148% 늘어 미국 정부 매출 9.5억 달러를 처음 넘어섰다. 총매출은 23.1억 달러로 처음 20억 달러를 넘었다. 버는 무게중심이 정부 계약에서 기업 고객으로 옮겨 오는 중이다. 정부 예산의 박자에 덜 묶이는 것은 반갑지만, 기업 쪽이 꺾이면 전체 숫자가 가장 먼저 흔들리는 자리가 되기도 한다. 그래도 당분간은 이 속도가 이어질 쪽에 무게를 둔다. 2026년 3분기에 미국 상업 신규 계약 총가치(TCV)는 14.6억 달러로 11% 늘었고, 미국 상업 잔여 계약 가치(RDV)는 65.2억 달러로 79% 늘었다. 같은 분기 총매출 성장률은 96% 였다. 매출은 쌓아 둔 계약이 풀리며 빠르게 크지만, 새로 따내는 계약의 증가 폭은 그보다 훨씬 작다. 매출 성장이 서서히 계약 성장 쪽으로 수렴할 수 있다는 신호라, 담당자는 확신을 한 칸 낮춰서 본다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/02/palantir-pltr-earnings-q3-2026.html"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Business Wire(Finviz 게재)",
+     "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+    }
+   ]
   },
   {
    "item": "기술과 제품",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "2026년 3분기 발표문에서 카프 CEO는 Foundry 와 Ontology, 그리고 미세조정한 오픈 웨이트 모델을 얹은 AIP 를 하나로 엮인 제품군으로 내세우며 소버린 AI 수요에 맞는 제품이라고 말했다. 제품이 따로 노는 도구가 아니라 데이터 정리와 업무 흐름, 모델을 한자리에서 묶는 구조라 한번 들이면 옮기기 어렵다. 다만 오픈 웨이트 모델이 빠르게 좋아지므로 모델 자체는 차별이 되기 어렵고, 업무 흐름에 얼마나 깊이 박히느냐가 승부다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Business Wire(Finviz 게재)",
+     "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+    }
+   ]
   },
   {
    "item": "수요와 공급 전망",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "팔란티어 회사는 2026년 3분기 발표에서 4분기 매출을 26.5억~26.5억 달러로, 2026년 전체 매출을 85.3억~85.3억 달러로 올려 잡았다. 미국 상업 매출은 35.6억 달러를 넘을 것으로 내다봤다. 회사가 스스로 낸 전망이라 보수적으로 잡는 버릇을 감안해도 수요는 공급을 앞서 있다. 병목은 주문이 아니라 현장에 배치하는 속도이고, 그래서 가격을 깎아 판매량을 늘리는 쪽보다 계약 규모가 커지는 쪽으로 숫자가 움직일 것이다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Business Wire(Finviz 게재)",
+     "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations"
+    }
+   ]
   },
   {
    "item": "고객 반응",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "2026년 3월까지 넉 달 사이 메이븐 사용량이 두 배가 되었고 열두 달 전과 견주면 4x 라고 최고매출책임자가 밝혔다. 카프는 미국에서 가장 큰 문제가 수요를 다 맞추지 못하는 것이라고 말했다. 쓰는 쪽이 먼저 늘려 달라고 하는 모양이라 해지 걱정은 작다. 다만 수요를 못 맞춘다는 말은 배치할 인력과 속도가 매출의 천장이 될 수 있다는 뜻이기도 하다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2026/06/29/palantir-just-secured-the-u-s-armys-biggest-data-overhaul/"
+    }
+   ]
   },
   {
    "item": "경쟁",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "2026년 8월 13일 데이터브릭스는 2분기에 80% 넘게 성장하며 연환산 매출이 70억 달러를 넘었고, 연 100만 달러 넘게 쓰는 고객이 1,000곳을 넘는다고 밝혔다. 같은 기업 데이터 위에서 AI를 파는 경쟁자가 비슷한 속도로 크고 있다. 팔란티어는 현장 업무에 곧바로 붙는 운영 제품에서 이기고, 엔지니어가 직접 조립하는 개방형 플랫폼에서는 밀리는 그림이다. 겹치는 고객이 많아 대체보다 예산을 나눠 갖는 쪽이 현실적이다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Databricks",
+     "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales"
+    }
+   ]
   },
   {
    "item": "경영진의 추진력",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "2026년 보도에 따르면 메이븐은 실험 사업에서 정규 사업(program of record)으로 바뀌었고, 육군과는 100억 달러 규모 계약이 이어지고 있다. 경영진이 내건 약속은 전장 데이터의 운영체제가 되겠다는 것이었고, 정규 사업 지정과 육군 계약 통합은 그것이 제도로 굳어졌다는 증거다. 다만 상한 금액이 곧 매출은 아니므로 실제 집행 속도가 다음에 확인할 대상이다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Business Today",
+     "url": "https://www.businesstoday.in/amp/world/story/just-ask-our-enemies-trump-praises-palantir-as-project-maven-becomes-us-militarys-backbone-525185-2026-04-10"
+    }
+   ]
   },
   {
    "item": "산업 동향",
@@ -819,27 +860,110 @@
  "business": [
   {
    "part": "무엇으로 버는가",
-   "items": []
+   "items": [
+    {
+     "part": "sells",
+     "fact": "2026년 3분기에 팔란티어의 미국 상업 매출은 9.8억 달러로 148% 늘어 미국 정부 매출 9.5억 달러를 처음 넘어섰다. 총매출은 23.1억 달러로 처음 20억 달러를 넘었다.",
+     "read": "버는 무게중심이 정부 계약에서 기업 고객으로 옮겨 오는 중이다. 정부 예산의 박자에 덜 묶이는 것은 반갑지만, 기업 쪽이 꺾이면 전체 숫자가 가장 먼저 흔들리는 자리가 되기도 한다. 그래도 당분간은 이 속도가 이어질 쪽에 무게를 둔다.",
+     "name": "팔란티어 3분기 실적, 미국 상업 매출이 정부 추월",
+     "publisher": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/02/palantir-pltr-earnings-q3-2026.html",
+     "by": "pltr_biz",
+     "on": "2027-01-02",
+     "h": "19ce552baba6"
+    },
+    {
+     "part": "sells",
+     "fact": "2026년 3분기에 미국 상업 신규 계약 총가치(TCV, 신규 계약의 전체 금액)는 14.6억 달러로 11% 늘었고, 미국 상업 잔여 계약 가치(RDV, 계약됐지만 아직 매출로 잡히지 않은 금액)는 65.2억 달러로 79% 늘었다. 같은 분기 총매출 성장률은 96% 였다.",
+     "read": "매출은 쌓아 둔 계약이 풀리며 빠르게 크지만, 새로 따내는 계약의 증가 폭은 그보다 훨씬 작다. 매출 성장이 서서히 계약 성장 쪽으로 수렴할 수 있다는 신호라, 담당자는 확신을 한 칸 낮춰서 본다.",
+     "name": "Palantir Q3 2026 실적 발표문",
+     "publisher": "Business Wire(Finviz 게재)",
+     "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations",
+     "by": "pltr_biz",
+     "on": "2027-01-02",
+     "h": "f334ddb1de94"
+    }
+   ]
   },
   {
    "part": "기술과 제품",
-   "items": []
+   "items": [
+    {
+     "part": "tech",
+     "fact": "2026년 3분기 발표문에서 카프 CEO는 Foundry 와 Ontology(팔란티어에서 데이터를 업무 개념으로 엮는 기능), 그리고 미세조정한 오픈 웨이트 모델(내려받아 쓸 수 있게 공개된 AI 모델)을 얹은 AIP(팔란티어의 기업용 AI 플랫폼) 를 하나로 엮인 제품군으로 내세우며 소버린 AI(한 나라가 자체 통제하는 AI) 수요에 맞는 제품이라고 말했다.",
+     "read": "제품이 따로 노는 도구가 아니라 데이터 정리와 업무 흐름, 모델을 한자리에서 묶는 구조라 한번 들이면 옮기기 어렵다. 다만 오픈 웨이트 모델이 빠르게 좋아지므로 모델 자체는 차별이 되기 어렵고, 업무 흐름에 얼마나 깊이 박히느냐가 승부다.",
+     "name": "Palantir Q3 2026 실적 발표문(CEO 발언)",
+     "publisher": "Business Wire(Finviz 게재)",
+     "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations",
+     "by": "pltr_biz",
+     "on": "2027-01-02",
+     "h": "570f6b11540c"
+    }
+   ]
   },
   {
    "part": "수요와 공급 전망",
-   "items": []
+   "items": [
+    {
+     "part": "demand",
+     "fact": "팔란티어 회사는 2026년 3분기 발표에서 4분기 매출을 26.5억~26.5억 달러로, 2026년 전체 매출을 85.3억~85.3억 달러로 올려 잡았다. 미국 상업 매출은 35.6억 달러를 넘을 것으로 내다봤다.",
+     "read": "회사가 스스로 낸 전망이라 보수적으로 잡는 버릇을 감안해도 수요는 공급을 앞서 있다. 병목은 주문이 아니라 현장에 배치하는 속도이고, 그래서 가격을 깎아 판매량을 늘리는 쪽보다 계약 규모가 커지는 쪽으로 숫자가 움직일 것이다.",
+     "name": "Palantir Q3 2026 실적 발표문(전망)",
+     "publisher": "Business Wire(Finviz 게재)",
+     "url": "https://finviz.com/news/413533/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations",
+     "by": "pltr_biz",
+     "on": "2027-01-02",
+     "h": "3c4c63d3b968"
+    }
+   ]
   },
   {
    "part": "고객 반응",
-   "items": []
+   "items": [
+    {
+     "part": "people",
+     "fact": "2026년 3월까지 넉 달 사이 메이븐(미군이 쓰는 팔란티어의 전장 정보 분석 AI) 사용량이 두 배가 되었고 열두 달 전과 견주면 4x 라고 최고매출책임자가 밝혔다. 카프는 미국에서 가장 큰 문제가 수요를 다 맞추지 못하는 것이라고 말했다.",
+     "read": "쓰는 쪽이 먼저 늘려 달라고 하는 모양이라 해지 걱정은 작다. 다만 수요를 못 맞춘다는 말은 배치할 인력과 속도가 매출의 천장이 될 수 있다는 뜻이기도 하다.",
+     "name": "팔란티어, 육군 데이터 개편을 따내다",
+     "publisher": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2026/06/29/palantir-just-secured-the-u-s-armys-biggest-data-overhaul/",
+     "by": "pltr_biz",
+     "on": "2027-01-02",
+     "h": "dbde7195ee8c"
+    }
+   ]
   },
   {
    "part": "경쟁",
-   "items": []
+   "items": [
+    {
+     "part": "rival",
+     "fact": "2026년 8월 13일 데이터브릭스(기업 데이터와 AI 플랫폼을 파는 미국 회사)는 2분기에 80% 넘게 성장하며 연환산(짧은 기간 실적을 일 년치로 늘려 계산한 값) 매출이 70억 달러를 넘었고, 연 100만 달러 넘게 쓰는 고객이 1,000곳을 넘는다고 밝혔다.",
+     "read": "같은 기업 데이터 위에서 AI를 파는 경쟁자가 비슷한 속도로 크고 있다. 팔란티어는 현장 업무에 곧바로 붙는 운영 제품에서 이기고, 엔지니어가 직접 조립하는 개방형 플랫폼에서는 밀리는 그림이다. 겹치는 고객이 많아 대체보다 예산을 나눠 갖는 쪽이 현실적이다.",
+     "name": "Databricks Grows >80% YoY, Surpasses $7B Revenue Run-Rate",
+     "publisher": "Databricks",
+     "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-grows-80-yoy-surpasses-7b-revenue-run-rate-scales",
+     "by": "pltr_biz",
+     "on": "2027-01-02",
+     "h": "d1645b202d1f"
+    }
+   ]
   },
   {
    "part": "경영진의 추진력",
-   "items": []
+   "items": [
+    {
+     "part": "boss",
+     "fact": "2026년 보도에 따르면 메이븐은 실험 사업에서 정규 사업(program of record, 군이 예산에 올려 계속 사 주는 정식 사업)으로 바뀌었고, 육군과는 100억 달러 규모 계약이 이어지고 있다.",
+     "read": "경영진이 내건 약속은 전장 데이터의 운영체제가 되겠다는 것이었고, 정규 사업 지정과 육군 계약 통합은 그것이 제도로 굳어졌다는 증거다. 다만 상한 금액이 곧 매출은 아니므로 실제 집행 속도가 다음에 확인할 대상이다.",
+     "name": "메이븐이 미군의 중추가 되다",
+     "publisher": "Business Today",
+     "url": "https://www.businesstoday.in/amp/world/story/just-ask-our-enemies-trump-praises-palantir-as-project-maven-becomes-us-militarys-backbone-525185-2026-04-10",
+     "by": "pltr_biz",
+     "on": "2027-01-02",
+     "h": "2e0294df5eb9"
+    }
+   ]
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

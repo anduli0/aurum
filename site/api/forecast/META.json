@@ -897,7 +897,7 @@
    "items": [
     {
      "part": "sells",
-     "fact": "2026년 3분기 Family of Apps 매출은 641.6억 달러이고 이 중 광고가 630.6억 달러다(전년 같은 분기 500.8억). Reality Labs 매출은 4.4억 달러에 영업손실 41.3억 달러였다.",
+     "fact": "2026년 3분기 Family of Apps(메타의 페이스북과 인스타그램 등 앱 사업) 매출은 641.6억 달러이고 이 중 광고가 630.6억 달러다(전년 같은 분기 500.8억). Reality Labs(메타의 가상현실과 스마트 안경 사업) 매출은 4.4억 달러에 영업손실 41.3억 달러였다.",
      "read": "사실상 광고 회사다. 매출의 거의 전부가 광고라 앞으로 한 해의 숫자는 광고 노출과 단가가 정하고, Reality Labs는 매출이 작아 전체를 키우기보다 이익을 깎는 쪽이다.",
      "name": "Meta Reports Third Quarter 2026 Results",
      "publisher": "Meta Investor Relations",
@@ -924,7 +924,7 @@
    "items": [
     {
      "part": "tech",
-     "fact": "Meta는 2026년 여름 개인 AI 에이전트 Muse를 내놓았고, 미국과 캐나다에서 1,000만명이 넘게 계정을 만들었으며 이 중 약 25%가 하루에 쓴다. 저커버그는 Muse가 큰 컴퓨팅을 쓰지만 다음 한 해에 비용 효율을 10배 넘게 높이겠다고 했다.",
+     "fact": "Meta는 2026년 여름 개인 AI 에이전트 Muse(메타가 내놓은 개인용 AI 비서)를 내놓았고, 미국과 캐나다에서 1,000만명이 넘게 계정을 만들었으며 이 중 약 25%가 하루에 쓴다. 저커버그는 Muse가 큰 컴퓨팅을 쓰지만 다음 한 해에 비용 효율을 10배 넘게 높이겠다고 했다.",
      "read": "이용자는 모였지만 매출은 아직 없다. 하루 사용 비율은 나쁘지 않은 출발이나 운영 원가가 규모와 함께 늘어, 효율 개선이 약속대로 이뤄지지 않으면 투자만 커지는 구조다.",
      "name": "Meta Q3 revenue tops estimates and Zuckerberg says Muse accounts have topped 10 ",
      "publisher": "Associated Press (KSAT)",
@@ -935,7 +935,7 @@
     },
     {
      "part": "tech",
-     "fact": "EssilorLuxottica는 2025년 스마트 안경 판매가 700만대를 넘어 세 배 넘게 늘었다고 밝혔다. 800달러짜리 Meta Ray-Ban Display는 화면이 든 첫 제품이다.",
+     "fact": "EssilorLuxottica(레이밴 안경을 만드는 유럽 안경 회사)는 2025년 스마트 안경 판매가 700만대를 넘어 세 배 넘게 늘었다고 밝혔다. 800달러짜리 Meta Ray-Ban Display(화면이 들어 있는 메타의 스마트 안경)는 화면이 든 첫 제품이다.",
      "read": "웨어러블이 AI의 첫 대중 기기가 되고 있지만 판매 규모는 광고 매출 앞에서는 아직 작다. Reality Labs 손실을 줄이려면 판매가 늘면서 원가도 낮아져야 한다.",
      "name": "Meta Sold Over 7 Million Smart Glasses Last Year, Effectively Tripling Sales in ",
      "publisher": "Road to VR",
@@ -962,7 +962,7 @@
     },
     {
      "part": "demand",
-     "fact": "Meta는 현재 용량과 곧 가동될 용량이 모델 학습, 핵심 사업 성장, 신제품 사이에 자원을 나눌 유연성을 준다고 밝혔다. 2026년 3분기 자본지출은 349.1억 달러였다.",
+     "fact": "Meta는 현재 용량과 곧 가동될 용량이 모델 학습, 핵심 사업 성장, 신제품 사이에 자원을 나눌 유연성을 준다고 밝혔다. 2026년 3분기 자본지출(공장과 장비를 사는 데 쓰는 돈)은 349.1억 달러였다.",
      "read": "공급 쪽은 당분간 부족하지 않다는 것이 경영진의 말이다. AI 수요가 커질수록 용량을 학습과 광고 중 어디에 쓰는지가 이익을 가르고, 광고 성장이 용량 때문에 막힐 가능성은 낮아 보인다. 다만 자체 발표라 단정은 이르다.",
      "name": "Meta Reports Third Quarter 2026 Results (capacity)",
      "publisher": "Meta Investor Relations",
@@ -978,7 +978,7 @@
    "items": [
     {
      "part": "people",
-     "fact": "ACSI 2026 조사에서 Instagram은 76점으로 변함이 없고 Facebook은 3% 올라 72점이다. TikTok은 1% 내려 76점이고 1위 YouTube는 79점이다.",
+     "fact": "ACSI(미국 소비자 만족도를 점수로 내는 지수) 2026 조사에서 Instagram은 76점으로 변함이 없고 Facebook은 3% 올라 72점이다. TikTok은 1% 내려 76점이고 1위 YouTube는 79점이다.",
      "read": "이용자 만족은 나쁘지 않고 Facebook은 회복 중이나 1위와는 벌어져 있다. 만족도는 광고 단가를 받쳐 주는 바탕이라 급락 신호가 없는 점은 다행이지만, 추세가 꺾이면 단가가 가장 먼저 흔들린다.",
      "name": "Social Media (ACSI benchmarks 2026)",
      "publisher": "ACSI (American Customer Satisfaction Index)",
@@ -1005,7 +1005,7 @@
    "items": [
     {
      "part": "rival",
-     "fact": "2026년 봄 NYT 보도에 따르면 Meta는 차세대 모델 Avocado 출시를 미뤘다. 내부 시험에서 논리 추론, 코딩, 글쓰기가 Google, OpenAI, Anthropic 시스템에 못 미쳤고, 임시로 Google의 Gemini를 쓰는 안도 논의됐다.",
+     "fact": "2026년 봄 NYT 보도에 따르면 Meta는 차세대 모델 Avocado(메타가 준비 중인 차세대 AI 모델) 출시를 미뤘다. 내부 시험에서 논리 추론(학습을 마친 AI가 실제 질문에 답하는 일), 코딩, 글쓰기가 Google, OpenAI, Anthropic 시스템에 못 미쳤고, 임시로 Google의 Gemini(구글의 AI 모델 이름)를 쓰는 안도 논의됐다.",
      "read": "최전선 모델에서 뒤처져도 당장 광고 매출은 AI 추천 개선으로 유지된다. 그러나 자체 모델로 경쟁한다는 투자 논리가 약해져 자본지출의 정당성을 계속 물어야 한다.",
      "name": "Meta's Avocado Delay Puts $135 Billion AI Bet Under Scrutiny",
      "publisher": "PYMNTS",
@@ -1032,7 +1032,7 @@
     },
     {
      "part": "boss",
-     "fact": "Meta 이사회는 2027년 초부터 의결권 없는 Class C 보통주를 새로 두기로 했고, 자금 조달과 직원 보상, 인수에 쓴다고 밝혔다. 2026년 3분기 잉여현금흐름은 마이너스 21.2억 달러였다.",
+     "fact": "Meta 이사회는 2027년 초부터 의결권 없는 Class C 보통주(의결권이 없는 메타의 새 주식)를 새로 두기로 했고, 자금 조달과 직원 보상, 인수에 쓴다고 밝혔다. 2026년 3분기 잉여현금흐름(번 현금에서 투자금을 빼고 남은 돈)은 마이너스 21.2억 달러였다.",
      "read": "대주주의 지배력을 지키면서 AI 투자 자금을 모으려는 장치로 읽힌다. 잉여현금흐름이 마이너스로 돌아선 분기에 나온 결정이라, 투자가 커질수록 발행으로 메우려 할 수 있다.",
      "name": "Meta Reports Third Quarter 2026 Results",
      "publisher": "Meta Investor Relations",

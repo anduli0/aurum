@@ -916,7 +916,7 @@
    "items": [
     {
      "part": "tech",
-     "fact": "2,000달러가 넘는 접이식 iPhone Duo는 2026년 사전 주문이 열린 지 30분 만에 배송 예상일이 석 달 이상 뒤인 2027년 초로 밀렸고, 매체는 이를 양산이 어렵다는 증거로 읽었다.",
+     "fact": "2,000달러가 넘는 접이식 iPhone Duo(애플이 내놓은 접이식 아이폰)는 2026년 사전 주문이 열린 지 30분 만에 배송 예상일이 석 달 이상 뒤인 2027년 초로 밀렸고, 매체는 이를 양산이 어렵다는 증거로 읽었다.",
      "read": "수요가 공급을 넘는 제품은 매출이 사라지는 것이 아니라 들어오는 시점이 밀린다. 접이식의 양산 속도가 분기별 iPhone 매출의 가장 큰 변수이고, 공급이 풀리는 만큼 앞당겨진다. 다만 쌓인 주문이 모두 출하로 이어진다고 단정할 수는 없다.",
      "name": "iPhone Duo launch is a massive success, but Apple has a problem",
      "publisher": "9to5Mac",
@@ -959,7 +959,7 @@
    "items": [
     {
      "part": "people",
-     "fact": "ACSI 휴대전화 조사(설문 26,963건)에서 Samsung이 81점, Apple은 한 점 내려간 80점으로 1위를 내줬다. 반면 Apple은 451 Research 집계로 iPhone 17 만족도가 미국에서 99%라고 실적 발표에서 밝혔다.",
+     "fact": "ACSI(미국 소비자 만족도를 점수로 내는 지수) 휴대전화 조사(설문 26,963건)에서 Samsung이 81점, Apple은 한 점 내려간 80점으로 1위를 내줬다. 반면 Apple은 451 Research(기술 시장을 조사하는 분석 회사) 집계로 iPhone 17 만족도가 미국에서 99%라고 실적 발표에서 밝혔다.",
      "read": "자사가 인용하는 조사와 독립 조사의 격차가 벌어졌다. 한 점 차이는 작지만 '만족도 최상위'라는 구매 이유가 흔들리기 시작한 신호일 수 있어, 접이식과 Siri가 체감 품질로 이어지는지가 재구매를 좌우한다.",
      "name": "ACSI: Samsung edges out Apple in cell phone satisfaction",
      "publisher": "9to5Mac",
@@ -975,7 +975,7 @@
    "items": [
     {
      "part": "rival",
-     "fact": "IDC 예비 집계로 2026년 3분기 세계 스마트폰 출하는 1년 전보다 22% 줄었다. Samsung은 5,780만 대로 1위, Apple은 5,730만 대로 2위이고 격차는 500,000대이며, Apple의 감소율 4%는 상위 다섯 곳 중 가장 작았다.",
+     "fact": "IDC(스마트폰 출하량 등을 집계하는 조사 회사) 예비 집계로 2026년 3분기 세계 스마트폰 출하는 1년 전보다 22% 줄었다. Samsung은 5,780만 대로 1위, Apple은 5,730만 대로 2위이고 격차는 500,000대이며, Apple의 감소율 4%는 상위 다섯 곳 중 가장 작았다.",
      "read": "시장이 메모리 부족으로 줄어드는 가운데 Apple이 덜 줄어 격차를 좁혔다. 고가 기종 위주라 부품값 충격을 가격으로 흡수할 여력이 크다는 뜻이고, 저가 제조사가 더 크게 흔들리는 한 점유율 방어에 유리하다.",
      "name": "IDC: Apple closes in on Samsung as global smartphone shipments see record declin",
      "publisher": "9to5Mac",
@@ -1002,7 +1002,7 @@
     },
     {
      "part": "boss",
-     "fact": "Apple은 2026년에 Tim Cook이 2011년부터 맡아 온 CEO 자리에서 물러나고 하드웨어 엔지니어링을 이끌던 John Ternus가 이어받는다고 발표했다. Cook은 executive chairman으로 남는다.",
+     "fact": "Apple은 2026년에 Tim Cook이 2011년부터 맡아 온 CEO 자리에서 물러나고 하드웨어 엔지니어링을 이끌던 John Ternus가 이어받는다고 발표했다. Cook은 executive chairman(경영은 넘기고 이사회 의장으로 남는 직책)으로 남는다.",
      "read": "하드웨어 출신 CEO는 접이식처럼 부품과 양산이 숙제인 제품에 맞지만, 서비스와 AI 같은 소프트웨어 약속을 지켜 낸 기록은 아직 없다. 앞으로 한 해는 Siri 일정을 지키는지가 새 경영진의 시험대다.",
      "name": "Tim Cook stepping down as Apple CEO, John Ternus taking over",
      "publisher": "TechCrunch",

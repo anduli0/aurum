@@ -893,7 +893,7 @@
    "items": [
     {
      "part": "sells",
-     "fact": "2026년 3분기 AWS 매출은 460억 달러로 39% 늘었고 영업이익 178억 달러를 냈다. 북미는 1,129억 달러(6% 증가, 영업이익 87억 달러), 국제는 431억 달러(5% 증가, 영업이익 16억 달러)였다.",
+     "fact": "2026년 3분기 AWS(아마존의 클라우드 서비스) 매출은 460억 달러로 39% 늘었고 영업이익 178억 달러를 냈다. 북미는 1,129억 달러(6% 증가, 영업이익 87억 달러), 국제는 431억 달러(5% 증가, 영업이익 16억 달러)였다.",
      "read": "매출 규모는 북미 소매가 가장 크지만 이익은 AWS가 절반 넘게 낸다. 소매 이익이 늘어난 것도 분명한 호재이나, 앞으로 한 해의 숫자는 AWS 성장이 이어지는지에 가장 크게 달렸다.",
      "name": "Amazon.com Announces Third Quarter Results",
      "publisher": "Amazon (about Amazon)",
@@ -909,7 +909,7 @@
    "items": [
     {
      "part": "tech",
-     "fact": "AWS는 re:Invent에서 Trainium3와 짝을 이뤄 추론을 빠르게 하는 새 칩 Trainium3SR을 제한 미리보기로 내놓았고, Trainium4는 2027년 하반기에 나온다고 밝혔다. 또 14초마다 AI 칩 하나를 설치하며 200만개의 Nvidia GPU를 2년 동안 더 들이겠다고 했다.",
+     "fact": "AWS는 re:Invent(AWS가 해마다 여는 기술 행사)에서 Trainium3(아마존이 직접 만든 AI 학습용 칩)와 짝을 이뤄 추론(학습을 마친 AI가 실제 질문에 답하는 일)을 빠르게 하는 새 칩 Trainium3SR(학습용 칩과 짝을 이뤄 추론을 돕는 아마존 칩)을 제한 미리보기로 내놓았고, Trainium4(아마존이 다음에 내놓을 AI 칩)는 2027년 하반기에 나온다고 밝혔다. 또 14초마다 AI 칩 하나를 설치하며 200만개의 Nvidia GPU(AI 계산에 널리 쓰이는 그래픽 처리 칩)를 2년 동안 더 들이겠다고 했다.",
      "read": "자체 칩으로 추론까지 한 벌을 갖추면 외부 의존이 줄어 AWS의 원가와 이익률에 유리하다. 다만 제한 미리보기 단계라 당장 매출에 보태는 몫은 작고, 본격 기여는 다음 세대 칩의 일정을 지키는지에 달렸다.",
      "name": "AWS Fills AI Chip Gap with Trainium3SR",
      "publisher": "Data Center Knowledge",
@@ -952,7 +952,7 @@
    "items": [
     {
      "part": "people",
-     "fact": "ACSI 2026 조사에서 Amazon은 온라인 소매 82점으로 Nordstrom, Chewy와 공동 1위이며 전년보다 1% 내렸다. 배송 품질 83, 반품 용이성 80은 올해 처음 잰 항목이고 회사별 격차가 15에서 20점에 이른다.",
+     "fact": "ACSI(미국 소비자 만족도를 점수로 내는 지수) 2026 조사에서 Amazon은 온라인 소매 82점으로 Nordstrom(미국의 백화점 체인), Chewy(반려동물 용품을 온라인으로 파는 미국 회사)와 공동 1위이며 전년보다 1% 내렸다. 배송 품질 83, 반품 용이성 80은 올해 처음 잰 항목이고 회사별 격차가 15에서 20점에 이른다.",
      "read": "만족도는 높은 수준이지만 한 점 내려간 것은 경쟁사가 따라붙는다는 신호다. 배송과 반품은 새로 측정되고 회사별 격차가 큰 항목이라, 여기서 우위를 지키는 것이 재구매와 Prime 유지의 핵심이다.",
      "name": "Retail and Consumer Shipping Study 2026",
      "publisher": "ACSI (American Customer Satisfaction Index)",
@@ -968,7 +968,7 @@
    "items": [
     {
      "part": "rival",
-     "fact": "Synergy Research에 따르면 2026년 3분기 세계 클라우드 인프라 지출은 1,677억 달러로 55% 늘었고 Amazon 점유율은 26%로 1위다. Microsoft 19%, Google 16%가 뒤따르며 이 둘은 Amazon보다 훨씬 빠르게 자라고 있다.",
+     "fact": "Synergy Research(클라우드 시장 규모를 조사하는 회사)에 따르면 2026년 3분기 세계 클라우드 인프라 지출은 1,677억 달러로 55% 늘었고 Amazon 점유율은 26%로 1위다. Microsoft 19%, Google 16%가 뒤따르며 이 둘은 Amazon보다 훨씬 빠르게 자라고 있다.",
      "read": "AWS는 규모로 1위지만 경쟁사 성장률이 더 높다는 점은 신경 쓰이는 대목이다. 그래도 시장 전체가 빠르게 커지고 있어 점유율이 조금 내려도 매출은 늘 수 있고, 변수는 용량이 풀리는 속도다.",
      "name": "Global Cloud Market Reaches $167.7 Billion in Q3 as Growth Hits 55%",
      "publisher": "TechInsights (Synergy Research Group)",
@@ -979,7 +979,7 @@
     },
     {
      "part": "rival",
-     "fact": "PYMNTS Intelligence 집계로 2026년 둘째 분기 미국 소매 지출에서 Amazon 비중은 9.6%로 역대 최고이고 Walmart는 7.5%로 내려갔다. 식품·식료품은 Walmart 21%, Amazon 3%이며 의류는 Amazon 17.8%, Walmart 6%다.",
+     "fact": "PYMNTS Intelligence(결제와 소비 동향을 조사하는 미국 조사 기관) 집계로 2026년 둘째 분기 미국 소매 지출에서 Amazon 비중은 9.6%로 역대 최고이고 Walmart는 7.5%로 내려갔다. 식품·식료품은 Walmart 21%, Amazon 3%이며 의류는 Amazon 17.8%, Walmart 6%다.",
      "read": "주문해서 받는 구매가 늘수록 Amazon에 유리한 흐름이고 의류와 가구에서는 Walmart를 앞선다. 식료품은 여전히 Walmart의 자리여서, Amazon의 식료품 확대가 다음 시험대다.",
      "name": "Amazon leads U.S. retail spending share, lags Walmart for grocery share",
      "publisher": "Talk Business & Politics",
@@ -995,7 +995,7 @@
    "items": [
     {
      "part": "boss",
-     "fact": "Amazon은 2026년 현금 설비투자를 약 2,200억 달러로 계속 예상하며, 최근 12개월 잉여현금흐름은 424억 달러 유출이다. Jassy는 AWS 성장률이 2027년과 2028년에 40%를 넘을 것으로 내다봤다.",
+     "fact": "Amazon은 2026년 현금 설비투자를 약 2,200억 달러로 계속 예상하며, 최근 12개월 잉여현금흐름(번 현금에서 투자금을 빼고 남은 돈)은 424억 달러 유출이다. Jassy는 AWS 성장률이 2027년과 2028년에 40%를 넘을 것으로 내다봤다.",
      "read": "투자한 만큼 수요가 따라오는지를 경영진이 스스로 숫자로 걸어 둔 셈이다. 지금은 AWS 성장이 가속해 투자가 정당화되지만, 성장이 기대에 못 미치면 잉여현금흐름 유출이 부담으로 돌아온다.",
      "name": "Amazon.com Announces Third Quarter Results",
      "publisher": "Amazon (about Amazon)",
@@ -1006,7 +1006,7 @@
     },
     {
      "part": "boss",
-     "fact": "Amazon은 Leo 위성 1,600기 넘게(전체의 절반)를 2026년 기한까지 쏘아야 했으나 발사 로켓 사정으로 지키지 못했고, FCC가 이 중간 목표를 면제했다. 전체 3,232기는 2029년까지 궤도에 올려야 한다.",
+     "fact": "Amazon은 Leo 위성(아마존이 쏘아 올리는 위성 인터넷용 위성) 1,600기 넘게(전체의 절반)를 2026년 기한까지 쏘아야 했으나 발사 로켓 사정으로 지키지 못했고, FCC(미국의 통신 규제 기관)가 이 중간 목표를 면제했다. 전체 3,232기는 2029년까지 궤도에 올려야 한다.",
      "read": "약속한 발사 속도를 지키지 못한 사례이고, 기한을 푸는 대가로 우선권도 잃었다. 서비스를 시작하더라도 Leo가 회사 숫자를 움직이기까지는 멀며, 발사 차질이 겹치면 투자만 늘 위험이 있다.",
      "name": "FCC relaxes Amazon's satellite internet deadline",
      "publisher": "Engadget",

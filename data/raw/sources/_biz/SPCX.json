@@ -1,0 +1,104 @@
+{
+ "items": [
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 스페이스X 매출은 14.6 billion 달러로 161% 늘었다. 슈퍼 인텔리전스(AI) 부문이 7.6 billion 달러, 스타링크 중심 연결 부문이 5.2 billion 달러, 우주(발사) 부문이 1.8 billion 달러였다.",
+   "read": "가장 큰 사업이 로켓이 아니라 AI 컴퓨팅으로 바뀌었다. 한 분기의 급증을 추세로 읽기는 이르고, 스타링크의 꾸준한 성장이 바닥을 받치는 가운데 AI 매출이 몇 곳의 계약에 기대는지가 다음 확인거리다.",
+   "name": "스페이스X 3분기 매출 161% 증가",
+   "publisher": "Gulf News (ANI)",
+   "url": "https://gulfnews.com/amp/story/technology%2Fspacex-revenue-surges-161-to-146-billion-in-q3-on-si-starlink-growth-1.500717828",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "b79b86ee4708"
+  },
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 스페이스X의 AI 부문은 자체 모델보다 앤트로픽, 구글, 리플렉션 AI 같은 개발사에 데이터센터 용량을 빌려 주며 주로 돈을 벌었다. 순이익은 4.4 billion 달러였고 2분기에는 541 million 달러 순손실이었다.",
+   "read": "AI 연구소라기보다 클라우드 임대업에 가까운 수익 구조다. 임차인이 투자를 줄이면 가동률이 곧바로 흔들리고, 잘 맞으면 매출이 설비 증설 속도만큼 큰다. 분기마다 손익이 크게 출렁인 점도 감안해야 한다.",
+   "name": "스페이스X 분기 매출 급증, AI 사업이 이끌다",
+   "publisher": "Khaleej Times (Reuters)",
+   "url": "https://www.khaleejtimes.com/business/spacex-quarterly-revenue-jumps-beats-estimates-as-ai-business-surges-2",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "8a28a8e1e6b5"
+  },
+  {
+   "part": "tech",
+   "fact": "스페이스X는 2026년 3분기 스타십 첫 궤도 비행으로 스타링크 V3 위성 26개를 올렸고, 이는 팰컨 9 스타링크 발사 한 번보다 약 10배의 다운링크 용량을 더한다고 밝혔다. 컴퓨팅 용량은 1.7 gigawatts 로 1년 전 0.6 gigawatts 에서 늘었다.",
+   "read": "스타십이 위성 한 번에 더 많은 용량을 싣는 데 성공하면 위성망의 단위 원가가 내려간다. 다만 아직 한 번의 비행이 보여 준 것이라 반복해 성공한다는 증거가 쌓이기 전에는 약속에 가깝다.",
+   "name": "스페이스X 3분기 실적(스타십·컴퓨팅 용량)",
+   "publisher": "Gulf News (ANI)",
+   "url": "https://gulfnews.com/amp/story/technology%2Fspacex-revenue-surges-161-to-146-billion-in-q3-on-si-starlink-growth-1.500717828",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "7b08103eb4a0"
+  },
+  {
+   "part": "people",
+   "fact": "2026년 3분기 말 스타링크 소비자 가입자는 13.6 million 명으로 1년 전 7.2 million 명에서 늘었고, 분기 중 1.6 million 명이 더해졌다. 월 평균 가입자당 매출은 직전 분기 66 달러에서 69 달러로 올랐다.",
+   "read": "가입자가 1년 만에 거의 두 배가 되고도 가입자당 매출이 오른 것은 해지보다 유입이 빠르다는 뜻이다. 다만 덜 부유한 나라로 넓힐수록 가입자당 매출이 내려갈 수 있다는 회사의 경고가 있어, 가입자 증가가 매출로 그대로 이어진다고 보지는 않는다.",
+   "name": "스페이스X 3분기 매출 161% 증가",
+   "publisher": "Gulf News (ANI)",
+   "url": "https://gulfnews.com/amp/story/technology%2Fspacex-revenue-surges-161-to-146-billion-in-q3-on-si-starlink-growth-1.500717828",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "82c354c9ca4e"
+  },
+  {
+   "part": "rival",
+   "fact": "2026년 7월 2일 아마존 임원은 아마존 레오 위성이 390개 넘게 배치됐다고 밝혔고, 기사는 스타링크가 이미 약 10,000개를 운용한다고 적었다. 레오는 3,200개 넘는 위성으로 전 세계 서비스를 목표로 한다.",
+   "read": "위성 수와 가입자 기반에서 스타링크가 한참 앞서 있어 당장 점유율을 잃을 위험은 작다. 다만 아마존은 자본이 두터운 상대라서, 항공과 기업 회선 같은 곳에서 가격 경쟁이 먼저 올 수 있다.",
+   "name": "아마존의 스타링크 경쟁 서비스, 올해 안에 시작",
+   "publisher": "Digital Trends",
+   "url": "https://www.digitaltrends.com/?p=5987215",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "bc0c65b3ee2e"
+  },
+  {
+   "part": "boss",
+   "fact": "2026년 5월 22일 스타십 V3의 첫 비행은 2025년 이후 첫 스타십 비행이었고, 그 사이 시험 중 초기 부스터 하나가 폭발해 일정이 밀렸다. 이 비행에서 부스터는 복귀 연소에 실패해 바다에 떨어졌고, 상단은 엔진 여섯 개 중 하나를 잃었다.",
+   "read": "일정 약속이 자주 밀렸지만 고쳐서 끝내 띄웠다는 이력도 있다. 경영진이 스타십을 위성 배치의 주력으로 삼겠다는 말은 한 번의 성공이 아니라 반복된 성공으로 확인하겠다.",
+   "name": "스페이스X, 스타십 V3를 처음 발사했으나 부스터 잃다",
+   "publisher": "TechCrunch",
+   "url": "https://techcrunch.com/2026/05/22/spacex-launches-starship-v3-for-the-first-time-but-loses-booster-on-return/",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "38602a8d0ee5"
+  },
+  {
+   "part": "demand",
+   "fact": "2026년 말 분석에서 Jefferies는 스페이스X가 2027년에 데이터센터 용량 10 gigawatts를 더할 수 있다고 보았고, 이는 미국 전체 예상 27 gigawatts의 37%에 해당한다. 회사는 2027년 첫 분기 매출을 33 billion 달러에서 37 billion 달러로 제시했다.",
+   "read": "임대 수요가 당분간 공급을 앞서 임대료를 받쳐 주겠지만, 증설이 한꺼번에 풀리는 시점에는 가격 쪽에서 먼저 압박이 올 수 있다. 회사 가이던스는 낙관적이고 분석가 전망은 불확실하므로 분기 실적으로 확인하기 전에는 절반만 받아들인다.",
+   "name": "Jefferies: 스페이스X, 미국 신규 데이터센터 용량의 37% 추가",
+   "publisher": "TIKR (Jefferies 분석 인용)",
+   "url": "https://www.tikr.com/blog/jefferies-spacex-adding-37-of-new-us-data-center-capacity-where-the-ai-trade-goes-next-year-hinges-on-spacex",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "89f2bd5af94f"
+  },
+  {
+   "part": "demand",
+   "fact": "조사 기관 SemiAnalysis는 2026년 글에서 대규모이면서 가까운 시일에 쓸 수 있는 컴퓨팅은 드문 조합이라 GW당 연 50B 달러까지 값이 붙는다고 했고, 스페이스X가 2027년 말까지 약 10GW를 지을 궤도에 있다고 보았다.",
+   "read": "병목은 수요가 아니라 전력과 설비를 제때 세우는 속도이고, 그 속도를 내는 쪽이 값을 받는다. 공급이 귀한 동안은 임대료가 버티지만 증설이 계획대로 끝나면 희소성이 줄어든다.",
+   "name": "SpaceX 10GW in 2027",
+   "publisher": "SemiAnalysis",
+   "url": "https://newsletter.semianalysis.com/p/spacex-10gw-in-2027-why-its-real",
+   "by": "spcx_biz",
+   "on": "2027-01-02",
+   "h": "ed34599cea61"
+  }
+ ],
+ "done": [
+  "b79b86ee4708",
+  "8a28a8e1e6b5",
+  "7b08103eb4a0",
+  "82c354c9ca4e",
+  "bc0c65b3ee2e",
+  "38602a8d0ee5",
+  "89f2bd5af94f",
+  "ed34599cea61"
+ ],
+ "bad": [],
+ "thesis": "위성통신의 현금이 AI 설비 증설의 부담을 감당할 수 있는지가 관건"
+}

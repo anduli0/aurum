@@ -1,0 +1,104 @@
+{
+ "items": [
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 화이자 매출은 16,583 million 달러로 전년 같은 분기와 거의 같았다. 엘리퀴스는 513 million 달러(운영 기준 25%), 파드셉은 255 million 달러(55%), 빈다켈 계열은 193 million 달러(12%) 늘었다.",
+   "read": "덩치 큰 약 세 개가 늘어난 몫이 코로나 제품이 빠진 구멍을 거의 메웠다. 다만 엘리퀴스 증가는 수요뿐 아니라 미국 순가격 상승에 기댄 것이어서 리베이트 구조가 다시 바뀌면 이 성장은 쉽게 식는다.",
+   "name": "Pfizer 2026년 3분기 실적 발표",
+   "publisher": "Pfizer(BioSpace 전재)",
+   "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "6ec8593d7897"
+  },
+  {
+   "part": "demand",
+   "fact": "화이자는 2026년 연간 매출 전망 62.0 to 64.0 billion 달러에 특허나 규제 보호를 잃었거나 곧 잃을 제품에 대한 제네릭·바이오시밀러 경쟁으로 약 1.1 billion 달러의 불리한 영향이 들어 있다고 밝혔다. 이 전망은 2026년 3분기 발표 시점에 끝나지 않은 사업 개발 거래는 넣지 않았다.",
+   "read": "회사 스스로 제네릭 경쟁의 몫을 숫자로 깔고 있어 이 부분의 추가 충격은 제한적이다. 남은 변수는 특허가 아직 남은 큰 약들의 가격과 수요이며, 새 약이 빠진 자리를 얼마나 빨리 채우느냐가 판매량을 좌우한다.",
+   "name": "Pfizer 2026년 3분기 실적 발표(연간 전망)",
+   "publisher": "Pfizer(BioSpace 전재)",
+   "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "c9657f2ec1c2"
+  },
+  {
+   "part": "tech",
+   "fact": "비만 후보 PF'3944(MET-097i)의 2b상 VESPER-3 시험에서 28주째 위약 보정 체중 감소가 월 1회 유지 용량 두 군에서 각각 10%와 12.3%였다. 64주까지 이어지는 시험이며 위 두 용량이 3상에 들어갈 예정이다.",
+   "read": "월 1회 주사라는 편의성은 살아 있지만 12.3%는 경쟁 주사제와 비슷한 수준이어서 숫자만으로 차별이 되지 않는다. 64주 자료에서 체중 감소가 계속되고 중단이 적은지가 3상 규모를 정당화한다.",
+   "name": "VESPER-3 2b상 결과 보도",
+   "publisher": "HCPLive",
+   "url": "https://www.hcplive.com/view/vesper-3-positive-results-of-long-term-glp-1-pf-3944-in-overweight-and-obesity-without-t2d",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "fe296009f035"
+  },
+  {
+   "part": "tech",
+   "fact": "엘렉스피오(엘라나타맙)의 3상 MagnetisMM-32는 재발·불응 다발골수종 환자에서 사전에 정한 중간 분석 때 무진행 생존 1차 평가변수를 충족했다. 3등급 이상 감염은 엘렉스피오군 27.5%, 연구자 선택 요법군 18.1%였다.",
+   "read": "골수종 재발 환자 치료에서 표준요법을 이긴 3상이라 적응증 확대의 근거는 확보했다. 감염 위험이 더 높다는 점이 처방 현장의 걸림돌이 될 수 있으니 허가 심사와 라벨 문구를 봐야 한다.",
+   "name": "엘렉스피오 MagnetisMM-32 3상 1차 평가변수 충족",
+   "publisher": "Pfizer(BioSpace 전재)",
+   "url": "https://biospace.com/press-releases/pfizers-elrexfio-outperforms-standard-regimens-and-meets-primary-endpoint-in-phase-3-study-in-relapsed-or-refractory-multiple-myeloma",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "bb14ed6e7fc9"
+  },
+  {
+   "part": "people",
+   "fact": "2026년 3분기 프리브나 계열 매출은 180 million 달러(운영 기준 10%) 줄었다. 미국에서 성인·소아 접종률이 낮아졌고 성인 적응증에서 점유율이 깎인 것이 주된 이유였다.",
+   "read": "접종 권고가 좁아지고 접종률이 낮아지는 것은 회사가 통제하기 어려운 수요 쪽 문제다. 올해 안에 반등보다는 하락 폭을 줄이는 것이 현실적인 목표다.",
+   "name": "Pfizer 2026년 3분기 실적 발표",
+   "publisher": "Pfizer(BioSpace 전재)",
+   "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "ccf2eebcb930"
+  },
+  {
+   "part": "rival",
+   "fact": "머크의 성인 폐렴구균 백신 캡박시브는 2026년 3분기 매출 263 million 달러로 전년 같은 분기 244 million 달러보다 8% 늘었다. 성장은 아시아 태평양과 유럽에서 나왔고 미국은 성인 접종률과 순가격이 낮아 줄었다.",
+   "read": "캡박시브가 미국에서 프리브나의 점유율을 급격히 뺏고 있다고 보기는 어렵다. 다만 성인 시장의 파이 자체가 줄어든 상황에서 화이자가 점유율까지 내주는 것이 더 아프다.",
+   "name": "Merck 2026년 3분기 실적 발표",
+   "publisher": "Merck",
+   "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "3770a3b176f6"
+  },
+  {
+   "part": "boss",
+   "fact": "화이자는 2025년 11월 노보 노디스크와의 경쟁 끝에 메체라를 주당 최대 86.25 달러에 사기로 했다. 주당 현금 65.60 달러에 더해 이정표에 따라 최대 20.65 달러를 주는 조건부 권리가 붙었다.",
+   "read": "비만 시장에 늦게 들어온 경영진이 값을 더 치르고서라도 후보물질을 확보한 결정이다. 현금 부분은 확정이지만 조건부 권리가 붙은 몫은 후기 임상 진행에 달려 있어 약속의 성패는 임상이 가른다.",
+   "name": "Pfizer beats out Novo Nordisk in bidding for Metsera",
+   "publisher": "Fortune",
+   "url": "https://fortune.com/2025/11/09/pfizer-novo-nordisk-takeover-metsera-obesity/",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "dea553837ee8"
+  },
+  {
+   "part": "boss",
+   "fact": "2026년 3분기 연구개발비는 운영 기준 18% 늘어 3,016 million 달러였고, 비용 재조정 계획의 실행 비용이 판매관리비에 반영됐다. 올해 들어 자사주 매입은 없었고 Innovent 제휴로 일회성 650 million 달러 비용을 냈으며, Cecile Guegan 이 새 재무책임자로 취임했다.",
+   "read": "비용 절감을 약속하면서 연구개발비는 오히려 늘려 신약 쪽으로 무게를 옮기고 있다. 주주환원을 배당으로 한정한 것은 임상과 제휴 비용을 먼저 챙기겠다는 선택으로 읽힌다.",
+   "name": "Pfizer 2026년 3분기 실적 발표",
+   "publisher": "Pfizer(BioSpace 전재)",
+   "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+   "by": "pfe_biz",
+   "on": "2027-01-02",
+   "h": "7d3791205a1d"
+  }
+ ],
+ "done": [
+  "6ec8593d7897",
+  "c9657f2ec1c2",
+  "fe296009f035",
+  "bb14ed6e7fc9",
+  "ccf2eebcb930",
+  "3770a3b176f6",
+  "dea553837ee8",
+  "7d3791205a1d"
+ ],
+ "bad": [],
+ "thesis": "코로나 공백은 신제품이 메우는 중이고 비만 베팅의 성패가 다음 성장을 가른다"
+}

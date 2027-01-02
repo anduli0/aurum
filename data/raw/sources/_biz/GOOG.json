@@ -1,0 +1,116 @@
+{
+ "items": [
+  {
+   "part": "sells",
+   "fact": "알파벳의 2026년 3분기 매출은 127.58십억 달러로 25% 늘었다. 구글 클라우드 매출은 15.16십억 달러에서 30.71십억 달러로 커졌고, 검색 및 기타 매출은 63.35십억 달러로 12% 늘었다.",
+   "read": "광고 중심 매출 위에 클라우드가 두 번째 기둥으로 올라서는 구조다. 클라우드 이익이 함께 늘고 있어, 앞으로 한 해 동안 전체 성장률을 끌어올리는 쪽은 검색보다 클라우드가 될 가능성이 크다.",
+   "name": "알파벳 2026년 3분기 실적 정리",
+   "publisher": "Verdict",
+   "url": "https://www.verdict.co.uk/alphabet-reports-25-revenue-growth-q3-2026/",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "154b3535f066"
+  },
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 말 클라우드 수주 잔고는 561십억 달러였고, 회사는 그중 55%를 조금 넘는 몫이 앞으로 24개월 안에 매출로 잡힐 것으로 보았다. 같은 분기 검색 및 기타 매출은 63.350십억 달러로 12% 늘었다.",
+   "read": "이미 계약된 물량이 있어 클라우드 매출은 공급만 따라 주면 내년에도 이어질 가능성이 높다. 검색은 AI 모드로 질의가 늘어도 수익화가 덜 된 만큼 성장률이 다소 눌리는 것이 변수다.",
+   "name": "알파벳 3분기 결과: 검색·클라우드 성장, 잉여현금흐름 적자",
+   "publisher": "NeoTeo",
+   "url": "https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "ad7de1d3097a"
+  },
+  {
+   "part": "tech",
+   "fact": "구글은 2026년에 새 주력 모델 제미나이 4 아르곤을 내놓았다. 우선 사이버 방어 담당자에게 풀고 있으며, 개발자와 기업에는 도입 가격을 입력 토큰 백만 개당 $2, 출력 토큰 백만 개당 $10으로 낼 계획이다.",
+   "read": "가격을 낮게 잡고 자사 업무에 먼저 쓰는 것은 모델을 클라우드와 앱 양쪽 수요로 빠르게 돌리려는 뜻이다. 안전 점검 때문에 일반 공개가 늦어질 수 있으나 기술 격차는 당분간 유지될 것으로 본다.",
+   "name": "Gemini 4 Argon: our next era of frontier intelligence",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "431931c92137"
+  },
+  {
+   "part": "tech",
+   "fact": "구글은 클라우드 넥스트 행사에서 8세대 TPU인 TPU 8t(훈련용)와 TPU 8i(추론용)를 발표했다. 이전 세대보다 달러당 성능이 80% 좋고, TPU 8t 슈퍼팟 하나는 9,600개 칩까지 커지며, 두 칩 모두 그해 후반 정식 공급된다고 했다.",
+   "read": "자체 칩은 엔비디아 장비를 사는 비용을 줄이고 클라우드 이익률을 지키는 수단이다. 공급 일정이 지켜지면 내년 추론 수요를 더 싸게 받아 낼 수 있다.",
+   "name": "Our eighth generation TPUs: two chips for the agentic era",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "c31e36ebd8b2"
+  },
+  {
+   "part": "people",
+   "fact": "구글은 2026년 여름 제미나이 앱의 월간 이용자가 1십억 명을 넘었다고 밝혔다. 이용자의 63%는 제미나이에게 직접 말로 요청하고, iOS에서도 활성 이용자가 100 million을 넘는다고 했다.",
+   "read": "이용 습관이 음성과 카메라까지 넓어진 것은 한 번 쓰고 마는 호기심이 아니라는 신호다. 다만 월간 이용자의 정의는 밝히지 않았으므로 수익으로 이어지는 속도는 따로 지켜봐야 한다.",
+   "name": "Gemini app hits 1 billion monthly active users",
+   "publisher": "Google",
+   "url": "https://blog.google/innovation-and-ai/products/gemini-app/one-billion-monthly-users/",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "3c70d1f1e651"
+  },
+  {
+   "part": "rival",
+   "fact": "시너지 리서치에 따르면 2026년 3분기 세계 클라우드 인프라 지출은 전년보다 55% 늘었다. 점유율은 아마존 26%, 마이크로소프트 19%, 구글 16%이며, 마이크로소프트와 구글은 성장률이 올라가고 있고 신흥 클라우드 업체가 상위 업체 점유율을 잠식한다고 했다.",
+   "read": "구글은 3위이지만 성장 속도가 가장 빨라 점유율을 계속 끌어올릴 수 있는 자리에 있다. 반대로 AI 전용 클라우드 업체들이 고객 일부를 가져가는 점은 가격 경쟁 압력이다.",
+   "name": "Synergy: Enterprise cloud infrastructure spending jumped 55% YoY in Q3",
+   "publisher": "Data Center Dynamics",
+   "url": "https://www.datacenterdynamics.com/en/news/synergy-enterprise-cloud-infrastructure-spending-jumped-55-yoy-in-q3/",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "09090c9f64d4"
+  },
+  {
+   "part": "boss",
+   "fact": "2026년 3분기 설비투자는 51.4십억 달러로 영업현금흐름 42.3십억 달러를 넘었고 잉여현금흐름은 -9.1십억 달러였다. 최고재무책임자는 2026년 설비투자 전망을 195십억~205십억 달러로 유지하고 2027년에는 크게 늘리겠다고 했다.",
+   "read": "투자는 수주 잔고가 받쳐 주는 만큼 계획대로 집행하고 있다. 다만 현금이 마이너스인 상태가 한 해 더 이어질 수 있어, 클라우드 매출이 설치 속도를 따라오는지가 경영진의 약속을 가를 기준이다.",
+   "name": "알파벳 3분기 결과: 검색·클라우드 성장, 잉여현금흐름 적자",
+   "publisher": "NeoTeo",
+   "url": "https://www.neoteo.com/en/alphabets-q3-2026-results-search-and-cloud-grow-free-cash-flow-is-negative",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "900c5f145957"
+  },
+  {
+   "part": "boss",
+   "fact": "웨이모는 2026년 말 15개 미국 도시에서 7,000대 넘는 로보택시를 운행했다. 연초 5개 도시에서 출발했지만 차량 수는 2026년 말까지 목표로 한 8,000대에 못 미쳤고, 2027년 말에는 20,000대를 원한다.",
+   "read": "도시 확장은 약속보다 빨랐으나 차량 공급은 계획을 채우지 못했다. 알파벳의 다른 사업 적자는 계속 커지고 있어, 웨이모의 차량 확보 속도가 투자를 정당화하는 관건이다.",
+   "name": "Waymo now runs more than 7,000 robotaxis across 15 US cities",
+   "publisher": "The Next Web",
+   "url": "https://thenextweb.com/news/waymo-7000-robotaxis-15-us-cities-2026-review",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "d99da32d168f"
+  },
+  {
+   "part": "demand",
+   "fact": "구글 최고재무책임자는 2026년 여름 실적 발표에서 지난 3년간 용량을 크게 늘렸지만 수요가 여전히 그 투자를 앞선다고 말했다. 2026년 설비투자 전망은 195십억~205십억 달러로 올렸고, TPU 직접 판매 계약 매출의 대부분은 내년에 들어온다고 했다.",
+   "read": "수요가 공급을 앞서는 동안 클라우드 매출은 가격을 깎지 않고도 설치한 만큼 팔린다. 다만 증설 비용이 먼저 나가므로 매출이 따라오는 시점이 늦어지면 마진에 부담이 된다.",
+   "name": "Google increases capex forecast again after cloud-driven earnings beat",
+   "publisher": "Reuters(The Star 전재)",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/07/23/google-increases-capex-forecast-again-after-cloud-driven-earnings-beat",
+   "by": "goog_biz",
+   "on": "2027-01-02",
+   "h": "ade37862df4a"
+  }
+ ],
+ "done": [
+  "154b3535f066",
+  "ad7de1d3097a",
+  "431931c92137",
+  "c31e36ebd8b2",
+  "3c70d1f1e651",
+  "09090c9f64d4",
+  "900c5f145957",
+  "d99da32d168f",
+  "ade37862df4a"
+ ],
+ "bad": [],
+ "thesis": "클라우드와 자체 칩이 검색 너머의 성장을 끌어올리는 회사"
+}

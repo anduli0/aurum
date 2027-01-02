@@ -1,0 +1,104 @@
+{
+ "items": [
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 릴리 매출은 24.4 billion 달러로 39% 늘었고, 물량이 53% 늘고 실현 가격이 15% 낮아진 결과였다. 마운자로 세계 매출은 65% 늘어 10.7 billion 달러, 미국 제프바운드는 48% 늘어 5.3 billion 달러였으며, 매출에는 약 900 million 달러의 일회성 이익이 들어 있다.",
+   "read": "성장의 거의 전부가 물량에서 나오고 가격은 꾸준히 내려가는 구조다. 일회성 이익을 걷어 내도 물량이 가격 하락을 앞서는 한 매출은 커지지만, 그 균형이 깨지면 성장이 바로 둔해진다.",
+   "name": "Lilly 2026년 3분기 실적 발표",
+   "publisher": "Eli Lilly(PR Newswire, Finviz 전재)",
+   "url": "https://finviz.com/news/411197/lilly-reports-third-quarter-2026-financial-results-raises-full-year-guidance-and-highlights-regulatory-progress-across-the-portfolio",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "ceafdbb9b167"
+  },
+  {
+   "part": "sells",
+   "fact": "같은 분기 신제품 Foundayo 매출은 184 million 달러, 키순라는 193 million 달러로 전년 70 million 달러에서 175% 늘었다. 면역·항암·신경 분야 주요 제품 매출은 100% 늘었다.",
+   "read": "비만 두 축 밖에서 새 기둥이 서고 있지만 규모는 아직 마운자로와 견줄 수 없다. 한 제품에 기댄 구조가 얼마나 옅어지는지는 이 신제품들의 분기별 증가 속도로 차분히 재야 한다.",
+   "name": "Lilly 2026년 3분기 실적 발표",
+   "publisher": "Eli Lilly(PR Newswire, Finviz 전재)",
+   "url": "https://finviz.com/news/411197/lilly-reports-third-quarter-2026-financial-results-raises-full-year-guidance-and-highlights-regulatory-progress-across-the-portfolio",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "a1b147e668ee"
+  },
+  {
+   "part": "tech",
+   "fact": "3상 TRANSCEND-T2D-2 는 2형 당뇨 성인 1,298명을 대상으로 한 공개 라벨 시험이다. 레타트루타이드 두 용량이 모두 오젬픽 2 mg 보다 A1C 를 더 낮췄고(2.2 대 1.8 percentage points), 80주 체중 감소도 더 컸으나 이상반응으로 인한 중단은 레타트루타이드 9 mg 4.8%, 12 mg 7.9%, 오젬픽 2.7%였다.",
+   "read": "경쟁 약과 직접 맞붙어 혈당과 체중 모두 앞섰다는 점이 다음 허가 단계의 핵심 근거가 된다. 다만 중단율이 더 높아 내약성이 처방 현장의 쟁점이 될 수 있으니 상세 결과 발표를 기다려야 한다.",
+   "name": "Lilly 레타트루타이드 TRANSCEND-T2D-2 톱라인",
+   "publisher": "Eli Lilly(PR Newswire, Finviz 전재)",
+   "url": "https://finviz.com/news/409779/lillys-retatrutide-delivered-greater-a1c-reduction-and-more-than-double-the-weight-loss-of-ozempics-highest-approved-dose-in-head-to-head-trial",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "264b9b166911"
+  },
+  {
+   "part": "tech",
+   "fact": "Lilly 는 2026년 4월 Foundayo(오포글리프론)가 3상 일곱 건, 11,000명 넘는 환자에서 안전성과 효능이 일관됐다고 밝혔다. 가장 긴 3상 ACHIEVE-4 는 심혈관 안전성과 고위험 환자의 전체 사망 위험이 낮게 관찰됐다는 신호를 더했다.",
+   "read": "먹는 약에서 이 정도의 임상 자료를 쌓았다는 것은 당뇨까지 적응증을 넓힐 근거가 두텁다는 뜻이다. 다만 낮은 사망 위험은 관찰 결과이므로 라벨에 어디까지 반영되는지 확인해야 한다.",
+   "name": "Foundayo 처방 출시 첫 주와 ACHIEVE-4 보도",
+   "publisher": "Pharmaceutical Executive",
+   "url": "https://www.pharmexec.com/view/eli-lilly-oral-weight-loss-pill-prescribed-1390-first-days-market",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "a954aafaebb5"
+  },
+  {
+   "part": "people",
+   "fact": "IQVIA 자료를 인용한 Citi 집계로 Foundayo 주간 처방은 출시 첫해 여름에 16% 늘어 34,219건이 됐고 넉 주 연속 늘었다. 다만 IQVIA 는 원격진료로 나온 처방을 다 잡지 못할 수 있어 증가분 중 얼마가 실제 수요인지는 불분명하다고 했다.",
+   "read": "처방이 주마다 붙고 있다는 점은 의사와 환자가 알약을 받아들이기 시작했다는 신호다. 원격진료 처방이 누락되면 실제 처방은 더 많을 수 있으므로 한 주치 숫자보다 추세를 봐야 한다.",
+   "name": "Foundayo 처방 증가, 위고비 알약은 우위 유지",
+   "publisher": "HLTH",
+   "url": "https://hlth.com/insights/news/eli-lilly-s-foundayo-prescriptions-rise-as-novo-nordisk-s-wegovy-pill-maintains-lead",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "97f77d53059e"
+  },
+  {
+   "part": "rival",
+   "fact": "같은 자료에서 노보 노디스크의 위고비 알약은 주간 처방이 약 172,000건으로 Foundayo 보다 훨씬 많았고, 위고비는 알약과 주사를 합쳐 미국 비만 시장의 약 40.6%를 차지했다.",
+   "read": "알약 시장에서 릴리는 아직 추격자이고 먼저 나온 쪽의 처방 습관이 굳어 있다. 다만 먹는 시간과 음식 제한이 없다는 장점과 원격진료 누락 가능성이 격차를 과장했을 수 있어 단정은 이르다.",
+   "name": "Foundayo 처방 증가, 위고비 알약은 우위 유지",
+   "publisher": "HLTH",
+   "url": "https://hlth.com/insights/news/eli-lilly-s-foundayo-prescriptions-rise-as-novo-nordisk-s-wegovy-pill-maintains-lead",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "1eaffad1cdbe"
+  },
+  {
+   "part": "demand",
+   "fact": "릴리는 2026년 연간 매출 전망을 중간값 기준 5.5 billion 달러 올려 91.0 to 92.0 billion 달러로 제시했다. CEO 는 성장 요인으로 마운자로·제프바운드 수요, Foundayo 출시, 미국 비만 치료 보험 적용 확대를 들었다.",
+   "read": "회사가 직접 전망을 올린 것은 물량이 예상을 웃돈다는 뜻이다. 다만 보험 적용이 넓어지면 물량은 늘어도 실현 가격은 더 내려가기 쉬워 가격 쪽 부담이 이어질 수 있다.",
+   "name": "Lilly 2026년 3분기 실적 발표(연간 전망)",
+   "publisher": "Eli Lilly(PR Newswire, Finviz 전재)",
+   "url": "https://finviz.com/news/411197/lilly-reports-third-quarter-2026-financial-results-raises-full-year-guidance-and-highlights-regulatory-progress-across-the-portfolio",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "435a87c93130"
+  },
+  {
+   "part": "boss",
+   "fact": "Lilly 는 2026년 10월 22일 미국 버지니아 리치먼드 서쪽에 5 billion 달러 규모 공장 착공식을 열었다. 2020년 이후 발표한 미국 신규 공장 10곳 중 하나이며 미국 생산 확대에 50 billion 달러 넘게 들이는 계획의 일부다.",
+   "read": "공급 확충을 약속한 대로 땅을 파고 있다는 점에서 실행력은 확인된다. 다만 이 공장은 항암제 등 다른 제품용이어서 비만 약 공급 병목을 푸는 효과는 간접적이고, 가동 초기 비용은 마진에 부담이 된다.",
+   "name": "Lilly 리치먼드 공장 착공",
+   "publisher": "Eli Lilly(PR Newswire, Finviz 전재)",
+   "url": "https://finviz.com/news/406639/lilly-breaks-ground-in-richmond-to-expand-american-manufacturing-of-next-generation-cancer-medicines-advancing-its-build-out-of-10-new-us-sites-since-2020",
+   "by": "lly_biz",
+   "on": "2027-01-02",
+   "h": "b81172a1b3cb"
+  }
+ ],
+ "done": [
+  "ceafdbb9b167",
+  "a1b147e668ee",
+  "264b9b166911",
+  "a954aafaebb5",
+  "97f77d53059e",
+  "1eaffad1cdbe",
+  "435a87c93130",
+  "b81172a1b3cb"
+ ],
+ "bad": [],
+ "thesis": "비만 약 물량이 가격 하락을 앞서는 동안 성장은 이어지고 공장이 상한을 올린다"
+}

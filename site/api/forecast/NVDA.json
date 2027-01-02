@@ -730,39 +730,85 @@
   },
   {
    "item": "무엇으로 버는가",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "엔비디아의 2027 회계연도 3분기 매출은 1,158억 달러로 전년보다 103%, 전분기보다 20% 늘었다. 데이터센터 매출은 1,076억 달러로 110% 늘었고, GAAP 총이익률은 74.8%였다. 매출이 데이터센터에 몰려 있어 큰 고객 몇 곳의 투자 계획이 흔들리면 숫자가 한꺼번에 줄어드는 구조다. 다음 한 해의 추세는 고객의 투자 여력이 정한다고 본다. 톰스하드웨어에 따르면 엔비디아는 3분기 베라 루빈에서 200억 매출을 냈고, 최고재무책임자는 CPU 매출이 2028 회계연도에 두 배 넘게 늘 것으로 보았다. 총이익률은 루빈 전환기에 내려갔다가 2028 회계연도에 72% – 73%로 회복할 것으로 예상했다. 신제품이 마진을 낮춘 채 커지면 매출이 늘어도 이익률이 눌린다. 회복 전망은 회사의 예상일 뿐이므로 분기별 총이익률로 확인하기 전에는 낙관하지 않는다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised"
+    }
+   ]
   },
   {
    "item": "기술과 제품",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "엔비디아는 2027 회계연도 3분기에 베라 루빈 NVL72 생산을 끌어올려 출하를 시작했고 회사 역사상 가장 빠른 제품 증산이라고 했다. 코어위브, 구글 클라우드, 마이크로소프트 Azure, 오라클 클라우드 등에서 랙이 돌고 있으며, 임시 CEO는 로드맵이 계획대로라고 말했다. 출하는 약속을 지켰다는 증거이나 평가는 회사가 스스로 붙인 것이다. 다음 해 실제 납품량이 메모리와 패키징 공급에 걸려 있는 만큼 분기별 출하량으로 따로 확인해야 한다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+    }
+   ]
   },
   {
    "item": "수요와 공급 전망",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "엔비디아의 공급·용량 약정은 3분기 말 3,900억으로 석 달 전 2,790억에서 늘었고, 2028 회계연도 매출 성장 전망을 70%에서 75%로 올렸다. 4분기 매출 전망은 1,300억 ±3%이며 중국 데이터센터 컴퓨팅 매출은 넣지 않았다. 수요가 공급을 앞서는 동안 가격 결정력은 유지된다. 그러나 약정을 수요보다 먼저 크게 잡았다는 뜻이기도 해, 수요가 꺾이면 약정이 재고 부담으로 돌아온다. 약정이 수요보다 빨리 느는지 지켜본다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised"
+    }
+   ]
   },
   {
    "item": "고객 반응",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "로이터에 따르면 일부 엔비디아 유통업체에서 최근 고객 주문 취소가 늘었다. 업계 관계자는 경영진 혼란, 중국 반출 관련 의회 감시, 자금 조달 조건 악화가 겹친 결과라고 했다. 엔비디아는 수요가 공급을 앞선다며 다음 회계연도 매출이 75% 늘 것으로 본다. 주문 취소는 유통 관계자 한 명의 전언이어서 규모를 알 수 없다. 다만 공급이 빠듯한 제품에서 취소가 나온다면 고객이 대체재를 찾기 시작했다는 신호이므로 확인될 때까지 낙관 전망에 할인을 둔다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Reuters(Korea Times 전재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist"
+    }
+   ]
   },
   {
    "item": "경쟁",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "구글은 내년 위탁 생산 물량이 엔비디아와 대략 맞먹을 것으로 계획하고 있다고 두 관계자가 전했다. 메타는 구글·블랙스톤이 지원하는 Crux AI가 가진 2027 구글 TPU 용량 대부분을 빌리기로 했고, 마이크로소프트는 자체 칩 개발과 공급처 다변화를 이어가겠다고 했다. 큰 고객이 대체 칩을 쓰기 시작하면 엔비디아는 가격과 마진을 지키기 어렵다. 점유율은 바로 줄지 않더라도 가격 협상에서 고객의 힘이 먼저 커질 것이다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Reuters(Korea Times 전재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist"
+    }
+   ]
   },
   {
    "item": "경영진의 추진력",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "젠슨 황은 사생활 보도가 나온 뒤 CEO에서 물러났으나 이사회는 사임 11일 만에 그를 다시 CEO로 복귀시켰다. 주가 급락과 미 행정부의 국가안보 위협이 아니라는 보증이 이유였고, 의회와 법 집행 기관의 중국 반출 조사는 계속된다. 경영 공백이 짧게 끝나 사업 차질은 크지 않았다. 다만 창업자 한 사람에게 쏠린 구조와 중국 반출 조사가 남아 있어, 규제나 고객 이탈로 번질 위험은 다음 한 해 내내 남는다. 엔비디아가 보증 등으로 질 수 있는 최대 금융 부담은 1,180억에 이르며, 그중 1,050억은 오픈AI가 20년 임대로 쓸 오하이오 PORTS-Pike 캠퍼스 신용 지원이다. 이와 별도로 neocloud 업체와 320억 규모 계약을 맺었다. 공급을 잠그려고 고객의 자금 조달까지 떠안는 결정은 수요가 계속 넘친다는 판단에 기댄다. 보증이 한 고객의 캠퍼스에 몰려 있어 그 고객의 사업이 흔들리면 손실이 엔비디아로 되돌아온다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Reuters(Korea Times 전재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised"
+    }
+   ]
   },
   {
    "item": "산업 동향",
@@ -828,27 +874,121 @@
  "business": [
   {
    "part": "무엇으로 버는가",
-   "items": []
+   "items": [
+    {
+     "part": "sells",
+     "fact": "엔비디아의 2027 회계연도 3분기 매출은 1,158억 달러로 전년보다 103%, 전분기보다 20% 늘었다. 데이터센터 매출은 1,076억 달러로 110% 늘었고, GAAP(미국에서 정식으로 쓰는 회계 기준) 총이익률은 74.8%였다.",
+     "read": "매출이 데이터센터에 몰려 있어 큰 고객 몇 곳의 투자 계획이 흔들리면 숫자가 한꺼번에 줄어드는 구조다. 다음 한 해의 추세는 고객의 투자 여력이 정한다고 본다.",
+     "name": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+     "publisher": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "9eac7ebfa9b6"
+    },
+    {
+     "part": "sells",
+     "fact": "톰스하드웨어에 따르면 엔비디아는 3분기 베라 루빈(엔비디아가 다음에 내놓을 AI 칩)에서 200억 매출을 냈고, 최고재무책임자는 CPU 매출이 2028 회계연도에 두 배 넘게 늘 것으로 보았다. 총이익률은 루빈 전환기에 내려갔다가 2028 회계연도에 72% – 73%로 회복할 것으로 예상했다.",
+     "read": "신제품이 마진을 낮춘 채 커지면 매출이 늘어도 이익률이 눌린다. 회복 전망은 회사의 예상일 뿐이므로 분기별 총이익률로 확인하기 전에는 낙관하지 않는다.",
+     "name": "Nvidia's revenue hits $115.8 billion as Vera Rubin generates $20 billion",
+     "publisher": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "46e7ba1d561a"
+    }
+   ]
   },
   {
    "part": "기술과 제품",
-   "items": []
+   "items": [
+    {
+     "part": "tech",
+     "fact": "엔비디아는 2027 회계연도 3분기에 베라 루빈 NVL72(엔비디아가 랙 하나에 가속기를 묶어 파는 서버) 생산을 끌어올려 출하를 시작했고 회사 역사상 가장 빠른 제품 증산이라고 했다. 코어위브(AI 계산 자원을 빌려 주는 신생 클라우드 회사), 구글 클라우드, 마이크로소프트 Azure(마이크로소프트의 클라우드 서비스), 오라클 클라우드 등에서 랙이 돌고 있으며, 임시 CEO는 로드맵이 계획대로라고 말했다.",
+     "read": "출하는 약속을 지켰다는 증거이나 평가는 회사가 스스로 붙인 것이다. 다음 해 실제 납품량이 메모리와 패키징 공급에 걸려 있는 만큼 분기별 출하량으로 따로 확인해야 한다.",
+     "name": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+     "publisher": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "7f2bbb63a750"
+    }
+   ]
   },
   {
    "part": "수요와 공급 전망",
-   "items": []
+   "items": [
+    {
+     "part": "demand",
+     "fact": "엔비디아의 공급·용량 약정(부품 확보를 위해 미리 해 둔 구매 약속)은 3분기 말 3,900억으로 석 달 전 2,790억에서 늘었고, 2028 회계연도 매출 성장 전망을 70%에서 75%로 올렸다. 4분기 매출 전망은 1,300억 ±3%이며 중국 데이터센터 컴퓨팅 매출은 넣지 않았다.",
+     "read": "수요가 공급을 앞서는 동안 가격 결정력은 유지된다. 그러나 약정을 수요보다 먼저 크게 잡았다는 뜻이기도 해, 수요가 꺾이면 약정이 재고 부담으로 돌아온다. 약정이 수요보다 빨리 느는지 지켜본다.",
+     "name": "Nvidia's revenue hits $115.8 billion as Vera Rubin generates $20 billion",
+     "publisher": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "c50c6e3fa2ec"
+    }
+   ]
   },
   {
    "part": "고객 반응",
-   "items": []
+   "items": [
+    {
+     "part": "people",
+     "fact": "로이터에 따르면 일부 엔비디아 유통업체에서 최근 고객 주문 취소가 늘었다. 업계 관계자는 경영진 혼란, 중국 반출 관련 의회 감시, 자금 조달 조건 악화가 겹친 결과라고 했다. 엔비디아는 수요가 공급을 앞선다며 다음 회계연도 매출이 75% 늘 것으로 본다.",
+     "read": "주문 취소는 유통 관계자 한 명의 전언이어서 규모를 알 수 없다. 다만 공급이 빠듯한 제품에서 취소가 나온다면 고객이 대체재를 찾기 시작했다는 신호이므로 확인될 때까지 낙관 전망에 할인을 둔다.",
+     "name": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+     "publisher": "Reuters(Korea Times 전재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "5a0ec60ff629"
+    }
+   ]
   },
   {
    "part": "경쟁",
-   "items": []
+   "items": [
+    {
+     "part": "rival",
+     "fact": "구글은 내년 위탁 생산 물량이 엔비디아와 대략 맞먹을 것으로 계획하고 있다고 두 관계자가 전했다. 메타는 구글·블랙스톤이 지원하는 Crux AI(구글 TPU를 빌려 주는 구글과 블랙스톤의 신생 회사)가 가진 2027 구글 TPU(구글이 AI 계산용으로 직접 만든 칩) 용량 대부분을 빌리기로 했고, 마이크로소프트는 자체 칩 개발과 공급처 다변화를 이어가겠다고 했다.",
+     "read": "큰 고객이 대체 칩을 쓰기 시작하면 엔비디아는 가격과 마진을 지키기 어렵다. 점유율은 바로 줄지 않더라도 가격 협상에서 고객의 힘이 먼저 커질 것이다.",
+     "name": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+     "publisher": "Reuters(Korea Times 전재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "ca089f40580c"
+    }
+   ]
   },
   {
    "part": "경영진의 추진력",
-   "items": []
+   "items": [
+    {
+     "part": "boss",
+     "fact": "젠슨 황은 사생활 보도가 나온 뒤 CEO에서 물러났으나 이사회는 사임 11일 만에 그를 다시 CEO로 복귀시켰다. 주가 급락과 미 행정부의 국가안보 위협이 아니라는 보증이 이유였고, 의회와 법 집행 기관의 중국 반출 조사는 계속된다.",
+     "read": "경영 공백이 짧게 끝나 사업 차질은 크지 않았다. 다만 창업자 한 사람에게 쏠린 구조와 중국 반출 조사가 남아 있어, 규제나 고객 이탈로 번질 위험은 다음 한 해 내내 남는다.",
+     "name": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+     "publisher": "Reuters(Korea Times 전재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "648ebe11f9bc"
+    },
+    {
+     "part": "boss",
+     "fact": "엔비디아가 보증 등으로 질 수 있는 최대 금융 부담은 1,180억에 이르며, 그중 1,050억은 오픈AI가 20년 임대로 쓸 오하이오 PORTS-Pike 캠퍼스(오픈AI가 오래 빌려 쓸 오하이오의 데이터센터 단지) 신용 지원이다. 이와 별도로 neocloud(AI 계산 자원만 빌려 주는 신생 클라우드 업체) 업체와 320억 규모 계약을 맺었다.",
+     "read": "공급을 잠그려고 고객의 자금 조달까지 떠안는 결정은 수요가 계속 넘친다는 판단에 기댄다. 보증이 한 고객의 캠퍼스에 몰려 있어 그 고객의 사업이 흔들리면 손실이 엔비디아로 되돌아온다.",
+     "name": "Nvidia's revenue hits $115.8 billion as Vera Rubin generates $20 billion",
+     "publisher": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "624614f3551f"
+    }
+   ]
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

@@ -741,39 +741,95 @@
   },
   {
    "item": "무엇으로 버는가",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "S-1 을 분석한 Motley Fool 기사에 따르면 앤트로픽의 최근 12개월 매출은 $197억이고 2026년 2분기 매출은 전년 동기보다 1,368% 늘었다. 같은 분기 영업이익은 $9.7억이었으며 그 전에는 손실을 냈다. 장부에 잡힌 매출과 연환산 수치 사이에 격차가 큰 것은 성장이 최근 몇 분기에 집중됐기 때문이다. 분기 흑자가 처음 나온 단계이므로 이 이익이 계속 이어지는지가 중요하고, 성장률은 기저가 커질수록 빠르게 낮아진다. Bloomberg 는 사정을 아는 사람들을 인용해 앤트로픽의 연환산 매출이 7월 말 기준 $650억을 넘었고 작년 말보다 일곱 배 넘게 늘었다고 2026년 여름에 보도했다. 회사가 투자자에게 정기적으로 알린 수치라고 했다. 수요가 빠르게 붙고 있다는 신호다. 다만 연환산은 한 달 치 속도를 늘려 잡은 숫자여서 회사가 공시한 확정 매출과는 다르고, 비공식 보도라는 점을 감안해야 한다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "The Motley Fool",
+     "url": "https://www.fool.com/investing/2026/10/31/3-major-risks-with-anthropics-ipo/"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Bloomberg Law",
+     "url": "https://news.bgov.com/legal-ops-and-tech/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo"
+    }
+   ]
   },
   {
    "item": "기술과 제품",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "앤트로픽은 2026년 9월 Fable 5.1과 Mythos 5.1을 냈다. 두 모델은 같은 모델이고 Mythos 쪽만 Project Glasswing에서 승인된 사용자에게 열리며 보호 장치가 다르다. Fable 5.1은 캐시 읽기 가격을 백만 토큰당 $1에서 $0.25로 낮췄고 표준 입력 $10, 출력 $50은 그대로 두었다. 가장 강한 모델은 제한된 사용자에게 관리하며 열고 일반 제품은 보호 장치를 더한 같은 모델로 파는 구조다. 성능 경쟁과 안전 약속을 함께 끌고 가는 셈인데, 일반 제품의 값이 캐시 가격 인하에 그친 점은 가격 경쟁에서 한 발 물러서 있다는 뜻이다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "AI Business(Omdia)",
+     "url": "https://aibusiness.com/generative-ai/anthropic-joins-ai-price-war-release-of-fable-5-1"
+    }
+   ]
   },
   {
    "item": "수요와 공급 전망",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "S-1 에 따르면 앤트로픽은 앞으로 쓸 컴퓨팅과 인프라에 $5,420억에서 $5,670억을 약정했고, 컴퓨팅 수요가 공급을 앞서 왔다고 스스로 적었다. 에이전트형 제품은 다른 제품보다 컴퓨팅을 구조적으로 더 쓰며, 경쟁이 붙으면 원가를 못 메우는 값에 팔게 될 수 있다고도 경고했다. 수요는 넘치지만 병목은 서버 자원이다. 공급이 부족한 동안은 사용량 제한과 값 인상으로 수익성을 지킬 수 있지만, 자원이 풀리는 시점에 경쟁사가 값을 내리면 약정 규모만큼 고정비가 부담으로 돌아온다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Fortune",
+     "url": "https://fortune.com/2026/10/26/anthropic-s1-risk-factors-existential-risk-pentagon-dario-amodei/"
+    }
+   ]
   },
   {
    "item": "고객 반응",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "Forrester 는 2026년 앤트로픽이 좌석당 정액 요금을 역할별 요금과 사용량 과금으로 바꿨다고 정리했다. 고객사들은 사용 한도가 조여지고 실질 비용이 늘어 Claude Code의 매력이 줄었다며 부정적으로 반응했고, 안내가 불분명했다는 비판도 있었다. 가장 열성적인 개발자 고객이 요금 변경에 불만을 드러냈다는 것은 이탈보다 협상력 약화의 신호에 가깝다. 다만 경쟁사도 사용량 과금으로 가고 있어, 불만이 실제 전환으로 이어질지는 대체 모델의 품질에 달려 있다. S-1 에 따르면 2026년 첫 아홉 달 동안 상위 5개 고객이 매출의 약 25%를 차지했고, 상반기에는 한 고객이 11%를 냈다. 상반기 매출의 48%는 아마존·구글·마이크로소프트의 클라우드 장터를 거쳤다. 같은 기간 매출의 5%에서 7%는 이용 정책을 어긴 것으로 나중에 판단한 고객에서 나왔다. 고객 기반이 넓어 보여도 소수 대형 고객과 세 클라우드 장터에 크게 의존한다. 주문이 장터 사업자의 정책이나 자체 모델 우선 전략에 좌우될 수 있고, 정책 위반 고객의 매출이 줄면 그만큼 성장률도 잠시 낮아진다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Forrester",
+     "url": "https://www.forrester.com/blogs/anthropics-pricing-shift-puts-ai-consumption-risk-back-on-customers/"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Fortune",
+     "url": "https://fortune.com/2026/10/26/anthropic-s1-risk-factors-existential-risk-pentagon-dario-amodei/"
+    }
+   ]
   },
   {
    "item": "경쟁",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "OpenAI가 GPT-6 Sol과 Luna를 이전 GPT-5.6 세대의 토큰당 비용 절반으로 내놓자, 앤트로픽도 Claude Opus 5.5의 토큰 가격을 Opus 5보다 20% 낮췄다. 앤트로픽은 이 모델이 대부분의 작업에서 Fable 5.1 수준이며 운영 비용이 Opus 5보다 40% 적다고 밝혔다. Gartner 분석가는 모델이 범용품이 되어 가고 있다고 말했다. 최상위 성능으로 버티던 값 우위가 줄어드는 국면이다. 앤트로픽은 성능 대비 가격으로 따라가고 있어 단가 하락을 물량 증가로 메워야 하며, 모델이 서로 바꿔 쓸 수 있는 것이 된다면 고객 유지가 가격에 더 민감해진다. AI Business는 2026년 9월 Fable 5.1의 표준 가격이 백만 토큰당 입력 $10, 출력 $50이라서 OpenAI GPT-5.6 Sol의 입력 $5, 출력 $30보다 훨씬 비싸다고 전했다. Omdia 분석가는 기업들이 한 곳에만 의존하지 않고 모델 라우팅을 늘리고 있다고 말했다. 앤트로픽은 가장 어려운 작업에서 비싸도 쓰는 고객이 남는 자리를 지키고 있다. 일상 업무는 싼 모델로 흘러가기 쉬워서, 판매량이 자라는 곳은 최상위 코딩과 에이전트 작업에 한정될 수 있다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "InfoWorld",
+     "url": "https://www.infoworld.com/article/4225637/openai-anthropic-cut-ai-model-costs-as-price-performance-race-intensifies.html"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "AI Business(Omdia)",
+     "url": "https://aibusiness.com/generative-ai/anthropic-joins-ai-price-war-release-of-fable-5-1"
+    }
+   ]
   },
   {
    "item": "경영진의 추진력",
-   "state": "확인 못 함",
-   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
-   "links": []
+   "state": "확인",
+   "note": "S-1 에 따르면 앤트로픽은 다음 세대 모델의 학습을 안전과 보안 문제로 한 달 넘게 멈춘 적이 있다. 또 Mythos 모델을 Project Glasswing의 선별된 조직에만 제한한 것이 단기 매출을 줄였을 수 있다고 인정했고, 안전상의 이유로 상업 기회를 포기하는 결정이 주주 가치를 극대화하지 못할 수 있다고 적었다. 경영진이 약속한 안전 원칙을 매출이 걸린 결정에서도 실제로 지켰다는 기록이다. 이것이 신뢰로 이어질 수도 있지만 경쟁사가 먼저 나가는 동안 출시가 늦어질 위험도 같은 크기로 남는다. IT Pro 에 따르면 Fable 5가 나온 지 며칠 뒤 미국 정부가 외국인 사용자를 막는 수출 통제를 걸었고, 앤트로픽은 접속 국적을 확인할 방법이 없어 두 모델을 사실상 쓸 수 없게 됐다. 약 세 주 뒤 앤트로픽이 유해 사이버 요청을 막는 분류기 등 새 안전장치를 넣기로 하면서 제한이 대부분 풀렸다. 출시 직후 정부 제한으로 고객에게 서비스를 끊어야 했던 것은 정책 위험이 현실이 된 사례다. 반면 몇 주 안에 안전장치를 만들어 복구한 대응은 빨랐고, 정부와의 관계를 경영 변수로 다뤄야 함을 보여 준다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Fortune",
+     "url": "https://fortune.com/2026/10/26/anthropic-s1-risk-factors-existential-risk-pentagon-dario-amodei/"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "IT Pro",
+     "url": "https://www.itpro.com/technology/artificial-intelligence/why-the-us-imposed-export-controls-on-anthropics-fable-and-mythos-models-and-why-theyve-been-lifted"
+    }
+   ]
   },
   {
    "item": "산업 동향",
@@ -833,27 +889,143 @@
  "business": [
   {
    "part": "무엇으로 버는가",
-   "items": []
+   "items": [
+    {
+     "part": "sells",
+     "fact": "S-1(미국에서 상장하기 전 내는 공식 서류) 을 분석한 Motley Fool 기사에 따르면 앤트로픽의 최근 12개월 매출은 $197억이고 2026년 2분기 매출은 전년 동기보다 1,368% 늘었다. 같은 분기 영업이익은 $9.7억이었으며 그 전에는 손실을 냈다.",
+     "read": "장부에 잡힌 매출과 연환산(짧은 기간 실적을 일 년치로 늘려 계산한 값) 수치 사이에 격차가 큰 것은 성장이 최근 몇 분기에 집중됐기 때문이다. 분기 흑자가 처음 나온 단계이므로 이 이익이 계속 이어지는지가 중요하고, 성장률은 기저가 커질수록 빠르게 낮아진다.",
+     "name": "앤트로픽 IPO의 큰 위험 세 가지",
+     "publisher": "The Motley Fool",
+     "url": "https://www.fool.com/investing/2026/10/31/3-major-risks-with-anthropics-ipo/",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "ec6f8b9ca752"
+    },
+    {
+     "part": "sells",
+     "fact": "Bloomberg 는 사정을 아는 사람들을 인용해 앤트로픽의 연환산 매출이 7월 말 기준 $650억을 넘었고 작년 말보다 일곱 배 넘게 늘었다고 2026년 여름에 보도했다. 회사가 투자자에게 정기적으로 알린 수치라고 했다.",
+     "read": "수요가 빠르게 붙고 있다는 신호다. 다만 연환산은 한 달 치 속도를 늘려 잡은 숫자여서 회사가 공시한 확정 매출과는 다르고, 비공식 보도라는 점을 감안해야 한다.",
+     "name": "앤트로픽 연환산 매출, IPO 앞두고 650억 달러 돌파",
+     "publisher": "Bloomberg Law",
+     "url": "https://news.bgov.com/legal-ops-and-tech/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "95748e058dff"
+    }
+   ]
   },
   {
    "part": "기술과 제품",
-   "items": []
+   "items": [
+    {
+     "part": "tech",
+     "fact": "앤트로픽은 2026년 9월 Fable 5.1(앤트로픽이 일반에 파는 주력 AI 모델)과 Mythos 5.1(Fable과 같은 모델을 승인된 곳에만 여는 버전)을 냈다. 두 모델은 같은 모델이고 Mythos 쪽만 Project Glasswing(승인된 조직에만 강한 모델을 여는 앤트로픽 사업)에서 승인된 사용자에게 열리며 보호 장치가 다르다. Fable 5.1은 캐시 읽기(저장해 둔 입력을 다시 쓸 때 적용되는 값) 가격을 백만 토큰당 $1에서 $0.25로 낮췄고 표준 입력 $10, 출력 $50은 그대로 두었다.",
+     "read": "가장 강한 모델은 제한된 사용자에게 관리하며 열고 일반 제품은 보호 장치를 더한 같은 모델로 파는 구조다. 성능 경쟁과 안전 약속을 함께 끌고 가는 셈인데, 일반 제품의 값이 캐시 가격 인하에 그친 점은 가격 경쟁에서 한 발 물러서 있다는 뜻이다.",
+     "name": "앤트로픽, Fable 5.1 출시로 AI 가격 경쟁에 합류",
+     "publisher": "AI Business(Omdia)",
+     "url": "https://aibusiness.com/generative-ai/anthropic-joins-ai-price-war-release-of-fable-5-1",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "0a450056d9bd"
+    }
+   ]
   },
   {
    "part": "수요와 공급 전망",
-   "items": []
+   "items": [
+    {
+     "part": "demand",
+     "fact": "S-1 에 따르면 앤트로픽은 앞으로 쓸 컴퓨팅과 인프라에 $5,420억에서 $5,670억을 약정했고, 컴퓨팅 수요가 공급을 앞서 왔다고 스스로 적었다. 에이전트형 제품은 다른 제품보다 컴퓨팅을 구조적으로 더 쓰며, 경쟁이 붙으면 원가를 못 메우는 값에 팔게 될 수 있다고도 경고했다.",
+     "read": "수요는 넘치지만 병목은 서버 자원이다. 공급이 부족한 동안은 사용량 제한과 값 인상으로 수익성을 지킬 수 있지만, 자원이 풀리는 시점에 경쟁사가 값을 내리면 약정 규모만큼 고정비가 부담으로 돌아온다.",
+     "name": "앤트로픽 S-1 위험 요인: 인류 멸종, 국방부, 아모데이의 평판",
+     "publisher": "Fortune",
+     "url": "https://fortune.com/2026/10/26/anthropic-s1-risk-factors-existential-risk-pentagon-dario-amodei/",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "df4347a1c1ab"
+    }
+   ]
   },
   {
    "part": "고객 반응",
-   "items": []
+   "items": [
+    {
+     "part": "people",
+     "fact": "Forrester(기술 시장을 분석해 전망을 내는 조사 회사) 는 2026년 앤트로픽이 좌석당 정액 요금을 역할별 요금과 사용량 과금으로 바꿨다고 정리했다. 고객사들은 사용 한도가 조여지고 실질 비용이 늘어 Claude Code(앤트로픽의 코딩용 AI 도구)의 매력이 줄었다며 부정적으로 반응했고, 안내가 불분명했다는 비판도 있었다.",
+     "read": "가장 열성적인 개발자 고객이 요금 변경에 불만을 드러냈다는 것은 이탈보다 협상력 약화의 신호에 가깝다. 다만 경쟁사도 사용량 과금으로 가고 있어, 불만이 실제 전환으로 이어질지는 대체 모델의 품질에 달려 있다.",
+     "name": "앤트로픽의 요금 개편이 AI 소비 위험을 고객에게 돌린다",
+     "publisher": "Forrester",
+     "url": "https://www.forrester.com/blogs/anthropics-pricing-shift-puts-ai-consumption-risk-back-on-customers/",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "950754e8ddfe"
+    },
+    {
+     "part": "people",
+     "fact": "S-1 에 따르면 2026년 첫 아홉 달 동안 상위 5개 고객이 매출의 약 25%를 차지했고, 상반기에는 한 고객이 11%를 냈다. 상반기 매출의 48%는 아마존·구글·마이크로소프트의 클라우드 장터를 거쳤다. 같은 기간 매출의 5%에서 7%는 이용 정책을 어긴 것으로 나중에 판단한 고객에서 나왔다.",
+     "read": "고객 기반이 넓어 보여도 소수 대형 고객과 세 클라우드 장터에 크게 의존한다. 주문이 장터 사업자의 정책이나 자체 모델 우선 전략에 좌우될 수 있고, 정책 위반 고객의 매출이 줄면 그만큼 성장률도 잠시 낮아진다.",
+     "name": "앤트로픽 S-1 위험 요인: 인류 멸종, 국방부, 아모데이의 평판",
+     "publisher": "Fortune",
+     "url": "https://fortune.com/2026/10/26/anthropic-s1-risk-factors-existential-risk-pentagon-dario-amodei/",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "87e34a9df8e5"
+    }
+   ]
   },
   {
    "part": "경쟁",
-   "items": []
+   "items": [
+    {
+     "part": "rival",
+     "fact": "OpenAI가 GPT-6 Sol(오픈AI의 최신 세대 AI 모델)과 Luna를 이전 GPT-5.6(오픈AI의 이전 세대 AI 모델) 세대의 토큰당 비용 절반으로 내놓자, 앤트로픽도 Claude Opus 5.5(앤트로픽이 값을 낮춰 내놓은 상위 AI 모델)의 토큰(AI가 글을 읽고 쓸 때 쓰는 작은 글자 조각) 가격을 Opus 5(앤트로픽의 이전 상위 AI 모델)보다 20% 낮췄다. 앤트로픽은 이 모델이 대부분의 작업에서 Fable 5.1 수준이며 운영 비용이 Opus 5보다 40% 적다고 밝혔다. Gartner 분석가는 모델이 범용품이 되어 가고 있다고 말했다.",
+     "read": "최상위 성능으로 버티던 값 우위가 줄어드는 국면이다. 앤트로픽은 성능 대비 가격으로 따라가고 있어 단가 하락을 물량 증가로 메워야 하며, 모델이 서로 바꿔 쓸 수 있는 것이 된다면 고객 유지가 가격에 더 민감해진다.",
+     "name": "OpenAI와 앤트로픽, AI 모델 가격 인하로 가격 대비 성능 경쟁 격화",
+     "publisher": "InfoWorld",
+     "url": "https://www.infoworld.com/article/4225637/openai-anthropic-cut-ai-model-costs-as-price-performance-race-intensifies.html",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "cedd16be8e66"
+    },
+    {
+     "part": "rival",
+     "fact": "AI Business는 2026년 9월 Fable 5.1의 표준 가격이 백만 토큰당 입력 $10, 출력 $50이라서 OpenAI GPT-5.6 Sol의 입력 $5, 출력 $30보다 훨씬 비싸다고 전했다. Omdia(기술 산업을 조사하는 분석 회사) 분석가는 기업들이 한 곳에만 의존하지 않고 모델 라우팅(질문에 따라 알맞은 AI 모델로 나눠 보내는 방식)을 늘리고 있다고 말했다.",
+     "read": "앤트로픽은 가장 어려운 작업에서 비싸도 쓰는 고객이 남는 자리를 지키고 있다. 일상 업무는 싼 모델로 흘러가기 쉬워서, 판매량이 자라는 곳은 최상위 코딩과 에이전트 작업에 한정될 수 있다.",
+     "name": "앤트로픽, Fable 5.1 출시로 AI 가격 경쟁에 합류",
+     "publisher": "AI Business(Omdia)",
+     "url": "https://aibusiness.com/generative-ai/anthropic-joins-ai-price-war-release-of-fable-5-1",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "d17d1b95c82b"
+    }
+   ]
   },
   {
    "part": "경영진의 추진력",
-   "items": []
+   "items": [
+    {
+     "part": "boss",
+     "fact": "S-1 에 따르면 앤트로픽은 다음 세대 모델의 학습을 안전과 보안 문제로 한 달 넘게 멈춘 적이 있다. 또 Mythos 모델을 Project Glasswing의 선별된 조직에만 제한한 것이 단기 매출을 줄였을 수 있다고 인정했고, 안전상의 이유로 상업 기회를 포기하는 결정이 주주 가치를 극대화하지 못할 수 있다고 적었다.",
+     "read": "경영진이 약속한 안전 원칙을 매출이 걸린 결정에서도 실제로 지켰다는 기록이다. 이것이 신뢰로 이어질 수도 있지만 경쟁사가 먼저 나가는 동안 출시가 늦어질 위험도 같은 크기로 남는다.",
+     "name": "앤트로픽 S-1 위험 요인: 인류 멸종, 국방부, 아모데이의 평판",
+     "publisher": "Fortune",
+     "url": "https://fortune.com/2026/10/26/anthropic-s1-risk-factors-existential-risk-pentagon-dario-amodei/",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "27b6bc0ce0bd"
+    },
+    {
+     "part": "boss",
+     "fact": "IT Pro 에 따르면 Fable 5가 나온 지 며칠 뒤 미국 정부가 외국인 사용자를 막는 수출 통제를 걸었고, 앤트로픽은 접속 국적을 확인할 방법이 없어 두 모델을 사실상 쓸 수 없게 됐다. 약 세 주 뒤 앤트로픽이 유해 사이버 요청을 막는 분류기 등 새 안전장치를 넣기로 하면서 제한이 대부분 풀렸다.",
+     "read": "출시 직후 정부 제한으로 고객에게 서비스를 끊어야 했던 것은 정책 위험이 현실이 된 사례다. 반면 몇 주 안에 안전장치를 만들어 복구한 대응은 빨랐고, 정부와의 관계를 경영 변수로 다뤄야 함을 보여 준다.",
+     "name": "미국이 앤트로픽 Fable·Mythos에 수출 통제를 건 이유와 해제된 이유",
+     "publisher": "IT Pro",
+     "url": "https://www.itpro.com/technology/artificial-intelligence/why-the-us-imposed-export-controls-on-anthropics-fable-and-mythos-models-and-why-theyve-been-lifted",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "855395297b7b"
+    }
+   ]
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",
