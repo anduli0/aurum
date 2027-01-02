@@ -13,13 +13,16 @@
 import datetime as dt
 import hashlib
 import json
+import math
 import random
 import re
 import sys
 
 import garden
+import house
 import learn
 import people
+import target
 import voice
 from common import COMPANY, DATA, now_kst, read_json, write_json
 
@@ -62,15 +65,19 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "leave": null 또는 {"kind": "야근|조기 퇴근|오후 반차", "at": "HH:MM (야근이면 끝낼 시각, 아니면 나가는 시각)", "why": "한 문장"}. 본사 퇴근은 19:30이다. 남은 일이 실제로 있으면 야근을, 할 일을 마쳤거나 지쳤거나 볼일이 있으면 먼저 가는 것을 네 성격대로 정한다. 눈치 볼 일이 아니다. 대개는 null,
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
  "lesson": "오늘 배운 것, 다음에 다르게 할 것 한 문장(60자 이내). 없으면 빈 문자열",
- "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "tilt": -2~2 정수(퀀트 기준보다 내릴지 올릴지, 0은 동의), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치나 world 에 있는 경영진·주요 인사 보도)"}]}
+ "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "target": 그날의 종가로 네가 짚는 가격 하나(숫자만, 그 종목의 통화), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치나 world 에 있는 경영진·주요 인사 보도)"}]. 담당 종목의 12개월은 꼭 내고, 1개월과 3개월은 보이는 것이 있을 때 낸다. 퀀트팀은 forecast_task 의 calls(종목팀이 낸 가격)를 산식·변동성과 견주어 네 target 을 내고, 범위가 너무 넓거나 좁다고 보면 "width": 0.7~1.3 을 더한다(1보다 작으면 좁힌다). 폭만 낼 수도 있다,
+ "quant_ask": brief 에 forecast_task 가 있는 사람만. null 또는 {"ticker": 티커, "lines": [["me", "목표가를 정하기 전에 맞춰 보고 싶은 것"], ["you", "상대의 답"], ... 4~8줄]}. 종목팀이면 퀀트 담당과, 퀀트팀이면 그 종목의 수석과 만난다. 맞춰 볼지는 네 성격과 판단이 정한다: 확신이 서면 안 해도 되고, 걸리는 것이 있으면 청한다,
+ "method": brief 에 forecast_task 가 있는 사람만. 목표가를 셈하는 너만의 방식 한 문장(100자 이내). my_method 는 네가 지난번에 적은 것이고 my_record 는 만기가 온 네 목표가의 성적이다. 성적을 보고 고칠 것이 있으면 고쳐 적고, 없으면 그대로 적는다. 남의 방식을 따라 하지 않는다}
 한국어: 번역한 글처럼 쓰지 않는다. 긴 명사구 대신 동사로 풀고, 피동을 쓰지 않는다. 숫자를 쓸 때는 무엇의 얼마인지 함께 적는다("73%"가 아니라 "1년 뒤 올라 있을 확률 73%"). 말투와 글버릇은 네 성격을 따른다.
 world 는 네가 맡은 일에 지금 실제로 벌어지는 일이다(회사가 모은 진짜 자료). 오늘의 생각과 판단은 여기서 출발한다. career_here 는 네가 이 회사에서 거쳐 온 자리다. 자리를 옮겼다면 예전 일의 눈으로 새 일을 본다.
 정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, tendency 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. learned 는 사내 교육에서 네가 익힌 것이다. 퍼센트만큼 몸에 밴 것이니, 보고의 말과 글에서 그 방식을 실제로 쓴다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다. quirk 와 speech 는 들어올 때의 말버릇이라 자랄 수 있다: seasoned(0~100, 다닌 날과 해낸 일)가 오르면 머뭇거리는 말(혹시..., 저기…)은 네 성격에 따라 줄거나, 사라지거나, 너다운 다른 말로 바뀌어도 되고, 아끼는 버릇이면 남겨도 된다. 하루아침에 바꾸지 말고, 바꾼 것은 lesson 에 적어 다음 날 이어 간다.
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
 분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 이 회사가 무엇을 누구에게 팔아 버는지, 그 사업이 지금 잘 되는지, 사는 사람들의 반응이 어떤지(평점, 관심도, 재구매, 불만, 대체재), 경쟁사와 견주어 나은지, 산업과 규제가 어디로 가는지를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
 world 에 "관측소의 판단"이 있으면 그것은 오너의 다른 분석 사이트가 낸 의견이다. 근거의 하나로 견주어 보되 그대로 따르지 않는다. 네 판단과 다르면 다르다고 적는다.
-경영진이나 주요 인사에 얽힌 일(소송, 수사, 거취, 추문, 큰 발언)이 주가에 닿는다고 보면 views 의 tilt 에 반영하고 reason 에 그 일을 적는다. 보도가 많다는 것만으로는 옮기지 않는다. 닿는지 아닌지는 네 판단이다.
-예측 의견은 회사 판단(하우스 뷰)에 파워로 가중돼 들어가고, 만기에 맞으면 평판·파워가 오르고 틀리면 깎인다. 근거 없이 세게 걸지 않는다.
+경영진이나 주요 인사에 얽힌 일(소송, 수사, 거취, 추문, 큰 발언)이 주가에 닿는다고 보면 views 의 target 에 반영하고 reason 에 그 일을 적는다. 보도가 많다는 것만으로는 옮기지 않는다. 닿는지 아닌지는 네 판단이다.
+목표가: 범위가 아니라 가격 하나로 짚는다. 틀릴 수 있다는 이유로 기준 예측(forecast_task 의 quant) 곁에 붙여 두지 않는다. 기준 예측은 모든 종목에 같은 기대수익을 더한 값이라 이 회사에 대해 아는 것이 들어 있지 않다. 이익이 어디까지 늘고 줄지, 시장이 그 이익에 몇 배를 쳐 줄지, 이미 주가에 들어간 기대는 얼마인지, 무엇이 그 기대를 깨뜨릴지를 차례로 따져 네 값을 셈한다. 사람들의 쏠림, 공포, 유행처럼 이성적이지 않은 힘도 가격을 움직이니 재료로 셈에 넣되, 네가 거기에 휩쓸리지는 않는다: 오른 것을 더 오른다고, 내린 것을 더 내린다고 이어 붙이지 말고, 지난 네 목표가(my_target)에 매이지도 않는다. 반대쪽이 맞을 이유를 먼저 세워 보고도 남는 값을 낸다. 따져 보니 기준 예측과 같으면 그 값을 그대로 낸다.
+정확도를 높이는 길은 네가 정한다. 퀀트와 맞춰 보기(quant_ask), 셈하는 방식 고치기(method), 모자란 자료 청하기(request), 여럿이 풀 일이면 TF(tf) 가운데 네 성격에 맞는 것을 고른다. 아무것도 안 해도 된다.
+네 목표가는 파워로 가중돼 회사 목표가에 들어간다. 만기에 기준 예측보다 실제 가격에 가까웠으면 평판·파워가 오르고, 멀었으면 깎인다.
 coffee_with, lunch_with, dm.to 는 반드시 brief 의 candidates 에 있는 id 만 쓴다."""
 
 
@@ -128,7 +135,7 @@ def note_material(s, stocks):
     out += [x[2] for x in watchers.issue(("US10Y", "SPX", "DXY"))]
     o = ((read_json(COMPANY.parent / "site" / "api" / "track" / "summary.json") or {}).get("backtest") or {}).get("overall") or {}
     if o.get("hit"):
-        out.append(f"회사 예측을 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, 예상 범위에 든 비율은 {o['cover']}%다")
+        out.append(f"회사 예측을 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, 30% 범위에 든 비율은 {o['cover']}%다")
     return list(dict.fromkeys(out))[:16]
 
 
@@ -258,14 +265,13 @@ def brief(day=None):
         for i in {e.get("actor"), e.get("target"), *(e.get("with_") or e.get("with") or [])}:
             if i in S:
                 done.setdefault(i, []).append(f"{e['t'][11:16]} {e.get('text', '')}"[:70])
-    import quant
-    task = {}  # 종목팀 직원에게 담당 종목의 퀀트 기준 예측과 최근 실제 수치를 준다
+    task, own = {}, {}  # 종목팀 직원에게 담당 종목의 회사 목표가와 기준 예측, 본인이 지난번에 낸 목표가를 준다
     for t in {x for st_ in roster["staff"] for x in st_.get("cover") or []}:
-        last = {}
-        for r in quant.read_ledger(t):
-            last[r["hz"]] = r
+        last = house.latest(t)
         if last:
-            task[t] = {hz: {k: last[hz][k] for k in ("base", "median", "lo", "hi", "p_up")} for hz in ("1m", "3m", "12m") if hz in last}
+            task[t] = {hz: {"base": last[hz]["base"], "date": last[hz]["target"], "company_target": last[hz]["median"], "p_up": last[hz]["p_up"], "quant": last[hz]["quant"]["median"], "usual_move_pct": round((math.exp(last[hz]["sigma"]) - 1) * 100)} for hz in ("1m", "3m", "12m") if hz in last}
+            own.update({(v["id"], t, hz): v["target"] for hz in task[t] for v in last[hz].get("views") or [] if v.get("target")})
+    talk_, rec_ = target.tasks(stocks, house.collect(day)), house.record(stocks)  # 퀀트가 볼 종목팀의 목표가, 만기가 온 목표가의 성적
     out = ROOT / "brief" / day.isoformat()
     n = 0
     import issues
@@ -286,11 +292,13 @@ def brief(day=None):
                            "personality": s["personality"], "work_style": s["work_style"], "strength": s["strength"], "weakness": s["weakness"], "duties": s.get("duties"), "hobby": s["hobby"], "quirk": s["quirk"],
                            "tendency": s["tendency"], "speech": s.get("speech") or f"{s['voice']['reg']} 말투. 말을 꺼낼 때 " + ", ".join(s["voice"]["open"]) + " 같은 버릇이 있다", "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
                            "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
-                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "team_task": team_task(s, S, stocks), "forecast_task": {t: task[t] for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") else None, "branch": s.get("branch"),
+                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "team_task": team_task(s, S, stocks), "forecast_task": {t: {hz: {**x, **({"my_target": own[(i, t, hz)]} if (i, t, hz) in own else {})} for hz, x in task[t].items()} for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") and s.get("cover") else {t: {**{hz: {**x, **({"my_target": own[(i, t, hz)]} if (i, t, hz) in own else {})} for hz, x in task[t].items()}, "calls": [{**c, "who": S[c["who"]]["title"]} for c in calls if c["who"] in S]} for t, calls in talk_[i].items() if t in task} if i in talk_ else None, "branch": s.get("branch"),
                            "candidates": cand})
         me = people[0]
         me["mates"] = [voice_of(S[c]) for c in list(me["candidates"])[:5] if c in S]  # 대화 상대의 말투
         me["memory"], me["feedback"], me["talks"] = memory(g, day)[-7:], feedback(g, day), talks(g, day, S)
+        if me.get("forecast_task"):
+            me["my_method"], me["my_record"] = next((x["method"] for x in reversed(memory(g, day)) if x.get("method")), None), rec_.get(g, [])
         mine_ = (st.get("agents") or {}).get(g) or {}
         if learn.brief(st, g, mine_):
             me["learned"] = learn.brief(st, g, mine_)  # 사내 교육에서 익힌 것. 보고와 글에 실제로 쓴다
@@ -416,6 +424,25 @@ def defs():
     return 3
 
 
+def view(v, task, i_=None):
+    """예측 의견 하나. 목표가가 있으면 방향은 기준 예측과 견주어 매긴다. 지금 값의 네 배를 넘거나 4분의 1에 못 미치는 가격은 잘못 쓴 것으로 보고 받지 않는다."""
+    x, out = (task.get(v["ticker"]) or {}).get(v["hz"]) or {}, {"ticker": v["ticker"], "hz": v["hz"], "reason": clip(v["reason"], 80)}
+    try:
+        p = float(str(v.get("target")).replace(",", "").lstrip("$€"))
+    except ValueError:
+        p = None
+    try:
+        w = float(v.get("width"))
+    except (TypeError, ValueError):
+        w = None
+    if w and i_ in target.QT:
+        out["width"] = round(max(.7, min(1.3, w)), 2)
+    if p and x.get("quant") and x["base"] / 4 <= p <= x["base"] * 4:
+        g = p / x["quant"] - 1
+        return {**out, "target": round(p, 2), "tilt": 0 if abs(g) < .01 else (1 if g > 0 else -1) * (2 if abs(g) > .1 else 1)}
+    return {**out, "tilt": max(-2, min(2, int(v["tilt"])))} if isinstance(v.get("tilt"), (int, float)) else {**out, "tilt": 0} if out.get("width") else None
+
+
 def _day(s):
     """있는 날짜인가 (2월 30일 같은 것을 거른다)."""
     try:
@@ -518,9 +545,13 @@ def check(day=None):
             if isinstance(bd, dict) and bd.get("cat") in ("칭찬", "불만", "제안", "질문", "잡담"):
                 clean["board"] = {"cat": bd["cat"], "title": str(bd.get("title", ""))[:40], "body": clip(bd.get("body", ""), 160)}
             mine = set(roster[i].get("cover") or [])
-            clean["views"] = [{"ticker": v["ticker"], "hz": v["hz"], "tilt": max(-2, min(2, int(v["tilt"]))), "reason": clip(v.get("reason", ""), 80)}
-                              for v in p.get("views") or [] if isinstance(v, dict) and v.get("ticker") in mine and v.get("hz") in ("1m", "3m", "12m")
-                              and isinstance(v.get("tilt"), (int, float)) and v.get("reason")][:6]
+            ft = next((q.get("forecast_task") for q in b["people"] if q["id"] == i), None) or {}
+            clean["views"] = [x for x in (view(v, ft, i) for v in p.get("views") or [] if isinstance(v, dict) and v.get("ticker") in mine | set(ft) and v.get("hz") in ("1m", "3m", "12m") and v.get("reason")) if x][:6]
+            qa_ = target.clean(p.get("quant_ask"), i, mine | set(ft), script)
+            if qa_:
+                clean["quant_ask"] = qa_
+            if ft and p.get("method"):
+                clean["method"] = clip(p["method"], 110)
             merged[i] = clean
     seen = {}  # 다른 사람이 똑같은 말을 쓰면 문제로 적는다 (다시 맡길 때 참고)
     for i, p in merged.items():
@@ -529,7 +560,7 @@ def check(day=None):
                 bad.append(f"{i}: {seen[t]} 과 같은 문장 '{t[:20]}'")
     for i, p in merged.items():  # 기억: 하루에 한 줄. 같은 날 다시 판단하면 그날 것을 바꿔 쓴다
         if p["intent"] or p["lesson"]:
-            m = [x for x in memory(i, day) if x["date"] != day.isoformat()] + [{"date": day.isoformat(), "intent": p["intent"], "lesson": p["lesson"], **({"work": p["work"]} if p.get("work") else {})}]
+            m = [x for x in memory(i, day) if x["date"] != day.isoformat()] + [{"date": day.isoformat(), "intent": p["intent"], "lesson": p["lesson"], **{k: p[k] for k in ("work", "method") if p.get(k)}}]
             write_json(ROOT / "memory" / f"{pid(i, day)}.json", m[-400:])  # 기억은 지우지 않고 쌓는다 (1년 반쯤). brief 에는 최근 며칠과 오래된 교훈만 간추려 준다
     with open(ROOT / "runs.jsonl", "a", encoding="utf-8") as fh:  # 실행 기록: 몇 명이 판단했고 문제가 몇 건이었는지
         fh.write(json.dumps({"at": now_kst().isoformat(timespec="minutes"), "date": day.isoformat(), "decided": len(merged), "staff": len(roster), "problems": len(bad), "lessons": sum(bool(p["lesson"]) for p in merged.values())}, ensure_ascii=False) + "\n")

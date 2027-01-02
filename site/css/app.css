@@ -792,3 +792,18 @@ body.vv-off { translate: 0 var(--vvy, 0px); }
 .tie-b { padding: 4px 12px 12px; border-top: 1px solid var(--line); } .tie-b p { margin: 8px 0; } .more > summary { cursor: pointer; color: var(--acc); font-weight: 600; font-size: 14.5px; padding: 8px 4px; }
 .in-l { list-style: none; margin: 8px 0 0; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; } .in-l li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 14px; font-size: 15px; line-height: 1.5; } .in-l li + li { border-top: 1px solid var(--line); } .in-l b { background: #eef2f8; color: #1b4f9c; border-radius: 99px; padding: 3px 9px; font-size: 12.5px; }
 .livef { min-height: 44px; } @media (min-width: 761px) { .livef { display: none; } } /* 컴퓨터에서는 아래 단추줄에 실시간이 늘 보인다 */
+/* 종목의 목표가: 가격 하나를 크게, 범위는 옆에 */
+.tp { display: flex; flex-wrap: wrap; gap: 14px 36px; align-items: center; padding: 16px 18px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.tp > div { display: grid; grid-template-columns: auto auto; gap: 2px 10px; align-items: baseline; }
+.tp > div span { grid-column: 1 / -1; font-size: 13px; color: var(--dim); }
+.tp > div b { font-size: 30px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tp > div em { font-style: normal; }
+.tp dl { display: grid; grid-template-columns: auto auto; gap: 4px 14px; margin: 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tp dt { color: var(--dim); }
+.tp dd { margin: 0; white-space: nowrap; }
+.hv ul { list-style: none; margin: 0; padding: 0 16px 6px; }
+.hv li { padding: 12px 0; border-top: 1px solid var(--line); }
+.hv li div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.hv li div > :last-child { white-space: nowrap; }
+.hv li p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; }
+.hv li small { display: block; margin-top: 4px; color: var(--dim); font-size: 13px; line-height: 1.5; }

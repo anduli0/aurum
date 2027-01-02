@@ -1,7 +1,7 @@
 """예측 오차 진단. 기준 예측이 어떤 조건에서 틀리는지 찾고, 고칠 후보를 표본 밖에서 검증한다.
 
 - 조건: RSI(14), 20거래일 모멘텀, 변동성 국면(최근/평소), 200일 평균과의 거리, 유가·거시(WTI, VIX, 미 10년물 금리, 달러 지수).
-- 오차는 표준화 잔차 z = ln(실제/중앙값) / 시그마로 잰다. 산식이 맞다면 어느 조건에서든 평균 0, |z| < 0.674 비율 50%다.
+- 오차는 표준화 잔차 z = ln(실제/중앙값) / 시그마로 잰다. 산식이 맞다면 어느 조건에서든 평균 0, 발행 범위(30%)에 든 비율 30%다.
 - 후보: 앞쪽 절반 표본에서 잰 치우침으로 뒤쪽 절반의 중앙값을 옮겼을 때 오차(핀볼 손실)가 줄면 '개선 후보'다.
 - 후보의 채택과 철회는 improve.py 가 정해진 한도 안에서 자동으로 한다(2026-12-31 오너 지시). 산식 자체와 채점 방식은 바꾸지 않는다.
 """
@@ -87,7 +87,8 @@ def rows_for(stock):
 
 def pin(a, lo, med, hi):
     q = lambda tau, p: max(tau * (a - p), (tau - 1) * (a - p)) / a
-    return (q(.25, lo) + q(.5, med) + q(.75, hi)) / 3
+    e = (100 - quant.BAND) / 200
+    return (q(e, lo) + q(.5, med) + q(1 - e, hi)) / 3
 
 
 def stats(rs, h):
@@ -103,7 +104,7 @@ def stats(rs, h):
 
 def run(stocks):
     allr = [r for s in stocks for r in rows_for(s)]
-    out = {"method": "표준화 잔차 z = ln(실제/중앙값)/시그마. 산식이 맞으면 평균 0, 예상 범위에 든 비율 50%.", "days": DAYS, "groups": [], "candidates": []}
+    out = {"method": f"표준화 잔차 z = ln(실제/중앙값)/시그마. 산식이 맞으면 평균 0, {quant.BAND}% 범위에 든 비율 {quant.BAND}%.", "days": DAYS, "groups": [], "candidates": []}
     for hz, h in HZ:
         R = [r for r in allr if r["hz"] == hz]
         cut = sorted(r["i"] for r in R)[len(R) // 2] if R else 0
@@ -142,7 +143,7 @@ def narrative(d):
         lines.append(f"RSI가 70 이상이던 날의 1개월 예측은 실제보다 평균 {abs(hot['bias']):.2f} 시그마 {'높았다' if hot['bias'] < 0 else '낮았다'}(유효 표본 {hot['n_eff']:.0f}, t={hot['t']}). "
                      + ("즉 과매수 뒤에는 산식이 기대한 만큼 오르지 않는 경향이 있었다는 뜻이다." if hot["bias"] < 0 else "즉 과매수 뒤에도 흐름이 이어지는 경향이 있었다는 뜻이다."))
     if cold:
-        lines.append(f"RSI가 30 미만이던 날은 평균 {cold['bias']:+.2f} 시그마였고, 예상 범위에 든 비율은 {cold['cover']}%였다.")
+        lines.append(f"RSI가 30 미만이던 날은 평균 {cold['bias']:+.2f} 시그마였고, {quant.BAND}% 범위에 든 비율은 {cold['cover']}%였다.")
     if d["candidates"]:
         c = d["candidates"][0]
         lines.append(f"표본 밖 검증을 통과한 개선 후보는 {len(d['candidates'])}개다. 가장 효과가 큰 것은 {c['hz']} 기간의 '{c['feature']} {c['bucket']}' 조건에서 중앙값을 {c['shift_sigma']:+.2f} 시그마 옮기는 것으로, 뒤쪽 절반 표본의 오차가 {c['oos_gain_pct']:.1f}% 줄었다. 방법 계약 변경이므로 오너 승인 전에는 원장에 반영하지 않는다.")

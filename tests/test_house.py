@@ -33,6 +33,64 @@ class HouseTest(unittest.TestCase):
             self.assertTrue(.7 <= x["q"] <= 1.3 and -2 <= x["adj"] <= 2)
 
 
+class TargetTest(unittest.TestCase):
+    """회사의 목표가는 가격 하나다: 기준 예측에 담당자들이 낸 목표가를 얹는다."""
+    def issue(self, views):
+        import json
+        import tempfile
+        from unittest import mock
+        import improve
+        import quant
+        row = lambda hz, h, sig: {"key": f"X|{hz}", "hz": hz, "label": hz, "stage": "정기", "as_of": "2027-01-04", "target": h, "base": 100.0, "median": 102.0, "p_up": 55, "sigma": sig}
+        L = [row("1m", "2027-02-04", .1), row("6m", "2027-07-02", .2), row("12m", "2028-01-04", .3), row("3y", "2030-01-04", .6)]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(house, "ROOT", pathlib.Path(d)), mock.patch.object(quant, "read_ledger", lambda t: L), mock.patch.object(improve, "state", lambda: {"tilt_scale": 1.0}):
+            n = len(house.issue({"ticker": "X", "market": "US"}, views))
+            self.assertEqual(len(house.issue({"ticker": "X", "market": "US"}, views)), 0)  # 그날의 목표가는 하루에 한 번 정한다
+            return n, house.latest("X")
+
+    def v(self, i, target, w=1, tilt=1):
+        return {"id": i, "tilt": tilt, "target": target, "adj": tilt, "w": w, "q": 1, "why": [], "reason": "r", "at": "2027-01-04"}
+
+    def test_one_price(self):
+        n, L = self.issue({("X", "12m"): [self.v("a", 130), self.v("b", 120)]})
+        self.assertEqual(n, 4)
+        self.assertAlmostEqual(L["12m"]["median"], (130 * 120) ** .5, places=1)
+        self.assertEqual(L["12m"]["quant"]["median"], 102)
+        self.assertGreater(L["12m"]["p_up"], 55)
+        self.assertTrue(102 < L["1m"]["median"] < L["6m"]["median"] < L["12m"]["median"] <= L["3y"]["median"])  # 기간 사이에 지그재그가 없다
+        B = L["12m"]["bands"]
+        self.assertTrue(B["30"][0] < B["10"][0] < B["5"][0] < L["12m"]["median"] < B["5"][1] < B["10"][1] < B["30"][1])
+
+    def test_limit_and_no_views(self):
+        self.assertAlmostEqual(self.issue({("X", "12m"): [self.v("a", 390)]})[1]["12m"]["median"], 102 * 2.718281828 ** .3, places=1)  # 한도는 1 시그마
+        n, L = self.issue({})
+        self.assertEqual((n, L["12m"]["median"]), (0, 102.0))
+
+    def test_agent_target_is_checked(self):
+        import agents
+        T = {"X": {"12m": {"base": 100.0, "quant": 102.0}}}
+        f = lambda **k: agents.view({"ticker": "X", "hz": "12m", "reason": "이익이 는다", **k}, T)
+        self.assertEqual((f(target="$125.5")["target"], f(target=125.5)["tilt"], f(target=98)["tilt"]), (125.5, 2, -1))
+        self.assertNotIn("target", f(target=9000, tilt=1))  # 잘못 쓴 가격
+        self.assertIsNone(f(target="많이"))
+        q = lambda **k: agents.view({"ticker": "X", "hz": "12m", "reason": "변동성이 준다", **k}, T, "quant_2")
+        self.assertEqual((q(width=.2)["width"], f(width=.8)), (.7, None))  # 범위의 폭은 퀀트팀만, 한도 안에서
+
+    def test_quant_team_sets_the_width(self):
+        w = {"id": "quant_2", "tilt": 0, "width": .8, "adj": 0, "w": 5, "q": 1, "why": [], "reason": "r", "at": "2027-01-04"}
+        a, b = self.issue({("X", "12m"): [self.v("a", 130)]})[1]["12m"], self.issue({("X", "12m"): [self.v("a", 130), w]})[1]["12m"]
+        self.assertEqual(a["median"], b["median"])  # 폭만 말한 사람은 가격을 옮기지 않는다
+        self.assertGreater(b["lo"], a["lo"])
+
+    def test_meeting_only_when_needed(self):
+        from unittest import mock
+        import target
+        S = [{"ticker": "X", "name": "엑스", "currency": "USD", "senior": "a"}]
+        with mock.patch.object(house, "latest", lambda t: {"12m": {"quant": {"median": 100}, "sigma": .3}}):
+            self.assertEqual(target.agenda({("X", "12m"): [self.v("a", 102)]}, S), [])
+            self.assertEqual(target.agenda({("X", "12m"): [self.v("a", 102), self.v("b", 125)]}, S)[0]["calls"][0]["id"], "b")
+
+
 class PenTest(unittest.TestCase):
     """윗사람 이름의 공지를 누가 쓰나: 성격과 공지의 종류를 따른다."""
     def who(self, E, C, routine=False, free=True):

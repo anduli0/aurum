@@ -33,6 +33,7 @@ import rulebook
 import tf
 import people
 import council
+import target as goal
 from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
 
@@ -769,8 +770,8 @@ def training_and_notices(D):
 
 
 BRIEF_CONCEPTS = [
-    ("변동성", "가격이 하루에 얼마나 흔들리는지를 연 단위로 환산한 값이다. 즉 숫자가 클수록 예측 구간이 넓어진다는 뜻이다."),
-    ("절반 확률 범위", "실제 가격이 이 안에 들어올 확률이 절반이 되도록 잡은 범위다. 벗어나는 날도 절반이므로 틀렸다는 신호로 바로 읽지 않는다."),
+    ("변동성", "가격이 하루에 얼마나 흔들리는지를 연 단위로 환산한 값이다. 즉 숫자가 클수록 예측 범위가 넓어진다는 뜻이다."),
+    ("목표가와 범위", "목표가는 그날의 종가를 가격 하나로 짚은 값이다. 5%·10%·30% 범위는 목표가를 가운데 두고 실제 가격이 그 안에서 끝날 확률로 잡는다. 좁은 범위에 들수록 정확했다는 뜻이다."),
     ("베타", "시장이 1% 움직일 때 그 종목이 평균적으로 몇 % 움직였는지를 나타낸다. 같이 움직였다는 뜻일 뿐 원인을 말해 주지는 않는다."),
     ("기준선 대비 스킬", "'가격이 그대로일 것'이라는 가장 단순한 예측보다 얼마나 나았는지를 잰 값이다. 0보다 크면 산식이 밥값을 했다는 뜻이다."),
     ("금리와 성장주", "먼 미래의 이익을 오늘 가치로 바꿀 때 금리로 할인하므로, 금리가 오르면 이익이 먼 성장주의 값이 더 크게 깎이는 경향이 있다."),
@@ -930,7 +931,7 @@ def newyear(D):
         return
     o = ((read_json(DATA.parent / "site" / "api" / "track" / "summary.json") or {}).get("backtest") or {}).get("overall") or {}
     n, br, st = sum(1 for s in S.values() if not s.get("branch")), len({s["branch"] for s in S.values() if s.get("branch")}), len(D.soc.stocks)
-    fact = f"지난해 우리는 {st}개 종목의 예측을 날마다 냈습니다." + (f" 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, 예상 범위에 든 비율은 {o['cover']}%입니다." if o.get("hit") else "")
+    fact = f"지난해 우리는 {st}개 종목의 예측을 날마다 냈습니다." + (f" 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, 30% 범위에 든 비율은 {o['cover']}%입니다." if o.get("hit") else "")
     tone = lambda i, cool, warm, plain: cool if D.tr[i]["A"] < .45 else warm if D.tr[i]["E"] > .55 else plain
     W = (["새해에도 근거 없는 문장은 내지 맙시다. 건강들 하십시오.", "덕담은 짧게 하겠습니다. 올해도 각자 숫자에 책임집시다.", "새해라고 기준이 달라지진 않습니다. 다들 몸은 챙기십시오."],
          ["새해 복 많이 받으세요! 올해도 같이 웃으면서 맞혀 봅시다.", "모두 새해 복 많이 받으세요! 첫 주 점심은 제가 사겠습니다.", "올해도 잘 부탁드려요! 좋은 일만 가득하길 바랍니다."],
@@ -992,7 +993,7 @@ def occasions(D):
         o = ((read_json(DATA.parent / "site" / "api" / "track" / "summary.json") or {}).get("backtest") or {}).get("overall") or {}
         if o.get("hit"):
             q = (day.month - 1) // 3
-            body = (f"회장입니다. {q}분기를 닫고 적습니다. 같은 산식으로 되짚어 채점한 방향 적중률은 {o['hit']}%, 예상 범위에 든 비율은 {o['cover']}%입니다. "
+            body = (f"회장입니다. {q}분기를 닫고 적습니다. 같은 산식으로 되짚어 채점한 방향 적중률은 {o['hit']}%, 30% 범위에 든 비율은 {o['cover']}%입니다. "
                     + ("범위에 든 비율이 절반에 가까운 것은 우리가 폭을 정직하게 잡고 있다는 뜻입니다. " if abs(o["cover"] - 50) <= 5 else "범위에 든 비율이 절반에서 멀어졌습니다. 폭을 다시 봐야 합니다. ")
                     + "잘 맞힌 분기보다 틀린 이유를 적어 둔 분기가 오래 남습니다. 이번 분기에도 틀리면 틀렸다고 적읍시다.")
             D.notices.append({"t": at(day, 9 * 60), "cat": "서한", "by": pen(D, "chairman", 8 * 60 + 20, "분기 서한"), "title": f"[회장 서한] {day.year}년 {q}분기를 닫으며", "body": body})
@@ -2082,6 +2083,7 @@ def simulate(day, roster, stocks, cut=None):
         hr_review(D)
         weekend_plan(D)
         weekly_review(D)
+        goal.step(D)
         hr.friday(D)
         scout_review(D)
         briefing(D)

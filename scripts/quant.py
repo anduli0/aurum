@@ -11,8 +11,10 @@ from common import (API, COMPANY, DATA, HORIZONS, NY, PARIS, add_trading_days, n
                     target_date, todays_session, trading_days_between, write_json)
 import market
 
-BAND = 50                             # 발행 구간: 가운데 50% (2026-12-30 오너 지시로 80%에서 좁힘)
-ZB = NormalDist().inv_cdf(0.75)       # 50% 구간의 반폭
+BANDS = (30, 10, 5)                   # 발행 범위: 실제 가격이 그 안에서 끝날 확률 % (2027-01-02 오너 지시로 50%를 없애고 좁힘)
+BAND = BANDS[0]                       # lo, hi 에 적는 범위
+Z = {b: NormalDist().inv_cdf(0.5 + b / 200) for b in BANDS}
+ZB = Z[BAND]
 EMP_FROM = 126                        # 이 기간부터 상승 확률에 과거 상승 빈도를 섞는다
 DRIFT = 0.06 / 252                    # 일 단위 기대 로그수익 (주식 장기 사전값)
 LAMBDA = 0.94                         # EWMA 감쇠
@@ -20,6 +22,16 @@ LONG_N = 1260                         # 장기 변동성 창 (약 5년)
 EARLY_N = 250                         # 상장 초기 특례 기준
 STABLE = 0.01                         # 1개월 이상 기간: 이 폭 미만의 변경은 반영하지 않는다
 CONF = ["낮음", "보통", "높음"]
+
+
+def bands(median, sigma):
+    """목표가를 가운데 둔 세 범위 {"30": [아래, 위], "10": ..., "5": ...}."""
+    return {str(b): [round(median * math.exp(-z * sigma), 2), round(median * math.exp(z * sigma), 2)] for b, z in Z.items()}
+
+
+def guard(f):
+    """재검토선: 그 기간에 평소 움직이는 크기(1 시그마)만큼 목표가에서 벗어난 자리. 예측 범위가 아니라, 여기를 넘으면 판단을 다시 본다는 선이다."""
+    return round(f["median"] * math.exp(-f["sigma"]), 2), round(f["median"] * math.exp(f["sigma"]), 2)
 
 
 class Series:
@@ -146,8 +158,8 @@ def facts(s, i, early):
     lg = (s.window_sd(i, LONG_N) or 0) * math.sqrt(252)
     hi52, lo52 = max(c[max(0, i - 251):i + 1]), min(c[max(0, i - 251):i + 1])
     out = [
-        f"최근 20거래일 종가 수익률 {r20 * 100:+.1f}% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 중앙값에는 장기 기대수익(연 6%)만 반영한다.",
-        f"연환산 변동성은 최근(EWMA) {ew * 100:.0f}%, 장기 {lg * 100:.0f}%다 [1]. 즉, 짧은 기간의 구간은 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+        f"최근 20거래일 종가 수익률 {r20 * 100:+.1f}% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 기준 예측에는 장기 기대수익(연 6%)만 반영한다.",
+        f"연환산 변동성은 최근(EWMA) {ew * 100:.0f}%, 장기 {lg * 100:.0f}%다 [1]. 즉, 짧은 기간의 범위는 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
     ]
     if early:
         out.append(f"상장 후 {i + 1}거래일로 이력이 250거래일 미만이다 [1]. 상장 초기 특례로 구간을 1.5배 넓히고 신뢰도를 한 단계 낮췄다.")
@@ -237,16 +249,16 @@ def forecast_stock(stock, now=None):
         if prev:
             chg = f["median"] / prev["median"] - 1
             if prev.get("band", 80) != BAND:
-                reason = f"구간 기준을 {prev.get('band', 80)}%에서 {BAND}%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+                reason = f"예측 범위를 {prev.get('band', 80)}%에서 {'%, '.join(map(str, BANDS))}%로 좁힘 (오너 지시)"
             elif hz not in ("open", "close", "1w") and abs(chg) < STABLE and prev["stage"] == stage:
-                f.update({k: prev[k] for k in ("median", "lo", "hi", "p_up")})
+                f.update({k: prev[k] for k in ("median", "lo", "hi", "p_up", "sigma")})
                 reason = f"변경 폭 {chg * 100:+.2f}%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
             else:
                 reason = f"기준 종가 {prev['base']:.2f} → {f['base']:.2f} 반영, 중앙값 {chg * 100:+.1f}%"
         rows.append({
             "key": key, "ticker": stock["ticker"], "hz": hz, "label": label, "stage": stage, "kind": "quant_baseline",
             "issued_at": now.isoformat(timespec="seconds"), "as_of": as_of.isoformat(), "target": tdate.isoformat(),
-            **f, "reason": reason, "prev_median": prev["median"] if prev else None,
+            **f, "bands": bands(f["median"], f["sigma"]), "reason": reason, "prev_median": prev["median"] if prev else None,
         })
     append_ledger(stock["ticker"], rows)
     return rows, notes, s
@@ -261,7 +273,9 @@ def score_row(f, actual):
     q = lambda tau, pred: max(tau * (actual - pred), (tau - 1) * (actual - pred)) / actual
     band = f.get("band", 80)
     t_lo = (100 - band) / 200
+    z = abs(math.log(actual / f["median"])) / f["sigma"] if f.get("sigma") and band == BAND else None
     return {
+        **({f"in{b}": z <= Z[b] for b in BANDS[1:]} if z is not None else {}),
         "band": band,
         "err": err, "rw": rw, "hit": (f["p_up"] >= 50) == up, "in": f["lo"] <= actual <= f["hi"],
         "pin": (q(t_lo, f["lo"]) + q(0.5, f["median"]) + q(1 - t_lo, f["hi"])) / 3, "up": up, "p": f["p_up"],
@@ -309,13 +323,14 @@ def aggregate(rows):
     hmap = dict(BT_HZ)
     n_eff = sum(1 / max(1, hmap.get(r["hz"], 1)) for r in rows)  # 기간이 겹치는 표본을 감안
     mae = sum(r["err"] for r in rows) / n
-    cov = [r for r in rows if r.get("band", 80) == BAND]  # 구간 포함률은 지금 기준(50%)으로 낸 예측만 센다
+    cov = [r for r in rows if r.get("band", 80) == BAND]  # 범위에 든 비율은 지금 기준으로 낸 예측만 센다
     rw = sum(r["rw"] for r in rows) / n
     return {
         "n": n, "n_eff": round(n_eff, 1), "mae": round(mae * 100, 2), "rw_mae": round(rw * 100, 2),
         "skill": round(1 - mae / rw, 3) if rw > 0 else None,
         "hit": round(sum(r["hit"] for r in rows) / n * 100, 1),
         "cover": round(sum(r["in"] for r in cov) / len(cov) * 100, 1) if cov else None,
+        **{f"cover{b}": round(sum(r[f"in{b}"] for r in cov) / len(cov) * 100, 1) if cov and all(f"in{b}" in r for r in cov) else None for b in BANDS[1:]},
         "pin": round(sum(r["pin"] for r in rows) / n * 100, 3),
         "enough": n_eff >= 30,
     }

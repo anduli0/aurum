@@ -221,14 +221,13 @@ def series(s):
     if net and cash and net[-1][0] == cash[-1][0]:
         line("막대", f"{yr(net[-1][0])} 결산의 순이익과 영업현금흐름 (억 {cur(net)})", [f"순이익 {n0(net[-1][1])}", f"영업현금흐름 {n0(cash[-1][1])}"], fin,
              f"이익만큼 현금이 들어왔는지 견준다. 현금이 이익보다 {'많이' if cash[-1][1] >= net[-1][1] else '적게'} 들어왔다.")
-    led = {}
-    for r in quant.read_ledger(s["ticker"]):
-        led[r["hz"]] = r
+    import house
+    led = house.latest(s["ticker"])
     hz = [(lab, led[k]) for k, lab in (("1m", "1개월"), ("3m", "3개월"), ("6m", "6개월"), ("12m", "12개월")) if k in led]
     if len(hz) > 1:
-        line("범위", f"기간별 예상 가격 ({UNIT.get(s['currency'], s['currency'])})", [f"{a} {r['lo']:.2f}~{r['median']:.2f}~{r['hi']:.2f}" for a, r in hz], "AURUM 예측 원장", "막대 안에서 끝날 가능성을 절반으로 본다. 기간이 길수록 막대가 길어지는 것은 모르는 것이 그만큼 많다는 뜻이다.")
+        line("범위", f"기간별 목표가와 30% 범위 ({UNIT.get(s['currency'], s['currency'])})", [f"{a} {r['lo']:.2f}~{r['median']:.2f}~{r['hi']:.2f}" for a, r in hz], "AURUM 예측 원장", "가운데 점이 목표가이고, 막대 안에서 끝날 확률은 30%로 본다. 기간이 길수록 막대가 길어지는 것은 모르는 것이 그만큼 많다는 뜻이다.")
     desk = [x for x in read_json(COMPANY / "universe.json")["stocks"] if x["desk"] == s["desk"]]
-    p = [(x["name"], next((r["p_up"] for r in reversed(quant.read_ledger(x["ticker"])) if r["hz"] == "12m"), None)) for x in desk]
+    p = [(x["name"], (house.latest(x["ticker"]).get("12m") or {}).get("p_up")) for x in desk]
     p = sorted(((a, b) for a, b in p if b is not None), key=lambda x: -x[1])
     if len(p) > 1 and nm in dict(p):
         line("막대", "같은 과 종목의 12개월 상승 확률 (%)", [f"{a} {b:g}" for a, b in p], "AURUM 예측 원장", f"같은 과 {len(p)}종목 가운데 {nm}의 12개월 상승 확률은 {"가장 높다" if p[0][1] == dict(p)[nm] else "가장 낮다" if p[-1][1] == dict(p)[nm] else f"{[a for a, _ in p].index(nm) + 1}번째로 높다"}.")

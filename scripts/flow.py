@@ -5,6 +5,7 @@
 - 처리 방법은 두 가지다.
     에이전트: python scripts/flow.py todo 로 지금 차례인 문서를 받아, 맡은 사람으로서 읽고 decide 파일을 쓴 뒤 apply
     스크립트: 예정 시각이 지나도 에이전트 결정이 없으면 같은 자리에서 실제 검사(금지 표현, 긴 문장, 빠진 설명, 각주와 출처)로 처리
+- 담당자가 사무실에 있을 때만 그 단계를 처리한다(here). 출근 전, 퇴근 뒤, 연차, 쉬는 주말이면 문서는 그 사람을 기다린다 (오너 지시 2027-01-02).
 - 고친 문장에 원문과 확인 자료에 없는 숫자가 들어가면 받아들이지 않는다.
 
 진행 중 문서: data/reports/_flow/<id>.json   반려: data/reports/_held/   발행: data/reports/<종류>/"""
@@ -37,10 +38,10 @@ def edition_of(kind, rid, tickers):
 def slot(now, want=None, need=55):
     """need 분 뒤에 오는 첫 정규 발행 시각. want: 그날 그 판보다 앞서 싣지 않는다."""
     t, first = now + dt.timedelta(minutes=need), EDITIONS.get(want, 0)
-    for d in range(3):
+    for d in range(5):
         for name, m in EDITIONS.items():
             x = (now + dt.timedelta(days=d)).replace(hour=m // 60, minute=m % 60, second=0, microsecond=0)
-            if x >= t and (d or m >= first):
+            if x.weekday() < 5 and x >= t and (d or m >= first):  # 결재할 사람이 쉬는 주말에는 내지 않는다
                 return name, x
 
 
@@ -72,6 +73,8 @@ def start(rid, kind, kind_name, title, author, body, sources, tickers, related, 
     if (ROOT / kind / f"{rid}.json").exists() or (FLOW / f"{rid}.json").exists() or (ROOT / "_held" / f"{rid}.json").exists():
         return None
     now = now_kst()
+    if now.weekday() >= 5:  # 쓰고 결재할 사람이 쉬는 날이다. 월요일에 그때의 자료로 연다
+        return None
     name, out = slot(now, edition_of(kind, rid, list(tickers)))
     plan = schedule(now, out)
     f = {
@@ -100,6 +103,7 @@ def _enrich(f):
     import coach
     f["coach"] = [coach.brief(f[w], f["author"], f["id"]) for w in ("reviewer", "approver")]
     f["pen"] = {w: coach.pen(f[w]) for w in ("author", "reviewer", "approver")}  # 글과 말은 그 사람의 글버릇대로 (docs/voice-style.md A-2)
+    f["write"] = coach.writing(f["author"], f["reviewer"], f["id"])  # 지난 글에 남은 버릇과 검토자가 놓친 것
     if f["kind"] == "notes" and "ask" not in f and f["tickers"]:
         import evidence
         s = next((x for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] == f["tickers"][0]), None)
@@ -255,6 +259,9 @@ def _review(f, banned):
     if __import__("coach").chart(f["reviewer"]) == 2 and "::" not in f["body"] and f.get("series"):  # 작성자가 넣지 않았어도 상사가 그래프를 좋아하면 넣게 된다
         ops.append({"kind": "보강", "target": "", "text": "숫자가 말로만 이어진다. 비교되는 것은 그래프로 보여 달라.", "answer": f["series"][0]})
         talk += [["reviewer", "숫자가 줄글에 묻혀 있어요. 비교되는 건 그래프로 보여 주세요."], ["author", "저는 글이 편한데, 읽는 분께는 그게 낫겠네요. 막대로 넣겠습니다."]]
+    for a in dict.fromkeys(a for a, _ in __import__("coach").look(f["body"], f["id"])["dup"] if f["body"].count(a) > 1):
+        ops.append({"kind": "중복", "target": a, "text": "같은 문장이 두 번 나온다. 하나만 남길 것."})
+        talk += [["reviewer", "같은 문장이 두 번 나와요. 하나는 빼세요."], ["author", "네, 뒤에 나온 것만 남기겠습니다."]]
     x = _question(f, f["reviewer"])
     if x:
         ops.append({"kind": "인사이트", "target": "", "text": x["q"]})
@@ -268,7 +275,7 @@ def _revise(f, banned):
     """작성자가 의견마다 본문을 고친다. 수정본이 나온다."""
     ch = []
     for o in f["steps"][-1].get("opinions", []):
-        if o["target"] and o["target"] in f["body"] and (o["kind"] == "표현" or o.get("answer")):
+        if o["target"] and o["target"] in f["body"] and (o["kind"] in ("표현", "중복") or o.get("answer")):
             ch.append({"before": o["target"], "after": o.get("answer", ""), "why": o["text"]})
         elif o.get("answer"):
             ch.append({"before": "", "after": o["answer"], "why": o["text"]})
@@ -359,6 +366,43 @@ TAKES = {"기안": 0, "검토": 5, "수정": 5, "협조": 3, "결재": 3}  # 한
 DESK = ("comp_1", "comp_3", "comp_4", "comp_0")  # 협조를 나눠 맡는 컴플라이언스 사람들
 
 
+SOON = 45  # 곧 출근할 사람의 일은 이 시간(분) 안에서 미리 써 둘 수 있다. 처리 시각은 출근한 뒤로 남는다
+
+
+def here(i, t):
+    """이 사람이 t 이후 처음으로 사무실에 있는 시각."""
+    import attend
+    import coach
+    s = coach.people().get(i)
+    if not s:
+        return t
+    crew = ((read_json(DATA / "society" / "state.json") or {}).get("weekend") or {}).get("days", {})
+    for d in range(10):
+        day = (t + dt.timedelta(days=d)).replace(hour=0, minute=0, second=0, microsecond=0)
+        a, b = s["hours"][0] + 10, s["hours"][1] - 5  # 화면의 출근 시각은 사람마다 몇 분씩 다르다
+        off = attend.load(day.date()).get(i)
+        if day.weekday() >= 5:
+            if i not in crew.get(day.date().isoformat(), []):
+                continue
+            a, b = 9 * 60 + 15, 11 * 60  # 주말 근무 시간
+        elif off and off["kind"] == "연차":
+            continue
+        elif off:
+            a, b = (off["m"] + 5, b) if off["kind"] == "오전 반차" else (a, off["m"] - 5)
+        x = max(t, day + dt.timedelta(minutes=a))
+        if x < day + dt.timedelta(minutes=b):
+            return x
+    return t
+
+
+def away(f, now):
+    """지금 차례인 사람이 사무실에 없으면 나오는 시각, 있으면 None. 협조는 컴플라이언스 가운데 한 사람만 있으면 된다."""
+    import coach
+    who = [i for i in DESK if i in coach.people()] if f["stage"] == "협조" else [f[WHO[f["stage"]]]] if f["stage"] in WHO else []
+    at = min((here(i, now) for i in who), default=now)
+    return at if at > now + dt.timedelta(minutes=SOON) else None
+
+
 def turn(f, stage, now):
     """이 문서를 볼 차례의 시각. 한 사람은 한 번에 한 건만 본다: 앞의 것을 마칠 때까지 기다린다. 협조는 손이 가장 먼저 비는 사람이 맡는다."""
     T, busy = now.isoformat(timespec="minutes"), {}
@@ -370,14 +414,15 @@ def turn(f, stage, now):
                     end = (dt.datetime.fromisoformat(s["at"]) + dt.timedelta(minutes=TAKES[s["step"]])).isoformat(timespec="minutes")
                     busy[s["who"]] = max(busy.get(s["who"], ""), end)
     last = f["steps"][-1]["at"] if f["steps"] else T
+    in_ = lambda x: here(f[WHO[stage]], dt.datetime.fromisoformat(x)).isoformat(timespec="minutes")
     if stage == "협조" and not any(s["step"] == "협조" for s in f["steps"]):
         import coach
-        f["partner"] = min((i for i in DESK if i in coach.people()), key=lambda i: (max(busy.get(i, ""), T), DESK.index(i)), default=f["partner"])
+        f["partner"] = min((i for i in DESK if i in coach.people()), key=lambda i: (max(busy.get(i, ""), here(i, now).isoformat(timespec="minutes")), DESK.index(i)), default=f["partner"])
     if stage == "기안" or stage == "결재" and f.get("kind") == "notes":  # 종목 노트는 과장들이 모인 결재 회의에서 한 번에 본다
-        return max(T, last)
+        return in_(max(T, last))
     out = (f.get("plan") or {}).get("발행")
     cap = (dt.datetime.fromisoformat(out) - dt.timedelta(minutes=EDGE[stage])).isoformat(timespec="minutes") if out else "9"  # 발행 시각을 넘기지 않는다
-    return max(T, last, min(cap, busy.get(f[WHO[stage]], "")))
+    return in_(max(T, last, min(cap, busy.get(f[WHO[stage]], ""))))
 
 
 def act(f, decision=None, now=None):
@@ -422,6 +467,7 @@ def act(f, decision=None, now=None):
     elif stage == "검토":
         s["note"] = s.get("note") or ("의견 없이 넘겼다" if not d["opinions"] else f"의견 {len(d['opinions'])}건을 달아 돌려보냈다" if s["result"] == "수정 요청" else "물음에 답을 듣고, 그 답을 본문에 적게 한 뒤 넘겼다")
     f["steps"].append(s)
+    f["reads"] = __import__("coach").look(f["body"], f["id"])  # 다음 사람이 볼 것: 되풀이한 말, 긴 문장, 다른 글에도 있는 문장
     p = FLOW / f"{f['id']}.json"
     if s["result"] == "반려":
         f["stage"] = "반려"
@@ -474,14 +520,18 @@ def advance(now=None):
             d.unlink()
     T = now.isoformat(timespec="minutes")
     for f in open_flows():
-        if f["stage"] in STEP and not f.get("late"):  # 정규 발행 전에 시작한 옛 문서: 남은 단계의 시각을 지금부터 다시 잡는다
+        rest = dt.datetime.fromisoformat(f["plan"]["발행"]).weekday() >= 5 if f["plan"].get("발행") else False  # 쉬는 날로 잡힌 발행
+        if rest and not f["steps"]:  # 쉬는 날 열려 아무도 손대지 않은 문서는 거둔다. 월요일에 그때의 자료로 다시 연다
+            (FLOW / f"{f['id']}.json").unlink()
+            continue
+        if f["stage"] in STEP and (rest or not f.get("late")):  # 남은 단계의 시각을 지금부터 다시 잡는다
             left = STEP[STEP.index(f["stage"]):]
             f["edition"], out = slot(now, edition_of(f["kind"], f["id"], f["tickers"]), 10 * len(left) + 5)
             ready = (FLOW / "decide" / f"{f['id']}.{key(f)}.json").exists()
             f["plan"], f["late"] = {**f["plan"], **schedule(now, out, left, now if ready else None)}, deadlines(out)
             write_json(FLOW / f"{f['id']}.json", f)
         ready_ = lambda: not f["steps"] or f["steps"][-1]["at"] <= T  # 앞 단계가 아직 끝나지 않았으면 기다린다
-        while f["stage"] in STEP and f["plan"][f["stage"]] <= T and ready_():
+        while f["stage"] in STEP and f["plan"][f["stage"]] <= T and ready_() and not away(f, now):
             dec, late = read_json(FLOW / "decide" / f"{f['id']}.{key(f)}.json"), f["late"][f["stage"]]
             if not dec and late > T:
                 break  # 리포트는 담당 직원(에이전트)이 쓴다. 발행 시각에 대려면 더 기다릴 수 없을 때만 규칙이 대신한다 (오너 지시)
@@ -494,14 +544,15 @@ def advance(now=None):
 
 
 def export():
-    """사이트용: 결재가 진행 중인 문서의 단계와 오간 의견. 본문은 결재 뒤에만 공개한다."""
-    write_json(API / "reports" / "flow.json", [{k: f[k] for k in ("id", "kind", "kind_name", "title", "author", "date", "drafted_at", "stage", "plan", "steps", "coach", "edition", "late") if k in f} | {"next": f[WHO.get(f["stage"], "approver")]} for f in open_flows()])
+    """사이트용: 결재가 진행 중인 문서의 단계와 오간 의견. 본문은 결재 뒤에만 공개한다. away: 담당자가 자리에 없어 기다리는 문서가 다시 움직이는 시각."""
+    now = now_kst()
+    write_json(API / "reports" / "flow.json", [{k: f[k] for k in ("id", "kind", "kind_name", "title", "author", "date", "drafted_at", "stage", "plan", "steps", "coach", "edition", "late") if k in f} | {"next": f[WHO.get(f["stage"], "approver")]} | ({"away": x.isoformat(timespec="minutes")} if (x := away(f, now)) else {}) for f in open_flows()])
 
 
 def todo():
     """에이전트에게 줄 지금 차례의 일감. 단계와 담당자별로 묶는다."""
     out = {}
-    for f in (f for f in open_flows() if f["stage"] in STEP):
+    for f in (f for f in open_flows() if f["stage"] in STEP and not away(f, now_kst())):
         if "pen" not in f or (f["kind"] == "notes" and "material" not in f):
             _enrich(f)
             write_json(FLOW / f"{f['id']}.json", f)
@@ -512,7 +563,7 @@ def todo():
 def apply():
     """에이전트가 쓴 결정으로 차례인 단계를 처리한다 (예정 시각을 기다리지 않는다. 결정이 있는 문서만)."""
     n = 0
-    for f in (f for f in open_flows() if f["stage"] in STEP):
+    for f in (f for f in open_flows() if f["stage"] in STEP and not away(f, now_kst())):
         d = read_json(FLOW / "decide" / f"{f['id']}.{key(f)}.json")
         if d:
             act(f, d)

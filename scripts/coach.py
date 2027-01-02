@@ -1,8 +1,12 @@
 """상사의 스타일과 부하의 학습. 스타일은 그 사람의 성격에서, 배운 것은 실제 결재 기록(data/reports 의 approval)에서 나온다.
 
 - 상사마다 묻는 방식과 먼저 보는 것이 다르다(STYLES).
-- 작성자는 같은 상사가 예전에 물은 것을 기억해 다음 기안에 미리 넣는다. 본인이 한 번 받았거나, 동료들이 세 번 넘게 받은 지적이면 배운 것으로 본다."""
-from common import COMPANY, DATA, read_json
+- 작성자는 같은 상사가 예전에 물은 것을 기억해 다음 기안에 미리 넣는다. 본인이 한 번 받았거나, 동료들이 세 번 넘게 받은 지적이면 배운 것으로 본다.
+- 글: 같은 말의 되풀이, 긴 문장, 단조로운 말끝을 잰다(look). 작성자는 지난 글에 남은 버릇을, 검토자는 지난번에 놓치고 넘긴 것을 받아 다음 글에서 고친다(writing)."""
+import datetime as dt
+import re
+
+from common import API, COMPANY, DATA, now_kst, read_json, write_json
 
 STYLES = {  # 성향: (성격 축, 높음/낮음, 보는 것, 먼저 묻는 분야, 보고 첫마디, 묻는 말투, 받아들일 때)
     "숫자": ("C", 1, "첫 문장에 결론과 숫자를 원하고 각주까지 따라가며 읽는다", "cash", "결론부터 숫자로 말씀드리겠습니다.", ["{q} 숫자로 답해 주세요.", "계산을 따라가 봤습니다. {q}"], ["숫자가 서로 맞물립니다. 됐습니다.", "계산이 따라가집니다. 넘기겠습니다.", "단위까지 맞네요. 이대로 올리세요.", "숫자로 시작해서 숫자로 끝나네요. 좋습니다."]),
@@ -111,3 +115,76 @@ def brief(boss, author, rid=None):
             seen.setdefault(q, [0, 0])[0 if a == author else 1] += 1
     top = sorted(seen.items(), key=lambda x: (-x[1][0], -x[1][1]))[:4]
     return {"boss": at, "style": k, "looks_for": STYLES[k][2], "chart": ["그래프를 따로 찾지 않는다", "그래프는 있으면 본다", "숫자만 늘어놓은 글은 그래프로 보여 달라고 한다"][chart(boss)], "past": [{"q": q, "mine": n[0], "peers": n[1]} for q, n in top]}
+
+
+# ---------- 글 ----------
+LONG = 110  # 한 문장이 이보다 길면 나눌 곳을 찾는다
+
+
+def _key(s):
+    """숫자와 각주를 지운 문장. 숫자만 바꿔 쓴 같은 문장을 찾는다."""
+    return re.sub(r"\s+", " ", re.sub(r"\[\d+\]|[\d.,$€%+~−-]+", "#", s)).strip()
+
+
+def _sents(body):
+    import flow
+    return flow.sents(re.split(r"\n## (?:주석|출처)", body or "")[0])
+
+
+def _docs():
+    """최근 두 주에 발행한 리포트."""
+    if "d" not in _c:
+        since = (now_kst() - dt.timedelta(days=14)).date().isoformat()
+        D = [read_json(p) for p in (DATA / "reports").glob("[!_]*/*.json")]
+        _c["d"] = sorted((d for d in D if isinstance(d, dict) and d.get("body") and d.get("author") and d.get("date", "") >= since), key=lambda d: d.get("published_at") or d["date"])
+        _c["k"] = {d["id"]: {_key(s) for s in _sents(d["body"])} for d in _c["d"]}
+    return _c["d"]
+
+
+def look(body, rid=None):
+    """글을 읽기 어렵게 하는 것을 센다. dup 같은 말을 되풀이한 두 문장, same 다른 리포트에도 있는 문장, long 긴 문장, run 같은 말끝이 이어진 수. score 는 걸리지 않은 문장의 비율."""
+    _docs()
+    S = _sents(body)
+    W = [set(zip(w, w[1:])) for w in (_key(s).split() for s in S)]
+    dup = [[S[i], S[j]] for i in range(len(S)) for j in range(i) if min(len(W[i]), len(W[j])) >= 4 and len(W[i] & W[j]) >= .6 * min(len(W[i]), len(W[j]))]
+    same = [s for s in S if len(s) >= 25 and sum(_key(s) in k for r, k in _c["k"].items() if r != rid) >= 2]
+    long = [s for s in S if len(s) > LONG]
+    run = best = 1
+    for a, b in zip(S, S[1:]):
+        run = run + 1 if a[-3:] == b[-3:] else 1
+        best = max(best, run)
+    bad = {p[0] for p in dup} | set(same) | set(long)
+    return {"score": round(100 * (1 - len(bad) / len(set(S)))) if S else 100, "dup": dup[:4], "same": same[:4], "long": long[:4], "run": best, "n": [len(dup), len(same), len(long)]}
+
+
+def _habit(docs):
+    """여러 편에 걸쳐 남은 버릇을 말로."""
+    L = [look(d["body"], d["id"]) for d in docs]
+    out = []
+    for k, what in ((0, "한 글 안에서 같은 말을 되풀이한 곳"), (1, "다른 리포트에도 있는 문장"), (2, f"{LONG}자가 넘는 문장")):
+        n = sum(x["n"][k] for x in L)
+        if n:
+            out.append(f"{what} {n}곳")
+    if any(x["run"] >= 4 for x in L):
+        out.append("같은 말끝이 네 문장 넘게 이어진 글")
+    return {"docs": len(docs), "scores": [x["score"] for x in L], "left": out, "example": next((x[k][0] if k != "dup" else x[k][0][0] for x in reversed(L) for k in ("dup", "same", "long") if x[k]), "")[:160]}
+
+
+def writing(author, reviewer, rid=None):
+    """글쓰기에서 배울 것. author: 본인이 지난 다섯 편에 남긴 버릇과 글에 대해 최근에 받은 지적, reviewer: 지난 다섯 번 검토하며 놓치고 넘긴 것."""
+    D = [d for d in _docs() if d["id"] != rid]
+    me, boss = _who(author), _who(reviewer)
+    mine = [d for d in D if _who(d["author"], d["date"]) == me]
+    seen = [d for d in D if any(s["step"] == "검토" and _who(s["who"], d["date"]) == boss for s in d.get("approval") or [])]
+    told = [o["text"][:160] for d in reversed(mine) for s in d.get("approval") or [] for o in s.get("opinions") or [] if o.get("kind") in ("표현", "문장", "중복", "논리") and s.get("by") == "agent"]
+    return {"author": {**_habit(mine[-5:]), "told": told[:4]}, "reviewer": _habit(seen[-5:])}
+
+
+def progress():
+    """날마다 발행한 글이 나아지는지 (사이트용)."""
+    by, avg = {}, lambda L, k=0: round(sum(L) / len(L), k or None) if L else None
+    for d in _docs():
+        by.setdefault(d["date"], []).append((look(d["body"], d["id"]), look(d["draft"], d["id"])["score"] if d.get("draft") else None))
+    write_json(API / "writing.json", [{"date": k, "n": len(v), "score": avg([x["score"] for x, _ in v]), "draft": avg([a for _, a in v if a is not None]),
+                                       **{w: avg([x["n"][i] for x, _ in v], 1) for i, w in enumerate(("dup", "same", "long"))}} for k, v in sorted(by.items())])
+    return len(by)

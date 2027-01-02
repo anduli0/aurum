@@ -4,6 +4,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 import flow
@@ -17,8 +18,13 @@ class FlowTest(unittest.TestCase):
         flow.FLOW = flow.ROOT / "_flow"
         flow._enrich = lambda f: None  # 실제 명부와 자료철 없이 절차만 본다
         flow._question = lambda f, boss: None
+        self.p = [mock.patch.object(flow, "here", lambda i, t: t), mock.patch.object(flow, "now_kst", lambda: dt.datetime(2027, 1, 4, 10, 0, tzinfo=KST))]  # 모두 출근한 월요일
+        for p in self.p:
+            p.start()
 
     def tearDown(self):
+        for p in self.p:
+            p.stop()
         self.t.cleanup()
 
     def draft(self, body, facts=()):
@@ -161,8 +167,26 @@ class FlowTest(unittest.TestCase):
         self.assertLess(f["plan"]["기안"], f["plan"]["검토"])
 
 
+class WritingTest(unittest.TestCase):
+    """글의 버릇을 재고, 작성자와 검토자에게 돌려준다."""
+    def test_look_and_learn(self):
+        import coach
+        a = "매출이 늘어나는 속도보다 재고가 쌓이는 속도가 더 빠르다는 점을 먼저 본다."
+        bad = f"{a} 둘째 문장이다.\n\n{a} 마지막이다."
+        doc = {"id": "r0", "author": "w", "date": "2027-01-04", "body": bad, "approval": [{"who": "b", "step": "검토", "by": "agent", "opinions": [{"kind": "문장", "text": "두 번 말하지 마세요."}]}]}
+        with mock.patch.dict(coach._c, {"d": [doc], "k": {"r0": {coach._key(s) for s in coach._sents(bad)}}}), mock.patch.object(coach, "_who", lambda i, d=None: i):
+            x = coach.look(bad)
+            self.assertEqual((x["n"][0], x["dup"][0][0]), (1, a))
+            self.assertLess(x["score"], coach.look("한 번만 말한다. 그리고 끝낸다.")["score"])
+            w = coach.writing("w", "b")
+            self.assertEqual(w["author"]["told"], ["두 번 말하지 마세요."])
+            self.assertTrue(w["author"]["left"] and w["reviewer"]["left"])  # 쓴 사람의 버릇이고, 넘긴 사람이 놓친 것이다
+            self.assertEqual(coach.writing("w", "b", "r0")["author"]["docs"], 0)
+
+
 class OneAtATime(unittest.TestCase):
     """한 사람은 같은 시각에 두 건을 보지 않는다."""
+    @mock.patch.object(flow, "here", lambda i, t: t)
     def test_queue(self):
         import datetime as dt
         import json
@@ -185,6 +209,42 @@ class OneAtATime(unittest.TestCase):
         self.assertEqual(len(set(at)), 10)  # 같은 사람이 같은 분에 두 건을 보지 않는다
         self.assertEqual(at[0], ("comp_1", "10:01"))
         self.assertGreater(len({w for w, _ in at}), 2)  # 여럿이 나눠 본다
+
+
+class AtWork(unittest.TestCase):
+    """담당자가 사무실에 없으면 문서는 기다린다."""
+    def setUp(self):
+        import attend
+        import coach
+        P = {i: {"hours": [404, 1170]} for i in ("cio", "chairman")}
+        self.off = {}
+        ps = [mock.patch.object(coach, "people", lambda: P), mock.patch.object(attend, "load", lambda d: self.off.get(d.isoformat(), {})),
+              mock.patch.object(flow, "read_json", lambda p: {"weekend": {"days": {"2027-01-09": ["cio"]}}})]
+        for p in ps:
+            p.start()
+            self.addCleanup(p.stop)
+
+    def at(self, i, d, h, m):
+        return flow.here(i, dt.datetime(2027, 1, d, h, m, tzinfo=KST)).strftime("%d %H:%M")
+
+    def test_waits_for_the_person(self):
+        self.assertEqual(self.at("cio", 4, 10, 0), "04 10:00")
+        self.assertEqual(self.at("cio", 4, 5, 0), "04 06:54")       # 출근 전
+        self.assertEqual(self.at("cio", 4, 20, 0), "05 06:54")      # 퇴근 뒤
+        self.assertEqual(self.at("chairman", 9, 8, 22), "11 06:54")  # 쉬는 토요일이면 월요일
+        self.assertEqual(self.at("cio", 9, 8, 22), "09 09:15")      # 주말 근무자는 그날 나와서
+        self.off["2027-01-04"] = {"cio": {"kind": "연차", "m": 0}, "chairman": {"kind": "오후 반차", "m": 780}}
+        self.assertEqual(self.at("cio", 4, 10, 0), "05 06:54")
+        self.assertEqual((self.at("chairman", 4, 12, 0), self.at("chairman", 4, 13, 0)), ("04 12:00", "05 06:54"))
+
+    def test_document_waits(self):
+        f = {"stage": "결재", "approver": "chairman"}
+        t = lambda d, h: dt.datetime(2027, 1, d, h, 22, tzinfo=KST)
+        self.assertEqual(flow.away(f, t(9, 8)).strftime("%d %H:%M"), "11 06:54")
+        self.assertIsNone(flow.away(f, t(4, 8)))
+        self.assertIsNone(flow.away(f, t(4, 6)))  # 곧 나올 사람의 일은 미리 써 둔다
+        self.assertEqual(flow.slot(t(9, 8), "아침판")[1].strftime("%d %H:%M"), "11 08:30")
+
 
 if __name__ == "__main__":
     unittest.main()

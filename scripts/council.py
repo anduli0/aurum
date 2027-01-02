@@ -5,6 +5,7 @@ import math
 
 import evidence
 import feeds
+import house
 import market
 import quant
 from chatter import josa
@@ -63,14 +64,14 @@ def macro(k):
 
 
 def stock(D, t, role="sr"):
-    px, L = _once(("p", t), lambda: market.load(t)), _once(("l", t), lambda: {r["hz"]: r for r in quant.read_ledger(t)})
+    px, L = _once(("p", t), lambda: market.load(t)), _once(("l", t), lambda: house.latest(t))
     if not px or len(px["c"]) < 70 or "1m" not in L or "12m" not in L:
         return None
     s = next(x for x in D.soc.stocks if x["ticker"] == t)
     nm, c, m, y = s["name"], px["c"], L["1m"], L["12m"]
     p = lambda v: ("€" if s["currency"] == "EUR" else "$") + f"{v:,.2f}"
-    d1, lo = (c[-1] / c[-2] - 1) * 100, (m["lo"] / m["base"] - 1) * 100
-    hi = (m["hi"] / m["base"] - 1) * 100
+    gl, gh = quant.guard(m)
+    d1, lo, hi = (c[-1] / c[-2] - 1) * 100, (gl / m["base"] - 1) * 100, (gh / m["base"] - 1) * 100
     if role == "fin":
         dd = (c[-1] / max(c[-252:]) - 1) * 100
         r = [math.log(b / a) for a, b in zip(c[-61:], c[-60:])]
@@ -89,9 +90,9 @@ def stock(D, t, role="sr"):
                 "why": f"{nm}의 석 달 수익률은 S&P 500과 {rel:+.0f}%p 차이가 났습니다.", "flip": f"다음 한 달에 {nm}과 지수의 수익률 차이가 {abs(rel) / 2:.0f}%p 안으로 줄면 그 문장을 빼겠습니다." if abs(rel) > 5 else f"{nm}과 지수의 수익률 차이가 5%p를 넘으면 따로 쓰겠습니다.",
                 "dec": f"{nm} 지수 대비 성과를 {'첫 문단에' if abs(rel) > 5 else '주석에'}", "do": f"{nm} 상대 성과 표 작성"}
     ok = lo < d1 < hi
-    return {"key": t, "subj": f"{nm} 판단", "pos": (f"{josa(nm, '이', '가')} 하루 {d1:+.1f}% 움직였지만 판단을 바꿀 일은 아니라고 봅니다." if ok else f"{nm}의 구간을 다시 내야 한다고 봅니다.") if abs(d1) >= 2 else [f"{nm}의 12개월 상승 확률 {y['p_up']}%를 유지하자는 의견입니다.", f"{josa(nm, '은', '는')} 숫자는 두고 설명을 고쳐야 합니다. 지금 {y['p_up']}%가 확신처럼 읽힙니다.", f"{josa(nm, '은', '는')} 12개월 {y['p_up']}%보다 한 달 구간을 앞에 써야 한다고 봅니다."],
-            "why": f"{nm}의 한 달 예측 구간은 현재가 대비 {lo:+.0f}%에서 {hi:+.0f}%인데, 어제 주가 등락 {d1:+.1f}%는 {'아직 그 안입니다' if ok else '하루 만에 그 구간을 벗어났습니다'}." if abs(d1) >= 2 else f"{nm}의 1개월 상승 확률은 {m['p_up']}%로 동전 던지기에 가깝습니다. 어제 주가 등락은 {d1:+.1f}%, 한 달 예측 구간은 현재가 대비 {lo:+.0f}%에서 {hi:+.0f}%입니다.",
-            "flip": f"{nm} 종가가 한 달 구간 하단인 {p(m['lo'])} 아래로 내려가면 제 판단부터 접겠습니다.", "dec": f"{nm} {'판단 유지' if ok else '구간 재산출'}", "do": f"{nm} 종가 {p(m['lo'])} 이탈 시 볼 항목 정리"}
+    return {"key": t, "subj": f"{nm} 판단", "pos": (f"{josa(nm, '이', '가')} 하루 {d1:+.1f}% 움직였지만 판단을 바꿀 일은 아니라고 봅니다." if ok else f"{nm}의 목표가를 다시 내야 한다고 봅니다.") if abs(d1) >= 2 else [f"{nm}의 12개월 목표가 {p(y['median'])}를 유지하자는 의견입니다.", f"{josa(nm, '은', '는')} 숫자는 두고 설명을 고쳐야 합니다. 지금 {y['p_up']}%가 확신처럼 읽힙니다.", f"{josa(nm, '은', '는')} 12개월 목표가보다 한 달 목표가 {p(m['median'])}를 앞에 써야 한다고 봅니다."],
+            "why": f"{nm}의 재검토선은 현재가 대비 {lo:+.0f}%와 {hi:+.0f}%인데, 어제 주가 등락 {d1:+.1f}%는 {'아직 그 안입니다' if ok else '하루 만에 그 선을 넘었습니다'}." if abs(d1) >= 2 else f"{nm}의 1개월 상승 확률은 {m['p_up']}%로 동전 던지기에 가깝습니다. 어제 주가 등락은 {d1:+.1f}%, 재검토선은 현재가 대비 {lo:+.0f}%와 {hi:+.0f}%입니다.",
+            "flip": f"{nm} 종가가 재검토선인 {p(gl)} 아래로 내려가면 제 판단부터 접겠습니다.", "dec": f"{nm} {'판단 유지' if ok else '목표가 다시 내기'}", "do": f"{nm} 종가 {p(gl)} 이탈 시 볼 항목 정리"}
 
 
 def track():

@@ -6,6 +6,7 @@
 import datetime as dt
 
 import evidence
+import house
 import market
 import quant
 from chatter import josa
@@ -29,16 +30,17 @@ def usd(v):
 
 
 def close_line(s, session):
-    """마감 정리 한 줄 (등락률, 1개월 구간 안인지). 그 거래일의 종가가 없으면 None."""
+    """마감 정리 한 줄 (등락률, 1개월 재검토선 안인지). 그 거래일의 종가가 없으면 None."""
     px = market.load(s["ticker"])
     if not px or len(px["c"]) < 22 or px["d"][-1] != session.isoformat():
         return None
     c = px["c"]
     chg = (c[-1] / c[-2] - 1) * 100
     avg = sum(abs(c[k] / c[k - 1] - 1) for k in range(-21, -1)) / 20 * 100
-    L = next((r for r in reversed(quant.read_ledger(s["ticker"])) if r["hz"] == "1m"), None)
-    out = bool(L) and not L["lo"] <= c[-1] <= L["hi"]
-    band = "" if not L else f" 1개월 절반 확률 범위 {usd(L['lo'])}~{usd(L['hi'])}{'를 벗어났습니다' if out else ' 안입니다'}."
+    L = house.latest(s["ticker"]).get("1m")
+    a, b = quant.guard(L) if L else (0, 0)
+    out = bool(L) and not a <= c[-1] <= b
+    band = "" if not L else f" 1개월 목표가 {usd(L['median'])}, 재검토선 {usd(a)}~{usd(b)}{'를 벗어났습니다' if out else ' 안입니다'}."
     big = avg > 0 and abs(chg) >= 2 * avg
     return {"s": s, "chg": chg, "out": out, "big": big, "text": f"{s['name']} 종가 {usd(c[-1])} ({chg:+.1f}%).{band}" + (f" 최근 20일 평균 움직임의 {abs(chg) / avg:.1f}배입니다." if big else "")}
 
@@ -58,7 +60,7 @@ def run(D):
                 xs = evidence.insights(s)
                 if xs:
                     D.add(60 + n * 100 + k * 3, "work_start", i, None, f"{s['name']}, 생각을 바꿀 조건을 장중 흐름에 대 봅니다. {xs[(k + n) % len(xs)]['flip']}", dur=30, ref=f"#/stock/{s['ticker']}", tag="장중 점검")
-            D.add(end + 4 + k % 4, "work_start", i, None, "마감 종가를 원장의 구간과 맞춰 봅니다.", dur=22, tag="마감 정리")
+            D.add(end + 4 + k % 4, "work_start", i, None, "마감 종가를 원장의 목표가와 맞춰 봅니다.", dur=22, tag="마감 정리")
             got = [x for x in (close_line(s, y) for s in ss) if x]
             rows += got
             for x in got:
@@ -70,7 +72,7 @@ def run(D):
             lead = max(desk or own, key=lambda i: S[i]["power"])
             top, flag = max(rows, key=lambda x: abs(x["chg"])), [x["s"]["name"] for x in rows if x["out"] or x["big"]]
             up = sum(x["chg"] > 0 for x in rows)
-            body = f"미국 {len(rows)}종목 가운데 {up}개가 올랐고 {sum(x['chg'] < 0 for x in rows)}개가 내렸습니다. 가장 크게 움직인 것은 {top['s']['name']}({top['chg']:+.1f}%)입니다. " + (f"아침에 먼저 볼 종목: {', '.join(flag)}." if flag else "구간을 벗어난 종목은 없습니다.")
+            body = f"미국 {len(rows)}종목 가운데 {up}개가 올랐고 {sum(x['chg'] < 0 for x in rows)}개가 내렸습니다. 가장 크게 움직인 것은 {top['s']['name']}({top['chg']:+.1f}%)입니다. " + (f"아침에 먼저 볼 종목: {', '.join(flag)}." if flag else "재검토선을 벗어난 종목은 없습니다.")
             memo = D.memo(end + 40, lead, "cio", "야간 마감 요약", body, cc=["ce", "qh"], att=[("종목별 예측표", "#/stocks")])
             D.memo(arrive("cio", end + 50), "cio", lead, "Re: 야간 마감 요약", "확인했습니다. 과장들 요약 보고 받을 때 이 순서로 묻겠습니다." if flag else "확인했습니다. 밤새 수고했습니다.")
             for h in dict.fromkeys(f"head_{x['s']['desk']}" for x in rows if x["out"] or x["big"]):  # 해당 과장에게 그대로 전달한다
@@ -83,14 +85,14 @@ def run(D):
             return
         for k, (i, ss) in enumerate(own.items()):
             s = ss[0]
-            px, L = market.load(s["ticker"]), next((r for r in reversed(quant.read_ledger(s["ticker"])) if r["hz"] == "1m"), None)
+            px, L = market.load(s["ticker"]), house.latest(s["ticker"]).get("1m")
             if px and L:
-                D.add(22 * 60 + 2 + k % 4, "work_start", i, None, f"{s['name']} 개장 전 점검. 지난 종가 {usd(px['c'][-1])}, {usd(L['lo'])} 아래나 {usd(L['hi'])} 위로 가면 바로 알립니다.", dur=8, ref=f"#/stock/{s['ticker']}", tag="개장 전 점검")
+                D.add(22 * 60 + 2 + k % 4, "work_start", i, None, f"{s['name']} 개장 전 점검. 지난 종가 {usd(px['c'][-1])}, {usd(quant.guard(L)[0])} 아래나 {usd(quant.guard(L)[1])} 위로 가면 바로 알립니다.", dur=8, ref=f"#/stock/{s['ticker']}", tag="개장 전 점검")
         ids = sorted(own, key=lambda i: -S[i]["power"])[:8]
         o = session_kst("US", D.day)[0]
         o = o.hour * 60 + o.minute
         if len(ids) > 2:
             D.add(22 * 60 + 15, "meeting", ids[0], "f3_meeting", "오늘 밤 볼 것부터 나눕시다.", dur=12, with_=ids[1:], title="미국 개장 전 야간 회의", kind="정기",
-                  dlg=[["A", "오늘 밤 볼 것부터 나눕시다."]] + [[str(n), f"{own[i][0]['name']}, 제가 봅니다. 구간을 벗어나면 바로 말씀드리겠습니다."] for n, i in enumerate(ids[1:4])] + [["A", "좋습니다. 개장 30분은 자리를 비우지 맙시다."]])
+                  dlg=[["A", "오늘 밤 볼 것부터 나눕시다."]] + [[str(n), f"{own[i][0]['name']}, 제가 봅니다. 재검토선을 벗어나면 바로 말씀드리겠습니다."] for n, i in enumerate(ids[1:4])] + [["A", "좋습니다. 개장 30분은 자리를 비우지 맙시다."]])
         for k, i in enumerate(own):
             D.add(max(o, 22 * 60 + 30) + 1 + k % 3, "work_start", i, None, f"{own[i][0]['name']} 개장 흐름을 지켜봅니다.", dur=26, tag="개장 확인")

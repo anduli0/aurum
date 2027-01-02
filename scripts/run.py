@@ -52,7 +52,8 @@ def main(offline=False):
     # 5분마다 도는 실행의 시작·끝을 모두 적으면 하루 수천 건이 된다. 25분에 한 번만 기록하고, 실패와 발행은 늘 기록한다
     quiet = bool(last) and t0.strftime("%Y%m%d-%H%M%S") < (dt.datetime.strptime(last, "%Y%m%d-%H%M%S") + dt.timedelta(minutes=25)).strftime("%Y%m%d-%H%M%S")
 
-    def step(name, actor, room, fn, kind="work"):
+    def step(name, actor, room, fn, only=False):
+        """only: 실제로 처리한 일이 있을 때만 일지에 적는다."""
         s = now_kst()
         try:
             res = fn()
@@ -62,7 +63,7 @@ def main(offline=False):
         e_ = now_kst()
         log.append({"step": name, "start": s.isoformat(timespec="seconds"), "end": e_.isoformat(timespec="seconds"), "ok": ok,
                     "detail": res if not ok else None})
-        if quiet and ok:
+        if ok and (quiet or only and not res):
             return res
         real.append(events.ev(s.isoformat(timespec="minutes"), "work_start", actor, room, f"{name} 시작합니다.",
                               run_t=s.isoformat(timespec="seconds"), dur=3))
@@ -106,10 +107,10 @@ def main(offline=False):
         hits.extend(x["hit"] for x in house.settle(stocks + gone))
         return n
 
-    n_house = step("회사 판단 (위원회 집계)", "cio", "cio_office", do_house)
+    n_house = step("회사 목표가 집계", "quant_0", "quant_room", do_house, only=True)
     if n_house:
-        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "forecast_publish", "cio", "cio_office",
-                              f"종목팀 의견을 모아 회사 판단 {n_house}건을 원장에 기록했습니다.", run_t=now_kst().isoformat(timespec="seconds")))
+        real.append(events.ev(now_kst().isoformat(timespec="minutes"), "forecast_publish", "quant_0", "quant_room",
+                              f"종목팀 의견을 모아 회사 목표가 {n_house}건을 원장에 기록했습니다.", run_t=now_kst().isoformat(timespec="seconds")))
     if n_rows:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "forecast_publish", "quant_0", "quant_room",
                               f"기준 예측 {n_rows}건 원장에 기록했습니다.", run_t=now_kst().isoformat(timespec="seconds")))
@@ -136,13 +137,15 @@ def main(offline=False):
                               f"리포트 {drafts}건의 자료를 작성자들에게 넘겼습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/company?tab=sign"))
     import flow
     before = {f["id"] for f in flow.open_flows()}
-    step("보고 절차 진행 (검토·수정·협조·결재)", "comp_1", "compliance", flow.advance)
+    step("보고 절차 진행 (검토·수정·협조·결재)", "comp_1", "compliance", flow.advance, only=True)
     out = [i for i in before if i not in {f["id"] for f in flow.open_flows()} and not (DATA / "reports" / "_held" / f"{i}.json").exists()]
     if out:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "report_publish", "admin_2", "library",
                               f"결재가 끝난 리포트 {len(out)}건을 라이브러리에 꽂았습니다.", run_t=now_kst().isoformat(timespec="seconds"), ref="#/reports"))
     today = t0.date()
     step("예측 오차 진단 (모델 검증팀)", "valid_1", "valid_desk", lambda: len(diagnose.run(stocks)["groups"]))
+    import coach
+    step("리포트 글 점검", "quant_2", "quant_room", coach.progress, only=quiet)
     import improve
     if step("자체 개선 점검 (보정 채택·철회)", "valid_0", "valid_desk", lambda: improve.run(hits)):
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "valid_0", "valid_desk", "검증을 통과한 개선을 다음 예측부터 반영합니다.", run_t=now_kst().isoformat(timespec="seconds")))
@@ -201,10 +204,10 @@ def quant_report(t0, stocks, bt):
     ga = lambda w: w + ("이" if "가" <= w[-1] <= "힣" and (ord(w[-1]) - 0xAC00) % 28 else "가")
     title = f"1년 뒤 지금보다 올라 있을 확률, {ga(top[0]['name'])} {top[1]['p_up']}%로 가장 높고 {ga(bot[0]['name'])} {bot[1]['p_up']}%로 가장 낮다"
     us_open = todays_session("US", t0)
-    body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목에 대한 의견은 아직 들어가지 않았다.
+    body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목팀의 의견은 들어가지 않은 값이며, 의견을 얹은 회사 목표가는 종목 노트와 데일리에 싣는다.
 
 ## 1. 구간이 가장 넓은 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
-1개월 기간의 절반 확률 범위의 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
+1개월 기간의 {quant.BAND}% 범위의 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
 
 ## 2. 소급 산출 기준으로 기준선을 이긴 기간은 {', '.join(win) or '없다'}
 과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 기간은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 기간에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
@@ -213,7 +216,7 @@ def quant_report(t0, stocks, bt):
 {('미국 정규장은 오늘 휴장이다. 이에 미국 종목의 오늘 시가·종가 예측은 내지 않았다.' if us_open is None else '미국 20종목의 오늘 시가·종가 예측을 원장에 기록했다. 개장 15분 전 이후에 기록된 것은 지각으로 표시하고 채점에서 뺀다.')}
 
 ## 주석
-- 절반 확률 범위: 하위 25%와 상위 25% 지점 사이. 실제 가격이 이 안에 들 비율이 절반이 되도록 잡는다.
+- {quant.BAND}% 범위: 예상 가격을 가운데 두고, 실제 가격이 그 안에서 끝날 확률이 {quant.BAND}%가 되도록 잡은 범위. 10%와 5% 범위도 같은 식으로 더 좁게 낸다.
 - EWMA 변동성: 최근 수익률에 큰 가중을 두는 변동성 추정(감쇠 0.94).
 - 스킬 점수: 1 − (AURUM 오차 ÷ 기준선 오차). 0보다 크면 기준선보다 낫다.
 
@@ -227,6 +230,7 @@ def quant_report(t0, stocks, bt):
 
 
 def export(t0, uni, scores, bt, notes, log, col, real):
+    import house
     stocks = uni["stocks"]
     roster = read_json(COMPANY / "roster.json")
     by = {s["id"]: s for s in roster["staff"]}
@@ -241,9 +245,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         quotes.append({"ticker": s["ticker"], "name": s["name"], "price": price, "chg": round((price / prev - 1) * 100, 2),
                        "currency": s["currency"], "date": px["d"][-1], "time": px["quote"]["time"]})
         led = quant.read_ledger(s["ticker"])
-        latest = {}
-        for r in led:
-            latest[r["hz"]] = r
+        latest = house.latest(s["ticker"])
         sc = {x["key"]: x for x in scores.get(s["ticker"], [])}
         today = t0.date()
         hz_out = []
@@ -256,39 +258,33 @@ def export(t0, uni, scores, bt, notes, log, col, real):
                 continue
             st = "채점 완료" if f["key"] in sc else ("지각" if f["stage"] == "지각" else ("미성숙" if years else "진행 중"))
             hz_out.append({**{k: f[k] for k in ("hz", "label", "stage", "issued_at", "as_of", "target", "base", "median", "lo",
-                                                "hi", "p_up", "conf", "reason", "prev_median")}, "band": f.get("band", 80), "conf_hit": f.get("conf_hit"),
+                                                "hi", "bands", "quant", "p_up", "conf", "reason", "prev_median")}, "band": quant.BAND, "conf_hit": f.get("conf_hit"),
                            "chg": round((f["median"] / price - 1) * 100, 1), "status": st,
                            "actual": sc[f["key"]]["actual"] if f["key"] in sc else None})
         s_obj = quant.Series(px)
         i = len(px["d"]) - 1
         early = i + 1 < quant.EARLY_N
-        one_m = next((h for h in hz_out if h["hz"] == "1m" and "median" in h), None)
         counter = []
-        if one_m:
-            counter.append(f"종가가 1개월 절반 확률 범위({fmt_price(one_m['lo'], s['currency'])}~{fmt_price(one_m['hi'], s['currency'])})을 벗어나면 변동성 국면이 바뀐 것으로 보고 다음 블록에서 기준 예측을 다시 낸다.")
-        counter.append("실적 발표일이 기간 안에 들어오면 구간을 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함).")
+        if "1m" in latest:
+            counter.append("종가가 재검토선({}~{})을 벗어나면 한 달의 평소 움직임을 넘은 것으로 보고 목표가를 다시 낸다.".format(*(fmt_price(v, s["currency"]) for v in quant.guard(latest["1m"]))))
+        counter.append("실적 발표일이 기간 안에 들어오면 범위를 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함).")
         btr = bt.get(s["ticker"], [])
         track = {hz: quant.aggregate([r for r in btr if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
         tags = (["상장 초기"] if early else []) + (["휴장"] if notes.get(s["ticker"], {}).get("close") == "휴장" else [])
         import evidence
-        import house
-        house_rows = house.read(s["ticker"])
+        own = {r["key"]: r for r in house.read(s["ticker"])}
         fc = {
             "ticker": s["ticker"], "name": s["name"], "en": s["en"], "exchange": s["exchange"], "currency": s["currency"],
             "desk": s["desk"], "desk_name": desks[s["desk"]]["name"], "senior": s["senior"], "team": s["team"],
             "head": f"head_{s['desk']}", "price": price, "price_date": px["d"][-1], "live": bool(px.get("partial")), "band": quant.BAND, "quote_time": px["quote"]["time"],
             "early": early, "obs": i + 1, "tags": tags, "horizons": hz_out,
             "facts": quant.facts(s_obj, i, early), "counter": counter,
-            "house": {r["hz"]: r for r in house_rows},
-            "composition": [{"part": "퀀트 기준", "share": 100, "state": "가동"},
-                            {"part": "애널리스트 조정 (회사 판단)", "share": 0, "state": "가동" if house_rows else "의견 대기"},
-                            {"part": "거시 반영", "share": 0, "state": "3단계 가동 전"},
-                            {"part": "기술적분석", "share": 0, "state": "3단계 가동 전"}],
+            "house": {hz: {**latest[hz], "baseline": latest[hz]["quant"]} for hz in house.HZ if (latest.get(hz) or {}).get("views")},
             "dossier": evidence.build(s),
             "next_event": "미확인 (실적 일정 제공처 미연동)",
             "chart": {"d": px["d"][-260:], "c": px["c"][-260:]},
             "history": [{k: r[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "median", "lo", "hi", "p_up", "reason")}
-                        for r in led[-200:]],
+                        for r in ({**x, **own.get(f"{x['key']}|house", {})} for x in led[-200:])],
             "track": track, "sources": [{"n": 1, "name": "Yahoo Finance 일봉", "url": px["source"]}],
             "disclaimer": DISCLAIMER,
         }
@@ -317,6 +313,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
     long_hz = [{"hz": hz, "label": hz_name[hz], "status": "미성숙",
                 "first_maturity": min((r["target"] for s in stocks for r in quant.read_ledger(s["ticker"]) if r["hz"] == hz),
                                       default=None)} for hz in ("2y", "3y", "5y")]
+    va = house.value_add(stocks)
     write_json(API / "track" / "summary.json", {
         "as_of": t0.isoformat(timespec="minutes"),
         "live": {"overall": quant.aggregate(live), "by_hz": by_hz(live),
@@ -325,8 +322,8 @@ def export(t0, uni, scores, bt, notes, log, col, real):
                      "by_ticker": by_tk, "by_desk": by_desk, "calibration": quant.calibration([r for r in allbt if r["hz"] in ("1m", "3m")]),
                      "note": "소급 산출: 과거 각 날짜에 그날까지의 자료만으로 기준 예측을 냈다고 보고 채점한 값. 예측 원장과 섞지 않는다."},
         "long": long_hz,
-        "value_add": [{"hz": hz_name[hz], "quant": None, "final": None, "note": "애널리스트 조정 가동 전 (최종 = 기준)"}
-                      for hz in ("close", "1w", "1m", "3m")],
+        "value_add": [{"hz": hz_name[hz], "quant": va[hz][0], "final": va[hz][1], "note": f"만기 {va[hz][2]}건"} if hz in va else {"hz": hz_name[hz], "quant": None, "final": None, "note": "첫 만기 전"}
+                      for hz in ("1w", "1m", "3m", "12m")],
         "lessons": [],
     })
 

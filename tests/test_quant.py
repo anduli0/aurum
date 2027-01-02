@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from common import add_trading_days, is_trading_day, session_kst, target_date  # noqa: E402
-from quant import Series, aggregate, baseline_at, score_row  # noqa: E402
+from quant import BAND, Series, aggregate, bands, baseline_at, score_row  # noqa: E402
 
 
 def synth(n=1500, seed=1):
@@ -57,9 +57,10 @@ class QuantTest(unittest.TestCase):
         self.assertIsNone(baseline_at(s, 0, "1m", 21))
 
     def test_score_row(self):
-        f = {"base": 100, "median": 102, "lo": 95, "hi": 110, "p_up": 60, "band": 50}
+        f = {"base": 100, "median": 102, "lo": 95, "hi": 110, "p_up": 60, "band": BAND, "sigma": .2}
         r = score_row(f, 104)
-        self.assertTrue(r["hit"] and r["in"])
+        self.assertTrue(r["hit"] and r["in"] and r["in10"])
+        self.assertFalse(r["in5"])
         self.assertAlmostEqual(r["err"], 2 / 104)
         self.assertAlmostEqual(r["rw"], 4 / 104)
         self.assertGreater(aggregate([{**r, "hz": "1m"}])["skill"], 0)
@@ -70,11 +71,11 @@ class QuantTest(unittest.TestCase):
         cut = {k: v[:1001] for k, v in px.items()}  # 1000일 이후 자료를 지워도 값이 같아야 한다
         self.assertEqual(a, Series(cut).up_freq(1000, 63))
 
-    def test_band_covers_half(self):
+    def test_bands_cover_what_they_say(self):
         s = Series(synth(n=3000, seed=7))
         hit = [baseline_at(s, i, "1w", 5) for i in range(1300, 2990)]
-        inside = sum(f["lo"] <= s.c[i + 5] <= f["hi"] for i, f in zip(range(1300, 2990), hit)) / len(hit)
-        self.assertTrue(0.42 < inside < 0.60, inside)
+        inside = {b: sum(lo <= s.c[i + 5] <= hi for i, f in zip(range(1300, 2990), hit) for lo, hi in [bands(f["median"], f["sigma"])[b]]) / len(hit) for b in ("30", "10", "5")}
+        self.assertTrue(.24 < inside["30"] < .37 and .06 < inside["10"] < .15 and .02 < inside["5"] < .09, inside)
 
     def test_old_band_rows_not_mixed_into_coverage(self):
         r = {"err": .1, "rw": .1, "hit": True, "in": True, "pin": .1, "up": True, "p": 60, "hz": "1m"}

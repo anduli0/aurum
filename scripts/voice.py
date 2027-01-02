@@ -150,7 +150,7 @@ def _polite(m):
     if ch in "니시":  # 이미 '-니다', '-ㅂ시다'
         return m.group(0)
     if ch == "는":  # 먹는다 → 먹습니다
-        return "습니다"
+        return "습니다" if m.start(1) and m.string[m.start(1) - 1].strip() else "늡니다"  # 는다 혼자면 '늘다'
     if jong == 0:  # 하다 → 합니다, 크다 → 큽니다. 그 밖에 받침 없는 말 뒤의 '-다'는 '-이다'가 줄어든 것이라 '-입니다'로 (22일자다 → 22일자입니다)
         return chr(ord(ch) + 17) + "니다" if ch in "이하되크오가주보쓰서사지치키리히르프쁘내려져여워와봐해돼줘" else ch + "입니다"
     if jong in (4, 8):  # 한다 → 합니다, 길다 → 깁니다
