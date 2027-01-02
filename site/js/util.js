@@ -44,13 +44,19 @@ export const personCard = (s, now, p, more) => { const mood = p ? (p.stress > .6
 // 날짜 고르기: 최근 닷새는 단추로, 그 앞 날짜는 접어 둔 목록으로. 원래의 select 는 숨겨 두고 값을 그대로 쓴다
 let PICKED = null; // 이전 날짜 칸은 거기서 막 고른 날에만 열려 있다. 옆 탭으로 가면 닫힌다
 document.addEventListener('click', e => { if (e.target.closest('[role=tablist] button, .tabbar a, .menu a')) PICKED = null; else { const b = e.target.closest('.dp-more [data-d]'); if (b) PICKED = b.dataset.d; } }, true);
+// 한 달 달력. 기록이 있는 날만 cell(날짜, 일)로 그리고 나머지는 흐린 숫자로 둔다
+export const monthGrid = (ym, days, cell) => { const [y, m] = ym.split('-').map(Number), n = new Date(y, m, 0).getDate(), lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, has = new Set(days);
+  return `<div class="dp-g">${[...'월화수목금토일'].map(x => `<span>${x}</span>`).join('')}${'<i></i>'.repeat(lead)}${Array.from({ length: n }, (_, k) => { const d = `${ym}-${String(k + 1).padStart(2, '0')}`; return has.has(d) ? cell(d, k + 1) : `<i>${k + 1}</i>`; }).join('')}</div>`; };
+export const months = days => [...new Set(days.map(d => d.slice(0, 7)))]; // 받은 차례대로
 export function dayPick(sel) {
   const days = [...sel.options].map(o => o.value), lab = d => `${+d.slice(5, 7)}.${+d.slice(8)} <small>${'일월화수목금토'[new Date(d + 'T12:00:00+09:00').getDay()]}</small>`;
   const box = document.createElement('div'); box.className = 'daypick'; sel.hidden = true; sel.after(box);
   const draw = () => { const cur = sel.value, n = matchMedia('(max-width: 760px)').matches ? 4 : 5, near = days.slice(0, n), old = days.slice(n), past = old.includes(cur), open = PICKED === cur && past;
-    box.innerHTML = `<div class="dp-row">${old.length ? `<button class="dp-old ${past ? 'on' : ''}" aria-expanded="${open}">${past ? lab(cur) : '이전'} ▾</button>` : ''}${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<div class="dp-more dp-row" ${open ? '' : 'hidden'}>${old.map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>` : ''}`;
+    const M = months(days), mon = (past ? cur : old[0] || cur).slice(0, 7), grid = x => monthGrid(x, days, (d, k) => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${k}</button>`);
+    box.innerHTML = `<div class="dp-row">${old.length ? `<button class="dp-old ${past ? 'on' : ''}" aria-expanded="${open}">${past ? lab(cur) : '이전'} ▾</button>` : ''}${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<div class="dp-more" ${open ? '' : 'hidden'}>${M.length > 1 ? `<div class="dp-m">${M.map(x => `<button data-m="${x}" class="${x === mon ? 'on' : ''}">${x.slice(0, 4) === M[0].slice(0, 4) ? '' : x.slice(0, 4) + '년 '}${+x.slice(5)}월</button>`).join('')}</div>` : ''}<div class="dp-c">${grid(mon)}</div></div>` : ''}`;
     const ob = box.querySelector('.dp-old'); if (ob) ob.onclick = () => { const m = box.querySelector('.dp-more'); m.hidden = !m.hidden; ob.setAttribute('aria-expanded', !m.hidden); };
-    box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { sel.value = b.dataset.d; sel.dispatchEvent(new Event('change')); draw(); }); };
+    box.onclick = e => { const b = e.target.closest('[data-d]'), m = e.target.closest('[data-m]'); if (b) { sel.value = b.dataset.d; sel.dispatchEvent(new Event('change')); draw(); }
+      if (m) { box.querySelector('.dp-c').innerHTML = grid(m.dataset.m); m.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === m)); } }; };
   sel.addEventListener('sync', draw); draw();
 }
 export const touch = () => matchMedia('(hover: none)').matches;
@@ -371,8 +377,7 @@ export async function openProfile(key) {
     </div>
     <div class="tabs" role="tablist">${[['intro', '이력'], ['person', '성격'], ['score', '성적'], ['rel', '관계·평판'], ['msg', '메신저'], ['log', '행적']].map(([k, l], i) => `<button data-t="${k}" class="${i ? '' : 'on'}">${l}</button>`).join('')}</div>
     <div class="sheet-body" id="prof-body">${tabs.intro}</div>
-    <div class="actions">${s.cover.length ? `<a class="btn" href="#/stock/${s.cover[0]}" data-close>담당 종목 보기</a>` : ''}${fl ? `<a class="btn ghost" href="#/floor/${fl.id}?hl=${s.id}" data-close>자리로 가기</a>` : ''}</div>
-    <p class="fine">가상의 AI 직원입니다. 실존 인물과 무관합니다.</p>`, sheet => {
+    <div class="actions">${s.cover.length ? `<a class="btn" href="#/stock/${s.cover[0]}" data-close>담당 종목 보기</a>` : ''}${fl ? `<a class="btn ghost" href="#/floor/${fl.id}?hl=${s.id}" data-close>자리로 가기</a>` : ''}</div>`, sheet => {
     sheet.addEventListener('click', async e => { const b = e.target.closest('[data-pair]'); if (!b) return; // 두 사람 사이에 있었던 일과 결재 성과
       const o = b.dataset.pair, days = (await api('events/index.json').catch(() => [])).slice(-7), cnt = { [id]: [0, 0], [o]: [0, 0] }, met = [];
       for (const d of days) { const X = await api(`events/${d}.json`).catch(() => null); if (!X) continue;

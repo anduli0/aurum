@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager, monthGrid, months } from './util.js';
 import { REPLAY, world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -1043,12 +1043,12 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     if (r.id === 'archive') { // 기록보관소: 보관 중인 기록의 목록. 누르면 그 기록을 연다
       Promise.all([api('reports/index.json'), api('society/index.json'), api('universe.json'), api('records.json').catch(() => null)]).then(([reps, ds, uni, rec]) => {
         const days = ds.slice().reverse(), sec = (t, n, body, open) => `<details class="acc" ${open ? 'open' : ''}><summary><span><b>${t}</b></span><span class="tag">${n}</span></summary><div style="padding:10px 16px">${body}</div></details>`;
-        const byDay = (tab, l) => days.map(d => `<a class="tag" data-close href="#/company?tab=${tab}&d=${d}">${d} ${l}</a>`).join(' ');
+        const byDay = tab => months(days).map((m, k) => `<details class="mon" ${k ? '' : 'open'}><summary>${m.slice(0, 4)}년 ${+m.slice(5)}월</summary>${monthGrid(m, days, (d, n) => `<a data-close href="#/company?tab=${tab}&d=${d}">${n}</a>`)}</details>`).join('');
         openModal(`<div class="sheet-body"><div class="eyebrow">B1 · 기록보관소</div><h2 class="title" style="font-size:22px">보관 기록</h2>
           ${rec ? `<p class="small muted">보관 파일 ${rec.files_after.toLocaleString()}개 · ${(rec.bytes_after / 1048576).toFixed(1)}MB · 마지막 정리 ${esc(rec.date)}. 예측 원장, 리포트, 이벤트 기록은 지우지 않습니다.</p>` : ''}
-          ${sec('리포트', reps.length + '건', `<ul class="nl">${reps.map(x => `<li><a data-close href="#/report/${x.id}"><span class="num faint">${esc(x.date)}</span> ${esc(x.title)}</a></li>`).join('')}</ul>`, true)}
-          ${sec('회의록', days.length + '일', byDay('minutes', '회의록'))}${sec('결재 기록', days.length + '일', byDay('sign', '결재'))}${sec('업무 산출물', days.length + '일', byDay('work', '산출물'))}
-          ${sec('활동 일지', days.length + '일', byDay('log', '일지'))}${sec('공지·브리핑', days.length + '일', byDay('notice', '공지'))}
+          ${sec('리포트', reps.length + '건', `<ul class="nl">${reps.slice(0, 20).map(x => `<li><a data-close href="#/report/${x.id}"><span class="num faint">${esc(x.date)}</span> ${esc(x.title)}</a></li>`).join('')}</ul>${reps.length > 20 ? '<p><a data-close href="#/reports" style="color:var(--acc)">모든 리포트 보기 →</a></p>' : ''}`, true)}
+          ${sec('회의록', days.length + '일', byDay('minutes'))}${sec('결재 기록', days.length + '일', byDay('sign'))}${sec('업무 산출물', days.length + '일', byDay('work'))}
+          ${sec('활동 일지', days.length + '일', byDay('log'))}${sec('공지·브리핑', days.length + '일', byDay('notice'))}
           ${sec('예측 원장', uni.stocks.length + '종목', uni.stocks.map(s => `<a class="tag" data-close href="#/stock/${s.ticker}">${esc(s.name)} 원장</a>`).join(' '))}
           ${sec('성적과 자체 개선 기록', '1', '<a class="tag" data-close href="#/track">성적표와 바꾼 기록</a>')}</div>`, sh => sh.classList.add('wide'));
       });

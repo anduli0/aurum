@@ -1,4 +1,4 @@
-import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg, groupAcc, byDesk } from './util.js';
+import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg, groupAcc, byDesk, months } from './util.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => String(i + 1);
@@ -242,8 +242,10 @@ export async function viewReports(main) {
     const l = idx.filter(r => k === 'all' || r.kind === k);
     // 날짜별 아코디언: 가장 최근 날만 펼쳐 두고 나머지는 접는다
     const by = new Map(); for (const r of l) { if (!by.has(r.date)) by.set(r.date, []); by.get(r.date).push(r); }
-    main.querySelector('#list').innerHTML = l.length ? [...by.entries()].map(([d, rs], i) => `<details class="acc" ${i ? '' : 'open'}><summary><b>${kstDate(d + 'T12:00:00+09:00')}</b><span class="muted small">${rs.length}건</span></summary>${k === 'all' && rs.length > 8 ? `<div class="grp-in">${groupAcc(rs, r => (tabs.find(x => x[0] === r.kind) || [0, r.kind_name])[1], repItem(S), tabs.map(x => x[1]), { '종목 노트': l => byDesk(l, uni, repItem(S)) })}</div>` : k === 'notes' ? `<div class="grp-in">${byDesk(rs, uni, repItem(S))}</div>` : rs.map(repItem(S)).join('')}</details>`).join('')
+    const day = ([d, rs], i) => `<details class="acc" ${i ? '' : 'open'}><summary><b>${kstDate(d + 'T12:00:00+09:00')}</b><span class="muted small">${rs.length}건</span></summary>${k === 'all' && rs.length > 8 ? `<div class="grp-in">${groupAcc(rs, r => (tabs.find(x => x[0] === r.kind) || [0, r.kind_name])[1], repItem(S), tabs.map(x => x[1]), { '종목 노트': l => byDesk(l, uni, repItem(S)) })}</div>` : k === 'notes' ? `<div class="grp-in">${byDesk(rs, uni, repItem(S))}</div>` : rs.map(repItem(S)).join('')}</details>`, E = [...by.entries()], old = E.slice(7), box = main.querySelector('#list');
+    box.innerHTML = l.length ? E.slice(0, 7).map(day).join('') + months(old.map(x => x[0])).map(m => `<details class="acc" data-m="${m}"><summary><b>${m.slice(0, 4)}년 ${+m.slice(5)}월</b><span class="muted small">${old.filter(x => x[0].startsWith(m)).reduce((n, x) => n + x[1].length, 0)}건</span></summary><div class="grp-in"></div></details>`).join('')
       : `<div class="empty"><b>${empty[k][0]}</b>${empty[k][1]}</div>`;
+    box.querySelectorAll('[data-m]').forEach(x => x.ontoggle = () => { const g = x.querySelector('.grp-in'); if (x.open && !g.childElementCount) g.innerHTML = old.filter(y => y[0].startsWith(x.dataset.m)).map((y, i) => day(y, i + 1)).join(''); });
   };
   bindTabs(main, draw); draw('all'); keepTab(main);
 }

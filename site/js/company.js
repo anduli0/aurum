@@ -357,5 +357,4 @@ export async function viewWorld(main, q) {
     return;
   }
   globe(el, svg, d3, land, B, W, H);
-  el.insertAdjacentHTML('afterend', `<ul class="gl-key"><li><i style="background:#5fa871"></i>지사가 있는 나라</li><li><i style="background:#c9a24b"></i>본사가 있는 한국</li><li><i style="background:#2f5544"></i>아직 지사가 없는 나라</li></ul>`);
 }
