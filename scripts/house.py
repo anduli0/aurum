@@ -43,7 +43,7 @@ def factors(vs, S, traits, stress, rel):
         q = 1 + 0.2 * (t.get("E", .5) - .5) + 0.2 * (t.get("C", .5) - .5)
         if t.get("N", 0) * stress.get(i, 0) > .2:
             q *= 1 - 0.3 * t["N"] * stress[i]
-            why.append("예민한 편인데 지친 날이라 무게를 낮춤")
+            why.append("예민한 편인데 지친 날이라 덜 반영함")
         for o in vs:
             x = rel.get("|".join(sorted((i, o["id"])))) if o is not v else None
             if not x or not v["tilt"] or not o["tilt"]:
@@ -51,18 +51,18 @@ def factors(vs, S, traits, stress, rel):
             same, name = v["tilt"] * o["tilt"] > 0, S[o["id"]]["title"]
             if same and x["riv"] >= 12:
                 q *= 1.08
-                why.append(f"경쟁 상대({name})와 같은 결론이라 높여 봄")
+                why.append(f"경쟁 상대({name})와 같은 결론이라 더 반영함")
             elif same and x["aff"] >= 50:
                 q *= 0.92
-                why.append(f"친한 사이({name})와 같은 방향이라 낮춰 봄")
+                why.append(f"친한 사이({name})와 같은 방향이라 덜 반영함")
             elif not same and x["aff"] >= 50:
                 q *= 1.05
-                why.append(f"친한 사이({name})인데도 다르게 말해 높여 봄")
+                why.append(f"친한 사이({name})인데도 다르게 말해 더 반영함")
         v["q"] = round(max(.7, min(1.3, q)), 3)
         v["adj"] = round(max(-2, min(2, v["tilt"] - 0.3 * opt)), 2) if v["tilt"] else 0
         if v["tilt"] and abs(opt) >= .3:
             more = (v["tilt"] > 0) != (opt > 0)
-            why.append(f"평소 {'낙관적' if opt > 0 else '신중한 편'}이라 {'상향' if v['tilt'] > 0 else '하향'}을 {'더 무겁게' if more else '덜어'} 봄")
+            why.append(f"평소 {'낙관적' if opt > 0 else '신중한 편'}이라 {'상향' if v['tilt'] > 0 else '하향'} 의견을 {'더' if more else '덜'} 반영함")
         v["why"] = why
     return vs
 
