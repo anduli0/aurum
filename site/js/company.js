@@ -2,7 +2,7 @@ import { tower } from './local.js';
 import { globe } from './globe.js';
 // 사내 화면: 활동 일지, 메신저, 익명 게시판, 공지·교육, 시사 브리핑, 회의록, 포상·평판. 그리고 해외 지사 지구본.
 // 사람 사이의 일은 사내 시뮬레이션(규칙 기반 에이전트)이고, 시장 수치만 실제 수집 자료다.
-import { api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick, reveal, hashArg, groupAcc, byDesk, seals, MSGR, BACK } from './util.js';
+import { PAGE, api, esc, face, staff, kstTime, todayKst, nowKst, loadErr, popover, md, messenger, roomsOf, reactions, fav, signLog, dayPick, reveal, hashArg, groupAcc, byDesk, seals, MSGR, BACK } from './util.js';
 import { playMeeting, playCeremony, playEvent } from './meeting.js';
 import { playReport, playTalk } from './report.js';
 
@@ -30,7 +30,7 @@ export async function viewCompany(main, q) {
     <div class="co-bar">${set[1].length > 1 ? `<div class="co-sub" role="tablist">${set[1].map(k => `<button data-t="${k}" class="${k === now ? 'on' : ''}">${NAME[k]}</button>`).join('')}</div>` : ''}
       <select id="co-day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
     <div id="co-body"></div>`;
-  const go = (t, d = day) => location.hash = `#/company?tab=${t}&d=${d}`;
+  const go = (t, d = day) => PAGE.hash = `#/company?tab=${t}&d=${d}`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
   main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day')); if (['notice', 'build', 'plan'].includes(now)) main.querySelector('.daypick').hidden = true; // 공지와 공사는 모든 날의 것을 한곳에서 보고, 일정은 그 아래 달력에서 고른다
   const body = main.querySelector('#co-body');
@@ -354,7 +354,7 @@ export async function viewWorld(main, q) {
     const lh = (new Date().getUTCHours() + 9 + sel.branch.off + 48) % 24;
     g.html(`${tower(sel.id, lh < 6 || lh >= 19)}
       <text y="22" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="13" fill="#fff">${esc(sel.branch.city)} 지사 · 누르면 들어갑니다</text>`);
-    svg.style('cursor', 'pointer').on('click', () => { location.hash = `#/floor/${sel.id}`; }); // 지도 어디를 눌러도 그 지사로 들어간다
+    svg.style('cursor', 'pointer').on('click', () => { PAGE.hash = `#/floor/${sel.id}`; }); // 지도 어디를 눌러도 그 지사로 들어간다
     return;
   }
   globe(el, svg, d3, land, B, W, H);

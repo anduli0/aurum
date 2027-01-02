@@ -1,6 +1,6 @@
 // 초대 서한과 입장 관문. 주주서한처럼 편지지에 오너의 글과 서명을 싣는다.
 // shortcut: 정적 사이트의 클라이언트 측 관문이다. 보안 장치가 아니며, 진짜 접근 제어는 호스팅 쪽에서 해야 한다.
-import { api, esc } from './util.js';
+import { PAGE, api, esc } from './util.js';
 
 const KEY = 'aurum_invite';
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -109,7 +109,7 @@ export function viewGate(main, msg = '') {
     <form id="gf" class="gate-form"><input id="gc" class="search-in" autocomplete="off" placeholder="초대 코드" aria-label="초대 코드"><button class="btn on">들어가기</button></form>
     ${msg ? `<p class="small" style="color:#a33c32">${esc(msg)}</p>` : ''}
   </article></div>`;
-  main.querySelector('#gf').onsubmit = e => { e.preventDefault(); const v = main.querySelector('#gc').value.trim(); if (v) location.hash = `#/invite?k=${encodeURIComponent(v)}`; };
+  main.querySelector('#gf').onsubmit = e => { e.preventDefault(); const v = main.querySelector('#gc').value.trim(); if (v) PAGE.hash = `#/invite?k=${encodeURIComponent(v)}`; };
 }
 
 // 이용 가이드: 흩어져 있던 설명을 여기 한 곳에 모은다. 꼭 필요한 것만

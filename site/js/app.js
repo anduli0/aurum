@@ -1,4 +1,4 @@
-import { api, esc, kstTime, hhmm, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, poll, REPO_URL, pager, BACK } from './util.js';
+import { PAGE, HOPS, api, esc, kstTime, hhmm, kstDate, price, arrow, pct, dirCls, closeModal, tip, openSearch, poll, REPO_URL, pager, BACK } from './util.js';
 import { viewBuilding } from './building.js';
 import { viewFloor } from './office.js';
 import { viewCompany, viewWorld } from './company.js';
@@ -96,7 +96,7 @@ document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|
 // 뒤로 가기: 들어온 뒤 화면을 옮긴 적이 있으면 그 전 화면으로, 처음 연 화면이면 빌딩으로
 { const gb = document.getElementById('goback'); let depth = 0; const show = () => { gb.hidden = /^#?\/?$/.test(location.hash); };
   window.addEventListener('hashchange', () => { depth++; show(); }); show();
-  gb.onclick = () => { if (depth > 0 && history.length > 1) { depth = Math.max(0, depth - 2); history.back(); } else location.hash = '#/'; }; }
+  gb.onclick = () => { if (HOPS) { HOPS.pop(); HOPS.back = true; location.replace(HOPS.at(-1) || '#/'); } else if (depth > 0 && history.length > 1) { depth = Math.max(0, depth - 2); history.back(); } else PAGE.hash = '#/'; }; }
 // 긴 글을 읽다가도 뒤로 갈 수 있게, 뒤로 단추는 머리줄 바로 아래에 붙어 따라온다
 { const gb = document.getElementById('goback'); let y0 = 0; addEventListener('scroll', e => { const el = e.target === document ? pager() : e.target; if (el !== pager()) return; const y = el.scrollTop; if (Math.abs(y - y0) > 6) { gb.classList.toggle('away', y > y0 && y > 120); y0 = y; } }, { passive: true, capture: true }); addEventListener('hashchange', () => { gb.classList.remove('away'); y0 = 0; }); }
 { const top = document.querySelector('.top'), fit = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px'); fit(); addEventListener('resize', fit); }
@@ -107,7 +107,7 @@ history.replaceState({ n: NTH }, '');
 window.addEventListener('hashchange', () => {
   const was = AT, now = AT = location.hash; if (was === now) return;
   SPOTS.set(was, { y: pager().scrollTop, open: [...main.querySelectorAll('details')].map(d => d.open) });
-  const n = history.state?.n, back = n != null && n < NTH; NTH = n ?? NTH + 1; if (n == null) history.replaceState({ n: NTH }, '');
+  const n = history.state?.n, back = HOPS ? !!HOPS.back : n != null && n < NTH; if (HOPS) { if (!back) HOPS.push(now); HOPS.back = false; } NTH = n ?? NTH + 1; if (n == null) history.replaceState({ n: NTH }, '');
   BACK.on = back; if (!back) return;
   const s = SPOTS.get(now), t0 = Date.now(); if (!s) return;
   const put = () => { if (location.hash !== now || TOUCH > t0) return; const D = [...main.querySelectorAll('details')]; if (D.length === s.open.length) D.forEach((d, i) => { if (d.open !== s.open[i]) d.open = s.open[i]; }); pager().scrollTop = s.y; };
@@ -115,6 +115,7 @@ window.addEventListener('hashchange', () => {
 });
 let TOUCH = 0; for (const e of ['pointerdown', 'wheel']) addEventListener(e, () => { TOUCH = Date.now(); }, { passive: true, capture: true });
 window.addEventListener('hashchange', route);
+if (HOPS) window.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented || a.target) return; e.preventDefault(); PAGE.hash = a.getAttribute('href'); });
 chrome();
 route();
 // 1분마다 새 자료 확인. 시세 띠는 바로, 종목·사내 화면은 20초 넘게 만지지 않았을 때 다시 그린다 (빌딩과 층은 각자 이어 그린다)

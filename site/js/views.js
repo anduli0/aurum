@@ -1,4 +1,4 @@
-import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg, groupAcc, byDesk, months } from './util.js';
+import { PAGE, HOPS, api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg, groupAcc, byDesk, months } from './util.js';
 import { justify } from './typeset.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
@@ -328,7 +328,7 @@ export async function viewReport(main, id) {
   let r, uni, S;
   try { [r, uni] = await Promise.all([api(`reports/${id}.json`), api('universe.json')]); } catch (e) {
     const f = (await api('reports/flow.json').catch(() => [])).find(x => x.id === id); // 아직 발행 전인 글: 결재 기록의 그 문서로 간다. 본문은 발행한 뒤에 공개한다
-    if (f) return location.replace(`#/company?tab=sign&d=${f.date}&doc=${encodeURIComponent(id)}`);
+    if (f) return HOPS?.pop(), location.replace(`#/company?tab=sign&d=${f.date}&doc=${encodeURIComponent(id)}`);
     main.innerHTML = '<div class="empty"><b>발행되지 않은 글입니다</b>결재에서 반려되었거나 아직 쓰는 중입니다. <a href="#/reports" style="color:var(--acc)">발행된 리포트 보기</a></div>'; return; }
   S = await staffAt((r.date || r.published_at).slice(0, 10)); // 그 리포트를 쓰고 결재한 사람들
   r.approval.sort((a, b) => /^전결/.test(a.step) - /^전결/.test(b.step)); // 협조는 중간 경로, 전결이 마지막이다
@@ -380,7 +380,7 @@ export async function viewTrack(main, q) {
     if (k === 'tk') {
       tb.innerHTML = `<p class="small muted">1주·1개월·3개월 기간을 합친 소급 성적.</p><div class="scroll-x"><table class="t"><tr><th>종목</th><th>담당 수석</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">±10% 안</th><th class="n">스킬</th></tr>
       ${bt.by_ticker.map(r => !r.n ? `<tr><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td colspan="4" class="faint">채점할 만큼 이력이 쌓이지 않았습니다</td></tr>` : `<tr class="click ${r.ticker === pre ? 'on' : ''}" data-tk="${r.ticker}" style="${r.ticker === pre ? 'outline:1px solid var(--acc-d)' : ''}"><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near20)}%</td><td class="n ${r.enough ? (r.skill > 0 ? 'up' : 'down') : ''}">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}${r.enough ? '' : ' <span class="faint small">표본 부족</span>'}</td></tr>`).join('')}</table></div>`;
-      tb.querySelectorAll('[data-tk]').forEach(r => r.onclick = e => { if (!e.target.closest('[data-staff]')) location.hash = `#/stock/${r.dataset.tk}`; });
+      tb.querySelectorAll('[data-tk]').forEach(r => r.onclick = e => { if (!e.target.closest('[data-staff]')) PAGE.hash = `#/stock/${r.dataset.tk}`; });
     }
     if (k === 'who') tb.innerHTML = `
       <div class="scroll-x"><table class="t"><tr><th>데스크</th><th>과장</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">±10% 안</th><th class="n">스킬</th><th class="n">파워</th></tr>
@@ -614,7 +614,7 @@ export function showEnvelope(x, more = 0) {
   const d = document.createElement('div'); d.id = 'env'; d.className = 'env-back';
   d.innerHTML = `<button class="env" aria-label="도착한 회신 열기"><span class="env-flap"></span><span class="env-seal">A</span><span class="env-to">오너께</span><span class="env-from">AURUM 민원 창구</span></button><p class="env-hint">${x.status === '대기' ? '승인을 청하는 서한이' : '회신이'} 도착했습니다${more ? ` (외 ${more}통)` : ''}<br><small>봉투를 눌러 여세요</small></p><button class="env-later">나중에</button>`;
   document.body.appendChild(d);
-  d.querySelector('.env').onclick = () => { d.classList.add('open'); setTimeout(() => { d.remove(); if (x.status === '대기') { mark(x.id); location.hash = '#/owner'; } else openLetter(x); }, 620); }; // 승인을 청하는 글이면 오너 서한으로
+  d.querySelector('.env').onclick = () => { d.classList.add('open'); setTimeout(() => { d.remove(); if (x.status === '대기') { mark(x.id); PAGE.hash = '#/owner'; } else openLetter(x); }, 620); }; // 승인을 청하는 글이면 오너 서한으로
   d.querySelector('.env-later').onclick = () => d.remove(); // 닫기만 한다. 다음에 다시 뜬다
 }
 export async function checkInbox() {

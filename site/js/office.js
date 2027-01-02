@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager, monthGrid, months, skip5 } from './util.js';
+import { PAGE, api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager, monthGrid, months, skip5 } from './util.js';
 import { TALK, REPLAY, world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -656,7 +656,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   const toward = id => { const S0 = stateAt(W, TL, id, st.mode === 'live' ? realT() : st.T); st.hl = id; if (!S0 || S0.away || S0.floor !== fid) return; st.z = Math.max(st.z || 1, 2.4); fit(); stage.scrollLeft = S0.x * scale - stage.clientWidth / 2; stage.scrollTop = S0.y * scale - stage.clientHeight / 2; };
   // 한눈에 보기에서도 엘리베이터를 누르지 않고 한 층씩 오르내린다
   for (const [cls, k, lab] of [['up', idx - 1, '위층'], ['dn', idx + 1, '아래층']]) { if (!near(k)) continue; const b = document.createElement('button'); b.className = `allnav ${cls}`; b.textContent = cls === 'up' ? '▲' : '▼'; b.setAttribute('aria-label', `${lab} ${near(k)}`);
-    b.onclick = () => { KEEPALL = true; location.hash = `#/floor/${near(k)}`; }; // 보던 시각과 속도는 REPLAY 가 이어 준다
+    b.onclick = () => { KEEPALL = true; PAGE.hash = `#/floor/${near(k)}`; }; // 보던 시각과 속도는 REPLAY 가 이어 준다
     main.querySelector('#fwrap').appendChild(b); }
   main.querySelector('#allv').onclick = main.querySelector('#allf').onclick = () => showAll(true); main.querySelector('#allx').onclick = () => showAll(false); document.body.classList.remove('noscroll'); if (KEEPALL) { KEEPALL = false; showAll(true); }
   main.querySelector('#unfocus').onclick = () => { focus = null; fit(); };
@@ -696,7 +696,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     main.querySelectorAll('#cats [data-ev]').forEach(b => b.onclick = () => { const e = onFloor[+b.dataset.ev], T = mins(e.t);
       setMode('scrub'); st.T = T + .2; lastT = null; st.mode = 'replay'; playLabel(); st.speed = 15; main.querySelector('#spd').hidden = false; main.querySelectorAll('#spd button').forEach(x => x.classList.toggle('on', x.dataset.s === '15')); // 그 장면은 천천히 본다
       const S0 = stateAt(W, TL, e.actor, T + 1); st.hl = e.actor;
-      if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); location.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
+      if (S0 && !S0.away && S0.floor && S0.floor !== fid) { const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y); PAGE.hash = `#/floor/${S0.floor}?hl=${e.actor}&t=${T}&d=${st.day}${r2 ? `&room=${r2.id}` : ''}`; return; }
       const r2 = S0 && roomAt(fl, S0.x, S0.y) || fl.rooms.find(r => r.id === e.target); focus = r2 || null; fit(); stage.scrollIntoView({ block: 'center' }); setTab(st.ct); });
     };
     { const k = st.ct; st.ct = null; if (k) setTab(k); }
@@ -1012,10 +1012,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       if (a) return showPerson(a, e);
       const far = s => Math.hypot(s.x - x, s.y - 6 - y), seat = roomAt(fl, x, y)?.seats.filter(s => !s.screen && Math.abs(s.x - x) < 34 && y > s.y - 46 && y < s.y + 36).sort((p, q) => far(p) - far(q))[0], S0 = seat && stateAt(W, TL, seat.id, st.T);
       if (seat && (!S0 || S0.away || !S0.floor)) openProfile(seat.id); // 퇴근했거나 출근 전
-      else if (seat) { if (S0.floor === fid) toward(seat.id); else { KEEPALL = true; location.hash = `#/floor/${S0.floor}?hl=${seat.id}`; } } // 빈자리: 그 사람이 지금 있는 층으로
+      else if (seat) { if (S0.floor === fid) toward(seat.id); else { KEEPALL = true; PAGE.hash = `#/floor/${S0.floor}?hl=${seat.id}`; } } // 빈자리: 그 사람이 지금 있는 층으로
       return; }
     if (a && !focus && (fl.open || a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
-    if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
+    if (!a && atBridge(x, y)) { PAGE.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if ((!a || st.all) && atLift(x, y)) { // 엘리베이터: 층 버튼 창
       KEEPALL = !!st.all;
       const fl2 = br ? floors.floors.filter(f => f.branch) : floors.floors.filter(f => ORDER.includes(f.id) && (f.id[0] === 'A') === (fid[0] === 'A')).sort((p, q) => ORDER.indexOf(p.id) - ORDER.indexOf(q.id));
@@ -1037,7 +1037,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       if (!S0 || S0.away || !S0.floor) { openProfile(seat.id); return; } // 퇴근했거나 출근 전
       const f2 = floors.floors.find(f => f.id === S0.floor), r2 = f2 && roomAt(f2, S0.x, S0.y);
       st.hl = seat.id;
-      if (S0.floor !== fid) location.hash = `#/floor/${S0.floor}?hl=${seat.id}${r2 ? `&room=${r2.id}` : ''}`;
+      if (S0.floor !== fid) PAGE.hash = `#/floor/${S0.floor}?hl=${seat.id}${r2 ? `&room=${r2.id}` : ''}`;
       else if (r2) enter(r2); else { focus = null; fit(); }
       return;
     }
@@ -1080,7 +1080,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const p = WK.products.filter(p => p.by === seat.id && p.t <= hm(st.T)).pop(), last = evs.filter(e => e.actor === seat.id && e.ref && mins(e.t) <= st.T).pop();
       if (p) popover(`<div class="eyebrow">${esc(W.staff.get(seat.id).title)} · ${md(st.day)} ${p.t} 보고</div><p style="margin:6px 0"><b>${esc(p.claim)}</b></p><p class="small">${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p>
         <p class="small"><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span> ${esc(W.staff.get(p.to)?.title || '')}: ${esc(p.word)}</p>${last ? `<a class="small" style="color:var(--acc)" href="${last.ref}">관련 화면 →</a>` : ''}`, e.clientX, e.clientY);
-      else if (last) location.hash = last.ref;
+      else if (last) PAGE.hash = last.ref;
     }
   };
 

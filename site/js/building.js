@@ -1,4 +1,4 @@
-import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob, skip5 } from './util.js';
+import { PAGE, api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob, skip5 } from './util.js';
 import { gardenStage, roofSvg } from './garden.js';
 import { REPLAY, world, timeline, floorSummary, commuters, PACE, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
@@ -249,8 +249,8 @@ function renderTower(el, floors, sum, H, roster, T, w, [gStage, gMonth, rising])
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     const about = `<b>${id} ${esc(fl.name)}</b><br><span class="muted small">${esc(fl.desc)}</span><br>현재 ${f.present}명${f.tasks.length ? ` · 진행 ${f.tasks.length}건<br>${esc(f.tasks[0].iv.ev.text)}${f.tasks[0].iv.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}` : ''}`;
-    g.onclick = e => { if (!touch()) { location.hash = `#/floor/${id}`; return; } tip(null); popover(`${about}<a class="btn on pc-go bld-go" href="#/floor/${id}">이 층으로 이동하기</a>`, e.clientX, e.clientY); };
-    g.onkeydown = e => { if (e.key === 'Enter') location.hash = `#/floor/${id}`; };
+    g.onclick = e => { if (!touch()) { PAGE.hash = `#/floor/${id}`; return; } tip(null); popover(`${about}<a class="btn on pc-go bld-go" href="#/floor/${id}">이 층으로 이동하기</a>`, e.clientX, e.clientY); };
+    g.onkeydown = e => { if (e.key === 'Enter') PAGE.hash = `#/floor/${id}`; };
     g.onmousemove = e => touch() || tip(about, e.clientX, e.clientY);
     g.onmouseleave = () => tip(null);
     g.onmouseenter = () => document.querySelector(`.dir-row[data-floor="${id}"]`)?.classList.add('hl');
@@ -294,7 +294,7 @@ function renderDir(el, floors, sum, at) { // at: 0 본부, 1 연구소, 2 해외
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;
   }).join('');
   el.querySelectorAll('.dir-row').forEach(r => {
-    const go = () => location.hash = `#/floor/${r.dataset.floor}`;
+    const go = () => PAGE.hash = `#/floor/${r.dataset.floor}`;
     r.onclick = go; r.onkeydown = e => e.key === 'Enter' && go();
     r.onmouseenter = () => document.querySelector(`.floor-hit[data-floor="${r.dataset.floor}"]`)?.classList.add('hl');
     r.onmouseleave = () => document.querySelector(`.floor-hit[data-floor="${r.dataset.floor}"]`)?.classList.remove('hl');
@@ -321,5 +321,5 @@ function renderNews(el, evs, T, S, W) {
     const a = S.get(e.actor), fl = W.seatOf(e.actor)?.floor;
     return `<li data-f="${fl}" data-a="${e.actor}"><span class="tm">${kstTime(e.t)}</span>${esc(a?.title || '')} · ${esc(e.text)}${e.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}</li>`;
   }).join('');
-  el.querySelectorAll('li[data-f]').forEach(li => li.onclick = () => location.hash = `#/floor/${li.dataset.f}?hl=${li.dataset.a}`);
+  el.querySelectorAll('li[data-f]').forEach(li => li.onclick = () => PAGE.hash = `#/floor/${li.dataset.f}?hl=${li.dataset.a}`);
 }

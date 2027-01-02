@@ -419,6 +419,9 @@ export const nowLabel = () => { const d = new Date(new Date().toLocaleString('en
 
 // 사내 메신저: 왼쪽은 대화방 목록, 오른쪽은 대화창. '쪽지'는 제목이 있는, 조금 더 격식 있는 글이다.
 // me 를 주면 그 사람의 메신저로 보인다 (자기 말이 오른쪽). 휴대폰에서는 목록 → 대화창으로 들어간다
+// 아이폰 홈 화면 앱: 가장자리에서 옆으로 밀면 iOS가 이전·다음 화면으로 넘겨 버린다. 방문 기록을 쌓지 않으면 넘길 화면이 없다. 지나온 화면은 HOPS 에 스스로 적어 뒤로 단추가 쓴다
+export const HOPS = navigator.standalone === true ? [location.hash] : null;
+export const PAGE = { set hash(h) { if (HOPS) location.replace(h); else location.hash = h; } };
 export const BACK = { on: false }; // 뒤로 돌아온 참인가 (app.js 가 알려 준다)
 export const MSGR = new Map(); // 화면마다 보던 쪽지와 대화방, 목록의 자리
 // 첨부의 주소: 결재 탭이나 산출물 탭으로 가는 것은 그 문서까지 짚는다
