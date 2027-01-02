@@ -34,6 +34,8 @@ import tf
 import people
 import council
 import duty as watch_
+import works
+import reform
 import target as goal
 from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
@@ -440,7 +442,9 @@ def socials(D):
     floor_of = {}
     fl = read_json(COMPANY / "floors.json")
     room_floor = {rm["id"]: f["id"] for f in fl["floors"] for rm in f["rooms"]}
-    pantry = {f["id"]: next((rm["id"] for rm in f["rooms"] if rm["type"] == "pantry"), None) for f in fl["floors"]}
+    tea = {f["id"]: [rm["id"] for rm in f["rooms"] if rm["type"] == "pantry"] for f in fl["floors"]}
+    pantry = {f: L[0] if L else None for f, L in tea.items()}
+    near = lambda f, g: tea[f][sum(map(ord, g[0])) % len(tea[f])]  # 탕비실이 둘인 층은 나눠 간다
     for i in hq:
         floor_of[i] = room_floor.get(S[i]["room"])
 
@@ -554,7 +558,7 @@ def socials(D):
             y = c["with"]
             if x not in S or y not in S or S[x].get("branch") or S[y].get("branch") or (x, y, c["topic"]) in getattr(D, "threads", set()):
                 continue
-            place = pantry.get(floor_of.get(x)) if floor_of.get(x) == floor_of.get(y) else "lobby_cafe"
+            place = near(floor_of[x], (x, y)) if floor_of.get(x) == floor_of.get(y) and tea.get(floor_of.get(x)) else None if floor_of.get(x) == floor_of.get(y) else "lobby_cafe"
             m = next((m for m in (t + r.randint(0, 20) for t in (10 * 60 + 5, 13 * 60 + 30, 14 * 60 + 25, 15 * 60 + 15, 16 * 60 + 10)) if D.free(x, m, m + 12) and D.free(y, m, m + 12)), None)
             if place and m is not None:
                 chat([x, y], m, 10, place, "coffee")
@@ -582,7 +586,7 @@ def socials(D):
                     if away and D.free("cafe_0", m - 3, m) and chat(g, m, 10, "lobby_cafe", "coffee"):
                         D.add(m - 3, "work_start", "cafe_0", None, r.choice(["라떼 두 잔 나갑니다.", "아메리카노 준비됐어요.", "오늘 원두 괜찮아요."]), dur=3)
                     else:
-                        chat(g, m, 8, pantry[f], "coffee")
+                        chat(g, m, 8, near(f, g), "coffee")
     # 점심: 13F 구내식당. 친한 사람끼리 식탁을 잡는다. 메신저로 먼저 약속한다
     if D.wd < 5:
         for base in (11 * 60 + 30, 12 * 60 + 10):
@@ -1492,7 +1496,7 @@ def facility(D):
         if x["at"][:10] == D.day.isoformat() and x.get("new_room"):
             m, nr = int(x["at"][11:13]) * 60 + int(x["at"][14:16]) + 10, x["new_room"]
             D.memo(m, "hr_0", lead, f"방 신설: {nr['name']}", f"{x.get('name') or x['q']} 팀이 들어갈 자리가 없습니다. {nr['floor']}에 '{nr['name']}' 방을 내 주십시오.")
-            D.say(m + 12, "인사", f"[건물관리] {S[lead]['title']}: {nr['floor']}에 '{nr['name']}' 방을 새로 냈다. 칸막이 공사와 자리 배치를 마쳤다.", team)
+            D.say(m + 12, "인사", f"[건물관리] {S[lead]['title']}: {nr['floor']}에 '{nr['name']}' 방을 새로 냈다. 외부 업체와 긴급 수의계약을 맺어 칸막이를 세우고, 본부가 검사한 뒤 자리를 배치했다.", team)
 
 
 def requests(D):
@@ -2071,6 +2075,7 @@ def simulate(day, roster, stocks, cut=None):
         inquiries(D)
         facility(D)
         garden.build(D)
+        works.step(D)
         altdesk(D)
         industry_work(D)
         teamwork(D)
@@ -2080,6 +2085,7 @@ def simulate(day, roster, stocks, cut=None):
         requests(D)
         rulebook.step(D)
         tf.step(D, room_busy)
+        reform.step(D)
         orgnews.step(D)
         learn.review(D)
         learn.monthly(D, room_busy)

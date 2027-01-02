@@ -4,9 +4,10 @@ import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
 import { drawGarden, gardenLife, gardenStage } from './garden.js';
+import { onSite, drawSite, withNew } from './works.js';
 import { THEME, localize, FLOORPAT, floorPattern, ROOMLOOK, ROOMART, PANTRYLOOK, drawPantry } from './local.js';
 
-const ORDER = ['RF', '13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+let ORDER = ['RF', '13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
 let CORR_MID = 370; // 복도 가운데 (층 자료에서 다시 읽는다)
 
 // ---------- 정적 배경 ----------
@@ -529,6 +530,7 @@ export async function viewFloor(main, fid, q) {
   let floors, roster, days;
   try { [floors, roster, days] = await Promise.all([api(window.innerWidth <= 760 ? 'org/floors_m.json' : 'org/floors.json').catch(() => api('org/floors.json')), api('org/roster.json'), api('events/index.json')]); } // 좁은 화면은 세로 배치
   catch (e) { return loadErr(main, e.message); }
+  ORDER = withNew(ORDER, floors.floors); const SITES = await api('org/works.json').catch(() => []);
   const fl = floors.floors.find(f => f.id === fid);
   if (!fl) { main.innerHTML = `<div class="err">없는 층입니다: ${esc(fid)}</div>`; return; }
   CORR_MID = fl.corridor[0] + fl.corridor[1] / 2;
@@ -790,6 +792,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     c.clearRect(0, 0, fl.w, fl.h);
     c.drawImage(bg, 0, 0, fl.w, fl.h);
     const t = now / 1000;
+    if (onSite(SITES, fid, st.day).length) drawSite(c, fl, SITES, st.day, T, t); // 외부 업체의 공사 현장
     // 특수 방: 전광판, 서버 LED, 화상 벽, 라이브러리
     for (const r of fl.rooms) {
       const [x, y, w] = r.rect;

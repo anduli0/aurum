@@ -32,7 +32,8 @@ def regular(day):
         out.append(("과장급 회의", 11 * 60, 30, "cio", "exec_meeting", heads + ["reg_0", "ta_0", "oil_0", "sns_0"]))
     if wd == 1:
         out.append(("해외 지사 화상 회의", 17 * 60, 30, "lab_deputy", "a3_video", [f"lab_intl_{i}" for i in range(5)] + ["lab_0", "lab_5"]))
-    return out
+    import reform
+    return reform.meetings(day, out)  # 간부회의가 바꾼 정기 회의
 
 
 def deep(day, stocks):

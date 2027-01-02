@@ -123,5 +123,73 @@ class Polite(unittest.TestCase):
             self.assertEqual(council.polite(a), b)
 
 
+class PolicyTest(unittest.TestCase):
+    """몇 명을 내보낼지는 HR이 주마다 정하지만, 혼자 정하지는 않는다."""
+    def D(self, ai=None, mood=.6):
+        import datetime as dt
+        from types import SimpleNamespace as N
+        return N(A={str(k): {"mood": mood, "stress": .2, "ok": 1, "no": 5, "rep": 30} for k in range(100)}, S={"hr_0": {"tendency": {"risk": .7}}}, ai={"hr_0": {"staffing": ai}} if ai else {}, st={}, day=dt.date(2027, 1, 8))
+
+    def test_width(self):
+        import hr
+        self.assertEqual(hr.policy(self.D())["leave"], 1)
+        self.assertGreater(hr.policy(self.D(), 6)["leave"], 2)
+        self.assertLess(hr.policy(self.D(mood=.3), 6)["leave"], hr.policy(self.D(), 6)["leave"])
+        self.assertLess(hr.policy(self.D(), 6, 5)["leave"], hr.policy(self.D(), 6)["leave"])
+        self.assertEqual(hr.policy(self.D({"leave": 99, "swap": 1, "cut": [], "why": "x"}))["leave"], hr.TOP_LEAVE)  # 에이전트가 정해도 한도는 있다
+        self.assertEqual(hr.policy(self.D({"leave": 0, "swap": 0, "cut": [], "why": "x"}), 6)["leave"], 0)  # 아무도 내보내지 않을 수도 있다
+
+    def test_the_lead_is_asked(self):
+        import hr
+        from types import SimpleNamespace as N
+        S = {i: {"room": "r", "rel": {"mentor": "b"}, "dept": "RA", "desk": None} for i in ("a", "b")}
+        P = lambda no, aff, stress: N(S=S, A={"a": {"ok": 2, "no": no, "stress": stress}, "b": {"ok": 9, "no": 0, "stress": stress}}, st={"rel": {"a|b": {"aff": aff, "riv": 0}}})
+        self.assertFalse(hr.consult(P(3, 80, .2), "a", "x")["ok"])
+        self.assertFalse(hr.consult(P(4, 50, .8), "a", "x")["ok"])
+        self.assertTrue(hr.consult(P(9, 80, .8), "a", "x")["ok"])
+
+
+class WorksTest(unittest.TestCase):
+    """공사는 외부 업체가 하고, 끝나야 건물이 바뀐다."""
+    def test_bids_and_steps(self):
+        import datetime as dt
+        import works
+        S = {"f": {"dept": "건물관리", "personality": ["꼼꼼함"], "title": "본부장"}}
+        x = {"kind": "방 확장", "room": "s6_pantry", "name": "확장", "why": "좁다.", "who": "f", "via": "점검", "op": {"do": "widen", "room": "s6_pantry", "w": 360}}
+        p = works.open_(x, dt.date(2027, 1, 8), 610, S, [])
+        self.assertEqual((p["method"], len(p["bids"]), p["firm"]), ("지명경쟁입찰", 3, p["bids"][0]["firm"]))
+        self.assertEqual([s["k"] for s in p["steps"]], ["요청", "현장", "공고", "개찰", "계약", "착공", "준공"])
+        D = [dt.date.fromisoformat(s["d"]) for s in p["steps"]]
+        self.assertEqual(D, sorted(D))
+        self.assertFalse([d for d in D if d.weekday() >= 5])
+        big = works.open_({**x, "kind": "층 증축", "room": "n", "op": {"do": "floor", "floor": "14F", "name": "n", "desc": "", "rooms": []}}, dt.date(2027, 1, 8), 610, S, [])
+        self.assertEqual((big["method"], big["steps"][2]["k"], dt.date.fromisoformat(big["steps"][2]["d"]).weekday()), ("공개경쟁입찰", "의결", 0))  # 층을 올리는 일은 월요일 간부회의를 거친다
+
+    def test_past_score_decides_the_next(self):
+        import works
+        L = [{"firm": f[1], "score": 95 if k == 0 else 56, "room": "x", "op": {"do": "none"}, "done": "x"} for k, f in enumerate(f for f in works.FIRMS if f[0] == "실내")]
+        got = [works.bidding("방 확장", f"t{k}", {"꼼꼼함"}, L, 4)[0][0]["firm"] for k in range(12)]
+        self.assertGreater(got.count(L[0]["firm"]), 8)
+
+    def test_plan_is_checked_before_building(self):
+        import works
+        ok = {"do": "widen", "room": "s6_pantry", "w": 360}
+        self.assertTrue(works.fits(ok, {}))
+        self.assertFalse(works.fits({**ok, "w": 1200}, {}))
+        X = works.applied({}, {"do": "room", "floor": "7F", "row": "top", "room": "m7_pantry_2", "name": "탕비실 2", "type": "pantry", "w": 150})
+        self.assertFalse(works.fits({"do": "room", "floor": "7F", "row": "top", "room": "m7_pantry_2", "name": "탕비실 2", "type": "pantry", "w": 150}, X))  # 같은 방을 두 번 내지 않는다
+
+
+class ReformTest(unittest.TestCase):
+    def test_core_cannot_be_changed(self):
+        import reform
+        R = {"a": {"room": "r"}, "b": {"room": "r"}, "c": {"room": "r"}}
+        p = {"kind": "제도", "name": "재택", "what": "한 주에 하루는 집에서 일한다", "why": "집중이 필요하다"}
+        self.assertTrue(reform.clean(p, "a", R))
+        for w in ("예측 원장을 고친다", "면책 문구를 뺀다", "공개 범위를 넓힌다", "유료 자료를 산다"):
+            self.assertIsNone(reform.clean({**p, "what": w}, "a", R))
+        self.assertIsNone(reform.clean({**p, "kind": "팀 신설", "roles": ["팀장"]}, "a", R))
+
+
 if __name__ == "__main__":
     unittest.main()

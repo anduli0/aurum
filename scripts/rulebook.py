@@ -1,7 +1,7 @@
 """사규(정관, 취업규칙, 업무지침)의 소관은 컴플라이언스다. 필요할 때 심의 회의와 결재를 거쳐 고친다.
 
 - 개정안은 내부규칙 심의 담당의 에이전트가 쓴다(그날 결정의 rule). 직원의 규정 요청(request 의 kind 규정)과 그날 본 일이 재료다.
-- 심의 회의 → 감사본부장 전결 → 공지와 시행. 정관, 그리고 예측 방법·공개 범위·저장소·비밀값에 닿는 것은 시행하지 않고 오너 서한으로 승인을 청한다.
+- 심의 회의 → 감사본부장 전결 → 공지와 시행. 공개 범위·저장소·비밀값·돈이 드는 외부 서비스에 닿는 것만 시행하지 않고 오너 서한으로 승인을 청한다. 정관은 회장이 결재한다 (오너 지시 2027-01-02).
 - 오너의 답은 저장소 주인이 올린 owner-approval 이슈로만 받는다(제목 "[승인] 번호" 또는 "[반려] 번호").
 기록: data/rules/amend.json (시행한 개정, 추가 전용), data/owner/letters.json (오너 서한)"""
 import copy
@@ -13,12 +13,12 @@ from common import API, COMPANY, DATA, now_kst, read_json, write_json
 LEDGER, LETTERS = DATA / "rules" / "amend.json", DATA / "owner" / "letters.json"
 NAME = {"charter": "정관", "work": "취업규칙", "guide": "업무지침"}
 DRAFTER = "comp_1"  # 내부규칙 심의 담당
-OWNER = r"예측 방법|방법 계약|공개 범위|저장소|비밀값|외부 서비스"
+OWNER = r"공개 범위|저장소|비밀값|개인정보|외부 서비스|면책|예측 원장"
 _name = lambda a: re.sub(r"^제\d+조\s*|[()]", "", a).strip()
 
 
 def needs_owner(p):
-    return p["book"] == "charter" or bool(re.search(OWNER, p["article"] + " ".join(p["text"])))
+    return p["book"] == "charter" and _name(p["article"]) == "오너" or bool(re.search(OWNER, p["article"] + " ".join(p["text"])))
 
 
 def apply(R, ledger):
@@ -73,13 +73,13 @@ def step(D):
     D.add(m, "meeting", DRAFTER, D.S[DRAFTER]["room"], p["why"], dur=20, with_=mates, title=f"규정 개정 심의: {what}", kind="심의",
           dlg=[["A", p["why"]], ["A", "고칠 조문입니다. " + p["text"][0]], ["0", "지금 조문과 부딪치는 곳이 없는지 대조했습니다. 없습니다."], ["A", "이의 없으면 결재에 올리겠습니다."]])
     D.memo(m + 25, DRAFTER, "audit_head", f"[결재] {what} 개정", p["why"] + " 조문: " + " ".join(p["text"]), cc=mates)
-    D.memo(m + 40, "audit_head", DRAFTER, f"Re: [결재] {what} 개정", "오너 승인 사항입니다. 오너 서한으로 올리세요." if own else "전결합니다. 공지하고 시행하세요.")
+    D.memo(m + 40, "audit_head", DRAFTER, f"Re: [결재] {what} 개정", "오너 승인 사항입니다. 오너 서한으로 올리세요." if own else "회장님 결재를 받았습니다. 공지하고 시행하세요." if p["book"] == "charter" else "전결합니다. 공지하고 시행하세요.")
     if own:
         _put(LETTERS, {"id": rid, "at": t(45), "from": DRAFTER, "title": f"{what} 개정 승인 요청", "book": p["book"], "article": p["article"], "text": p["text"], "why": p["why"], "status": "대기"})
         D.notices.append({"t": t(45), "cat": "규정", "pin": (D.day + __import__("datetime").timedelta(days=3)).isoformat(), "title": f"[컴플라이언스] {what} 개정안, 오너 승인 요청", "body": p["why"] + " 심의 회의와 감사본부장 검토를 마쳤고, 오너의 승인을 받으면 시행한다.", "ref": "#/owner"})
     else:
-        _put(LEDGER, {"id": rid, "at": t(45), "book": p["book"], "article": p["article"], "text": p["text"], "why": p["why"], "by": DRAFTER, "sign": "감사본부장 전결"})
-        D.notices.append({"t": t(45), "cat": "규정", "pin": (D.day + __import__("datetime").timedelta(days=3)).isoformat(), "title": f"[컴플라이언스] {what} 개정", "body": p["why"] + " 심의 회의와 감사본부장 전결을 거쳐 오늘부터 시행한다.", "ref": "#/rules"})
+        _put(LEDGER, {"id": rid, "at": t(45), "book": p["book"], "article": p["article"], "text": p["text"], "why": p["why"], "by": DRAFTER, "sign": "회장 결재" if p["book"] == "charter" else "감사본부장 전결"})
+        D.notices.append({"t": t(45), "cat": "규정", "pin": (D.day + __import__("datetime").timedelta(days=3)).isoformat(), "title": f"[컴플라이언스] {what} 개정", "body": p["why"] + f" 심의 회의와 {'회장 결재' if p['book'] == 'charter' else '감사본부장 전결'}를 거쳐 오늘부터 시행한다.", "ref": "#/rules"})
     D.say(m + 45, "규정", f"{what} 개정안이 심의와 결재를 거쳤다" + (" (오너 승인 대기)." if own else "."), [DRAFTER, "audit_head"])
 
 

@@ -16,7 +16,8 @@ KEEP = {"chairman", "vc", "hr_0", "hr_5"}  # 오너가 직접 정한 사람: HR�
 EXEC = ("C-Level", "연구소장", "부소장", "감사본부장")  # 임원의 거취는 회장이 정한다
 SUPPORT = ("HR", "행정/서무", "정보공유", "기록연구", "클라이언트", "컴플라이언스", "건물관리")
 SOLO = {"valid_desk"}  # 모델 검증팀은 예측 쪽과 섞지 않는다
-MAX_SWAP, MAX_LEAVE, TEAM_MAX, TEAM_MIN, SETTLE = 2, 1, 9, 3, 30
+TEAM_MAX, TEAM_MIN, SETTLE = 9, 3, 30
+TOP_LEAVE, TOP_SWAP, MONTH = 5, 6, .03  # 한 주에 정할 수 있는 가장 큰 폭과, 한 달에 떠나는 사람의 한도(전 직원의 몫). 그 안에서 얼마나 할지는 HR이 주마다 정한다 (오너 지시 2027-01-02)
 # 팀을 나눌 때의 이름과 가르는 말. 없는 방은 1팀·2팀으로 나눈다
 SPLIT = {"quant_room": [("채점·집계팀", ("집계", "채점", "구간")), ("매매모형팀", ("알고리즘", "인공지능", "머신러닝", "계량", "매매"))],
          "ta_desk": [("차트팀", ("차트", "수석", "기술적분석")), ("수급·지표팀", ("매물대", "거래량", "추세", "지표", "모멘텀"))],
@@ -127,6 +128,54 @@ def listen(D):
             t, b = r.choice(VOICE[kind]["게시판"])
             if t not in {p["title"] for p in D.st.get("board_tail", [])[-60:]} | {p["title"] for p in D.board}:
                 D.board.append({"t": f"{iso}T{19 + k % 4}:{10 + r.randint(0, 45)}+09:00", "cat": "지원 요청", "title": t, "body": text or b, "likes": r.randint(6, 34), "comments": ["저도 궁금했어요.", "HR이 이 글은 꼭 봤으면 좋겠네요."][:r.randint(1, 2)]})
+
+
+# ---------- 이번 주의 폭 ----------
+def policy(D, n_bad=0, left=0):
+    """이번 주에 얼마나 움직일지. CPO의 에이전트가 정한 것(결정의 staffing)이 먼저고, 없으면 회사의 상태와 CPO의 성향으로 정한다. 아무도 내보내지 않는 주가 더 많다."""
+    A, S, a = D.A, D.S, (D.ai.get("hr_0") or {}).get("staffing")
+    if a:
+        return {"leave": min(TOP_LEAVE, a["leave"]), "swap": min(TOP_SWAP, a["swap"]), "why": a["why"], "by": "agent", "cut": [i for i in a.get("cut") or [] if i in S]}
+    mood = sum(x["mood"] for x in A.values()) / max(1, len(A))
+    risk = S["hr_0"]["tendency"].get("risk", .5) if "hr_0" in S else .5
+    v, why = 1, "맞지 않는 사람이 적어 평소대로 한다"
+    if n_bad >= 3:
+        v, why = min(TOP_LEAVE, 1 + n_bad // 2 + (risk > .6)), f"기회를 주고도 나아지지 않은 사람이 {n_bad}명 쌓였다. 미루면 남은 사람이 그 몫을 진다"
+    if mood < .45 and v > 1:
+        v, why = v - 1, why + ". 다만 회사 분위기가 가라앉아 한 명을 줄였다"
+    if left >= 4 and v > 1:
+        v, why = v - 1, why + ". 지난 한 달에 떠난 사람이 많아 속도를 늦춘다"
+    return {"leave": v, "swap": 2 + (len(D.st.get("wishes", [])) >= 6) + (risk > .6), "why": why, "by": "rule", "cut": []}
+
+
+def consult(P, i, why):
+    """떠날 사람의 팀장에게 묻는다. 팀장은 그 사람과 일한 결과와 사이, 팀의 일손으로 답한다. {who, ok, say}"""
+    S, A, st = P.S, P.A, P.st
+    boss = next((j for j in (S[i]["rel"].get("mentor"), f"head_{S[i].get('desk')}", {"연구소": "lab_head"}.get(S[i]["dept"]), "hr_0") if j in S and j != i), None)
+    if not boss:
+        return None
+    mates = [j for j in A if j in S and S[j]["room"] == S[i]["room"]]
+    tired = sum(A[j]["stress"] for j in mates) / max(1, len(mates))
+    rel = st["rel"].get("|".join(sorted((i, boss)))) or {}
+    gap = A[i]["no"] - A[i]["ok"]
+    if gap <= 2 and rel.get("aff", 50) >= 68:
+        return {"who": boss, "ok": False, "say": "저는 아직 이 사람과 더 해 보고 싶습니다. 석 달만 제가 맡겠습니다."}
+    if tired > .55 and gap <= 4:
+        return {"who": boss, "ok": False, "say": "팀이 지금도 벅찹니다. 후임이 온 뒤에 이야기하시죠."}
+    return {"who": boss, "ok": True, "say": "저도 여러 번 이야기했습니다. 서로에게 그 편이 낫겠습니다." if gap > 4 else "아쉽지만 이견은 없습니다. 인수인계만 챙겨 주세요."}
+
+
+def idle(P):
+    """일이 거의 없는 자리: 두 달 넘게 낸 것이 팀 평균에 크게 못 미치고, 팀이 한가한 곳의 사람."""
+    S, A, out = P.S, P.A, []
+    for room in {s["room"] for s in S.values()}:
+        T = [i for i in A if i in S and S[i]["room"] == room and family(S[i])]
+        if len(T) < 5 or sum(A[i]["stress"] for i in T) / len(T) >= .25:
+            continue
+        did = lambda i: A[i]["ok"] + A[i]["no"]
+        avg = sum(map(did, T)) / len(T)
+        out += [i for i in T if avg >= 8 and did(i) <= avg * .25 and A[i]["rep"] < 45 and P.ok(i) and S[i]["joined"] <= (P.day - dt.timedelta(days=60)).isoformat()]
+    return out
 
 
 # ---------- 금요일의 결정 ----------
@@ -267,7 +316,7 @@ def reshape(P):
                 P.new.append({"kind": "팀 통합", "room": room, "date": P.next, "decided": P.iso, "why": f"{min(map(len, now))}명만 남은 팀이 있어 다시 한 팀으로 묶는다"})
                 out.append(f"{', '.join(t['name'] for t in split[room])}을 다시 한 팀으로 합친다")
             continue
-        if len(T) > TEAM_MAX:
+        if len(T) > TEAM_MAX or room in __import__("reform").asked(P.day, "팀 분리") and len(T) >= 4:
             heads = [i for i in T if not i.endswith("_ra")]
             g = [[], []]
             for i in heads:
@@ -279,9 +328,10 @@ def reshape(P):
             base = S[T[0]]["dept"]
             label = [n for n, _ in SPLIT.get(room, [])] or [f"{base} 1팀", f"{base} 2팀"]
             teams = [{"name": label[k], "members": x + [f"{i}_ra" for i in x if f"{i}_ra" in T], "lead": lead(x)} for k, x in enumerate(g)]
-            P.new.append({"kind": "팀 분리", "room": room, "teams": teams, "date": P.next, "decided": P.iso, "why": f"{len(T)}명으로 늘어 한 사람이 챙기기 어렵다"})
+            P.new.append({"kind": "팀 분리", "room": room, "teams": teams, "date": P.next, "decided": P.iso, "why": f"{len(T)}명으로 늘어 한 사람이 챙기기 어렵다" if len(T) > TEAM_MAX else "간부회의가 나누기로 의결했다"})
             out.append(f"{base} {len(T)}명을 {' / '.join(t['name'] + ' ' + str(len(t['members'])) + '명' for t in teams)}으로 나눈다. 팀장은 {', '.join(nm(S[t['lead']]) for t in teams)}")
-    small = [(r_, T) for r_, T in rooms.items() if 0 < len(T) < TEAM_MIN and r_ not in split and r_ not in SOLO and r_ not in coming and family(S[T[0]]) == "리서치"]
+    ask_ = __import__("reform").asked(P.day, "팀 통합")
+    small = [(r_, T) for r_, T in rooms.items() if (0 < len(T) < TEAM_MIN or r_ in ask_) and r_ not in split and r_ not in SOLO and r_ not in coming and family(S[T[0]]) == "리서치"]
     for r_, T in small[:1]:  # 혼자 서기 어려워진 팀은 사이가 가장 좋은 이웃 팀으로 들어간다
         near = [(sum(P.fit(i, j) for i in T for j in U[:3]), q) for q, U in rooms.items() if q != r_ and q not in SOLO and family(S[U[0]]) == "리서치" and len(U) + len(T) <= TEAM_MAX]
         if near:
@@ -299,11 +349,23 @@ def decide(D):
     org = reshape(P)
     # 떠나는 사람: 자리를 바꿔 기회를 줬는데도 나아지지 않았거나, 가장 낮은 등급이 두 분기 이어진 사람
     ch = st.setdefault("chance", {})
-    month = sum(m["kind"] == "계약 종료" and m["decided"][:7] == P.iso[:7] for m in P.M)
+    left = sum(m["kind"] == "계약 종료" and (D.day - dt.date.fromisoformat(m["decided"])).days < 30 for m in P.M)
     bad = [i for i, c in ch.items() if P.ok(i) and (D.day - dt.date.fromisoformat(c["date"])).days >= SETTLE and A[i]["no"] - c["no"] >= 4 and A[i]["no"] - c["no"] > A[i]["ok"] - c["ok"]]
     bad += [i for i, n in st.get("warn", {}).items() if n >= 2 and P.ok(i) and i not in bad]
-    for i in sorted(bad, key=lambda i: score(A[i]))[:max(0, min(MAX_LEAVE, 2 - month))]:
-        why = f"자리를 옮겨 다시 시작했지만 반려가 통과보다 많았다 (통과 {A[i]['ok']}건, 반려 {A[i]['no']}건)" if i in ch else "가장 낮은 평가가 두 분기 이어졌다"
+    lazy = [i for i in idle(P) if i not in bad]
+    pol = policy(D, len(bad) + len(lazy), left)
+    pick = [i for i in pol["cut"] if P.ok(i) and A[i]["no"] >= A[i]["ok"] and i not in bad and i not in lazy]  # CPO가 꼽은 사람도 낸 결과가 나쁠 때만 안건이 된다
+    room_, asks = max(0, min(pol["leave"], int(len(A) * MONTH) - left)), []
+    for i in sorted(bad, key=lambda i: score(A[i])) + sorted(pick, key=lambda i: score(A[i])) + sorted(lazy, key=lambda i: score(A[i])):
+        if room_ <= 0:
+            break
+        why = f"자리를 옮겨 다시 시작했지만 반려가 통과보다 많았다 (통과 {A[i]['ok']}건, 반려 {A[i]['no']}건)" if i in ch else "맡은 일이 거의 없는 자리라 회사가 더 두기 어렵다" if i in lazy else f"통과 {A[i]['ok']}건에 반려 {A[i]['no']}건. 팀의 일이 이 사람에게서 자주 멈춘다" if i in pick else "가장 낮은 평가가 두 분기 이어졌다"
+        q = consult(P, i, why)
+        keep = bool(q and not q["ok"] and A[i]["no"] - A[i]["ok"] < 6)  # 팀장이 반대하면 결과가 아주 나쁘지 않은 한 이번에는 두고 본다
+        asks.append({"id": i, "title": nm(S[i]), "why": why, "ask": q, "go": not keep})
+        if keep:
+            continue
+        room_ -= 1
         P.put("계약 종료", i, None, P.later, why)
         P.fill(i, P.later, f"{nm(S[i])} 자리가 비었다")
     # 옮기는 사람: 깊어진 갈등, 맞지 않는 일, 본인의 바람
@@ -321,7 +383,7 @@ def decide(D):
             todo.append((w["by"], "본인이 면담에서 이동을 바랐다" if w["via"] == "공식" else "본인 적성과 경력을 보고 HR이 먼저 권했다", w.get("text", ""), False))  # 커피챗에서 들은 것은 밖에 드러내지 않는다
     n = 0
     for i, why, wish, chance in todo:
-        if n >= MAX_SWAP:
+        if n >= pol["swap"]:
             break
         if P.ok(i) and P.swap(i, why, wish):
             n += 1
@@ -329,7 +391,7 @@ def decide(D):
                 ch[i] = {"date": P.next, "ok": A[i]["ok"], "no": A[i]["no"]}
     if not people.sound(P.M + P.new, list(S)):  # 한 사람이 두 자리에 앉는 안은 시행하지 않는다
         P.new, org = [m for m in P.new if not m.get("pid") or m["kind"].startswith("선임")], org
-    return {"moves": P.new, "quarter": q, "org": org, "chance": ch, "warn": st.get("warn", {}), "grades": st.get("grades", {})}
+    return {"moves": P.new, "policy": pol, "asks": asks, "quarter": q, "org": org, "chance": ch, "warn": st.get("warn", {}), "grades": st.get("grades", {})}
 
 
 def friday(D):
@@ -357,7 +419,20 @@ def friday(D):
     for k, t in enumerate(X["org"]):
         D.memo(T0 + 32 + k * 3, "hr_3", "hr_0", "조직 개편안", t + ".")
         D.say(T0 + 50 + k, "인사", f"[CPO 결정] 조직 개편: {t}.", ["hr_0", "hr_3"])
-    M = X["moves"]
+    M, asks, pol = X["moves"], X.get("asks") or [], X.get("policy")
+    if asks:  # 혼자 정하지 않는다: 팀장의 의견을 듣고, 결재를 거친다
+        D.memo(T0 + 4, "hr_3", "hr_0", "이번 주 인력 검토", f"이번 주에는 {pol['leave']}명까지 정할 수 있게 잡았습니다. 까닭은 이렇습니다. {pol['why']}. 안건은 {len(asks)}명이고 팀장들에게 먼저 묻겠습니다.")
+        for k, q in enumerate(asks):
+            a = q["ask"]
+            if a and a["who"] in S:
+                D.memo(T0 + 6 + k, "hr_3", a["who"], "의견 조회 (대외비)", f"{q['title']} 건입니다. {q['why']}. 같이 일해 온 분의 의견을 듣고 정하겠습니다.")
+                D.memo(T0 + 14 + k, a["who"], "hr_3", "Re: 의견 조회 (대외비)", a["say"])
+        go = [q for q in asks if q["go"]]
+        sign = "chairman" if len(go) >= 3 and "chairman" in S else "vc"
+        if go and sign in S:
+            D.memo(T0 + 24, "hr_0", sign, "[결재] 계약 종료", f"{len(go)}명입니다. 팀장 의견을 모두 들었고, 반대가 있었던 {len(asks) - len(go)}명은 뺐습니다. 후임과 인수인계 계획을 붙였습니다.", cc=["audit_head"] if "audit_head" in S else ())
+            D.memo(T0 + 31, sign, "hr_0", "Re: [결재] 계약 종료", "결재합니다. 본인에게는 직접 만나서 이야기하세요." if len(go) < 3 else "사유를 하나씩 읽었습니다. 결재합니다. 남는 사람들에게도 까닭을 설명해 주세요.")
+        D.say(T0 + 33, "인사", f"[CPO 결정] 인력 검토: 안건 {len(asks)}명, 팀장 의견을 들어 {len(go)}명을 결재에 올리고 {len(asks) - len(go)}명은 두고 보기로 했다.", ["hr_0", "hr_3"])
     who = [m for m in M if m.get("pid") and m["kind"] != "채용"]
     for k, m in enumerate(who):
         i, t = m.get("from") or m["seat"], T0 + 36 + k * 4

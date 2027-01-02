@@ -1,12 +1,12 @@
 // 지구본: 드래그로 돌리고, 휠·두 손가락·단추로 확대한다. 누르면 가장 가까운 지사로 가고, 여러 곳이 붙어 있으면 그쪽을 확대한다
 export function globe(el, svg, d3, land, B, W, H) {
   const R0 = 270, tags = [], st = { k: 1, spin: true, moved: false, from: [0, 0] }, node = svg.node(), unit = () => W / (node.clientWidth || W); // unit: 화면 1px이 그림 좌표로 얼마인지
-  const iso = d => String(d.id).padStart(3, '0'), hasBranch = new Set(B.map(f => f.branch.iso));
+  const iso = d => String(d.id).padStart(3, '0'), hasBranch = new Set(B.map(f => f.branch.iso)), HOME = '410'; // 410: 대한민국 (본사)
   const pr = d3.geoOrthographic().scale(R0).translate([W / 2, H / 2]).rotate([-60, -25]).clipAngle(90), path = d3.geoPath(pr);
   const go = f => { location.hash = `#/world?c=${f.id}`; }, at = f => [f.branch.lon, f.branch.lat], front = f => d3.geoDistance(at(f), [-pr.rotate()[0], -pr.rotate()[1]]) < 1.45;
   const sea = svg.append('circle').attr('cx', W / 2).attr('cy', H / 2).attr('fill', '#123a5a').attr('stroke', '#c9a24b');
   const grat = svg.append('path').datum(d3.geoGraticule10()).attr('fill', 'none').attr('stroke', 'rgba(226,194,122,.18)');
-  const cs = svg.append('g').selectAll('path').data(land.features).join('path').attr('fill', d => hasBranch.has(iso(d)) ? '#4f8a5e' : '#2f5544').attr('stroke', '#123a5a').attr('stroke-width', .5);
+  const cs = svg.append('g').selectAll('path').data(land.features).join('path').attr('fill', d => iso(d) === HOME ? '#c9a24b' : hasBranch.has(iso(d)) ? '#5fa871' : '#2f5544').attr('stroke', '#123a5a').attr('stroke-width', .5);
   const mk = svg.append('g').selectAll('g').data(B).join('g').attr('tabindex', 0).attr('role', 'link').attr('aria-label', f => `${f.branch.city} 지사`).on('keydown', (e, f) => { if (e.key === 'Enter') go(f); });
   mk.append('circle').attr('fill', '#ffd27a').attr('stroke', '#17140f');
   mk.append('text').attr('fill', '#fff').attr('font-weight', 600).attr('paint-order', 'stroke').attr('stroke', 'rgba(8,20,32,.85)').attr('font-family', 'Pretendard Variable, sans-serif').text(f => f.branch.city);

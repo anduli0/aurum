@@ -586,15 +586,24 @@ def wcs(fid):
     return [] if fid == "RF" else [("bot", f"wc_m_{fid}", "남자 화장실", "wc", WC[0]), ("bot", f"wc_f_{fid}", "여자 화장실", "wc", WC[0])]
 
 
-def layout(by):
+def plan_floors(X=None):
+    """공사가 끝난 것까지 넣은 층 구성. X: 방 기록(company/rooms.json). 새로 낸 방, 넓힌 방(_w), 올린 층(_floors)은 works.py 와 intake.py 가 적는다."""
+    X = (read_json(COMPANY / "rooms.json") or {}) if X is None else X
+    wide = X.get("_w", {})
+    F = [(fid, name, desc, [(*r[:4], wide.get(r[1], r[4])) for r in [*rooms, *(tuple(x) for x in X.get(fid, []))]]) for fid, name, desc, rooms in FLOORS]
+    for fid, name, desc in X.get("_floors", []):
+        F.insert(1, (fid, name, desc, [(*r[:4], wide.get(r[1], r[4])) for r in X.get(fid, [])]))
+    return F
+
+
+def layout(by, X=None):
     """방 직사각형, 자리 좌표, 문, 대기 의자, 회의 좌석을 정한다."""
     room_members = {}
     for s in sorted(by.values(), key=lambda s: -s["power"]):  # 파워가 높을수록 창가(위쪽 줄 앞자리)
         room_members.setdefault(s["room"], []).append(s["id"])
     out = []
-    extra = read_json(COMPANY / "rooms.json") or {}  # 자리가 모자라 새로 낸 방 (intake.py)
-    for fid, name, desc, rooms in FLOORS:
-        rooms = rooms + [tuple(r) for r in extra.get(fid, [])]
+    X = (read_json(COMPANY / "rooms.json") or {}) if X is None else X
+    for fid, name, desc, rooms in plan_floors(X):
         x_top = x_bot = X0
         CORR_Y = 20 + (TALL if fid in TALL_TOP else LOW)
         H = CORR_Y + CORR_H + (TALL if fid in TALL_BOT else LOW) + 20
@@ -619,6 +628,7 @@ def layout(by):
             if rtype == "team" and any(b[0] == fid for b in BRANCHES):
                 room["art"] = True
             room["seats"] = seats(room, members, by)
+            partition(room, by, X)
             leads_apart(room, by)
             if rtype == "office":
                 x, y, w_, h_ = rect
@@ -692,16 +702,16 @@ def room_size(rtype, w, h0, members):
     return w, LOW
 
 
-def layout_portrait(by):
+def layout_portrait(by, X=None):
     """세로 복도 하나에 방 줄을 위아래로 단다. 줄마다 앞에 통로가 있고 방문은 그 통로로 난다. 방 번호, 자리 번호는 가로 배치와 같다."""
     members_of = {}
     for s in sorted(by.values(), key=lambda s: -s["power"]):
         members_of.setdefault(s["room"], []).append(s["id"])
-    extra = read_json(COMPANY / "rooms.json") or {}
+    X = (read_json(COMPANY / "rooms.json") or {}) if X is None else X
     X0p, out = SPX + SPW + 8, []
     BR = {b[0] for b in BRANCHES}
-    for fid, name, desc, rooms in FLOORS:
-        rooms = rooms + [tuple(r) for r in extra.get(fid, [])] + wcs(fid)
+    for fid, name, desc, rooms in plan_floors(X):
+        rooms = rooms + wcs(fid)
         # 1) 방마다 필요한 크기. 비서실과 집무실은 한 묶음으로 한 줄을 다 쓴다. 남녀 화장실도 한 묶음
         size, kind, nm = {}, {}, {}
         for row, rid, rname, rtype, w in rooms:
@@ -778,6 +788,7 @@ def layout_portrait(by):
                 if fid in BR and rtype == "team":
                     room["art"] = True
                 room["seats"] = seats(room, mem, by)
+                partition(room, by, X)
                 leads_apart(room, by)
                 if rtype == "office":
                     d = -1 if room["door"][0] > X0p + PW // 2 else 1
@@ -987,6 +998,13 @@ def seats(room, members, by):
                 grp, gname = by[unit[0]]["team"]["id"], by[unit[0]]["team"]["name"]
             out.append({"id": sid, "x": sx, "y": uy + line * (74 if wide else 66), "pod": by[sid]["cover"][0] if stock_room and j == 0 else None, "grp": grp, "gname": gname, **({"box": True} if grp else {})})  # 연구실은 저마다 네모난 구획
     return out
+
+
+def partition(room, by, X):
+    """HR이 나눈 팀 사이의 칸막이는 공사가 끝난 뒤에 선다 (works.py)."""
+    for s in room["seats"]:
+        if s.get("box") and by[s["id"]].get("team") and room["id"] not in X.get("_walls", []):
+            del s["box"]
 
 
 def open_air(fl, portrait):

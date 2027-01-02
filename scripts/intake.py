@@ -101,17 +101,16 @@ def place(desk, stocks, desks):
     """그 데스크에 팀 하나를 더 앉힐 방. 자리가 없으면 새 방을 낸다. (방 id, 새로 낸 방 또는 None, 사유)"""
     import company as C
     extra = read_json(COMPANY / "rooms.json") or {}
-    rooms = {r[1]: (fid, r) for fid, _, _, rs in C.FLOORS for r in rs + [tuple(x) for x in extra.get(fid, [])]}
+    rooms = {r[1]: (fid, r) for fid, _, _, rs in C.plan_floors(extra) for r in rs}
     cap = lambda rid: max(1, (rooms[rid][1][4] - 30) // UNIT_W) * (2 if rooms[rid][0] in (C.TALL_TOP if rooms[rid][1][0] == "top" else C.TALL_BOT) else 1)
     used = lambda rid: sum((s.get("room") or f"{s['desk']}_desk") == rid for s in stocks)
     for rid in [f"{desk}_desk"] + [r for r in rooms if r.startswith(f"{desk}_desk_")]:
         if rid in rooms and used(rid) < cap(rid):
             return rid, None, None
     free = {}
-    for fid, _, _, rs in C.FLOORS:
+    for fid, _, _, rs in C.plan_floors(extra):
         if any(b[0] == fid for b in C.BRANCHES) or fid.startswith("A") or fid in ("PH", "13F", "B1", "1F"):
             continue
-        rs = rs + [tuple(x) for x in extra.get(fid, [])]
         for row in ("top", "bot"):
             free[(fid, row)] = C.W - 10 - (C.X0 + sum(r[4] + 10 for r in rs if r[0] == row) + (188 if row == "bot" else 0))
     home = rooms[f"{desk}_desk"][0]

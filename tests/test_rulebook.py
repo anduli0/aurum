@@ -19,7 +19,8 @@ class T(unittest.TestCase):
         self.assertEqual(self.R["books"][0]["chapters"][0]["articles"][0][1], "옛 글")  # 원본은 그대로
 
     def test_owner(self):
-        self.assertTrue(rulebook.needs_owner({"book": "charter", "article": "제1조 (상호)", "text": ["x"]}))
+        self.assertFalse(rulebook.needs_owner({"book": "charter", "article": "제1조 (상호)", "text": ["x"]}))  # 정관도 회사가 바꾼다 (오너 지시 2027-01-02)
+        self.assertTrue(rulebook.needs_owner({"book": "charter", "article": "제6조 (오너)", "text": ["x"]}))  # 오너의 권한을 적은 조문은 회사가 스스로 바꾸지 못한다
         self.assertTrue(rulebook.needs_owner({"book": "guide", "article": "(공개)", "text": ["공개 범위를 넓힌다"]}))
         self.assertFalse(rulebook.needs_owner({"book": "work", "article": "제3조 (점심)", "text": ["점심은 한 시간"]}))
 

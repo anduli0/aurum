@@ -2,11 +2,12 @@ import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLab
 import { gardenStage, roofSvg } from './garden.js';
 import { REPLAY, world, timeline, floorSummary, commuters, PACE, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
+import { withNew, building, craneSvg } from './works.js';
 import { loadWeather, wx, outfit, skySvg } from './weather.js';
 
-const ABOVE = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F'];
+let ABOVE = ['13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F'];
 const GROUND = 880, TX = 200, TW = 360, AX = 650, AW = 190;
-const FH = id => id === 'PH' ? 64 : id === '1F' ? 70 : 49; // 옥상정원이 보이게 층 높이를 조금 낮췄다
+const FH = id => id === 'PH' ? 64 : id === '1F' ? 70 : Math.round(49 * 12 / (ABOVE.length - 2)); // 옥상정원이 보이게 층 높이를 조금 낮췄다
 
 function sky(hour) {
   if (hour < 5 || hour >= 20) return ['#070b18', '#18213a', 'night'];
@@ -27,6 +28,7 @@ export async function viewBuilding(main) {
   let floors, roster, summary, days;
   try { [floors, roster, summary, days] = await Promise.all([api('org/floors.json'), api('org/roster.json'), api('summary.json'), api('events/index.json')]); }
   catch (e) { return loadErr(main, e.message); }
+  ABOVE = withNew(ABOVE, floors.floors.filter(f => /^\d+F$/.test(f.id))); const works = await api('org/works.json').catch(() => []);
   const W = world(roster, floors), S = await staff();
   const today = todayKst();
   const garden = await api('org/garden.json').catch(() => ({ steps: [] }));
@@ -66,7 +68,7 @@ export async function viewBuilding(main) {
   let drawn = 0;
   const draw = () => {
     drawn = performance.now(); const T = now(), TL = cur.TL, evf = cur.evf, sum = floorSummary(W, TL, T); last = T;
-    renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T), [gardenStage(garden, `${cur.day}T${hm(T)}`), +cur.day.slice(5, 7)]);
+    renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T), [gardenStage(garden, `${cur.day}T${hm(T)}`), +cur.day.slice(5, 7), building(works, cur.day)]);
     renderDir(main.querySelector('#dir'), floors, sum);
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
@@ -118,7 +120,7 @@ export async function viewBuilding(main) {
   { const sg = main.querySelector('.bld-stage'); if (sg.scrollWidth > sg.clientWidth) sg.scrollLeft = sg.scrollWidth; } // 휴대폰: 본관부터 오른쪽 위 지구본과 연구소까지 보이게
 }
 
-function renderTower(el, floors, sum, hour, roster, T, w, [gStage, gMonth]) {
+function renderTower(el, floors, sum, hour, roster, T, w, [gStage, gMonth, rising]) {
   const [s1, s2, mode] = sky(hour), night = mode === 'night';
   const byId = Object.fromEntries(floors.floors.map(f => [f.id, f]));
   let y = GROUND, out = [];
@@ -212,6 +214,7 @@ function renderTower(el, floors, sum, hour, roster, T, w, [gStage, gMonth]) {
       <rect x="${lx}" y="${y0 + 8}" width="${lw}" height="22" rx="3" fill="rgba(12,11,9,.78)" stroke="#8a7440" stroke-width=".6"/><text x="${lx + 8}" y="${y0 + 24}" font-family="Pretendard Variable, sans-serif" font-size="14" font-weight="600" fill="#e2c27a">RF</text><text x="${lx + 42}" y="${y0 + 23.5}" font-family="Pretendard Variable, sans-serif" font-size="12.5" fill="#f4eee2">${nm}${f.present ? ` <tspan fill="#a39a86" font-size="10.5">${f.present}명</tspan>` : ''}</text></g>`); }
 
   for (const id of ABOVE) out.push(floorG(id, pos[id]));
+  if (rising) out.push(craneSvg(TX, TW, top));
   // 별관과 구름다리
   out.push(`<rect x="${AX - 4}" y="${pos.A4[1] - 8}" width="${AW + 8}" height="8" fill="url(#gold)"/>
     <g transform="translate(${AX + AW / 2} ${pos.A4[1] - 8}) scale(.76)">${logoSign(0, 0, night, true)}</g>

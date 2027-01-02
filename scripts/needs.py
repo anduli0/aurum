@@ -151,6 +151,8 @@ def schedule(H, new):
 def sync(now=None):
     """필요를 살피고, 출근일이 된 채용이 명부에 없으면 명부를 다시 만든다."""
     now = now or now_kst()
+    import works
+    works.finish(now)  # 준공한 공사를 층에 반영한다
     new = detect(now)
     have = {s["id"] for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]}
     import company
