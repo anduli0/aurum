@@ -294,7 +294,8 @@ async function work(el, D, P, S) {
     ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div></details>` : ''}
     <h2 class="sec" style="margin-top:22px">보고한 산출물 ${ps.length}건 <span class="small muted">통과 ${ps.filter(p => p.ok).length} · 보완 ${ps.filter(p => !p.ok).length}</span></h2>
     ${ps.length ? [...ps.reduce((m, p) => { const k = S.get(p.by)?.dept || '기타'; (m.get(k) || m.set(k, []).get(k)).push(p); return m; }, new Map())].sort((x, y) => y[1].length - x[1].length).map(([dept, l]) => `<details class="acc"><summary><span><b>${esc(dept)}</b></span><span class="tag">${l.length}건${l.some(p => !p.ok) ? ` · 보완 ${l.filter(p => !p.ok).length}` : ''}</span></summary>
-      ${l.slice(0, 8).map(row).join('')}${l.length > 8 ? `<details class="wp-more"><summary>나머지 ${l.length - 8}건</summary>${l.slice(8).map(row).join('')}</details>` : ''}</details>`).join('') : '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
+      ${l.slice(0, 8).map(row).join('')}${l.length > 8 ? `<details class="wp-more"><summary>나머지 ${l.length - 8}건</summary>${l.slice(8).map(row).join('')}<button class="wp-less">접기</button></details>` : ''}</details>`).join('') : '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
+  el.querySelectorAll('.wp-less').forEach(b => b.onclick = () => { const d = b.closest('.wp-more'); d.open = false; d.scrollIntoView({ block: 'center' }); });
   const hit = goal && [...el.querySelectorAll('[data-doc]')].find(x => x.dataset.doc.startsWith(goal)); if (hit) { hit.open = true; if (FOUND !== goal) { FOUND = goal; reveal(hit); } }
 }
 
