@@ -1,0 +1,127 @@
+{
+ "by": "cost_biz",
+ "thesis": "회원제가 만드는 높은 충성도에 출점 확대가 더해지는 구조",
+ "items": [
+  {
+   "part": "sells",
+   "fact": "52주로 끝난 2026 회계연도 순매출은 297.2십억 달러로 전년보다 10.1% 늘었다. 회원 수수료는 5,907백만 달러(전년 5,323백만 달러), 영업이익은 11,685백만 달러였다. 창고는 939곳이고 그중 647곳이 미국과 푸에르토리코에 있다.",
+   "read": "회원 수수료는 매출에서는 작은 조각이지만 영업이익에 견주면 큰 몫이어서, 상품은 싸게 팔고 이익은 회원권에서 남기는 구조가 숫자로 드러난다. 앞으로 한 해의 이익도 회원 수와 갱신이 유지되느냐에 달렸고, 상품 가격을 올려서 얻을 여지는 작다고 본다.",
+   "name": "Costco 2026 회계연도 4분기 실적",
+   "publisher": "Costco Wholesale 투자자 페이지",
+   "url": "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results/default.aspx",
+   "seen": [
+    "Membership fees",
+    "Net sales",
+    "939 warehouses"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "2026 회계연도에 디지털로 주문받은 판매는 33십억 달러를 넘었고 20% 넘게 늘었다. Uber Eats 제휴가 미국 전역으로 넓어졌고 Instacart, DoorDash 당일 배송도 쓰인다. 약국 판매는 GLP-1 프로그램 등으로 거의 20% 늘었으나 총마진은 11.02%로 11 베이시스포인트 내렸다.",
+   "read": "배달과 약국은 회원이 더 자주 오게 하는 새 통로이지만 마진이 낮은 매출이어서 이익률을 갉아먹는다. 성장 자체는 확실하고, 치러야 할 값은 총마진이라고 본다.",
+   "name": "Costco 2026 회계연도 4분기 실적 발표 통화 전문",
+   "publisher": "The Motley Fool(Webull 게재 전문)",
+   "url": "https://www.webull.com/news/15660435456459776",
+   "seen": [
+    "Uber Eats",
+    "Digitally-Enabled",
+    "GLP-1",
+    "Reported Gross Margin"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "미국과 캐나다의 회원 갱신율은 92.3%로 직전 분기보다 10 베이시스포인트, 전 세계는 89.8%로 역시 10 베이시스포인트 올랐다. 유료 임원 회원은 42.3백만 명으로 9.4% 늘어 비중이 사상 최고였다(2026 회계연도 말).",
+   "read": "이미 높은 갱신율이 더 오르고 있어 회원이 떠날 이유가 아직 보이지 않는다. 임원 회원이 늘수록 수수료 수입의 질이 좋아지는 반면 혜택 부담도 커지는데, 갱신율이 꺾이기 전에는 걱정할 단계가 아니라고 본다.",
+   "name": "Costco 2026 회계연도 4분기 실적 발표 통화 전문",
+   "publisher": "The Motley Fool(Webull 게재 전문)",
+   "url": "https://www.webull.com/news/15660435456459776",
+   "seen": [
+    "Renewal Rate",
+    "Executive Membership",
+    "basis point",
+    "Worldwide"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "2026년 월간 보고에서 기존 창고 방문 횟수는 전 세계 4.6%, 미국 4.9% 늘었다. 평균 결제 금액은 4.9% 늘었고 가스값과 환율을 빼면 3.2%였다. 신규 창고가 기존 창고 판매를 잠식하는 효과는 50 베이시스포인트였다.",
+   "read": "늘어난 것이 결제 금액만이 아니라 손님 수라는 점이 수요가 건강하다는 증거다. 새 창고가 기존 창고 손님을 빼앗는 몫이 작지 않으므로, 출점이 늘수록 기존점 수치가 낮아 보일 위험은 염두에 둔다.",
+   "name": "Costco 11월 기존점 매출 9.7% 상승, 방문 4.6% 증가",
+   "publisher": "The Shelby Report",
+   "url": "https://theshelbyreport.com/2026/12/07/costco-november-comps-rise-9-7-percent-traffic-up-4-6-percent/",
+   "seen": [
+    "comparable traffic",
+    "Cannibalization",
+    "average transaction"
+   ]
+  },
+  {
+   "part": "rival",
+   "fact": "ACSI 2026년 조사에서 Costco는 81점으로 전년과 같았다. Sam's Club은 83점에서 82점, Walmart는 75점, BJ's는 77점이고 전체 슈퍼마켓 평균은 78점이다. 가장 높은 곳은 86점의 Trader Joe's다.",
+   "read": "같은 회원제 경쟁자 Sam's Club이 한 점 앞서 있으나 격차가 작고, Walmart 계열 일반 매장과는 멀다. 만족도에서 밀리는 신호는 없지만 확실한 우위라고도 말할 수 없다고 본다.",
+   "name": "ACSI 슈퍼마켓 부문 벤치마크",
+   "publisher": "American Customer Satisfaction Index",
+   "url": "https://theacsi.org/industries/retail/supermarkets/",
+   "seen": [
+    "Costco",
+    "Walmart",
+    "Trader Joe",
+    "Satisfaction Benchmarks by Company"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "Costco는 2026 회계연도 마지막 분기에 IEEPA 관세 환급으로 주당 0.15달러의 일회성 이익을 얻었고, 환급금 일부를 회원 혜택에 다시 투자했다. 환급금 184백만 달러를 받았고 호두, 커피, 후추 같은 Kirkland Signature 필수품 가격을 내렸다.",
+   "read": "환급금을 이익에 그대로 남기지 않고 가격 인하로 돌린 것은 회원 가치를 이익보다 앞에 두는 이 회사의 습관이 이어진다는 뜻이다. 일회성 0.15달러는 다음 해 비교에서 빠지므로 주당이익 증가율이 낮아 보일 위험이 있다.",
+   "name": "Costco 2026 회계연도 4분기 실적 발표 통화 전문",
+   "publisher": "The Motley Fool(Webull 게재 전문)",
+   "url": "https://www.webull.com/news/15660435456459776",
+   "seen": [
+    "Tariff Refunds",
+    "Kirkland Signature",
+    "IEEPA",
+    "walnuts"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "Costco는 2026 회계연도에 창고 28곳을 열어 순증 25곳을 기록했다. 장기 목표는 해마다 순증 30곳이다.",
+   "read": "말해 온 속도에는 한 걸음 못 미쳤지만 계획과 실적의 간격이 작고, 다음 해 계획을 더 크게 잡은 것은 실행력에 자신이 있다는 뜻이다. 큰 차이가 아니므로 경영진의 약속이 깨졌다고까지 보지는 않는다.",
+   "name": "Costco 2026 회계연도 4분기 실적 발표 통화 전문",
+   "publisher": "The Motley Fool(Webull 게재 전문)",
+   "url": "https://www.webull.com/news/15660435456459776",
+   "seen": [
+    "Warehouse Count",
+    "net new",
+    "Fiscal 2027 Expansion Guidance"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "12주로 끝난 다음 회계연도 첫 분기의 순매출은 74.36십억 달러로 12.7% 늘었다. 기존점 매출은 11.0%, 휘발유 가격과 환율 영향을 뺀 기존점 매출은 7.7% 늘었고 디지털 판매는 19.6% 늘었다. Costco가 직접 낸 월간 판매 발표다.",
+   "read": "휘발유와 환율을 뺀 수치도 높은 한 자릿수로 수요의 바닥이 단단하다. 그러나 보고된 증가율의 일부는 물가가 만든 것이므로, 판매량이 늘어난 것과 가격이 끌어올린 것을 나누어 보아야 한다.",
+   "name": "Costco 월간 판매 실적 발표",
+   "publisher": "GlobeNewswire(Finviz 게재)",
+   "url": "https://finviz.com/news/429396/costco-wholesale-corporation-reports-november-sales-results",
+   "seen": [
+    "Comparable sales",
+    "gasoline prices",
+    "Digitally-enabled sales"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "회사 경영진은 다음 회계연도에 이전 5곳을 포함해 창고 33곳을 열고, 자본지출을 약 7.5십억 달러(2026 회계연도 6.4십억 달러)로 잡았다고 밝혔다.",
+   "read": "공급을 늘리는 속도가 빨라져 매출 성장의 상당 부분이 출점에서 나오지만 새 창고는 자리 잡는 데 시간이 걸리고 기존 창고 손님도 나눠 가진다. 자본지출이 늘어난 만큼 올해는 창고당 수익이 기대를 밑돌 위험을 먼저 본다.",
+   "name": "Costco 2026 회계연도 4분기 실적 발표 통화 전문",
+   "publisher": "The Motley Fool(Webull 게재 전문)",
+   "url": "https://www.webull.com/news/15660435456459776",
+   "seen": [
+    "Fiscal 2027 Capital Guidance",
+    "relocations",
+    "Fiscal 2026 Capital Expenditures"
+   ]
+  }
+ ]
+}

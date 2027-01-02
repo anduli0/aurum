@@ -1,0 +1,146 @@
+{
+ "by": "intc_biz",
+ "thesis": "서버 수요는 넘치지만 증산과 공정 수율이 성장의 속도를 정한다",
+ "items": [
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 매출은 16.5십억 달러로 전년 동기보다 21% 늘었다. 부문별로는 클라이언트(CCPG) 8.1십억 달러로 5% 줄었고, 데이터센터·AI(DCAI) 7.3십억 달러로 78% 늘었다.",
+   "read": "표로 보면 가장 큰 사업은 여전히 PC용 클라이언트지만 늘어난 쪽은 데이터센터다. 회사 성장은 서버 CPU가 끌고 PC는 발목을 잡는 구도이며, 이 비중이 바뀌는 속도가 다음 해 실적의 핵심이다. ",
+   "name": "Intel 2026년 3분기 실적 발표",
+   "publisher": "Intel IR (Business Wire)",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+   "seen": [
+    "Client Computing and Physical AI Group",
+    "Data Center and AI",
+    "Intel Foundry",
+    "Intersegment eliminations"
+   ]
+  },
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 파운드리 부문 매출은 6.7십억 달러로 58% 늘었다. 부문 간 내부 거래 제외 항목이 (6.3)십억 달러여서, 이 매출의 대부분은 인텔 자체 제품을 위한 것이다.",
+   "read": "파운드리 숫자는 외부 고객이 아니라 인텔 제품 물량이 대부분이다. 외부 주문이 실제로 얼마나 붙는지는 이 표에서 보이지 않으므로 숫자만 보고 파운드리가 자란다고 읽으면 과하다. ",
+   "name": "Intel 2026년 3분기 실적 발표(부문별 표)",
+   "publisher": "Intel IR (Business Wire)",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+   "seen": [
+    "Intel Foundry",
+    "Intersegment eliminations",
+    "Total net revenue",
+    "All Other"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "2026년 3분기 발표에서 인텔은 Intel 14A 0.9 공정 설계 키트(PDK)를 10월에 냈고, 차세대 서버 CPU 코드명 Diamond Rapids와 추론용 Intel GPU D-시리즈를 Hot Chips 2026에서 보였다고 밝혔다.",
+   "read": "서버 CPU 로드맵과 다음 공정이 모두 진행 중이라는 공식 근거다. 다만 발표된 것은 설계 도구와 시연 단계이며, 출하 시점과 수율은 이 자료에 없어 당장의 매출로 바로 옮길 수 없다. ",
+   "name": "Intel 2026년 3분기 실적 발표(제품·파운드리 소식)",
+   "publisher": "Intel IR (Business Wire)",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+   "seen": [
+    "Diamond Rapids",
+    "Intel GPU D-series",
+    "14A 0.9 process design kit",
+    "Hot Chips 2026"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "Tom's Hardware에 따르면 Panther Lake 클라이언트 칩은 2025년 하반기부터 18A 공정으로 양산 중이다. 최대 288개 코어의 Xeon 6+ Clearwater Forest도 18A 기반 연산 칩렛으로 대량 생산 중이다.",
+   "read": "18A는 실험실 단계를 지나 PC와 서버 양쪽 제품에 실제로 쓰이고 있다. 제품 믹스에서 프리미엄 제품을 얼마나 공급하느냐가 수익성을 정한다. ",
+   "name": "Intel 18A yields hit 70% as company signs Microsoft as EMIB customer",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/intel-18a-yields-hit-70-percent-as-company-signs-microsoft-as-emib-customer-the-first-company-to-publicly-commit-to-intels-new-packaging-technology",
+   "seen": [
+    "Panther Lake",
+    "Clearwater Forest",
+    "288 cores",
+    "Foveros Direct"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "Tom's Hardware에 따르면 인텔과 마이크로소프트는 장기 계약을 맺었다. 마이크로소프트는 Diamond Rapids를 포함한 Xeon 공급 물량을 여러 해 동안 확보하고, 자체 설계 칩에 EMIB 패키징을 쓴다. 구매량과 금액은 공개되지 않았다.",
+   "read": "대형 클라우드가 서버 CPU 물량을 미리 잡았다는 점은 수요 가시성을 높인다. 그러나 수량과 금액이 없어 매출 기여는 확인되지 않은 상태다. ",
+   "name": "Intel 18A yields hit 70% as company signs Microsoft as EMIB customer",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/intel-18a-yields-hit-70-percent-as-company-signs-microsoft-as-emib-customer-the-first-company-to-publicly-commit-to-intels-new-packaging-technology",
+   "seen": [
+    "Microsoft",
+    "Diamond Rapids",
+    "EMIB",
+    "does not disclose purchase volumes"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "2026년 3분기 발표에서 인텔은 Oracle Cloud Infrastructure에서 Xeon 기반 컴퓨팅을 넓히는 여러 해 협력을 밝혔다. CFO는 PC 둔화가 적어도 내년 상반기까지 이어진다고 보았다.",
+   "read": "서버 고객은 주문을 늘리고 PC 고객은 물량을 줄이는 두 갈래다. 클라이언트 반등은 하반기 이후로 두고 보는 것이 맞다. ",
+   "name": "Intel 2026년 3분기 실적 발표(고객 소식과 전망)",
+   "publisher": "Intel IR (Business Wire)",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+   "seen": [
+    "Oracle Cloud Infrastructure",
+    "multiyear collaboration",
+    "PC slowdown",
+    "Xeon"
+   ]
+  },
+  {
+   "part": "rival",
+   "fact": "Mercury Research 집계로 2026년 3분기 인텔의 x86 점유율은 전체 69.90%, 서버 64.50%, 데스크톱 70.10%였다. 서버는 1년 전 72.20%에서 내려왔고 AMD는 35.50%로 올랐다.",
+   "read": "표의 방향은 분명하다. 데스크톱에서는 인텔이 점유율을 되찾았지만 서버에서는 AMD가 계속 올라온다. 서버 수요가 큰 시기에 이 격차가 좁혀지는 것이 더 무겁다. ",
+   "name": "Intel reclaims overall CPU market share for the first time since 2025",
+   "publisher": "Tom's Hardware (Mercury Research 자료)",
+   "url": "https://www.tomshardware.com/pc-components/cpus/intel-reclaims-overall-cpu-market-share-for-the-first-time-since-2025-massive-desktop-gains-offset-amds-record-server-and-mobile-growth",
+   "seen": [
+    "Mercury Research",
+    "Overall x86",
+    "Server",
+    "Desktop"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "Tom's Hardware에 따르면 립부 탄 CEO는 TomorrowX 행사에서 취임 때 18A 수율은 형편없었으나 지금은 70%라고 말했다. 어떤 수율인지는 밝히지 않았다.",
+   "read": "공정 수율을 끌어올린 것은 경영진이 약속한 일을 해낸 근거다. 다만 기준이 없는 숫자라서 수익성으로 이어지는지는 다음 분기 마진에서 확인해야 한다. ",
+   "name": "Intel 18A yields hit 70% as company signs Microsoft as EMIB customer",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/intel-18a-yields-hit-70-percent-as-company-signs-microsoft-as-emib-customer-the-first-company-to-publicly-commit-to-intels-new-packaging-technology",
+   "seen": [
+    "18A yield was horrible",
+    "now we are at 70%",
+    "TomorrowX",
+    "Lip-Bu Tan"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "인텔은 2026년 4분기 매출을 15.0십억에서 16.0십억 달러로 전망했다. CEO는 당면 과제가 Xeon 수요를 맞출 공급을 더 확보하는 것이라고 했고, CFO는 PC 둔화가 적어도 내년 상반기까지 이어진다고 보았다.",
+   "read": "서버는 공급이 수요를 못 따라가는 쪽, PC는 수요가 약한 쪽이다. 서버 CPU는 물량이 나오는 만큼 팔리고 가격도 버티지만, 증산 속도가 느리면 성장이 공급에 묶인다. ",
+   "name": "Intel 2026년 3분기 실적 발표(전망)",
+   "publisher": "Intel IR (Business Wire)",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+   "seen": [
+    "Business Outlook",
+    "unlock additional supply",
+    "extraordinary demand",
+    "PC slowdown"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "Mercury Research는 2026년 3분기 서버 CPU 출하가 전년 동기보다 20% 넘게 늘었다고 집계했다. 인텔과 AMD 모두 4분기 클라이언트 CPU가 20% 넘게 줄 것으로 보았고, Jon Peddie는 PC 사정이 2027년 상반기까지 어렵다고 전했다.",
+   "read": "인텔의 큰 사업인 PC는 업계 전체가 수요 감소를 예고하는 시장이다. 서버 증가분이 PC 감소분을 메울 수 있는지는 서버 공급을 얼마나 빨리 늘리느냐에 달렸다. ",
+   "name": "Intel reclaims overall CPU market share for the first time since 2025",
+   "publisher": "Tom's Hardware (Mercury Research, JPR 자료)",
+   "url": "https://www.tomshardware.com/pc-components/cpus/intel-reclaims-overall-cpu-market-share-for-the-first-time-since-2025-massive-desktop-gains-offset-amds-record-server-and-mobile-growth",
+   "seen": [
+    "server CPU shipments",
+    "in excess of 20%",
+    "Jon Peddie",
+    "Dean McCarron"
+   ]
+  }
+ ]
+}

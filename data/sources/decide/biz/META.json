@@ -1,0 +1,149 @@
+{
+ "thesis": "AI 투자가 광고 단가를 받치지만 수익화 증명은 아직 남았다",
+ "by": "meta_biz",
+ "items": [
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 Family of Apps 매출은 64,158 million 달러이고 이 중 광고가 63,061 million 달러다(전년 같은 분기 50,082 million). Reality Labs 매출은 443 million 달러에 영업손실 4,129 million 달러였다.",
+   "read": "사실상 광고 회사다. 매출의 거의 전부가 광고라 앞으로 한 해의 숫자는 광고 노출과 단가가 정하고, Reality Labs는 매출이 작아 전체를 키우기보다 이익을 깎는 쪽이다.",
+   "name": "Meta Reports Third Quarter 2026 Results",
+   "publisher": "Meta Investor Relations",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "seen": [
+    "Advertising",
+    "Family of Apps",
+    "Reality Labs"
+   ]
+  },
+  {
+   "part": "sells",
+   "fact": "같은 분기 광고 노출은 10%, 광고 한 건의 평균 가격은 14% 늘었고, 하루 활성 이용자(DAP)는 평균 3.64 billion명으로 3% 늘었다. 매출은 26% 늘어 64.60 billion 달러였다.",
+   "read": "성장의 중심이 이용자 수가 아니라 단가와 노출 효율이다. 이용자 증가는 3%로 작아서, 단가 상승이 꺾이면 성장률이 빠르게 둔해질 수 있다는 점은 의심해 볼 만하다.",
+   "name": "Meta Reports Third Quarter 2026 Results",
+   "publisher": "Meta Investor Relations",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "seen": [
+    "Ad impressions",
+    "Average price per ad",
+    "Family daily active people"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "Meta는 2026년 여름 개인 AI 에이전트 Muse를 내놓았고, 미국과 캐나다에서 10 million명이 넘게 계정을 만들었으며 이 중 약 25%가 하루에 쓴다. 저커버그는 Muse가 큰 컴퓨팅을 쓰지만 다음 한 해에 비용 효율을 10배 넘게 높이겠다고 했다.",
+   "read": "이용자는 모였지만 매출은 아직 없다. 하루 사용 비율은 나쁘지 않은 출발이나 운영 원가가 규모와 함께 늘어, 효율 개선이 약속대로 이뤄지지 않으면 투자만 커지는 구조다.",
+   "name": "Meta Q3 revenue tops estimates and Zuckerberg says Muse accounts have topped 10 million",
+   "publisher": "Associated Press (KSAT)",
+   "url": "https://www.ksat.com/business/2026/10/21/meta-q3-revenue-tops-estimates-and-zuckerberg-says-muse-accounts-have-topped-10-million/",
+   "seen": [
+    "Muse",
+    "more than 10 million",
+    "cost efficiency"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "EssilorLuxottica는 2025년 스마트 안경 판매가 7 million대를 넘어 세 배 넘게 늘었다고 밝혔다. 800달러짜리 Meta Ray-Ban Display는 화면이 든 첫 제품이다.",
+   "read": "웨어러블이 AI의 첫 대중 기기가 되고 있지만 판매 규모는 광고 매출 앞에서는 아직 작다. Reality Labs 손실을 줄이려면 판매가 늘면서 원가도 낮아져야 한다.",
+   "name": "Meta Sold Over 7 Million Smart Glasses Last Year, Effectively Tripling Sales in 2025 Alone",
+   "publisher": "Road to VR",
+   "url": "https://roadtovr.com/meta-ray-ban-smart-glasses-sales-tripled-2025/",
+   "seen": [
+    "Ray-Ban Display",
+    "EssilorLuxottica",
+    "smart glasses"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "ACSI 2026 조사에서 Instagram은 76점으로 변함이 없고 Facebook은 3% 올라 72점이다. TikTok은 1% 내려 76점이고 1위 YouTube는 79점이다.",
+   "read": "이용자 만족은 나쁘지 않고 Facebook은 회복 중이나 1위와는 벌어져 있다. 만족도는 광고 단가를 받쳐 주는 바탕이라 급락 신호가 없는 점은 다행이지만, 추세가 꺾이면 단가가 가장 먼저 흔들린다.",
+   "name": "Social Media (ACSI benchmarks 2026)",
+   "publisher": "ACSI (American Customer Satisfaction Index)",
+   "url": "https://www.theacsi.org/industries/e-business/social-media",
+   "seen": [
+    "Instagram (Meta)",
+    "TikTok",
+    "Facebook (Meta)"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "Meta는 청소년 정신건강 소송에서 48개 주와 18 billion 달러 규모로 합의했다. 별도로 판사는 개인정보 관련 기만을 이유로 New Mexico에 25 billion 달러를 물리라고 명령했다.",
+   "read": "소비자 불만이 규제와 소송 비용으로 돌아오는 단계다. 합의 비용은 한 번으로 끝나도 어린 이용자 제한은 이용 시간과 노출을 줄일 수 있어, 다음 한 해 이익의 불확실성이다.",
+   "name": "Meta Q3 revenue tops estimates and Zuckerberg says Muse accounts have topped 10 million",
+   "publisher": "Associated Press (KSAT)",
+   "url": "https://www.ksat.com/business/2026/10/21/meta-q3-revenue-tops-estimates-and-zuckerberg-says-muse-accounts-have-topped-10-million/",
+   "seen": [
+    "New Mexico",
+    "teen mental health",
+    "settlement"
+   ]
+  },
+  {
+   "part": "rival",
+   "fact": "2026년 봄 NYT 보도에 따르면 Meta는 차세대 모델 Avocado 출시를 미뤘다. 내부 시험에서 논리 추론, 코딩, 글쓰기가 Google, OpenAI, Anthropic 시스템에 못 미쳤고, 임시로 Google의 Gemini를 쓰는 안도 논의됐다.",
+   "read": "최전선 모델에서 뒤처져도 당장 광고 매출은 AI 추천 개선으로 유지된다. 그러나 자체 모델로 경쟁한다는 투자 논리가 약해져 자본지출의 정당성을 계속 물어야 한다.",
+   "name": "Meta's Avocado Delay Puts $135 Billion AI Bet Under Scrutiny",
+   "publisher": "PYMNTS",
+   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/meta-avocado-delay-puts-135-billion-dollar-ai-bet-under-scrutiny/",
+   "seen": [
+    "Avocado",
+    "Gemini",
+    "logical reasoning"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "Meta는 2026년 자본지출을 135에서 145 billion 달러로 좁혀 잡았고(이전 130에서 145), 직원은 66,775명으로 1년 전보다 15% 줄었다. 2027년 예산은 짜는 중이나 공격적 투자를 이어 가겠다고 했다.",
+   "read": "인원을 줄이면서 AI 투자를 키우는 방향은 분명하고 실행도 하고 있다. 다만 Muse의 수익화는 아직 증명되지 않아, 앞으로 한 해는 투자 대비 결과를 숫자로 보여야 하는 시기다.",
+   "name": "Meta Reports Third Quarter 2026 Results",
+   "publisher": "Meta Investor Relations",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "seen": [
+    "Headcount",
+    "Capital expenditures",
+    "investing aggressively"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "Meta 이사회는 2027년 초부터 의결권 없는 Class C 보통주를 새로 두기로 했고, 자금 조달과 직원 보상, 인수에 쓴다고 밝혔다. 2026년 3분기 잉여현금흐름은 마이너스 2.12 billion 달러였다.",
+   "read": "대주주의 지배력을 지키면서 AI 투자 자금을 모으려는 장치로 읽힌다. 잉여현금흐름이 마이너스로 돌아선 분기에 나온 결정이라, 투자가 커질수록 발행으로 메우려 할 수 있다.",
+   "name": "Meta Reports Third Quarter 2026 Results",
+   "publisher": "Meta Investor Relations",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "seen": [
+    "Class C",
+    "free cash flow",
+    "Capital raising"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "Meta는 2026년 연말 분기 매출을 73-76 billion 달러로 내다봤고, 2027년 매출 전망은 주지 않으면서도 강한 매출 성장을 이어 가겠다고 했다. Reality Labs 손실은 2026년 18-19 billion 달러에서 2027년 약 15 billion 달러로 줄이겠다는 계획이다.",
+   "read": "광고 수요는 공급을 앞서 보인다. 노출과 단가가 함께 늘고 있어 제약은 광고주보다 AI 용량과 규제에 있다. 다만 2027년 전망을 주지 않은 점은 경영진도 불확실성을 의식한다는 뜻이다.",
+   "name": "Meta Reports Third Quarter 2026 Results (CFO Outlook)",
+   "publisher": "Meta Investor Relations",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "seen": [
+    "CFO Outlook",
+    "fourth quarter 2026 total revenue",
+    "sustain strong overall revenue growth"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "Meta는 현재 용량과 곧 가동될 용량이 모델 학습, 핵심 사업 성장, 신제품 사이에 자원을 나눌 유연성을 준다고 밝혔다. 2026년 3분기 자본지출은 34.91 billion 달러였다.",
+   "read": "공급 쪽은 당분간 부족하지 않다는 것이 경영진의 말이다. AI 수요가 커질수록 용량을 학습과 광고 중 어디에 쓰는지가 이익을 가르고, 광고 성장이 용량 때문에 막힐 가능성은 낮아 보인다. 다만 자체 발표라 단정은 이르다.",
+   "name": "Meta Reports Third Quarter 2026 Results (capacity)",
+   "publisher": "Meta Investor Relations",
+   "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+   "seen": [
+    "Our current capacity",
+    "model training",
+    "Capital expenditures"
+   ]
+  }
+ ]
+}

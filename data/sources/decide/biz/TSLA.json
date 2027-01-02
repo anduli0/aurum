@@ -1,0 +1,110 @@
+{
+ "by": "tsla_biz",
+ "thesis": "자동차는 제자리, 자율주행과 로봇 투자가 이익의 향방을 쥔다",
+ "items": [
+  {
+   "part": "sells",
+   "fact": "2026년 3분기 테슬라 매출은 28.05 billion 달러로 1년 전과 같았다. 에너지 사업 매출은 16% 줄어 2.88 billion 달러, 서비스 및 기타는 33% 늘어 4.61 billion 달러였고, 영업이익은 56% 줄어 718 million 달러였다.",
+   "read": "차 판매가 제자리인 동안 충전, 보험, 부품 같은 서비스가 매출을 받치고 있다. 매출이 멈춘 채 AI, 옵티머스, 사이버캡 비용이 늘어 이익이 깎였으므로, 앞으로의 숫자는 판매량보다 이 비용을 얼마나 더 쓰느냐에 달렸다. 결론을 서두르지는 않겠다.",
+   "name": "테슬라 3분기 실적: 마진은 회복, 이익은 여전히 감소",
+   "publisher": "Electrek",
+   "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+   "seen": [
+    "Services and other",
+    "Energy generation and storage",
+    "Operating income"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "2026년 3분기 말 테슬라 로보택시는 감독 없는 누적 주행거리가 2 million 마일에 가까웠고, 사이버캡이 그 한 달 전 오스틴 차량단에 합류했다. 감독 없는 FSD는 2027년 2분기로 미뤄졌고 로보택시 구역 안에서만 쓰인다.",
+   "read": "기술이 실제로 굴러가는 단계에는 들어섰지만 감독 없는 주행을 일반에 여는 일은 뒤로 밀렸다. 호기심이 가는 대목이나, 로보택시가 매출로 잡히기까지는 운행 구역을 넓히는 속도에 달렸고 그 전까지는 비용 항목이다.",
+   "name": "테슬라 3분기 실적: 로보택시와 사이버캡",
+   "publisher": "Electrek",
+   "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+   "seen": [
+    "Cybercab",
+    "unsupervised miles",
+    "Robotaxi zones"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "2026년 3분기 말 테슬라의 활성 FSD 구독은 1.74 million 건으로 67% 늘었지만, 이 집계에는 일시불 구매가 들어 있다. 같은 분기 평균 판매가는 다시 내려갔다.",
+   "read": "돈을 내고 쓰는 소프트웨어 고객이 빠르게 늘었으니 반응은 좋은 편이다. 다만 일시불 구매가 섞여 있고 차 값은 내려가고 있어, 구독이 진짜 반복 수입인지는 해지율이 나오기 전에는 단정하지 않는다.",
+   "name": "테슬라 3분기 실적: FSD 구독",
+   "publisher": "Electrek",
+   "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+   "seen": [
+    "active FSD subscriptions",
+    "1.74 million",
+    "upfront purchases"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "2026년 미국 도로교통안전국(NHTSA)은 테슬라 FSD 조사를 공학 분석 단계로 올렸다. 안개나 눈부신 햇빛 같은 시야 저하 상황에서 경고가 제때 나오지 않을 수 있다는 점이 쟁점이며 3.2 million 대가 걸려 있다.",
+   "read": "고객이 믿고 쓰는 기능이 규제의 정밀 조사를 받는 단계다. 이 단계는 보통 리콜 요구 직전에 오므로, 소프트웨어 수정으로 끝나면 비용이 작지만 기능 제한으로 번지면 구독 판매에 직접 타격이 된다.",
+   "name": "NHTSA, 테슬라 FSD 시야 저하 조사 강화",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/03/19/tesla-nhtsa-full-self-driving-fsd-reduced-visibility.html",
+   "seen": [
+    "engineering analysis",
+    "reduced roadway visibility",
+    "3.2 million"
+   ]
+  },
+  {
+   "part": "rival",
+   "fact": "세계 전기차 판매는 2023년 13.6 million 대에서 2025년 20.7 million 대로 늘었지만, 같은 기간 테슬라의 연간 인도는 172,000 대 줄었다. 2023년에서 2025년 사이 시장은 7.1 million 대 커졌다.",
+   "read": "시장이 커진 몫을 경쟁사가 가져갔다는 뜻이다. 가격을 낮춰 막고 있지만 평균 판매가가 내려가는 것이 그 증거라서, 경쟁에서 이기고 있다고 말할 근거는 아직 약하다.",
+   "name": "테슬라, 4분기 인도 483,900대면 2023년 기록 타이",
+   "publisher": "Electrek (Rho Motion 자료 인용)",
+   "url": "https://electrek.co/2026/12/28/tesla-q4-2026-deliveries-483900-record/",
+   "seen": [
+    "Rho Motion",
+    "20.7 million",
+    "13.6 million"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "테슬라 경영진은 2026년 투자를 25 billion 달러 넘게 쓰겠다고 안내했으나, 3분기까지 아홉 달 동안 집행한 투자는 13.01 billion 달러로 그 절반 수준이다. 3분기 서한은 이 안내를 고치지 않았다.",
+   "read": "약속한 투자가 실제로는 절반만 집행된 상태라, 남은 분기에 갑자기 쓰거나 계획이 다음 해로 밀리거나 둘 중 하나다. 어느 쪽이든 로봇과 자율주행의 일정을 곧이곧대로 믿기는 어렵다.",
+   "name": "테슬라 3분기 실적: 투자 지출",
+   "publisher": "Electrek",
+   "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+   "seen": [
+    "more than $25 billion",
+    "Capital spending",
+    "guidance"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "테슬라는 2026년 3분기 주주 서한에서 배터리 공급이 차량 판매를 늘리는 데 제한 요인이었다고 밝혔고, 승용차 주문 적체가 네 해 만에 가장 크다고 했다. 재고는 직전 분기 15일분에서 11일분으로 줄었다.",
+   "read": "회사 말대로라면 수요가 공급을 앞선 상태다. 그러나 같은 분기 평균 판매가가 또 내려간 점과는 어긋나 보여 주장은 절반만 받아들인다. 배터리가 풀리면 판매량은 늘 수 있지만 가격이 더 내려가면 매출 증가는 제한된다.",
+   "name": "테슬라 3분기 실적: 배터리 공급과 주문 적체",
+   "publisher": "Electrek (테슬라 주주 서한 인용)",
+   "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+   "seen": [
+    "battery availability",
+    "largest backlog",
+    "days of supply"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "2026년 말 월가의 4분기 인도량 전망은 Visible Alpha 집계로 479,600 대이고, 골드만삭스 510,000 대와 피퍼 샌들러 482,500 대로 갈린다. 연간 인도 기록은 2023년의 1,808,581 대이다.",
+   "read": "증권사 전망이 기록선 근처에서 갈려 수요가 공급을 크게 앞선다고 보기는 어렵다. 배터리 때문에 생산을 더 늘리지 못하면 판매량은 상한에 붙고, 가격을 내리지 않고 늘릴 수 있는 몫은 제한된다.",
+   "name": "테슬라, 4분기 인도 483,900대면 2023년 기록 타이",
+   "publisher": "Electrek (Visible Alpha 등 전망 인용)",
+   "url": "https://electrek.co/2026/12/28/tesla-q4-2026-deliveries-483900-record/",
+   "seen": [
+    "Visible Alpha",
+    "Goldman Sachs",
+    "Piper Sandler"
+   ]
+  }
+ ]
+}

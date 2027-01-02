@@ -1,0 +1,123 @@
+{
+ "thesis": "접이식 수요는 넘치지만 메모리 원가와 공급이 이익의 발목을 잡는다",
+ "by": "aapl_biz",
+ "items": [
+  {
+   "part": "sells",
+   "fact": "2026 회계연도 4분기 매출은 114.48십억 달러였고, iPhone 57.58십억 달러, Services 31.57십억 달러, Mac 10.79십억 달러, iPad 6.23십억 달러, 웨어러블·홈·액세서리 8.30십억 달러로 나뉘었다.",
+   "read": "매출의 절반가량이 iPhone 한 제품에서 나오므로 앞으로 한 해의 숫자는 iPhone 교체 주기에 가장 크게 좌우된다. Services는 기기 기반이 커질수록 쌓이는 축이라 그 변동을 줄여 주는 쪽이다.",
+   "name": "Apple reports Q4 2026 earnings",
+   "publisher": "9to5Mac",
+   "url": "https://9to5mac.com/2026/11/02/apple-reports-q4-2026-earnings/",
+   "seen": [
+    "iPhone revenue",
+    "Services revenue",
+    "Wearables, Home, and Accessories"
+   ]
+  },
+  {
+   "part": "sells",
+   "fact": "같은 분기에 iPhone은 +17.5%, Mac은 +23.7%, Services는 +9.8% 늘었고 iPad는 -10.4%, 웨어러블은 -7.9% 줄었다. 회계연도 전체 매출은 478.8십억 달러로 역대 최고였다.",
+   "read": "이번 분기 성장은 서비스가 아니라 기기 교체가 끌었다. 서비스 성장률이 기기보다 낮은 상태가 이어지면 숫자는 다시 iPhone 출하에 더 기대게 되고, iPad와 웨어러블의 감소는 그 옆에서 상쇄 요인으로 남는다.",
+   "name": "Soaring iPhone and Mac Sales Propel Apple to a Massive $114.5B Q4",
+   "publisher": "iDrop News",
+   "url": "https://idropnews.com/news/apple-q4-2026-financial-results-iphone-mac-growth/270514/",
+   "seen": [
+    "Shrinkage",
+    "full-year fiscal revenue record",
+    "Mac"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "2,000달러가 넘는 접이식 iPhone Duo는 2026년 사전 주문이 열린 지 30분 만에 배송 예상일이 석 달 이상 뒤인 2027년 초로 밀렸고, 매체는 이를 양산이 어렵다는 증거로 읽었다.",
+   "read": "수요가 공급을 넘는 제품은 매출이 사라지는 것이 아니라 들어오는 시점이 밀린다. 접이식의 양산 속도가 분기별 iPhone 매출의 가장 큰 변수이고, 공급이 풀리는 만큼 앞당겨진다. 다만 쌓인 주문이 모두 출하로 이어진다고 단정할 수는 없다.",
+   "name": "iPhone Duo launch is a massive success, but Apple has a problem",
+   "publisher": "9to5Mac",
+   "url": "https://9to5mac.com/2026/10/16/iphone-duo-launch-is-a-massive-success-but-apple-has-a-problem/",
+   "seen": [
+    "backordered",
+    "iPhone Duo",
+    "mass-producing"
+   ]
+  },
+  {
+   "part": "tech",
+   "fact": "Apple은 2027 회계연도 1분기 매출총이익률을 45%에서 46% 사이로 내다봤고, 이는 직전 분기 47.9%보다 낮다. 주된 이유는 메모리 비용 상승과 Siri AI 도입이며, Ternus CEO는 메모리 가격을 'unprecedented'라 했다.",
+   "read": "메모리가 다음 분기 이후에도 오른다는 경영진의 말은 판매가 늘어도 이익률이 받쳐 주지 않을 수 있다는 뜻이다. 가격 인상과 싸게 사 둔 재고가 완충하지만 그 효과는 갈수록 줄어들므로, 올해 이익은 판매량보다 원가 관리에 달렸다.",
+   "name": "Apple says memory costs and Siri AI will weigh on holiday quarter profit margins",
+   "publisher": "9to5Mac",
+   "url": "https://9to5mac.com/2026/11/02/apple-says-memory-costs-and-siri-ai-will-weigh-on-holiday-quarter-profit-margins/",
+   "seen": [
+    "unprecedented",
+    "memory costs",
+    "Siri AI"
+   ]
+  },
+  {
+   "part": "people",
+   "fact": "ACSI 휴대전화 조사(설문 26,963건)에서 Samsung이 81점, Apple은 한 점 내려간 80점으로 1위를 내줬다. 반면 Apple은 451 Research 집계로 iPhone 17 만족도가 미국에서 99%라고 실적 발표에서 밝혔다.",
+   "read": "자사가 인용하는 조사와 독립 조사의 격차가 벌어졌다. 한 점 차이는 작지만 '만족도 최상위'라는 구매 이유가 흔들리기 시작한 신호일 수 있어, 접이식과 Siri가 체감 품질로 이어지는지가 재구매를 좌우한다.",
+   "name": "ACSI: Samsung edges out Apple in cell phone satisfaction",
+   "publisher": "9to5Mac",
+   "url": "https://9to5mac.com/2026/05/20/acsi-samsung-edges-out-apple-in-cell-phone-satisfaction-while-apple-watch-ties-at-the-top/",
+   "seen": [
+    "customer satisfaction",
+    "Samsung",
+    "26,963"
+   ]
+  },
+  {
+   "part": "rival",
+   "fact": "IDC 예비 집계로 2026년 3분기 세계 스마트폰 출하는 1년 전보다 22% 줄었다. Samsung은 57.8백만 대로 1위, Apple은 57.3백만 대로 2위이고 격차는 500,000대이며, Apple의 감소율 4%는 상위 다섯 곳 중 가장 작았다.",
+   "read": "시장이 메모리 부족으로 줄어드는 가운데 Apple이 덜 줄어 격차를 좁혔다. 고가 기종 위주라 부품값 충격을 가격으로 흡수할 여력이 크다는 뜻이고, 저가 제조사가 더 크게 흔들리는 한 점유율 방어에 유리하다.",
+   "name": "IDC: Apple closes in on Samsung as global smartphone shipments see record decline in Q3",
+   "publisher": "9to5Mac",
+   "url": "https://9to5mac.com/2026/10/15/idc-apple-closes-in-on-samsung-as-global-smartphone-shipments-see-record-decline-in-q3/",
+   "seen": [
+    "IDC",
+    "Samsung",
+    "memory shortage"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "Apple은 더 똑똑한 Siri를 2024년에 iOS 18용으로 발표했지만 출시를 미뤘고, 2026년 보도 시점에도 나오지 않았다. 목표였던 iOS 26.4에서 다시 iOS 26.5나 iOS 27로 넘어갈 가능성이 전해졌다.",
+   "read": "약속하고 두 해 가까이 걸린 일정은 경영진 추진력에 대한 가장 분명한 감점이다. 다만 이번 분기 발표에서 Siri AI 도입이 실제로 진행 중이라고 했으므로, 이제 물음은 출시 여부보다 품질과 비용이다.",
+   "name": "Apple reportedly pushing back Gemini-powered Siri features beyond iOS 26.4",
+   "publisher": "9to5Mac",
+   "url": "https://9to5mac.com/2026/02/11/apple-reportedly-pushing-back-gemini-powered-siri-features-beyond-ios-26-4/",
+   "seen": [
+    "iOS 26.5",
+    "Gemini",
+    "June 2024"
+   ]
+  },
+  {
+   "part": "boss",
+   "fact": "Apple은 2026년에 Tim Cook이 2011년부터 맡아 온 CEO 자리에서 물러나고 하드웨어 엔지니어링을 이끌던 John Ternus가 이어받는다고 발표했다. Cook은 executive chairman으로 남는다.",
+   "read": "하드웨어 출신 CEO는 접이식처럼 부품과 양산이 숙제인 제품에 맞지만, 서비스와 AI 같은 소프트웨어 약속을 지켜 낸 기록은 아직 없다. 앞으로 한 해는 Siri 일정을 지키는지가 새 경영진의 시험대다.",
+   "name": "Tim Cook stepping down as Apple CEO, John Ternus taking over",
+   "publisher": "TechCrunch",
+   "url": "https://techcrunch.com/2026/04/20/tim-cook-stepping-down-as-apple-ceo-john-ternus-taking-over/",
+   "seen": [
+    "executive chairman",
+    "Hardware Engineering",
+    "Ternus"
+   ]
+  },
+  {
+   "part": "demand",
+   "fact": "Apple은 12월 분기 매출이 7%에서 10% 늘어 역대 최대가 되리라 내다봤고, 이는 분석가 기대 6.1%보다 높다. 다만 Duo 수요를 아직 채우지 못하고 언제 채울지도 말하지 못하며, 메모리 때문에 이번 분기 Mac과 iPad 공급도 제한받는다고 밝혔다.",
+   "read": "수요가 공급을 앞선다. 판매량의 한계가 수요가 아니라 생산과 메모리에 있으므로 단기 매출은 공급이 풀리는 속도가 정하고, 주문이 밀리는 동안에는 할인 없이 높은 가격을 유지할 여지가 크다.",
+   "name": "Apple's Q4 revenue grows 12% to $114.5B, but memory costs will squeeze holiday-quarter margins",
+   "publisher": "StockAnalysis (Apple 실적 발표 정리)",
+   "url": "https://stockanalysis.com/news/apple-fiscal-q4-2026-earnings/",
+   "seen": [
+    "Apple cannot yet meet demand",
+    "memory",
+    "December quarter"
+   ]
+  }
+ ]
+}
