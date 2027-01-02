@@ -1,6 +1,6 @@
 {
- "at": "2027-01-01T21:26+09:00",
- "by": "pfe_fin",
+ "at": "2027-01-02T17:36+09:00",
+ "by": "pfe_biz",
  "how": "self",
  "got": [
   {
@@ -15,17 +15,17 @@
    "id": "fedreg",
    "name": "연방관보",
    "publisher": "미국 연방정부",
-   "fact": "최근 60일 미국 연방관보에 처방약 가격 관련 문서가 20건 실렸다. 가장 최근 것은 2026-12-28자다.",
+   "fact": "최근 60일 미국 연방관보에 처방약 가격 관련 문서가 19건 실렸다. 가장 최근 것은 2026-12-28자다.",
    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26306/agency-information-collection-activities-submission-for-omb-review-comment-request",
    "why": "아직 가격에 덜 비친 규제 변화"
   },
   {
-   "id": "fedpress",
-   "name": "연준 보도자료",
-   "publisher": "미국 연방준비제도",
-   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
-   "why": "정책과 감독의 움직임"
+   "id": "interest",
+   "name": "제품 관심도",
+   "publisher": "위키미디어 재단 조회 통계",
+   "fact": "영문 위키백과의 엘리퀴스(아픽사반) 문서를 최근 4주 동안 본 횟수는 8,852회로, 한 해 전 같은 4주보다 16% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 21%p 높다.",
+   "url": "https://en.wikipedia.org/wiki/Apixaban",
+   "why": "사람들이 이 제품을 전보다 더 찾아보는지"
   }
  ],
  "miss": [],

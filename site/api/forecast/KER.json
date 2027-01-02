@@ -1051,7 +1051,7 @@
   {
    "item": "산업 동향",
    "state": "확인",
-   "note": "최근 14일 소비재·럭셔리 산업 보도 57건 가운데 어조가 밝은 것은 10건, 어두운 것은 3건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 7%입니다.",
+   "note": "최근 14일 소비재·럭셔리 산업 보도 58건 가운데 어조가 밝은 것은 11건, 어두운 것은 5건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 7%입니다.",
    "links": []
   },
   {
@@ -1075,7 +1075,7 @@
   {
    "item": "연방관보",
    "state": "확인",
-   "note": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 28건 실렸다. 가장 최근 것은 2027-01-04자다.",
+   "note": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 24건 실렸다. 가장 최근 것은 2027-01-04자다.",
    "links": [
     {
      "at": "",
@@ -1085,50 +1085,38 @@
    ]
   },
   {
-   "item": "국채 수익률 곡선",
+   "item": "제품 관심도",
    "state": "확인",
-   "note": "미국 국채 금리는 12/30/2026 기준 2년 4.83%, 10년 5.06%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "note": "영문 위키백과의 구찌 문서를 최근 4주 동안 본 횟수는 34,534회로, 한 해 전 같은 4주보다 55% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 18%p 낮다.",
    "links": [
     {
      "at": "",
-     "source": "국채 수익률 곡선 · 미국 재무부",
-     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
-    }
-   ]
-  },
-  {
-   "item": "소비자물가와 고용",
-   "state": "확인",
-   "note": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
-   "links": [
-    {
-     "at": "",
-     "source": "소비자물가와 고용 · 미국 노동통계국(BLS)",
-     "url": "https://www.bls.gov/cpi/"
-    }
-   ]
-  },
-  {
-   "item": "FRED 유로존 통계",
-   "state": "확인",
-   "note": "유로당 달러 환율: 2026-12-24 기준 1.07달러, 그 전(2026-12-23)에는 1.07달러였다.",
-   "links": [
-    {
-     "at": "",
-     "source": "FRED 유로존 통계 · 세인트루이스 연방준비은행",
-     "url": "https://fred.stlouisfed.org/series/DEXUSEU"
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Gucci"
     }
    ]
   },
   {
    "item": "FRED 경제통계",
    "state": "확인",
-   "note": "미국 소매판매(백만 달러): 2026-11-01 기준 748,738, 그 전(2026-10-01)에는 748,693였다.",
+   "note": "미시간대 소비자심리지수: 2026-11-01 기준 51.50, 그 전(2026-10-01)에는 48.00였다.",
    "links": [
     {
      "at": "",
      "source": "FRED 경제통계 · 세인트루이스 연방준비은행",
-     "url": "https://fred.stlouisfed.org/series/RSAFS"
+     "url": "https://fred.stlouisfed.org/series/UMCSENT"
+    }
+   ]
+  },
+  {
+   "item": "국채 수익률 곡선",
+   "state": "확인",
+   "note": "미국 국채 금리는 12/31/2026 기준 2년 4.98%, 10년 5.21%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "국채 수익률 곡선 · 미국 재무부",
+     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
     }
    ]
   }

@@ -1,31 +1,31 @@
 {
- "at": "2027-01-01T21:17+09:00",
- "by": "pltr_fin",
+ "at": "2027-01-02T17:22+09:00",
+ "by": "pltr_biz",
  "how": "self",
  "got": [
   {
-   "id": "fred",
-   "name": "FRED 경제통계",
-   "publisher": "세인트루이스 연방준비은행",
-   "fact": "미국 하이일드 회사채 가산금리: 2026-12-30 기준 3.56%, 그 전(2026-12-29)에는 3.51%였다.",
-   "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-   "why": "이 업종에 먼저 닿는 경제지표"
+   "id": "finra",
+   "name": "일별 공매도 거래량",
+   "publisher": "미국 금융산업규제국(FINRA)",
+   "fact": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 56.7%다.",
+   "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
+   "why": "하락에 거는 거래가 늘었는지"
   },
   {
-   "id": "treasury",
-   "name": "국채 수익률 곡선",
-   "publisher": "미국 재무부",
-   "fact": "미국 국채 금리는 12/30/2026 기준 2년 4.83%, 10년 5.06%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
-   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-   "why": "할인율과 경기 신호"
+   "id": "interest",
+   "name": "제품 관심도",
+   "publisher": "위키미디어 재단 조회 통계",
+   "fact": "영문 위키백과의 팔란티어 문서를 최근 4주 동안 본 횟수는 92,131회로, 한 해 전 같은 4주보다 66% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 29%p 낮다.",
+   "url": "https://en.wikipedia.org/wiki/Palantir",
+   "why": "사람들이 이 제품을 전보다 더 찾아보는지"
   },
   {
-   "id": "bls",
-   "name": "소비자물가와 고용",
-   "publisher": "미국 노동통계국(BLS)",
-   "fact": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
-   "url": "https://www.bls.gov/cpi/",
-   "why": "소비 여력과 금리 방향"
+   "id": "fedpress",
+   "name": "연준 보도자료",
+   "publisher": "미국 연방준비제도",
+   "fact": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+   "why": "정책과 감독의 움직임"
   }
  ],
  "miss": [],

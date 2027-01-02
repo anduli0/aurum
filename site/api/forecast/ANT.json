@@ -996,7 +996,7 @@
   {
    "item": "산업 동향",
    "state": "확인",
-   "note": "최근 14일 신성장(AI·전기차·우주) 산업 보도 63건 가운데 어조가 밝은 것은 10건, 어두운 것은 8건입니다. 가장 많이 다뤄진 주제는 중국으로, 전체의 13%입니다.",
+   "note": "최근 14일 신성장(AI·전기차·우주) 산업 보도 63건 가운데 어조가 밝은 것은 10건, 어두운 것은 10건입니다. 가장 많이 다뤄진 주제는 중국으로, 전체의 16%입니다.",
    "links": []
   },
   {
@@ -1012,38 +1012,38 @@
    "links": []
   },
   {
-   "item": "소비자물가와 고용",
+   "item": "연방관보",
    "state": "확인",
-   "note": "미국 소비자물가는 2026년 11월에 1년 전보다 3.7% 올랐다. 실업률은 2026년 11월 4.0%다.",
+   "note": "최근 60일 미국 연방관보에 인공지능 안전 관련 문서가 25건 실렸다. 가장 최근 것은 2026-12-29자다.",
    "links": [
     {
      "at": "",
-     "source": "소비자물가와 고용 · 미국 노동통계국(BLS)",
-     "url": "https://www.bls.gov/cpi/"
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
     }
    ]
   },
   {
-   "item": "FRED 경제통계",
+   "item": "앱 평점",
    "state": "확인",
-   "note": "변동성 지수(VIX): 2026-12-30 기준 16.82, 그 전(2026-12-29)에는 15.55였다.",
+   "note": "미국 앱스토어에서 클로드 앱의 평점은 5점 만점에 4.8점, 평가한 사람은 405,894명이다.",
    "links": [
     {
      "at": "",
-     "source": "FRED 경제통계 · 세인트루이스 연방준비은행",
-     "url": "https://fred.stlouisfed.org/series/VIXCLS"
+     "source": "앱 평점 · 애플 앱스토어",
+     "url": "https://apps.apple.com/us/app/id6473753684"
     }
    ]
   },
   {
-   "item": "연준 보도자료",
+   "item": "제품 관심도",
    "state": "확인",
-   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "note": "영문 위키백과의 클로드 문서를 최근 4주 동안 본 횟수는 167,055회로, 한 해 전 같은 4주보다 145% 많다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 182%p 높다.",
    "links": [
     {
      "at": "",
-     "source": "연준 보도자료 · 미국 연방준비제도",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Claude_%28AI%29"
     }
    ]
   }

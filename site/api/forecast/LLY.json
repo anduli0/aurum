@@ -953,7 +953,7 @@
   {
    "item": "산업 동향",
    "state": "확인",
-   "note": "최근 14일 헬스케어 산업 보도 69건 가운데 어조가 밝은 것은 9건, 어두운 것은 10건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 9%입니다.",
+   "note": "최근 14일 헬스케어 산업 보도 72건 가운데 어조가 밝은 것은 8건, 어두운 것은 13건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 15%입니다.",
    "links": []
   },
   {
@@ -975,42 +975,6 @@
    "links": []
   },
   {
-   "item": "연준 보도자료",
-   "state": "확인",
-   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
-   "links": [
-    {
-     "at": "",
-     "source": "연준 보도자료 · 미국 연방준비제도",
-     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
-    }
-   ]
-  },
-  {
-   "item": "일별 공매도 거래량",
-   "state": "확인",
-   "note": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 44.3%다.",
-   "links": [
-    {
-     "at": "",
-     "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
-     "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
-    }
-   ]
-  },
-  {
-   "item": "의약품 회수 기록",
-   "state": "확인",
-   "note": "2026년부터 지금까지 FDA에 등록된 의약품 회수는 0건이다.",
-   "links": [
-    {
-     "at": "",
-     "source": "의약품 회수 기록 · 미국 식품의약국(FDA)",
-     "url": "https://www.accessdata.fda.gov/scripts/ires/index.cfm"
-    }
-   ]
-  },
-  {
    "item": "ClinicalTrials.gov",
    "state": "확인",
    "note": "지금 참가자를 모집 중인 일라이릴리 주관 임상시험은 133건이다.",
@@ -1019,6 +983,42 @@
      "at": "",
      "source": "ClinicalTrials.gov · 미국 국립보건원(NIH)",
      "url": "https://clinicaltrials.gov/search?lead=Eli+Lilly+and+Company&aggFilters=status%3Arec"
+    }
+   ]
+  },
+  {
+   "item": "연방관보",
+   "state": "확인",
+   "note": "최근 60일 미국 연방관보에 처방약 가격 관련 문서가 19건 실렸다. 가장 최근 것은 2026-12-28자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26306/agency-information-collection-activities-submission-for-omb-review-comment-request"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 마운자로(티르제파타이드) 문서를 최근 4주 동안 본 횟수는 30,376회로, 한 해 전 같은 4주보다 32% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목과 비슷하다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Tirzepatide"
+    }
+   ]
+  },
+  {
+   "item": "연준 보도자료",
+   "state": "확인",
+   "note": "연준이 최근 30일 동안 낸 보도자료는 11건이고, 가장 최근 것은 2026-12-30자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연준 보도자료 · 미국 연방준비제도",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
     }
    ]
   }
