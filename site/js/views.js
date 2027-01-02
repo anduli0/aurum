@@ -148,8 +148,8 @@ const BAND = [['5', .5], ['10', .34], ['20', .22], ['30', .12]];  // 범위의 �
 // 목표가와 ±5·10·30% 가격, 기간 고르기, 차트
 // 시점 고르기: 열 개를 단기·중기·장기로 묶고, 고른 갈래의 시점만 보인다
 const SPAN = [['단기', ['open', 'close', '1w']], ['중기', ['1m', '3m', '6m']], ['장기', ['12m', '2y', '3y', '5y']]], FIRST = { 단기: '1w', 중기: '3m', 장기: '12m' };
-const hzPick = (f, hz) => { const has = k => f.horizons.some(x => x.hz === k && x.median != null), G = SPAN.map(([n, L]) => [n, L.filter(has)]).filter(g => g[1].length), on = G.find(g => g[1].includes(hz)) || G[0];
-  return `<div data-hzs><div class="co-sets three">${G.map(([n, L]) => `<button data-h="${L.includes(FIRST[n]) ? FIRST[n] : L[0]}" class="${n === on[0] ? 'on' : ''}">${n}</button>`).join('')}</div><div class="chips hz">${on[1].map(k => `<button data-h="${k}" class="${k === hz ? 'on' : ''}">${esc(f.horizons.find(x => x.hz === k).label)}</button>`).join('')}</div></div>`; };
+const hzPick = (f, hz) => { const H = k => f.horizons.find(x => x.hz === k), has = k => H(k)?.median != null, G = SPAN.map(([n, L]) => [n, L.filter(k => has(k) || H(k) && n === '단기')]).filter(g => g[1].some(has)), on = G.find(g => g[1].includes(hz)) || G[0]; // 시가·종가 예측은 장이 쉬는 날에도 자리를 지키고 까닭을 적는다
+  return `<div data-hzs><div class="co-sets three">${G.map(([n, L]) => `<button data-h="${has(FIRST[n]) ? FIRST[n] : L.find(has)}" class="${n === on[0] ? 'on' : ''}">${n}</button>`).join('')}</div><div class="chips hz">${on[1].map(k => has(k) ? `<button data-h="${k}" class="${k === hz ? 'on' : ''}">${esc(H(k).label)}</button>` : `<button disabled title="${esc(H(k).status || '')}">${esc(H(k).label)} <small>${esc(H(k).status || '없음')}</small></button>`).join('')}</div></div>`; };
 function targetBox(f, hz) {
   const sel = f.horizons.find(x => x.hz === hz), cur = f.currency;
   return `${sel?.median ? `<div class="tp"><div class="tp-h"><span>${esc(sel.label)} 목표가</span><b>${price(sel.median, cur)}</b><em>${chg(sel.chg)}</em>${sel.call ? `<span class="op ${{ 매수: 'up', 매도: 'down' }[sel.call] || ''}">${sel.call}</span>` : ''}</div>${sel.call ? `<p class="op-n">${esc(after(sel.label))}를 보고 담당자들이 낸 의견일 뿐이며, 사고팔라는 권유가 아닙니다.</p>` : ''}
