@@ -248,12 +248,12 @@ def judge(D, i, used, focus=None, want=None):
         cand = [insight(D, i, t) for t in ts[:3]] + [stock(D, t, k) for t in ts] + [stock(D, t) for t in ts]
     elif i.startswith("macro_"):
         cand = [macro(MACRO.get(s["title"].split(" 담당")[0].split(" 리서치")[0], "SPX")), *(macro(k) for k in ("GOLD", "KRW", "SOX", "VIX"))]
-    elif i.startswith(("industry_desk", "sector_desk")):  # 산업 동향·섹터 분석팀: 맡은 섹터의 실제 흐름
+    elif i.startswith(("industry_", "sector_desk")):  # 산업 동향·섹터 분석팀: 맡은 섹터의 실제 흐름
         import industry
         desks = ["bigtech", "semi", "growth", "consumer", "health"]
         k0 = next((k for k, n in enumerate(("빅테크", "반도체", "신성장", "소비재", "헬스케어")) if n in s["title"]), sum(map(ord, i + D.day.isoformat())) % 5)
         order = desks[k0:] + desks[:k0]
-        if i.startswith("industry_desk"):
+        if i.startswith("industry_"):
             cand = [x and {"key": "ind" + d, "mat": abs(x["net"]) > 8, "subj": f"{industry.QUERY[d][1]} 산업 동향", "pos": x["up"], "why": x["fact"], "flip": x["flip"]} for d in order for x in [industry.trend(d)]]
         else:
             cand = [x and {"key": "sec" + st_["desk"], "mat": True, "subj": f"{st_['desk_name'] if 'desk_name' in st_ else st_['desk']} 섹터 위치", "pos": x["up"], "why": x["fact"], "flip": x["flip"]}

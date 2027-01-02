@@ -137,7 +137,7 @@ def report(desk, stocks, day, S):
         out.append("## 우리가 맡은 회사에 뜻하는 것\n종목팀이 지금 보는 투자 포인트다. 위의 흐름이 이 판단을 돕는지 거스르는지 견주어 읽는다.\n" + "\n".join(link))
     title = str(d.get("claim") or d.get("topic") or f"{name} 산업의 흐름").strip().rstrip(".")
     body = f"핵심 요약: {asked(d)} {title}.\n\n" + "\n\n".join(out) + "\n\n## 출처\n"
-    return reports.publish(f"industry-{day.isoformat()}-{desk}", "industry", f"산업 리포트 · {name}", title, who, body, src, [s["ticker"] for s in mine], [], "cio", extra={"pics": (read_json(ROOT / f"{desk}.json") or {}).get("pics") or []},
+    return reports.publish(f"industry-{day.isoformat()}-{desk}", "industry", f"산업 리포트 · {name}", title, who, body, src, [s["ticker"] for s in mine], [], "industry_head" if "industry_head" in S and S["industry_head"].get("joined", "") <= day.isoformat() else "cio", extra={"pics": (read_json(ROOT / f"{desk}.json") or {}).get("pics") or []},
                            reviewer="industry_desk_f0" if "industry_desk_f0" in S else None,
                            facts=[["한두 회사의 이야기를 산업 전체의 이야기로 넓힌 것은 아닙니까?", "이 글의 근거는 여러 회사와 기관의 자료이고, 회사를 가리지 않고 센 통계를 함께 보았다.", "여러 회사와 기관"],
                                   ["과거에 비슷한 기대가 어떻게 끝났는지 적었습니까?", "비슷한 과거와 그 결말을 따로 한 절로 적었다.", "과거"]])

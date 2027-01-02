@@ -1454,8 +1454,9 @@ def industry_work(D):
     S = D.S
     if D.wd >= 5:
         return
-    for room, tag, boss in (("industry_desk", "산업 동향", "cio"), ("sector_desk", "섹터 분석", "cio"), ("ta_desk", "기술적 분석", "qh"), ("quant_room", "계량 분석", "qh")):
-        team = [i for i in S if S[i]["room"] == room]
+    ih = "industry_head" if "industry_head" in S else "cio"  # 산업과장이 오면 두 팀은 과장에게 보고한다
+    for room, tag, boss in (("industry_desk", "산업 동향", ih), ("sector_desk", "섹터 분석", ih), ("ta_desk", "기술적 분석", "qh"), ("quant_room", "계량 분석", "qh")):
+        team = [i for i in S if S[i]["room"] == room and S[i]["rank"] != "과장"]
         if not team:
             continue
         lead = next((i for i in team if S[i]["rank"] in ("팀장", "수석 애널리스트")), team[0])
@@ -1476,6 +1477,12 @@ def industry_work(D):
         if j and boss in S and D.free(lead, m, m + 6) and D.free(boss, m, m + 6):
             ok = D.ok(lead, boss, f"{tag} 보고")
             D.add(m, "report", lead, boss, f"{tag} 보고", dur=6, dlg=habits.receive(S[boss], [["A", j["why"]], ["A", j["pos"] if isinstance(j["pos"], str) else j["pos"][0]], ["B", "종목팀에는 넘겼습니까?"], ["A", ("해당 종목 수석들에게 쪽지로 넘겼습니다. " if boss == "qh" else "해당 과장과 수석들에게 쪽지로 넘겼습니다. ") + j["flip"]], ["B", "좋습니다. 데일리에 넣읍시다." if ok else "한 줄이 모자랍니다. 근거를 더 붙여 다시 오세요."]]))
+    if ih != "cio":
+        j, m = council.judge(D, ih, set()), 11 * 60 + 45
+        if j and "cio" in S and D.free(ih, m, m + 6) and D.free("cio", m, m + 6):
+            ok, pos = D.ok(ih, "cio", "산업과 보고"), j["pos"] if isinstance(j["pos"], str) else j["pos"][0]
+            D.add(m, "report", ih, "cio", "산업과 종합 보고", dur=6, dlg=habits.receive(S["cio"], [["A", j["why"]], ["A", pos], ["B", "어느 데스크와 맞춰 봤습니까?"], ["A", "해당 과장들과 오전에 맞춰 봤고, 다르게 보는 곳은 따로 적었습니다."]]))
+            D.add(m + 6, "approve" if ok else "reject", "cio", ih, "좋습니다. 데일리에 한 줄 넣죠." if ok else "데스크마다 말이 다릅니다. 한 번 더 맞춰 오세요.", dur=2)
     R = industry.sector(D.soc.stocks)
     if len(R) >= 2 and any(S[i]["room"] == "sector_desk" for i in S):
         D.notices.append({"t": at(D.day, 11 * 60 + 40), "cat": "섹터", "title": f"[섹터] 20일 기준 가장 앞선 섹터는 {R[0]['name']}, 가장 뒤진 섹터는 {R[-1]['name']}", "body": " / ".join(f"{x['rank']}. {x['name']} {x['ex20']:+.1f}%p" for x in R) + " (S&P 500 대비 초과 수익)"})

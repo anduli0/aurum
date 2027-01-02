@@ -21,7 +21,7 @@ def last_business_day(d):
 
 def regular(day):
     """그날의 정기 회의 [(제목, 시작 분, 길이, 주재, 방, 참석)]."""
-    wd, heads = day.weekday(), ["head_bigtech", "head_growth", "head_consumer", "head_health", "head_semi", "head_macro"]
+    wd, heads = day.weekday(), ["head_bigtech", "head_growth", "head_consumer", "head_health", "head_semi", "head_macro", "industry_head"]
     labs, out = [f"lab_{i}" for i in range(9)], []
     if wd == 0:
         out.append(("정기 간부회의", 10 * 60 + 55, 30, "chairman", "exec_meeting", ["vc", "cio", "ce", "qh", "hr_0", "audit_head", "lab_head"]))

@@ -377,7 +377,7 @@ def brief(day=None):
             me["can_build"] = {"rooms": {r["id"]: f"{r['name']}, 지난 닷새에 가장 붐빈 때 {max(x for _, x in C[r['id']])}명" if r["id"] in C else r["name"] for r in (fl_ or {"rooms": []})["rooms"] if r["type"] in ("team", "pantry", "meeting", "lounge")}, "지금 하는 공사": [p["name"] for p in works.ledger() if not p["done"]]}
         if can_reform(S[g]):
             import reform
-            me["can_reform"] = {"지금 마지막 결재자": {n: reform.signer(k, "cio" if k != "quant" else "qh", day) for k, n in reform.DOCS.items()}, "요즘 의결한 것": [f"{x['date']} {x['name']} {'의결' if x['ok'] else '부결'}" for x in reform.ledger()[-5:]], "팀마다 사람 수": dict(sorted(((r, sum(s["room"] == r for s in S.values())) for r in {s["room"] for s in S.values() if not s.get("branch")}), key=lambda kv: -kv[1])[:16])}
+            me["can_reform"] = {"지금 마지막 결재자": {n: reform.signer(k, "qh" if k == "quant" else "industry_head" if k == "industry" and "industry_head" in S else "cio", day) for k, n in reform.DOCS.items()}, "요즘 의결한 것": [f"{x['date']} {x['name']} {'의결' if x['ok'] else '부결'}" for x in reform.ledger()[-5:]], "팀마다 사람 수": dict(sorted(((r, sum(s["room"] == r for s in S.values())) for r in {s["room"] for s in S.values() if not s.get("branch")}), key=lambda kv: -kv[1])[:16])}
         if g == "hr_0" and day.weekday() == 4:
             A_ = st.get("agents") or {}
             me["staffing_task"] = {"요즘 떠난 사람": sum(m["kind"] == "계약 종료" and (day - dt.date.fromisoformat(m["decided"])).days < 30 for m in people_.ledger()), "낸 결과가 나쁜 사람": [{"id": i, "title": S[i]["title"], "통과": a["ok"], "반려": a["no"], "평판": round(a["rep"])} for i, a in sorted(A_.items(), key=lambda kv: kv[1]["ok"] - kv[1]["no"]) if i in S and a["no"] > a["ok"]][:12]}
