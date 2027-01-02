@@ -221,6 +221,64 @@ class BusinessTest(unittest.TestCase):
             self.assertIsNone(business.verify({**w, "read": "매출이 30% 는다."})[0])  # 판단에 숫자를 지어내지 않는다
 
 
+class NewsroomTest(unittest.TestCase):
+    """사업 자료는 회사와 당국이 직접 낸 원문에서 시작하고, 나온 날을 안다."""
+    def test_every_stock_has_an_official_channel(self):
+        import newsroom
+        from common import COMPANY, read_json
+        T = {s["ticker"] for s in read_json(COMPANY / "universe.json")["stocks"]}
+        self.assertEqual((T - set(newsroom.FEED), T - set(newsroom.HOME)), (set(), set()))
+
+    def test_lists_are_read(self):
+        import newsroom
+        rss = '<?xml version="1.0" encoding="utf-8"?><rss><channel><item><title>A &amp; B</title><link>https://x/1</link><pubDate>Thu, 17 Dec 2026 16:01:00 -0500</pubDate></item></channel></rss>'
+        self.assertEqual(newsroom.read_feed(rss), [("2026-12-17", "A & B", "https://x/1")])
+        page = '<p>Dec 5, 2026</p><a href="/news/one-two"><h3>The first long headline</h3></a><p>04 December 2026</p><a class="b" href="/news/three-four">Read more</a><a href="/news/no-date">The third long headline</a>'
+        self.assertEqual(newsroom.read_page(page, "https://x/news", r"/news/[a-z-]+"), [("2026-12-05", "The first long headline", "https://x/news/one-two"), ("2026-12-04", "three four", "https://x/news/three-four")])
+
+    def test_grades(self):
+        import newsroom
+        for u, g in (("https://nvidianews.nvidia.com/a", "원문"), ("https://www.prnewswire.com/a", "원문"), ("https://www.fda.gov/a", "원문"), ("https://finviz.com/a", "옮김"), ("https://notnvidia.com/a", "보도"), ("https://www.cnbc.com/a", "보도")):
+            self.assertEqual(newsroom.grade("NVDA", u), g, u)
+
+    def test_dates_are_found_on_the_page(self):
+        import business
+        for x in ("<time>2026-10-29T16:00Z</time>", "October 29, 2026", "Oct. 29, 2026", "29 October 2026", "29-Oct-2026", "October 29<sup>th</sup>, 2026", "10/29/2026", '<script>{"datePublished":"2026-10-29"}</script>', "2026년 10월 29일"):
+            self.assertTrue(business.dated(x, "2026-10-29"), x)
+        self.assertFalse(business.dated("October 2, 2026 and 2026-10-2", "2026-10-29"))
+        self.assertFalse(business.dated("October 29, 2026", "2026-10-2"))
+        self.assertTrue(business.dated("Published in October 2026", "2026-10"))
+
+    def test_check_keeps_only_dated_originals(self):
+        import business
+        import sources
+        from common import now_kst
+        d, out = now_kst().date().isoformat(), {}
+        w = {"part": "tech", "at": d, "fact": "새 칩은 72GB 메모리를 쓴다.", "read": "공급이 먼저 풀려야 한다.", "name": "발표", "publisher": "회사", "url": "https://nvidia.com/a", "seen": ["Rubin", "memory"]}
+        I = [w, {**w, "url": "https://finviz.com/a"}, {k: v for k, v in w.items() if k != "at"}, {**w, "at": "2020-01-02"}]
+        with mock.patch.object(business, "read_json", lambda p: {"items": I} if p.parent == business.DECIDE else None), mock.patch.object(business, "write_json", lambda p, x: out.update(x)),                 mock.patch.object(sources, "_open_public", lambda u: f"<time>{d}</time><p>The Rubin chip has 72 GB of memory.</p>"):
+            bad = [e for _, e in business.check({"ticker": "NVDA", "desk": "semi", "team": ["a", "b", "c"]})]
+        self.assertEqual(([x["url"] for x in out["items"]], len(bad)), ([w["url"]], 3))
+
+    def test_fresh_and_fitting_sources_come_first(self):
+        import datetime as dt
+        import business
+        from common import now_kst
+        d = lambda n: (now_kst().date() - dt.timedelta(days=n)).isoformat()
+        x = lambda part, at, url: {"part": part, "at": at, "fact": url, "read": "본다", "name": "가", "publisher": "나", "url": url, "on": d(0), "by": "b", "h": url}
+        I = [x("sells", d(300), "https://nvidia.com/old"), x("sells", d(5), "https://www.cnbc.com/new"), x("sells", d(40), "https://nvidia.com/q"), x("people", d(3), "https://nvidia.com/love"), x("people", d(50), "https://www.cnbc.com/survey"), x("tech", d(300), "https://nvidia.com/t"), x("rival", d(400), "https://www.cnbc.com/r"), {**x("boss", d(1), "https://nvidia.com/b"), "at": ""}]
+        gone = x("people", d(1), "https://www.cnbc.com/withdrawn")
+        with mock.patch.object(business, "read_json", lambda p: {"items": I if p.parent == business.DECIDE else [gone, *I]}), mock.patch.object(business, "_hash", lambda w: w["h"]):
+            L = business.load({"ticker": "NVDA", "desk": "semi"})
+            self.assertEqual([y["url"] for y in L["sells"]], ["https://nvidia.com/q", "https://www.cnbc.com/new"])  # 반년 지난 것은 새것이 있으면 쓰지 않는다
+            self.assertEqual(L["people"][0]["url"], "https://www.cnbc.com/survey")  # 고객 반응은 회사 밖의 눈이 먼저
+            self.assertTrue(L["tech"][0]["stale"])
+            self.assertFalse({"rival", "boss"} & set(L))  # 한 해가 지난 것, 날짜를 모르는 것
+            W = " ".join(business.weak({"ticker": "NVDA", "desk": "semi"}))
+        self.assertIn("반년이 지난 것뿐", W)
+        self.assertIn("경쟁: 비었음", W)
+
+
 class StatementTest(unittest.TestCase):
     """발언은 건수가 아니라 내용과 힘, 번지는 곳으로 본다."""
     X = {"at": "2027-01-04", "said": "반도체 관세를 25%로 올리겠다고 했다.", "claim": "관세를 실제로 올리겠다는 말", "aim": "협상 상대를 움직이려는 말로 본다", "power": "결정권", "did": "실행", "scope": "경제 전체", "power_why": "관세는 행정명령으로 정할 수 있다",

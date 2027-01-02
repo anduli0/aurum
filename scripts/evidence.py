@@ -149,7 +149,15 @@ def build(s):
             row("오너 활동", "일부 확인", (f"한 해 자사주 매입 {won(m['buyback'], c)}. " if "buyback" in m else "") + rep("오너 활동") + " 내부자 거래 신고 원문은 보지 못했다.", "오너 활동"),
             row("신기술·산업", "확인" if "rd" in m else "일부 확인", (f"연구개발비 {won(m['rd'], c)}, 매출의 {m['rd_r']:.1f}%. " if "rd" in m else "연구개발비를 따로 밝히지 않는다. ") + rep("신기술·산업"), "신기술·산업"),
             row("가이던스와 실적", "일부 확인", q + " " + rep("실적·가이던스") + " 회사가 낸 전망 원문은 보지 못했다.", "실적·가이던스"),
-            next((row("공시·트렌드", "확인", x["fact"]) | {"links": [link(x)]} for x in sources.load(t) if x["id"] == "sec"), row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다."))] + business.rows(s) + beyond(s) + more(t)
+            next((row("공시·트렌드", "확인", x["fact"]) | {"links": [link(x)]} for x in sources.load(t) if x["id"] == "sec"), official(t) or row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다."))] + business.rows(s) + beyond(s) + more(t)
+
+
+def official(t):
+    """회사가 직접 낸 발표. 아직 받은 것이 없으면 None"""
+    import newsroom
+    L = newsroom.load(t, (now_kst().date() - dt.timedelta(days=30)).isoformat())
+    return {"item": "공시·트렌드", "state": "확인" if L[0]["body"] else "일부 확인", "note": f"회사와 당국이 최근 30일 동안 직접 낸 발표와 기록은 {len(L)}건이고, 가장 최근 것은 {int(L[0]['at'][5:7])}월 {int(L[0]['at'][8:])}일 {L[0]['who']}에서 나왔다.",
+            "links": [{"at": x["at"], "source": x["who"], "url": x["url"]} for x in L[:3]]} if L else None
 
 
 def link(x):

@@ -2048,6 +2048,7 @@ def simulate(day, roster, stocks, cut=None):
     watch_.fill(D)
     weekend_work(D)
     watch_.work(D)
+    watch_.ring(D)
     weekend_off(D)
     attend.step(D)
     if D.wd == 5:  # 토요일: 나온 사람들끼리 일하고 쉰다

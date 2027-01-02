@@ -281,6 +281,7 @@ def brief(day=None):
     talk_, rec_ = target.tasks(stocks, house.collect(day)), house.record(stocks)  # 퀀트가 볼 종목팀의 목표가, 만기가 온 목표가의 성적
     W = (read_json(DATA / "society" / "state.json") or {}).get("weekend") or {}
     on_ = {i: W["why"].get(i) for i in W.get("days", {}).get(day.isoformat(), [])}  # 오늘 나온 주말 근무자와 까닭
+    on_.update({c["who"]: f"당직이 전화로 불렀다. 집에서 메신저로 일한다: {c['what']}" for c in __import__("duty").calls(day.isoformat())})
     out = ROOT / "brief" / day.isoformat()
     n = 0
     import issues
@@ -396,6 +397,7 @@ def todo(day=None, limit=None, night=False):
     out_today = attend.load(day)
     out, score, hour = [], {}, now_kst().strftime("%Y%m%d%H")
     duty = ((read_json(ROOT.parent / "society" / "state.json") or {}).get("weekend") or {}).get("days", {}).get(day.isoformat()) if day.weekday() >= 5 else None  # 주말에는 HR이 부른 사람만 에이전트가 돈다
+    duty = duty and [*duty, *(c["who"] for c in __import__("duty").calls(day.isoformat()))]  # 당직이 급히 부른 사람도
     kind = lambda i: "aurum-exec" if S[i]["rank"] in EXEC else "aurum-lead" if S[i]["rank"] in LEAD else "aurum-staff"
     for p in sorted((ROOT / "brief" / day.isoformat()).glob("*.json")):
         i = p.stem

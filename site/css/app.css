@@ -799,7 +799,8 @@ body.vv-off { translate: 0 var(--vvy, 0px); }
 .tp > div b { font-size: 30px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .tp > div em { font-style: normal; }
 .tp dl { display: grid; grid-template-columns: auto auto; gap: 4px 14px; margin: 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.tp dt { color: var(--dim); }
+.tp dt { color: var(--dim); } .tp dt i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.prose .tp { line-height: 1.5; }
 .tp dd { margin: 0; white-space: nowrap; }
 .hv ul { list-style: none; margin: 0; padding: 0 16px 6px; }
 .hv li { padding: 12px 0; border-top: 1px solid var(--line); }

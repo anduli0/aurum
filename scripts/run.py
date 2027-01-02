@@ -81,10 +81,14 @@ def main(offline=False):
         import industry
         step("산업 보도 흐름 집계", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", industry.collect)
         import sources
+        import newsroom
+        step("회사 공식 발표 확인", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: len(newsroom.collect(stocks)["ok"]), only=True)
         import statements
+        import duty
         step("발언 원문 대조", "sns_0", "sns_desk", lambda: len(statements.check()), only=True)
         import business
         step("사업 자료 원문 대조", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: business.collect(stocks), only=True)
+        step("주말 비상 호출 확인", "admin_0", "server_room", lambda: duty.watch(t0, stocks), only=True)
         step("담당자별 자료 조사", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: sources.collect(stocks))
         step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
         import watchers

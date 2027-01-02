@@ -13,8 +13,12 @@ import io
 import ipaddress
 import json
 import os
+import pathlib
 import re
+import shutil
 import socket
+import subprocess
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -305,7 +309,16 @@ def _open_public(url):
     if not ok(url):
         raise ValueError("공개 https 주소가 아님")
     with urllib.request.build_opener(Same).open(urllib.request.Request(url, headers=UA), timeout=20) as r:
-        return r.read(3_000_000).decode("utf-8", "replace")
+        b = r.read(3_000_000)
+        if b[:5] != b"%PDF-":
+            return b.decode("utf-8", "replace")
+        b += r.read(40_000_000)
+    if not shutil.which("pdftotext"):
+        raise ValueError("PDF 를 읽는 도구(pdftotext)가 없음")
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d) / "a.pdf"
+        p.write_bytes(b)
+        return html.escape(subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(p), "-"], capture_output=True, timeout=60, check=True).stdout.decode("utf-8", "replace"))
 
 
 def numbers(t):
@@ -316,6 +329,9 @@ def verify(w):
     """에이전트가 찾아온 웹 자료를 원문과 대조한다. 통과하면 정리한 자료를, 아니면 이유를 돌려준다."""
     if not isinstance(w, dict) or not all(str(w.get(k, "")).strip() for k in ("name", "publisher", "url", "fact")):
         return None, "형식이 맞지 않음"
+    import newsroom
+    if newsroom.grade("", str(w["url"])) == "옮김":
+        return None, "남의 글을 옮긴 곳"
     fact = str(w["fact"])[:300]
     try:
         page = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", _open_public(str(w["url"])))))

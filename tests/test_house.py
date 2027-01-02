@@ -282,6 +282,35 @@ class DutyTest(unittest.TestCase):
         self.assertFalse({*a, *b} & set(duty.pick(D, "2027-01-16", set())) & {i for i in S if len([j for j in P[next(p for p, ids in P.items() if i in ids)] if S[j]["rank"] not in duty.TOP]) > 6})  # 적게 선 사람부터
 
 
+class CallTest(unittest.TestCase):
+    """쉬는 날 급한 일이 나면 당직이 담당자를 부른다. 일이 실제로 끝나야 끝났다고 답한다."""
+    def test_called_once_and_done_only_with_proof(self):
+        import datetime as dt
+        import business
+        import duty
+        import newsroom
+        import statements
+        from common import COMPANY, KST, read_json
+        from unittest import mock
+        stocks = read_json(COMPANY / "universe.json")["stocks"]
+        s = next(x for x in stocks if x["ticker"] == "TSLA")
+        box, biz = {}, {"items": [{"h": "a", "on": "2027-01-09", "fact": "옛것"}]}
+        real = read_json
+        st = {"weekend": {"days": {"2027-01-10": ["comp_1"]}, "why": {"comp_1": "주말 당직 (9F)"}}}
+        rd = lambda p: box.get("v") if p == duty.CALLS else st if p.name == "state.json" else biz if p.parent == business.ROOT else real(p)
+        news = lambda t, since="": [{"at": "2027-01-09", "title": "Tesla Fourth Quarter 2026 Production, Deliveries", "url": "https://x/1", "who": "테슬라"}, {"at": "2027-01-09", "title": "Tesla opens a cafe", "url": "https://x/2", "who": "테슬라"}] if t == "TSLA" else []
+        at = lambda h, d=10: dt.datetime(2027, 1, d, h, 0, tzinfo=KST)
+        with mock.patch.object(duty, "read_json", rd), mock.patch.object(duty, "write_json", lambda p, v: box.update(v=v)), mock.patch.object(newsroom, "load", news), mock.patch.object(statements, "load", lambda: {}):
+            self.assertEqual(duty.watch(at(8), stocks), 0)        # 당직이 나오기 전
+            self.assertEqual(duty.watch(at(13, 11), stocks), 0)   # 평일
+            self.assertEqual((duty.watch(at(13), stocks), duty.watch(at(14), stocks)), (1, 0))  # 같은 일로 두 번 부르지 않는다
+            c = duty.calls("2027-01-10")[0]
+            self.assertEqual((c["who"], c["duty"], "done" in c), (s["team"][2], "comp_1", False))
+            biz["items"].insert(0, {"h": "b", "on": "2027-01-10", "fact": "인도량은 1대다"})
+            self.assertEqual(duty.watch(at(15), stocks), 1)
+            self.assertEqual(duty.calls("2027-01-10")[0]["done"]["fact"], "인도량은 1대다")
+
+
 class RemarkFitTest(unittest.TestCase):
     """공지의 댓글은 그 팀에 맞는 말이다."""
     def test_queue_talk_only_where_people_queue(self):
