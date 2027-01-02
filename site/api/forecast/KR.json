@@ -413,17 +413,12 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 27억 달러. 최근 14일 관련 보도 2건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 27억 달러. 최근 14일 관련 보도 1건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-30T02:06+00:00",
      "source": "scanx.trade",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMGtBazRJYUdMcXdJSlFNX01MVXB0YlRINUIyQlNyZTY2eXFaNlVwS3Z2V3pVdVk5SGhiQ0J4NFgtdWU1U0g2S294QVBHbFNXdzZBY3ZORFd4eTNXUk9FN1JxbG1xX1lnMnhieDRTbXgwUTZKbVJGNEtfVzNMekZFTG1LaTA0bElZQmlnVzRwUlQxTmpncVh0YkFsZ09CSXRqc2N6NmtwNGJhZGFIanl5Wjd0bkhTMzl5WUtZ?oc=5"
-    },
-    {
-     "at": "2026-12-29T18:21+00:00",
-     "source": "MarketBeat",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWjBSMmhkQWlpenhmcXFFNGd2TmlqR0lFODNFbXFvdEdYNmtsdnBCTEs3cUthVGNfZHRYMzRfVTFscUh1S2NFakN6MG5iV3VRVmtvWXRpX1lfTHFaVUwwUEJBUGRmMk1CUUdGNUEwSElpdzNDd1hWRXh1R1R6Unl3U281alpmOEFNYlZSMGEwTWcxZkxlNHFydTF4bHdfTTZkN2lHLVEtMXJxYUdyUV9abTNpRndDZW1WVnc?oc=5"
     }
    ]
   },
@@ -446,13 +441,13 @@
    "links": [
     {
      "at": "2026-12-31T17:17+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU2s1cjlxQmVsWVZWU2tQM0o4RVVOT0hZZ3BkdUZLUHRpUG5jRzNERFBfQ09pdmt1LVR6S1ppamFubFpuSkpZejFHZDIxZUtneXVlWU1WOEdrNDVJWDUzRnVZQzNMcWtFdS1SZ1E2eDZyZlNlYVJUUFIwcGdwMzRVcmxoeWNtTE40OEdtUzhZaFV4YnhOd0ZzZmFMc0h2d3FvMmlj?oc=5"
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNVEt3WF9KdGQxd0owNGE3VDA4eFRwWFBiMXZyR3JwX3gzMG50TnRpM080SDlESGZORHdDMmh6Umhjd19ZWHlLNks0eW9ucG1RcEVJWFpZR1JWSE1EbHNabXFPSlpXMDBUYmhLM1ZwU2FUUklNWnhJdi1GZmNTUkxIVy05Y253SThkUDhqXzVHWWdrbVJpNFdIZkZENU1Ubjdqd3B3cjE5dUlPNVNuRy1CVzVLMDVic1BNeW5QZ2hXTjVDR2thU2NFWjRyTkJRUHRaQkJVenFDdy0tS3BrdlFORDBXQjI0N3NwYldiSXpmTE5kMVRzNmVCbm0xSEVIc3lqSTdZNlBIOVBybC1XUnlRdw?oc=5"
     },
     {
      "at": "2026-12-31T17:17+00:00",
-     "source": "24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORk90V3pxa0g1ZnlaSnJPck8ta0NFQ3h5TWUzejJSWU1HN2FwWEtCaTNxTVVrREMyRWFGdTRCYTVQeTl0Yy1jSXR4c3lmU2lWT0N4NEZId3E0RWxBWG9WWFZER0pZTVpjVnh3Vm5xcVVDR1JBdXpMNHg5QTQtY1NUWkxZbU1xOU56aTBBbkgwMDdad1ZUVllqbHozdlpMS3NPMUt0ZUdtazBBZ25aMjF5bGVxdlNDaHQxcGg3b2pNZW90OXhZOWZ0ZlpFMkZ0dWw5MUVGWWluR2ZEUkRiYkZGZ2xB?oc=5"
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU2s1cjlxQmVsWVZWU2tQM0o4RVVOT0hZZ3BkdUZLUHRpUG5jRzNERFBfQ09pdmt1LVR6S1ppamFubFpuSkpZejFHZDIxZUtneXVlWU1WOEdrNDVJWDUzRnVZQzNMcWtFdS1SZ1E2eDZyZlNlYVJUUFIwcGdwMzRVcmxoeWNtTE40OEdtUzhZaFV4YnhOd0ZzZmFMc0h2d3FvMmlj?oc=5"
     },
     {
      "at": "2026-12-31T12:29+00:00",
@@ -464,7 +459,7 @@
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 46건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 45건으로 흐름만 봤다.",
    "links": []
   },
   {

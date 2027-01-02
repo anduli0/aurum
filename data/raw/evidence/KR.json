@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T15:06+09:00",
+ "at": "2027-01-02T11:12+09:00",
  "fin": {
   "quarterlyOperatingCashFlow": [
    [
@@ -592,17 +592,12 @@
  },
  "news": {
   "오너 활동": {
-   "n": 2,
+   "n": 1,
    "links": [
     {
      "at": "2026-12-30T02:06+00:00",
      "source": "scanx.trade",
      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMGtBazRJYUdMcXdJSlFNX01MVXB0YlRINUIyQlNyZTY2eXFaNlVwS3Z2V3pVdVk5SGhiQ0J4NFgtdWU1U0g2S294QVBHbFNXdzZBY3ZORFd4eTNXUk9FN1JxbG1xX1lnMnhieDRTbXgwUTZKbVJGNEtfVzNMekZFTG1LaTA0bElZQmlnVzRwUlQxTmpncVh0YkFsZ09CSXRqc2N6NmtwNGJhZGFIanl5Wjd0bkhTMzl5WUtZ?oc=5"
-    },
-    {
-     "at": "2026-12-29T18:21+00:00",
-     "source": "MarketBeat",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWjBSMmhkQWlpenhmcXFFNGd2TmlqR0lFODNFbXFvdEdYNmtsdnBCTEs3cUthVGNfZHRYMzRfVTFscUh1S2NFakN6MG5iV3VRVmtvWXRpX1lfTHFaVUwwUEJBUGRmMk1CUUdGNUEwSElpdzNDd1hWRXh1R1R6Unl3U281alpmOEFNYlZSMGEwTWcxZkxlNHFydTF4bHdfTTZkN2lHLVEtMXJxYUdyUV9abTNpRndDZW1WVnc?oc=5"
     }
    ]
   },
@@ -611,13 +606,13 @@
    "links": [
     {
      "at": "2026-12-31T17:17+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU2s1cjlxQmVsWVZWU2tQM0o4RVVOT0hZZ3BkdUZLUHRpUG5jRzNERFBfQ09pdmt1LVR6S1ppamFubFpuSkpZejFHZDIxZUtneXVlWU1WOEdrNDVJWDUzRnVZQzNMcWtFdS1SZ1E2eDZyZlNlYVJUUFIwcGdwMzRVcmxoeWNtTE40OEdtUzhZaFV4YnhOd0ZzZmFMc0h2d3FvMmlj?oc=5"
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNVEt3WF9KdGQxd0owNGE3VDA4eFRwWFBiMXZyR3JwX3gzMG50TnRpM080SDlESGZORHdDMmh6Umhjd19ZWHlLNks0eW9ucG1RcEVJWFpZR1JWSE1EbHNabXFPSlpXMDBUYmhLM1ZwU2FUUklNWnhJdi1GZmNTUkxIVy05Y253SThkUDhqXzVHWWdrbVJpNFdIZkZENU1Ubjdqd3B3cjE5dUlPNVNuRy1CVzVLMDVic1BNeW5QZ2hXTjVDR2thU2NFWjRyTkJRUHRaQkJVenFDdy0tS3BrdlFORDBXQjI0N3NwYldiSXpmTE5kMVRzNmVCbm0xSEVIc3lqSTdZNlBIOVBybC1XUnlRdw?oc=5"
     },
     {
      "at": "2026-12-31T17:17+00:00",
-     "source": "24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORk90V3pxa0g1ZnlaSnJPck8ta0NFQ3h5TWUzejJSWU1HN2FwWEtCaTNxTVVrREMyRWFGdTRCYTVQeTl0Yy1jSXR4c3lmU2lWT0N4NEZId3E0RWxBWG9WWFZER0pZTVpjVnh3Vm5xcVVDR1JBdXpMNHg5QTQtY1NUWkxZbU1xOU56aTBBbkgwMDdad1ZUVllqbHozdlpMS3NPMUt0ZUdtazBBZ25aMjF5bGVxdlNDaHQxcGg3b2pNZW90OXhZOWZ0ZlpFMkZ0dWw5MUVGWWluR2ZEUkRiYkZGZ2xB?oc=5"
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU2s1cjlxQmVsWVZWU2tQM0o4RVVOT0hZZ3BkdUZLUHRpUG5jRzNERFBfQ09pdmt1LVR6S1ppamFubFpuSkpZejFHZDIxZUtneXVlWU1WOEdrNDVJWDUzRnVZQzNMcWtFdS1SZ1E2eDZyZlNlYVJUUFIwcGdwMzRVcmxoeWNtTE40OEdtUzhZaFV4YnhOd0ZzZmFMc0h2d3FvMmlj?oc=5"
     },
     {
      "at": "2026-12-31T12:29+00:00",
@@ -641,5 +636,5 @@
    "links": []
   }
  },
- "news_n": 46
+ "news_n": 45
 }

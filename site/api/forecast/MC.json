@@ -466,8 +466,13 @@
   {
    "item": "미시 Risk·시나리오",
    "state": "확인",
-   "note": "과거 최악의 한 달은 -29.6%, 하위 1% 충격은 -17.9%다. 규제·소송 보도 2건.",
+   "note": "과거 최악의 한 달은 -29.6%, 하위 1% 충격은 -17.9%다. 규제·소송 보도 3건.",
    "links": [
+    {
+     "at": "2027-01-01T07:29+00:00",
+     "source": "Luxus Plus",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVzJyV2JCdVc5NnppVWJ0bDExUFNVRHMyTy1ybmNkMm95eHpSRTlzNVBkV3lYV2RmWDRhc3NvRXNmVmdYWWVYRVY4WGRxVGJLbGVnN3g5Q3dNcFBzLUJRMjNSOS1ybExxYWVJbDlpemhpcGdiRm5EdUYtZFlQMjlEaV94b0I4MmRBSS1TWG1mdjY0dzlFQlNTZDF2RWswMm9JTUk4OGxaWTBkSWlBT3J5UlZ5SnJJYUU2czFhbm1mVmNqeTRBLWt4TjQ1cWNGNGhfNnpVdVBuVkxPTThk?oc=5"
+    },
     {
      "at": "2026-12-31T12:58+00:00",
      "source": "Quartz",
@@ -483,17 +488,17 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 16억 유로. 최근 14일 관련 보도 17건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 16억 유로. 최근 14일 관련 보도 15건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
+    {
+     "at": "2027-01-01T16:11+00:00",
+     "source": "AD HOC NEWS",
+     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOSFNqY1dpS1ptY2RfUklFbWRDMzJYOWJHc2lqR09CMmc0Y0tHOExDUUYxeG9wWGFIbXlJd05sbElLRVI5Tl9QSWltTlVxN1UtVjFlQVlaaTdNT3F1SWdwZkt0VFQ3WDZELWVFdnA0b3dpYlZxeUFMNkZ0U3FtT05vS0FwUGZ0NmxNeklHR0ZtOHNtVTRza3dyWUxNcDZMQWZuRTNoRnJmQUcyMWpCeTRJZW5wVEJ3X09LZnVCN2Zyd1dTMFBUSzBFTFcyckRxU0w3UV90YjZpdVBmQTdhUXJpc1NIa2xfU0J1dExEMUVVZXQyZHpsa3poM1l4bmdHZw?oc=5"
+    },
     {
      "at": "2026-12-31T19:11+00:00",
      "source": "Billionaires.Africa",
      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWjZnZEJHXzFjV04yOC1jN1ljYlhqNHlUM3BJVEVYVWQ5OThTRm9QZURjTm1Hakc4TUxvc3ZCUG14UUZncmVXMzljRDFhY0ppWDhZekZqN3N2Y1QwVEtLdmZZand2WW1VT1pnb1o0RFQ2NHpYekJud0EwYUEzMGhBaFZPWmQ3cGxzZTZ6YmNKRGlqZ1lrRDZYSmFvRDdnMVF4Ump4ZGRNYjZQZnVUYnhxYnF2c2MxUGpiM2NwSnVnV3dsaVdJT0Jxeg?oc=5"
-    },
-    {
-     "at": "2026-12-31T12:52+00:00",
-     "source": "AD HOC NEWS",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPa1lIanVLcFhXbElHU0Rjb2Z4akNsNnZpS1VNdkRTQi1XYVNzSV9MQU5WMXo3QndacmlDR3k5a0podTBBUC1nOHNDd1F2eTFMRGRsdWFOekp3cVNOUDVrRTh4cWMzMVhHNnhxbHg5RGFtOWFoZjh3czBSWVNvcGF1LVF5MUlPVFdKY1VVS0NjU3V3bjJoU0lqLTZ0WWVzR1pnVHVua2hhNG5lcENVUy1nZjNubUFkY1U2ZEEwV0hEellIY3FBU2F3SjBhYzh1MFNiV21QdWFFeDZzdko5WVdPYkJn?oc=5"
     },
     {
      "at": "2026-12-31T10:54+00:00",
@@ -517,29 +522,29 @@
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "분기 수치는 제공처에 없다. 최근 14일 관련 보도 3건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "분기 수치는 제공처에 없다. 최근 14일 관련 보도 4건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
-     "at": "2026-12-29T08:00+00:00",
+     "at": "2026-12-30T17:51+00:00",
      "source": "StockInvest.us",
      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1fSlg1V2N5bi1SanBQeWw0bDdnTllvanZZbUpwNnR2UkVSNl95YWlKTDR5UWpTTXVicG5BS1FhUTFvYXZXWE14cmxR?oc=5"
+    },
+    {
+     "at": "2026-12-30T08:00+00:00",
+     "source": "StockInvest.us",
+     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5WTVZHMWlHazh6Vm92QnhfQTI3ZURnS2Z6VDBmUlg2dk8yRzBsdWNVVWdjX1ZUUUlLQm1VX2dHNG9oWnNabVZTRllB?oc=5"
     },
     {
      "at": "2026-12-24T17:59+00:00",
      "source": "TipRanks",
      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90djlUWkhFdXlEWGpZaXhaWnlmSDBScjE4dkJScUo5azBjcnoyOW9DaFNiaUdicEFDd3h3YlFlVmwyc1BkYnJrXzlPblFQV0lvZ2J2eE1vaXUyQQ?oc=5"
-    },
-    {
-     "at": "2026-12-22T08:00+00:00",
-     "source": "Simply Wall St",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeExnbnpTZ0theS1XN2RLQWU5TVFrZDVWSmlIR1ZCam9SNDRsd0p4TnJ0RTBwLUltVVlEcXc2U2NxMnZET3dDVFdjSVljcTNjUnRfQmQ1MUtCRDZpcXdwRUt4MHVFc19UczBJVmt1UWRPb2VnQWVDMlM1eTBpQVFvajdzRWZJT1laNlZOS3RqNVNtQ1NkXzZEUDhQd0NfRk1tTXhROWtlRFozWUw5aGdUSGM3SFZiVDk0cHRHVVVtTQ?oc=5"
     }
    ]
   },
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 68건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 62건으로 흐름만 봤다.",
    "links": []
   },
   {
