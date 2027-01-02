@@ -284,7 +284,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
             "early": early, "obs": i + 1, "tags": tags, "horizons": hz_out,
             "facts": quant.facts(s_obj, i, early), "counter": counter,
             "house": {hz: {**latest[hz], "baseline": latest[hz]["quant"]} for hz in house.HZ if (latest.get(hz) or {}).get("views")},
-            "dossier": evidence.build(s), "business": [{"part": name, "items": business.load(s).get(k, [])} for k, name in business.parts(s).items()],
+            "dossier": evidence.build(s), "business": business.view(s),
             "next_event": "미확인 (실적 일정 제공처 미연동)",
             "chart": {"d": px["d"][-260:], "c": px["c"][-260:]},
             "history": [{k: r[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "median", "lo", "hi", "p_up", "reason")}

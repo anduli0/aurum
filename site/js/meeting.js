@@ -117,11 +117,11 @@ export function playCeremony(ev, S, info = {}) {
   const small = window.innerWidth <= 760, W = small ? 600 : 1040, H = small ? 680 : 580, K = small ? 2 : 2.1, KC = small ? 1.45 : 1.5, award = /시상/.test(ev.title || ''), nm = i => S.get(i)?.title || '';
   const who = k => k === 'A' ? chair : k === '*' ? null : (ev.with || ev.with_ || [])[+k], FY = small ? 330 : 318, cx = W / 2;
   const gap = Math.min(small ? 112 : 150, (W - (small ? 210 : 300)) / Math.max(1, n)), x0 = cx - gap * (n - 1) / 2 + (small ? 62 : 80), pos = up.map((_, k) => x0 + k * gap), podium = small ? 78 : 170;
-  // 옥상에서 연 행사: 강당 대신 정원의 테라스가 뒤로 보인다. 그날의 달과 시각을 쓴다
+  // 옥상에서 연 행사: 강당 대신 옥상의 잔디 마당이 뒤로 보인다. 그날의 달과 시각을 쓴다
   const roof = (ev.target || '').startsWith('roof'), bg = roof && Object.assign(document.createElement('canvas'), { width: W * 2, height: H * 2 }), gr = { id: 'roof_terrace', rect: [0, 0, W / 1.5, H / 1.5], spots: {} }, go = { stage: 5, month: +ev.t.slice(5, 7), hour: +ev.t.slice(11, 13), style: '숲', fire: true, grill: /바비큐/.test(ev.title || '') };
   if (roof) { const b = bg.getContext('2d'); b.scale(3, 3); drawGarden(b, gr, go); }
   const call = P.lines.map((l, i) => { const m = award && l.who === 'A' && l.text.match(/^(금상|은상|동상),/); return m ? [i, ['금상', '은상', '동상'].indexOf(m[1])] : null; }).filter(Boolean); // 이름이 불리는 대목
-  player({ eyebrow: `행사 영상 · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || '행사', sub: `${esc(roof ? '옥상정원 행사 테라스' : info.room || '11F AURUM 홀')} · 진행 ${esc(nm(chair))} · 객석 ${crowd.length}명`, P, W, H, name: l => l.who === '*' ? '모두' : nm(who(l.who)), scene });
+  player({ eyebrow: `행사 영상 · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || '행사', sub: `${esc(roof ? 'RF 옥상정원' : info.room || '11F AURUM 홀')} · 진행 ${esc(nm(chair))} · 객석 ${crowd.length}명`, P, W, H, name: l => l.who === '*' ? '모두' : nm(who(l.who)), scene });
 
   function scene(c, t, now, line) {
     const inn = Math.max(0, Math.min(1, t / (WALK - .4))), out = t >= P.out ? Math.min(1, (t - P.out) / (WALK - .6)) : 0, ease = x => x * x * (3 - 2 * x), cheer = line?.who === '*', li = line ? P.lines.indexOf(line) : P.lines.findLastIndex(l => t >= l.e);

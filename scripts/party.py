@@ -1,7 +1,7 @@
 """사내 행사. HR이 스스로 필요를 보고 정해 연다 (오너가 맡긴 일이라 건마다 승인을 받지 않는다).
 
 - 철마다 도는 행사(RULES), 직원들이 지쳤을 때 여는 쉬는 자리(ease), HR 에이전트가 직접 내는 행사(결정의 event)가 있다.
-- 사흘 전에 공지하고, 장소는 그날 아침 날씨와 계절을 보고 AURUM 홀과 옥상정원(행사 테라스) 가운데서 HR이 정한다.
+- 사흘 전에 공지하고, 장소는 그날 아침 날씨와 계절을 보고 AURUM 홀과 옥상정원 가운데서 HR이 정한다.
 - 누가 오는지는 그 시각에 비어 있는 사람 가운데 성격을 따른다. 오지 않는 사람도 있다.
 - 일정은 날짜와 결정 파일에서 늘 같은 답이 나오게 계산한다. 따로 상태를 적지 않는다."""
 import datetime as dt
@@ -11,7 +11,7 @@ import remarks
 from common import rng, read_json, DATA
 
 FOUNDED = dt.date(2026, 12, 14)  # 회사의 기록이 시작된 날
-HALL, ROOF = "event_hall", "roof_terrace"
+HALL, ROOF = "event_hall", "roof_garden"
 SEOL, CHUSEOK = {2027: (2, 5)}, {2027: (9, 14)}  # shortcut: 음력 명절 전 마지막 근무일. 그해가 오기 전에 더한다
 
 
@@ -148,7 +148,7 @@ def extra(D, e, lead, m, come, top):
     return out
 
 
-WHERE = {HALL: "11F AURUM 홀", ROOF: "옥상정원 행사 테라스"}
+WHERE = {HALL: "11F AURUM 홀", ROOF: "옥상정원"}
 when = lambda m: f"{m // 60:02d}:{m % 60:02d}"
 
 
@@ -190,7 +190,9 @@ def step(D):
     D.notices.append({"t": at_, "cat": "행사", "title": f"[행사] 오늘 {when(m)} {title}", "by": S[lead]["title"], "body": f"{e['about']} 장소는 {WHERE[place]}입니다.{' ' + why + (' 짧게 엽니다.' if '짧게' not in why and e['kind'] in ('open', 'snow') else ' 이곳으로 정했습니다.') if why else ''} 바쁘지 않은 분은 얼굴을 보러 와 주세요."})
     crew = garden.team(S) or [i for i in ("admin_0",) if i in S]
     if crew:
-        D.memo(8 * 60 + 56, lead, crew[0], f"{title} 자리 준비", f"오늘 {when(m)} {WHERE[place]}입니다. {'난로와 바람막이도' if place == ROOF and garden.outdoors(D)[0] < 10 else '의자와 마이크를'} 부탁드립니다.")
+        D.memo(8 * 60 + 56, lead, crew[0], f"{title} 자리 준비", f"오늘 {when(m)} {WHERE[place]}입니다. {'잔디 마당에 무대와 난로, 바람막이를' if place == ROOF and garden.outdoors(D)[0] < 10 else '잔디 마당에 무대와 의자를' if place == ROOF else '의자와 마이크를'} 부탁드립니다.")
+        if place == ROOF and D.free(crew[0], m - 38, m - 12):  # 행사 때만 놓고, 끝나면 걷는다
+            D.add(m - 38, "work_start", crew[0], ROOF, f"{title} 무대와 소품을 놓습니다.", dur=25, tag="행사 준비")
     # 오는 사람: 사교적일수록, 지쳐 있을수록 쉬는 자리에 온다. 안 오는 사람도 있다
     go = lambda i: .25 + .6 * D.tr[i]["E"] + (.2 * D.A[i]["stress"] if e["kind"] == "ease" else 0) - (.25 if place == ROOF and garden.likes(D, i) == 0 else 0)
     come = [i for i in sorted(hq, key=lambda i: r.random()) if i != lead and D.free(i, m, m + e["dur"]) and r.random() < go(i)]

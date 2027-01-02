@@ -84,7 +84,7 @@ def build(D):
     if k == 0 and "hr_0" in S:
         D.memo(10 * 60 + 20, "hr_0", lead, "옥상정원 조성", "오너 지시입니다. 옥상에 직원들이 쉴 정원을 만듭니다. 설계와 공사를 모두 건물관리본부에 맡기겠습니다. 이번 주 금요일에 열 수 있을까요?")
         D.memo(10 * 60 + 42, lead, "hr_0", "Re: 옥상정원 조성", "맡겠습니다. 오늘 안에 설계안을 내고 하루에 한 공정씩 올리겠습니다.")
-    talk = [["A", f"이름은 '{nm}'으로 하겠습니다. {idea}"], ["0", "앉는 자리는 햇볕 드는 쪽으로 몰겠습니다."], ["A", "행사할 자리도 한쪽에 비워 둡시다. HR이 쓸 겁니다."], ["1", "옥상 하중과 배수부터 재 보겠습니다."]] if k == 0 else \
+    talk = [["A", f"이름은 '{nm}'으로 하겠습니다. {idea}"], ["0", "앉는 자리는 햇볕 드는 쪽으로 몰겠습니다."], ["A", "잔디 마당은 비워 둡시다. 행사 날에는 거기에 무대를 놓으면 됩니다."], ["1", "옥상 하중과 배수부터 재 보겠습니다."]] if k == 0 else \
            [["A", ["", "배수구부터 막히지 않게 봅시다.", "큰 나무는 기둥 위쪽에만 심겠습니다.", "전선은 데크 밑으로 숨깁시다.", "문 열기 전에 난간을 한 번 더 흔들어 봅시다."][k]], ["0", ["", "물 흘려 보니 잘 빠집니다.", "바람막이도 같이 세웠습니다.", "불 켜 보겠습니다. 다 들어옵니다!", "이상 없습니다. 열어도 됩니다."][k]]]
     for L, dur in (((650, 665, 680, 560), 50), ((840, 860, 880, 900, 920), 60)) if k < 4 else (((580, 590, 600), 40),):  # 입사 인사나 교육이 겹치면 비는 시간으로 옮긴다
         m = next((m for m in L if D.free(lead, m, m + dur)), L[0])
@@ -92,11 +92,11 @@ def build(D):
         if crew and crew[0] == lead:
             D.add(m, "work_start", lead, "roof_garden", talk[0][1], dur=dur, tag=f"옥상정원 {name}")
             for i in crew[1:]:
-                D.add(m, "work_start", i, "roof_terrace" if k and i == crew[-1] else "roof_garden", ["도면을 현장에 맞춰 봅니다.", "치수를 다시 잽니다."][crew.index(i) % 2] if k == 0 else did.replace("했습니다", "하는 중입니다"), dur=dur, tag=f"옥상정원 {name}")
+                D.add(m, "work_start", i, "roof_garden", ["도면을 현장에 맞춰 봅니다.", "치수를 다시 잽니다."][crew.index(i) % 2] if k == 0 else did.replace("했습니다", "하는 중입니다"), dur=dur, tag=f"옥상정원 {name}")
     D.say(hour * 60, "인사", f"[건물관리] 옥상정원 {name}: {did}", T)
     if k == 0:
         rest = ", ".join(f"{d.month}월 {d.day}일 {n}" for d, _, n, _ in plan()[1:])
-        D.notices.append({"t": f"{D.day.isoformat()}T{hour:02d}:00+09:00", "cat": "공간", "title": f"[건물관리] 옥상정원 '{nm}' 설계안", "body": f"{idea} 위쪽은 쉬는 정원, 아래쪽은 행사 테라스입니다. {rest} 순서로 진행합니다. 공사하는 동안에는 올라오지 말아 주세요."})
+        D.notices.append({"t": f"{D.day.isoformat()}T{hour:02d}:00+09:00", "cat": "공간", "title": f"[건물관리] 옥상정원 '{nm}' 설계안", "body": f"{idea} 벽도 복도도 없이 한눈에 트인 정원 하나로 만듭니다. 행사가 있는 날에만 잔디 마당에 무대와 소품을 놓습니다. {rest} 순서로 진행합니다. 공사하는 동안에는 올라오지 말아 주세요."})
     if k == 4:
         D.notices.append({"t": f"{D.day.isoformat()}T{hour:02d}:00+09:00", "cat": "공간", "title": f"[건물관리] 옥상정원 '{nm}' 열었습니다", "body": "엘리베이터 RF에서 내리면 됩니다. 커피를 들고 올라와도 좋습니다. 눈이나 비가 온 날은 바닥이 미끄러우니 쉬어 갑니다.", "pin": (D.day + dt.timedelta(days=4)).isoformat()})
 

@@ -103,6 +103,8 @@ def _enrich(f):
     import coach
     f["coach"] = [coach.brief(f[w], f["author"], f["id"]) for w in ("reviewer", "approver")]
     f["pen"] = {w: coach.pen(f[w]) for w in ("author", "reviewer", "approver")}  # 글과 말은 그 사람의 글버릇대로 (docs/voice-style.md A-2)
+    import business
+    f["terms"] = business.words(" ".join([f.get("given", f["body"]), *(f.get("material") or {}).values()]))  # 읽는 사람이 모를 말과 뜻
     f["write"] = coach.writing(f["author"], f["reviewer"], f["id"])  # 지난 글에 남은 버릇과 검토자가 놓친 것
     if f["kind"] == "notes" and "ask" not in f and f["tickers"]:
         import evidence
@@ -169,6 +171,12 @@ def _biz_gap(f):
     if f["kind"] != "notes" or used or not have or re.search(r"사업|제품|기술|신약|고객|경영진", next((s.get("note", "") for s in f["steps"] if s["step"] == "기안" and s.get("by") == "agent"), "")) or any(s["result"] == "보완 요청" for s in f["steps"]):
         return None
     return [{"kind": "근거", "target": "", "text": "재무와 가격만 보고 썼다. 무엇을 팔아 버는지, 기술과 제품(신약), 고객 반응, 경쟁, 경영진의 추진력 가운데 이 판단에 닿는 것을 각주와 함께 넣거나, 이번 글에서 뺀 까닭을 밝힐 것.", "answer": m.group(1).strip()}]
+
+
+def _bare(body):
+    """뜻을 밝히지 않고 쓴 어려운 말 {말: 뜻}. 괄호로 달지 않았어도 글로 풀어 썼을 수 있으니 판단은 검토자가 한다."""
+    import business
+    return dict([(k, d) for k, d in business.words(body).items() if d not in body and not re.search(re.escape(k) + r"(?:\(|[은는]? ?(?:이?란|이라는|라는))", body)][:12])
 
 
 def _gap(f):
@@ -513,7 +521,7 @@ def act(f, decision=None, now=None):
     elif stage == "검토":
         s["note"] = s.get("note") or ("의견 없이 넘겼다" if not d["opinions"] else f"의견 {len(d['opinions'])}건을 달아 돌려보냈다" if s["result"] == "수정 요청" else "물음에 답을 듣고, 그 답을 본문에 적게 한 뒤 넘겼다")
     f["steps"].append(s)
-    f["reads"] = __import__("coach").look(f["body"], f["id"])  # 다음 사람이 볼 것: 되풀이한 말, 긴 문장, 다른 글에도 있는 문장
+    f["reads"] = {**__import__("coach").look(f["body"], f["id"]), "unexplained": _bare(f["body"])}  # 다음 사람이 볼 것: 되풀이한 말, 긴 문장, 다른 글에도 있는 문장
     p = FLOW / f"{f['id']}.json"
     if s["result"] == "반려":
         f["stage"] = "반려"

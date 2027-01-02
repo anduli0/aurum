@@ -12,9 +12,8 @@ X0 = 92                   # 엘리베이터 오른쪽부터 방을 놓는다
 
 # ---------- 층 안내도 (화면기획서.md 단일 출처) ----------
 FLOORS = [
-    ("RF", "옥상정원", "옥상정원과 행사 테라스. 건물관리본부가 설계하고 가꾼다 (오너 지시)", [
-        ("top", "roof_garden", "옥상정원", "garden", 1190),
-        ("bot", "roof_terrace", "행사 테라스", "garden", 1190)]),
+    ("RF", "옥상정원", "하늘 아래 트인 정원 하나. 행사가 있는 날에만 무대와 소품을 놓는다. 건물관리본부가 설계하고 가꾼다 (오너 지시)", [
+        ("top", "roof_garden", "옥상정원", "garden", 1190)]),
     ("13F", "구내식당 · 스카이 라운지", "구내식당, 카페 바, 프라이빗 다이닝룸, 스카이 라운지", [
         ("top", "canteen", "구내식당", "canteen", 715),  # 주방을 절반으로 줄인 만큼 식탁을 더 놓는다 (오너 지시)
         ("top", "kitchen", "주방", "kitchen", 95),  # 주방장과 조리사가 식당을 맡는다
@@ -639,7 +638,7 @@ def layout(by):
         b = next((b for b in BRANCHES if b[0] == fid), None)
         if b:
             fl["branch"] = {"city": b[1], "country": b[2], "iso": b[3], "lat": b[4], "lon": b[5], "off": b[6]}
-        out.append(fl)
+        out.append(open_air(fl, False) if fid == "RF" else fl)
     return {"generated_from": "화면기획서.md 층 안내도 / scripts/company.py", "floors": out}
 
 
@@ -812,7 +811,7 @@ def layout_portrait(by):
         b = next((b for b in BRANCHES if b[0] == fid), None)
         if b:
             fl["branch"] = {"city": b[1], "country": b[2], "iso": b[3], "lat": b[4], "lon": b[5], "off": b[6]}
-        out.append(fl)
+        out.append(open_air(fl, True) if fid == "RF" else fl)
     return {"generated_from": "scripts/company.py layout_portrait (좁은 화면용 세로 배치)", "floors": out}
 
 
@@ -990,6 +989,24 @@ def seats(room, members, by):
     return out
 
 
+def open_air(fl, portrait):
+    """옥상: 복도와 벽 없이 한 장소로 트여 있다. 엘리베이터에서 내리면 바로 정원과 도시가 보인다 (오너 지시).
+    위쪽은 나무와 연못, 아래쪽은 잔디 마당이다. 나눈 방이 아니라 그림을 그리는 두 자리(parts)일 뿐이고, 행사 때는 마당에 무대를 놓는다."""
+    w, h, up = (506, 560, 110) if portrait else (1298, 352, 80)  # up: 전망을 넓게 보도록 하늘을 더 둔 높이
+    sky = round(h * (.16 if portrait else .2))  # 난간 너머 하늘. 마당에는 하늘이 없으니 그만큼 위로 겹친다 (site/js/garden.js band)
+    H, r = up + h * 2 - sky, fl["rooms"][0]
+    garden, yard = [0, up, w, h], [0, up + h - sky, w, h]
+    at = lambda a, b: [round(yard[0] + w * a), round(yard[1] + h * b)]
+    sp = spots({**r, "rect": garden})
+    sp["stand"] += [at(a, .9) for a in ((.34, .5, .63, .78) if portrait else (.3, .5, .68, .8))] + [at(a, .62) for a in (.3, .5, .7)]
+    sp.update(parts={"garden": garden, "yard": yard}, lift=[40, H - 26])
+    r.update(rect=[0, 0, w, H], door=[40, H - 26], row="bot", spots=sp)
+    for k in ("spine", "aisles"):
+        fl.pop(k, None)
+    fl.update(w=w, h=H, open=True, corridor=[H - 46, 40], elevator=[40, H - 26])
+    return fl
+
+
 def spots(room):
     x, y, w, h = room["rect"]
     cx, cy = x + w // 2, y + h // 2
@@ -1004,8 +1021,6 @@ def spots(room):
     if room["type"] == "garden":  # 탁자와 벤치, 난간 앞 자리. 그림(site/js/garden.js)이 이 좌표에 가구를 놓는다
         at = lambda a, b: [round(x + w * a), round(y + h * b)]
         wide = w > h * 1.5
-        if room["id"] == "roof_terrace":
-            return {"stand": [at(a, .9) for a in (.12, .3, .5, .7, .88)]}
         T = [at(*p) for p in (((.30, .50), (.41, .76), (.53, .50), (.86, .52), (.93, .80)) if wide else ((.20, .47), (.47, .55), (.20, .68), (.50, .76), (.82, .72)))]
         B = [at(*p) for p in (((.20, .84), (.62, .86), (.78, .84), (.68, .33), (.46, .93)) if wide else ((.18, .88), (.50, .93), (.82, .90), (.61, .345), (.20, .335)))]  # 벤치
         return {"tables": [{"rect": [tx - 20, ty - 9, 40, 18], "chairs": [[tx - 17, ty - 13], [tx + 17, ty - 13], [tx - 17, ty + 30], [tx + 17, ty + 30]]} for tx, ty in T],

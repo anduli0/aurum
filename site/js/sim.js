@@ -22,7 +22,7 @@ export function world(roster, floors) {
   const wait = s => { const r = room.get('client_lounge') || floors.floors.find(f => f.id === '1F').rooms[0]; return { room: r, seat: { x: r.rect[0] + 50 + (s.k % 6) * 46, y: r.rect[1] + 110 + Math.floor(s.k / 6) * 44 }, floor: roomFloor.get(r.id) }; };
   const seatOf = id => { const s = staff.get(id); if (s?.guest) return wait(s); if (!s || !s.seat) return null; const r = room.get(s.seat[0]); if (!r?.seats[s.seat[1]]) return null; /* 명부와 층 자료가 서로 다른 때의 것이면 자리가 아직 없을 수 있다 */ return { room: r, seat: r.seats[s.seat[1]], floor: roomFloor.get(r.id) }; };
   const lobby = floors.floors.find(f => f.id === '1F'), lab = floors.floors.find(f => f.id === 'A1');
-  const mid = f => f.corridor[0] + f.corridor[1] / 2, G = f => f.gate || [f.w - 34, mid(f)], L = f => f.spine ? [f.elevator[0], f.elevator[1] + 34] : [40, mid(f)]; // 세로 배치에서는 층 자료의 정문·엘리베이터 자리를 쓴다
+  const mid = f => f.corridor[0] + f.corridor[1] / 2, G = f => f.gate || [f.w - 34, mid(f)], L = f => f.open ? f.elevator : f.spine ? [f.elevator[0], f.elevator[1] + 34] : [40, mid(f)]; // 세로 배치에서는 층 자료의 정문·엘리베이터 자리를 쓴다
   // 연구소는 독립성을 위해 별관 A1에 따로 정문을 둔다. 연구소 사람은 그 문으로 드나든다
   const door = s => s.dept === '연구소' && !s.branch && lab ? { floor: 'A1', gate: G(lab), lift: L(lab) } : { floor: '1F', gate: G(lobby), lift: L(lobby) };
   return { staff, room, roomFloor, floors: floors.floors, seatOf, gate: G(lobby), lift: L(lobby), door };
@@ -214,8 +214,8 @@ function lineOf(iv, dlg, T) {
   return null;
 }
 
-// 행사 테라스는 난간 너머 하늘만큼 무대가 아래로 내려온다
-const roofY = r => r.type === 'garden' ? Math.round(r.rect[3] * (r.rect[2] > r.rect[3] * 1.5 ? .2 : .16)) - 46 : 0;
+// 옥상에서 여는 행사의 무대는 잔디 마당의 위쪽 끝에 놓인다 (garden.js 의 무대 자리와 같다)
+const roofY = r => { const q = r.spots?.parts?.yard; return q ? q[1] - r.rect[1] + Math.round(q[3] * (q[2] > q[3] * 1.5 ? .2 : .16)) - 46 : 0; };
 // T 시각의 상태: {floor, x, y, sit, iv, fx, mood, filler, say, away, why}
 export function stateAt(W, TL, id, T) {
   const s = W.staff.get(id), home = W.seatOf(id);

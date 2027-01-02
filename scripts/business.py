@@ -109,15 +109,63 @@ def load(s):
 
 
 UNIT = {"million": .01, "백만": .01, "billion": 10, "십억": 10, "trillion": 1e4}  # 억으로
-_AMT = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(?:to|~|–|-)\s*(\d[\d,]*(?:\.\d+)?))?\s*(million|billion|trillion|백만|십억)")
+_AMT = re.compile(r"(\d[\d,]*(?:\.\d+)?)(?:\s*(?:to|~|–|-)\s*(\d[\d,]*(?:\.\d+)?))?\s*(million|billion|trillion|백만|십억)", re.I)
 
 
 def ko(x):
     """원문의 단위(million, billion)를 우리 단위로. 저장한 사실은 원문 표기 그대로 두고 보일 때만 바꾼다."""
     def one(v, u):
-        v = float(v.replace(",", "")) * UNIT[u]
+        v = float(v.replace(",", "")) * UNIT[u.lower()]
         return f"{v / 1e4:,.2f}".rstrip("0").rstrip(".") + "조" if v >= 1e4 else f"{v:,.1f}".removesuffix(".0") + "억" if v >= 1 else f"{v * 1e4:,.0f}만"
-    return re.sub(r"(억|조|만)(달러|유로|위안|엔|파운드|대만)", r"\1 \2", _AMT.sub(lambda m: (one(m[1], m[3]) + "~" + one(m[2], m[3]) if m[2] else one(m[1], m[3])), x.replace("퍼센트", "%")))
+    return re.sub(r"(억|조|만)(달러|유로|위안|엔|파운드|대만)", r"\1 \2", _AMT.sub(lambda m: (one(m[1], m[3]) + "~" + one(m[2], m[3]) if m[2] else one(m[1], m[3])), re.sub(r"([0-9][0-9,.]*) ?(?:basis points?|bps?|베이시스포인트)", lambda m: f"{float(m[1].replace(chr(44), str())) / 100:g}%포인트", x.replace("퍼센트", "%").replace("percentage points", "%포인트"))))
+
+
+_T = {}
+
+
+def terms():
+    """용어집 {말: (뜻, 제품인가)}. 긴 말이 먼저 걸리게 둔다. 사업 담당이 새 이름을 쓰면 여기에 더한다."""
+    if "t" not in _T:
+        D = {k: (str(v["d"]), v.get("k") == "제품") for k, v in (read_json(DECIDE / "_terms.json") or {}).items() if isinstance(v, dict) and v.get("d") and len(k) > 1 and not re.search(r"[\d()]", str(v["d"]))}
+        _T["t"] = D
+        _T["rx"] = re.compile("|".join((r"(?<![A-Za-z0-9가-힣])" + re.escape(k) + (r"(?=[은는이가을를의과와도로에, .]|[^가-힣]|$)" if re.search(r"[가-힣]$", k) else r"(?![A-Za-z0-9])")) for k in sorted(D, key=len, reverse=True))) if D else None
+    return _T["t"]
+
+
+def words(text, skip=()):
+    """글에 나오는 용어와 뜻 {말: 뜻}. skip: 설명할 것 없는 말(그 회사 이름)."""
+    D = terms()
+    return {m: D[m][0] for m in dict.fromkeys(x.group(0) for x in _T["rx"].finditer(text)) if m not in skip} if D else {}
+
+
+def gloss(text, seen, skip=(), limit=99):
+    """처음 나오는 어려운 말 뒤에 뜻을 괄호로 단다. 약이나 칩 이름은 늘 풀고, 업계 말은 limit 개까지. seen 은 이미 푼 뜻이다."""
+    D = terms()
+    if not D:
+        return text
+    out, i, depth = [], 0, 0
+    while i < len(text):
+        m = _T["rx"].match(text, i) if not depth else None
+        k = m and m.group(0)
+        if k and D[k][0] not in seen and k not in skip and (D[k][1] or limit > 0):
+            seen.add(D[k][0])
+            limit -= not D[k][1]
+            i = m.end()
+            if text[i:i + 1] == "(" and ")" in text[i:]:  # 이미 괄호가 있으면 그 안에 잇는다
+                j = text.index(")", i)
+                out.append(f"{k}{text[i:j]}, {D[k][0]})")
+                i = j + 1
+            else:
+                out.append(f"{k}({D[k][0]})")
+            continue
+        if k:
+            out.append(k)
+            i = m.end()
+            continue
+        depth = max(0, depth + {"(": 1, ")": -1}.get(text[i], 0))
+        out.append(text[i])
+        i += 1
+    return "".join(out)
 
 
 def point(s):
@@ -132,6 +180,12 @@ def rows(s):
             {"item": name, "state": "확인 못 함", "note": "사업 담당이 아직 원문으로 확인하지 못했다.", "links": []} for k, name in parts(s).items()]
 
 
+def view(s):
+    """종목 화면의 사업 분석. 처음 나오는 말에 뜻을 단다."""
+    L, seen, skip = load(s), set(), (s["name"], s.get("en"))
+    return [{"part": name, "items": [{**x, "fact": gloss(x["fact"], seen, skip), "read": gloss(x["read"], seen, skip)} for x in L.get(k, [])]} for k, name in parts(s).items()]
+
+
 def order(s, style):
     """이 작성자가 이 회사를 쓸 때 고르는 항목과 차례. 나머지는 자료(material)로 넘어가 에이전트가 골라 쓴다."""
     lead, n = LEAN[style]
@@ -141,13 +195,14 @@ def order(s, style):
 def section(s, n, style="새로움"):
     """노트의 사업 절과 출처. 확인한 것이 없으면 (None, [])."""
     L, src, out, P = load(s), [], [], parts(s)
+    seen, skip, few = set(), (s["name"], s.get("en")), 4 if style in ("숫자", "직설") else 10  # 말수가 적은 사람도 이름은 풀어 준다. 읽는 사람은 업계 사람이 아니다
     for k in order(s, style):
         name = P[k]
         if k in L:
             bits = []
             for x in L[k]:
                 src.append({"n": n + len(src), "name": x["publisher"], "what": x["name"], "url": x["url"]})
-                bits.append(f"{x['fact'].rstrip('.')} [{src[-1]['n']}]. {x['read'].rstrip('.')}.")
+                bits.append(gloss(f"{x['fact'].rstrip('.')} [{src[-1]['n']}]. {x['read'].rstrip('.')}.", seen, skip, few - sum(d in seen and not p_ for d, p_ in set(terms().values()))))
             out.append(f"**{name}.** " + " ".join(bits))
     if not out:
         return None, []

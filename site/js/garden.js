@@ -1,4 +1,4 @@
-// 옥상정원과 행사 테라스. 건물관리본부의 공사 단계(0 빈 옥상 · 1 설계 · 2 바닥 · 3 식재 · 4 마감 · 5 개장)대로 그린다.
+// 옥상정원. 벽도 복도도 없이 한 장소다: 위쪽은 나무와 연못, 아래쪽은 잔디 마당. 행사 날에만 마당에 무대와 소품을 놓는다. 건물관리본부의 공사 단계(0 빈 옥상 · 1 설계 · 2 바닥 · 3 식재 · 4 마감 · 5 개장)대로 그린다.
 // 가구가 놓이는 자리는 층 자료(scripts/company.py spots)의 좌표를 쓰고, 꽃과 나뭇잎은 달마다 바뀐다.
 const hash = s => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; h = Math.imul(h, 3266489917); return (h ^ h >>> 16) >>> 0; }; // 이웃한 이름도 고르게 흩어진다
 const season = m => m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
@@ -126,7 +126,7 @@ function tape(c, x0, x1, y) { for (const x of [x0, x1]) { c.fillStyle = '#5a5f66
 function stack(c, x, y, n, col) { shade(c, x + 24, y + 3, 30, 4); for (let i = 0; i < n; i++) { c.fillStyle = col[i % col.length]; rr(c, x + (i % 2) * 3, y - 5 - i * 5, 48, 4.4, 1); c.fill(); } }
 function bags(c, x, y, n) { for (let i = 0; i < n; i++) { c.fillStyle = ['#8a6b4a', '#9b7a56'][i % 2]; rr(c, x + (i % 3) * 20 + (i > 2 ? 9 : 0), y - (i > 2 ? 11 : 0), 19, 11, 4); c.fill(); c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(x + (i % 3) * 20 + (i > 2 ? 9 : 0) + 6, y - (i > 2 ? 11 : 0) + 4, 7, 2.6); } }
 function barrow(c, x, y) { shade(c, x, y + 2, 15, 4); c.strokeStyle = '#4b5158'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 20, y - 9); c.lineTo(x + 8, y - 1); c.stroke(); c.fillStyle = '#3f7a5a'; c.beginPath(); c.moveTo(x - 13, y - 16); c.lineTo(x + 13, y - 16); c.lineTo(x + 7, y - 4); c.lineTo(x - 7, y - 4); c.fill(); c.fillStyle = '#6b4a32'; oval(c, x, y - 16, 12, 4); c.fill(); c.fillStyle = '#2b2b2b'; c.beginPath(); c.arc(x + 11, y - 1, 4, 0, 7); c.fill(); }
-function site(c, r, k) { const [x, y, w, h] = r.rect, b = band(r), W = wide(r), P = (a, q) => [x + w * a, y + b + (h - b) * q];
+function site(c, r, k, fence = true) { const [x, y, w, h] = r.rect, b = band(r), W = wide(r), P = (a, q) => [x + w * a, y + b + (h - b) * q];
   if (k === 1) { // 설계: 분필로 그은 자리, 측량 말뚝, 도면을 편 탁자
     c.setLineDash([7, 5]); c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 2; const [px, py, a, q] = pondOf(r); oval(c, px, py, a, q); c.stroke(); for (const t of r.spots?.tables || []) { oval(c, t.rect[0] + 20, t.rect[1] + 9, 22, 11); c.stroke(); } rr(c, ...P(.05, .1), w * (W ? .13 : .26), 62, 4); c.stroke(); c.setLineDash([]);
     for (const [a2, q2] of [[.1, .3], [.35, .62], [.66, .24], [.9, .68]]) { const [sx, sy] = P(a2, q2); c.fillStyle = '#b98d5a'; c.fillRect(sx - 1.4, sy - 15, 2.8, 16); c.fillStyle = '#e8483c'; c.beginPath(); c.moveTo(sx + 1, sy - 15); c.lineTo(sx + 11, sy - 11.5); c.lineTo(sx + 1, sy - 8); c.fill(); }
@@ -134,19 +134,38 @@ function site(c, r, k) { const [x, y, w, h] = r.rect, b = band(r), W = wide(r), 
   if (k === 2) { stack(c, ...P(.72, .32), 7, ['#c49a6c', '#b98a5c']); stack(c, ...P(.76, .5), 4, ['#cda679', '#bd9163']); bags(c, ...P(.66, .8), 3); }
   if (k === 3) { bags(c, ...P(.08, .9), 5); barrow(c, ...P(W ? .5 : .6, .62)); }
   if (k === 4) { stack(c, ...P(.06, .94), 3, ['#e9e3d6', '#d9d2c2']); const [lx, ly] = P(W ? .33 : .36, .4); c.strokeStyle = '#c9a24b'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(lx - 11, ly); c.lineTo(lx - 2, ly - 44); c.lineTo(lx + 2, ly - 44); c.lineTo(lx + 11, ly); for (let i = 1; i < 5; i++) { c.moveTo(lx - 10 + i * 2, ly - i * 9); c.lineTo(lx + 10 - i * 2, ly - i * 9); } c.stroke(); }
-  for (const [a, q] of [[.05, .98], [.3, .99], [.7, .99], [.95, .98]]) cone(c, ...P(a, q)); tape(c, x + w * .33, x + w * .67, y + h - 4); }
+  if (!fence) return; for (const [a, q] of [[.05, .98], [.3, .99], [.7, .99], [.95, .98]]) cone(c, ...P(a, q)); tape(c, x + w * .33, x + w * .67, y + h - 4); }
 
-// ---------- 방 하나 ----------
+// ---------- 엘리베이터 ----------
+function lift(c, x, y, night) { // 옥상으로 나오는 유리 승강기. y 는 내려서는 자리
+  const w = 62, h = 64, x0 = x - w / 2, y0 = y - 8 - h; shade(c, x, y - 7, w / 2 + 5, 6);
+  c.fillStyle = '#6e4a30'; rr(c, x0 - 3, y0 - 7, w + 6, 9, 3); c.fill(); c.fillStyle = '#7fa36a'; rr(c, x0 - 1, y0 - 11, w + 2, 6, 3); c.fill();
+  c.fillStyle = '#3a3128'; rr(c, x0, y0, w, h, 3); c.fill(); c.fillStyle = '#17140f'; rr(c, x0 + 15, y0 + 4, w - 30, 14, 3); c.fill(); c.fillStyle = '#ffb35c'; c.font = '700 11px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText('RF', x, y0 + 15);
+  const g = c.createLinearGradient(x0, y0, x0 + w, y0 + h); g.addColorStop(0, night ? '#f7dca0' : '#cfe3ee'); g.addColorStop(1, night ? '#d9a94e' : '#9dbccd'); c.fillStyle = g; c.fillRect(x0 + 6, y0 + 22, w / 2 - 7, h - 24); c.fillRect(x + 1, y0 + 22, w / 2 - 7, h - 24); c.strokeStyle = '#c9a24b'; c.lineWidth = 1.4; c.strokeRect(x0 + 6, y0 + 22, w / 2 - 7, h - 24); c.strokeRect(x + 1, y0 + 22, w / 2 - 7, h - 24);
+  c.fillStyle = 'rgba(122,42,47,.85)'; rr(c, x0 + 8, y - 9, w - 16, 8, 2); c.fill(); }
+
+// ---------- 그리기 ----------
+// 옥상 전체. parts 가 있으면 정원과 마당을 한 바닥 위에 이어 그린다. 없으면(행사 영상의 배경) 마당만 그린다
 export function drawGarden(c, r, o) {
-  const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month), st = o.style || '숲', b = band(r), W = wide(r), P = (a, q) => [x + w * a, y + h * q], night = o.hour < 6 || o.hour >= 18, terr = r.id === 'roof_terrace', snow = s === 'winter' && (o.w?.kind === 'snow' || o.snow);
+  const ps = r.spots?.parts; if (!ps) return layer(c, r, o, true);
+  const [x, y, w, h] = r.rect, k = o.stage, g = { ...r, rect: ps.garden }, b = band(g);
   c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
-  concrete(c, x, y + b, w, h - b); if (k >= 2) deck(c, x, y + b, w, h - b, k === 2 ? .68 : 1);
-  skyline(c, x, y, w, b, o); railing(c, x, y + b, w, k >= 4);
+  const top = ps.garden[1] + b; concrete(c, x, top, w, y + h - top); if (k >= 2) deck(c, x, top, w, y + h - top, k === 2 ? .68 : 1);
+  skyline(c, x, y, w, top - y, o); railing(c, x, top, w, k >= 4);
+  layer(c, g, o, false); layer(c, { id: 'roof_terrace', rect: ps.yard, spots: {} }, o, false); lift(c, ...r.spots.lift, o.hour < 6 || o.hour >= 18);
+  c.restore();
+}
+function layer(c, r, o, alone) {
+  const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month), st = o.style || '숲', b = band(r), W = wide(r), P = (a, q) => [x + w * a, y + h * q], night = o.hour < 6 || o.hour >= 18, terr = r.id === 'roof_terrace', snow = s === 'winter' && (o.w?.kind === 'snow' || o.snow);
+  const fair = o.props || alone; // 행사가 있는 때: 무대와 꽃 아치, 그릴이 놓인다
+  if (alone) { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+    concrete(c, x, y + b, w, h - b); if (k >= 2) deck(c, x, y + b, w, h - b, k === 2 ? .68 : 1);
+    skyline(c, x, y, w, b, o); railing(c, x, y + b, w, k >= 4); }
   if (k >= 3) {
-    if (terr) { // 행사 테라스: 무대, 잔디 마당, 구석의 그릴과 화로
+    if (terr) { // 잔디 마당
       lawn(c, W ? [[x + w * .5, y + h * .68, w * .36, h * .27]] : [[x + w * .5, y + h * .6, w * .43, h * .26]], s, snow);
       stones(c, (W ? [[.5, .93], [.5, .85], [.5, .77], [.5, .69]] : [[.5, .35], [.5, .395], [.5, .44], [.5, .84], [.5, .885], [.5, .93]]).map(p => P(...p)));
-      if (k >= 4 && s !== 'winter') { blanket(c, ...P(W ? .24 : .16, W ? .68 : .66), '#d9534f', '#fbf3e4'); blanket(c, ...P(W ? .7 : .66, W ? .74 : .7), '#4f86c6', '#fbf3e4'); }
+      if (k >= 4 && s !== 'winter' && !fair) { blanket(c, ...P(W ? .24 : .16, W ? .68 : .66), '#d9534f', '#fbf3e4'); blanket(c, ...P(W ? .7 : .66, W ? .74 : .7), '#4f86c6', '#fbf3e4'); }
     } else {
       lawn(c, W ? [[x + w * .36, y + h * .62, w * .17, h * .3], [x + w * .69, y + h * .58, w * .13, h * .27], [x + w * .9, y + h * .68, w * .1, h * .26]] : [[x + w * .3, y + h * .6, w * .27, h * .2], [x + w * .76, y + h * .48, w * .22, h * .12], [x + w * .72, y + h * .78, w * .25, h * .12]], s, snow);
       stones(c, W ? [[.495, .95], [.49, .87], [.475, .79], [.465, .71], [.46, .63], [.465, .55], [.48, .47], [.49, .39]].map(p => P(...p)) : [[.5, .24], [.5, .30], [.49, .36], [.52, .42], [.55, .48], [.56, .61], [.55, .67], [.63, .70], [.37, .84], [.44, .86]].map(p => P(...p)));
@@ -154,7 +173,7 @@ export function drawGarden(c, r, o) {
     }
   }
   const fy = y + b + 15;
-  if (k >= 3) { // 난간을 따라 놓은 화단
+  if (k >= 3 && (!terr || alone)) { // 난간을 따라 놓은 화단
     const seg = W ? 8 : 4; for (let i = 0; i < seg; i++) { const fw = w / seg - 22, fx = x + 11 + i * w / seg; if (!terr || Math.abs(fx + fw / 2 - x - w / 2) > (W ? 190 : 100)) flowers(c, fx, fy, fw, st, s); }
   }
   const G = []; const put = (yy, f) => G.push([yy, f]);
@@ -168,43 +187,52 @@ export function drawGarden(c, r, o) {
   if (k >= 3 && !terr) { const a = W ? [x + w * .055, y + h * .4, w * .125, 86] : [x + w * .05, y + h * .255, w * .27, 66]; if (k >= 4) put(a[1] + a[3], () => pergola(c, ...a, s, st, night)); const g = W ? [x + w * .005 + 6, y + h * .7, 0, 0] : [x + w * .69, y + h * .25, w * .24, 62]; if (!W) put(g[1] + g[3], () => greenhouse(c, ...g, s)); }
   if (k >= 4) {
     for (const t of r.spots?.tables || []) put(t.rect[1] + 12, () => table(c, t, s, night)); for (const [bx, by] of r.spots?.benches || []) put(by, () => bench(c, bx, by));
-    if (terr) for (const [a, q] of W ? [[.3, .95], [.68, .95]] : [[.40, .955], [.63, .955]]) { const p = P(a, q); put(p[1], () => bench(c, ...p)); } // 행사 테라스의 벤치
+    if (terr) for (const [a, q] of W ? [[.3, .95], [.68, .95]] : [[.40, .955], [.63, .955]]) { const p = P(a, q); put(p[1], () => bench(c, ...p)); } // 마당의 벤치
     if (terr && s !== 'winter') for (const [a, q, col] of W ? [[.22, .95, '#f3efe4'], [.76, .93, '#f3efe4']] : [[.25, .905, '#f3efe4']]) { const p = P(a, q); put(p[1], () => sunbed(c, ...p, col)); }
     if (terr && s === 'winter') for (const [a, q] of W ? [[.2, .6], [.8, .6]] : [[.14, .5], [.86, .5], [.33, .95]]) { const p = P(a, q); put(p[1], () => heater(c, ...p)); }
     if (s === 'winter' && !terr) { const p = P(W ? .355 : .335, W ? .56 : .545); put(p[1], () => heater(c, ...p)); const q2 = P(W ? .895 : .66, W ? .72 : .815); put(q2[1], () => heater(c, ...q2)); }
-    if (terr) { const gx = x + w - (W ? 120 : 92), gy = y + h - 34; put(gy, () => { // 그릴과 조리대
+    if (terr) { const gx = x + w - (W ? 120 : 92), gy = y + h - 34; if (alone || /바비큐/.test(o.props || '')) put(gy, () => { // 그릴과 조리대
         shade(c, gx + 28, gy + 12, 44, 6); c.fillStyle = '#8a5c38'; rr(c, gx + 30, gy - 10, 46, 18, 2); c.fill(); c.fillStyle = '#b07f54'; c.fillRect(gx + 30, gy - 10, 46, 4); c.fillStyle = '#3b3f45'; c.fillRect(gx - 9, gy + 2, 3, 12); c.fillRect(gx + 13, gy + 2, 3, 12); rr(c, gx - 16, gy - 12, 38, 16, 6); c.fill(); c.fillStyle = '#5a6068'; c.beginPath(); c.ellipse(gx + 3, gy - 12, 19, 11, 0, Math.PI, 0); c.fill(); c.fillStyle = '#c9a24b'; c.fillRect(gx - 3, gy - 24, 12, 2.4); });
-      const fx = x + (W ? 130 : 66), fy2 = y + h - 36; put(fy2, () => { shade(c, fx, fy2 + 4, 24, 7); for (let i = 0; i < 10; i++) { const t = i / 10 * 6.283; c.fillStyle = i % 2 ? '#8d8778' : '#a39d8f'; oval(c, fx + Math.cos(t) * 18, fy2 + Math.sin(t) * 8, 6, 4.4); c.fill(); } c.fillStyle = '#2e2a26'; oval(c, fx, fy2, 13, 5.5); c.fill(); c.strokeStyle = '#6b4a32'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(fx - 8, fy2 + 2); c.lineTo(fx + 7, fy2 - 3); c.moveTo(fx - 7, fy2 - 3); c.lineTo(fx + 8, fy2 + 2); c.stroke(); }); }
+      const fx = fireX(r), fy2 = y + h - 36; put(fy2, () => { shade(c, fx, fy2 + 4, 24, 7); for (let i = 0; i < 10; i++) { const t = i / 10 * 6.283; c.fillStyle = i % 2 ? '#8d8778' : '#a39d8f'; oval(c, fx + Math.cos(t) * 18, fy2 + Math.sin(t) * 8, 6, 4.4); c.fill(); } c.fillStyle = '#2e2a26'; oval(c, fx, fy2, 13, 5.5); c.fill(); c.strokeStyle = '#6b4a32'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(fx - 8, fy2 + 2); c.lineTo(fx + 7, fy2 - 3); c.moveTo(fx - 7, fy2 - 3); c.lineTo(fx + 8, fy2 + 2); c.stroke(); }); }
   }
   G.sort((a, q) => a[0] - q[0]).forEach(([, f]) => f());
-  if (terr && k >= 4) { // 무대와 꽃 아치
+  if (terr && k >= 4 && fair) { // 무대와 꽃 아치
     const cx = x + w / 2, sw = W ? 340 : 250, sy = y + b + 6; c.fillStyle = 'rgba(30,25,15,.22)'; c.fillRect(cx - sw / 2 + 4, sy + 40, sw, 7); c.fillStyle = '#a8764b'; rr(c, cx - sw / 2, sy - 6, sw, 46, 3); c.fill(); for (let i = 0; i < 46; i += 8) { c.fillStyle = 'rgba(95,62,35,.28)'; c.fillRect(cx - sw / 2, sy - 6 + i, sw, 1); } c.fillStyle = '#7d5435'; c.fillRect(cx - sw / 2, sy + 37, sw, 5);
     c.strokeStyle = '#6e4a30'; c.lineWidth = 5; c.beginPath(); c.moveTo(cx - 74, sy + 6); c.lineTo(cx - 74, sy - 24); c.quadraticCurveTo(cx, sy - 62, cx + 74, sy - 24); c.lineTo(cx + 74, sy + 6); c.stroke(); const Q = (BLOOM[st])[s]; for (let i = 0; i <= 34; i++) { const t = i / 34, ax = cx - 74 + 148 * t, ay = (1 - t) * (1 - t) * (sy - 24) + 2 * t * (1 - t) * (sy - 62) + t * t * (sy - 24), q = hash(`a${i}`); c.fillStyle = '#5c8f5c'; c.beginPath(); c.arc(ax + q % 4, ay + q % 5, 4.4, 0, 7); c.fill(); c.fillStyle = Q[q % 3]; c.beginPath(); c.arc(ax, ay - 2 + q % 4, 3.4, 0, 7); c.fill(); }
+    if (!alone) plate(c, cx, sy - 50, o.props, 1);
   }
   if (night) { c.fillStyle = 'rgba(14,20,48,.44)'; c.fillRect(x, y + b, w, h - b); }
   if (k >= 4) { // 줄전구
-    const L = terr ? (W ? [[.09, .34, .44, .1], [.56, .1, .91, .34], [.09, .34, .91, .34]] : [[.1, .31, .33, .1], [.67, .1, .9, .31], [.1, .31, .9, .31], [.1, .31, .9, .62], [.9, .31, .1, .62]]) : (W ? [[.2, .3, .44, .3], [.44, .3, .58, .3], [.8, .3, .97, .3]] : [[.05, .42, .5, .38], [.5, .38, .95, .36], [.05, .64, .46, .66]]);
+    const L = terr && !fair ? [] : terr ? (W ? [[.09, .34, .44, .1], [.56, .1, .91, .34], [.09, .34, .91, .34]] : [[.1, .31, .33, .1], [.67, .1, .9, .31], [.1, .31, .9, .31], [.1, .31, .9, .62], [.9, .31, .1, .62]]) : (W ? [[.2, .3, .44, .3], [.44, .3, .58, .3], [.8, .3, .97, .3]] : [[.05, .42, .5, .38], [.5, .38, .95, .36], [.05, .64, .46, .66]]);
     for (const [a, q, a2, q2] of L) if (Math.abs(a - a2) > .1) { const p = P(a, q), p2 = P(a2, q2); if (!terr || q > .2) pole(c, p[0], p[1] + 44, 46); if (!terr || q2 > .2) pole(c, p2[0], p2[1] + 44, 46); bulbs(c, p[0], p[1], p2[0], p2[1], 10, night, Math.round(Math.abs(p2[0] - p[0]) / 24)); }
   }
   if (night && k >= 4 && !terr) for (const t of r.spots?.tables || []) { const g = c.createRadialGradient(t.rect[0] + 20, t.rect[1] + 6, 2, t.rect[0] + 20, t.rect[1] + 6, 44); g.addColorStop(0, 'rgba(255,205,110,.34)'); g.addColorStop(1, 'rgba(255,205,110,0)'); c.fillStyle = g; c.fillRect(t.rect[0] - 24, t.rect[1] - 38, 88, 88); }
   if (k >= 4 && !terr && o.name) plate(c, ...P(W ? .5 : .5, W ? .44 : .255).map((v, i) => i ? v : v + (W ? 0 : 0)), o.name, 1);
-  if (k > 0 && k < 5) site(c, r, k);
-  if (k === 0) plate(c, x + w / 2, y + h * .55, terr ? '행사 테라스 자리' : '옥상정원 예정지 · 건물관리본부', 1.25);
-  c.restore();
+  if (k > 0 && k < 5) site(c, r, k, terr || alone);
+  if (k === 0 && !terr) plate(c, x + w / 2, y + h * .9, '옥상정원 예정지 · 건물관리본부', 1.25);
+  if (alone) c.restore();
 }
 
 // ---------- 움직이는 것 ----------
+const fireX = r => r.rect[0] + (wide(r) ? 130 : r.rect[2] * .29);
 export function gardenLife(c, r, t, o) {
-  const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month), b = band(r), terr = r.id === 'roof_terrace', night = o.hour < 6 || o.hour >= 18;
-  if (k >= 3 && !terr && s !== 'winter') { const [px, py, a, q] = pondOf(r); c.save(); oval(c, px, py, a, q); c.clip(); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1; for (let i = 0; i < 3; i++) { const f = (t * .22 + i / 3) % 1; c.globalAlpha = 1 - f; oval(c, px + (i - 1) * a * .3, py, a * .55 * f, q * .55 * f); c.stroke(); } c.globalAlpha = 1; for (let i = 0; i < 3; i++) { const g = t * .35 + i * 2.1, fx = px + Math.cos(g) * a * .55, fy = py + Math.sin(g * 1.3) * q * .5; c.fillStyle = ['#f08a4b', '#ffffff', '#e0523f'][i]; oval(c, fx, fy, 5, 2); c.fill(); } c.restore(); }
-  if (k === 5 && !night && (s === 'spring' || s === 'summer')) for (let i = 0; i < 3; i++) { const g = t * .5 + i * 2.6, bx = x + w * (.25 + i * .25) + Math.sin(g) * 34, by = y + b + 46 + Math.sin(g * 1.7) * 18 + i * 40, f = Math.abs(Math.sin(t * 9 + i)) * 3.4 + .6; c.fillStyle = ['#f6c244', '#ffffff', '#8fb3f0'][i]; oval(c, bx - f, by, f, 2.6); c.fill(); oval(c, bx + f, by, f, 2.6); c.fill(); }
+  const ps = r.spots?.parts;
+  if (ps) { life(c, { ...r, rect: ps.garden }, t, o, false); life(c, { id: 'roof_terrace', rect: ps.yard }, t, o, false); falls(c, r, t, o); } else { life(c, r, t, o, true); falls(c, r, t, o); }
+}
+function falls(c, r, t, o) { // 눈, 비, 꽃잎, 낙엽
+  const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month);
   const fall = o.w?.kind === 'snow' ? ['rgba(255,255,255,.95)', 60, 1.5] : k >= 3 && s === 'spring' && o.month === 4 ? ['rgba(247,190,210,.95)', 16, 2] : k >= 3 && s === 'autumn' ? ['rgba(214,120,60,.9)', 10, 2.4] : null;
   if (fall) for (let i = 0; i < fall[1]; i++) { const q = hash(`f${i}${r.id}`), yy = (q % h + t * (14 + q % 12)) % h, xx = (q >>> 5) % w + Math.sin(t * .8 + i) * 9; c.fillStyle = fall[0]; oval(c, x + Math.max(3, Math.min(w - 3, xx)), y + yy, fall[2], fall[2] * .8); c.fill(); }
   if (o.w?.kind === 'rain') { c.strokeStyle = 'rgba(190,215,235,.7)'; c.lineWidth = 1; for (let i = 0; i < 46; i++) { const q = hash(`r${i}${r.id}`), yy = (q % h + t * 260) % (h - 10), xx = (q >>> 5) % w; c.beginPath(); c.moveTo(x + xx, y + yy); c.lineTo(x + Math.max(0, xx - 2), y + yy + 8); c.stroke(); } }
-  if (terr && k === 5 && o.fire) { const fx = x + (wide(r) ? 130 : 66), fy = y + h - 38; for (let i = 0; i < 5; i++) { c.fillStyle = ['#ff8a3c', '#ffb347', '#ffe08a'][i % 3]; const q = 9 + Math.sin(t * 8 + i * 1.7) * 3; c.beginPath(); c.moveTo(fx - 8 + i * 3.6, fy); c.quadraticCurveTo(fx - 8 + i * 4, fy - q * 1.6, fx - 4 + i * 2.4, fy - q * 2); c.quadraticCurveTo(fx - 1 + i * 2.6, fy - q, fx - 3 + i * 3.6, fy); c.fill(); } }
+}
+function life(c, r, t, o, alone) {
+  const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month), b = band(r), terr = r.id === 'roof_terrace', night = o.hour < 6 || o.hour >= 18;
+  if (k >= 3 && !terr && s !== 'winter') { const [px, py, a, q] = pondOf(r); c.save(); oval(c, px, py, a, q); c.clip(); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1; for (let i = 0; i < 3; i++) { const f = (t * .22 + i / 3) % 1; c.globalAlpha = 1 - f; oval(c, px + (i - 1) * a * .3, py, a * .55 * f, q * .55 * f); c.stroke(); } c.globalAlpha = 1; for (let i = 0; i < 3; i++) { const g = t * .35 + i * 2.1, fx = px + Math.cos(g) * a * .55, fy = py + Math.sin(g * 1.3) * q * .5; c.fillStyle = ['#f08a4b', '#ffffff', '#e0523f'][i]; oval(c, fx, fy, 5, 2); c.fill(); } c.restore(); }
+  if (k === 5 && !night && (s === 'spring' || s === 'summer')) for (let i = 0; i < 3; i++) { const g = t * .5 + i * 2.6, bx = x + w * (.25 + i * .25) + Math.sin(g) * 34, by = y + b + 46 + Math.sin(g * 1.7) * 18 + i * 40, f = Math.abs(Math.sin(t * 9 + i)) * 3.4 + .6; c.fillStyle = ['#f6c244', '#ffffff', '#8fb3f0'][i]; oval(c, bx - f, by, f, 2.6); c.fill(); oval(c, bx + f, by, f, 2.6); c.fill(); }
+  if (terr && k === 5 && o.fire) { const fx = fireX(r), fy = y + h - 38; for (let i = 0; i < 5; i++) { c.fillStyle = ['#ff8a3c', '#ffb347', '#ffe08a'][i % 3]; const q = 9 + Math.sin(t * 8 + i * 1.7) * 3; c.beginPath(); c.moveTo(fx - 8 + i * 3.6, fy); c.quadraticCurveTo(fx - 8 + i * 4, fy - q * 1.6, fx - 4 + i * 2.4, fy - q * 2); c.quadraticCurveTo(fx - 1 + i * 2.6, fy - q, fx - 3 + i * 3.6, fy); c.fill(); } }
   if (terr && o.grill) { const gx = x + w - (wide(r) ? 117 : 89), gy = y + h - 60; for (let i = 0; i < 4; i++) { const f = (t * .35 + i / 4) % 1; c.fillStyle = `rgba(235,235,235,${.45 * (1 - f)})`; c.beginPath(); c.arc(gx + Math.sin(t + i) * 5, gy - f * 40, 4 + f * 8, 0, 7); c.fill(); } }
   if (terr && o.cut != null) { const cx = x + w / 2; ribbon(c, cx - 112, cx + 112, y + b + 66, o.cut, [], t, .8); if (o.cut > 0 && o.cut < 2.6) for (let i = 0; i < 40; i++) { const q = hash(`k${i}`), yy = (q % 150 + t * (40 + q % 30)) % 170; c.fillStyle = ['#e2c27a', '#d9364a', '#ffffff', '#8fb3f0'][i % 4]; c.fillRect(cx - 120 + (q >>> 6) % 240, y + b + yy, 4, 2.6); } } // 개소식: 무대 앞의 테이프
-  if (k > 0 && k < 5 && Math.sin(t * 5) > 0) { c.fillStyle = '#ffb02e'; for (const a of [.33, .67]) { c.beginPath(); c.arc(x + w * a, y + h - 23, 3, 0, 7); c.fill(); } } // 안전 경광등
+  if (k > 0 && k < 5 && (terr || alone) && Math.sin(t * 5) > 0) { c.fillStyle = '#ffb02e'; for (const a of [.33, .67]) { c.beginPath(); c.arc(x + w * a, y + h - 23, 3, 0, 7); c.fill(); } } // 안전 경광등
 }
 
 // 개소식의 테이프. cut: 0 팽팽함 → 1 잘려 떨어짐. 가위는 사람마다 하나씩 든다

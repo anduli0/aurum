@@ -72,6 +72,7 @@ function paintBackground(fl, hour, books, w) {
   const c = cv.getContext('2d'); c.scale(dpr, dpr);
   const night = hour < 6 || hour >= 19;
   c.fillStyle = '#2a241d'; c.fillRect(0, 0, fl.w, fl.h);
+  if (fl.open) { for (const r of fl.rooms) drawGarden(c, r, GD); return cv; } // 옥상: 벽도 복도도 없다
   if (fl.spine) spineBg(c, fl, night ? '#1d2840' : hour < 8 ? '#e7b48e' : hour < 17 ? '#a9cbe2' : '#e59a6e'); else {
   // 바깥 창 (위쪽 외벽)
   c.fillStyle = '#e9e1d2'; c.fillRect(0, 0, fl.w, 20);
@@ -128,11 +129,9 @@ function plank(c, x, y, w, hh, [a, b], vertical) {
 }
 
 function paintRoom(c, r, fl, books) {
-  if (r.type === 'garden') drawGarden(c, r, GD);
   const [x, y, w, hh] = r.rect, RL = ROOMLOOK[r.id], pal = RL?.pal || (r.type === 'pantry' && PANTRYLOOK[fl.id]) || THEME[fl.id]?.[r.type] || FLOOR_FILL[r.type] || FLOOR_FILL.team;
   const fp = RL?.pat || FLOORPAT[fl.id]?.[r.type];
-  if (r.type === 'garden') { /* 하늘 아래라 바닥도 벽지도 없다 */ }
-  else if (fp) floorPattern(c, fp, x, y, w, hh, pal); // 지사: 나라마다 다른 바닥재
+  if (fp) floorPattern(c, fp, x, y, w, hh, pal); // 지사: 나라마다 다른 바닥재
   else if (r.type === 'pantry' || r.type === 'reception' || r.type === 'wc' || r.type === 'canteen' || r.type === 'cafe' || r.type === 'kitchen') {
     for (let i = 0; i * 20 < w; i++) for (let j = 0; j * 20 < hh; j++) { c.fillStyle = (i + j) % 2 ? pal[0] : pal[1]; c.fillRect(x + i * 20, y + j * 20, Math.min(20, w - i * 20), Math.min(20, hh - j * 20)); }
   } else if (r.type === 'meeting' || r.type === 'lounge') {
@@ -509,7 +508,7 @@ function drawExit(c, r) {
 function roomAt(fl, x, y) { return fl.rooms.find(r => x >= r.rect[0] - 2 && x <= r.rect[0] + r.rect[2] + 2 && y >= r.rect[1] - 2 && y <= r.rect[1] + r.rect[3] + 2); }
 function route(fl, a, b) {
   const ra = roomAt(fl, a[0], a[1]), rb = roomAt(fl, b[0], b[1]);
-  if (ra && ra === rb) return [b];
+  if (fl.open || ra && ra === rb) return [b];
   // 비서실을 지나야 하는 방: 비서실 안의 문 앞(P)과 방 안의 문 앞(Q)을 거친다
   const gate = r => !r?.via ? null : r.side ? [[r.door[0] + r.side * 24, r.door[1]], [r.door[0] - r.side * 18, r.door[1]]] : [[r.door[0], r.door[1] - 28], [r.door[0], r.door[1] + 20]], // 위아래로 맞댄 방도 있다 (회장 집무실)
      ga = gate(ra), gb = gate(rb);
@@ -577,7 +576,7 @@ export async function viewFloor(main, fid, q) {
       <aside class="panel info-panel" id="info"></aside>
     </div>`;
   const cv = main.querySelector('#cv'), c = cv.getContext('2d'), stage = main.querySelector('#stage');
-  let focus = fl.rooms.find(r => r.id === q?.get?.('room')) || null, ox = 0, oy = 0; // 방 확대: 누른 방 하나만 크게 (ox, oy는 그 방의 왼쪽 위)
+  let focus = !fl.open && fl.rooms.find(r => r.id === q?.get?.('room')) || null, ox = 0, oy = 0; // 방 확대: 누른 방 하나만 크게 (ox, oy는 그 방의 왼쪽 위)
   NOPLATE = NOTEAM = VIEW = ROOMBOX = null;
   let WK = { products: [] }; // 그날의 업무 산출물
   let scale = 1, bg = null, bgHour = -1, TL = null, evs = [], actors = new Map(), lastT = null, lastFrame = performance.now();
@@ -748,7 +747,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       const homeHere = home.floor === fid;
       let a = actors.get(id);
       if (!here && !homeHere && (!a || jump || (a.leave && !a.path.length))) { actors.delete(id); continue; }
-      const elev = fl.spine ? [fl.elevator[0] + (hash(id) % 14) - 7, fl.elevator[1] + 30 + (hash(id + 'e') % 10)] : [40 + (hash(id) % 20) - 10, CORR_MID + (hash(id + 'e') % 16) - 8];
+      const elev = fl.open ? [fl.elevator[0] + (hash(id) % 14) - 7, fl.elevator[1] + (hash(id + 'e') % 10)] : fl.spine ? [fl.elevator[0] + (hash(id) % 14) - 7, fl.elevator[1] + 30 + (hash(id + 'e') % 10)] : [40 + (hash(id) % 20) - 10, CORR_MID + (hash(id + 'e') % 16) - 8];
       if (!a) {
         if (!here) continue;
         const src = S0.from || (fid === '1F' && a0(id, T) ? W.gate : elev);
@@ -783,10 +782,10 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   function render(T, now) {
     const hour = Math.floor(local(T) / 60);
     const w = wx(br ? fid : 'SEL', st.day, T), wk = hour + (w?.kind || '');
-    if (garden) { const stage = st.preview ? 5 : gardenStage(garden, `${st.day}T${hm(T)}`), month = +st.day.slice(5, 7); if (GD?.stage !== stage || GD?.month !== month) bg = null;
-      const show = [...TL.by.values()].some(l => l.some(iv => iv.at === 'roof_terrace' && iv.role === 'crowd' && T >= iv.s && T < iv.e));
-      const cutter = evs.find(e => e.type === 'ceremony' && e.target === 'roof_terrace' && /개소식/.test(e.title || '') && T >= mins(e.t) - 6 && T < mins(e.t) + (e.dur || 15));
-      GD = { cut: cutter ? (T - mins(cutter.t) - .6) * 5 < 0 ? 0 : (T - mins(cutter.t) - .6) * 5 : null, stage, month, hour, w, style: garden.style || '숲', name: garden.name || (st.preview ? '옥상정원' : ''), fire: show || hour >= 17, grill: show && evs.some(e => e.target === 'roof_terrace' && /바비큐/.test(e.title || '') && T >= mins(e.t) && T < mins(e.t) + (e.dur || 30)) }; }
+    if (garden) { const stage = st.preview ? 5 : gardenStage(garden, `${st.day}T${hm(T)}`), month = +st.day.slice(5, 7); const fair = evs.find(e => e.type === 'ceremony' && e.target === 'roof_garden' && T >= mins(e.t) - 38 && T <= mins(e.t) + (e.dur || 20) + 15)?.title || null; if (GD?.stage !== stage || GD?.month !== month || GD?.props !== fair) bg = null; // 행사 앞뒤로만 무대와 소품이 놓인다
+      const show = [...TL.by.values()].some(l => l.some(iv => iv.at === 'roof_garden' && iv.role === 'crowd' && T >= iv.s && T < iv.e));
+      const cutter = evs.find(e => e.type === 'ceremony' && e.target === 'roof_garden' && /개소식/.test(e.title || '') && T >= mins(e.t) - 6 && T < mins(e.t) + (e.dur || 15));
+      GD = { props: fair, cut: cutter ? (T - mins(cutter.t) - .6) * 5 < 0 ? 0 : (T - mins(cutter.t) - .6) * 5 : null, stage, month, hour, w, style: garden.style || '숲', name: garden.name || (st.preview ? '옥상정원' : ''), fire: show || hour >= 17, grill: show && evs.some(e => e.target === 'roof_garden' && /바비큐/.test(e.title || '') && T >= mins(e.t) && T < mins(e.t) + (e.dur || 30)) }; }
     if (!bg || bgHour !== wk) { bg = paintBackground(fl, hour, books, w); bgHour = wk; }
     c.clearRect(0, 0, fl.w, fl.h);
     c.drawImage(bg, 0, 0, fl.w, fl.h);
@@ -925,7 +924,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       c.fillStyle = 'rgba(8,10,22,.26)'; c.fillRect(0, 0, fl.w, fl.h);
       for (const a of actors.values()) if (a.vis && !a.path.length) { const g = c.createRadialGradient(a.x, a.y - 20, 2, a.x, a.y - 20, 50); g.addColorStop(0, 'rgba(255,214,140,.2)'); g.addColorStop(1, 'rgba(255,214,140,0)'); c.fillStyle = g; c.fillRect(a.x - 50, a.y - 70, 100, 100); }
     }
-    if (!present && garden) { c.fillStyle = '#b9ad97'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(['건물관리본부가 설계를 앞두고 있습니다', '설계안을 바닥에 옮기는 중입니다', '방수와 데크 공사 중입니다', '나무와 꽃을 심는 중입니다', '불을 달고 마무리하는 중입니다', '지금은 올라온 사람이 없습니다'][GD.stage], fl.spine ? fl.spine[0] + fl.spine[1] + 14 : 96, fl.spine ? 64 : fl.corridor[0] + fl.corridor[1] / 2 + 4); }
+    if (!present && garden) { c.fillStyle = hour < 6 || hour >= 18 ? '#f3e7cf' : '#4a3826'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(['건물관리본부가 설계를 앞두고 있습니다', '설계안을 바닥에 옮기는 중입니다', '방수와 데크 공사 중입니다', '나무와 꽃을 심는 중입니다', '불을 달고 마무리하는 중입니다', '지금은 올라온 사람이 없습니다'][GD.stage], 84, fl.h - 30); }
     else if (!present && fl.spine) { // 세로 배치: 엘리베이터 홀 벽에 적는다 (자리와 이름표를 가리지 않게)
       c.fillStyle = '#ffb35c'; c.textAlign = 'left'; c.font = '600 11px "Pretendard Variable"'; c.fillText(TL.wd === 0 ? '일요일, 사무실이 비어 있습니다' : fl.branch ? '지금은 모두 퇴근했습니다' : '지금은 이 층에 아무도 없습니다', fl.spine[0] + fl.spine[1] + 14, 64);
     } else if (!present && fid !== 'A2') {
@@ -964,7 +963,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   }
 
   // 클릭 · 호버
-  const atLift = (x, y) => { const k = st.all ? 2.2 : 1; return fl.spine ? Math.abs(x - fl.elevator[0]) < 40 * k && y < 72 * (st.all ? 1.5 : 1) : x < 80 * (st.all ? 1.5 : 1) && Math.abs(y - CORR_MID) < 80 * (st.all ? 1.5 : 1); }; // 한눈에 보기에서는 그림이 작아 손가락이 닿는 넓이를 키운다
+  const atLift = (x, y) => { const k = st.all ? 2.2 : 1; return fl.open ? Math.abs(x - fl.elevator[0]) < 38 * k && y > fl.elevator[1] - 84 * k : fl.spine ? Math.abs(x - fl.elevator[0]) < 40 * k && y < 72 * (st.all ? 1.5 : 1) : x < 80 * (st.all ? 1.5 : 1) && Math.abs(y - CORR_MID) < 80 * (st.all ? 1.5 : 1); }; // 한눈에 보기에서는 그림이 작아 손가락이 닿는 넓이를 키운다
   const atBridge = (x, y) => (fid === '3F' || fid === 'A3') && (fl.bridge ? Math.abs(x - fl.bridge[0]) < 34 && Math.abs(y - fl.bridge[1]) < 34 : x > fl.w - 40 && Math.abs(y - CORR_MID) < 50);
   const atDoor = (x, y) => focus && (focus.side ? Math.abs(x - (focus.door[0] - focus.side * 26)) < 26 && Math.abs(y - focus.door[1]) < 30 : Math.abs(x - focus.door[0]) < 30 && (focus.row === 'top' ? y > focus.door[1] - 14 : y < focus.door[1] + 14));
   const pick = e => {
@@ -999,7 +998,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       if (seat && (!S0 || S0.away || !S0.floor)) openProfile(seat.id); // 퇴근했거나 출근 전
       else if (seat) { if (S0.floor === fid) toward(seat.id); else { KEEPALL = true; location.hash = `#/floor/${S0.floor}?hl=${seat.id}`; } } // 빈자리: 그 사람이 지금 있는 층으로
       return; }
-    if (a && !focus && (a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
+    if (a && !focus && (fl.open || a.path.length || a.state?.commute || !roomAt(fl, a.x, a.y))) return showPerson(a, e); // 복도와 로비를 지나는 사람은 바로 누른다
     if (!a && atBridge(x, y)) { location.hash = `#/floor/${fid === '3F' ? 'A3' : '3F'}`; return; } // 구름다리 문
     if ((!a || st.all) && atLift(x, y)) { // 엘리베이터: 층 버튼 창
       KEEPALL = !!st.all;
@@ -1012,6 +1011,7 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
     const r = roomAt(fl, x, y);
     const enter = f => { focus = f; fit(); stage.scrollIntoView({ block: 'nearest' }); };
     if (!focus && panes && panes[pi] && panes[pi][6].some(([cx, cy2, cw, ch2]) => x >= cx && x <= cx + cw && y >= cy2 && y <= cy2 + ch2)) return; // 복도로 채운 자리
+    if (fl.open) return; // 옥상은 들어갈 방이 없다. 사람과 엘리베이터만 눌린다
     if (!focus && r) { tip(null); if (st.all) showAll(false); if (r.id === 'window_desk') import('./views.js').then(m => m.openDesk()); return enter(r); } // 층 전체를 볼 때는 무엇을 눌러도 먼저 그 방으로 들어간다 (사람은 방 안에서 누른다)
     if (a) return showPerson(a, e);
     if (!r) return;

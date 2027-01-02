@@ -186,10 +186,22 @@ class BusinessTest(unittest.TestCase):
         self.assertEqual(len(business.order(s("consumer"), "새로움")), 6)
         self.assertNotEqual(business.order(s("semi"), "근거"), business.order(s("consumer"), "근거"))
 
+    def test_hard_words_are_explained_once(self):
+        import re
+        import business
+        D = {"엘리퀴스": ("피가 굳는 것을 막는 약", True), "위약 보정": ("가짜 약과 견준 효과", False), "위약": ("가짜 약", False), "엘렉스피오": ("혈액암 주사", True)}
+        rx = re.compile("|".join(r"(?<![A-Za-z0-9가-힣])" + re.escape(k) for k in sorted(D, key=len, reverse=True)))
+        with mock.patch.dict(business._T, {"t": D, "rx": rx}, clear=True):
+            seen = set()
+            self.assertEqual(business.gloss("엘리퀴스는 늘고 위약 보정 효과도 컸다. 엘리퀴스가 이끈다.", seen), "엘리퀴스(피가 굳는 것을 막는 약)는 늘고 위약 보정(가짜 약과 견준 효과) 효과도 컸다. 엘리퀴스가 이끈다.")
+            self.assertEqual(business.gloss("엘렉스피오(엘라나타맙)의 시험", seen), "엘렉스피오(엘라나타맙, 혈액암 주사)의 시험")
+            self.assertEqual(business.gloss("위약과 엘렉스피오", set(), (), 0), "위약과 엘렉스피오(혈액암 주사)")  # 말수가 적어도 이름은 푼다
+            self.assertEqual(flow._bare("엘리퀴스는 늘었다. 엘렉스피오(혈액암 주사)도."), {"엘리퀴스": "피가 굳는 것을 막는 약"})
+
     def test_units_read_in_korean(self):
         import business
         for a, b in (("매출은 16,583 million 달러다.", "매출은 165.8억 달러다."), ("전망은 62.0 to 64.0 billion 달러다.", "전망은 620억~640억 달러다."), ("391.0십억 달러를 벌었다.", "3,910억 달러를 벌었다."),
-                     ("1.2 trillion 달러", "1.2조 달러"), ("0.5 million 유로", "50만 유로"), ("57.8백만 대로 줄고 15.0십억에서 늘었다", "5,780만 대로 줄고 150억에서 늘었다"), ("195십억~205십억 달러", "1,950억~2,050억 달러"), ("메모리 16GB를 쓴다.", "메모리 16GB를 쓴다.")):
+                     ("1.2 trillion 달러", "1.2조 달러"), ("0.5 million 유로", "50만 유로"), ("25.4 Billion 달러를 690 basis points 깎았다", "254억 달러를 6.9%포인트 깎았다"), ("57.8백만 대로 줄고 15.0십억에서 늘었다", "5,780만 대로 줄고 150억에서 늘었다"), ("195십억~205십억 달러", "1,950억~2,050억 달러"), ("메모리 16GB를 쓴다.", "메모리 16GB를 쓴다.")):
             self.assertEqual(business.ko(a), b)
 
     def test_facts_are_checked_against_the_page(self):
