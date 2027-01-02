@@ -455,7 +455,7 @@ def socials(D):
         u = rl["aff"] / 18 + (1.2 if floor_of.get(i) == floor_of.get(j) else 0) + (.8 if S[i]["dept"] == S[j]["dept"] else 0)
         u += t["K"] * (A[j]["rep"] - A[i]["rep"]) / 30  # 경쟁심이 크면 평판 높은 사람과 가까워지려 한다
         u += .9 * len(set(S[i]["hobby"]) & set(S[j]["hobby"]))
-        u -= rl["riv"] / 30 * (1 - t["K"])
+        u -= rl["riv"] / 30 * (1 - t["K"]) * (.25 if rl["aff"] >= 58 else 1)  # 겨뤄도 친한 사람은 피하지 않는다
         if S[i]["dept"] != S[j]["dept"]:  # 다른 팀 사정이 궁금하다: 그 부서와 오래 이야기 안 했을수록, 상대가 내가 모르는 소식을 알수록
             last = A[i].get("seen_dept", {}).get(S[j]["dept"])
             stale = min(1.5, (D.day - dt.date.fromisoformat(last)).days / 4) if last else 1.5
@@ -1079,8 +1079,15 @@ def friction(D):
                 D.dm(m + r.randint(20, 60), soft, pal, [(soft, f"방금 {S[hard]['title']}하고 한바탕 했어요. 아직도 손이 떨리네요."), (pal, "들었어요. 커피 한잔하면서 얘기해요."), (soft, "당분간 그쪽하고는 메일로만 하려고요.")])
 
 
+def tie(aff, riv):
+    """두 사람 사이를 한마디로. 친밀과 경쟁은 따로 움직인다: 친하면서 겨룰 수도, 싫어하면서 겨룰 수도 있다 (오너 지시 2027-01-02)"""
+    if riv >= 45:
+        return "친하지만 겨루는 사이" if aff >= 58 else "껄끄러운 경쟁자" if aff < 38 else "경쟁 상대"
+    return "단짝" if aff >= 78 else "가까운 사이" if aff >= 60 else "서먹한 사이" if aff < 30 else "동료"
+
+
 def rivalry(D):
-    """같은 자리를 두고 경쟁하는 사람끼리: 그날 성과 차이가 클수록 경쟁심이 오른다."""
+    """같은 자리를 두고 경쟁하는 사람끼리: 그날 성과 차이가 클수록 경쟁심이 오른다. 사이가 좋아질지 나빠질지는 두 사람의 됨됨이와 지금 사이에 달렸다."""
     for s in D.soc.stocks:
         a = s["senior"]
         b = D.S[a]["rel"]["rival"]
@@ -1090,7 +1097,13 @@ def rivalry(D):
         db = D.outcome.get(b, [0, 0])
         diff = (da[0] - da[1]) - (db[0] - db[1])
         if diff:
-            D.soc.bump(D.st, a, b, riv=1 + abs(diff), aff=-.3, why="결재 성과 비교", day=D.day)
+            kind = (D.tr[a]["A"] + D.tr[b]["A"]) / 2 + (D.soc.rel(D.st, a, b)["aff"] - 45) / 60 - (A_hot(D, a) + A_hot(D, b)) * .3 + D.r.uniform(-.25, .25)
+            good = kind > .5  # 너그럽고 이미 가까우면 겨루면서 정이 든다. 지친 날에는 서운함이 남는다
+            D.soc.bump(D.st, a, b, riv=1 + abs(diff), aff=.9 if good else -.9, why="성과를 겨루고 서로 인정함" if good else "결재 성과 비교", day=D.day)
+
+
+def A_hot(D, i):
+    return D.A[i]["stress"]
 
 
 def awards(D):
@@ -1161,7 +1174,8 @@ def reputation(soc, st, i):
     elif len(close) >= 1:
         bits.append(f"{josa(soc.S[other(close[-1][1])]['title'], '과', '와')} 특히 가깝다.")
     if rivals:
-        bits.append(f"{josa(soc.S[other(rivals[0][1])]['title'], '과', '와')} 경쟁 관계다.")
+        v, who = st["rel"][rivals[0][1]], josa(soc.S[other(rivals[0][1])]["title"], "과", "와")
+        bits.append({"친하지만 겨루는 사이": f"{who} 가까우면서도 성과를 두고 겨룬다.", "껄끄러운 경쟁자": f"{who} 사이가 껄끄럽고 사사건건 부딪친다."}.get(tie(v["aff"], v["riv"]), f"{who} 경쟁 관계다."))
     if A["shared"] >= 5:
         bits.append("커피챗에서 소식을 자주 전하는 정보통으로 통한다.")
     if A["stress"] > .55:
@@ -2344,8 +2358,8 @@ def export(api, roster, stocks):
         mine = [(next(x for x in k.split("|") if x != i), v) for k, v in st["rel"].items() if i in k.split("|")]
         people[i] = {"mood": A["mood"], "stress": A["stress"], "rep": round(A["rep"], 1), "view": A["view"], "ok": A["ok"], "no": A["no"],
                      "skill": [[k, round(v * 100)] for k, v in sorted((A.get("skill") or {}).items(), key=lambda kv: -kv[1])[:4] if v >= .05], "praise": A["praise"], "shared": A["shared"], "bonus": st["bonus"].get(i, 0), **({} if soc.S[i].get("branch") else {"ot": A.get("ot", 0), "leave": attend.left(A, soc.S[i], int(st["through"][:4]) if st.get("through") else 2027)}),
-                     "close": [{"id": j, "aff": v["aff"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["aff"])[:5]],
-                     "rivals": [{"id": j, "riv": v["riv"], "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["riv"])[:3] if v["riv"] >= 25],
+                     "close": [{"id": j, "aff": v["aff"], "riv": v["riv"], "tie": tie(v["aff"], v["riv"]), "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["aff"])[:5]],
+                     "rivals": [{"id": j, "riv": v["riv"], "aff": v["aff"], "tie": tie(v["aff"], v["riv"]), "why": (v.get("last") or [None, ""])[1]} for j, v in sorted(mine, key=lambda x: -x[1]["riv"])[:3] if v["riv"] >= 25],
                      "reputation": reputation(soc, st, i), "traits": {k: round(v, 2) for k, v in soc.tr[i].items()}}
     days = sorted(p.stem for p in (ROOT / "days").glob("*.json"))[-30:]
     last = read_json(ROOT / "days" / f"{days[-1]}.json") if days else {}

@@ -357,7 +357,7 @@ export async function openProfile(key) {
       <p class="small" style="margin-top:14px">실질 파워 <b class="num" style="font-size:18px;color:var(--acc2)">${s.power}</b>${s.power_parts ? `<br><span class="muted">${Object.entries(s.power_parts).filter(([k, v]) => k !== '포상' || v).map(([k, v]) => `${k} ${k === '포상' ? '+' : ''}${v}`).join(' · ')}</span>` : ''}</p>`;
     })(),
     rel: (() => {
-      const P = soc?.people?.[id];
+      const P = soc?.people?.[id], TIE = c => /경쟁|겨루/.test(c.tie || '') ? ` <span class="tag ${/친하/.test(c.tie) ? 'green' : /껄끄/.test(c.tie) ? 'red' : 'gold'}">${esc(c.tie)}</span>` : '';
       const bar = (v, cls) => `<div class="pbar ${cls}" style="width:110px;display:inline-block;vertical-align:middle"><i style="width:${Math.round(v)}%"></i></div> <span class="num small">${Math.round(v)}</span>`;
       const sim = P ? `${P.intent ? `<h3 class="ph">오늘의 생각</h3><blockquote class="pride">${esc(P.intent)}</blockquote>` : ''}<h3 class="ph">평판 <span class="tag demo">시뮬레이션</span></h3><p>${esc(P.reputation)}</p>
         <div class="tend"><span>기분</span><div class="pbar"><i style="width:${Math.round(P.mood * 100)}%"></i></div><span class="num">${Math.round(P.mood * 100)}</span></div>
@@ -365,8 +365,8 @@ export async function openProfile(key) {
         <div class="tend"><span>시장 관점</span><div class="pbar"><i style="width:${Math.round((P.view + 1) * 50)}%"></i></div><span class="num">${P.view > .15 ? '낙관' : P.view < -.15 ? '신중' : '중립'}</span></div>
         ${P.ot != null ? `<p class="small muted">이번 달 야근 ${P.ot ? `${Math.floor(P.ot / 60) ? Math.floor(P.ot / 60) + '시간 ' : ''}${P.ot % 60}분` : '없음'} · 남은 연차 ${P.leave}일</p>` : ''}
         ${P.skill?.length ? `<h3 class="ph">교육에서 익힌 것</h3>${P.skill.map(([k, v]) => `<div class="tend"><span>${esc(k)}</span><div class="pbar"><i style="width:${v}%"></i></div><span class="num">${v}</span></div>`).join('')}` : ''}
-        <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
-        <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
+        <h3 class="ph">가까운 동료 (친밀도)</h3>${P.close.length ? `<ul class="rel-ul">${P.close.map(c => `<li>${who(n(c.id))} ${bar(c.aff, '')}${TIE(c)}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">아직 없음</p>'}
+        <h3 class="ph">경쟁 관계 (경쟁심)</h3>${P.rivals.length ? `<ul class="rel-ul">${P.rivals.map(c => `<li>${who(n(c.id))} ${bar(c.riv, 'down')}${TIE(c)}${c.why ? `<button class="why" data-pair="${c.id}">최근: ${esc(c.why)} ›</button>` : ''}</li>`).join('')}</ul>` : '<p class="small muted">뚜렷한 경쟁 상대 없음</p>'}` : '';
       return `${sim}<h3 class="ph">조직상 관계</h3><dl class="kv2">${line('사수', [rel.mentor])}${line('부사수·어시스턴트', rel.mentees)}${line('지정 경쟁 상대', [rel.rival])}${line('협의 동료', rel.collab)}</dl>`;
     })(),
     log: '<div class="empty">불러오는 중</div>',

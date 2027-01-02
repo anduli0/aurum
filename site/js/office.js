@@ -874,11 +874,11 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
           const dir = a.moving ? a.dir : seated && S0.face === 'back' ? 'back' : S0.face === 'back' ? 'back' : S0.face === 'left' || S0.face === 'right' ? 'side' : 'front';
           const still = !a.moving;
           const lap = seated && S0.lap, pc = (y, lit) => { rr(c, -9, y, 18, 11, 1.6); c.fillStyle = '#3c4550'; c.fill(); rr(c, -7.6, y + 1.3, 15.2, 8.2, 1); c.fillStyle = lit ? '#9fd0ee' : '#59636f'; c.fill(); c.fillStyle = lit ? '#3c6e93' : '#cfd7df'; if (lit) for (let j = 0; j < 3; j++) c.fillRect(-5.6, y + 3 + j * 1.9, 8 + (j * 3) % 4, .9); else { c.beginPath(); c.arc(0, y + 5.4, 1.2, 0, 7); c.fill(); } }; // 빌린 방에 들고 온 노트북
-          if (lap && dir === 'back') pc(-52, true);
+          if (lap && dir === 'back') pc(-49, true);
           drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, bag: !!S0.commute, ...(S0.commute ? outfit(wx(br ? fid : 'SEL', st.day, T)) : garden ? { ...outfit(wx('SEL', st.day, T)), umbrella: null } : {}), t: t + (hash(a.id) % 50) / 7, sit: seated,
             type: seated && S0.type, lap: seated && S0.lap, hold: still ? S0.hold : S0.iv?.role === 'office' || S0.iv?.role === 'queue', cup: still && S0.cup, cheer: still && S0.cheer, talk: still && S0.talk, point: still && S0.point && !S0.say,
             mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : liveMood.get(a.id) });
-          if (lap && dir === 'front') pc(15, false);
+          if (lap && dir === 'front') pc(4, false);
           if (still && !S0.fx && temper(a.id) === 'sad' && soc.people[a.id].stress > .62 && Math.sin(t * 0.7 + hash(a.id)) > 0.6) drawEmote(c, 'sweat', t); // 많이 지친 사람은 가끔 진땀
           if (still && S0.fx) drawEmote(c, S0.fx.fx, t);
           if (S0.award && !a.moving) { const X = S0.face === 'left' ? -13 : S0.face === 'right' ? 13 : 0; c.fillStyle = '#e8b84a'; c.beginPath(); c.moveTo(X - 6, -24); c.lineTo(X + 6, -24); c.quadraticCurveTo(X + 5, -15, X + 1.5, -14); c.lineTo(X + 1.5, -11); c.lineTo(X + 4.5, -9); c.lineTo(X - 4.5, -9); c.lineTo(X - 1.5, -11); c.lineTo(X - 1.5, -14); c.quadraticCurveTo(X - 5, -15, X - 6, -24); c.fill(); c.strokeStyle = '#8a6413'; c.lineWidth = .9; c.stroke(); c.fillStyle = 'rgba(255,255,255,.65)'; c.fillRect(X - 3.6, -22, 1.6, 5); } // 상패

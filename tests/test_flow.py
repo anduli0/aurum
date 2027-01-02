@@ -351,6 +351,12 @@ class ConstructionSeatTest(unittest.TestCase):
         self.assertEqual(set(go), {"p0", "p9", "p10", "p11"})  # 벽 옆 셋과 스스로 옮기겠다는 한 사람
 
 
+class TieTest(unittest.TestCase):
+    def test_close_and_rival_at_once(self):
+        import society
+        self.assertEqual([society.tie(*x) for x in ((70, 60), (20, 60), (48, 60), (70, 10), (20, 10))], ["친하지만 겨루는 사이", "껄끄러운 경쟁자", "경쟁 상대", "가까운 사이", "서먹한 사이"])
+
+
 class StatementTest(unittest.TestCase):
     """발언은 건수가 아니라 내용과 힘, 번지는 곳으로 본다."""
     X = {"at": "2027-01-04", "said": "반도체 관세를 25%로 올리겠다고 했다.", "claim": "관세를 실제로 올리겠다는 말", "aim": "협상 상대를 움직이려는 말로 본다", "power": "결정권", "did": "실행", "scope": "경제 전체", "power_why": "관세는 행정명령으로 정할 수 있다",
