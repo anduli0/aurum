@@ -1,10 +1,10 @@
 {
  "date": "2027-01-02",
  "weekday": "토",
- "generated_at": "2027-01-02T14:45+09:00",
+ "generated_at": "2027-01-02T15:45+09:00",
  "publish": {
   "state": "green",
-  "label": "1.2 14:47 기준 예측 게시",
+  "label": "1.2 15:46 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
@@ -85,54 +85,6 @@
  ],
  "notes": [
   {
-   "id": "note-intc-2026-12-31-b50-s4",
-   "kind": "notes",
-   "kind_name": "인텔 예측 노트",
-   "title": "인텔, 석 달 동안 지수보다 44%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
-   "date": "2027-01-01",
-   "published_at": "2027-01-01T10:30+09:00",
-   "author": "intc_sr",
-   "tickers": [
-    "INTC"
-   ]
-  },
-  {
-   "id": "note-ant-2026-12-31-b50-s4",
-   "kind": "notes",
-   "kind_name": "앤트로픽 예측 노트",
-   "title": "앤트로픽, 12개월 상승 확률은 52%이나 한 달 안의 방향은 반반에 가깝다",
-   "date": "2027-01-01",
-   "published_at": "2027-01-01T10:30+09:00",
-   "author": "ant_sr",
-   "tickers": [
-    "ANT"
-   ]
-  },
-  {
-   "id": "note-mu-2026-12-31-b50-s4",
-   "kind": "notes",
-   "kind_name": "마이크론 예측 노트",
-   "title": "마이크론, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
-   "date": "2027-01-01",
-   "published_at": "2027-01-01T10:30+09:00",
-   "author": "mu_sr",
-   "tickers": [
-    "MU"
-   ]
-  },
-  {
-   "id": "note-jnj-2026-12-31-b50-s4",
-   "kind": "notes",
-   "kind_name": "존슨앤존슨 예측 노트",
-   "title": "존슨앤존슨, 12개월 상승 확률은 66%이나 한 달 안의 방향은 반반에 가깝다",
-   "date": "2027-01-01",
-   "published_at": "2027-01-01T10:30+09:00",
-   "author": "jnj_sr",
-   "tickers": [
-    "JNJ"
-   ]
-  },
-  {
    "id": "note-mc-2026-12-31-b50-s4",
    "kind": "notes",
    "kind_name": "LVMH 예측 노트",
@@ -145,15 +97,63 @@
    ]
   },
   {
-   "id": "note-alab-2026-12-31-b50-s4",
+   "id": "note-amd-2026-12-31-b50-s4",
    "kind": "notes",
-   "kind_name": "아스테라랩스 예측 노트",
-   "title": "아스테라랩스, 석 달 동안 지수보다 43%p 뒤처졌지만 한 달 방향은 반반에 가깝다",
+   "kind_name": "AMD 예측 노트",
+   "title": "AMD, 흔들림이 평소의 1.4배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
    "date": "2027-01-01",
    "published_at": "2027-01-01T10:30+09:00",
-   "author": "alab_sr",
+   "author": "amd_sr",
    "tickers": [
-    "ALAB"
+    "AMD"
+   ]
+  },
+  {
+   "id": "note-aapl-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "애플 예측 노트",
+   "title": "애플, 평소보다 조용한 흐름 속에 한 달 구간이 9% 폭으로 좁아졌다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "aapl_sr",
+   "tickers": [
+    "AAPL"
+   ]
+  },
+  {
+   "id": "note-nvda-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "엔비디아 예측 노트",
+   "title": "엔비디아, 흔들림이 평소의 1.5배로 커져 짧은 기간의 구간부터 다시 봐야 한다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "nvda_sr",
+   "tickers": [
+    "NVDA"
+   ]
+  },
+  {
+   "id": "note-meta-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "메타 예측 노트",
+   "title": "메타, 12개월 상승 확률은 62%이나 한 달 안의 방향은 반반에 가깝다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "meta_sr",
+   "tickers": [
+    "META"
+   ]
+  },
+  {
+   "id": "note-tsla-2026-12-31-b50-s4",
+   "kind": "notes",
+   "kind_name": "테슬라 예측 노트",
+   "title": "테슬라, 12개월 상승 확률은 58%이나 한 달 안의 방향은 반반에 가깝다",
+   "date": "2027-01-01",
+   "published_at": "2027-01-01T10:30+09:00",
+   "author": "tsla_sr",
+   "tickers": [
+    "TSLA"
    ]
   }
  ],
