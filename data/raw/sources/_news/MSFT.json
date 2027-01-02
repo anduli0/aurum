@@ -1,0 +1,146 @@
+{
+ "at": "2027-01-02T15:56+09:00",
+ "items": [
+  {
+   "at": "2026-12-21",
+   "title": "GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust",
+   "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-12-18",
+   "title": "Strengthening security through modernization",
+   "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "Inside the AI datacenter: How Microsoft and NVIDIA engineer for scale",
+   "url": "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-12-16",
+   "title": "Sovereignty you can verify: How Microsoft and Intel® build trust into every layer",
+   "url": "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-12-14",
+   "title": "The path from AI spend to AI value runs through your infrastructure",
+   "url": "https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-12-09",
+   "title": "Azure Storage innovations: Built to evolve for AI, cloud-native, and mission-critical applications",
+   "url": "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-12-08",
+   "title": "AI safety can’t wait—We need bold action now to protect the public",
+   "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-12-02",
+   "title": "From sovereign datacenters to the factory floor: Azure on your terms at Microsoft Ignite 2026",
+   "url": "https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-11-17",
+   "title": "Ignite 2026: Building the frontier ecosystem",
+   "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-11-17",
+   "title": "Microsoft and Oracle bring agentic AI into flow of enterprise work",
+   "url": "https://azure.microsoft.com/en-us/blog/microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterprise-work/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-11-17",
+   "title": "Introducing Azure Catalyst agentic modernization and new AI infrastructure innovations",
+   "url": "https://azure.microsoft.com/en-us/blog/introducing-azure-catalyst-agentic-modernization-and-new-ai-infrastructure-innovations/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-11-17",
+   "title": "Microsoft Ignite 2026: What’s new in Azure, the platform purpose-built for AI",
+   "url": "https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/",
+   "who": "마이크로소프트 애저",
+   "body": true
+  },
+  {
+   "at": "2026-11-12",
+   "title": "From AI ambition to business impact",
+   "url": "https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-11-12",
+   "title": "Scaling AI value without losing control: Lessons from Frontier Firms",
+   "url": "https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-10-28",
+   "title": "Introducing the Microsoft Copilot harness: Unlocking the potential of truly multi-model agentic work",
+   "url": "https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-10-27",
+   "title": "The platform approach to becoming Frontier",
+   "url": "https://blogs.microsoft.com/blog/2026/10/27/the-platform-approach-to-becoming-frontier/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-10-26",
+   "title": "Introducing a Voluntary Exit Offer",
+   "url": "https://blogs.microsoft.com/blog/2026/10/26/introducing-a-voluntary-exit-offer/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-10-20",
+   "title": "Advancing digital sovereignty with greater control and choice",
+   "url": "https://blogs.microsoft.com/blog/2026/10/20/advancing-digital-sovereignty-with-greater-control-and-choice/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-10-19",
+   "title": "Securing the agentic insider",
+   "url": "https://blogs.microsoft.com/blog/2026/10/19/securing-the-agentic-insider/",
+   "who": "마이크로소프트",
+   "body": true
+  },
+  {
+   "at": "2026-10-12",
+   "title": "Microsoft to expand Azure Maia system to multi-gigawatt deployments",
+   "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+   "who": "마이크로소프트",
+   "body": true
+  }
+ ],
+ "miss": []
+}

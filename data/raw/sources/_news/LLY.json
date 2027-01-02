@@ -1,0 +1,68 @@
+{
+ "at": "2027-01-02T16:16+09:00",
+ "items": [
+  {
+   "at": "2026-12-28",
+   "title": "A Study of Galcanezumab (LY2951742) in Participants 12 to 17 Years of Age With Chronic Migraine (ACTIVE_NOT_RECRUITING)",
+   "url": "https://clinicaltrials.gov/study/NCT04616326",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  },
+  {
+   "at": "2026-12-28",
+   "title": "A Study of Baricitinib in Participants From 1 Year to Less Than 18 Years Old With Juvenile Idiopathic Arthritis (RECRUITING)",
+   "url": "https://clinicaltrials.gov/study/NCT03773965",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  },
+  {
+   "at": "2026-12-28",
+   "title": "A Study of LY4052031 Versus Gemcitabine Plus Cisplatin or Carboplatin in Participants With Previously Treated Advanced Urothelial Cancer That Has Spread to Othe",
+   "url": "https://clinicaltrials.gov/study/NCT08012667",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  },
+  {
+   "at": "2026-12-28",
+   "title": "A Master Protocol (AMAZ): A Study of Mirikizumab (LY3074828) in Pediatric Participants With Ulcerative Colitis or Crohn's Disease (SHINE-ON) (RECRUITING)",
+   "url": "https://clinicaltrials.gov/study/NCT04844606",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  },
+  {
+   "at": "2026-12-28",
+   "title": "A Study of Retatrutide (LY3437943) Compared to Tirzepatide (LY3298176) in Adults Who Have Obesity (ACTIVE_NOT_RECRUITING)",
+   "url": "https://clinicaltrials.gov/study/NCT06662383",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  },
+  {
+   "at": "2026-12-18",
+   "title": "A Study of Retatrutide (LY3437943) in Participants Without Type 2 Diabetes Who Have Obesity or Overweight (ACTIVE_NOT_RECRUITING)",
+   "url": "https://clinicaltrials.gov/study/NCT07357415",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  },
+  {
+   "at": "2026-12-18",
+   "title": "A Study to Assess the Long-Term Safety and Efficacy of Lebrikizumab (LY3650150) in Participants 6 Months to <18 Years of Age With Moderate-to-Severe Atopic Derm",
+   "url": "https://clinicaltrials.gov/study/NCT05735483",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  },
+  {
+   "at": "2026-12-18",
+   "title": "Effect of Retatrutide Compared With Placebo in Participants With Type 2 Diabetes and Moderate or Severe Renal Impairment, With Inadequate Glycemic Control on Ba",
+   "url": "https://clinicaltrials.gov/study/NCT06297603",
+   "who": "미국 임상시험 등록처",
+   "body": true
+  }
+ ],
+ "miss": [
+  {
+   "who": "일라이 릴리",
+   "url": "https://www.prnewswire.com/news/eli-lilly-and-company/",
+   "error": "HTTP Error 403: Forbidden"
+  }
+ ]
+}

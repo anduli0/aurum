@@ -1,0 +1,286 @@
+{
+ "at": "2027-01-02T16:02+09:00",
+ "items": [
+  {
+   "at": "2026-12-29",
+   "title": "Designing With a Redriver: 3 Ways to Match the Signal Conditioner to the Channel",
+   "url": "https://www.asteralabs.com/resources/blog/designing-with-a-redriver-3-ways-to-match-the-signal-conditioner-to-the-channel/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-12-21",
+   "title": "Monitor Fleet Health from Link to Cluster: Use Cases for COSMOS Rack and Fabric Manager",
+   "url": "https://www.asteralabs.com/resources/blog/monitor-fleet-health-from-link-to-cluster-use-cases-for-cosmos-rack-and-fabric-manager/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-12-16",
+   "title": "Innovation Sparks Durability. Consistent Execution Cements It.",
+   "url": "https://www.asteralabs.com/resources/blog/innovation-sparks-durability-consistent-execution-cements-it/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-11-24",
+   "title": "What Makes a Redriver Smart?",
+   "url": "https://www.asteralabs.com/resources/blog/what-makes-a-redriver-smart/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-11-16",
+   "title": "Buy the Rack Once, Pick the Accelerator Later: How Orion and Hyve Aim to Speed Up AI Inference Capacity",
+   "url": "https://www.asteralabs.com/resources/blog/buy-the-rack-once-pick-the-accelerator-later-how-orion-and-hyve-aim-to-speed-up-ai-inference-capacity/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-11-16",
+   "title": "Hyve Solutions and Astera Labs Collaborate to Bring AI Inference Capacity to Customers Faster",
+   "url": "https://www.stocktitan.net/news/ALAB/hyve-solutions-and-astera-labs-collaborate-to-bring-ai-inference-1blty8whbvhn.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-11-10",
+   "title": "Astera Labs Announces Upcoming Financial Conference Participation",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-upcoming-financial-conference-9j3wb1fjyjw3.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-11-05",
+   "title": "AllReduce Speedup With In-Network Compute: How INC Accelerates AI Collective Operations",
+   "url": "https://www.asteralabs.com/resources/blog/allreduce-speedup-with-in-network-compute-how-inc-accelerates-ai-collective-operations/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-11-05",
+   "title": "Inference is Everywhere…Even the Fabric Switch: Why AI Needs In-Network Compute Today",
+   "url": "https://www.asteralabs.com/resources/blog/inference-is-everywhere-even-the-fabric-switch-why-ai-needs-in-network-compute-today/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-11-03",
+   "title": "Astera Labs Reports Third Quarter 2026 Financial Results",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-reports-third-quarter-2026-financial-kmonddwca7o2.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-10-28",
+   "title": "48 SSDs With Full Visibility: Building an NVIDIA SCADA-Style Data Platform With Scorpio™ P-Series 320L Switch",
+   "url": "https://www.asteralabs.com/resources/blog/48-ssds-with-full-visibility-building-an-nvidia-scada-style-data-platform-with-scorpio-p-series-320l-switch/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-10-23",
+   "title": "Accelerating AI Design and Deployment: Modularity Is How Inference Capacity Gets Built",
+   "url": "https://www.asteralabs.com/resources/blog/accelerating-ai-design-and-deployment-modularity-is-how-inference-capacity-gets-built/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-10-20",
+   "title": "Lighting the Way: Demonstrated Progress on Our Optical Roadmap to NPO and CPO",
+   "url": "https://www.asteralabs.com/resources/blog/lighting-the-way-demonstrated-progress-on-our-optical-roadmap-to-npo-and-cpo/",
+   "who": "아스테라랩스",
+   "body": true
+  },
+  {
+   "at": "2026-10-12",
+   "title": "Astera Labs Unveils Orion: A Compute-Agnostic Rack-Scale Architecture for Token-Efficient AI Factories",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-unveils-orion-a-compute-agnostic-rack-scale-architecture-y9538ps7belj.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-10-08",
+   "title": "Astera Labs Announces Aries 7: Industry’s First PCIe 7 Signal Conditioning Portfolio Across Copper and Optical Interconnects",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-aries-7-industry-s-first-pc-ie-7-signal-7pqfbzb1at41.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-09-15",
+   "title": "Astera Labs Bolsters Leo Smart Memory Controller Family for Agentic AI and General-Purpose Cloud Workloads",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-bolsters-leo-smart-memory-controller-family-for-agentic-1l6o005xqrsu.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-09-01",
+   "title": "Astera Labs to Participate in the Citi 2026 Global TMT Conference",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-to-participate-in-the-citi-2026-global-tmt-kgbn5oskfx8y.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-08-04",
+   "title": "Astera Labs Reports Second Quarter 2026 Financial Results",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-reports-second-quarter-2026-financial-5odb588t06xv.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-07-21",
+   "title": "Astera Labs Expands Taurus Family with Industry’s First OCP-Standard Footprint Compatible 3.2T Smart Retimers and Smart Redrivers",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-expands-taurus-family-with-industry-s-first-ocp-standard-a1cze4q7zmtr.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-06-03",
+   "title": "Astera Labs Expands Taiwan Operations to Accelerate Global AI Infrastructure Buildout",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-expands-taiwan-operations-to-accelerate-global-ai-gcd5rlr37oic.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-05-27",
+   "title": "Astera Labs to Host Press Conference, Live Demos, and Technical Talks at Computex 2026",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-to-host-press-conference-live-demos-and-technical-talks-fd878ldorhyw.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-05-12",
+   "title": "Astera Labs Announces Second Quarter 2026 Financial Conference Participation",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-second-quarter-2026-financial-conference-yehx851199re.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-05-05",
+   "title": "Astera Labs Extends Leadership in Open, AI Scale-Up Networking with New 320 Lane Scorpio X-Series Smart Fabric Switch",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-extends-leadership-in-open-ai-scale-up-networking-with-9upz0kytfm73.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-05-05",
+   "title": "Astera Labs Reports First Quarter 2026 Financial Results",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-reports-first-quarter-2026-financial-egieixp64fod.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-03-11",
+   "title": "Astera Labs to Participate in the 38th Annual Roth Conference",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-to-participate-in-the-38th-annual-roth-t5vflkdv77vf.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-02-10",
+   "title": "Astera Labs Reports Fourth Quarter and Full Year 2025 Financial Results",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-reports-fourth-quarter-and-full-year-2025-financial-ienkrljwop14.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-02-09",
+   "title": "Astera Labs Expands Global Footprint with New Israel Design Center to Support Growing Demand for AI Connectivity Solutions",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-expands-global-footprint-with-new-israel-design-center-5mfwzrpjwfkb.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-01-22",
+   "title": "Astera Labs Broadens Scorpio X-Series Smart Fabric Switch Roadmap to Address Expanding Scale-Up Market Opportunities",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-broadens-scorpio-x-series-smart-fabric-switch-roadmap-to-04o6pl1cy2t5.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2026-01-12",
+   "title": "Astera Labs Announces First Quarter 2026 Financial Conference Participation ",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-first-quarter-2026-financial-conference-9chqp7jvxftj.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-12-02",
+   "title": "Astera Labs Expands Connectivity Portfolio with Custom Solutions",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-expands-connectivity-portfolio-with-custom-mq961bbe2t2z.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-11-18",
+   "title": "Astera Labs' Leo CXL Smart Memory Controllers on Microsoft Azure M-series Virtual Machines Overcome the Memory Wall",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-leo-cxl-smart-memory-controllers-on-microsoft-azure-m-dig12mr10z66.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-11-13",
+   "title": "Astera Labs Announces Fourth Quarter 2025 Financial Conference Participation",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-fourth-quarter-2025-financial-conference-bhrr3na6kpt3.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-11-04",
+   "title": "Astera Labs Announces Financial Results for the Third Quarter of Fiscal Year 2025",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-financial-results-for-the-third-quarter-of-4t5pzi8r7rkx.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-10-22",
+   "title": "Astera Labs to Acquire aiXscale Photonics",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-to-acquire-ai-xscale-sq4w0ci9n9rd.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-10-14",
+   "title": "Astera Labs Joins Arm Total Design to Accelerate Custom AI Infrastructure Solutions",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-joins-arm-total-design-to-accelerate-custom-ai-agybu7nn4kr8.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-10-13",
+   "title": "Astera Labs Showcases Rack-Scale AI Ecosystem Momentum at OCP Global Summit",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-showcases-rack-scale-ai-ecosystem-momentum-at-ocp-global-xki06qnewhb5.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-08-20",
+   "title": "Astera Labs Announces Third Quarter 2025 Financial Conference Participation",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-third-quarter-2025-financial-conference-1ncedpvf16yn.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-08-05",
+   "title": "Astera Labs Announces Financial Results for the Second Quarter of Fiscal Year 2025",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-announces-financial-results-for-the-second-quarter-of-4pdo15vixczw.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-06-16",
+   "title": "Astera Labs and Alchip Announce Strategic Partnership to Advance Silicon Ecosystem for AI Rack-Scale Connectivity",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-and-alchip-announce-strategic-partnership-to-advance-ujy1ds9nb93i.html",
+   "who": "아스테라랩스",
+   "body": false
+  },
+  {
+   "at": "2025-05-19",
+   "title": "Astera Labs Expands Collaboration with NVIDIA to Advance NVLink Fusion Ecosystem",
+   "url": "https://www.stocktitan.net/news/ALAB/astera-labs-expands-collaboration-with-nvidia-to-advance-nv-link-e6w2rnfraumt.html",
+   "who": "아스테라랩스",
+   "body": false
+  }
+ ],
+ "miss": []
+}

@@ -58,6 +58,23 @@
    "reason": "첫 예측",
    "prev_median": null,
    "band": 30,
+   "near": {
+    "5": [
+     354.4,
+     391.7,
+     99
+    ],
+    "10": [
+     335.75,
+     410.36,
+     99
+    ],
+    "30": [
+     261.13,
+     484.97,
+     99
+    ]
+   },
    "conf_hit": null,
    "chg": 1.5,
    "status": "채점 완료",
@@ -97,6 +114,23 @@
    "reason": "첫 예측",
    "prev_median": null,
    "band": 30,
+   "near": {
+    "5": [
+     354.48,
+     391.8,
+     99
+    ],
+    "10": [
+     335.83,
+     410.45,
+     99
+    ],
+    "30": [
+     261.2,
+     485.08,
+     99
+    ]
+   },
    "conf_hit": null,
    "chg": 1.5,
    "status": "채점 완료",
@@ -136,6 +170,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
    "prev_median": 367.89,
    "band": 30,
+   "near": {
+    "5": [
+     349.41,
+     386.19,
+     88
+    ],
+    "10": [
+     331.02,
+     404.58,
+     99
+    ],
+    "30": [
+     257.46,
+     478.14,
+     99
+    ]
+   },
    "conf_hit": 43.3,
    "chg": 0.1,
    "status": "진행 중",
@@ -175,6 +226,23 @@
    "reason": "종목팀 의견 3건을 반영해 기준 예측 369.29에서 -0.1% 옮김",
    "prev_median": 368.71,
    "band": 30,
+   "near": {
+    "5": [
+     350.45,
+     387.34,
+     51
+    ],
+    "10": [
+     332.01,
+     405.79,
+     83
+    ],
+    "30": [
+     258.23,
+     479.57,
+     99
+    ]
+   },
    "conf_hit": 44.3,
    "chg": 0.4,
    "status": "진행 중",
@@ -214,6 +282,23 @@
    "reason": "종목팀 의견 3건을 반영해 기준 예측과 같게 봄",
    "prev_median": 372.66,
    "band": 30,
+   "near": {
+    "5": [
+     354.35,
+     391.65,
+     28
+    ],
+    "10": [
+     335.7,
+     410.3,
+     53
+    ],
+    "30": [
+     261.1,
+     484.9,
+     97
+    ]
+   },
    "conf_hit": 49.4,
    "chg": 1.5,
    "status": "진행 중",
@@ -253,6 +338,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
    "prev_median": 378.64,
    "band": 30,
+   "near": {
+    "5": [
+     359.58,
+     397.44,
+     19
+    ],
+    "10": [
+     340.66,
+     416.36,
+     37
+    ],
+    "30": [
+     264.96,
+     492.06,
+     86
+    ]
+   },
    "conf_hit": 59.7,
    "chg": 3.0,
    "status": "진행 중",
@@ -292,6 +394,23 @@
    "reason": "종목팀 의견 4건을 반영해 기준 예측 390.17에서 -0.1% 옮김",
    "prev_median": 396.14,
    "band": 30,
+   "near": {
+    "5": [
+     370.28,
+     409.26,
+     13
+    ],
+    "10": [
+     350.79,
+     428.75,
+     27
+    ],
+    "30": [
+     272.84,
+     506.7,
+     70
+    ]
+   },
    "conf_hit": 71.6,
    "chg": 6.1,
    "status": "진행 중",
@@ -331,6 +450,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측 415.68에서 -0.1% 옮김",
    "prev_median": 415.68,
    "band": 30,
+   "near": {
+    "5": [
+     394.5,
+     436.02,
+     9
+    ],
+    "10": [
+     373.73,
+     456.79,
+     19
+    ],
+    "30": [
+     290.68,
+     539.84,
+     53
+    ]
+   },
    "conf_hit": 71.6,
    "chg": 13.0,
    "status": "미성숙",
@@ -370,6 +506,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측 442.33에서 -0.1% 옮김",
    "prev_median": 442.33,
    "band": 30,
+   "near": {
+    "5": [
+     419.79,
+     463.97,
+     8
+    ],
+    "10": [
+     397.69,
+     486.07,
+     15
+    ],
+    "30": [
+     309.32,
+     574.44,
+     45
+    ]
+   },
    "conf_hit": 71.6,
    "chg": 20.3,
    "status": "미성숙",
@@ -409,6 +562,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측 500.87에서 -0.1% 옮김",
    "prev_median": 500.87,
    "band": 30,
+   "near": {
+    "5": [
+     475.34,
+     525.38,
+     6
+    ],
+    "10": [
+     450.32,
+     550.4,
+     12
+    ],
+    "30": [
+     350.25,
+     650.47,
+     35
+    ]
+   },
    "conf_hit": 71.6,
    "chg": 36.2,
    "status": "미성숙",
@@ -776,89 +946,125 @@
   },
   {
    "item": "공시·트렌드",
-   "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 62건으로 흐름만 봤다.",
-   "links": []
+   "state": "확인",
+   "note": "회사와 당국이 최근 30일 동안 직접 낸 발표와 기록은 8건이고, 가장 최근 것은 12월 30일 크리스챤 디올(LVMH 지배회사)에서 나왔다.",
+   "links": [
+    {
+     "at": "2026-12-30",
+     "source": "크리스챤 디올(LVMH 지배회사)",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-agm-du-30-decembre-2026-approbation-de-lensemble-des-resolutions-dont-la-fusion-absorption-dagache-et-la-transformation-en-commandite-par-actions-f6865ddc"
+    },
+    {
+     "at": "2026-12-30",
+     "source": "크리스챤 디올(LVMH 지배회사)",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-combined-shareholders-meeting-held-on-december-30-2026-approval-of-all-resolutions-including-the-merger-of-agache-into-christian-dior-and-the-conversion-into-a-limited-joint-stock-partnership-adde88df"
+    },
+    {
+     "at": "2026-12-23",
+     "source": "크리스챤 디올(LVMH 지배회사)",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-projet-doffre-publique-du-groupe-familial-arnault-sur-les-actions-christian-dior-4a23ef3e"
+    }
+   ]
   },
   {
    "item": "무엇으로 버는가",
    "state": "확인",
-   "note": "LVMH의 2026년 첫 아홉 달 매출은 571억 유로로 유기적으로 2% 늘었다. 가장 큰 사업인 패션·가죽제품은 3분기에 유기적으로 5% 줄었고, 시계·보석은 8%, 셀렉티브 리테일은 6%, 와인·증류주는 5% 늘었다. 가장 큰 사업이 뒷걸음질하고 나머지가 메우는 모양이다. 앞으로 한 해의 성적은 패션 부문이 중국 수요 약세에서 얼마나 빨리 벗어나느냐에 달렸고, 작은 사업들만으로 그룹 전체를 끌어올리기는 어렵다고 본다.",
+   "note": "2026년 상반기 매출은 386억 유로, 본업에서 번 영업이익은 87억 유로, 영업이익률은 22.5%였다. 이익의 열에 일곱가량이 패션·가죽제품에서 나왔는데 이 부문 이익은 7% 줄었다. 시계·보석 이익은 9%, 와인·증류주 이익은 11% 늘었다. 매출은 여러 사업이 나눠 벌지만 이익은 가방과 옷에 몰려 있다. 보석과 세포라가 잘 팔려도 패션이 줄면 그룹 이익은 함께 준다. 이달 말 나올 연간 실적에서 패션 부문 이익이 더 크게 줄었는지를 가장 먼저 보겠다. 로이터가 전한 Visible Alpha 집계로 루이 비통은 그룹 한 해 매출의 약 4분의 1, 이익의 절반 이상을 차지한다. 2026년 3분기 루이 비통 매출은 약 4% 줄었을 것으로 추정됐다. LVMH의 시가총액은 2026년 들어 이 보도 때까지 약 40% 줄었다. 회사는 브랜드별 매출을 밝히지 않는다. 이 회사의 주가는 사실상 루이 비통 한 브랜드에 걸려 있다. 다만 매출 감소 폭은 회사 발표가 아니라 증권가 추정이다. 주가가 이미 많이 내린 만큼 루이 비통이 줄지 않는다는 신호만 나와도 반응이 클 수 있고, 감소가 이어지면 이익 전망이 더 내려간다.",
    "links": [
     {
-     "at": "2027-01-02",
+     "at": "2026-07-27",
      "source": "LVMH",
-     "url": "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026"
+     "url": "https://mfn.se/one/a/lvmh/lvmh-accelerating-growth-in-the-second-quarter-solid-first-half-results-12048259"
+    },
+    {
+     "at": "2026-11-30",
+     "source": "Business Day(로이터)",
+     "url": "https://www.businessday.co.za/world/international-companies/2026-11-30-lvmh-names-new-ceo-at-louis-vuitton-amid-sliding-global-sales/"
     }
    ]
   },
   {
    "item": "신제품과 브랜드",
    "state": "확인",
-   "note": "Louis Vuitton은 모노그램 130주년에 새 자카드 원단 Monogram Emblème를 내놓았다. Dior는 조너선 앤더슨의 디자인이 기성복과 가죽제품에서 크게 성공했다고 했고 밀라노 몬테나폴레오네 거리에 새 플래그십을 열었다. Celine은 마이클 라이더의 컬렉션이 호응을 얻었다. 디자이너 교체가 실제 수요로 이어지고 있다는 것이 회사의 평가다. 다만 같은 기간 패션 부문 전체는 줄었으므로 새 컬렉션 효과가 숫자로 자리 잡기까지는 시간이 더 걸린다고 본다.",
+   "note": "회사는 디올에서 조너선 앤더슨이 디자인한 옷과 가죽제품의 수요가 특히 강했다고 밝혔다. 루이 비통은 모노그램 무늬 130주년에 맞춰 새 원단 Monogram Emblème를 내놓았고, 불가리의 고급 보석과 시계 제품군 에클레티카는 매출 기록을 새로 썼다. 디올은 새 디자인이 팔리기 시작했지만 가장 큰 루이 비통은 오래된 무늬를 다시 꺼낸 쪽에 가깝다. 디올의 호조만으로는 패션 부문 감소를 막지 못했다. 루이 비통에서 새로 나온 가방이 잘 팔린다는 말이 나오면 이 판단을 바꾸겠다. 쇼핑 플랫폼 Lyst의 2026년 여름 분기 인기 브랜드 순위에서 LVMH의 셀린느가 다섯 계단 올라 처음으로 10위 안에 들었다. 셀린느가 리복과 함께 낸 운동화는 인기 제품 가운데 세 번째였다. 브랜드 순위의 맨 위는 경쟁사 프라다였다. 디자이너를 바꾼 효과가 회사 밖의 자료에서도 셀린느에서는 보인다. 다만 작은 브랜드라 그룹 실적을 움직일 크기는 아니고, 이 순위는 매출이 아니라 관심을 잰 것이다. 디올과 루이 비통까지 같은 흐름이 번져야 이익이 달라진다.",
    "links": [
     {
-     "at": "2027-01-02",
+     "at": "2026-10-12",
      "source": "LVMH",
-     "url": "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026"
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53"
+    },
+    {
+     "at": "2026-10-28",
+     "source": "The Impression",
+     "url": "https://theimpression.com/prada-reclaims-lysts-top-spot-as-celine-enters-top-10/"
     }
    ]
   },
   {
    "item": "수요와 공급 전망",
    "state": "확인",
-   "note": "베인앤컴퍼니는 2026년 발표에서 2027년 명품 개인용품 시장의 가장 가능성 높은 시나리오를 전년 대비 0~4% 성장으로 제시했다. 미주가 성장을 이끌고 유럽은 관광객이 돌아오면 안정되나 중국의 회복은 약할 것이라고 했다. 판매량은 미국이 이끌어야 하고 중국이 받쳐 주지 않으면 가격을 올려 수요를 끌어올리기 어렵다. 성장률은 한 자릿수 초반에 그칠 가능성이 높아, 기대를 낮춰 잡는 쪽이 낫다. LVMH는 세 번째 분기에 중국 환경이 덜 활기차 사업에 영향을 주었으나 미국, 유럽, 일본은 좋은 성장을 보였다고 했다. 첫 아홉 달 환율은 매출을 3% 깎았고 범위 변화가 1%를 깎았으며, 세 번째 분기에는 환율이 2% 보탠 반면 범위 변화가 2% 깎았다. 수요는 지역별로 갈려 미국, 유럽, 일본이 중국의 빈자리를 메우는 구조다. 환율과 매각이 표면 매출을 흔들기 때문에, 판매량과 가격의 실제 움직임은 유기적 성장률로만 보아야 한다.",
+   "note": "환율과 사업 범위를 맞춘 비교로 2026년 3분기 그룹 매출은 1% 늘었다. 패션·가죽제품은 중국 수요 둔화로 5% 줄었고 시계·보석은 6%, 세포라가 속한 셀렉티브 리테일은 8% 늘었다. 회사는 미국, 유럽, 일본은 잘 자랐다고 밝혔다. 패션은 봄에 잠깐 늘었다가 다시 줄었으니 회복이 시작됐다고 보기는 이르다. 중국이 약한 동안 미국과 세포라가 전체 매출을 지키겠지만 이익까지 지키기는 어렵다. 연말 석 달의 패션 감소 폭이 이보다 작아지면 바닥을 지났다고 보겠다. 베인앤컴퍼니는 옷, 가방, 보석 같은 개인 명품 시장이 2027년에 0~4% 자랄 가능성이 가장 높다고 보았다. 미주가 성장을 이끌고 중국의 회복은 약할 것으로 예상했다. 중국은 2026년 상반기에 좋았다가 하반기에 더 크게 줄고 있다고 했다. 시장이 이 정도만 자라면 LVMH도 2027년에 값을 크게 올려 매출을 늘리기는 어렵다. 중국이 살아나거나 중동 긴장이 풀리면 예상보다 나을 수 있다. 중국 매장의 손님 수가 늘어나는지가 전망을 올릴 첫 조건이다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "Bain & Company",
-     "url": "https://www.bain.com/about/media-center/press-releases/2026/global-luxury-holds-steady-at-1.5-trillion-as-experiences-and-new-consumer-priorities-reshape-growth-bain-company"
+     "at": "2026-10-12",
+     "source": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53"
     },
     {
-     "at": "2027-01-02",
-     "source": "LVMH",
-     "url": "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026"
+     "at": "2026-11-18",
+     "source": "Bain & Company",
+     "url": "https://www.bain.com/about/media-center/press-releases/2026/global-luxury-holds-steady-at-1.5-trillion-as-experiences-and-new-consumer-priorities-reshape-growth-bain-company"
     }
    ]
   },
   {
    "item": "고객 반응",
    "state": "확인",
-   "note": "베인앤컴퍼니는 2026년 명품 개인용품 소비자가 3.3억 명에서 3.1억 명으로 줄었다고 추정했다. 상위 고객이 명품 개인용품 지출에서 차지하는 몫은 약 48%까지 커졌다. 손님 수가 줄고 큰손에게 쏠린다는 뜻이라 중간층을 붙잡지 못하는 브랜드는 물량이 줄 수 있다. 주얼리는 늘고 패션에서는 브랜드를 옮기거나 떠나는 소비자가 보인다는 점이 LVMH의 패션 의존에 불리하다.",
+   "note": "AFP가 상하이의 중고 명품 매장에서 만난 24세 손님은 루이 비통의 모노그램 무늬가 낡아 보이고 어머니 세대에 어울린다고 말했다. 중국의 중고 명품 시장은 2025년에 15~20% 컸다. 루이 비통은 두 해 사이 중국 본토 매장 다섯 곳을 닫았다. 손님 한 명의 말이라 전체로 넓힐 수는 없지만, 값이 아니라 무늬가 오래됐다는 불만이라 할인으로 풀 수 없다. 중국의 젊은 손님이 중고와 자국 브랜드로 옮겨 가는 흐름이 굳으면 경기가 나아져도 루이 비통의 매출이 예전만큼 돌아오지 않을 수 있다. 보스턴컨설팅그룹이 명품 소비자 10,000명 넘게 물은 조사에서 70%가 값이 납득되지 않아 사려던 것을 그만둔 적이 있다고 답했다. 물건을 고를 때 디자인과 품질을 가장 중시했고, 로고가 잘 보이는지는 가장 덜 중요하게 여겼다. 특정 브랜드가 아니라 명품 전체에 대한 답이다. 그래도 로고가 크게 드러나는 루이 비통에는 불리하고, 값을 더 올려 이익을 지키는 방법도 한계에 가깝다는 뜻이다. 품질이 나아졌다고 느낄 만한 새 제품이 나와야 떠난 손님이 돌아온다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "Bain & Company",
-     "url": "https://www.bain.com/about/media-center/press-releases/2026/global-luxury-holds-steady-at-1.5-trillion-as-experiences-and-new-consumer-priorities-reshape-growth-bain-company"
+     "at": "2026-10-19",
+     "source": "Euronews(AFP)",
+     "url": "https://www.euronews.com/2026/10/19/can-european-luxury-brands-still-count-on-china-for-growth"
+    },
+    {
+     "at": "2026-07-07",
+     "source": "Boston Consulting Group",
+     "url": "https://www.bcg.com/publications/2026/luxury-healthier-foundations-and-genai"
     }
    ]
   },
   {
    "item": "경쟁",
    "state": "확인",
-   "note": "2026년 3분기에 LVMH는 유기적으로 1% 늘었고 Kering은 비교 기준으로 1% 줄었다. 패션·가죽 부문에서는 Kering이 3%, LVMH가 5% 줄어 LVMH가 더 크게 밀렸다. 경상 영업이익률은 LVMH 22%, Kering 11.1%였다(2025년). 사업이 넓어 패션이 흔들려도 주얼리와 세포라로 버티고 수익성도 경쟁사보다 월등하다. 그러나 핵심인 패션에서 더 크게 밀렸다는 점은 분명한 약점이다.",
+   "note": "까르띠에와 반클리프 아펠을 가진 리치몬트는 2026년 9월까지 여섯 달 동안 보석 브랜드 매출이 환율 영향을 빼고 19% 늘었다. 최근 석 달만 보면 14% 늘었다. 보석 부문의 영업이익률은 일회성 이익을 빼고 33.4%였다. 보석 시장이 크게 자라는 동안 LVMH의 티파니와 불가리도 늘었지만 속도는 리치몬트에 못 미친다. 보석이 패션의 빈자리를 메운다는 기대는 절반만 맞다. LVMH의 보석 성장률이 리치몬트를 따라잡으면 이 평가를 높이겠다. 브랜드 평가 회사 인터브랜드의 2026년 순위에서 에르메스가 처음으로 루이 비통을 앞질러 가장 값진 명품 브랜드가 됐다. 에르메스의 브랜드 가치는 10.6% 올랐고 루이 비통은 6.9%, 디올은 5.0% 내렸다. 티파니는 6.2% 올랐다. 적게 만들어 귀하게 파는 에르메스가 넓게 파는 루이 비통보다 불황에 강하다는 평가다. 브랜드 가치는 평가 회사의 계산이라 매출과 같지는 않다. 그래도 최상위 손님이 에르메스로 옮겨 가면 루이 비통은 값을 올릴 힘을 잃는다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "RetailBoss",
-     "url": "https://retailboss.co/lvmh-leads-kering-on-growth-through-q3-2026-as-kering-holds-up-better-in-fashion/"
+     "at": "2026-11-13",
+     "source": "Richemont",
+     "url": "https://www.richemont.com/news-media/press-releases-news/richemont-posts-strong-results-for-the-six-month-period-ended-30-september-2026-driven-by-sustained-double-digit-sales-growth/"
+    },
+    {
+     "at": "2026-10-28",
+     "source": "Retail Times",
+     "url": "https://retailtimes.co.uk/the-luxury-category-experiences-significant-shifts-in-value-across-interbrands-best-global-brands-2026/"
     }
    ]
   },
   {
    "item": "경영진의 추진력",
    "state": "확인",
-   "note": "2026년 보도에 따르면 LVMH는 Marc Jacobs를 WHP Global에 넘기기로 했고 거래 가치는 850m 달러에서 1bn 달러로 알려졌다. 앞서 2024년 Off-White를 팔았고 2025년에는 Stella McCartney의 49% 지분을 돌려주었으며, 중국의 면세 사업은 CTG Duty-Free에 팔았다. 부진한 브랜드를 정리하는 일이 말뿐이 아니라 실제로 이어지고 있다. 다만 팔리는 것은 작은 브랜드이고 그룹의 운명은 패션 대형 브랜드의 회복이 정하므로, 정리가 실적을 바꿀 만큼 크지는 않다. 2026년 말 보도에 따르면 다미앵 베르트랑이 2027년 1월 1일 Louis Vuitton의 CEO를 맡고, 피에트로 베카리는 회장으로 남아 2026년 1월에 맡은 LVMH 패션 그룹 경영에 집중한다. 외부 영입 대신 내부 인사로 연속성을 택했고, 가장 약한 패션 부문의 조율을 베카리에게 모았다. 이 인사가 효과를 내는지는 패션 그룹 안의 브랜드들이 서로 다른 속도로 살아나는지로 갈릴 것이라 본다.",
+   "note": "LVMH를 지배하는 상장회사 크리스티앙 디올의 주주총회가 아르노 가문의 지주회사 아가슈를 합치고 주식합자회사로 바꾸는 안을 승인했다. 회사 이름도 아가슈로 바뀐다. 가문은 나머지 주주의 주식을 주당 426유로에 현금으로 사겠다고 했다. 가문이 여러 겹이던 지배 회사를 하나로 묶어 경영권을 더 단단히 했다. 장기 투자를 밀고 가기에는 좋지만, 실적이 나빠도 바깥 주주가 경영진을 바꾸기는 어렵다. LVMH의 매출이나 이익이 이 일로 달라지지는 않는다. LVMH는 다미앵 베르트랑을 2027년 1월 1일부터 루이 비통 대표로 임명했다. 그는 로로 피아나 대표를 지냈고 2025년 6월부터 루이 비통 부대표로 일했다. 전임 피에트로 베카리는 회장으로 남아 LVMH의 패션 브랜드 전체를 이끄는 일에 집중한다. 부진한 브랜드의 대표를 바꿨지만 안에서 올린 사람이고 전임자도 회장으로 남아, 방향을 크게 틀기보다 제품을 손보는 쪽으로 읽힌다. 새 대표의 제품이 매장에 깔리기까지는 시간이 걸린다. 디자이너까지 바뀌면 더 큰 변화로 보겠다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "Euronews(AP)",
-     "url": "https://www.euronews.com/business/2026/05/15/marc-jacobs-parts-ways-with-lvmh-after-nearly-30-years"
+     "at": "2026-12-30",
+     "source": "Christian Dior",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-combined-shareholders-meeting-held-on-december-30-2026-approval-of-all-resolutions-including-the-merger-of-agache-into-christian-dior-and-the-conversion-into-a-limited-joint-stock-partnership-adde88df"
     },
     {
-     "at": "2027-01-02",
-     "source": "Modaes",
-     "url": "https://www.modaes.com/global/companies/louis-vuitton-replaces-pietro-beccari-and-promotes-damien-bertrand-to-ceo"
+     "at": "2026-11-30",
+     "source": "LVMH",
+     "url": "https://www.lvmh.com/fr/publications/annonce-concernant-louis-vuitton"
     }
    ]
   },
@@ -941,14 +1147,31 @@
    "items": [
     {
      "part": "sells",
-     "fact": "LVMH의 2026년 첫 아홉 달 매출은 571억 유로로 유기적으로 2% 늘었다. 가장 큰 사업인 패션·가죽제품은 3분기에 유기적으로 5% 줄었고, 시계·보석은 8%, 셀렉티브 리테일(여러 브랜드를 모아 파는 유통 사업)은 6%, 와인·증류주는 5% 늘었다.",
-     "read": "가장 큰 사업이 뒷걸음질하고 나머지가 메우는 모양이다. 앞으로 한 해의 성적은 패션 부문이 중국 수요 약세에서 얼마나 빨리 벗어나느냐에 달렸고, 작은 사업들만으로 그룹 전체를 끌어올리기는 어렵다고 본다.",
-     "name": "LVMH, 2026년 3분기 매출 발표",
+     "at": "2026-07-27",
+     "fact": "2026년 상반기 매출은 386억 유로, 본업에서 번 영업이익은 87억 유로, 영업이익률은 22.5%였다. 이익의 열에 일곱가량이 패션·가죽제품에서 나왔는데 이 부문 이익은 7% 줄었다. 시계·보석 이익은 9%, 와인·증류주 이익은 11% 늘었다.",
+     "read": "매출은 여러 사업이 나눠 벌지만 이익은 가방과 옷에 몰려 있다. 보석과 세포라(화장품 전문 유통 매장)가 잘 팔려도 패션이 줄면 그룹 이익은 함께 준다. 이달 말 나올 연간 실적에서 패션 부문 이익이 더 크게 줄었는지를 가장 먼저 보겠다.",
+     "name": "LVMH 2026년 상반기 실적 발표",
      "publisher": "LVMH",
-     "url": "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-accelerating-growth-in-the-second-quarter-solid-first-half-results-12048259",
      "by": "mc_biz",
      "on": "2027-01-02",
-     "h": "a22603c8bf80"
+     "h": "91a97962fa45",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "sells",
+     "at": "2026-11-30",
+     "fact": "로이터가 전한 Visible Alpha(증권사 전망치를 모아 집계하는 회사) 집계로 루이 비통은 그룹 한 해 매출의 약 4분의 1, 이익의 절반 이상을 차지한다. 2026년 3분기 루이 비통 매출은 약 4% 줄었을 것으로 추정됐다. LVMH의 시가총액은 2026년 들어 이 보도 때까지 약 40% 줄었다. 회사는 브랜드별 매출을 밝히지 않는다.",
+     "read": "이 회사의 주가는 사실상 루이 비통 한 브랜드에 걸려 있다. 다만 매출 감소 폭은 회사 발표가 아니라 증권가 추정이다. 주가가 이미 많이 내린 만큼 루이 비통이 줄지 않는다는 신호만 나와도 반응이 클 수 있고, 감소가 이어지면 이익 전망이 더 내려간다.",
+     "name": "판매 부진 속 루이 비통 새 대표 지명",
+     "publisher": "Business Day(로이터)",
+     "url": "https://www.businessday.co.za/world/international-companies/2026-11-30-lvmh-names-new-ceo-at-louis-vuitton-amid-sliding-global-sales/",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "fe29a5d896c7",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -957,14 +1180,31 @@
    "items": [
     {
      "part": "tech",
-     "fact": "Louis Vuitton은 모노그램 130주년에 새 자카드(무늬를 짜 넣어 만든 천) 원단 Monogram Emblème(루이비통의 새 무늬 원단)를 내놓았다. Dior는 조너선 앤더슨의 디자인이 기성복과 가죽제품에서 크게 성공했다고 했고 밀라노 몬테나폴레오네 거리에 새 플래그십(브랜드를 대표하는 큰 주력 매장)을 열었다. Celine은 마이클 라이더의 컬렉션이 호응을 얻었다.",
-     "read": "디자이너 교체가 실제 수요로 이어지고 있다는 것이 회사의 평가다. 다만 같은 기간 패션 부문 전체는 줄었으므로 새 컬렉션 효과가 숫자로 자리 잡기까지는 시간이 더 걸린다고 본다.",
-     "name": "LVMH, 2026년 3분기 매출 발표",
+     "at": "2026-10-12",
+     "fact": "회사는 디올에서 조너선 앤더슨(디올의 옷과 가방을 맡은 디자이너)이 디자인한 옷과 가죽제품의 수요가 특히 강했다고 밝혔다. 루이 비통은 모노그램 무늬 130주년에 맞춰 새 원단 Monogram Emblème(루이비통의 새 무늬 원단)를 내놓았고, 불가리(LVMH가 가진 이탈리아 보석 브랜드)의 고급 보석과 시계 제품군 에클레티카(불가리의 고급 보석과 시계 제품군)는 매출 기록을 새로 썼다.",
+     "read": "디올은 새 디자인이 팔리기 시작했지만 가장 큰 루이 비통은 오래된 무늬를 다시 꺼낸 쪽에 가깝다. 디올의 호조만으로는 패션 부문 감소를 막지 못했다. 루이 비통에서 새로 나온 가방이 잘 팔린다는 말이 나오면 이 판단을 바꾸겠다.",
+     "name": "LVMH 2026년 3분기 매출 발표",
      "publisher": "LVMH",
-     "url": "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53",
      "by": "mc_biz",
      "on": "2027-01-02",
-     "h": "58387bdebe5c"
+     "h": "dcc9a8374f3b",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "tech",
+     "at": "2026-10-28",
+     "fact": "쇼핑 플랫폼 Lyst(여러 브랜드의 옷과 가방을 모아 보여 주는 쇼핑 누리집)의 2026년 여름 분기 인기 브랜드 순위에서 LVMH의 셀린느(LVMH가 가진 프랑스 패션 브랜드)가 다섯 계단 올라 처음으로 10위 안에 들었다. 셀린느가 리복과 함께 낸 운동화는 인기 제품 가운데 세 번째였다. 브랜드 순위의 맨 위는 경쟁사 프라다였다.",
+     "read": "디자이너를 바꾼 효과가 회사 밖의 자료에서도 셀린느에서는 보인다. 다만 작은 브랜드라 그룹 실적을 움직일 크기는 아니고, 이 순위는 매출이 아니라 관심을 잰 것이다. 디올과 루이 비통까지 같은 흐름이 번져야 이익이 달라진다.",
+     "name": "Lyst 3분기 순위, 프라다 1위와 셀린느 첫 10위권",
+     "publisher": "The Impression",
+     "url": "https://theimpression.com/prada-reclaims-lysts-top-spot-as-celine-enters-top-10/",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "949ae154383c",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -973,25 +1213,31 @@
    "items": [
     {
      "part": "demand",
-     "fact": "베인앤컴퍼니(명품 시장 보고서를 내는 경영 컨설팅 회사)는 2026년 발표에서 2027년 명품 개인용품 시장의 가장 가능성 높은 시나리오를 전년 대비 0~4% 성장으로 제시했다. 미주가 성장을 이끌고 유럽은 관광객이 돌아오면 안정되나 중국의 회복은 약할 것이라고 했다.",
-     "read": "판매량은 미국이 이끌어야 하고 중국이 받쳐 주지 않으면 가격을 올려 수요를 끌어올리기 어렵다. 성장률은 한 자릿수 초반에 그칠 가능성이 높아, 기대를 낮춰 잡는 쪽이 낫다.",
-     "name": "세계 명품 시장 연구 2026 발표",
+     "at": "2026-10-12",
+     "fact": "환율과 사업 범위를 맞춘 비교로 2026년 3분기 그룹 매출은 1% 늘었다. 패션·가죽제품은 중국 수요 둔화로 5% 줄었고 시계·보석은 6%, 세포라가 속한 셀렉티브 리테일(여러 브랜드를 모아 파는 유통 사업)은 8% 늘었다. 회사는 미국, 유럽, 일본은 잘 자랐다고 밝혔다.",
+     "read": "패션은 봄에 잠깐 늘었다가 다시 줄었으니 회복이 시작됐다고 보기는 이르다. 중국이 약한 동안 미국과 세포라가 전체 매출을 지키겠지만 이익까지 지키기는 어렵다. 연말 석 달의 패션 감소 폭이 이보다 작아지면 바닥을 지났다고 보겠다.",
+     "name": "LVMH 2026년 3분기 매출 발표",
+     "publisher": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "6bc726080978",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "demand",
+     "at": "2026-11-18",
+     "fact": "베인앤컴퍼니(명품 시장 보고서를 내는 경영 컨설팅 회사)는 옷, 가방, 보석 같은 개인 명품 시장이 2027년에 0~4% 자랄 가능성이 가장 높다고 보았다. 미주가 성장을 이끌고 중국의 회복은 약할 것으로 예상했다. 중국은 2026년 상반기에 좋았다가 하반기에 더 크게 줄고 있다고 했다.",
+     "read": "시장이 이 정도만 자라면 LVMH도 2027년에 값을 크게 올려 매출을 늘리기는 어렵다. 중국이 살아나거나 중동 긴장이 풀리면 예상보다 나을 수 있다. 중국 매장의 손님 수가 늘어나는지가 전망을 올릴 첫 조건이다.",
+     "name": "2026년 세계 명품 시장 조사",
      "publisher": "Bain & Company",
      "url": "https://www.bain.com/about/media-center/press-releases/2026/global-luxury-holds-steady-at-1.5-trillion-as-experiences-and-new-consumer-priorities-reshape-growth-bain-company",
      "by": "mc_biz",
      "on": "2027-01-02",
-     "h": "74298048e99a"
-    },
-    {
-     "part": "demand",
-     "fact": "LVMH는 세 번째 분기에 중국 환경이 덜 활기차 사업에 영향을 주었으나 미국, 유럽, 일본은 좋은 성장을 보였다고 했다. 첫 아홉 달 환율은 매출을 3% 깎았고 범위 변화(인수나 매각으로 사업 범위가 달라진 영향)가 1%를 깎았으며, 세 번째 분기에는 환율이 2% 보탠 반면 범위 변화가 2% 깎았다.",
-     "read": "수요는 지역별로 갈려 미국, 유럽, 일본이 중국의 빈자리를 메우는 구조다. 환율과 매각이 표면 매출을 흔들기 때문에, 판매량과 가격의 실제 움직임은 유기적 성장률로만 보아야 한다.",
-     "name": "LVMH, 2026년 3분기 매출 발표",
-     "publisher": "LVMH",
-     "url": "https://www.lvmh.com/en/publications/continued-growth-in-the-third-quarter-of-2026",
-     "by": "mc_biz",
-     "on": "2027-01-02",
-     "h": "b9d9a603362b"
+     "h": "c566dfff5749",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -1000,14 +1246,31 @@
    "items": [
     {
      "part": "people",
-     "fact": "베인앤컴퍼니는 2026년 명품 개인용품 소비자가 3.3억 명에서 3.1억 명으로 줄었다고 추정했다. 상위 고객이 명품 개인용품 지출에서 차지하는 몫은 약 48%까지 커졌다.",
-     "read": "손님 수가 줄고 큰손에게 쏠린다는 뜻이라 중간층을 붙잡지 못하는 브랜드는 물량이 줄 수 있다. 주얼리는 늘고 패션에서는 브랜드를 옮기거나 떠나는 소비자가 보인다는 점이 LVMH의 패션 의존에 불리하다.",
-     "name": "세계 명품 시장 연구 2026 발표",
-     "publisher": "Bain & Company",
-     "url": "https://www.bain.com/about/media-center/press-releases/2026/global-luxury-holds-steady-at-1.5-trillion-as-experiences-and-new-consumer-priorities-reshape-growth-bain-company",
+     "at": "2026-10-19",
+     "fact": "AFP가 상하이의 중고 명품 매장에서 만난 24세 손님은 루이 비통의 모노그램 무늬가 낡아 보이고 어머니 세대에 어울린다고 말했다. 중국의 중고 명품 시장은 2025년에 15~20% 컸다. 루이 비통은 두 해 사이 중국 본토 매장 다섯 곳을 닫았다.",
+     "read": "손님 한 명의 말이라 전체로 넓힐 수는 없지만, 값이 아니라 무늬가 오래됐다는 불만이라 할인으로 풀 수 없다. 중국의 젊은 손님이 중고와 자국 브랜드로 옮겨 가는 흐름이 굳으면 경기가 나아져도 루이 비통의 매출이 예전만큼 돌아오지 않을 수 있다.",
+     "name": "유럽 명품은 아직 중국에 기댈 수 있을까",
+     "publisher": "Euronews(AFP)",
+     "url": "https://www.euronews.com/2026/10/19/can-european-luxury-brands-still-count-on-china-for-growth",
      "by": "mc_biz",
      "on": "2027-01-02",
-     "h": "19a8db818951"
+     "h": "8731b0b9ed38",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "people",
+     "at": "2026-07-07",
+     "fact": "보스턴컨설팅그룹(기업에 경영 자문을 하는 미국 회사)이 명품 소비자 10,000명 넘게 물은 조사에서 70%가 값이 납득되지 않아 사려던 것을 그만둔 적이 있다고 답했다. 물건을 고를 때 디자인과 품질을 가장 중시했고, 로고가 잘 보이는지는 가장 덜 중요하게 여겼다.",
+     "read": "특정 브랜드가 아니라 명품 전체에 대한 답이다. 그래도 로고가 크게 드러나는 루이 비통에는 불리하고, 값을 더 올려 이익을 지키는 방법도 한계에 가깝다는 뜻이다. 품질이 나아졌다고 느낄 만한 새 제품이 나와야 떠난 손님이 돌아온다.",
+     "name": "2026년 명품 소비자 조사",
+     "publisher": "Boston Consulting Group",
+     "url": "https://www.bcg.com/publications/2026/luxury-healthier-foundations-and-genai",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "75b4bc2ff7cc",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -1016,14 +1279,31 @@
    "items": [
     {
      "part": "rival",
-     "fact": "2026년 3분기에 LVMH는 유기적으로 1% 늘었고 Kering(구찌 등을 거느린 프랑스 명품 그룹)은 비교 기준으로 1% 줄었다. 패션·가죽 부문에서는 Kering이 3%, LVMH가 5% 줄어 LVMH가 더 크게 밀렸다. 경상 영업이익률(일회성 항목을 뺀 영업이익의 비율)은 LVMH 22%, Kering 11.1%였다(2025년).",
-     "read": "사업이 넓어 패션이 흔들려도 주얼리와 세포라(화장품 전문 유통 매장)로 버티고 수익성도 경쟁사보다 월등하다. 그러나 핵심인 패션에서 더 크게 밀렸다는 점은 분명한 약점이다.",
-     "name": "LVMH, 3분기까지 Kering보다 앞서 성장",
-     "publisher": "RetailBoss",
-     "url": "https://retailboss.co/lvmh-leads-kering-on-growth-through-q3-2026-as-kering-holds-up-better-in-fashion/",
+     "at": "2026-11-13",
+     "fact": "까르띠에와 반클리프 아펠(리치몬트가 가진 프랑스 보석 브랜드)을 가진 리치몬트(까르띠에를 가진 스위스 명품 그룹)는 2026년 9월까지 여섯 달 동안 보석 브랜드 매출이 환율 영향을 빼고 19% 늘었다. 최근 석 달만 보면 14% 늘었다. 보석 부문의 영업이익률은 일회성 이익을 빼고 33.4%였다.",
+     "read": "보석 시장이 크게 자라는 동안 LVMH의 티파니(LVMH가 가진 미국 보석 브랜드)와 불가리도 늘었지만 속도는 리치몬트에 못 미친다. 보석이 패션의 빈자리를 메운다는 기대는 절반만 맞다. LVMH의 보석 성장률이 리치몬트를 따라잡으면 이 평가를 높이겠다.",
+     "name": "리치몬트 2026년 4~9월 실적 발표",
+     "publisher": "Richemont",
+     "url": "https://www.richemont.com/news-media/press-releases-news/richemont-posts-strong-results-for-the-six-month-period-ended-30-september-2026-driven-by-sustained-double-digit-sales-growth/",
      "by": "mc_biz",
      "on": "2027-01-02",
-     "h": "2828389efc44"
+     "h": "fa8bc0948f35",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "rival",
+     "at": "2026-10-28",
+     "fact": "브랜드 평가 회사 인터브랜드(해마다 브랜드의 값을 매기는 회사)의 2026년 순위에서 에르메스가 처음으로 루이 비통을 앞질러 가장 값진 명품 브랜드가 됐다. 에르메스의 브랜드 가치는 10.6% 올랐고 루이 비통은 6.9%, 디올은 5.0% 내렸다. 티파니는 6.2% 올랐다.",
+     "read": "적게 만들어 귀하게 파는 에르메스가 넓게 파는 루이 비통보다 불황에 강하다는 평가다. 브랜드 가치는 평가 회사의 계산이라 매출과 같지는 않다. 그래도 최상위 손님이 에르메스로 옮겨 가면 루이 비통은 값을 올릴 힘을 잃는다.",
+     "name": "인터브랜드 2026년 명품 브랜드 가치 순위",
+     "publisher": "Retail Times",
+     "url": "https://retailtimes.co.uk/the-luxury-category-experiences-significant-shifts-in-value-across-interbrands-best-global-brands-2026/",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "a8b771b50692",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -1032,29 +1312,36 @@
    "items": [
     {
      "part": "boss",
-     "fact": "2026년 보도에 따르면 LVMH는 Marc Jacobs를 WHP Global(브랜드 권리를 사서 키우는 미국 회사)에 넘기기로 했고 거래 가치는 850m 달러에서 1bn 달러로 알려졌다. 앞서 2024년 Off-White를 팔았고 2025년에는 Stella McCartney의 49% 지분을 돌려주었으며, 중국의 면세 사업은 CTG Duty-Free(중국의 국영 면세점 운영사)에 팔았다.",
-     "read": "부진한 브랜드를 정리하는 일이 말뿐이 아니라 실제로 이어지고 있다. 다만 팔리는 것은 작은 브랜드이고 그룹의 운명은 패션 대형 브랜드의 회복이 정하므로, 정리가 실적을 바꿀 만큼 크지는 않다.",
-     "name": "Marc Jacobs, LVMH와 결별",
-     "publisher": "Euronews(AP)",
-     "url": "https://www.euronews.com/business/2026/05/15/marc-jacobs-parts-ways-with-lvmh-after-nearly-30-years",
+     "at": "2026-12-30",
+     "fact": "LVMH를 지배하는 상장회사 크리스티앙 디올의 주주총회가 아르노 가문의 지주회사 아가슈(아르노 가문이 LVMH를 지배하는 지주회사)를 합치고 주식합자회사(경영을 맡은 쪽이 지배권을 쥐는 회사 형태)로 바꾸는 안을 승인했다. 회사 이름도 아가슈로 바뀐다. 가문은 나머지 주주의 주식을 주당 426유로에 현금으로 사겠다고 했다.",
+     "read": "가문이 여러 겹이던 지배 회사를 하나로 묶어 경영권을 더 단단히 했다. 장기 투자를 밀고 가기에는 좋지만, 실적이 나빠도 바깥 주주가 경영진을 바꾸기는 어렵다. LVMH의 매출이나 이익이 이 일로 달라지지는 않는다.",
+     "name": "크리스티앙 디올 주주총회 결과",
+     "publisher": "Christian Dior",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-combined-shareholders-meeting-held-on-december-30-2026-approval-of-all-resolutions-including-the-merger-of-agache-into-christian-dior-and-the-conversion-into-a-limited-joint-stock-partnership-adde88df",
      "by": "mc_biz",
      "on": "2027-01-02",
-     "h": "fd5bfb9ad2b0"
+     "h": "7658d5360fc8",
+     "grade": "원문",
+     "stale": false
     },
     {
      "part": "boss",
-     "fact": "2026년 말 보도에 따르면 다미앵 베르트랑이 2027년 1월 1일 Louis Vuitton의 CEO를 맡고, 피에트로 베카리는 회장으로 남아 2026년 1월에 맡은 LVMH 패션 그룹 경영에 집중한다.",
-     "read": "외부 영입 대신 내부 인사로 연속성을 택했고, 가장 약한 패션 부문의 조율을 베카리에게 모았다. 이 인사가 효과를 내는지는 패션 그룹 안의 브랜드들이 서로 다른 속도로 살아나는지로 갈릴 것이라 본다.",
-     "name": "Louis Vuitton, 베르트랑을 CEO로 지명",
-     "publisher": "Modaes",
-     "url": "https://www.modaes.com/global/companies/louis-vuitton-replaces-pietro-beccari-and-promotes-damien-bertrand-to-ceo",
+     "at": "2026-11-30",
+     "fact": "LVMH는 다미앵 베르트랑을 2027년 1월 1일부터 루이 비통 대표로 임명했다. 그는 로로 피아나(LVMH가 가진 이탈리아 고급 의류 브랜드) 대표를 지냈고 2025년 6월부터 루이 비통 부대표로 일했다. 전임 피에트로 베카리는 회장으로 남아 LVMH의 패션 브랜드 전체를 이끄는 일에 집중한다.",
+     "read": "부진한 브랜드의 대표를 바꿨지만 안에서 올린 사람이고 전임자도 회장으로 남아, 방향을 크게 틀기보다 제품을 손보는 쪽으로 읽힌다. 새 대표의 제품이 매장에 깔리기까지는 시간이 걸린다. 디자이너까지 바뀌면 더 큰 변화로 보겠다.",
+     "name": "루이 비통 새 대표 임명 발표",
+     "publisher": "LVMH",
+     "url": "https://www.lvmh.com/fr/publications/annonce-concernant-louis-vuitton",
      "by": "mc_biz",
      "on": "2027-01-02",
-     "h": "9817dabb967c"
+     "h": "9cbc7b521159",
+     "grade": "원문",
+     "stale": false
     }
    ]
   }
  ],
+ "thesis": "보석과 세포라가 버텨 주지만 주가는 루이 비통의 회복에 달렸다",
  "next_event": "미확인 (실적 일정 제공처 미연동)",
  "chart": {
   "d": [
@@ -2483,6 +2770,12 @@
    "cover": 51.2,
    "cover10": 19.4,
    "cover5": 10.6,
+   "near5": 98.6,
+   "near10": 99.8,
+   "near30": 100.0,
+   "say5": 99.0,
+   "say10": 99.0,
+   "say30": 99.0,
    "pin": 0.391,
    "enough": true
   },
@@ -2496,6 +2789,12 @@
    "cover": 37.2,
    "cover10": 10.8,
    "cover5": 5.4,
+   "near5": 98.0,
+   "near10": 99.8,
+   "near30": 100.0,
+   "say5": 98.3,
+   "say10": 99.0,
+   "say30": 99.0,
    "pin": 0.653,
    "enough": true
   },
@@ -2509,6 +2808,12 @@
    "cover": 33.3,
    "cover10": 10.3,
    "cover5": 5.4,
+   "near5": 79.6,
+   "near10": 97.8,
+   "near30": 100.0,
+   "say5": 77.4,
+   "say10": 97.5,
+   "say30": 99.0,
    "pin": 1.558,
    "enough": true
   },
@@ -2522,6 +2827,12 @@
    "cover": 30.8,
    "cover10": 10.8,
    "cover5": 4.2,
+   "near5": 47.1,
+   "near10": 75.4,
+   "near30": 100.0,
+   "say5": 44.6,
+   "say10": 76.1,
+   "say30": 99.0,
    "pin": 3.509,
    "enough": false
   },
@@ -2535,6 +2846,12 @@
    "cover": 20.1,
    "cover10": 6.2,
    "cover5": 3.7,
+   "near5": 16.4,
+   "near10": 33.3,
+   "near30": 92.0,
+   "say5": 26.6,
+   "say10": 50.4,
+   "say30": 95.4,
    "pin": 8.67,
    "enough": false
   },
@@ -2548,6 +2865,12 @@
    "cover": 7.5,
    "cover10": 2.9,
    "cover5": 1.6,
+   "near5": 4.8,
+   "near10": 8.5,
+   "near30": 85.3,
+   "say5": 19.1,
+   "say10": 37.3,
+   "say30": 85.6,
    "pin": 11.781,
    "enough": false
   },
@@ -2561,6 +2884,12 @@
    "cover": 29.3,
    "cover10": 9.6,
    "cover5": 4.8,
+   "near5": 14.9,
+   "near10": 28.5,
+   "near30": 72.3,
+   "say5": 13.9,
+   "say10": 27.0,
+   "say30": 70.9,
    "pin": 15.384,
    "enough": false
   }

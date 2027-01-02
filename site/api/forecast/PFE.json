@@ -68,6 +68,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
    "prev_median": 26.44,
    "band": 30,
+   "near": {
+    "5": [
+     25.12,
+     27.76,
+     85
+    ],
+    "10": [
+     23.8,
+     29.08,
+     99
+    ],
+    "30": [
+     18.51,
+     34.37,
+     99
+    ]
+   },
    "conf_hit": 51.9,
    "chg": 0.1,
    "status": "진행 중",
@@ -107,6 +124,23 @@
    "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
    "prev_median": 26.76,
    "band": 30,
+   "near": {
+    "5": [
+     25.2,
+     27.86,
+     52
+    ],
+    "10": [
+     23.88,
+     29.18,
+     84
+    ],
+    "30": [
+     18.57,
+     34.49,
+     99
+    ]
+   },
    "conf_hit": 54.5,
    "chg": 0.5,
    "status": "진행 중",
@@ -146,6 +180,23 @@
    "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
    "prev_median": 27.01,
    "band": 30,
+   "near": {
+    "5": [
+     25.47,
+     28.15,
+     32
+    ],
+    "10": [
+     24.13,
+     29.49,
+     59
+    ],
+    "30": [
+     18.77,
+     34.85,
+     98
+    ]
+   },
    "conf_hit": 59.6,
    "chg": 1.5,
    "status": "진행 중",
@@ -185,6 +236,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측 27.21에서 -0.2% 옮김",
    "prev_median": 27.48,
    "band": 30,
+   "near": {
+    "5": [
+     25.81,
+     28.53,
+     23
+    ],
+    "10": [
+     24.45,
+     29.89,
+     44
+    ],
+    "30": [
+     19.02,
+     35.32,
+     92
+    ]
+   },
    "conf_hit": 68.4,
    "chg": 2.9,
    "status": "진행 중",
@@ -224,6 +292,23 @@
    "reason": "종목팀 의견 4건을 반영해 기준 예측 28.04에서 -0.5% 옮김",
    "prev_median": 28.32,
    "band": 30,
+   "near": {
+    "5": [
+     26.5,
+     29.29,
+     16
+    ],
+    "10": [
+     25.11,
+     30.69,
+     32
+    ],
+    "30": [
+     19.53,
+     36.27,
+     79
+    ]
+   },
    "conf_hit": 77.6,
    "chg": 5.6,
    "status": "진행 중",
@@ -263,6 +348,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측 29.83에서 -0.5% 옮김",
    "prev_median": 29.82,
    "band": 30,
+   "near": {
+    "5": [
+     28.2,
+     31.16,
+     12
+    ],
+    "10": [
+     26.71,
+     32.65,
+     23
+    ],
+    "30": [
+     20.78,
+     38.58,
+     63
+    ]
+   },
    "conf_hit": 77.6,
    "chg": 12.4,
    "status": "미성숙",
@@ -302,6 +404,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측 31.74에서 -0.5% 옮김",
    "prev_median": 31.73,
    "band": 30,
+   "near": {
+    "5": [
+     30.0,
+     33.16,
+     9
+    ],
+    "10": [
+     28.42,
+     34.74,
+     19
+    ],
+    "30": [
+     22.11,
+     41.05,
+     53
+    ]
+   },
    "conf_hit": 77.6,
    "chg": 19.6,
    "status": "미성숙",
@@ -341,6 +460,23 @@
    "reason": "앞뒤 기간의 의견을 이어 기준 예측 35.94에서 -0.5% 옮김",
    "prev_median": 36.29,
    "band": 30,
+   "near": {
+    "5": [
+     33.97,
+     37.55,
+     7
+    ],
+    "10": [
+     32.18,
+     39.34,
+     14
+    ],
+    "30": [
+     25.03,
+     46.49,
+     43
+    ]
+   },
    "conf_hit": 77.6,
    "chg": 35.4,
    "status": "미성숙",
@@ -716,89 +852,125 @@
   },
   {
    "item": "공시·트렌드",
-   "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 55건으로 흐름만 봤다.",
-   "links": []
+   "state": "확인",
+   "note": "회사와 당국이 최근 30일 동안 직접 낸 발표와 기록은 14건이고, 가장 최근 것은 12월 29일 미국 임상시험 등록처에서 나왔다.",
+   "links": [
+    {
+     "at": "2026-12-29",
+     "source": "미국 임상시험 등록처",
+     "url": "https://clinicaltrials.gov/study/NCT07400653"
+    },
+    {
+     "at": "2026-12-29",
+     "source": "미국 임상시험 등록처",
+     "url": "https://clinicaltrials.gov/study/NCT07919678"
+    },
+    {
+     "at": "2026-12-29",
+     "source": "미국 임상시험 등록처",
+     "url": "https://clinicaltrials.gov/study/NCT07881757"
+    }
+   ]
   },
   {
    "item": "무엇으로 버는가",
    "state": "확인",
-   "note": "2026년 3분기 화이자 매출은 165.8억 달러로 전년 같은 분기와 거의 같았다. 엘리퀴스는 5.1억 달러(운영 기준 25%), 파드셉은 2.6억 달러(55%), 빈다켈 계열은 1.9억 달러(12%) 늘었다. 덩치 큰 약 세 개가 늘어난 몫이 코로나 제품이 빠진 구멍을 거의 메웠다. 다만 엘리퀴스 증가는 수요뿐 아니라 미국 순가격 상승에 기댄 것이어서 리베이트 구조가 다시 바뀌면 이 성장은 쉽게 식는다.",
+   "note": "파드셉과 키트루다 병용이 일본에서 근육까지 번진 방광암의 수술 전후 치료로 승인됐다. 시스플라틴을 쓸 수 없는 성인이 대상이다. 3상에서 재발·진행·사망 위험이 수술만 한 경우보다 60%, 사망 위험이 50% 낮았다. 미국과 유럽은 먼저 승인했다. 화이자가 시젠을 사며 얻은 항암제가 말기에서 수술 앞뒤의 더 이른 환자로 넓어지고 있다. 쓰는 사람이 늘고 쓰는 시기가 앞당겨지면 특허가 끝나는 약의 빈자리를 메울 첫 후보다. 다만 일본 승인은 아스텔라스 실적에 먼저 잡힌다. 미국 병원의 채택이 느려지면 이 판단을 낮춘다. 2026년 3분기 매출은 166억 달러로 한 해 전과 거의 같았다. 환율을 뺀 기준으로 엘리퀴스가 5.1억 달러, 파드셉이 2.6억 달러 늘었고 팍스로비드는 7.7억 달러, 코미나티는 3.4억 달러 줄었다. 코로나 제품이 빠진 자리를 다른 약이 메운 분기다. 그러나 가장 많이 메운 엘리퀴스는 곧 특허가 끝나고, 늘어난 까닭도 미국에서 실제로 받는 값이 오른 덕이 컸다. 질 좋은 성장은 파드셉 쪽이다. 파드셉의 증가 폭이 줄면 버팀목이 얇아진다.",
    "links": [
     {
-     "at": "2027-01-02",
+     "at": "2026-12-18",
+     "source": "Astellas(PR Newswire)",
+     "url": "https://www.prnewswire.com/news-releases/padcev-enfortumab-vedotin-in-combination-with-keytruda-pembrolizumab-approved-in-japan-as-the-first-and-only-perioperative-treatment-option-for-cisplatin-ineligible-adults-with-muscle-invasive-bladder-cancer-302971703.html"
+    },
+    {
+     "at": "2026-11-03",
      "source": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance"
+     "url": "https://www.biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance"
     }
    ]
   },
   {
    "item": "신약과 임상",
    "state": "확인",
-   "note": "비만 후보 PF'3944(MET-097i)의 2b상 VESPER-3 시험에서 28주째 위약 보정 체중 감소가 월 1회 유지 용량 두 군에서 각각 10%와 12.3%였다. 64주까지 이어지는 시험이며 위 두 용량이 3상에 들어갈 예정이다. 월 1회 주사라는 편의성은 살아 있지만 12.3%는 경쟁 주사제와 비슷한 수준이어서 숫자만으로 차별이 되지 않는다. 64주 자료에서 체중 감소가 계속되고 중단이 적은지가 3상 규모를 정당화한다. 엘렉스피오(엘라나타맙)의 3상 MagnetisMM-32는 재발·불응 다발골수종 환자에서 사전에 정한 중간 분석 때 무진행 생존 1차 평가변수를 충족했다. 3등급 이상 감염은 엘렉스피오군 27.5%, 연구자 선택 요법군 18.1%였다. 골수종 재발 환자 치료에서 표준요법을 이긴 3상이라 적응증 확대의 근거는 확보했다. 감염 위험이 더 높다는 점이 처방 현장의 걸림돌이 될 수 있으니 허가 심사와 라벨 문구를 봐야 한다.",
+   "note": "주 1회 베로베나타이드의 비만 3상 VESPER-4 는 환자 3,578명을 다 모아 투약 중이다. 68주 치료 뒤의 체중 변화를 본다. 등록처에 적힌 1차 결과 수집 완료 예정은 2027년이고, 시험 전체가 끝나는 것은 2028년이다. 비만 베팅의 첫 성적표가 나올 시점이 잡혔다. 다만 이것은 주 1회 시험이라 회사가 차별점으로 내세우는 월 1회 주사의 답은 더 늦게 나온다. 체중 감소가 이미 팔리는 약에 못 미치거나 부작용으로 그만둔 사람이 많으면 메체라 인수의 값어치부터 다시 따져야 한다. 다발골수종 환자 497명의 3상에서 엘렉스피오 단독 투여는 다잘렉스 병용 요법보다 병이 나빠지거나 숨질 위험을 44% 낮췄다. 36개월째 병이 나빠지지 않은 비율은 63.5% 대 41.1%였다. 감염으로 숨진 비율은 5.4% 대 4.0%였다. 많이 쓰는 치료와 직접 맞붙어 이겼으므로 마지막 선택지였던 약이 첫 재발 환자로 올라갈 근거가 생겼다. 쓰는 환자가 늘고 투약 기간도 길어질 수 있다. 전체 생존 자료는 아직 덜 여물었고 감염 관리가 숙제다. 허가 문구가 좁게 나오면 기대를 줄인다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "HCPLive",
-     "url": "https://www.hcplive.com/view/vesper-3-positive-results-of-long-term-glp-1-pf-3944-in-overweight-and-obesity-without-t2d"
+     "at": "2026-12-29",
+     "source": "미국 임상시험 등록처(ClinicalTrials.gov)",
+     "url": "https://clinicaltrials.gov/study/NCT07311850"
     },
     {
-     "at": "2027-01-02",
+     "at": "2026-12-12",
      "source": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizers-elrexfio-outperforms-standard-regimens-and-meets-primary-endpoint-in-phase-3-study-in-relapsed-or-refractory-multiple-myeloma"
+     "url": "https://www.biospace.com/press-releases/pfizers-elrexfio-reduces-progression-risk-versus-daratumumab-based-triplet-in-earlier-line-multiple-myeloma"
     }
    ]
   },
   {
    "item": "수요와 공급 전망",
    "state": "확인",
-   "note": "화이자는 2026년 연간 매출 전망 620억~640억 달러에 특허나 규제 보호를 잃었거나 곧 잃을 제품에 대한 제네릭·바이오시밀러 경쟁으로 약 11억 달러의 불리한 영향이 들어 있다고 밝혔다. 이 전망은 2026년 3분기 발표 시점에 끝나지 않은 사업 개발 거래는 넣지 않았다. 회사 스스로 제네릭 경쟁의 몫을 숫자로 깔고 있어 이 부분의 추가 충격은 제한적이다. 남은 변수는 특허가 아직 남은 큰 약들의 가격과 수요이며, 새 약이 빠진 자리를 얼마나 빨리 채우느냐가 판매량을 좌우한다.",
+   "note": "미국 질병통제예방센터 조사에서 2026년 늦가을까지 이번 철 코로나 백신을 맞았다고 답한 성인은 15.4%였다. 꼭 맞겠다는 사람은 10.2%였다. 어린이는 7.9%가 맞은 것으로 나타났다. 맞겠다는 사람을 다 더해도 성인 넷 가운데 하나 남짓이다. 코미나티 매출은 되살아나기보다 더 줄어드는 쪽으로 봐야 하고, 회사가 새해 매출을 낮춰 잡은 이유와도 맞는다. 접종 권고가 다시 넓어지거나 큰 유행이 오면 이 판단을 바꾼다. 화이자는 특허 만료로 2027년 매출이 50억 달러, 2028년에는 다시 75억 달러 줄 것으로 본다. 2027년에는 입랜스와 엑스탄디가 미국에서 독점을 잃고, 엘리퀴스는 2028년 봄 미국에서 복제약을 만난다. 재무책임자는 2028년을 바닥으로 꼽았다. 새해보다 그다음 해의 구멍이 더 크다. 회사는 엘리퀴스가 빠지면 이익률이 특히 많이 깎인다고 봤으니 매출보다 이익이 더 아프다. 바닥이 어디인지 말한 것은 도움이 되지만, 새 약의 성장이 꺾이거나 복제약이 앞당겨지면 바닥은 더 깊어진다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance"
+     "at": "2026-12-16",
+     "source": "미국 질병통제예방센터(CDC)",
+     "url": "https://www.cdc.gov/covidvaxview/weekly-dashboard/index.html"
+    },
+    {
+     "at": "2026-12-15",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html"
     }
    ]
   },
   {
    "item": "고객 반응",
    "state": "확인",
-   "note": "2026년 3분기 프리브나 계열 매출은 1.8억 달러(운영 기준 10%) 줄었다. 미국에서 성인·소아 접종률이 낮아졌고 성인 적응증에서 점유율이 깎인 것이 주된 이유였다. 접종 권고가 좁아지고 접종률이 낮아지는 것은 회사가 통제하기 어려운 수요 쪽 문제다. 올해 안에 반등보다는 하락 폭을 줄이는 것이 현실적인 목표다.",
+   "note": "KFF 가 2026년 가을에 낸 조사에서 코로나 백신이 어린이에게 안전하다고 믿는 미국인은 절반이었다. 민주당 지지자는 77%, 공화당 지지자는 21%로 갈렸다. 임신부에게 안전하다고 믿는 성인은 열에 넷이었다. 백신을 꺼리는 까닭이 값이나 편의가 아니라 믿음과 정치 성향이라면 광고나 할인으로 풀기 어렵다. 코로나 백신에는 오래가는 부담이다. 같은 조사에서 오래된 어린이 백신은 믿음이 여전히 높았으니 프리브나까지 같은 잣대로 깎는 것은 지나치다. 갤럽이 미국 성인 5,065명에게 물으니 체중을 줄이려고 GLP-1 약을 지금 쓰는 사람이 11%였다. 2024년에는 3%였다. 한 번이라도 써 본 사람은 15%였다. 화이자가 들어가려는 시장은 해마다 커지고 있어 늦은 것이 곧 실패는 아니다. 다만 사람들은 이미 경쟁사 약에 익숙해지고 있다. 월 1회로 바꿔 탈 만한 이유를 보이지 못하면 커진 시장의 몫은 먼저 온 회사가 가져간다. 써 보고 그만두는 사람이 느는지가 다음 단서다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance"
+     "at": "2026-10-20",
+     "source": "KFF",
+     "url": "https://www.kff.org/public-opinion/kff-tracking-poll-on-health-information-and-trust-fall-2026-update-on-vaccine-views/"
+    },
+    {
+     "at": "2026-09-08",
+     "source": "Gallup",
+     "url": "https://news.gallup.com/poll/712157/glp-usage-reaches-new-high.aspx"
     }
    ]
   },
   {
    "item": "경쟁",
    "state": "확인",
-   "note": "머크의 성인 폐렴구균 백신 캡박시브는 2026년 3분기 매출 2.6억 달러로 전년 같은 분기 2.4억 달러보다 8% 늘었다. 성장은 아시아 태평양과 유럽에서 나왔고 미국은 성인 접종률과 순가격이 낮아 줄었다. 캡박시브가 미국에서 프리브나의 점유율을 급격히 뺏고 있다고 보기는 어렵다. 다만 성인 시장의 파이 자체가 줄어든 상황에서 화이자가 점유율까지 내주는 것이 더 아프다.",
+   "note": "노보 노디스크의 새 비만 주사 글렘웨이가 미국에서 승인됐다. 첫 용량은 149 달러, 유지 용량은 299 달러로 위고비 주사와 제프바운드보다 싸다. 릴리의 레타트루타이드는 직접 비교 시험에서 체중을 29% 줄여 제프바운드의 24%를 앞섰다. 화이자가 마지막 임상을 마치기 전에 효과의 눈높이는 올라가고 값은 내려간다. 달마다 한 번이라는 편리함만으로 높은 값을 받기는 어려워졌다. 화이자의 비만 매출을 크게 잡으려면 체중 감소 폭이 앞선 약과 비슷하고, 더 오래 쓴다는 자료가 함께 나와야 한다. 백사이트는 폐렴구균 백신 VAX-31 이 50세 이상 3,500명 남짓이 참여한 3상에서 주된 목표를 이뤘다고 밝혔다. 막는 균의 종류는 31가지로 화이자 프리브나의 20가지, 머크 캡박시브의 21가지보다 많다. 프리브나는 이미 미국 성인 시장에서 점유율을 내주고 있는데 더 넓게 막는 경쟁자가 하나 더 온다. 화이자가 최근 공개한 다음 세대 백신 자료는 어린이 대상이어서 성인 쪽 답은 아직 보이지 않는다. 백사이트의 허가가 늦어지거나 접종 권고를 받지 못하면 시간을 번다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "Merck",
-     "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/"
+     "at": "2026-12-18",
+     "source": "BioSpace",
+     "url": "https://www.biospace.com/fda/novo-gains-fda-clearance-for-glemway-the-first-amylin-combo-for-weight-loss"
+    },
+    {
+     "at": "2026-10-05",
+     "source": "STAT",
+     "url": "https://www.statnews.com/2026/10/05/vaxcyte-pneumococcal-vaccine-study-pfizer-merck/"
     }
    ]
   },
   {
    "item": "경영진의 추진력",
    "state": "확인",
-   "note": "화이자는 2025년 11월 노보 노디스크와의 경쟁 끝에 메체라를 주당 최대 86.25 달러에 사기로 했다. 주당 현금 65.60 달러에 더해 이정표에 따라 최대 20.65 달러를 주는 조건부 권리가 붙었다. 비만 시장에 늦게 들어온 경영진이 값을 더 치르고서라도 후보물질을 확보한 결정이다. 현금 부분은 확정이지만 조건부 권리가 붙은 몫은 후기 임상 진행에 달려 있어 약속의 성패는 임상이 가른다. 2026년 3분기 연구개발비는 운영 기준 18% 늘어 30.2억 달러였고, 비용 재조정 계획의 실행 비용이 판매관리비에 반영됐다. 올해 들어 자사주 매입은 없었고 Innovent 제휴로 일회성 6.5억 달러 비용을 냈으며, Cecile Guegan 이 새 재무책임자로 취임했다. 비용 절감을 약속하면서 연구개발비는 오히려 늘려 신약 쪽으로 무게를 옮기고 있다. 주주환원을 배당으로 한정한 것은 임상과 제휴 비용을 먼저 챙기겠다는 선택으로 읽힌다.",
+   "note": "화이자는 중국 하이트젠과 여러 표적을 겨눈 신약 후보를 함께 찾기로 했다. 하이트젠은 계약금과 단계별 대금, 판매 로열티를 합쳐 과제 하나에 2.5억 달러 넘게 받을 수 있다. 공동 연구 뒤의 임상과 생산, 판매는 화이자가 맡는다. 이노벤트와 스타나에 이어 또 중국 회사에서 초기 후보를 들여오는 계약이다. 성과가 나야 돈을 더 내는 구조라 당장 부담은 작다. 대신 특허 만료가 몰린 두 해 안에 매출로 이어질 물건은 아니다. 초기 계약만 쌓이고 후기 후보가 늘지 않으면 경영진 점수를 낮춘다. 2027년 전망은 매출 580억~610억 달러, 조정 주당순이익 2.70 to 2.90 달러다. 연구개발비는 110억~120억 달러로 올려 잡고 자사주 매입은 넣지 않았다. 블랙스톤이 비만 후보 개발비를 2028년까지 최대 15억 달러 댄다. 이익이 줄 것을 먼저 말하고도 연구비는 지킨 선택이다. 바깥 돈으로 비만 임상의 부담을 나눈 것은 현실적이지만, 성공하면 대가를 치러야 한다. 최고경영자는 성장 복귀를 이번 십 년의 끝 무렵으로 잡았다. 그 전에 배당이 흔들리거나 연구비를 깎으면 계획이 어긋난 신호다.",
    "links": [
     {
-     "at": "2027-01-02",
-     "source": "Fortune",
-     "url": "https://fortune.com/2025/11/09/pfizer-novo-nordisk-takeover-metsera-obesity/"
+     "at": "2026-12-22",
+     "source": "HitGen(PR Newswire)",
+     "url": "https://www.prnewswire.com/news-releases/hitgen-enters-into-strategic-multi-target-collaboration-with-pfizer-to-advance-induced-proximity-therapeutics-302973771.html"
     },
     {
-     "at": "2027-01-02",
+     "at": "2026-12-15",
      "source": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance"
+     "url": "https://www.biospace.com/press-releases/pfizer-reaffirms-full-year-2026-guidance-and-provides-full-year-2027-guidance"
     }
    ]
   },
@@ -869,14 +1041,31 @@
    "items": [
     {
      "part": "sells",
-     "fact": "2026년 3분기 화이자 매출은 165.8억 달러로 전년 같은 분기와 거의 같았다. 엘리퀴스(피가 굳는 것을 막는 먹는 약)는 5.1억 달러(운영 기준 25%), 파드셉(방광암 등에 쓰는 주사 항암제)은 2.6억 달러(55%), 빈다켈 계열(심장에 이상 단백질이 쌓이는 병을 치료하는 약)은 1.9억 달러(12%) 늘었다.",
-     "read": "덩치 큰 약 세 개가 늘어난 몫이 코로나 제품이 빠진 구멍을 거의 메웠다. 다만 엘리퀴스 증가는 수요뿐 아니라 미국 순가격(할인과 리베이트를 뺀 실제 받는 가격) 상승에 기댄 것이어서 리베이트(판매 뒤 약값 일부를 되돌려 주는 할인) 구조가 다시 바뀌면 이 성장은 쉽게 식는다.",
-     "name": "Pfizer 2026년 3분기 실적 발표",
-     "publisher": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+     "at": "2026-12-18",
+     "fact": "파드셉(방광암 등에 쓰는 주사 항암제)과 키트루다(머크의 면역 항암 주사) 병용이 일본에서 근육까지 번진 방광암의 수술 전후 치료로 승인됐다. 시스플라틴(방광암 등에 오래 써 온 항암 주사)을 쓸 수 없는 성인이 대상이다. 3상(약이 듣는지 많은 환자로 확인하는 마지막 시험 단계)에서 재발·진행·사망 위험이 수술만 한 경우보다 60%, 사망 위험이 50% 낮았다. 미국과 유럽은 먼저 승인했다.",
+     "read": "화이자가 시젠(화이자가 사들인 미국 항암제 회사)을 사며 얻은 항암제가 말기에서 수술 앞뒤의 더 이른 환자로 넓어지고 있다. 쓰는 사람이 늘고 쓰는 시기가 앞당겨지면 특허가 끝나는 약의 빈자리를 메울 첫 후보다. 다만 일본 승인은 아스텔라스(파드셉을 화이자와 함께 파는 일본 제약사) 실적에 먼저 잡힌다. 미국 병원의 채택이 느려지면 이 판단을 낮춘다.",
+     "name": "파드셉·키트루다, 일본에서 방광암 수술 전후 치료 승인",
+     "publisher": "Astellas(PR Newswire)",
+     "url": "https://www.prnewswire.com/news-releases/padcev-enfortumab-vedotin-in-combination-with-keytruda-pembrolizumab-approved-in-japan-as-the-first-and-only-perioperative-treatment-option-for-cisplatin-ineligible-adults-with-muscle-invasive-bladder-cancer-302971703.html",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "6ec8593d7897"
+     "h": "8953aea8e8bd",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "sells",
+     "at": "2026-11-03",
+     "fact": "2026년 3분기 매출은 166억 달러로 한 해 전과 거의 같았다. 환율을 뺀 기준으로 엘리퀴스(피가 굳는 것을 막는 먹는 약)가 5.1억 달러, 파드셉이 2.6억 달러 늘었고 팍스로비드(화이자의 먹는 코로나 치료제)는 7.7억 달러, 코미나티(화이자와 바이오엔텍의 코로나 백신)는 3.4억 달러 줄었다.",
+     "read": "코로나 제품이 빠진 자리를 다른 약이 메운 분기다. 그러나 가장 많이 메운 엘리퀴스는 곧 특허가 끝나고, 늘어난 까닭도 미국에서 실제로 받는 값이 오른 덕이 컸다. 질 좋은 성장은 파드셉 쪽이다. 파드셉의 증가 폭이 줄면 버팀목이 얇아진다.",
+     "name": "화이자 2026년 3분기 실적 발표",
+     "publisher": "Pfizer(BioSpace 전재)",
+     "url": "https://www.biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+     "by": "pfe_biz",
+     "on": "2027-01-02",
+     "h": "afdb5b41714f",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -885,25 +1074,31 @@
    "items": [
     {
      "part": "tech",
-     "fact": "비만 후보 PF'3944(MET-097i, 메체라에서 온 주사형 비만 치료 후보)의 2b상(용량과 효과를 더 넓게 확인하는 중간 시험 단계) VESPER-3(주사형 비만 후보의 중간 단계 임상시험 이름) 시험에서 28주째 위약 보정(가짜 약 집단과 비교해 뺀 효과) 체중 감소가 월 1회 유지 용량 두 군에서 각각 10%와 12.3%였다. 64주까지 이어지는 시험이며 위 두 용량이 3상(약이 듣는지 많은 환자로 확인하는 마지막 시험 단계)에 들어갈 예정이다.",
-     "read": "월 1회 주사라는 편의성은 살아 있지만 12.3%는 경쟁 주사제와 비슷한 수준이어서 숫자만으로 차별이 되지 않는다. 64주 자료에서 체중 감소가 계속되고 중단이 적은지가 3상 규모를 정당화한다.",
-     "name": "VESPER-3 2b상 결과 보도",
-     "publisher": "HCPLive",
-     "url": "https://www.hcplive.com/view/vesper-3-positive-results-of-long-term-glp-1-pf-3944-in-overweight-and-obesity-without-t2d",
+     "at": "2026-12-29",
+     "fact": "주 1회 베로베나타이드(화이자가 시험 중인 비만 치료 주사 후보)의 비만 3상 VESPER-4(베로베나타이드의 마지막 단계 비만 임상시험) 는 환자 3,578명을 다 모아 투약 중이다. 68주 치료 뒤의 체중 변화를 본다. 등록처에 적힌 1차 결과 수집 완료 예정은 2027년이고, 시험 전체가 끝나는 것은 2028년이다.",
+     "read": "비만 베팅의 첫 성적표가 나올 시점이 잡혔다. 다만 이것은 주 1회 시험이라 회사가 차별점으로 내세우는 월 1회 주사의 답은 더 늦게 나온다. 체중 감소가 이미 팔리는 약에 못 미치거나 부작용으로 그만둔 사람이 많으면 메체라(화이자가 사들인 비만 치료제 개발 회사) 인수의 값어치부터 다시 따져야 한다.",
+     "name": "VESPER-4 임상시험 등록 기록(NCT07311850)",
+     "publisher": "미국 임상시험 등록처(ClinicalTrials.gov)",
+     "url": "https://clinicaltrials.gov/study/NCT07311850",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "fe296009f035"
+     "h": "a555818fe074",
+     "grade": "원문",
+     "stale": false
     },
     {
      "part": "tech",
-     "fact": "엘렉스피오(엘라나타맙, 재발한 다발골수종에 쓰는 주사 항암제)의 3상 MagnetisMM-32(엘렉스피오의 마지막 단계 임상시험 이름)는 재발·불응(치료 뒤 다시 나빠지거나 치료에 듣지 않는 상태) 다발골수종(뼈속 형질세포에 생기는 혈액암) 환자에서 사전에 정한 중간 분석(시험 도중 미리 살펴보는 분석) 때 무진행 생존(병이 더 나빠지지 않고 지낸 기간) 1차 평가변수(시험의 성공 여부를 가르는 핵심 측정 항목)를 충족했다. 3등급 이상(부작용이 심한 쪽으로 분류되는 단계) 감염은 엘렉스피오군 27.5%, 연구자 선택 요법군 18.1%였다.",
-     "read": "골수종 재발 환자 치료에서 표준요법을 이긴 3상이라 적응증(약이 쓰이도록 허가받은 병이나 증상) 확대의 근거는 확보했다. 감염 위험이 더 높다는 점이 처방 현장의 걸림돌이 될 수 있으니 허가 심사와 라벨 문구를 봐야 한다.",
-     "name": "엘렉스피오 MagnetisMM-32 3상 1차 평가변수 충족",
+     "at": "2026-12-12",
+     "fact": "다발골수종(뼈속 형질세포에 생기는 혈액암) 환자 497명의 3상에서 엘렉스피오(재발한 다발골수종에 쓰는 주사 항암제) 단독 투여는 다잘렉스(J&J의 다발골수종 치료 주사) 병용 요법보다 병이 나빠지거나 숨질 위험을 44% 낮췄다. 36개월째 병이 나빠지지 않은 비율은 63.5% 대 41.1%였다. 감염으로 숨진 비율은 5.4% 대 4.0%였다.",
+     "read": "많이 쓰는 치료와 직접 맞붙어 이겼으므로 마지막 선택지였던 약이 첫 재발 환자로 올라갈 근거가 생겼다. 쓰는 환자가 늘고 투약 기간도 길어질 수 있다. 전체 생존 자료는 아직 덜 여물었고 감염 관리가 숙제다. 허가 문구가 좁게 나오면 기대를 줄인다.",
+     "name": "엘렉스피오 MagnetisMM-5 3상 상세 결과",
      "publisher": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizers-elrexfio-outperforms-standard-regimens-and-meets-primary-endpoint-in-phase-3-study-in-relapsed-or-refractory-multiple-myeloma",
+     "url": "https://www.biospace.com/press-releases/pfizers-elrexfio-reduces-progression-risk-versus-daratumumab-based-triplet-in-earlier-line-multiple-myeloma",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "bb14ed6e7fc9"
+     "h": "4a6c7133d714",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -912,14 +1107,31 @@
    "items": [
     {
      "part": "demand",
-     "fact": "화이자는 2026년 연간 매출 전망 620억~640억 달러에 특허나 규제 보호를 잃었거나 곧 잃을 제품에 대한 제네릭(특허가 끝난 약을 똑같이 만든 싼 약)·바이오시밀러(특허가 끝난 바이오 약을 비슷하게 만든 싼 약) 경쟁으로 약 11억 달러의 불리한 영향이 들어 있다고 밝혔다. 이 전망은 2026년 3분기 발표 시점에 끝나지 않은 사업 개발 거래는 넣지 않았다.",
-     "read": "회사 스스로 제네릭 경쟁의 몫을 숫자로 깔고 있어 이 부분의 추가 충격은 제한적이다. 남은 변수는 특허가 아직 남은 큰 약들의 가격과 수요이며, 새 약이 빠진 자리를 얼마나 빨리 채우느냐가 판매량을 좌우한다.",
-     "name": "Pfizer 2026년 3분기 실적 발표(연간 전망)",
-     "publisher": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+     "at": "2026-12-16",
+     "fact": "미국 질병통제예방센터 조사에서 2026년 늦가을까지 이번 철 코로나 백신을 맞았다고 답한 성인은 15.4%였다. 꼭 맞겠다는 사람은 10.2%였다. 어린이는 7.9%가 맞은 것으로 나타났다.",
+     "read": "맞겠다는 사람을 다 더해도 성인 넷 가운데 하나 남짓이다. 코미나티 매출은 되살아나기보다 더 줄어드는 쪽으로 봐야 하고, 회사가 새해 매출을 낮춰 잡은 이유와도 맞는다. 접종 권고가 다시 넓어지거나 큰 유행이 오면 이 판단을 바꾼다.",
+     "name": "코로나 백신 접종 현황판(12월 갱신)",
+     "publisher": "미국 질병통제예방센터(CDC)",
+     "url": "https://www.cdc.gov/covidvaxview/weekly-dashboard/index.html",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "c9657f2ec1c2"
+     "h": "e1e4b8299bc5",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "demand",
+     "at": "2026-12-15",
+     "fact": "화이자는 특허 만료로 2027년 매출이 50억 달러, 2028년에는 다시 75억 달러 줄 것으로 본다. 2027년에는 입랜스(화이자의 먹는 유방암 치료제)와 엑스탄디(화이자가 아스텔라스와 파는 전립선암 약)가 미국에서 독점을 잃고, 엘리퀴스는 2028년 봄 미국에서 복제약을 만난다. 재무책임자는 2028년을 바닥으로 꼽았다.",
+     "read": "새해보다 그다음 해의 구멍이 더 크다. 회사는 엘리퀴스가 빠지면 이익률이 특히 많이 깎인다고 봤으니 매출보다 이익이 더 아프다. 바닥이 어디인지 말한 것은 도움이 되지만, 새 약의 성장이 꺾이거나 복제약이 앞당겨지면 바닥은 더 깊어진다.",
+     "name": "Pfizer issues soft 2027 forecast, expecting $5 billion hit",
+     "publisher": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html",
+     "by": "pfe_biz",
+     "on": "2027-01-02",
+     "h": "08e523658b6c",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -928,14 +1140,31 @@
    "items": [
     {
      "part": "people",
-     "fact": "2026년 3분기 프리브나(화이자의 폐렴구균 예방 백신) 계열 매출은 1.8억 달러(운영 기준 10%) 줄었다. 미국에서 성인·소아 접종률이 낮아졌고 성인 적응증에서 점유율이 깎인 것이 주된 이유였다.",
-     "read": "접종 권고가 좁아지고 접종률이 낮아지는 것은 회사가 통제하기 어려운 수요 쪽 문제다. 올해 안에 반등보다는 하락 폭을 줄이는 것이 현실적인 목표다.",
-     "name": "Pfizer 2026년 3분기 실적 발표",
-     "publisher": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+     "at": "2026-10-20",
+     "fact": "KFF(미국의 독립 보건 정책 연구와 여론조사 기관) 가 2026년 가을에 낸 조사에서 코로나 백신이 어린이에게 안전하다고 믿는 미국인은 절반이었다. 민주당 지지자는 77%, 공화당 지지자는 21%로 갈렸다. 임신부에게 안전하다고 믿는 성인은 열에 넷이었다.",
+     "read": "백신을 꺼리는 까닭이 값이나 편의가 아니라 믿음과 정치 성향이라면 광고나 할인으로 풀기 어렵다. 코로나 백신에는 오래가는 부담이다. 같은 조사에서 오래된 어린이 백신은 믿음이 여전히 높았으니 프리브나까지 같은 잣대로 깎는 것은 지나치다.",
+     "name": "KFF 건강 정보·신뢰 조사, 2026년 가을 백신 인식",
+     "publisher": "KFF",
+     "url": "https://www.kff.org/public-opinion/kff-tracking-poll-on-health-information-and-trust-fall-2026-update-on-vaccine-views/",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "ccf2eebcb930"
+     "h": "af0cb839ea65",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "people",
+     "at": "2026-09-08",
+     "fact": "갤럽이 미국 성인 5,065명에게 물으니 체중을 줄이려고 GLP-1(혈당과 식욕을 조절해 당뇨와 비만에 쓰는 약 계열) 약을 지금 쓰는 사람이 11%였다. 2024년에는 3%였다. 한 번이라도 써 본 사람은 15%였다.",
+     "read": "화이자가 들어가려는 시장은 해마다 커지고 있어 늦은 것이 곧 실패는 아니다. 다만 사람들은 이미 경쟁사 약에 익숙해지고 있다. 월 1회로 바꿔 탈 만한 이유를 보이지 못하면 커진 시장의 몫은 먼저 온 회사가 가져간다. 써 보고 그만두는 사람이 느는지가 다음 단서다.",
+     "name": "In U.S., GLP-1 Usage Reaches New High",
+     "publisher": "Gallup",
+     "url": "https://news.gallup.com/poll/712157/glp-usage-reaches-new-high.aspx",
+     "by": "pfe_biz",
+     "on": "2027-01-02",
+     "h": "2e732e464bb9",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -944,14 +1173,31 @@
    "items": [
     {
      "part": "rival",
-     "fact": "머크(미국의 대형 제약사)의 성인 폐렴구균 백신 캡박시브(머크의 성인용 폐렴구균 예방 백신)는 2026년 3분기 매출 2.6억 달러로 전년 같은 분기 2.4억 달러보다 8% 늘었다. 성장은 아시아 태평양과 유럽에서 나왔고 미국은 성인 접종률과 순가격이 낮아 줄었다.",
-     "read": "캡박시브가 미국에서 프리브나의 점유율을 급격히 뺏고 있다고 보기는 어렵다. 다만 성인 시장의 파이 자체가 줄어든 상황에서 화이자가 점유율까지 내주는 것이 더 아프다.",
-     "name": "Merck 2026년 3분기 실적 발표",
-     "publisher": "Merck",
-     "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+     "at": "2026-12-18",
+     "fact": "노보 노디스크(위고비를 만드는 덴마크 제약사)의 새 비만 주사 글렘웨이(노보 노디스크의 성분 두 가지를 섞은 비만 주사)가 미국에서 승인됐다. 첫 용량은 149 달러, 유지 용량은 299 달러로 위고비(노보 노디스크의 비만 치료제) 주사와 제프바운드보다 싸다. 릴리의 레타트루타이드(릴리가 개발 중인 비만과 당뇨 주사 후보)는 직접 비교 시험에서 체중을 29% 줄여 제프바운드(릴리의 비만 치료 주사)의 24%를 앞섰다.",
+     "read": "화이자가 마지막 임상을 마치기 전에 효과의 눈높이는 올라가고 값은 내려간다. 달마다 한 번이라는 편리함만으로 높은 값을 받기는 어려워졌다. 화이자의 비만 매출을 크게 잡으려면 체중 감소 폭이 앞선 약과 비슷하고, 더 오래 쓴다는 자료가 함께 나와야 한다.",
+     "name": "Novo gains FDA clearance for Glemway",
+     "publisher": "BioSpace",
+     "url": "https://www.biospace.com/fda/novo-gains-fda-clearance-for-glemway-the-first-amylin-combo-for-weight-loss",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "3770a3b176f6"
+     "h": "6d50c9492615",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "rival",
+     "at": "2026-10-05",
+     "fact": "백사이트(폐렴구균 백신을 개발하는 미국 바이오 회사)는 폐렴구균 백신 VAX-31(백사이트가 시험 중인 폐렴구균 백신 후보) 이 50세 이상 3,500명 남짓이 참여한 3상에서 주된 목표를 이뤘다고 밝혔다. 막는 균의 종류는 31가지로 화이자 프리브나(화이자의 폐렴구균 예방 백신)의 20가지, 머크(미국의 대형 제약사) 캡박시브(머크의 성인용 폐렴구균 예방 백신)의 21가지보다 많다.",
+     "read": "프리브나는 이미 미국 성인 시장에서 점유율을 내주고 있는데 더 넓게 막는 경쟁자가 하나 더 온다. 화이자가 최근 공개한 다음 세대 백신 자료는 어린이 대상이어서 성인 쪽 답은 아직 보이지 않는다. 백사이트의 허가가 늦어지거나 접종 권고를 받지 못하면 시간을 번다.",
+     "name": "Vaxcyte claims success in bid to beat Pfizer and Merck",
+     "publisher": "STAT",
+     "url": "https://www.statnews.com/2026/10/05/vaxcyte-pneumococcal-vaccine-study-pfizer-merck/",
+     "by": "pfe_biz",
+     "on": "2027-01-02",
+     "h": "8a0237755e6c",
+     "grade": "보도",
+     "stale": false
     }
    ]
   },
@@ -960,29 +1206,36 @@
    "items": [
     {
      "part": "boss",
-     "fact": "화이자는 2025년 11월 노보 노디스크(위고비를 만드는 덴마크 제약사)와의 경쟁 끝에 메체라(화이자가 인수하는 비만 치료제 개발 회사)를 주당 최대 86.25 달러에 사기로 했다. 주당 현금 65.60 달러에 더해 이정표에 따라 최대 20.65 달러를 주는 조건부 권리가 붙었다.",
-     "read": "비만 시장에 늦게 들어온 경영진이 값을 더 치르고서라도 후보물질을 확보한 결정이다. 현금 부분은 확정이지만 조건부 권리가 붙은 몫은 후기 임상 진행에 달려 있어 약속의 성패는 임상이 가른다.",
-     "name": "Pfizer beats out Novo Nordisk in bidding for Metsera",
-     "publisher": "Fortune",
-     "url": "https://fortune.com/2025/11/09/pfizer-novo-nordisk-takeover-metsera-obesity/",
+     "at": "2026-12-22",
+     "fact": "화이자는 중국 하이트젠(신약 후보 물질을 찾아 주는 중국 바이오 회사)과 여러 표적을 겨눈 신약 후보를 함께 찾기로 했다. 하이트젠은 계약금과 단계별 대금, 판매 로열티를 합쳐 과제 하나에 2.5억 달러 넘게 받을 수 있다. 공동 연구 뒤의 임상과 생산, 판매는 화이자가 맡는다.",
+     "read": "이노벤트(화이자와 항암제를 함께 개발하는 중국 회사)와 스타나(화이자에 면역 치료 기술을 넘긴 중국 회사)에 이어 또 중국 회사에서 초기 후보를 들여오는 계약이다. 성과가 나야 돈을 더 내는 구조라 당장 부담은 작다. 대신 특허 만료가 몰린 두 해 안에 매출로 이어질 물건은 아니다. 초기 계약만 쌓이고 후기 후보가 늘지 않으면 경영진 점수를 낮춘다.",
+     "name": "하이트젠, 화이자와 다중 표적 공동 연구 계약",
+     "publisher": "HitGen(PR Newswire)",
+     "url": "https://www.prnewswire.com/news-releases/hitgen-enters-into-strategic-multi-target-collaboration-with-pfizer-to-advance-induced-proximity-therapeutics-302973771.html",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "dea553837ee8"
+     "h": "48f50479bece",
+     "grade": "원문",
+     "stale": false
     },
     {
      "part": "boss",
-     "fact": "2026년 3분기 연구개발비는 운영 기준(환율 변동을 뺀 기준) 18% 늘어 30.2억 달러였고, 비용 재조정 계획의 실행 비용이 판매관리비에 반영됐다. 올해 들어 자사주 매입은 없었고 Innovent(중국의 바이오 제약 회사) 제휴로 일회성 6.5억 달러 비용을 냈으며, Cecile Guegan 이 새 재무책임자로 취임했다.",
-     "read": "비용 절감을 약속하면서 연구개발비는 오히려 늘려 신약 쪽으로 무게를 옮기고 있다. 주주환원을 배당으로 한정한 것은 임상과 제휴 비용을 먼저 챙기겠다는 선택으로 읽힌다.",
-     "name": "Pfizer 2026년 3분기 실적 발표",
+     "at": "2026-12-15",
+     "fact": "2027년 전망은 매출 580억~610억 달러, 조정 주당순이익 2.70 to 2.90 달러다. 연구개발비는 110억~120억 달러로 올려 잡고 자사주(회사가 시장에서 되사들인 자기 주식) 매입은 넣지 않았다. 블랙스톤이 비만 후보 개발비를 2028년까지 최대 15억 달러 댄다.",
+     "read": "이익이 줄 것을 먼저 말하고도 연구비는 지킨 선택이다. 바깥 돈으로 비만 임상의 부담을 나눈 것은 현실적이지만, 성공하면 대가를 치러야 한다. 최고경영자는 성장 복귀를 이번 십 년의 끝 무렵으로 잡았다. 그 전에 배당이 흔들리거나 연구비를 깎으면 계획이 어긋난 신호다.",
+     "name": "화이자 2026년 전망 유지, 2027년 전망 제시",
      "publisher": "Pfizer(BioSpace 전재)",
-     "url": "https://biospace.com/press-releases/pfizer-reports-strong-third-quarter-2026-results-and-raises-2026-guidance",
+     "url": "https://www.biospace.com/press-releases/pfizer-reaffirms-full-year-2026-guidance-and-provides-full-year-2027-guidance",
      "by": "pfe_biz",
      "on": "2027-01-02",
-     "h": "7d3791205a1d"
+     "h": "f7c7addbaae8",
+     "grade": "보도",
+     "stale": false
     }
    ]
   }
  ],
+ "thesis": "큰 약들의 특허가 차례로 끝나는 두 해를 새 항암제와 비만 주사가 버텨 내야 한다",
  "next_event": "미확인 (실적 일정 제공처 미연동)",
  "chart": {
   "d": [
@@ -2483,6 +2736,12 @@
    "cover": 47.6,
    "cover10": 17.6,
    "cover5": 10.4,
+   "near5": 100.0,
+   "near10": 100.0,
+   "near30": 100.0,
+   "say5": 99.0,
+   "say10": 99.0,
+   "say30": 99.0,
    "pin": 0.225,
    "enough": true
   },
@@ -2496,6 +2755,12 @@
    "cover": 35.4,
    "cover10": 11.8,
    "cover5": 7.4,
+   "near5": 99.2,
+   "near10": 100.0,
+   "near30": 100.0,
+   "say5": 98.9,
+   "say10": 99.0,
+   "say30": 99.0,
    "pin": 0.553,
    "enough": true
   },
@@ -2509,6 +2774,12 @@
    "cover": 33.5,
    "cover10": 9.7,
    "cover5": 5.4,
+   "near5": 90.5,
+   "near10": 98.4,
+   "near30": 100.0,
+   "say5": 86.6,
+   "say10": 98.8,
+   "say30": 99.0,
    "pin": 1.213,
    "enough": true
   },
@@ -2522,6 +2793,12 @@
    "cover": 39.6,
    "cover10": 13.5,
    "cover5": 6.9,
+   "near5": 63.7,
+   "near10": 92.7,
+   "near30": 100.0,
+   "say5": 53.1,
+   "say10": 84.8,
+   "say30": 99.0,
    "pin": 2.147,
    "enough": false
   },
@@ -2535,6 +2812,12 @@
    "cover": 39.3,
    "cover10": 11.4,
    "cover5": 6.4,
+   "near5": 40.6,
+   "near10": 73.7,
+   "near30": 100.0,
+   "say5": 31.0,
+   "say10": 57.6,
+   "say30": 97.9,
    "pin": 3.442,
    "enough": false
   },
@@ -2548,6 +2831,12 @@
    "cover": 63.7,
    "cover10": 21.9,
    "cover5": 11.2,
+   "near5": 45.9,
+   "near10": 88.5,
+   "near30": 100.0,
+   "say5": 21.8,
+   "say10": 42.2,
+   "say30": 90.3,
    "pin": 2.827,
    "enough": false
   },
@@ -2561,6 +2850,12 @@
    "cover": 78.3,
    "cover10": 26.5,
    "cover5": 14.9,
+   "near5": 44.2,
+   "near10": 77.9,
+   "near30": 100.0,
+   "say5": 15.6,
+   "say10": 30.4,
+   "say30": 76.2,
    "pin": 3.515,
    "enough": false
   }

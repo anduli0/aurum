@@ -10695,6 +10695,753 @@
    "target": "records_desk",
    "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
    "run_t": "2027-01-02T15:32:07+09:00"
+  },
+  {
+   "t": "2027-01-02T15:50+09:00",
+   "type": "work_start",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 시작합니다.",
+   "run_t": "2027-01-02T15:50:36+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T15:52+09:00",
+   "type": "alert",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 실패했습니다.",
+   "run_t": "2027-01-02T15:52:43+09:00"
+  },
+  {
+   "t": "2027-01-02T16:15+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "시세 수집 시작합니다.",
+   "run_t": "2027-01-02T16:15:39+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:15+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "시세 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:15:42+09:00"
+  },
+  {
+   "t": "2027-01-02T16:15+09:00",
+   "type": "work_start",
+   "actor": "oil_1",
+   "target": "oil_desk",
+   "text": "유가·거시 시세 수집 시작합니다.",
+   "run_t": "2027-01-02T16:15:42+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:15+09:00",
+   "type": "work_done",
+   "actor": "oil_1",
+   "target": "oil_desk",
+   "text": "유가·거시 시세 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:15:44+09:00"
+  },
+  {
+   "t": "2027-01-02T16:15+09:00",
+   "type": "work_start",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 시작합니다.",
+   "run_t": "2027-01-02T16:15:44+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:16:24+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "aapl_fin",
+   "target": "bigtech_desk",
+   "text": "재무제표·종목 보도 수집 시작합니다.",
+   "run_t": "2027-01-02T16:16:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "aapl_fin",
+   "target": "bigtech_desk",
+   "text": "재무제표·종목 보도 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:16:24+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "산업 보도 흐름 집계 시작합니다.",
+   "run_t": "2027-01-02T16:16:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "산업 보도 흐름 집계 끝났습니다.",
+   "run_t": "2027-01-02T16:16:24+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "회사 공식 발표 확인 시작합니다.",
+   "run_t": "2027-01-02T16:16:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "회사 공식 발표 확인 끝났습니다.",
+   "run_t": "2027-01-02T16:16:25+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "사업 자료 원문 대조 시작합니다.",
+   "run_t": "2027-01-02T16:16:25+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "사업 자료 원문 대조 끝났습니다.",
+   "run_t": "2027-01-02T16:16:45+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "담당자별 자료 조사 시작합니다.",
+   "run_t": "2027-01-02T16:16:45+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "담당자별 자료 조사 끝났습니다.",
+   "run_t": "2027-01-02T16:16:45+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "날씨 수집 시작합니다.",
+   "run_t": "2027-01-02T16:16:45+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "날씨 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:16:45+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "오너 관측소 신호 수집 시작합니다.",
+   "run_t": "2027-01-02T16:16:45+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "오너 관측소 신호 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:16:45+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2027-01-02T16:16:45+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2027-01-02T16:16:45+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2027-01-02T16:16:45+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2027-01-02T16:16:46+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2027-01-02T16:16:46+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2027-01-02T16:16:46+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2027-01-02T16:16:46+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2027-01-02T16:16:48+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "lab_deputy",
+   "target": "library",
+   "text": "연구 노트 접수 시작합니다.",
+   "run_t": "2027-01-02T16:16:48+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "lab_deputy",
+   "target": "library",
+   "text": "연구 노트 접수 끝났습니다.",
+   "run_t": "2027-01-02T16:16:48+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "valid_1",
+   "target": "valid_desk",
+   "text": "예측 오차 진단 (모델 검증팀) 시작합니다.",
+   "run_t": "2027-01-02T16:16:48+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "valid_1",
+   "target": "valid_desk",
+   "text": "예측 오차 진단 (모델 검증팀) 끝났습니다.",
+   "run_t": "2027-01-02T16:16:49+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "리포트 글 점검 시작합니다.",
+   "run_t": "2027-01-02T16:16:49+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "리포트 글 점검 끝났습니다.",
+   "run_t": "2027-01-02T16:16:54+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "valid_0",
+   "target": "valid_desk",
+   "text": "자체 개선 점검 (보정 채택·철회) 시작합니다.",
+   "run_t": "2027-01-02T16:16:54+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "valid_0",
+   "target": "valid_desk",
+   "text": "자체 개선 점검 (보정 채택·철회) 끝났습니다.",
+   "run_t": "2027-01-02T16:16:54+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "stress_1",
+   "target": "stress_desk",
+   "text": "스트레스 시나리오 산출 시작합니다.",
+   "run_t": "2027-01-02T16:16:54+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "stress_1",
+   "target": "stress_desk",
+   "text": "스트레스 시나리오 산출 끝났습니다.",
+   "run_t": "2027-01-02T16:16:54+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2027-01-02T16:16:54+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2027-01-02T16:16:56+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2027-01-02T16:16:56+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2027-01-02T16:16:56+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2027-01-02T16:16:56+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2027-01-02T16:16:56+09:00"
+  },
+  {
+   "t": "2027-01-02T16:16+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2027-01-02T16:16:56+09:00"
+  },
+  {
+   "t": "2027-01-02T16:45+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "시세 수집 시작합니다.",
+   "run_t": "2027-01-02T16:45:24+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:45+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "시세 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:45:31+09:00"
+  },
+  {
+   "t": "2027-01-02T16:45+09:00",
+   "type": "work_start",
+   "actor": "oil_1",
+   "target": "oil_desk",
+   "text": "유가·거시 시세 수집 시작합니다.",
+   "run_t": "2027-01-02T16:45:31+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:45+09:00",
+   "type": "work_done",
+   "actor": "oil_1",
+   "target": "oil_desk",
+   "text": "유가·거시 시세 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:45:35+09:00"
+  },
+  {
+   "t": "2027-01-02T16:45+09:00",
+   "type": "work_start",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 시작합니다.",
+   "run_t": "2027-01-02T16:45:35+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "sns_3",
+   "target": "sns_desk",
+   "text": "주요 인사 보도 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:47:06+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "aapl_fin",
+   "target": "bigtech_desk",
+   "text": "재무제표·종목 보도 수집 시작합니다.",
+   "run_t": "2027-01-02T16:47:06+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "aapl_fin",
+   "target": "bigtech_desk",
+   "text": "재무제표·종목 보도 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:47:06+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "산업 보도 흐름 집계 시작합니다.",
+   "run_t": "2027-01-02T16:47:06+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "산업 보도 흐름 집계 끝났습니다.",
+   "run_t": "2027-01-02T16:47:06+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "담당자별 자료 조사 시작합니다.",
+   "run_t": "2027-01-02T16:47:06+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "aapl_biz",
+   "target": "bigtech_desk",
+   "text": "담당자별 자료 조사 끝났습니다.",
+   "run_t": "2027-01-02T16:47:06+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "날씨 수집 시작합니다.",
+   "run_t": "2027-01-02T16:47:06+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "날씨 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:47:07+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "오너 관측소 신호 수집 시작합니다.",
+   "run_t": "2027-01-02T16:47:07+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "admin_1",
+   "target": "server_room",
+   "text": "오너 관측소 신호 수집 끝났습니다.",
+   "run_t": "2027-01-02T16:47:07+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 시작합니다.",
+   "run_t": "2027-01-02T16:47:07+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "기준 예측 산출 끝났습니다.",
+   "run_t": "2027-01-02T16:47:07+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 시작합니다.",
+   "run_t": "2027-01-02T16:47:07+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "quant_1",
+   "target": "quant_room",
+   "text": "만기 예측 채점·백테스트 끝났습니다.",
+   "run_t": "2027-01-02T16:47:08+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 시작합니다.",
+   "run_t": "2027-01-02T16:47:08+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "퀀트 일보 작성 끝났습니다.",
+   "run_t": "2027-01-02T16:47:08+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 시작합니다.",
+   "run_t": "2027-01-02T16:47:08+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "예측 리포트 작성 끝났습니다.",
+   "run_t": "2027-01-02T16:47:10+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "lab_deputy",
+   "target": "library",
+   "text": "연구 노트 접수 시작합니다.",
+   "run_t": "2027-01-02T16:47:10+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "lab_deputy",
+   "target": "library",
+   "text": "연구 노트 접수 끝났습니다.",
+   "run_t": "2027-01-02T16:47:10+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "valid_1",
+   "target": "valid_desk",
+   "text": "예측 오차 진단 (모델 검증팀) 시작합니다.",
+   "run_t": "2027-01-02T16:47:10+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "valid_1",
+   "target": "valid_desk",
+   "text": "예측 오차 진단 (모델 검증팀) 끝났습니다.",
+   "run_t": "2027-01-02T16:47:11+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "리포트 글 점검 시작합니다.",
+   "run_t": "2027-01-02T16:47:11+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "quant_2",
+   "target": "quant_room",
+   "text": "리포트 글 점검 끝났습니다.",
+   "run_t": "2027-01-02T16:47:15+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "valid_0",
+   "target": "valid_desk",
+   "text": "자체 개선 점검 (보정 채택·철회) 시작합니다.",
+   "run_t": "2027-01-02T16:47:15+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "valid_0",
+   "target": "valid_desk",
+   "text": "자체 개선 점검 (보정 채택·철회) 끝났습니다.",
+   "run_t": "2027-01-02T16:47:15+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "stress_1",
+   "target": "stress_desk",
+   "text": "스트레스 시나리오 산출 시작합니다.",
+   "run_t": "2027-01-02T16:47:15+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "stress_1",
+   "target": "stress_desk",
+   "text": "스트레스 시나리오 산출 끝났습니다.",
+   "run_t": "2027-01-02T16:47:15+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 시작합니다.",
+   "run_t": "2027-01-02T16:47:15+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "admin_2",
+   "target": "ops_desk",
+   "text": "이벤트 기록·사이트 내보내기 끝났습니다.",
+   "run_t": "2027-01-02T16:47:17+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 시작합니다.",
+   "run_t": "2027-01-02T16:47:17+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "head_bigtech",
+   "target": "bigtech_head",
+   "text": "개인 리포트 작성 끝났습니다.",
+   "run_t": "2027-01-02T16:47:17+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_start",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 시작합니다.",
+   "run_t": "2027-01-02T16:47:18+09:00",
+   "dur": 3
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리 (기록연구팀) 끝났습니다.",
+   "run_t": "2027-01-02T16:47:18+09:00"
+  },
+  {
+   "t": "2027-01-02T16:47+09:00",
+   "type": "work_done",
+   "actor": "records_2",
+   "target": "records_desk",
+   "text": "기록 정리: 임시 자료 0건 삭제, 겹친 기록 0건 정리. 0KB 줄였습니다.",
+   "run_t": "2027-01-02T16:47:18+09:00"
   }
  ],
  "demo": [
@@ -13133,6 +13880,104 @@
    "topic": "추위",
    "with": [
     "macro_9"
+   ]
+  },
+  {
+   "t": "2027-01-02T16:15+09:00",
+   "type": "coffee",
+   "actor": "intc_sr",
+   "target": "s6_pantry",
+   "text": "10년물이 5.20%네요. 차입금 표를 다시 봐야겠어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "10년물이 5.20%네요. 차입금 표를 다시 봐야겠어요."
+    ],
+    [
+     "1",
+     "밥 앞에서 금리요? 뭐, 표는 벌써 손댔지만요!"
+    ],
+    [
+     "0",
+     "역시요. 순차입금 323억 달러 칸도 표로 보여 주세요."
+    ],
+    [
+     "1",
+     "이자 비용 칸은 아직 비었어요. 지어 넣진 않을게요."
+    ],
+    [
+     "0",
+     "빈칸이 낫습니다. 끝까지 보면 그게 믿을 만해요."
+    ],
+    [
+     "1",
+     "칭찬이죠? 그런데 수석님은 주말에 또 산 가요?"
+    ],
+    [
+     "0",
+     "날이 괜찮으면요. 내려와서 수영까지 할까 합니다."
+    ],
+    [
+     "1",
+     "체력 무섭네요. 저는 국밥 먹고 누울 거예요!"
+    ]
+   ],
+   "info": null,
+   "topic": "금리와 점심 산책",
+   "with": [
+    "intc_fin"
+   ]
+  },
+  {
+   "t": "2027-01-02T16:22+09:00",
+   "type": "coffee",
+   "actor": "ant_sr",
+   "target": "f5_pantry",
+   "text": "숫자 다시 보면, 두 적자가 많이 멀어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "숫자 다시 보면, 두 적자가 많이 멀어요."
+    ],
+    [
+     "1",
+     "순손실 420억, 현금은 -26억 달러죠!"
+    ],
+    [
+     "0",
+     "맞아요. 그 차이, 어느 항목인지 봤어요?"
+    ],
+    [
+     "1",
+     "아직이요. 공시 원문이 안 붙었어요."
+    ],
+    [
+     "0",
+     "그럼 모른다고 써요. 짐작은 빼고요."
+    ],
+    [
+     "1",
+     "좋아요! 빈칸엔 '원문 미확인'이라 적을게요."
+    ],
+    [
+     "0",
+     "든든해요. 커피는 제가 한 잔 더 살게요."
+    ],
+    [
+     "1",
+     "그럼 각주 두 개는 제가 먼저 찾아볼게요!"
+    ]
+   ],
+   "info": null,
+   "topic": "순이익과 현금흐름 차이",
+   "with": [
+    "ant_fin"
    ]
   }
  ]
