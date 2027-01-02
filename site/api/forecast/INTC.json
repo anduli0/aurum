@@ -93,6 +93,7 @@
    "conf_hit": 49.7,
    "chg": 0.1,
    "status": "진행 중",
+   "called": false,
    "call": "중립",
    "actual": null
   },
@@ -155,6 +156,7 @@
    "conf_hit": 57.5,
    "chg": 0.3,
    "status": "진행 중",
+   "called": false,
    "call": "중립",
    "actual": null
   },
@@ -217,6 +219,7 @@
    "conf_hit": 62.0,
    "chg": 1.0,
    "status": "진행 중",
+   "called": false,
    "call": "중립",
    "actual": null
   },
@@ -279,6 +282,7 @@
    "conf_hit": 70.2,
    "chg": 2.6,
    "status": "진행 중",
+   "called": false,
    "call": "중립",
    "actual": null
   },
@@ -341,6 +345,7 @@
    "conf_hit": 78.9,
    "chg": 5.9,
    "status": "진행 중",
+   "called": false,
    "call": "중립",
    "actual": null
   },
@@ -403,6 +408,7 @@
    "conf_hit": 78.9,
    "chg": 12.7,
    "status": "미성숙",
+   "called": false,
    "call": "중립",
    "actual": null
   },
@@ -465,6 +471,7 @@
    "conf_hit": 78.9,
    "chg": 19.9,
    "status": "미성숙",
+   "called": false,
    "call": "중립",
    "actual": null
   },
@@ -527,6 +534,7 @@
    "conf_hit": 78.9,
    "chg": 35.8,
    "status": "미성숙",
+   "called": false,
    "call": "중립",
    "actual": null
   }
