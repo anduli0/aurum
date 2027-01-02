@@ -22,7 +22,7 @@ export async function viewCompany(main, q) {
   const D = await api(`society/${day}.json`);
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
   // 화면이 열 가지라 네 갈래로 묶는다. 윗줄에서 갈래를, 아랫줄에서 화면을 고른다
-  const NAME = { home: '홈', notice: '공지·브리핑', log: '활동 일지', sign: '결재 기록', work: '업무 산출물', minutes: '회의록', plan: '일정·업무 계획', msg: '메신저', board: '익명 게시판', people: '포상·평판', build: '공사·개편' };
+  const NAME = { home: '홈', notice: '공지·브리핑', log: '활동 일지', sign: '결재', work: '산출물', minutes: '회의록', plan: '일정', msg: '메신저', board: '익명 게시판', people: '포상·평판', build: '공사·개편' };
   const SETS = [['홈', ['home']], ['소식', ['notice', 'log']], ['업무', ['sign', 'work', 'minutes', 'plan', 'build']], ['소통', ['msg', 'board', 'people']]], now = tab === 'brief' ? 'notice' : tab, set = SETS.find(s => s[1].includes(now)) || SETS[1]; LAST[set[0]] = now;
   main.innerHTML = `
     <div class="intra-top"><span class="intra-logo">AURUM <b>인트라넷</b></span><span class="intra-day">${esc(day)}${live ? ' · 실시간' : ''}</span></div>
@@ -33,7 +33,7 @@ export async function viewCompany(main, q) {
     <div id="co-body"></div>`;
   const go = (t, d = day) => location.hash = `#/company?tab=${t}&d=${d}`;
   main.querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
-  main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day')); if (now === 'notice') main.querySelector('.daypick').hidden = true; // 공지는 모든 날의 것을 한 게시판에서 본다
+  main.querySelector('#co-day').onchange = e => go(tab, e.target.value); dayPick(main.querySelector('#co-day')); if (now === 'notice' || now === 'build') main.querySelector('.daypick').hidden = true; // 공지와 공사는 모든 날의 것을 한곳에서 본다
   const body = main.querySelector('#co-body');
   const R = { home, plan, log, msg, board, notice: news, brief: news, sign, work, minutes, people, build: (...a) => import('./works.js').then(m => m.viewWorks(...a)) }[tab] || log;
   try { await R(body, D, P, S, seen, live, days.filter(d => d <= day).slice(-7)); } catch (e) { console.error(e); body.innerHTML = '<div class="empty"><b>자료를 새로 올리는 중입니다</b>몇 분 뒤에 다시 열어 주세요.</div>'; } // 빈 화면으로 두지 않는다

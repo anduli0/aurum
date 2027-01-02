@@ -89,12 +89,18 @@ def load(desk):
     return {k: sorted(out[k], key=lambda x: x["at"], reverse=k not in AGELESS)[:3] for k in PARTS if k in out}
 
 
+def asked(d):
+    """연구의 물음. 물음표로 끝나면 그대로, 아니면 마침표로 맺는다."""
+    x = str(d.get("topic") or "").strip()
+    return x if x.endswith("?") else x.rstrip(".") + "."
+
+
 def brief(desk):
     """종목팀에 넘기는 산업 연구 한 문단. 없으면 None"""
     L, d = load(desk), read_json(DECIDE / f"{desk}.json") or {}
     if not L:
         return None
-    return f"산업 동향 분석팀이 이번에 본 물음은 이것이다: {d.get('topic', '').rstrip('.')}. " + " ".join(f"{PARTS[k]}: {v[0]['fact'].rstrip('.')}. {v[0]['read'].rstrip('.')}." for k, v in L.items())
+    return f"산업 동향 분석팀이 이번에 본 물음은 이것이다: {asked(d)} " + " ".join(f"{PARTS[k]}: {v[0]['fact'].rstrip('.')}. {v[0]['read'].rstrip('.')}." for k, v in L.items())
 
 
 def report(desk, stocks, day, S):
@@ -102,9 +108,11 @@ def report(desk, stocks, day, S):
     import house
     import reports
     who, L, d = WHO[desk], load(desk), read_json(DECIDE / f"{desk}.json") or {}
-    if who not in S or day.weekday() != DAY[desk] or sum(map(len, L.values())) < 5 or S[who].get("joined", "") >= day.isoformat():
+    if who not in S or not DAY[desk] <= day.weekday() < 5 or sum(map(len, L.values())) < 5 or S[who].get("joined", "") >= day.isoformat():
         return None
     last = max((p.stem[9:19] for k in ("industry", "_flow") for p in (sources.DATA / "reports" / k).glob(f"industry-*-{desk}.json")), default="")
+    if last >= (day - dt.timedelta(days=day.weekday())).isoformat():  # 이번 주 것을 이미 냈다. 차례인 날에 못 냈으면 그 주 안에 낸다
+        return None
     if last and max(x["on"] for v in L.values() for x in v) <= last:  # 지난 리포트 뒤로 새로 본 것이 없다
         return None
     name = next(x["name"] for x in read_json(COMPANY / "universe.json")["desks"] if x["id"] == desk)
@@ -128,7 +136,7 @@ def report(desk, stocks, day, S):
     if link:
         out.append("## 우리가 맡은 회사에 뜻하는 것\n종목팀이 지금 보는 투자 포인트다. 위의 흐름이 이 판단을 돕는지 거스르는지 견주어 읽는다.\n" + "\n".join(link))
     title = str(d.get("claim") or d.get("topic") or f"{name} 산업의 흐름").strip().rstrip(".")
-    body = f"핵심 요약: {d.get('topic', '').rstrip('.')}. {title}.\n\n" + "\n\n".join(out) + "\n\n## 출처\n"
+    body = f"핵심 요약: {asked(d)} {title}.\n\n" + "\n\n".join(out) + "\n\n## 출처\n"
     return reports.publish(f"industry-{day.isoformat()}-{desk}", "industry", f"산업 리포트 · {name}", title, who, body, src, [s["ticker"] for s in mine], [], "cio", extra={"pics": (read_json(ROOT / f"{desk}.json") or {}).get("pics") or []},
                            reviewer="industry_desk_f0" if "industry_desk_f0" in S else None,
                            facts=[["한두 회사의 이야기를 산업 전체의 이야기로 넓힌 것은 아닙니까?", "이 글의 근거는 여러 회사와 기관의 자료이고, 회사를 가리지 않고 센 통계를 함께 보았다.", "여러 회사와 기관"],

@@ -442,7 +442,8 @@ def socials(D):
     floor_of = {}
     fl = read_json(COMPANY / "floors.json")
     room_floor = {rm["id"]: f["id"] for f in fl["floors"] for rm in f["rooms"]}
-    tea = {f["id"]: [rm["id"] for rm in f["rooms"] if rm["type"] == "pantry"] for f in fl["floors"]}
+    shut = works.closed(D.day)  # 공사하는 방에는 들어가지 못한다. 그날은 다른 탕비실이나 1층 카페로 간다
+    tea = {f["id"]: [rm["id"] for rm in f["rooms"] if rm["type"] == "pantry" and rm["id"] not in shut] for f in fl["floors"]}
     pantry = {f: L[0] if L else None for f, L in tea.items()}
     near = lambda f, g: tea[f][sum(map(ord, g[0])) % len(tea[f])]  # 탕비실이 둘인 층은 나눠 간다
     for i in hq:
@@ -567,7 +568,7 @@ def socials(D):
     for i in hq:
         by_floor.setdefault(floor_of.get(i), []).append(i)
     for f, ids in by_floor.items():
-        if not pantry.get(f) or len(ids) < 3:
+        if len(ids) < 3 or not pantry.get(f) and not any(x in shut for x in (rm["id"] for q in fl["floors"] if q["id"] == f for rm in q["rooms"])):
             continue
         for base in (10 * 60 + 10, 13 * 60 + 35, 15 * 60 + 20):  # 탕비실은 눈치 볼 곳이 아니다. 하루 세 번, 자연스럽게 모인다
             for _ in range(1 + len(ids) // 10):
@@ -586,7 +587,7 @@ def socials(D):
                     if away and D.free("cafe_0", m - 3, m) and chat(g, m, 10, "lobby_cafe", "coffee"):
                         D.add(m - 3, "work_start", "cafe_0", None, r.choice(["라떼 두 잔 나갑니다.", "아메리카노 준비됐어요.", "오늘 원두 괜찮아요."]), dur=3)
                     else:
-                        chat(g, m, 8, near(f, g), "coffee")
+                        chat(g, m, 8, near(f, g) if tea.get(f) else "lobby_cafe", "coffee")
     # 점심: 13F 구내식당. 친한 사람끼리 식탁을 잡는다. 메신저로 먼저 약속한다
     if D.wd < 5:
         for base in (11 * 60 + 30, 12 * 60 + 10):

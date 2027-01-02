@@ -1,6 +1,6 @@
 """Quant: 퀀트 기준 예측, 예측 원장(추가 전용), 채점, 소급 백테스트. 전부 스크립트, AI 없음.
 
-산식은 methodology/forecast.md 에 적는다. 바꾸려면 오너 승인이 필요하다.
+산식은 methodology/forecast.md 에 적는다. 후보(trials.py)가 지난 시세의 검증을 통과하면 improve.py 가 기간별로 바꾸고 기록한다 (2027-01-02 오너 지시).
 """
 import datetime as dt
 import json
@@ -10,6 +10,7 @@ from statistics import NormalDist
 from common import (API, COMPANY, DATA, HORIZONS, NY, PARIS, add_trading_days, now_kst, read_json,
                     target_date, todays_session, trading_days_between, write_json)
 import market
+import trials
 
 BANDS = (30, 10, 5)                   # 발행 범위: 실제 가격이 그 안에서 끝날 확률 % (2027-01-02 오너 지시로 50%를 없애고 좁힘)
 BAND = BANDS[0]                       # lo, hi 에 적는 범위
@@ -98,8 +99,20 @@ class Series:
         return math.sqrt((self.sg2[i + 1] - self.sg2[lo]) / k) if k >= 5 else None
 
 
-def baseline_at(s, i, hz, h):
-    """i번째 봉 종가 기준, h거래일 뒤의 분포. hz='open'이면 다음 장 시가."""
+_RULES = None
+
+
+def rule(hz):
+    """이 기간에 스스로 채택한 산식의 이름 (improve.py). 없으면 None"""
+    global _RULES
+    if _RULES is None:
+        import improve
+        _RULES = {k: v["name"] for k, v in improve.state().get("rules", {}).items() if v["name"] in trials.CANDS}
+    return _RULES.get(hz)
+
+
+def baseline_at(s, i, hz, h, use=...):
+    """i번째 봉 종가 기준, h거래일 뒤의 분포. hz='open'이면 다음 장 시가. use: 쓸 산식 후보의 이름(비우면 채택한 것, None 이면 원래 산식)."""
     base = s.c[i]
     obs = i + 1
     early = obs < EARLY_N
@@ -117,6 +130,9 @@ def baseline_at(s, i, hz, h):
             sd = max(sd, 0.03)
         sig = sd * math.sqrt(h)
         mean = DRIFT * h
+    use = rule(hz) if use is ... else use
+    if use and not early and hz != "open":
+        sig, mean = trials.CANDS[use][1](s, i, h, sig, mean)
     if early:
         sig *= 1.5
     lvl = 1 if hz in ("open", "close", "1w") else (1 if obs >= 1000 and h <= 252 else 0)
@@ -132,7 +148,7 @@ def baseline_at(s, i, hz, h):
         "base": round(base, 2), "median": round(base * math.exp(mean), 2),
         "lo": round(base * math.exp(mean - ZB * sig), 2), "hi": round(base * math.exp(mean + ZB * sig), 2), "band": BAND,
         "p_up": int(min(99, max(1, round(p * 100)))), "conf": CONF[lvl], "sigma": round(sig, 5),
-        "early": early,
+        "early": early, **({"rule": use} if use and not early and hz != "open" else {}),
     }
 
 
@@ -267,7 +283,7 @@ def forecast_stock(stock, now=None):
             chg = f["median"] / prev["median"] - 1
             if prev.get("band", 80) != BAND:
                 reason = f"예측 범위를 {prev.get('band', 80)}%에서 {'%, '.join(map(str, BANDS))}%로 좁힘 (오너 지시)"
-            elif hz not in ("open", "close", "1w") and abs(chg) < STABLE and prev["stage"] == stage:
+            elif hz not in ("open", "close", "1w") and abs(chg) < STABLE and prev["stage"] == stage and prev.get("rule") == f.get("rule"):
                 f.update({k: prev[k] for k in ("median", "lo", "hi", "p_up", "sigma")})
                 reason = f"변경 폭 {chg * 100:+.2f}%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
             else:

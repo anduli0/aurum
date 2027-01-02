@@ -11,6 +11,7 @@ const main = document.getElementById('main');
 const HUB = [['about', '소개', viewAbout], ['rules', '정관·내규', el => viewRules(el)], ['org', '조직도', viewOrg], ['status', '운영 현황', viewStatus], ['guide', '이용 가이드', viewGuide]];
 async function hub(key) {
   main.innerHTML = `<div class="tabs hub" role="tablist">${HUB.map(([k, l]) => `<a href="#/${k}" class="${k === key ? 'on' : ''}">${l}</a>`).join('')}</div><div id="hub"></div>`;
+  main.querySelector('.hub .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   await HUB.find(x => x[0] === key)[2](main.querySelector('#hub'));
 }
 
@@ -68,7 +69,7 @@ async function chrome() {
     const [sm, qs] = await Promise.all([api('summary.json'), api('quotes.json')]);
     const lamp = document.getElementById('lamp');
     lamp.className = `lamp ${sm.publish.state}`;
-    lamp.querySelector('span').textContent = sm.publish.label;
+    lamp.querySelector('span').innerHTML = esc(sm.publish.label).replace(/\d+:\d+/, '<b>$&</b>'); // 휴대폰에서는 시각만 보인다
     lamp.title = `${sm.publish.detail} · 운영 화면으로`;
     document.getElementById('tape-fix').textContent = `지연 시세 · 기준 ${kstTime(qs.as_of)} KST`;
     const item = q => `<a href="#/stock/${q.ticker}"><b>${q.ticker}</b>${price(q.price, q.currency)} <span class="${dirCls(q.chg)}">${arrow(q.chg)} ${pct(q.chg, 1)}</span></a>`;
@@ -85,6 +86,7 @@ async function chrome() {
 }
 
 document.getElementById('find').onclick = () => openSearch();
+addEventListener('click', e => e.target.closest('.tabs > *')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })); // 한 줄로 밀어 보는 메뉴에서 고른 것을 가운데로
 // 모바일: 하단 탭바의 '더보기'는 탭바에 없는 화면만 바로 위에 펼친다. 바깥을 누르면 닫힌다
 const more = document.getElementById('more');
 more.onclick = () => { const open = document.body.classList.toggle('menu-open'); more.setAttribute('aria-expanded', open); };

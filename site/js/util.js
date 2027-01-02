@@ -1,3 +1,4 @@
+import { heard } from './sound.js';
 import { portrait } from './chars.js';
 
 // 저장소 주소: 0단계에서 공개 저장소를 만든 뒤 채운다. 비어 있으면 요청 버튼은 안내만 한다.
@@ -46,8 +47,9 @@ document.addEventListener('click', e => { if (e.target.closest('[role=tablist] b
 export function dayPick(sel) {
   const days = [...sel.options].map(o => o.value), lab = d => `${+d.slice(5, 7)}.${+d.slice(8)} <small>${'일월화수목금토'[new Date(d + 'T12:00:00+09:00').getDay()]}</small>`;
   const box = document.createElement('div'); box.className = 'daypick'; sel.hidden = true; sel.after(box);
-  const draw = () => { const cur = sel.value, near = days.slice(0, 5), old = days.slice(5);
-    box.innerHTML = `<div class="dp-row">${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<details class="dp-more" ${PICKED === cur && old.includes(cur) ? 'open' : ''}><summary>이전 날짜 ${old.length}일</summary><div class="dp-row">${old.map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div></details>` : ''}`;
+  const draw = () => { const cur = sel.value, n = matchMedia('(max-width: 760px)').matches ? 4 : 5, near = days.slice(0, n), old = days.slice(n), past = old.includes(cur), open = PICKED === cur && past;
+    box.innerHTML = `<div class="dp-row">${old.length ? `<button class="dp-old ${past ? 'on' : ''}" aria-expanded="${open}">${past ? lab(cur) : '이전'} ▾</button>` : ''}${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<div class="dp-more dp-row" ${open ? '' : 'hidden'}>${old.map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>` : ''}`;
+    const ob = box.querySelector('.dp-old'); if (ob) ob.onclick = () => { const m = box.querySelector('.dp-more'); m.hidden = !m.hidden; ob.setAttribute('aria-expanded', !m.hidden); };
     box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { sel.value = b.dataset.d; sel.dispatchEvent(new Event('change')); draw(); }); };
   sel.addEventListener('sync', draw); draw();
 }
@@ -258,11 +260,11 @@ export async function searchStaff(q) {
   const S = await staff(), uni = await api('universe.json');
   if (!INDEX) {
     const nm = Object.fromEntries(uni.stocks.map(s => [s.ticker, [s.ticker, s.name, s.en, uni.desks.find(d => d.id === s.desk)?.name]]));
-    INDEX = [...S.values()].map(s => ({ s, main: [s.title, s.name, s.dept, s.rank, ...s.keywords, ...s.cover.flatMap(t => nm[t] || [])].join(' ').toLowerCase(),
-      all: [s.career, s.bio, ...s.edu.flatMap(e => [e.school, e.degree, e.major]), ...s.career_list.map(c => c.org), ...s.awards, ...s.personality, ...s.hobby].join(' ').toLowerCase() }));
+    INDEX = [...S.values()].map(s => ({ s, main: [s.title, s.name, s.dept, s.rank, ...s.keywords, ...s.cover.flatMap(t => nm[t] || [])].join(' '),
+      all: [s.career, s.bio, ...s.edu.flatMap(e => [e.school, e.degree, e.major]), ...s.career_list.map(c => c.org), ...s.awards, ...s.personality, ...s.hobby].join(' ') })).map(x => ({ ...x, raw: x.main + ' ' + x.all, main: x.main.toLowerCase(), all: x.all.toLowerCase() }));
   }
   const ws = q.toLowerCase().split(/\s+/).filter(Boolean); if (!ws.length) return [];
-  return INDEX.map(({ s, main, all }) => { let p = 0; for (const w of ws) { if (s.title.toLowerCase().includes(w)) p += 5; else if (main.includes(w)) p += 3; else if (all.includes(w)) p += 1; else return null; } return { s, p, hit: s.keywords.filter(k => ws.some(w => k.toLowerCase().includes(w))) }; })
+  return INDEX.map(({ s, main, all, raw }) => { let p = 0; for (const w of ws) { if (s.title.toLowerCase().includes(w) || heard(s.title, w)) p += 5; else if (main.includes(w)) p += 3; else if (all.includes(w) || heard(raw, w)) p += 1; else return null; } return { s, p, hit: s.keywords.filter(k => ws.some(w => k.toLowerCase().includes(w))) }; })
     .filter(Boolean).sort((a, b) => b.p - a.p || b.s.power - a.s.power);
 }
 // 연관 추천: 한 줄 안의 말은 서로 바꿔 써도 찾는다
@@ -277,12 +279,12 @@ export function openSearch(q0 = '') {
     const i = el.querySelector('#sq'), out = el.querySelector('#sr');
     // 직원 말고도 화면, 종목, 리포트, 공지, 사규를 함께 찾는다
     const PAGES = [['빌딩', '#/'], ['사내 인트라넷', '#/company'], ['활동 일지', '#/company?tab=log'], ['사내 메신저', '#/company?tab=msg'], ['익명 게시판', '#/company?tab=board'], ['공지·브리핑', '#/company?tab=notice'], ['결재 기록', '#/company?tab=flow'], ['회의록·회의 녹화', '#/company?tab=minutes'],
-      ['종목 보드', '#/stocks'], ['리포트', '#/reports'], ['성적표', '#/track'], ['정관·취업규칙·업무지침', '#/rules'], ['회사 소개', '#/about'], ['조직도·파워·평판·스트레스 순위', '#/org'], ['해외 지사', '#/world'], ['답신함', '#/inbox'], ['오너 서한', '#/owner'], ['초대 서한', '#/invite'], ['운영 현황', '#/status'], ['이용 가이드', '#/guide']];
+      ['공사·개편', '#/company?tab=build'], ['종목 보드', '#/stocks'], ['리포트', '#/reports'], ['성적표', '#/track'], ['정관·취업규칙·업무지침', '#/rules'], ['회사 소개', '#/about'], ['조직도·파워·평판·스트레스 순위', '#/org'], ['해외 지사', '#/world'], ['답신함', '#/inbox'], ['오너 서한', '#/owner'], ['초대 서한', '#/invite'], ['운영 현황', '#/status'], ['이용 가이드', '#/guide']];
     const data = Promise.all([api('universe.json'), api('reports/index.json'), api('org/rules.json'), api('notices.json').catch(() => api('society/index.json').then(d => api(`society/${d.at(-1)}.json`)).then(x => x.notices)), api('recordings.json'), staff()].map(p => p.catch(() => null)));
     const link = (href, b, sub) => `<a class="sr-row" data-close href="${esc(href)}"><span><b>${esc(b)}</b>${sub ? `<br><span class="small muted">${esc(sub)}</span>` : ''}</span></a>`;
     let vids = [];
     const others = async v => { const [uni, reps, rules, nts, recs, S] = await data, W = v.toLowerCase().split(/\s+/).filter(Boolean), now = Date.now();
-      const has = (s, w) => s.includes(w), exact = s => { s = String(s).toLowerCase(); return W.every(w => has(s, w)); }, near = s => { s = String(s).toLowerCase(); return !exact(s) && W.every(w => [w, ...kin(w)].some(k => has(s, k))); };
+      const has = (s, w) => s.toLowerCase().includes(w) || heard(s, w), exact = s => { s = String(s); return W.every(w => has(s, w)); }, near = s => { s = String(s); return !exact(s) && W.every(w => [w, ...kin(w)].some(k => has(s, k))); };
       const sec = (t, L) => L.length ? `<h3 class="ph">${t} ${L.length}</h3>${L.slice(0, 8).join('')}` : ''; vids = (recs || []).filter(e => Date.parse(e.t) <= now);
       const film = e => `${e.title} ${e.kind || ''} ${e.type === 'ceremony' ? '행사' : ''} ${/시상|우수 직원/.test(e.title) ? '포상 시상 수상' : ''} ${v.length > 1 ? '영상 녹화' : ''} ${S?.get(e.by)?.title || ''}`;
       const all = hit => sec('화면', PAGES.filter(p => hit(p[0])).map(p => link(p[1], p[0])))

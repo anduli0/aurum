@@ -2,7 +2,7 @@
 import re, sys
 from common import ROOT, COMPANY, HORIZONS, read_json
 
-SECRET = re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_\w{20,}|(?<![A-Za-z])sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[\w-]{10,}|\d{8,10}:[A-Za-z0-9_-]{35})")
+SECRET = re.compile(r"(ghp_[A-Za-z0-9]{20,}|github_pat_\w{20,}|(?<![A-Za-z])sk-(?!hynix-)[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[\w-]{10,}|\d{8,10}:[A-Za-z0-9_-]{35})")
 SKIP = {".git", "__pycache__", "raw", "docs"}  # raw: 받은 시세 원본, docs: 기획서 사본
 
 

@@ -17,5 +17,13 @@ assert.equal(ticks(-420, 0).at(-1), 0); assert(ticks(-420, 0)[0] <= -420); asser
 assert(graph('::막대 이상한 줄').startsWith('<p>'));
 { const h = md('앞 글이다 [1].\n\n| 기간 | 값 |\n| --- | --- |\n| 1주 | 3 |\n\n::막대 매출 (억) | 가 1 | 나 2\n바로 붙은 설명이다.\n\n## 다음\n[도표 2]를 다시 본다.');
   assert(h.includes('id="fig-1"') && h.includes('<span>[도표 1]</span> 기간별 값') && h.includes('id="fig-2"')); // 표와 그래프에 차례로 번호
-  assert(/앞 글이다.*data-fig="1"/.test(h)); assert(!/바로 붙은 설명이다\. <a/.test(h)); assert(/data-fig="2"[^>]*>\[도표 2\]<\/a>를 다시 본다/.test(h)); } // 직접 적은 번호가 있으면 더 달지 않는다
+  assert(/앞.글이다.*data-fig="1"/.test(h)); assert(!/바로 붙은 설명이다\. <a/.test(h)); assert(/data-fig="2"[^>]*>\[도표 2\]<\/a>를 다시.본다/.test(h)); } // 직접 적은 번호가 있으면 더 달지 않는다
+{ const r = fs.readFileSync(new URL('../site/js/report.js', import.meta.url), 'utf8'), a = r.indexOf('export function sheet('), sheet = new Function(r.slice(a, r.indexOf('\n}\n', a) + 2).replace('export ', '') + '; return sheet;')();
+  for (const small of [true, false]) for (const [b, n] of [[0, 2], [2, 9], [4, 14], [4, 40]]) { const q = sheet(z => [b, Math.ceil(n * z / 17)], small), all = Math.ceil(n * q.fs / 17), shown = Math.min(all, q.room(b)); // 보고 녹화의 종이: 글이 종이 밖으로 나가지 않는다
+    assert(62 + (b + shown - 1) * q.lh + 8 < q.ph, `종이 밖으로 나간 글 ${small} ${b} ${n}`); assert(q.py > 50 && q.py + q.ph <= (small ? 660 : 560)); if (n < 15) assert.equal(shown, all); } }
+{ const n = ' ', h = md('시장은 이미 5.3 billion 달러를 걸었고 3.2억 달러가 남았다 [1].'); // 단위와 출처 번호, 마지막 두 낱말은 함께 다닌다
+  for (const x of [`5.3${n}billion${n}달러를`, `3.2억${n}달러가`, `남았다${n}<a class="fn"`]) assert(h.includes(x), h); assert(md('값이 크게 올랐다.').includes(`크게${n}올랐다.`)); }
+{ const { heard } = await import('../site/js/sound.js'); // 영어를 소리 나는 대로 쳐도 찾는다
+  for (const [w, s] of [['에이엠디', 'AMD'], ['티에스엠씨', 'TSMC ADR'], ['마이크론', 'Micron'], ['구글', 'Google'], ['알파벳', 'Alphabet C'], ['로레알', "L'Oréal"], ['일라이릴리', 'Eli Lilly'], ['앤트로픽', 'Anthropic'], ['팔란티어', 'Palantir'], ['씨아이오', 'CIO']]) assert(heard(s, w), w);
+  for (const w of ['회사', '금리', '매출', '유가', '공지', '결재']) for (const s of ['Apple', 'Micron', 'AMD', 'Google', 'Meta Platforms', 'CIO']) assert(!heard(s, w), w + ' ' + s); }
 console.log('그래프 점검 통과');

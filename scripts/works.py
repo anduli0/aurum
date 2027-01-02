@@ -199,6 +199,11 @@ def needs(D, L):
     return list({p["room"]: p for p in reversed(out)}.values())[::-1]
 
 
+def closed(day):
+    """그날 공사로 문을 닫는 방 (사람이 일하는 팀 방은 앞 복도에서 공사하므로 닫지 않는다)"""
+    return {p["room"] for p in ledger() if p["from"] <= day.isoformat() <= p["to"] and p["kind"] in ("방 확장", "시설 보수") and not p["room"].endswith("_desk")}
+
+
 # ---------- 계약 ----------
 def record(firm, L):
     """이 업체의 지난 준공 점수. 처음 맡기는 곳이면 None"""

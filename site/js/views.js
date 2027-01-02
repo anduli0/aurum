@@ -230,14 +230,14 @@ const repItem = S => r => {
 export async function viewReports(main) {
   let idx, uni; const S = await staff();
   try { [idx, uni] = await Promise.all([api('reports/index.json'), api('universe.json')]); } catch (e) { return loadErr(main, e.message); }
-  const tabs = [['all', '전체'], ['daily', '통합 리포트'], ['notes', '종목 노트'], ['industry', '산업 리포트'], ['trends', '유가·거시·발언'], ['research', '연구소'], ['quant', '퀀트 일보']];
+  const tabs = [['all', '전체'], ['daily', '통합 리포트'], ['notes', '종목 노트'], ['industry', '산업 리포트'], ['trends', '유가·거시·발언'], ['research', '연구소'], ['quant', '퀀트 일보']], short = { daily: '통합', notes: '종목', industry: '산업', trends: '거시', quant: '퀀트' };
   const empty = { all: ['리포트 없음', ''], daily: ['AURUM 데일리는 아직 발행 전입니다', '결재선(애널리스트 → 수석 → 과장 → C-Level → 컴플라이언스 → 부회장 → 회장)은 로드맵 3단계에서 가동됩니다.'],
     notes: ['애널리스트 노트 없음', '종목 담당 수석이 쓴 예측 노트가 결재를 마치면 여기에 나옵니다.'],
     trends: ['동향 보고 없음', '일일 종합(규제·뉴스, 거시), 해외 사무소 주간 동향, 주간 외신 동향은 3단계와 6단계에서 가동됩니다.'],
     industry: ['산업 리포트 없음', '산업 동향 분석팀이 산업마다 한 주에 한 편씩 씁니다. 우리가 맡은 회사만이 아니라 시중의 개발 현황, 될 가능성, 비슷한 과거와 시장의 반응을 봅니다.'],
     research: ['연구 노트 없음', '연구실장 아홉 명이 요일을 나눠 한 주에 한 편씩 씁니다. 부소장 검토와 연구소장 결재를 마치면 여기에 실립니다.'] };
   main.innerHTML = `<div class="eyebrow">리포트</div><h1 class="title">리포트</h1><p class="small muted">정규 발행은 하루 세 번입니다. 아침판 08:30, 낮판 12:30, 오후판 16:30.</p>
-    ${tabsHtml(tabs, 'all')}<div id="list"></div>`;
+    ${tabsHtml(tabs.map(([k, l]) => [k, short[k] || l]), 'all')}<div id="list"></div>`;
   const draw = k => {
     const l = idx.filter(r => k === 'all' || r.kind === k);
     // 날짜별 아코디언: 가장 최근 날만 펼쳐 두고 나머지는 접는다
@@ -295,19 +295,22 @@ function figures(lines) {
     const to = plain(e + 1) ? e + 1 : plain(p) ? p : plain(q) ? q : -1; if (to >= 0) ref.set(to, [...(ref.get(to) || []), n]); }); // 바로 붙은 설명, 앞 문단, 뒤 문단 차례로 찾는다
   return { at, ref };
 }
+// 줄바꿈: 마지막 줄에 낱말 하나만 남기지 않고, 숫자와 단위, 글과 출처 번호, 괄호와 조사를 떼어 놓지 않는다 (업무지침 제23조)
+const WJ = '⁠', keep = s => s.replace(/ (?=\[(?:도표 ?)?\d+\])/g, ' ').replace(/(\d(?:[\d.,]*\d)?(?:천|만|억|조)?) (?=(?:달러|유로|원|위안|엔|명|건|개|곳|배|억|조|billion|million|trillion)(?![A-Za-z]))/g, '$1 ').replace(/(billion|million|trillion) (?=달러|유로)/g, '$1 ').replace(/ (?=[^ ]{1,9}$)/, ' ')
+  .replace(/([%)”’])(?=[가-힣])/g, '$1' + WJ).replace(/([가-힣A-Za-z\d%])(?=\()/g, '$1' + WJ).replace(/(\()(?=[+\-−$€])/g, '$1' + WJ);
 function md(src, sources) {
   const fig = n => `<a class="fn fig" role="button" tabindex="0" data-fig="${n}">[도표 ${n}]</a>`;
   const inl = s => esc(s).replace(/\[도표 ?(\d+)\]/g, (m, n) => fig(n)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, '<a class="fn" href="#src-$1" data-fn="$1">[$1]</a>');
   const out = []; let list = false, tb = null, no = 0;
-  const flush = () => { if (tb) { const [h0, ...r] = tb; out.push(`<figure class="gr tb" id="fig-${no}"><figcaption><span>[도표 ${no}]</span> ${esc(h0.length > 1 && h0[0] ? `${h0[0]}별 ${h0.slice(1, 4).join(', ')}` : h0.join(' '))}</figcaption><div class="scroll-x"><table class="t">${`<tr>${h0.map((x, i) => `<th class="${i ? 'n' : ''}">${inl(x)}</th>`).join('')}</tr>`}${r.map(l => `<tr>${l.map((x, i) => `<td class="${i ? 'n' : ''}">${inl(x).replace(/~/g, '~<wbr>').replace(/(\d+(?:개월|주|년|일)) (후|전)/g, '$1&nbsp;$2')}</td>`).join('')}</tr>`).join('')}</table></div></figure>`); tb = null; } };
+  const flush = () => { if (tb) { const [h0, ...r] = tb; out.push(`<figure class="gr tb" id="fig-${no}"><figcaption><span>[도표 ${no}]</span> ${esc(h0.length > 1 && h0[0] ? `${h0[0]}별 ${h0.slice(1, 4).join(', ')}` : h0.join(' '))}</figcaption><div class="scroll-x"><table class="t rt ${h0.length > 5 ? 'many' : ''}" style="--n:${h0.length}">${`<tr>${h0.map((x, i) => `<th class="${i ? 'n' : ''}">${inl(x)}</th>`).join('')}</tr>`}${r.map(l => `<tr>${l.map((x, i) => `<td class="${i ? 'n' : ''}${i && /^\+\d[\d.,]*%p?$/.test(x) ? ' up' : i && /^[-−]\d[\d.,]*%p?$/.test(x) ? ' down' : ''}">${inl(x).replace(/~/g, '~<wbr>').replace(/(\d+(?:개월|주|년|일)) (후|전)/g, '$1&nbsp;$2')}</td>`).join('')}</tr>`).join('')}</table></div></figure>`); tb = null; } };
   const lines = src.split('\n'), { at, ref } = figures(lines);
   for (const [i, line] of lines.entries()) {
     if (line.startsWith('|')) { if (at.has(i)) no = at.get(i); if (!/^\|[\s|-]+$/.test(line)) (tb = tb || []).push(line.split('|').slice(1, -1).map(x => x.trim())); continue; }
     flush();
     if (line.startsWith('::')) { if (list) { out.push('</ul>'); list = false; } const g = graph(line); out.push(at.has(i) ? g.replace('<figure class="gr">', `<figure class="gr" id="fig-${at.get(i)}">`).replace('<figcaption>', `<figcaption><span>[도표 ${at.get(i)}]</span> `) : g); continue; }
-    if (line.startsWith('## ')) { if (list) { out.push('</ul>'); list = false; } out.push(`<h2>${inl(line.slice(3))}</h2>`); }
-    else if (line.startsWith('- ')) { if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${inl(line.slice(2))}</li>`); }
-    else if (line.trim()) { if (list) { out.push('</ul>'); list = false; } const r = (ref.get(i) || []).map(fig).join(' '); out.push(`<p${line.startsWith('핵심 요약') ? ' class="lead"' : ''}>${inl(line)}${r ? ' ' + r : ''}</p>`); }
+    if (line.startsWith('## ')) { if (list) { out.push('</ul>'); list = false; } out.push(`<h2>${inl(keep(line.slice(3)))}</h2>`); }
+    else if (line.startsWith('- ')) { if (!list) { out.push('<ul>'); list = true; } out.push(`<li>${inl(keep(line.slice(2)))}</li>`); }
+    else if (line.trim()) { if (list) { out.push('</ul>'); list = false; } const r = (ref.get(i) || []).map(fig).join(' '); out.push(`<p${line.startsWith('핵심 요약') ? ' class="lead"' : ''}>${inl(keep(line))}${r ? '\u00a0' + r : ''}</p>`); }
   }
   flush(); if (list) out.push('</ul>');
   return out.join('');
@@ -324,9 +327,10 @@ export async function viewReport(main, id) {
   const body = r.body.split('\n## 출처')[0];
   let html = md(body);
   const fc = r.chart ? await api(`forecast/${r.chart}.json`).catch(() => null) : null;
-  for (const s of uni.stocks) html = html.replace(new RegExp(`${s.name}\\(${s.ticker}\\)`, 'g'), `<a href="#/stock/${s.ticker}" style="color:var(--acc2)">${s.name}(${s.ticker})</a>`);
+  for (const s of uni.stocks) html = html.replace(new RegExp(`${s.name.replaceAll(' ', '[ \u00a0]')}\u2060?\\(${s.ticker}\\)`, 'g'), `<a href="#/stock/${s.ticker}" style="color:var(--acc2)">${s.name}\u2060(${s.ticker})</a>`);
+  html = html.replace(/(<td class=""><a [^>]+>)([^<(\u2060]+)\u2060\(([A-Z]+)\)<\/a>/g, '$1$2<small>$3</small></a>'); // 표의 첫 칸은 이름 아래에 약호를 둔다
   main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.published_at)} ${hhmm(r.published_at)} 발행</div>
-    <h1 class="title" style="max-width:860px">${esc(r.title)}</h1>
+    <h1 class="title doc">${esc(keep(r.title))}</h1>
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}</div>
     <div class="stamps" data-replay role="button" tabindex="0" aria-label="도장을 누르면 보고 장면을 재생합니다" style="cursor:pointer">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : a.result === '반려' ? '반려' : roleOf(a.step, r.kind)}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
     ${r.approval.some(a => a.talk || a.changes) ? `<details class="acc" style="margin-top:16px"><summary><b>결재 기록</b><span class="muted small">오간 의견과 고친 곳 ${r.approval.reduce((n, a) => n + (a.changes?.length || 0), 0)}건</span></summary><p style="padding:14px 16px 0;margin:0"><button class="btn on" id="rec">▶ 보고 녹화 보기</button></p>${signLog(r, S)}</details>` : ''}
@@ -334,7 +338,7 @@ export async function viewReport(main, id) {
       ${(() => { const ap = r.approval.filter(a => a.result !== '미가동'), fin = ap.at(-1), fs = fin && S.get(fin.who), no = fin?.result === '반려';
         return fin ? `<div class="signoff" data-replay role="button" tabindex="0" aria-label="보고 과정을 녹화로 다시 보기"><div class="so-who"><span>${no ? '반려' : '최종 책임'}</span><b>${esc(fs?.title || '')}</b><em>${esc(fs?.name || '')}</em></div><div class="so-seal ${no ? 'no' : ''}">${no ? '반려' : esc(roleOf(fin.step, r.kind))}</div></div>
         <p class="route">보고 경로 · ${ap.map(a => `${esc(roleOf(a.step, r.kind))} ${esc(S.get(a.who)?.title || '')}`).join(' → ')}</p>` : ''; })()}</article>
-    <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월 후', '3m': '3개월 후', '12m': '12개월 후' })[x.hz] : ''}</span><span class="num">${x.p_up ? prob(x.p_up) : '→'}</span></a>`).join('')}</div>
+    <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" class="rel"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월 후', '3m': '3개월 후', '12m': '12개월 후' })[x.hz] : ''}</span><span class="num">${x.p_up ? prob(x.p_up) : '→'}</span></a>`).join('')}</div>
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)} <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">링크</a></li>`).join('')}</ol></div></aside></div>`;
   main.querySelectorAll('[data-fig]').forEach(a => a.onclick = () => { const f = main.querySelector(`#fig-${a.dataset.fig}`); if (!f) return; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.classList.add('found'); setTimeout(() => f.classList.remove('found'), 2400); });
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
@@ -354,7 +358,7 @@ export async function viewTrack(main, q) {
       <div><div class="k">방향 적중 · 소급</div><div class="v">${o.hit}%</div><div class="s">n=${o.n.toLocaleString()}</div></div>
       <div><div class="k">목표가 ±5% 안 · 소급</div><div class="v">${Math.round(o.near5)}%</div><div class="s">예고한 확률은 ${Math.round(o.say5)}%. 둘이 가까울수록 정직</div></div>
       <div><div class="k">스킬 점수 · 소급</div><div class="v ${o.skill > 0 ? 'up' : o.skill < 0 ? 'down' : ''}">${o.skill > 0 ? '+' : ''}${o.skill.toFixed(3)}</div><div class="s">0 초과면 기준선보다 나음</div></div></div>
-    ${tabsHtml([['all', '전체'], ['hz', '기간별'], ['tk', '종목별'], ['who', '직원·데스크별'], ['les', '자체 개선']], pre ? 'tk' : 'all')}<div id="tb"></div>`;
+    ${tabsHtml([['all', '전체'], ['hz', '기간별'], ['tk', '종목별'], ['who', '직원별'], ['les', '자체 개선']], pre ? 'tk' : 'all')}<div id="tb"></div>`;
   const tb = main.querySelector('#tb');
   const draw = k => {
     if (k === 'all') tb.innerHTML = `<div class="grid2"><div class="panel"><h2 class="sec"><span class="rn">I</span>보정 곡선</h2>${calib(bt.calibration)}
@@ -376,6 +380,9 @@ export async function viewTrack(main, q) {
       tb.innerHTML = `${sc ? `<div class="sc"><h2 class="sec">회사가 스스로 찾은 것</h2><p class="small muted">화면은 휴대폰과 컴퓨터 폭으로 ${sc.views ? `${sc.views}곳을 ` : ''}직접 열어 글자가 잘리거나 겹친 곳을 찾고, 자료와 수집, 리포트도 함께 점검합니다.${sc.ui_at ? ` 마지막 화면 점검은 ${kstDate(sc.ui_at)} ${hhmm(sc.ui_at)}입니다.` : ''}</p>
         <div class="stat-row"><div><div class="k">고칠 것</div><div class="v">${sc.open.length}</div><div class="s">담당자가 차례로 고칩니다</div></div><div><div class="k">고친 것</div><div class="v">${sc.fixed_n}</div><div class="s">다시 점검해 사라진 것만 셉니다</div></div></div>
         ${[['고칠 것', sc.open], ['최근에 고친 것', sc.fixed]].map(([h, L]) => L.length ? `<details class="acc" ${h === '고칠 것' ? 'open' : ''}><summary><b>${h}</b><span class="muted small">${L.length}건</span></summary><ul class="sc-l">${L.map(x => `<li><i class="tag ${x.fixed ? 'green' : 'gold'}">${esc(x.kind)}</i><span>${esc(x.text)}<small>${kstDate(x.fixed || x.since)} ${x.fixed ? '고침' : '찾음'}</small></span></li>`).join('')}</ul></details>` : '').join('')}</div>` : ''}
+        ${m.trials?.length ? `<h2 class="sec" style="margin-top:24px">더 정확한 산식 찾기</h2><p class="small muted">범위의 폭은 그대로 두고, 그 안에서 끝날 확률을 더 정확하게 맞히는 방법을 매일 겨룹니다. 지난 10년을 네 시기로 나눠 모든 시기에서 나아지고 사흘 연속 통과한 것만 씁니다.</p>
+        ${[...new Set(m.trials.map(x => x.name))].map(n => { const L = m.trials.filter(x => x.name === n), on = L.filter(x => m.rules[x.hz]?.name === n), ok = L.filter(x => x.ok), av = a => a.reduce((p, c) => p + c, 0) / a.length, H = { '1w': '1주', '1m': '1개월', '3m': '3개월', '6m': '6개월', '12m': '12개월' };
+          return `<details class="acc"><summary><b>${esc(n)}</b><span class="tag ${on.length ? 'green' : ok.length ? 'gold' : ''}">${on.length ? '사용 중' : ok.length ? '검증 중' : '탈락'}</span></summary><div style="padding:4px 16px 14px"><p class="small">${esc(L[0].what)}.</p><table class="t"><tr><th>기간</th><th class="n">확률의 오차</th><th class="n">가격의 오차</th><th class="n">결과</th></tr>${L.map(x => `<tr><td>${H[x.hz]}</td><td class="n">${pct(-av(x.prob))}</td><td class="n">${x.price ? pct(-av(x.price)) : '그대로'}</td><td class="n">${m.rules[x.hz]?.name === n ? '사용 중' : x.ok ? `${m.rule_streak[x.hz + '|' + n] || 0}/${m.need}일` : '탈락'}</td></tr>`).join('')}</table><p class="small muted">−는 지금 산식보다 오차가 줄었다는 뜻입니다. 평균이 줄어도 한 시기라도 나빠지면 탈락입니다.</p></div></details>`; }).join('')}` : ''}
         <h2 class="sec" style="margin-top:24px">예측 보정</h2><p class="small muted">매일 어떤 조건에서 틀리는지 재고, 고친 것이 표본 밖에서도 나은지 확인합니다. 사흘 연속 통과한 것만 절반 크기로 다음 예측부터 반영하고, 통과하지 못하면 되돌립니다. 지난 예측은 고치지 않습니다.</p>
         <div class="grid2"><div class="panel"><h2 class="sec">지금 반영 중인 보정 ${m.active.length}개</h2>${m.active.map(a => `<p class="small"><b>${esc(nm(a.key))}</b><br>중앙값 ${a.shift > 0 ? '+' : ''}${a.shift} 시그마 · ${esc(a.since)}부터 · 표본 밖 오차 ${a.gain}% 감소</p>`).join('') || '<p class="small muted">아직 없습니다.</p>'}
           <h2 class="sec" style="margin-top:18px">검증 중 ${m.watch.length}개</h2>${m.watch.map(w => `<p class="small">${esc(nm(w.key))} <span class="tag gold">${w.days}/${w.need}일</span></p>`).join('') || '<p class="small muted">후보가 없습니다.</p>'}</div>

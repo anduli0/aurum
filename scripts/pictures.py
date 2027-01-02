@@ -29,7 +29,7 @@ def find(q, n=4):
         i = (p.get("imageinfo") or [{}])[0]
         m = {k: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(v.get("value", "")))).strip() for k, v in (i.get("extmetadata") or {}).items()}
         lic = m.get("LicenseShortName", "")
-        if i.get("mime") not in ("image/jpeg", "image/png") or i.get("width", 0) < 900 or not 1.1 <= i["width"] / max(1, i["height"]) <= 2.4 or not FREE.match(lic) or AI.search(p["title"] + " " + m.get("ImageDescription", "")):
+        if i.get("mime") not in ("image/jpeg", "image/png") or i.get("width", 0) < 900 or not 1.1 <= i["width"] / max(1, i["height"]) <= 2.4 or not FREE.match(lic) or AI.search(p["title"] + " " + m.get("ImageDescription", "")) or not all(w.rstrip("s") in (p["title"] + " " + m.get("ImageDescription", "")).lower() for w in q.lower().split()):  # 찾는 낱말이 모두 있는 사진만
             continue
         out.append({"title": re.sub(r"\.\w+$", "", p["title"].removeprefix("File:")), "url": i.get("thumburl", "").split("?")[0], "by": re.sub(r"[|\[\]]", " ", m.get("Artist", "")).split("(")[0][:40].strip() or "알 수 없음", "license": lic, "page": i.get("descriptionurl")})
     return [x for x in out if x["url"]][:n]
@@ -43,7 +43,7 @@ def ok(ln):
     """쓸 수 있는 사진 줄인가."""
     c = [x.strip() for x in ln.removeprefix("::사진").split("|")]
     u = urllib.parse.urlparse(c[1]) if len(c) >= 3 else None
-    return bool(u and u.scheme == "https" and u.hostname in HOST and re.search(r"\.(jpe?g|png)$", u.path, re.I) and c[0] and c[-1].startswith("자료:") and any(FREE.match(x.strip()) for x in c[-1][3:].split(",")))
+    return bool(u and u.scheme == "https" and u.hostname in HOST and re.search(r"\.(jpe?g|png)$", u.path, re.I) and c[0] and "설명을 쓴다" not in c[0] and c[-1].startswith("자료:") and any(FREE.match(x.strip()) for x in c[-1][3:].split(",")))
 
 
 def clean(body):

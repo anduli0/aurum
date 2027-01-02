@@ -22,10 +22,11 @@ const J = p => JSON.parse(fs.readFileSync(path.join(root, 'api', p), 'utf8')), s
 const day = Math.floor(Date.now() / 864e5), some = [0, 1, 2, 3].map(k => stocks[(day * 4 + k) % stocks.length]);  // 날마다 다른 종목을 본다
 const kinds = [...new Map(reps.map(r => [r.kind + (r.tickers.length === 1 ? '1' : ''), r])).values()].slice(0, 7);
 const VIEWS = [['#/'], ['#/stocks'], ...some.flatMap(t => [[`#/stock/${t}`], [`#/stock/${t}`, '근거 자료'], [`#/stock/${t}`, '성적']]), ...kinds.map(r => [`#/report/${r.id}`]), ['#/reports'],
-  ...['notice', 'log', 'msg', 'board', 'minutes', 'sign', 'work', 'plan', 'people'].map(t => [`#/company?tab=${t}`]), ['#/track'], ...['기간별', '종목별', '직원·데스크별', '자체 개선'].map(t => ['#/track', t]), ['#/rules'], ['#/about'], ['#/org'], ['#/world'], ['#/status'], ['#/guide'], ['#/floor/9F'], ['#/floor/RF']];
+  ...['notice', 'log', 'msg', 'board', 'minutes', 'sign', 'work', 'plan', 'people', 'build'].map(t => [`#/company?tab=${t}`]), ['#/track'], ...['기간별', '종목별', '직원별', '자체 개선'].map(t => ['#/track', t]), ['#/rules'], ['#/about'], ['#/org'], ['#/world'], ['#/status'], ['#/guide'], ['#/floor/9F'], ['#/floor/RF']];
 // 화면 안에서 도는 점검. 눈에 보이는 글만 본다
 const LOOK = `
   const P = document.querySelector('#page') || document.body, bad = [], seen = new Set(), vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && +s.opacity > .05; };
+  for (const e of P.querySelectorAll('.tabs, .co-sub, .co-sets')) { const q = [...e.children].filter(vis).map(x => x.getBoundingClientRect().top); if (q.length && Math.max(...q) - Math.min(...q) > 14) bad.push(['두 줄이 된 메뉴', e.textContent.replace(/\\s+/g, ' ').trim().slice(0, 60)]); }
   P.querySelectorAll('details').forEach(d => d.open = true); await new Promise(r => setTimeout(r, 120));
   const say = (k, t) => bad.push([k, String(t).replace(/\\s+/g, ' ').trim().slice(0, 60)]);
   P.querySelectorAll('.err').forEach(e => say('오류 글', e.textContent));
@@ -40,6 +41,10 @@ const LOOK = `
     if (n > 4 && r.width < 30 && r.height > line * 2.6) say('세로로 눌린 글', e.textContent);
     for (let a = e; a && a !== P.parentElement; a = a.parentElement) { const s = getComputedStyle(a); if (/auto|scroll/.test(s.overflowX)) { const over = a.scrollWidth - a.clientWidth; if (over > 1 && over < 36 && !a.matches('.chips, .tabs') && !seen.has(a)) { seen.add(a); say('끝이 조금 잘린 표', a.textContent.trim().slice(0, 24) + ' (' + over + 'px)'); } break; }
       if (/hidden|clip/.test(s.overflowX)) { const q = a.getBoundingClientRect(); if (s.textOverflow !== 'ellipsis' && !(+s.webkitLineClamp) && r.left < q.right - 2 && r.right > q.right + 3) say('잘린 글', e.textContent); break; } } }
+  for (const e of P.querySelectorAll('.prose > p, .prose li, .prose h2, h1.doc')) { if (!vis(e)) continue; const W = [], it = document.createTreeWalker(e, 4), lh = parseFloat(getComputedStyle(e).lineHeight) || 28;
+    for (let t; t = it.nextNode();) { if (t.parentElement.closest('.fn')) continue; for (const m of t.data.matchAll(/\\S+/g)) { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length); const q = [...g.getClientRects()].filter(x => x.width > 1); if (!q.length) continue;
+      if (q.at(-1).top - q[0].top > lh * .6 && m[0].length < 20 && !/[-~\\/·…]/.test(m[0])) say('끊긴 낱말', m[0]); W.push([q.at(-1).top, m[0]]); } }
+    const end = Math.max(...W.map(x => x[0])), last = W.filter(x => end - x[0] < lh * .6); if (W.length > 4 && last.length === 1 && last[0][1].length < 10 && end - W[0][0] > lh * .6) say('외톨이 줄', last[0][1] + ' ← ' + e.textContent.slice(0, 30)); }
   return bad;`;
 const found = new Map(); let n = 0;
 for (const [dev, w, h, mobile] of [['휴대폰', 390, 844, true], ['컴퓨터', 1280, 900, false]]) {

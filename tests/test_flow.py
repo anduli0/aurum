@@ -290,6 +290,12 @@ class PictureTest(unittest.TestCase):
         self.assertEqual(pictures.clean("가\n" + good.replace("thumb.wikimedia.org", "x.com") + "\n나\n" + good), "가\n나\n" + good)
         self.assertEqual(flow.nums("매출 12%\n" + good), {"12"})  # 사진의 주소는 본문의 숫자가 아니다
 
+    def test_caption_must_be_written(self):
+        import pictures
+        x = {"url": "https://thumb.wikimedia.org/a/960px-a.jpg", "by": "M", "license": "CC0"}
+        self.assertFalse(pictures.ok(pictures.line(x)))  # 설명을 쓰지 않고 붙이기만 한 사진은 싣지 않는다
+        self.assertTrue(pictures.ok(pictures.line(x, "주사 펜")))
+
     def test_ease(self):
         import coach
         easy = "약이 몸에 오래 남는다. 그래서 한 달에 한 번만 맞는다."
@@ -306,6 +312,16 @@ class SectorTest(unittest.TestCase):
         with mock.patch.object(sectors, "read_json", lambda p: {"items": [w, {**w, "part": "market"}]} if p.parent == sectors.DECIDE else None), mock.patch.object(sectors, "write_json", lambda p, x: out.update(x)), mock.patch.object(business, "verify", lambda w: (business.shape(w), None)):
             bad = sectors.check("health")
         self.assertEqual(([x["part"] for x in out["items"]], [e for _, e in bad]), (["past"], ["한 해가 지난 것"]))
+
+
+class RealWorldTest(unittest.TestCase):
+    """현실의 한계: 공사하는 방에는 들어가지 못하고, 같은 벽을 두 번 쓰지 못한다."""
+    def test_closed_while_building(self):
+        import datetime as dt
+        import works
+        L = [{"room": "s6_pantry", "kind": "방 확장", "from": "2027-01-06", "to": "2027-01-07"}, {"room": "semi_desk", "kind": "방 확장", "from": "2027-01-06", "to": "2027-01-07"}]
+        with mock.patch.object(works, "ledger", lambda: L):
+            self.assertEqual((works.closed(dt.date(2027, 1, 6)), works.closed(dt.date(2027, 1, 8))), ({"s6_pantry"}, set()))
 
 
 class StatementTest(unittest.TestCase):

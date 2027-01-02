@@ -65,6 +65,12 @@ export function playTalk(ev, S, done) { // done: 보고 끝의 결정 (approve, 
   sc.out = t; sc.e = t + OUT; play({}, S, [sc], { lines, end: sc.e }, { eyebrow: `보고 녹화 · ${kstTime(ev.t)}`, title: `${S.get(ev.actor)?.title} → ${S.get(ev.target)?.title}`, sub: '', extra: '' });
 }
 
+// 고치는 종이의 크기. count(글씨 크기) → [뺀 줄 수, 새 줄 수]. 글이 길면 종이가 길어지고, 화면보다 길면 글씨가 작아진다
+export function sheet(count, small) {
+  const max = small ? 560 : 440, floor = small ? 646 : 516, base = small ? 330 : 300, big = small ? 17 : 18;
+  for (let fs = big; ; fs--) { const lh = Math.round(fs * 1.55), need = 62 + count(fs).reduce((a, b) => a + b, 0) * lh + 14; if (need > max && fs > 13) continue; const ph = Math.max(base, Math.min(max, need)); return { fs, lh, ph, py: Math.min(small ? 150 : 76, floor - ph), room: before => Math.max(1, Math.floor((ph - 62 - before * lh - 8) / lh)) }; }
+}
+
 function play(d, S, scenes, P, head) {
   const nm = i => S.get(i)?.title || i, small = window.innerWidth <= 760, W = small ? 600 : 1040, H = small ? 660 : 560, K = small ? 2.5 : 2.7, DX = small ? 420 : 640, GX = small ? 190 : 380, FY = small ? 560 : 470;
   player({ ...head, P, W, H, name: l => nm(l.id), scene });
@@ -96,10 +102,13 @@ function play(d, S, scenes, P, head) {
     tag(sc.host, HX, FY + 12);
     if (sc.guest) { const e = p * p * (3 - 2 * p), x = q ? GX - (GX - 62) * q : 62 + (GX - 62) * e, mv = p < 1 || q > 0; if (q < 1) { person(sc.guest, x, FY + 6, { dir: 'side', flip: q > 0, walk: mv ? now * 6 : null, hold: !q && p < 1 }); if (!mv) tag(sc.guest, x, FY + 12); } }
     if (edit) { // 고치는 종이: 뺀 문장은 줄이 그어지고 새 문장이 한 글자씩 적힌다
-      const px = small ? 12 : 40, pw = small ? 268 : 440, py = small ? 150 : 76, ph = small ? 330 : 300; c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(px + 6, py + 8, pw, ph); c.fillStyle = '#fffef9'; c.fillRect(px, py, pw, ph); c.fillStyle = '#1b4f9c'; c.fillRect(px, py, pw, 5);
-      const m = sc.marks.filter(l => t >= l.s).at(-1), k = m ? sc.marks.indexOf(m) + 1 : 0, f = m ? Math.min(1, (t - m.s) / Math.max(1, m.e - m.s - 1)) : 0; c.textAlign = 'left'; c.fillStyle = '#8b95a1'; c.font = '700 15px "Pretendard Variable"'; c.fillText(sc.role === '기안' ? '초안 쓰는 중' : m ? `수정본 고치는 중 ${k}/${sc.marks.length}` : '수정본', px + 18, py + 32);
-      if (m) { let y = py + 62; c.font = `500 ${small ? 17 : 18}px "Pretendard Variable"`; if (m.mark.before) for (const l of wrap(c, m.mark.before, pw - 36).slice(0, 4)) { c.fillStyle = '#a1261d'; c.fillText(l, px + 18, y); c.fillRect(px + 18, y - 6, c.measureText(l).width * Math.min(1, f * 2.2), 2); y += 27; }
-        if (m.mark.after) { y += m.mark.before ? 8 : 0; const all = wrap(c, m.mark.after, pw - 36); let left = Math.floor(m.mark.after.length * Math.min(1, f * 1.15)); for (const l of all.slice(0, 9)) { if (left <= 0) break; c.fillStyle = '#0f5f3a'; c.fillText(l.slice(0, left), px + 18, y); left -= l.length + 1; y += 27; } } }
+      const px = small ? 12 : 40, pw = small ? 268 : 440, m = sc.marks.filter(l => t >= l.s).at(-1), k = m ? sc.marks.indexOf(m) + 1 : 0, f = m ? Math.min(1, (t - m.s) / Math.max(1, m.e - m.s - 1)) : 0;
+      const at = fs => { c.font = `500 ${fs}px "Pretendard Variable"`; return [m?.mark.before ? wrap(c, m.mark.before, pw - 36).slice(0, 4) : [], m?.mark.after ? wrap(c, m.mark.after, pw - 36) : []]; };
+      const Q = sheet(fs => at(fs).map(x => x.length), small), [B, A] = at(Q.fs), py = Q.py, ph = Q.ph;
+      c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(px + 6, py + 8, pw, ph); c.fillStyle = '#fffef9'; c.fillRect(px, py, pw, ph); c.fillStyle = '#1b4f9c'; c.fillRect(px, py, pw, 5);
+      c.textAlign = 'left'; c.fillStyle = '#8b95a1'; c.font = '700 15px "Pretendard Variable"'; c.fillText(sc.role === '기안' ? '초안 쓰는 중' : m ? `수정본 고치는 중 ${k}/${sc.marks.length}` : '수정본', px + 18, py + 32);
+      if (m) { let y = py + 62; c.font = `500 ${Q.fs}px "Pretendard Variable"`; for (const l of B) { c.fillStyle = '#a1261d'; c.fillText(l, px + 18, y); c.fillRect(px + 18, y - 6, c.measureText(l).width * Math.min(1, f * 2.2), 2); y += Q.lh; }
+        if (A.length) { y += B.length ? 8 : 0; let left = Math.floor(m.mark.after.length * Math.min(1, f * 1.15)); const done = []; for (const l of A) { if (left <= 0) break; done.push(l.slice(0, left)); left -= l.length + 1; } c.fillStyle = '#0f5f3a'; for (const l of done.slice(-Q.room(B.length))) { c.fillText(l, px + 18, y); y += Q.lh; } } }
     }
     if (sc.stamp && t >= sc.stamp && !q) { const z = Math.min(1, (t - sc.stamp) / .28), r = 1 + (1 - z) * 1.4, no = sc.step.result === '반려'; c.save(); c.translate(W / 2 - (small ? 0 : 10), FY - 250); c.rotate(-.14); c.scale(r, r); c.globalAlpha = z; c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(0, 0, 58, 0, 7); c.fill(); c.strokeStyle = c.fillStyle = '#c0362c'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 54, 0, 7); c.stroke(); c.font = '800 34px "Pretendard Variable"'; c.textAlign = 'center'; c.fillText(sc.seal || (no ? '반려' : sc.role), 0, 12); c.restore(); }
     if (line && !line.mark) bubble(c, line.id === sc.host ? HX : GX, FY - 46 - 50 * K - (line.id === sc.host ? -8 : -36), line.text, small, W);

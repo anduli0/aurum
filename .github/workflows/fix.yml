@@ -1,5 +1,6 @@
-# 화면 고치기의 관문: 에이전트가 fix/ 가지에 올린 화면 수정을 점검하고, 모두 통과한 것만 main 에 합친다 (2027-01-02 오너 지시: 말하지 않아도 스스로 고치게).
-# 고칠 수 있는 것은 site/js, site/css 뿐이다. 예측 산식, 원장, 사규, 면책 문구, 설정은 이 길로 바뀌지 않는다.
+# 스스로 고치기의 관문: 에이전트가 fix/ 가지에 올린 수정을 점검하고, 모두 통과한 것만 main 에 합친다 (2027-01-02 오너 지시: 말하지 않아도 스스로, 필요하면 코드도).
+# 고칠 수 있는 것은 화면(site/js, site/css)과 회사의 코드(scripts/*.py), 그리고 새 테스트(tests/test_fix.py)다.
+# 이 길로 바뀌지 않는 것: 예측 산식(quant.py)과 그 검증 기준(improve.py), 비밀값 검사, 접수 창구와 바깥 통신을 맡는 코드, 이 관문과 기존 테스트, 원장, 면책 문구, 저장소 설정.
 name: fix
 on:
   push: { branches: ["fix/**"] }
@@ -21,15 +22,25 @@ jobs:
           git fetch -q origin main
           files=$(git diff --name-only origin/main...HEAD); echo "$files"
           [ -n "$files" ] || { echo "바뀐 것이 없음"; exit 1; }
-          if echo "$files" | grep -vE '^site/(js|css)/[A-Za-z0-9_.-]+\.(js|css)$'; then echo "화면 코드가 아닌 것을 고침"; exit 1; fi
-          [ "$(git diff origin/main...HEAD | grep -cE '^[+-][^+-]')" -le 160 ] || { echo "한 번에 너무 많이 고침"; exit 1; }
-          if git diff origin/main...HEAD | grep -E '^\+' | grep -E 'https?://|eval\(|new Function|innerHTML *= *[a-z]+\.responseText'; then echo "새 바깥 주소나 실행 코드를 넣음"; exit 1; fi
-          if git diff origin/main...HEAD | grep -E '^-' | grep -E 'disclaimer|면책'; then echo "면책 문구를 건드림"; exit 1; fi
+          if echo "$files" | grep -vE '^(site/(js|css)/[A-Za-z0-9_.-]+\.(js|css)|scripts/[a-z_]+\.py|tests/test_fix\.py)$'; then echo "고칠 수 없는 파일"; exit 1; fi
+          if echo "$files" | grep -E '^scripts/(quant|improve|common|verify_setup|sources|newsroom|pictures|feeds|market|watchers|intake|inquiry|rulebook)\.py$'; then echo "핵심이나 바깥 통신을 맡는 코드"; exit 1; fi
+          [ "$(git diff origin/main...HEAD | grep -cE '^[+-][^+-]')" -le 300 ] || { echo "한 번에 너무 많이 고침"; exit 1; }
+          if git diff origin/main...HEAD | grep -E '^\+' | grep -E 'https?://|\beval\(|new Function|\bexec\(|__import__\(.(os|subprocess|socket|urllib)|import (os|subprocess|socket|urllib)|os\.environ|GH_TOKEN|secrets\.'; then echo "새 바깥 주소, 실행 코드, 비밀값에 닿는 코드"; exit 1; fi
+          if git diff origin/main...HEAD | grep -E '^-' | grep -iE 'disclaimer|면책'; then echo "면책 문구를 건드림"; exit 1; fi
+          if git diff origin/main...HEAD | grep -E '^[+-]' | grep -E 'append_ledger|data/forecasts|forecasts.*(unlink|write_json)'; then echo "예측 원장에 닿는 코드"; exit 1; fi
       - name: 최신 main 위에서 다시
         run: git config user.name "aurum-agents"; git config user.email "actions@users.noreply.github.com"; git rebase -q origin/main
       - run: bash scripts/restore_live.sh
       - run: 'for f in site/js/*.js; do node --input-type=module --check < "$f" || { echo "문법 오류: $f"; exit 1; }; done'
       - run: node tests/sim_check.mjs && node tests/speech_check.mjs && node tests/graph_check.mjs
+      - run: python -m unittest tests.test_quant tests.test_flow tests.test_house tests.test_improve tests.test_inquiry tests.test_voice tests.test_sources tests.test_hr tests.test_rulebook && { [ ! -f tests/test_fix.py ] || python -m unittest tests.test_fix; }
+      - name: 고친 코드로 회사를 한 번 돌려 본다 (바깥에서 새로 받지 않고)
+        run: |
+          before=$(cat data/forecasts/*.jsonl | wc -l)
+          python scripts/run.py --offline | tee /tmp/run.txt
+          if grep -vE '^OK' /tmp/run.txt | grep -E 'FAIL|실패|Traceback'; then exit 1; fi
+          [ "$(cat data/forecasts/*.jsonl | wc -l)" -ge "$before" ] || { echo "원장이 줄었다"; exit 1; }
+          node tests/sim_check.mjs && node tests/speech_check.mjs
       - name: 고치기 전과 뒤의 화면을 견준다 (새 문제가 생기면 멈춘다)
         run: |
           fix=$(git rev-parse HEAD)

@@ -31,6 +31,34 @@ class ImproveTest(unittest.TestCase):
         self.assertEqual(self.go(S0, [1], [], [False] * 40)["tilt_scale"], .25)
 
 
+class ContestTest(unittest.TestCase):
+    """산식 후보의 겨루기: 미래를 쓰는 후보는 걸러 내고, 모든 시기에서 나은 것만 사흘 뒤에 쓴다."""
+    def px(self, n=1600):
+        import datetime as dt
+        import random
+        r, c, out = random.Random(3), 100.0, []
+        for _ in range(n):
+            c *= 1 + r.gauss(0, .02); out.append(round(c, 4))
+        return {"d": [(dt.date(2020, 1, 1) + dt.timedelta(days=k)).isoformat() for k in range(n)], "c": out, "a": out, "o": out}
+
+    def test_peeking_is_rejected(self):
+        peek = lambda s, i, h, sig, mean: (sig, s.sr[min(len(s.sr) - 1, i + 1 + h)] - s.sr[i + 1])
+        res = improve.contest({"T": self.px()}, {"훔쳐보기": ("", peek), "그대로": ("", lambda s, i, h, sig, mean: (sig, mean))})
+        self.assertFalse(any(r["ok"] for r in res))
+        self.assertTrue(all(r["fair"] == (r["name"] == "그대로") for r in res))
+
+    def test_adopt_and_withdraw(self):
+        good = [{"hz": "1m", "name": "가", "what": "설명", "prob": [1, 1, 1, 1], "price": None, "ok": True}]
+        st = {}
+        for d in "123":
+            self.assertFalse(st.get("rules"))
+            st, log = improve.adopt(st, good, d)
+        self.assertEqual((st["rules"]["1m"]["name"], log[0]["what"]), ("가", "산식 채택"))
+        for d in "456":
+            st, log = improve.adopt(st, [{**good[0], "ok": False}], d)
+        self.assertEqual((st["rules"], log[0]["what"]), ({}, "산식 철회"))
+
+
 class SelfCheckTest(unittest.TestCase):
     """찾은 것은 사라졌을 때만 고친 것이 된다."""
     def test_fixed_only_when_gone(self):
