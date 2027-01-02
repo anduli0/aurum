@@ -816,10 +816,10 @@ body.vv-off { translate: 0 var(--vvy, 0px); }
 .hv li small { display: block; margin-top: 4px; color: var(--dim); font-size: 13px; line-height: 1.5; }
 .hv .steps { width: calc(100% - 32px); margin: 4px 16px 10px; }
 /* 기간별 목표가 */
-.fl { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); overflow: hidden; font-variant-numeric: tabular-nums; }
-.fl li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); } .fl li:first-child { border-top: 0; }
-.fl li.on { background: rgba(27, 79, 156, .06); box-shadow: inset 3px 0 0 #1b4f9c; } .fl li.off { color: var(--faint); }
-.fl small { display: block; font-size: 12.5px; color: var(--dim); } .fl b { font-size: 17px; } .fl li > div:nth-child(2) { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+ul.fl { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); overflow: hidden; font-variant-numeric: tabular-nums; }
+ul.fl li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--line); } ul.fl li:first-child { border-top: 0; }
+ul.fl li.on { background: rgba(27, 79, 156, .06); box-shadow: inset 3px 0 0 #1b4f9c; } ul.fl li.off { color: var(--faint); }
+ul.fl small { display: block; font-size: 12.5px; color: var(--dim); } ul.fl b { font-size: 17px; } ul.fl li > div:nth-child(2) { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
 .fl-p { text-align: right; } .fl-p span { font-weight: 600; font-size: 15px; } .fl-t { grid-column: 2 / -1; }
 /* 사업 분석 */
 .thesis { border-left: 3px solid #b8923f; background: var(--panel); padding: 14px 18px; margin: 0 0 14px; border-radius: 0 var(--r) var(--r) 0; } .thesis span { font-size: 13px; color: var(--dim); } .thesis p { margin: 2px 0 0; font-size: 18px; font-weight: 600; line-height: 1.5; }

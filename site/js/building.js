@@ -35,7 +35,7 @@ export async function viewBuilding(main) {
   const load = async d => { const f = d ? await api(`events/${d}.json`).catch(() => ({ real: [], demo: [] })) : { real: [], demo: [] }; return { evf: f, TL: timeline(W, [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t)), d || today), day: d || today }; };
   await loadWeather();
   let live = await load(today);
-  let cur = live;
+  let cur = live, here = [0, 0]; // 지금 본부와 연구소에 있는 사람 수
 
   main.innerHTML = h`
     <div class="eyebrow">본사 · 서울</div>
@@ -69,7 +69,7 @@ export async function viewBuilding(main) {
   const draw = () => {
     drawn = performance.now(); const T = now(), TL = cur.TL, evf = cur.evf, sum = floorSummary(W, TL, T); last = T;
     renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T), [gardenStage(garden, `${cur.day}T${hm(T)}`), +cur.day.slice(5, 7), building(works, cur.day)]);
-    renderDir(main.querySelector('#dir'), floors, sum);
+    renderDir(main.querySelector('#dir'), floors, sum); here = [0, 1].map(k => floors.floors.filter(f => !f.branch && /^A\d$/.test(f.id) === !!k).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0));
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
   main.querySelector('#invb').onclick = () => import('./letter.js').then(m => m.sendInvite(true));
@@ -103,7 +103,7 @@ export async function viewBuilding(main) {
       drawChar(c, W.staff.get(p.id).look, { dir: 'side', flip: !toRight, walk: T * 60 * (shift ? 13.5 / sp : 5) + h % 10, mood: 'smile', bag: true, ...outfit(wx('SEL', cur.day, T)) }); c.restore();
     }
     main.querySelector('#bt').textContent = `${md(cur.day)} ${hm(T)}`;
-    main.querySelector('#bw').textContent = l.length ? `지금 ${l.filter(p => p.dir === 'in').length}명 출근, ${l.filter(p => p.dir === 'out').length}명 퇴근 중` : '지금 거리를 오가는 직원은 없습니다';
+    const go = k => l.filter(p => p.dir === k).length, way = [go('in') && `출근길 ${go('in')}명`, go('out') && `퇴근길 ${go('out')}명`].filter(Boolean); main.querySelector('#bw').textContent = [`본부 ${here[0]}명 · 연구소 ${here[1]}명 근무 중`, ...way].join(' · '); // 거리에 사람이 없으면 출퇴근은 적지 않는다
     requestAnimationFrame(street);
   }
   const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)

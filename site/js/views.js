@@ -464,9 +464,8 @@ export async function viewOrg(main) {
           <li>${node(S.get('ce'))}<ul><li>${node(S.get('head_macro'))}<ul>${group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk')}${group('유가 분석팀', by(s => s.dept === '유가 분석'), 'oil_desk')}${by(s => s.dept === '금·가상자산 분석').length ? group('금·가상자산 분석팀', by(s => s.dept === '금·가상자산 분석'), 'alt_desk') : ''}</ul></li></ul></li>
           <li>${node(S.get('qh'))}<ul>${group('Quant', by(s => s.dept === 'Quant'), 'quant_room')}${group('기술적분석', by(s => s.dept === '기술적분석'), 'ta_desk')}</ul></li>
           ${group('클라이언트', by(s => s.dept === '클라이언트'), 'client_desk')}
-          <li>${node(S.get('hr_0'))}<ul>${group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk')}</ul></li>
+          <li>${node(S.get('hr_0'))}<ul>${group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk')}${group('행정/서무', by(s => s.dept === '행정/서무'), 'ops_desk')}</ul></li>
           ${by(s => s.dept === '건물관리').length ? group('건물관리본부', by(s => s.dept === '건물관리'), 'facility_desk') : ''}
-          ${group('행정/서무', by(s => s.dept === '행정/서무'), 'ops_desk')}
           ${group('정보공유팀 (시사 브리핑·사내 교육)', by(s => s.dept === '정보공유'), 'brief_desk')}
         </ul></li>
         <li>${node(S.get('lab_head'), ' <small>연구소</small>')}<ul>${S.get('lab_deputy') ? `<li>${node(S.get('lab_deputy'))}</li>` : ''}${group('연구실 9개 (실장·선임연구원·연구원)', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs')}${group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room')}${group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)}${group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')}</ul></li>
