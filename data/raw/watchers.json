@@ -1,11 +1,11 @@
 {
- "at": "2027-01-02T13:47:37+09:00",
+ "at": "2027-01-02T14:46:52+09:00",
  "sites": [
   {
    "name": "자산시장 종합 관측소",
    "url": "https://anduli0.github.io/market-watcher/",
    "ok": true,
-   "as_of": "2027-01-02T08:56"
+   "as_of": "2027-01-02T13:58"
   },
   {
    "name": "미국 증시 관측소",
@@ -58,7 +58,7 @@
    "target": "US_POLICY_RATE_PATH",
    "hz": "12M",
    "dir": "UP",
-   "confidence": 97,
+   "confidence": 96,
    "move": "50.0",
    "unit": "BPS"
   },
@@ -85,7 +85,7 @@
    "target": "USD_KRW",
    "hz": "1W",
    "dir": "NEUTRAL",
-   "confidence": 44,
+   "confidence": 49,
    "move": "5.0",
    "unit": "KRW"
   },
@@ -94,7 +94,7 @@
    "target": "USD_KRW",
    "hz": "1M",
    "dir": "NEUTRAL",
-   "confidence": 42,
+   "confidence": 39,
    "move": "4.0",
    "unit": "KRW"
   },
@@ -103,7 +103,7 @@
    "target": "USD_KRW",
    "hz": "3M",
    "dir": "DOWN",
-   "confidence": 16,
+   "confidence": 17,
    "move": "-54.0",
    "unit": "KRW"
   },
@@ -111,9 +111,9 @@
    "watcher": "KRW_WATCHER",
    "target": "USD_KRW",
    "hz": "12M",
-   "dir": "DOWN",
+   "dir": "NEUTRAL",
    "confidence": 50,
-   "move": "-6.0",
+   "move": "-5.0",
    "unit": "KRW"
   },
   {
@@ -121,7 +121,7 @@
    "target": "KOSPI200",
    "hz": "D5",
    "dir": "NEUTRAL",
-   "confidence": 47,
+   "confidence": 49,
    "move": null,
    "unit": null
   },
