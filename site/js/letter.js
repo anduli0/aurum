@@ -27,7 +27,6 @@ function paper(to, note, L, foot, ny) {
     ${L.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}
     ${note ? `<p class="lt-note">${esc(note)}</p>` : ''}
     <div class="lt-sign"><div><div class="lt-name">${esc(L.signer)} 드림</div><div class="lt-role">${esc(L.role)}</div></div><img src="${esc(L.signature)}" alt="${esc(L.signer)} 서명"></div>
-    <p class="lt-fine">AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 직원은 모두 가상의 AI 캐릭터입니다.</p>
     ${foot}
   </article>`;
 }
