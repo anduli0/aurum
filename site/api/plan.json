@@ -1,6 +1,1224 @@
 {
- "at": "2027-01-02T20:50+09:00",
+ "at": "2027-01-02T21:50+09:00",
  "days": [
+  {
+   "date": "2026-12-14",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "일라이릴리 심층 점검",
+     "dur": 25,
+     "who": "lly_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "애플 심층 점검",
+     "dur": 25,
+     "who": "aapl_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "케링 심층 점검",
+     "dur": 25,
+     "who": "ker_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "items": []
+  },
+  {
+   "date": "2026-12-20",
+   "items": []
+  },
+  {
+   "date": "2026-12-21",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "애플 심층 점검",
+     "dur": 25,
+     "who": "aapl_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "로레알 심층 점검",
+     "dur": 25,
+     "who": "or_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "엔비디아 심층 점검",
+     "dur": 25,
+     "who": "nvda_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "메타 심층 점검",
+     "dur": 25,
+     "who": "meta_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "로레알 심층 점검",
+     "dur": 25,
+     "who": "or_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "아마존 심층 점검",
+     "dur": 25,
+     "who": "amzn_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "로레알 심층 점검",
+     "dur": 25,
+     "who": "or_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 960,
+     "title": "연구소 공동 간부회의",
+     "dur": 40,
+     "who": "vc",
+     "room": "board_room",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 540,
+     "title": "파리 장 휴장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 540,
+     "title": "미국 장 휴장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 650,
+     "title": "메타 심층 점검",
+     "dur": 25,
+     "who": "meta_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "items": []
+  },
+  {
+   "date": "2026-12-27",
+   "items": []
+  },
   {
    "date": "2026-12-28",
    "items": [
@@ -177,7 +1395,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -430,7 +1648,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -849,7 +2067,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -1129,7 +2347,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -1494,7 +2712,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -1747,7 +2965,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -2094,7 +3312,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -2347,7 +3565,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -2703,7 +3921,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -2956,7 +4174,7 @@
      "dur": 30,
      "who": "cio",
      "room": "exec_meeting",
-     "n": 11,
+     "n": 12,
      "kind": "정기"
     },
     {
@@ -3153,6 +4371,5316 @@
   {
    "date": "2027-01-31",
    "items": []
+  },
+  {
+   "date": "2027-02-01",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "인텔 심층 점검",
+     "dur": 25,
+     "who": "intc_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 960,
+     "title": "연구소 공동 간부회의",
+     "dur": 40,
+     "who": "vc",
+     "room": "board_room",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 680,
+     "title": "신종목 후보 실무자 검토",
+     "dur": 30,
+     "who": "scout_0",
+     "room": "f3_meeting",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "아마존 심층 점검",
+     "dur": 25,
+     "who": "amzn_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "로레알 심층 점검",
+     "dur": 25,
+     "who": "or_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "케링 심층 점검",
+     "dur": 25,
+     "who": "ker_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 990,
+     "title": "설 인사",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "행사"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "items": []
+  },
+  {
+   "date": "2027-02-07",
+   "items": []
+  },
+  {
+   "date": "2027-02-08",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "일라이릴리 심층 점검",
+     "dur": 25,
+     "who": "lly_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "메타 심층 점검",
+     "dur": 25,
+     "who": "meta_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아마존 심층 점검",
+     "dur": 25,
+     "who": "amzn_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "애플 심층 점검",
+     "dur": 25,
+     "who": "aapl_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "인텔 심층 점검",
+     "dur": 25,
+     "who": "intc_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "엔비디아 심층 점검",
+     "dur": 25,
+     "who": "nvda_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-13",
+   "items": []
+  },
+  {
+   "date": "2027-02-14",
+   "items": []
+  },
+  {
+   "date": "2027-02-15",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 540,
+     "title": "미국 장 휴장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "케링 심층 점검",
+     "dur": 25,
+     "who": "ker_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-16",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-17",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-19",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "items": []
+  },
+  {
+   "date": "2027-02-21",
+   "items": []
+  },
+  {
+   "date": "2027-02-22",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "인텔 심층 점검",
+     "dur": 25,
+     "who": "intc_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "팔란티어 심층 점검",
+     "dur": 25,
+     "who": "pltr_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-23",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "메타 심층 점검",
+     "dur": 25,
+     "who": "meta_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "케링 심층 점검",
+     "dur": 25,
+     "who": "ker_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "일라이릴리 심층 점검",
+     "dur": 25,
+     "who": "lly_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-24",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아마존 심층 점검",
+     "dur": 25,
+     "who": "amzn_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-25",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "로레알 심층 점검",
+     "dur": 25,
+     "who": "or_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 960,
+     "title": "연구소 공동 간부회의",
+     "dur": 40,
+     "who": "vc",
+     "room": "board_room",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-26",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "일라이릴리 심층 점검",
+     "dur": 25,
+     "who": "lly_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1100,
+     "title": "이달의 직원 시상식",
+     "dur": 20,
+     "who": "chairman",
+     "room": "event_hall",
+     "n": 0,
+     "kind": "행사"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-27",
+   "items": []
+  },
+  {
+   "date": "2027-02-28",
+   "items": []
+  },
+  {
+   "date": "2027-03-01",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "애플 심층 점검",
+     "dur": 25,
+     "who": "aapl_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "엔비디아 심층 점검",
+     "dur": 25,
+     "who": "nvda_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "인텔 심층 점검",
+     "dur": 25,
+     "who": "intc_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 960,
+     "title": "연구소 공동 간부회의",
+     "dur": 40,
+     "who": "vc",
+     "room": "board_room",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-02",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아마존 심층 점검",
+     "dur": 25,
+     "who": "amzn_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-03",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 680,
+     "title": "신종목 후보 실무자 검토",
+     "dur": 30,
+     "who": "scout_0",
+     "room": "f3_meeting",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "팔란티어 심층 점검",
+     "dur": 25,
+     "who": "pltr_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-04",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "일라이릴리 심층 점검",
+     "dur": 25,
+     "who": "lly_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "팔란티어 심층 점검",
+     "dur": 25,
+     "who": "pltr_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-05",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "엔비디아 심층 점검",
+     "dur": 25,
+     "who": "nvda_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-06",
+   "items": []
+  },
+  {
+   "date": "2027-03-07",
+   "items": []
+  },
+  {
+   "date": "2027-03-08",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "알파벳 C 심층 점검",
+     "dur": 25,
+     "who": "goog_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-09",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "팔란티어 심층 점검",
+     "dur": 25,
+     "who": "pltr_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-10",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "팔란티어 심층 점검",
+     "dur": 25,
+     "who": "pltr_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-11",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아마존 심층 점검",
+     "dur": 25,
+     "who": "amzn_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "일라이릴리 심층 점검",
+     "dur": 25,
+     "who": "lly_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-12",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1410,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-13",
+   "items": []
+  },
+  {
+   "date": "2027-03-14",
+   "items": []
+  },
+  {
+   "date": "2027-03-15",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "로레알 심층 점검",
+     "dur": 25,
+     "who": "or_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "아마존 심층 점검",
+     "dur": 25,
+     "who": "amzn_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-16",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "팔란티어 심층 점검",
+     "dur": 25,
+     "who": "pltr_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "아스테라랩스 심층 점검",
+     "dur": 25,
+     "who": "alab_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-17",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "로레알 심층 점검",
+     "dur": 25,
+     "who": "or_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-18",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "팔란티어 심층 점검",
+     "dur": 25,
+     "who": "pltr_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "마이크로소프트 심층 점검",
+     "dur": 25,
+     "who": "msft_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-19",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "일라이릴리 심층 점검",
+     "dur": 25,
+     "who": "lly_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-20",
+   "items": []
+  },
+  {
+   "date": "2027-03-21",
+   "items": []
+  },
+  {
+   "date": "2027-03-22",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "메타 심층 점검",
+     "dur": 25,
+     "who": "meta_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-23",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "엔비디아 심층 점검",
+     "dur": 25,
+     "who": "nvda_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-24",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "메타 심층 점검",
+     "dur": 25,
+     "who": "meta_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-25",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "화이자 심층 점검",
+     "dur": 25,
+     "who": "pfe_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "케링 심층 점검",
+     "dur": 25,
+     "who": "ker_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "애플 심층 점검",
+     "dur": 25,
+     "who": "aapl_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 960,
+     "title": "연구소 공동 간부회의",
+     "dur": 40,
+     "who": "vc",
+     "room": "board_room",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1020,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-26",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 540,
+     "title": "파리 장 휴장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 540,
+     "title": "미국 장 휴장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 650,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "크로거 심층 점검",
+     "dur": 25,
+     "who": "kr_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "엔비디아 심층 점검",
+     "dur": 25,
+     "who": "nvda_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "LVMH 심층 점검",
+     "dur": 25,
+     "who": "mc_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1025,
+     "title": "주간 오차 분석 회의",
+     "dur": 30,
+     "who": "qh",
+     "room": "score_room",
+     "n": 5,
+     "kind": "정기"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-27",
+   "items": []
+  },
+  {
+   "date": "2027-03-28",
+   "items": []
+  },
+  {
+   "date": "2027-03-29",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 540,
+     "title": "파리 장 휴장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 630,
+     "title": "연구소 정례 회의",
+     "dur": 30,
+     "who": "lab_head",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "코스트코 심층 점검",
+     "dur": 25,
+     "who": "cost_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 655,
+     "title": "정기 간부회의",
+     "dur": 30,
+     "who": "chairman",
+     "room": "exec_meeting",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "애플 심층 점검",
+     "dur": 25,
+     "who": "aapl_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "테슬라 심층 점검",
+     "dur": 25,
+     "who": "tsla_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-30",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "TSMC 심층 점검",
+     "dur": 25,
+     "who": "tsm_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 660,
+     "title": "과장급 회의",
+     "dur": 30,
+     "who": "cio",
+     "room": "exec_meeting",
+     "n": 12,
+     "kind": "정기"
+    },
+    {
+     "m": 685,
+     "title": "스페이스X 심층 점검",
+     "dur": 25,
+     "who": "spcx_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 900,
+     "title": "마이크론 심층 점검",
+     "dur": 25,
+     "who": "mu_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 960,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 1020,
+     "title": "해외 지사 화상 회의",
+     "dur": 30,
+     "who": "lab_deputy",
+     "room": "a3_video",
+     "n": 8,
+     "kind": "정기"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-31",
+   "items": [
+    {
+     "m": 420,
+     "title": "데스크별 아침 구호",
+     "dur": 2,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 430,
+     "title": "종목팀 아침 보고",
+     "dur": 24,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "정기"
+    },
+    {
+     "m": 454,
+     "title": "과장 요약 보고",
+     "dur": 36,
+     "who": "cio",
+     "room": "cio_office",
+     "n": 6,
+     "kind": "정기"
+    },
+    {
+     "m": 495,
+     "title": "AURUM 데일리 보고 회의",
+     "dur": 9,
+     "who": "cio",
+     "room": "board_room",
+     "n": 7,
+     "kind": "정기"
+    },
+    {
+     "m": 650,
+     "title": "존슨앤존슨 심층 점검",
+     "dur": 25,
+     "who": "jnj_sr",
+     "room": "f4_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 685,
+     "title": "애플 심층 점검",
+     "dur": 25,
+     "who": "aapl_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 790,
+     "title": "AMD 심층 점검",
+     "dur": 25,
+     "who": "amd_sr",
+     "room": "semi_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 810,
+     "title": "실무자 회의",
+     "dur": 35,
+     "who": null,
+     "room": "board_room",
+     "n": 13,
+     "kind": "정기"
+    },
+    {
+     "m": 900,
+     "title": "앤트로픽 심층 점검",
+     "dur": 25,
+     "who": "ant_sr",
+     "room": "f5_meeting",
+     "n": 6,
+     "kind": "심층"
+    },
+    {
+     "m": 930,
+     "title": "연구소 공동 실무자회의",
+     "dur": 35,
+     "who": "lab_deputy",
+     "room": "lab_meeting",
+     "n": 11,
+     "kind": "정기"
+    },
+    {
+     "m": 960,
+     "title": "파리 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    },
+    {
+     "m": 990,
+     "title": "사내 교육",
+     "dur": 45,
+     "who": "brief_2",
+     "room": "edu_room",
+     "n": 17,
+     "kind": "교육"
+    },
+    {
+     "m": 1100,
+     "title": "이달의 직원 시상식",
+     "dur": 20,
+     "who": "chairman",
+     "room": "event_hall",
+     "n": 0,
+     "kind": "행사"
+    },
+    {
+     "m": 1335,
+     "title": "미국 개장 전 야간 회의",
+     "dur": 12,
+     "who": null,
+     "room": "f3_meeting",
+     "n": 8,
+     "kind": "야간"
+    },
+    {
+     "m": 1350,
+     "title": "미국 장 개장",
+     "dur": 0,
+     "who": null,
+     "room": null,
+     "n": 0,
+     "kind": "시장"
+    }
+   ]
   }
  ],
  "week": {

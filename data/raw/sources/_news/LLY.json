@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T16:16+09:00",
+ "at": "2027-01-02T21:41+09:00",
  "items": [
   {
    "at": "2026-12-28",
@@ -56,13 +56,175 @@
    "url": "https://clinicaltrials.gov/study/NCT06297603",
    "who": "미국 임상시험 등록처",
    "body": true
+  },
+  {
+   "at": "2026-12-16",
+   "title": "European Commission approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill for weight management and type 2 diabetes in adults",
+   "url": "https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969356.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-12-16",
+   "title": "European Commission approves Lilly's Foundayo (orforglipron), the first non-peptide, once-daily GLP-1 pill for weight management and type 2 diabetes in adults",
+   "url": "https://www.prnewswire.com/news-releases/european-commission-approves-lillys-foundayo-orforglipron-the-first-non-peptide-once-daily-glp-1-pill-for-weight-management-and-type-2-diabetes-in-adults-302969338.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-12-12",
+   "title": "Lilly to present Phase 1 findings for its investigational, first-in-class type II JAK2 inhibitor in patients with previously treated myelofibrosis at the 2026 A",
+   "url": "https://www.prnewswire.com/news-releases/lilly-to-present-phase-1-findings-for-its-investigational-first-in-class-type-ii-jak2-inhibitor-in-patients-with-previously-treated-myelofibrosis-at-the-2026-ash-annual-meeting-302964966.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-12-11",
+   "title": "La FDA aprueba Foundayo (orforglipron) de Lilly, una pastilla GLP-1 de una vez al día, para adultos con diabetes tipo 2",
+   "url": "https://www.prnewswire.com/news-releases/la-fda-aprueba-foundayo-orforglipron-de-lilly-una-pastilla-glp-1-de-una-vez-al-dia-para-adultos-con-diabetes-tipo-2-811490084.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-12-11",
+   "title": "FDA approves Lilly's Foundayo (orforglipron), a once-daily GLP-1 pill, for adults with type 2 diabetes",
+   "url": "https://www.prnewswire.com/news-releases/fda-approves-lillys-foundayo-orforglipron-a-once-daily-glp-1-pill-for-adults-with-type-2-diabetes-302964861.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-12-07",
+   "title": "Lilly to showcase depth and breadth of clinical stage pipeline at Innovation Day 2026",
+   "url": "https://www.prnewswire.com/news-releases/lilly-to-showcase-depth-and-breadth-of-clinical-stage-pipeline-at-innovation-day-2026-302958757.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-12-07",
+   "title": "Lilly's retatrutide is the first therapy to deliver superior weight loss vs. Zepbound (tirzepatide) in head-to-head Phase 3 trial",
+   "url": "https://www.prnewswire.com/news-releases/lillys-retatrutide-is-the-first-therapy-to-deliver-superior-weight-loss-vs-zepbound-tirzepatide-in-head-to-head-phase-3-trial-302958333.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-12-02",
+   "title": "Lilly showcases growing hematology portfolio with new results for Jaypirca (pirtobrutinib) across CLL settings and updated data for first-in-class type II JAK2 ",
+   "url": "https://www.prnewswire.com/news-releases/lilly-showcases-growing-hematology-portfolio-with-new-results-for-jaypirca-pirtobrutinib-across-cll-settings-and-updated-data-for-first-in-class-type-ii-jak2-inhibitor-at-2026-ash-annual-meeting-302954598.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-23",
+   "title": "Lilly highlights strength of breast cancer portfolio with new data across validated drivers of hormone receptor-positive disease at the 2026 San Antonio Breast ",
+   "url": "https://www.prnewswire.com/news-releases/lilly-highlights-strength-of-breast-cancer-portfolio-with-new-data-across-validated-drivers-of-hormone-receptor-positive-disease-at-the-2026-san-antonio-breast-cancer-symposium-302948353.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-23",
+   "title": "Lilly to host Innovation Day 2026",
+   "url": "https://www.prnewswire.com/news-releases/lilly-to-host-innovation-day-2026-302948315.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-14",
+   "title": "Lilly to present new data across Zepbound, Foundayo, EloraTZP and retatrutide at ObesityWeek 2026, moving obesity care beyond the scale",
+   "url": "https://www.prnewswire.com/news-releases/lilly-to-present-new-data-across-zepbound-foundayo-eloratzp-and-retatrutide-at-obesityweek-2026-moving-obesity-care-beyond-the-scale-302938569.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-12",
+   "title": "Lilly breaks ground in Pennsylvania's Lehigh Valley on a $3.5 billion site to make next-generation obesity medicines, the latest of 10 new U.S. sites since 2020",
+   "url": "https://www.prnewswire.com/news-releases/lilly-breaks-ground-in-pennsylvanias-lehigh-valley-on-a-3-5-billion-site-to-make-next-generation-obesity-medicines-the-latest-of-10-new-us-sites-since-2020--302938234.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-11",
+   "title": "New Phase 3b data on Lilly's Taltz (ixekizumab) and Zepbound (tirzepatide) used together showed improved and durable efficacy, patient-reported and metabolic ou",
+   "url": "https://www.prnewswire.com/news-releases/new-phase-3b-data-on-lillys-taltz-ixekizumab-and-zepbound-tirzepatide-used-together-showed-improved-and-durable-efficacy-patient-reported-and-metabolic-outcomes-at-one-year-in-adults-with-psoriatic-arthritis-and-obesity-302935708.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-10",
+   "title": "Life doesn't slow down, and Foundayo™ (orforglipron) patient Leanne Morgan is done waiting",
+   "url": "https://www.prnewswire.com/news-releases/life-doesnt-slow-down-and-foundayo-orforglipron-patient-leanne-morgan-is-done-waiting-302934087.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-09",
+   "title": "Lilly's Foundayo (orforglipron) significantly reduced obstructive sleep apnea severity, reinforcing its potential to improve health beyond weight loss",
+   "url": "https://www.prnewswire.com/news-releases/lillys-foundayo-orforglipron-significantly-reduced-obstructive-sleep-apnea-severity-reinforcing-its-potential-to-improve-health-beyond-weight-loss-302932877.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-06",
+   "title": "Lilly and Hims & Hers expand access to FDA-approved Lilly medicines",
+   "url": "https://www.prnewswire.com/news-releases/lilly-and-hims--hers-expand-access-to-fda-approved-lilly-medicines-302931979.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-11-05",
+   "title": "Lilly to showcase new retatrutide, Taltz (ixekizumab) and Zepbound (tirzepatide) data at ACR Convergence 2026, advancing science at the intersection of rheumato",
+   "url": "https://www.prnewswire.com/news-releases/lilly-to-showcase-new-retatrutide-taltz-ixekizumab-and-zepbound-tirzepatide-data-at-acr-convergence-2026-advancing-science-at-the-intersection-of-rheumatologic-conditions-and-obesity-302930037.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-10-29",
+   "title": "Lilly reports third-quarter 2026 financial results, raises full-year guidance and highlights regulatory progress across the portfolio",
+   "url": "https://www.prnewswire.com/news-releases/lilly-reports-third-quarter-2026-financial-results-raises-full-year-guidance-and-highlights-regulatory-progress-across-the-portfolio-302922907.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-10-28",
+   "title": "Lilly's retatrutide delivered greater A1C reduction and more than double the weight loss of Ozempic's highest approved dose in head-to-head trial",
+   "url": "https://www.prnewswire.com/news-releases/lillys-retatrutide-delivered-greater-a1c-reduction-and-more-than-double-the-weight-loss-of-ozempics-highest-approved-dose-in-head-to-head-trial-302921328.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-10-27",
+   "title": "Patrik Jonsson to retire after 36 years; Ilya Yuffa named president, Lilly Global Markets",
+   "url": "https://www.prnewswire.com/news-releases/patrik-jonsson-to-retire-after-36-years-ilya-yuffa-named-president-lilly-global-markets-302921191.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-10-26",
+   "title": "Lilly declares fourth-quarter 2026 dividend",
+   "url": "https://www.prnewswire.com/news-releases/lilly-declares-fourth-quarter-2026-dividend-302919496.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-10-25",
+   "title": "New data on Lilly's investigational treatment olomorasib at ESMO 2026 show durable first-line activity in KRAS G12C-mutant non-small cell lung cancer",
+   "url": "https://www.prnewswire.com/news-releases/new-data-on-lillys-investigational-treatment-olomorasib-at-esmo-2026-show-durable-first-line-activity-in-kras-g12c-mutant-non-small-cell-lung-cancer-302918479.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-10-24",
+   "title": "Lilly presents first clinical data in platinum-sensitive ovarian cancer for its investigational, next-generation, FRα-targeting ADC at ESMO 2026",
+   "url": "https://www.prnewswire.com/news-releases/lilly-presents-first-clinical-data-in-platinum-sensitive-ovarian-cancer-for-its-investigational-next-generation-fr-targeting-adc-at-esmo-2026-302918153.html",
+   "who": "일라이 릴리",
+   "body": true
+  },
+  {
+   "at": "2026-10-22",
+   "title": "Lilly breaks ground in Richmond to expand American manufacturing of next-generation cancer medicines, advancing its build-out of 10 new U.S. sites since 2020",
+   "url": "https://www.prnewswire.com/news-releases/lilly-breaks-ground-in-richmond-to-expand-american-manufacturing-of-next-generation-cancer-medicines-advancing-its-build-out-of-10-new-us-sites-since-2020-302916266.html",
+   "who": "일라이 릴리",
+   "body": true
   }
  ],
- "miss": [
-  {
-   "who": "일라이 릴리",
-   "url": "https://www.prnewswire.com/news/eli-lilly-and-company/",
-   "error": "HTTP Error 403: Forbidden"
-  }
- ]
+ "miss": []
 }
