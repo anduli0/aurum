@@ -807,3 +807,4 @@ body.vv-off { translate: 0 var(--vvy, 0px); }
 .hv li div > :last-child { white-space: nowrap; }
 .hv li p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; }
 .hv li small { display: block; margin-top: 4px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+.hv .steps { width: calc(100% - 32px); margin: 4px 16px 10px; }

@@ -10,13 +10,15 @@
   3. 회사 목표가 = 기준 예측 × exp(의견이 옮긴 폭의 가중 평균). 한도는 그 기간의 평소 움직임(1 시그마). 방향만 낸 의견은 한 단계에 연 2%p로 친다.
      만기 성적이 쌓이면 의견을 얼마나 믿을지(improve 의 tilt_scale)가 스스로 늘고 준다. 의견이 없는 기간은 앞뒤 기간의 폭을 이어 지그재그를 막는다.
   4. 원장 data/forecasts/house/<티커>.jsonl 에 추가 전용으로 기록한다. 기준 예측 줄은 그대로 두어 둘을 따로 채점한다.
-     새 종가가 나올 때 한 번 정하고 그날은 바꾸지 않는다. 낮에 나온 의견은 다음 종가의 목표가에 들어간다 (리포트와 화면의 가격이 하루 안에서 달라지지 않게).
+     새 종가가 나올 때 한 번 정하고, 낮에 나온 의견은 다음 종가의 목표가에 들어간다 (리포트와 화면의 가격이 저마다 달라지지 않게).
+     다만 결재선에서 작성자가 상사의 지적이 맞다고 보고 목표가를 고치면 발행 전인 그 리포트와 회사 목표가를 그 자리에서 함께 고친다(retarget, 오너 지시 2027-01-02).
   5. settle(): 만기가 온 의견마다 한 번 정산해 평판·파워를 올리고 내린다. 목표가는 기준 예측보다 실제 가격에 가까웠는지로, 방향 의견은 방향으로 본다.
 수치는 모두 이 스크립트가 계산한다(my-company.md §1 ④). 에이전트는 목표가와 이유를 낸다.
 """
 import datetime as dt
 import json
 import math
+import re
 from statistics import NormalDist
 
 import market
@@ -27,6 +29,7 @@ ROOT = DATA / "forecasts" / "house"
 HZ = ("1m", "3m", "12m")
 PER_TILT = 0.02  # tilt 1 = 기대수익 연 2%p
 KEEP = 30        # 한 번 낸 의견이 살아 있는 날수
+DRIVERS = ("사업·기술", "수요·공급", "고객·시장 반응", "경영진", "실적·재무", "이미 들어간 기대", "위험")  # 목표가를 옮긴 까닭. 담당자가 저마다 몇 %p 로 보는지 나눠 적는다
 CURVE = ("1w", "1m", "3m", "6m", "12m", "2y", "3y", "5y")
 
 
@@ -70,13 +73,16 @@ def collect(day=None):
     S = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
     P = (read_json(REPO / "site" / "api" / "society" / "people.json") or {}).get("people", {})  # 평판·성격·포상 (사내 상태 내보내기)
     rel = (read_json(DATA / "society" / "state.json") or {}).get("rel", {})  # 어제까지 확정된 관계
-    got = {}
+    got, fixed = {}, revised(day)
     for n in range(KEEP, -1, -1):
         d = day - dt.timedelta(days=n)
+        for v in fixed.get(d.isoformat(), []):  # 결재선에서 상사의 지적을 받고 고친 목표가. 그 뒤에 본인이 다시 낸 것이 있으면 그것이 마지막이다
+            if v["id"] in S:
+                got[(v["ticker"], "12m", v["id"])] = {k: x for k, x in v.items() if k != "ticker"}
         for i, p in ((agents.load(d) or {}).get("people") or {}).items():
             for v in p.get("views") or []:
                 if i in S:
-                    got[(v["ticker"], v["hz"], i)] = {"id": i, "tilt": v["tilt"], **{k: v[k] for k in ("target", "width") if v.get(k)}, "at": d.isoformat(), "reason": v["reason"].replace("p_up", "상승 확률")}
+                    got[(v["ticker"], v["hz"], i)] = {"id": i, "tilt": v["tilt"], **{k: v[k] for k in ("target", "width", "drivers") if v.get(k)}, "at": d.isoformat(), "reason": v["reason"].replace("p_up", "상승 확률")}
         for v in work.views(d):  # 상사의 검사를 통과한 종목 산출물. 본인이 직접 낸 의견이 있으면 그것이 먼저다
             if v["id"] in S:
                 got.setdefault((v["ticker"], "12m", v["id"]), {"id": v["id"], "tilt": v["tilt"], "at": d.isoformat(), "reason": v["reason"]})
@@ -91,8 +97,9 @@ def collect(day=None):
     return out
 
 
-def issue(stock, views, now=None):
-    """기준 예측 최신 줄에 의견을 얹어 회사 목표가를 원장에 추가한다. 같은 기준일·기간이면 다시 내지 않는다."""
+def issue(stock, views, now=None, again=False):
+    """기준 예측 최신 줄에 의견을 얹어 회사 목표가를 원장에 추가한다. 같은 기준일·기간이면 다시 내지 않는다.
+    again: 결재선에서 작성자가 목표가를 고쳤을 때만. 앞줄은 그대로 두고 고친 줄(|r1, |r2…)을 덧붙인다."""
     now = now or now_kst()
     t = stock["ticker"]
     p = ROOT / f"{t}.jsonl"
@@ -122,6 +129,8 @@ def issue(stock, views, now=None):
     for hz in CURVE:
         b, vs = last.get(hz), views.get((t, hz)) or []
         key = b and f"{b['key']}|house"
+        if b and again:
+            key += f"|r{sum(k.startswith(key + '|r') for k in have) + 1}"
         if not b or key in have:
             continue
         shift = move[hz] if hz in move else max(-b["sigma"], min(b["sigma"], along(line, days[hz])))
@@ -136,13 +145,93 @@ def issue(stock, views, now=None):
                      "median": med, "lo": B[str(quant.BAND)][0], "hi": B[str(quant.BAND)][1], "band": quant.BAND, "bands": B, "p_up": p_up,
                      "sigma": round(sig * wide, 5), **({"width": wide} if wide != 1 else {}), "shift": round(shift, 4), "baseline": {"median": b["median"], "p_up": b["p_up"]}, "prev_median": old.get(hz) or b.get("prev_median"),
                      "reason": (f"종목팀 의견 {len(vs)}건을 반영해" if vs else "앞뒤 기간의 의견을 이어") + (f" 기준 예측 {b['median']:,.2f}에서 {(math.exp(shift) - 1) * 100:+.1f}% 옮김" if abs(shift) >= .0005 else " 기준 예측과 같게 봄") + (f". 퀀트팀이 범위의 폭을 {wide}배로 봄" if wide != 1 else ""),
-                     "views": [{k: v[k] for k in ("id", "tilt", "target", "at", "adj", "w", "q", "why", "reason") if k in v} for v in sorted(vs, key=lambda v: -v["w"])]})
+                     **({"drivers": x} if vs and (x := bridge(vs, shift)) else {}),
+                     "views": [{k: v[k] for k in ("id", "tilt", "target", "drivers", "doc", "at", "adj", "w", "q", "why", "reason") if k in v} for v in sorted(vs, key=lambda v: -v["w"])]})
     if rows:
         ROOT.mkdir(parents=True, exist_ok=True)
         with p.open("a", encoding="utf-8") as fh:
             for r in rows:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     return rows
+
+
+def revise(f, target, reason, at):
+    """종목 노트의 결재선에서 작성자가 상사의 지적을 듣고 고친 목표가를 적는다. 받을 수 없는 값이면 False."""
+    b = latest(f["tickers"][0]).get("12m")
+    if not b or not b["base"] / 4 <= target <= b["base"] * 4:
+        return False
+    g = target / b["quant"]["median"] - 1
+    ROOT.mkdir(parents=True, exist_ok=True)
+    with (ROOT / "_revised.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"id": f["author"], "ticker": f["tickers"][0], "target": round(target, 2), "tilt": 0 if abs(g) < .01 else (1 if g > 0 else -1) * (2 if abs(g) > .1 else 1), "at": at[:10], "reason": reason, "doc": f["id"]}, ensure_ascii=False) + "\n")
+    return True
+
+
+def retarget(f, target, reason, at):
+    """목표가를 고치고 회사 목표가를 바로 다시 낸다. (고치기 전, 고친 뒤)의 기간별 예측을 돌려준다. 받을 수 없으면 None."""
+    t, now = f["tickers"][0], dt.datetime.fromisoformat(at)
+    old = latest(t)
+    stock = next((s for s in read_json(COMPANY / "universe.json")["stocks"] if s["ticker"] == t), None)
+    if not stock or not revise(f, target, reason, at) or not issue(stock, collect(now.date()), now, again=True):
+        return None
+    return old, latest(t)
+
+
+def swap(text, old, new, cur):
+    """글 속의 옛 목표가를 고친 값으로. 가격은 모두, 등락률과 확률은 그 가격이나 기간을 말하는 줄과 문장에서만 바꾼다."""
+    from reports import HZN, P, money
+    U = lambda L, hz: (L[hz]["median"] / L[hz]["base"] - 1) * 100
+    M = {}
+    for hz in new:
+        if hz in old and hz not in ("open", "close"):
+            for a, b in [(old[hz]["median"], new[hz]["median"])] + [(x, y) for k in new[hz]["bands"] for x, y in zip(old[hz]["bands"][k], new[hz]["bands"][k])]:
+                M.setdefault(money(a, cur), money(b, cur))
+    keep = {money(r["quant"]["median"], cur) for r in new.values()}  # 산식의 기준 예측은 그대로다
+    M = {a: b for a, b in M.items() if a != b and a not in keep}
+    if not M:
+        return text
+    rx = re.compile("|".join(re.escape(a) + r"(?!,?\d)" for a in sorted(M, key=len, reverse=True)))
+    out = []
+    for ln in text.split("\n"):
+        hz = next((h for h in new if h in old and ln.startswith(f"| {HZN.get(h)} |")), None)  # 기간별 표의 한 줄
+        for bit in ([ln] if ln.startswith("|") else re.split(r"(?<=다\.)(\s+)", ln)):
+            k = hz or ("12m" if money(old["12m"]["median"], cur) in bit or re.search(r"12개월|1년 뒤|그때", bit) and "확률" in bit else None)
+            if k:
+                bit = bit.replace(P(U(old, k)), P(U(new, k)))
+                bit = re.sub(rf"(지금 가격보다 |지금보다 ){abs(U(old, k)):.1f}% (높다|낮다)", lambda m: f"{m[1]}{abs(U(new, k)):.1f}% {'높다' if U(new, k) >= 0 else '낮다'}", bit)
+                if "확률" in bit or ln.startswith("|"):
+                    bit = re.sub(rf"(?<![\d.]){old[k]['p_up']}%", f"{new[k]['p_up']}%", bit)
+            out.append(rx.sub(lambda m: M[m[0]], bit))
+        out.append("\n")
+    return "".join(out[:-1])
+
+
+def rows(t):
+    """기준 예측 키마다 마지막으로 낸 회사 목표가 (고친 줄이 있으면 고친 것)."""
+    return {r["key"].split("|house")[0]: r for r in read(t)}
+
+
+def revised(day):
+    p, since, out = ROOT / "_revised.jsonl", (day - dt.timedelta(days=KEEP)).isoformat(), {}
+    for l in p.read_text(encoding="utf-8").splitlines() if p.exists() else []:
+        v = json.loads(l)
+        if since <= v["at"] <= day.isoformat():
+            out.setdefault(v["at"], []).append(v)
+    return out
+
+
+def bridge(vs, shift):
+    """기준 예측에서 회사 목표가까지의 계단 {까닭: %p}. 담당자들이 나눠 적은 것을 가중 평균하고, 합이 실제로 옮긴 폭과 같게 맞춘다."""
+    W, tot = sum(v["w"] for v in vs), (math.exp(shift) - 1) * 100
+    D = {k: sum(v["w"] * (v.get("drivers") or {}).get(k, 0) for v in vs) / W for k in DRIVERS}
+    s = sum(D.values())
+    if not any(D.values()):
+        return {}
+    if s * tot > 0 and .2 <= tot / s <= 5:  # 한도와 반영 배수로 줄거나 는 만큼 고르게 나눈다
+        D = {k: x * tot / s for k, x in D.items()}
+    D = {k: round(x, 1) for k, x in D.items() if abs(x) >= .05}
+    rest = round(tot - sum(D.values()), 1)
+    return {**D, **({"그 밖": rest} if abs(rest) >= .1 else {})}
 
 
 def along(line, h):
@@ -155,12 +244,12 @@ def along(line, h):
 
 def latest(t):
     """기간별 회사의 예측: 목표가(median)와 범위. 의견을 얹은 회사 판단이 있으면 그 값이고, 없으면 기준 예측이다. 기준 예측은 quant 에 남는다."""
-    own, out = {r["key"]: r for r in read(t)}, {}
+    own, out = rows(t), {}
     for r in quant.read_ledger(t):
         out[r["hz"]] = r
     for hz, r in out.items():
-        h = own.get(f"{r['key']}|house")
-        x = {**r, **{k: h[k] for k in ("median", "p_up", "sigma", "reason", "prev_median", "views") if k in h}} if h else {**r}
+        h = own.get(r["key"])
+        x = {**r, **{k: h[k] for k in ("median", "p_up", "sigma", "reason", "prev_median", "drivers", "views") if k in h}} if h else {**r}
         x["bands"] = quant.bands(x["median"], x["sigma"])
         x["lo"], x["hi"] = x["bands"][str(quant.BAND)]
         x["quant"] = {"median": r["median"], "p_up": r["p_up"]}
@@ -188,7 +277,7 @@ def value_add(stocks):
     for s in stocks:
         px = market.load(s["ticker"])
         idx = {d: k for k, d in enumerate(px["d"])} if px else {}
-        for r in read(s["ticker"]):
+        for r in rows(s["ticker"]).values():
             if r["target"] in idx:
                 a = px["c"][idx[r["target"]]]
                 E.setdefault(r["hz"], []).append((abs(r["baseline"]["median"] - a) / a, abs(r["median"] - a) / a))

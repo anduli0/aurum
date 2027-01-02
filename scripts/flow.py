@@ -161,6 +161,16 @@ def _question(f, boss):
     return {"key": x["key"], "by": boss, "q": coach.line(boss, 5, x["key"], q=x["q"]), "a": evidence.answer(x, coach.people()[f["author"]])}
 
 
+def _biz_gap(f):
+    """사업 자료를 받아 두고도 본문에 쓰지 않았는가. 얼마나 쓸지는 작성자에게 달렸다. 하나도 쓰지 않았고 왜 뺐는지도 적지 않았을 때만 한 번 묻는다 (오너: 의무가 아니라 허락)."""
+    m = re.search(r"\n## [^\n]*투자 포인트[^\n]*\n(.*?)(?=\n## |\Z)", f.get("given", ""), re.S)
+    have = set(re.findall(r"\[(\d+)\]", m.group(1))) if m else set()
+    used = have & set(re.findall(r"\[(\d+)\]", re.split(r"\n## (?:주석|출처)", f["body"])[0]))
+    if f["kind"] != "notes" or used or not have or re.search(r"사업|제품|기술|신약|고객|경영진", next((s.get("note", "") for s in f["steps"] if s["step"] == "기안" and s.get("by") == "agent"), "")) or any(s["result"] == "보완 요청" for s in f["steps"]):
+        return None
+    return [{"kind": "근거", "target": "", "text": "재무와 가격만 보고 썼다. 무엇을 팔아 버는지, 기술과 제품(신약), 고객 반응, 경쟁, 경영진의 추진력 가운데 이 판단에 닿는 것을 각주와 함께 넣거나, 이번 글에서 뺀 까닭을 밝힐 것.", "answer": m.group(1).strip()}]
+
+
 def _gap(f):
     """근거 자료가 빠진 노트인가. 재무 수치를 받아 두고도 본문에 쓰지 않았으면 돌려보낸다."""
     e = f.get("evidence")
@@ -280,13 +290,16 @@ def _revise(f, banned):
         elif o.get("answer"):
             ch.append({"before": "", "after": o["answer"], "why": o["text"]})
     if f["steps"][-1]["result"] == "보완 요청":  # 컴플라이언스가 돌려보낸 것: 고친 것을 컴플라이언스에 다시 보낸다
-        return {"changes": ch, "talk": [["author", "재무 근거를 넣었습니다. 다시 확인 부탁드립니다."], ["partner", "받았습니다. 출처부터 대조하겠습니다."]]}
+        return {"changes": ch, "talk": [["author", "빠진 근거를 넣었습니다. 다시 확인 부탁드립니다."], ["partner", "받았습니다. 출처부터 대조하겠습니다."]]}
     return {"changes": ch, "talk": [["author", f"의견 {len(ch)}건을 반영했습니다. 바뀐 문장에 표시해 두었습니다."], ["reviewer", "확인했습니다. 협조로 넘기세요."]]}
 
 
 def _comply(f, banned):
     """컴플라이언스가 수정본의 각주와 출처, 표현을 확인한다."""
     gap = _gap(f)
+    if not gap and _biz_gap(f):
+        return {"result": "보완 요청", "opinions": _biz_gap(f), "note": "사업 근거가 없어 작성자에게 돌려보냈다",
+                "talk": [["partner", "사업 담당이 찾은 것이 본문에 하나도 없습니다. 숫자만으로 이 회사를 설명할 수 있습니까?"], ["author", "가격과 재무에 치우쳤습니다. 제품과 고객, 경영진 쪽을 넣겠습니다."]]}
     if gap:
         if any(s["result"] == "보완 요청" for s in f["steps"]):
             return {"result": "반려", "note": "재무 근거를 넣으라는 요청이 반영되지 않았다", "talk": [["partner", "지난번에 요청한 재무 근거가 아직 없습니다. 이대로는 내보낼 수 없습니다."]]}
@@ -349,7 +362,11 @@ def _clean(f, stage, d, banned):
         ok = nums(f["body"]) | _known(f)
         ch = [{"before": str(c.get("before", "")), "after": str(c.get("after", ""))[:400], "why": str(c.get("why", ""))[:200]} for c in d.get("changes", []) if isinstance(c, dict)]
         ch = [c for c in ch if (c["before"] or c["after"]) and (not c["before"] or c["before"] in f["body"]) and nums(c["after"]) <= ok and not banned(c["after"])]
-        return {**out, "changes": ch} if ch else None
+        try:  # 상사가 목표가의 근거를 따졌고 작성자가 받아들였으면 가격도 고친다. 고칠지는 작성자의 성향과 판단이다
+            p = float(str(d.get("target")).replace(",", "").lstrip("$€")) if f["kind"] == "notes" and f["tickers"] and d.get("target_why") else None
+        except ValueError:
+            p = None
+        return {**out, "changes": ch, **({"target": round(p, 2), "target_why": str(d["target_why"])[:80]} if p else {})} if ch or p else None
     if stage == "협조":
         auto = _comply(f, banned)
         if auto["result"] == "보완 요청":  # 재무 근거가 빠졌으면 에이전트가 통과시켜도 돌려보낸다
@@ -425,6 +442,32 @@ def turn(f, stage, now):
     return in_(max(T, last, min(cap, busy.get(f[WHO[stage]], ""))))
 
 
+def _retarget(f, s, body, at):
+    """작성자가 고친 목표가를 이 노트와, 같은 가격을 싣고 아직 발행하지 않은 문서(데일리)에 함께 넣는다."""
+    import house
+    got = house.retarget(f, s["target"], s["target_why"], at)
+    if not got:
+        s.pop("target"), s.pop("target_why")
+        return body
+    old, new = got
+    t = f["tickers"][0]
+    st = next(x for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] == t)
+    fix = lambda x: house.swap(x, old, new, st["currency"])
+    from reports import money
+    a, b = (money(L["12m"]["median"], st["currency"]) for L in got)
+    f["title"], f["facts"], f["series"] = fix(f["title"]), [[fix(y) for y in x] for x in f["facts"]], [fix(x) for x in f.get("series", [])]
+    for r in f["related"]:
+        if r.get("hz") in new:
+            r.update(median=new[r["hz"]]["median"], p_up=new[r["hz"]]["p_up"])
+    s["changes"] = s.get("changes", []) + [{"before": f"12개월 목표가 {a}", "after": f"12개월 목표가 {b}", "why": s["target_why"]}]
+    for p in FLOW.glob("*.json"):  # 데일리의 그 종목 줄
+        x = read_json(p)
+        if x and x["id"] != f["id"] and x["kind"] == "daily" and f"({t})" in x["body"]:
+            x["body"] = NL.join(fix(ln) if ln.startswith("|") and f"({t})" in ln else ln for ln in x["body"].split(NL))
+            write_json(p, x)
+    return fix(body)
+
+
 def act(f, decision=None, now=None):
     """지금 차례인 단계 하나를 처리하고 다음 단계로 넘긴다. 돌려주는 것: 처리한 단계 이름."""
     from reports import lint
@@ -454,14 +497,17 @@ def act(f, decision=None, now=None):
             else:
                 add.append(c["after"])
         if add:  # 새로 넣는 설명은 본문 끝(주석·출처 앞)에 모은다
-            sec = ("## 재무제표에서 확인한 것" if f["steps"][-1]["result"] == "보완 요청" else "## 검토에서 보강한 내용") + NL + NL.join(f"{x}{NL}" for x in add)
+            sec = ("## 돌려받아 보강한 근거" if f["steps"][-1]["result"] == "보완 요청" else "## 검토에서 보강한 내용") + NL + NL.join(f"{x}{NL}" for x in add)
             cut = re.search(r"\n## (주석|출처|면책)", body)
             body = body[:cut.start()] + NL + NL + sec + body[cut.start():] if cut else body.rstrip() + NL + NL + sec
         s["result"] = "수정"
+        body = _retarget(f, s, body, at) if s.get("target") else body
         e = f.get("evidence")
         if e and f"[{e[1]['n']}]" in " ".join(c["after"] for c in d["changes"]):
             f["sources"] += e[2] if len(e) > 2 else [e[1]]
-        s["note"] = s.get("note") or f"의견을 반영해 {len(d['changes'])}곳을 고친 수정본을 올렸다"
+        s["note"] = s.get("note") or f"의견을 반영해 {len(s.get('changes', []))}곳을 고친 수정본을 올렸다"
+        if s.get("target"):
+            s["note"] += f". 지적이 맞다고 보고 목표가도 고쳤다: {s['target_why']}"
         f["body"] = re.sub(r"\n{3,}", NL + NL, body)
         f["versions"].append({"v": len(f["versions"]) + 1, "by": f["author"], "at": at, "body": f["body"]})
     elif stage == "검토":

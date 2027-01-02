@@ -53,6 +53,7 @@ def pen(i):
     d = p.get("tendency") or {}
     return {"habits": [PEN[k][0 if t[k] >= .5 else 1] for k in top], "personality": p["personality"], "work_style": p["work_style"], "strength": p["strength"], "quirk": p["quirk"], "chart": CHART[chart(i)] + (f". 손이 가는 모양은 {KINDS[style(i)]}" if chart(i) else ""),
             "length": "짧게 쓴다" if "한 장" in p["work_style"] or t["E"] < .4 else "길어도 끝까지 푼다" if t["C"] > .7 or "깊게" in p["work_style"] else "내용이 정하는 만큼 쓴다",
+            "stand": "한번 정한 목표가는 웬만한 지적에 바꾸지 않는다. 새 사실이 나오면 바꾼다" if d.get("conviction", 0) >= .7 else "지적이 맞다 싶으면 바로 목표가를 고친다" if d.get("conviction", 0) < .35 else "근거를 견주어 보고 맞는 쪽으로 목표가를 고친다",
             "lean": ("밝게 읽는 편" if d.get("optimism", 0) > .2 else "어둡게 읽는 편" if d.get("optimism", 0) < -.2 else "치우치지 않는 편") + ", " + ("추세를 따른다" if d.get("trend", 0) > 0 else "추세를 의심한다")}
 
 

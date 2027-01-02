@@ -61,6 +61,37 @@ class TargetTest(unittest.TestCase):
         B = L["12m"]["bands"]
         self.assertTrue(B["30"][0] < B["10"][0] < B["5"][0] < L["12m"]["median"] < B["5"][1] < B["10"][1] < B["30"][1])
 
+    def test_reasons_add_up_to_the_move(self):
+        import agents
+        a, b = {**self.v("a", 130), "drivers": {"사업·기술": 20, "수요·공급": 12, "이미 들어간 기대": -4.5}}, self.v("b", 120)
+        r = self.issue({("X", "12m"): [a, b]})[1]["12m"]
+        self.assertAlmostEqual(sum(r["drivers"].values()), (r["median"] / 102 - 1) * 100, delta=.3)  # 나눈 까닭의 합이 실제로 옮긴 폭이다
+        self.assertLess(r["drivers"]["이미 들어간 기대"], 0)
+        T = {"X": {"12m": {"base": 100.0, "quant": 100.0}}}
+        f = lambda d: agents.view({"ticker": "X", "hz": "12m", "reason": "r", "target": 120, "drivers": d}, T).get("drivers")
+        self.assertEqual(f({"사업·기술": 15, "수요·공급": 5, "운": 9}), {"사업·기술": 15, "수요·공급": 5})
+        self.assertIsNone(f({"사업·기술": 60}))  # 합이 맞지 않으면 받지 않는다
+
+    def test_price_revised_in_the_approval_line(self):
+        import datetime as dt
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(house, "ROOT", pathlib.Path(d)), mock.patch.object(house, "latest", lambda t: {"12m": {"base": 100, "quant": {"median": 102}}}):
+            house.revise({"author": "a", "tickers": ["X"], "id": "n"}, 118, "수요를 낮춰 잡았다", "2027-01-04T07:45+09:00")
+            house.revise({"author": "a", "tickers": ["X"], "id": "n"}, 9000, "잘못 쓴 값", "2027-01-04T07:46+09:00")
+            self.assertEqual([(v["target"], v["tilt"]) for v in house.revised(dt.date(2027, 1, 5))["2027-01-04"]], [(118, 2)])
+            self.assertEqual(house.revised(dt.date(2027, 3, 5)), {})
+
+    def test_price_in_the_text_follows(self):
+        import quant
+        L = lambda m, p: {"12m": {"base": 100.0, "median": m, "p_up": p, "bands": quant.bands(m, .3), "quant": {"median": 102.0}}}
+        old, new = L(120.0, 66), L(112.5, 61)
+        x = "엑스: 12개월 목표가 $120.00, 수요가 앞선다\n목표가는 $120.00다. 지금 가격보다 20.0% 높다 [1]. 그때 올라 있을 확률은 66%다. 매출은 66% 늘었다.\n| 12개월 후 | $120.00 | +20.0% | 66% |\n산식은 $102.00다."
+        y = house.swap(x, old, new, "USD")
+        self.assertNotIn("$120.00", y)
+        self.assertIn("목표가는 $112.50다. 지금 가격보다 12.5% 높다 [1]. 그때 올라 있을 확률은 61%다. 매출은 66% 늘었다.", y)
+        self.assertIn("| 12개월 후 | $112.50 | +12.5% | 61% |\n산식은 $102.00다.", y)
+
     def test_limit_and_no_views(self):
         self.assertAlmostEqual(self.issue({("X", "12m"): [self.v("a", 390)]})[1]["12m"]["median"], 102 * 2.718281828 ** .3, places=1)  # 한도는 1 시그마
         n, L = self.issue({})

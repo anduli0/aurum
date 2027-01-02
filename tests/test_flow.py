@@ -167,6 +167,42 @@ class FlowTest(unittest.TestCase):
         self.assertLess(f["plan"]["기안"], f["plan"]["검토"])
 
 
+class BusinessTest(unittest.TestCase):
+    """리포트는 재무만 보고 쓰지 않는다."""
+    def test_note_without_business_goes_back_once(self):
+        g = "결론이다 [1].\n\n## 1. 투자 포인트: 새 칩이 수요를 잇는다\n기술과 제품: 새 칩을 낸다 [4].\n\n고객 반응: 다시 산다 [5].\n\n## 3. 값\n싸다 [1].\n\n## 출처\n[4] 가"
+        f = lambda body, steps=(): {"kind": "notes", "given": g, "body": body, "steps": list(steps)}
+        self.assertIn("새 칩", flow._biz_gap(f("싸다 [1].\n\n## 출처\n[4] 가"))[0]["answer"])
+        self.assertIsNone(flow._biz_gap(f("새 칩이 팔린다 [4].")))  # 얼마나 쓸지는 작성자에게 달렸다
+        self.assertIsNone(flow._biz_gap(f("싸다 [1].", [{"step": "기안", "by": "agent", "result": "기안", "note": "이번에는 금리가 더 커서 사업은 뺐다"}])))
+        self.assertIsNone(flow._biz_gap(f("싸다 [1].", [{"step": "협조", "result": "보완 요청"}])))  # 한 번만 돌려보낸다
+        self.assertIsNone(flow._biz_gap({"kind": "notes", "given": "자료가 없다.", "body": "싸다 [1].", "steps": []}))
+
+    def test_weight_follows_the_writer_and_the_company(self):
+        import business
+        s = lambda d: {"desk": d}
+        self.assertEqual(business.order(s("health"), "숫자"), ["sells", "tech"])
+        self.assertEqual(business.order(s("health"), "새로움")[:2], ["tech", "demand"])
+        self.assertEqual(len(business.order(s("consumer"), "새로움")), 6)
+        self.assertNotEqual(business.order(s("semi"), "근거"), business.order(s("consumer"), "근거"))
+
+    def test_units_read_in_korean(self):
+        import business
+        for a, b in (("매출은 16,583 million 달러다.", "매출은 165.8억 달러다."), ("전망은 62.0 to 64.0 billion 달러다.", "전망은 620억~640억 달러다."), ("391.0십억 달러를 벌었다.", "3,910억 달러를 벌었다."),
+                     ("1.2 trillion 달러", "1.2조 달러"), ("0.5 million 유로", "50만 유로"), ("57.8백만 대로 줄고 15.0십억에서 늘었다", "5,780만 대로 줄고 150억에서 늘었다"), ("195십억~205십억 달러", "1,950억~2,050억 달러"), ("메모리 16GB를 쓴다.", "메모리 16GB를 쓴다.")):
+            self.assertEqual(business.ko(a), b)
+
+    def test_facts_are_checked_against_the_page(self):
+        import business
+        import sources
+        w = {"part": "tech", "fact": "새 칩은 72GB 메모리를 쓴다.", "read": "공급이 먼저 풀려야 한다.", "name": "발표", "publisher": "회사", "url": "https://x", "seen": ["Rubin", "memory"]}
+        with mock.patch.object(sources, "_open_public", lambda u: "<p>The Rubin chip has 72 GB of memory.</p>"):
+            self.assertEqual(business.verify(w)[0]["fact"], w["fact"])
+            self.assertIsNone(business.verify({**w, "fact": "새 칩은 96GB 메모리를 쓴다."})[0])
+            self.assertIsNone(business.verify({**w, "seen": ["Rubin", "delay"]})[0])
+            self.assertIsNone(business.verify({**w, "read": "매출이 30% 는다."})[0])  # 판단에 숫자를 지어내지 않는다
+
+
 class WritingTest(unittest.TestCase):
     """글의 버릇을 재고, 작성자와 검토자에게 돌려준다."""
     def test_look_and_learn(self):

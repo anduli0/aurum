@@ -7,6 +7,8 @@ import re
 import datetime as dt
 import math
 
+import business
+import coach
 import evidence
 import feeds
 import flow
@@ -186,13 +188,19 @@ def note(s, bt, peers, vo, all_rank=None):
                      + (f"반면 12개월 적중률 {t12['hit']}%는 기간이 겹쳐 독립 표본이 {t12['n_eff']:.0f}개에 불과하므로 큰 의미를 두기 어렵다. " if t12.get("n") and t12["n_eff"] < 5 else "")
                      + "그동안 이어진 상승장이 적중률을 끌어올렸을 가능성도 있다.")
     ev = evidence.paragraph(s, 3 + any(t in v["tickers"] and v["topics"] for v in (vo or {}).get("people", [])))  # 재무제표에서 확인한 것. 자료가 없으면 뺀다
-    ev_sec = f"\n## 5. 재무제표에서 확인한 것\n{ev[0]}\n" if ev else ""
+    M_ = evidence.metrics(t) or {}
+    fin_h = ", ".join([f"매출 {abs(M_['rev_g']):.0f}% {'증가' if M_['rev_g'] >= 0 else '감소'}"] * (M_.get("rev_g") is not None) + [f"영업이익률 {M_['opm']:.1f}%"] * ("opm" in M_))
+    ev_sec = f"## #. 실적과 재무{': ' + fin_h if fin_h else ''}\n{ev[0]}\n\n" if ev else ""
     who_ = [v for v in (vo or {}).get("people", []) if t in v["tickers"] and v["topics"]]
+    hand = coach.style(s["senior"])  # 비중과 차례는 작성자의 성향과 회사의 특성을 따른다 (오너: 사업이 꼭 중심일 필요는 없다)
+    biz, biz_src = business.section(s, 3 + bool(who_) + len(ev[1] if ev else []), hand)  # 사업 담당이 원문으로 확인한 것
+    thesis = business.point(s)
+    biz_sec = f"## #. 투자 포인트{': ' + thesis if thesis else ''}\n{biz or '사업 담당이 아직 원문으로 확인한 것이 없다. 무엇을 팔아 버는지, 기술과 제품, 수요와 공급, 고객 반응, 경쟁, 경영진의 추진력은 이 노트의 근거에 들어 있지 않다.'}\n\n"
     voice = ""
     if who_:
-        voice = f"\n## {6 if ev else 5}. 경영진 관련 보도\n" + " ".join(
+        voice = "## #. 경영진 보도 점검\n" + " ".join(
             f"최근 이틀 동안 {v['name']} 관련 보도는 {v['n']}건이었고, 가장 많이 다뤄진 주제는 {josa(v['topics'][0]['topic'], '이었다', '였다')}({v['topics'][0]['share']}%) [3]." for v in who_) + \
-            " 보도가 많다는 것만으로는 방향을 알 수 없어 건수를 수치에 바로 넣지는 않았다. 담당자가 주가에 닿는다고 판단한 사안은 담당자 의견으로 예측에 반영한다.\n"
+            " 보도가 많다는 것만으로는 방향을 알 수 없어 건수를 수치에 바로 넣지는 않았다. 담당자가 주가에 닿는다고 판단한 사안은 담당자 의견으로 예측에 반영한다.\n\n"
     up_y = (y["median"] / y["base"] - 1) * 100
     summary = (f"핵심 요약: {nm}({t})의 12개월 목표가는 {tp}다. 지금 가격보다 {abs(up_y):.1f}% {'높다' if up_y >= 0 else '낮다'} [1]. 그때 지금보다 올라 있을 확률은 {p12}%로, 분석 대상 종목 {N}개 가운데 {rk}번째로 높다 [1]. "
                + (f"다만 1개월 상승 확률은 {p1}%로 반반에 가깝다. 즉 이 예측은 '오른다'는 판단이라기보다 '기간이 길수록 오르는 쪽으로 기운다'는 판단에 가깝다." if p1 < 58 else
@@ -205,16 +213,15 @@ def note(s, bt, peers, vo, all_rank=None):
     how = f"산식이 낸 기준 예측은 {money(y['quant']['median'], cur)}다. 모든 종목에 같은 장기 기대수익(연 6%)을 더한 값이라, {nm}에 대해 아는 것은 들어 있지 않다. "
     how += (f"여기에 종목팀 {len(T_)}명의 의견을 가중해 얹은 것이 회사 목표가 {tp}다.\n\n" + "\n".join(f"- {U.get(v['id'], v['id'])}: {'목표가 ' + money(v['target'], cur) if v.get('target') else '상향' if v['tilt'] > 0 else '하향' if v['tilt'] < 0 else '기준 예측에 동의'}. {v['reason'].rstrip('.')}." for v in T_[:4])
             if T_ else "아직 종목팀이 낸 의견이 없어 기준 예측을 그대로 목표가로 쓴다.")
+    steps = ""
+    if y.get("drivers"):  # 무엇이 가격을 옮겼나. 담당자들이 나눠 적은 것의 가중 평균
+        steps = "\n\n| 목표가까지의 계단 | 옮긴 폭 |\n| --- | --- |\n" + f"| 기준 예측 {money(y['quant']['median'], cur)} | |\n" + "\n".join(f"| {k} | {v:+.1f}%p |" for k, v in y["drivers"].items()) + f"\n| 회사 목표가 {tp} | {P((y['median'] / y['quant']['median'] - 1) * 100)} |"
+    mood = f"1년 범위의 {pos:.0f}% 자리" + (f", 석 달 동안 지수보다 {abs(r60 - s60):.0f}%p {'앞섰다' if r60 > s60 else '뒤처졌다'}" if r60 is not None and s60 is not None else "")
     vol = ('최근의 흔들림이 평소보다 크다. 그래서 짧은 기간의 범위가 평소보다 넓게 잡혀 있고, 흔들림이 가라앉으면 다시 좁아진다.' if ew > lg * 1.1 else
            '최근의 흔들림이 평소보다 작다. 그래서 짧은 기간의 범위가 평소보다 좁게 잡혀 있다. 물론 조용한 시기가 이어진 뒤 변동성이 한꺼번에 커지는 경우가 적지 않으므로, 좁은 범위를 확신의 근거로 읽어서는 안 된다.' if ew < lg * 0.9 else
            '최근과 평소의 흔들림이 비슷해 범위도 평소 폭에 가깝다.')
-    body = f"""{summary}
-
-## 1. 지금 주가는 1년 가격 범위의 {pos:.0f}% 지점에 있다
-{nm}의 종가는 {money(last, cur)}로, 최근 1년 고점({money(hi, cur)})보다 {abs(dd):.1f}% 낮고 저점({money(lo, cur)})보다 {(last / lo - 1) * 100:.1f}% 높다 [1]. 1년 범위를 0에서 100으로 놓으면 {pos:.0f} 지점이다. {where} 200일 평균({money(ma, cur)})과 비교해도 {abs((last / ma - 1) * 100):.1f}% {'위' if last >= ma else '아래'}에 있다. 한편 수익률은 20거래일 {P(r20) if r20 is not None else '이력 부족'}, 60거래일 {P(r60) if r60 is not None else '이력 부족'}, 250거래일 {P(r250) if r250 is not None else '이력 부족'}이다.{vs}
-
-## 2. 12개월 목표가 {tp}는 이렇게 정했다
-{how}
+    goal_ = f"""## #. 목표가 산정: 12개월 {tp}, 지금보다 {P(up_y)}
+{how}{steps}
 
 {band_table(L, cur, ("1m", "3m", "6m", "12m"))}
 
@@ -224,36 +231,49 @@ def note(s, bt, peers, vo, all_rank=None):
 
 {slope} 기대수익은 기간에 비례해 쌓이지만 흔들림은 기간의 제곱근으로만 커지기 때문이다.
 
-## 3. 변동성은 최근 연 {ew:.0f}%, 평소 연 {lg:.0f}%다
+"""
+    price_ = f"""## #. 주가와 시장 반응: {mood}
+{nm}의 종가는 {money(last, cur)}로, 최근 1년 고점({money(hi, cur)})보다 {abs(dd):.1f}% 낮고 저점({money(lo, cur)})보다 {(last / lo - 1) * 100:.1f}% 높다 [1]. 1년 범위를 0에서 100으로 놓으면 {pos:.0f} 지점이다. {where} 200일 평균({money(ma, cur)})과 비교해도 {abs((last / ma - 1) * 100):.1f}% {'위' if last >= ma else '아래'}에 있다. 한편 수익률은 20거래일 {P(r20) if r20 is not None else '이력 부족'}, 60거래일 {P(r60) if r60 is not None else '이력 부족'}, 250거래일 {P(r250) if r250 is not None else '이력 부족'}이다.{vs}
+
+"""
+    vol_ = f"""## #. 민감도: 최근 변동성 연 {ew:.0f}%, {'평소보다 크다' if ew > lg * 1.1 else '평소보다 작다' if ew < lg * 0.9 else '평소와 비슷하다'}
 {vol} {sens_txt}
 
 | 상황 | {nm}의 평균 반응 | 상관 | 관계 |
 | --- | --- | --- | --- |
 {srow or '| 이력 부족 | - | - | - |'}
 
-## 4. 이 산식은 {nm}에서 얼마나 맞았나
+"""
+    risk_ = f"""## #. 위험과 재검토 조건: {money(g_lo, cur)} 아래면 다시 본다
+첫째, 종가가 한 달 안에 재검토선인 {money(g_lo, cur)} 아래로 내려가거나 {money(g_hi, cur)} 위로 올라가 닷새 연속 머물면 평소의 움직임을 넘은 것으로 보고 목표가를 다시 낸다. 둘째, 최근 변동성이 연 {max(ew, lg) * 1.4:.0f}%를 넘으면 같은 이유로 다시 계산한다.{' 셋째, 새 분기 실적이 나와 매출이나 이익률의 방향이 바뀌면 실적과 재무 절의 판단부터 다시 쓴다.' if ev else ' 셋째, 실적 발표와 공시는 아직 이 노트에 반영하지 못한다. 재무 자료 제공처가 연동되지 않았기 때문이다.'}
+
+"""
+    tail_ = f"""## 부록. 예측 산식은 {nm}에서 얼마나 맞았나
 {track_txt or '소급 채점을 할 만큼 이력이 쌓이지 않았다.'} 기준선 대비 값이 0보다 크면 '가격이 그대로일 것'이라는 가장 단순한 예측보다 나았다는 뜻이다.
 
 | 기간 | 방향 적중 | 30% 범위에 듦 | 기준선 대비 | 유효 표본 |
 | --- | --- | --- | --- | --- |
 {trow or '| 이력 부족 | - | - | - | - |'}
-{ev_sec}{voice}
-## {5 + bool(voice) + bool(ev)}. 판단을 바꿀 신호
-첫째, 종가가 한 달 안에 재검토선인 {money(g_lo, cur)} 아래로 내려가거나 {money(g_hi, cur)} 위로 올라가 닷새 연속 머물면 평소의 움직임을 넘은 것으로 보고 목표가를 다시 낸다. 둘째, 최근 변동성이 연 {max(ew, lg) * 1.4:.0f}%를 넘으면 같은 이유로 다시 계산한다.{' 셋째, 새 분기 실적이 나와 매출이나 이익률의 방향이 바뀌면 5절의 판단부터 다시 쓴다.' if ev else ' 셋째, 실적 발표와 공시는 아직 이 노트에 반영하지 못한다. 재무 자료 제공처가 연동되지 않았기 때문이다.'}
 
-## 출처
+"""
+    SEC = {"biz": biz_sec, "goal": goal_, "price": price_, "fin": ev_sec, "vol": vol_, "voice": voice, "risk": risk_}
+    first = {"숫자": ("goal", "fin", "biz"), "최악": ("risk", "biz", "goal"), "직설": ("goal", "biz", "risk"), "근거": ("fin", "biz", "goal"), "대화": ("price", "biz", "goal")}.get(hand, ("biz", "goal", "price"))
+    body = f"{summary}\n\n" + "".join(SEC[k] for k in dict.fromkeys((*first, *SEC))) + tail_ + """## 출처
 """
     src = [{"n": 1, "name": "Yahoo Finance", "what": f"{nm} 일봉", "url": px["source"]}, {"n": 2, "name": "Yahoo Finance", "what": "지수·금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}]
     if voice:
         src.append({"n": 3, "name": "Google 뉴스 검색", "what": "보도 건수와 주제 분류", "url": "https://news.google.com/"})
     if ev:
         src += ev[1]
+    src += biz_src
+    body = re.sub(r"(?m)^## #\.", lambda m, k=iter(range(1, 20)): f"## {next(k)}.", body)
     facts = [["한 달 뒤 주가가 어디쯤일지 독자가 한눈에 알 수 있습니까?", f"{nm}의 1개월 목표가는 {money(m['median'], cur)}다. 실제 가격이 {money(m['lo'], cur)}에서 {money(m['hi'], cur)} 사이에서 끝날 확률은 30%로 본다.", "사이에서 끝날 확률은 30%"],
              ["목표가에서 산식의 몫과 사람의 몫을 나누어 적었습니까?", f"산식만으로 낸 12개월 기준 예측은 {money(y['quant']['median'], cur)}이고, 종목팀의 의견까지 얹은 회사 목표가가 {tp}다.", "의견까지 얹은 회사 목표가"],
+             ["앞으로의 수요와 공급, 시장이 이미 반영한 기대를 목표가와 이어서 적었습니까?", "목표가를 움직인 까닭은 " + ", ".join(f"{k} {v:+.1f}%p" for k, v in y["drivers"].items()) + "다." if y.get("drivers") else "수요와 공급, 시장이 이미 반영한 기대가 목표가를 몇 % 움직였는지는 담당자들이 아직 나눠 적지 않았다.", "목표가를 움직인 까닭은" if y.get("drivers") else "아직 나눠 적지 않았다"],
              ["이 판단이 틀렸다고 볼 조건이 본문에 있습니까?", f"종가가 재검토선({money(g_lo, cur)}~{money(g_hi, cur)})을 벗어나면 이 노트의 전제를 다시 본다.", "이 노트의 전제를 다시 본다"]]
-    k = sum(map(ord, t)) % 3
+    k = sum(map(ord, t)) % 4
     facts = [["12개월 목표가를 가격 하나로 적었습니까?", f"{nm}의 12개월 목표가는 {tp}다.", f"목표가는 {tp}"]] + facts[k:] + facts[:k]  # 목표가가 먼저고, 그다음에 묻는 것은 종목마다 다르다
-    return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}-{STYLE}{'-r' if AGAIN.get(t) == px['d'][-1] else ''}", "notes", f"{nm} 예측 노트", f"{nm} 12개월 목표가 {tp}, {head}", s["senior"], body, src, [t],
+    return publish(f"note-{t.lower()}-{px['d'][-1]}-b{quant.BAND}-{STYLE}{'-r' if AGAIN.get(t) == px['d'][-1] else ''}", "notes", f"{nm} 예측 노트", f"{nm}: {thesis}, 12개월 목표가 {tp}" if thesis else f"{nm} 12개월 목표가 {tp}, {head}", s["senior"], body, src, [t],
                    [{"ticker": t, "hz": h, "median": L[h]["median"], "p_up": L[h]["p_up"]} for h in ("1m", "3m", "12m")], "cio", {"chart": t}, reviewer=f"head_{s['desk']}", facts=facts)
 
 

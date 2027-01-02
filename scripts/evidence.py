@@ -115,19 +115,20 @@ def metrics(t):
     return m
 
 
-UD = lambda v: f"{abs(v):.0f}% {'늘었다' if v >= 0 else '줄었다'}"
+UD = lambda v: f"{abs(v):.0f}% {'늘었다' if v >= 0 else '줄었다'}" if abs(v) >= .5 else "거의 그대로다"
 ym = lambda d: f"{d[:4]}년 {int(d[5:7])}월"
 
 
 def build(s):
     """자료철 일곱 항목 [{item, state, note, links}]. state: 확인 / 일부 확인 / 확인 못 함"""
+    import business
     m, t = metrics(s["ticker"]), s["ticker"]
     st = next((x for x in (read_json(max((DATA / "stress").glob("*.json"), default=DATA / "none.json")) or {}).get("rows", []) if x["ticker"] == t), None)
     risk = f"과거 최악의 한 달은 {st['worst_1m']}%, 하위 1% 충격은 {st['tail1_1m']}%다." if st else ""
     if not m or "rev" not in m:
         no = "제공처에서 재무 수치를 받지 못했다."
         return [{"item": k, "state": "일부 확인" if k.startswith("미시") and risk else "확인 못 함", "note": risk if k.startswith("미시") and risk else no, "links": []}
-                for k in ("회계", "재무", "미시 Risk·시나리오", "오너 활동", "신기술·산업", "가이던스와 실적", "공시·트렌드")]
+                for k in ("회계", "재무", "미시 Risk·시나리오", "오너 활동", "신기술·산업", "가이던스와 실적", "공시·트렌드")] + business.rows(s)
     c, N = m["cur"], m["news"]
     rep = lambda k: "보도 수집에 실패해 확인하지 못했다." if m["news_n"] < 0 else f"최근 14일 관련 보도 {N[k]['n']}건을 분류했다." if N[k]["n"] else "최근 14일 관련 보도는 찾지 못했다."
     acc = []
@@ -148,7 +149,7 @@ def build(s):
             row("오너 활동", "일부 확인", (f"한 해 자사주 매입 {won(m['buyback'], c)}. " if "buyback" in m else "") + rep("오너 활동") + " 내부자 거래 신고 원문은 보지 못했다.", "오너 활동"),
             row("신기술·산업", "확인" if "rd" in m else "일부 확인", (f"연구개발비 {won(m['rd'], c)}, 매출의 {m['rd_r']:.1f}%. " if "rd" in m else "연구개발비를 따로 밝히지 않는다. ") + rep("신기술·산업"), "신기술·산업"),
             row("가이던스와 실적", "일부 확인", q + " " + rep("실적·가이던스") + " 회사가 낸 전망 원문은 보지 못했다.", "실적·가이던스"),
-            next((row("공시·트렌드", "확인", x["fact"]) | {"links": [link(x)]} for x in sources.load(t) if x["id"] == "sec"), row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다."))] + beyond(s) + more(t)
+            next((row("공시·트렌드", "확인", x["fact"]) | {"links": [link(x)]} for x in sources.load(t) if x["id"] == "sec"), row("공시·트렌드", "일부 확인", f"공시 원문은 미연동이다. 최근 14일 보도 {max(0, m['news_n'])}건으로 흐름만 봤다."))] + business.rows(s) + beyond(s) + more(t)
 
 
 def link(x):
@@ -181,7 +182,9 @@ def more(t):
 
 def paragraph(s, n):
     """노트 본문에 들어가는 문단과 출처. 재무 자료가 없으면 None."""
-    d = {x["item"]: x for x in build(s)}
+    import business
+    biz = set(business.parts(s).values())  # 사업은 따로 한 절을 쓴다 (business.section)
+    d = {x["item"]: x for x in build(s) if x["item"] not in biz}
     if d["재무"]["state"] == "확인 못 함":
         return None
     q = d["가이던스와 실적"]["note"].split(" 최근 14일")[0]
@@ -189,7 +192,7 @@ def paragraph(s, n):
     text = (f"{d['재무']['note']} [{n}] {q} [{n}] {d['회계']['note']} [{n}] "
             f"다만 {', '.join(lo)}에 관한 내용은 원문까지 확인하지 못했으므로 이 노트의 근거로 쓰지 않았다.")
     src = [{"n": n, "name": "Yahoo Finance", "what": f"{s['name']} 재무제표 수치", "url": f"https://finance.yahoo.com/quote/{s['yahoo']}/financials"}]
-    for x in sources.load(s["ticker"])[:6]:  # 담당자가 더 찾아본 자료. 저마다 각주를 단다
+    for x in [x for x in sources.load(s["ticker"]) if x["id"] != "fedpress"][:6]:  # 담당자가 더 찾아본 자료. 저마다 각주를 단다. 보도자료가 몇 건이라는 말은 이 종목의 근거가 아니다
         k = n + len(src)
         src.append({"n": k, "name": f"{x['publisher']} {x['name']}", "what": x["why"], "url": x["url"]})
         text += f" {x['fact']} [{k}]"

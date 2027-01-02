@@ -81,6 +81,8 @@ def main(offline=False):
         import industry
         step("산업 보도 흐름 집계", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", industry.collect)
         import sources
+        import business
+        step("사업 자료 원문 대조", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: business.collect(stocks), only=True)
         step("담당자별 자료 조사", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: sources.collect(stocks))
         step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
         import watchers
@@ -98,6 +100,7 @@ def main(offline=False):
         return sum(len(v) for v in published.values())
 
     n_rows = step("기준 예측 산출", "quant_0", "quant_room", do_forecast)
+    import business
     import house
     hits = []
 
@@ -230,6 +233,7 @@ def quant_report(t0, stocks, bt):
 
 
 def export(t0, uni, scores, bt, notes, log, col, real):
+    import business
     import house
     stocks = uni["stocks"]
     roster = read_json(COMPANY / "roster.json")
@@ -272,7 +276,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         track = {hz: quant.aggregate([r for r in btr if r["hz"] == hz]) for hz, _ in quant.BT_HZ}
         tags = (["상장 초기"] if early else []) + (["휴장"] if notes.get(s["ticker"], {}).get("close") == "휴장" else [])
         import evidence
-        own = {r["key"]: r for r in house.read(s["ticker"])}
+        own = house.rows(s["ticker"])
         fc = {
             "ticker": s["ticker"], "name": s["name"], "en": s["en"], "exchange": s["exchange"], "currency": s["currency"],
             "desk": s["desk"], "desk_name": desks[s["desk"]]["name"], "senior": s["senior"], "team": s["team"],
@@ -280,11 +284,11 @@ def export(t0, uni, scores, bt, notes, log, col, real):
             "early": early, "obs": i + 1, "tags": tags, "horizons": hz_out,
             "facts": quant.facts(s_obj, i, early), "counter": counter,
             "house": {hz: {**latest[hz], "baseline": latest[hz]["quant"]} for hz in house.HZ if (latest.get(hz) or {}).get("views")},
-            "dossier": evidence.build(s),
+            "dossier": evidence.build(s), "business": [{"part": name, "items": business.load(s).get(k, [])} for k, name in business.parts(s).items()],
             "next_event": "미확인 (실적 일정 제공처 미연동)",
             "chart": {"d": px["d"][-260:], "c": px["c"][-260:]},
             "history": [{k: r[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "median", "lo", "hi", "p_up", "reason")}
-                        for r in ({**x, **own.get(f"{x['key']}|house", {})} for x in led[-200:])],
+                        for r in ({**x, **own.get(x["key"], {})} for x in led[-200:])],
             "track": track, "sources": [{"n": 1, "name": "Yahoo Finance 일봉", "url": px["source"]}],
             "disclaimer": DISCLAIMER,
         }
