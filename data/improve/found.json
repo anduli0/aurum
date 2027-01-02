@@ -6,6 +6,13 @@
    "since": "2027-01-02"
   }
  },
- "fixed": [],
- "fixed_n": 0
+ "fixed": [
+  {
+   "kind": "화면",
+   "text": "휴대폰에서 본 조직도 화면에 잘린 글: Astrid Nightingale",
+   "since": "2027-01-02",
+   "fixed": "2027-01-02"
+  }
+ ],
+ "fixed_n": 1
 }

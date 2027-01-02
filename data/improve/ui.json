@@ -1,15 +1,6 @@
 {
- "at": "2027-01-02T18:50:16+09:00",
+ "at": "2027-01-02T19:39:46+09:00",
  "views": 88,
- "found": [
-  {
-   "key": "휴대폰|#/org|잘린 글|Astrid Nightingale",
-   "dev": "휴대폰",
-   "view": "#/org",
-   "at": "#/org",
-   "kind": "잘린 글",
-   "text": "Astrid Nightingale"
-  }
- ],
- "ver": "42648ca9e4e9"
+ "found": [],
+ "ver": "a01c67a36728"
 }

@@ -1,10 +1,10 @@
 {
  "date": "2027-01-02",
  "weekday": "토",
- "generated_at": "2027-01-02T18:45+09:00",
+ "generated_at": "2027-01-02T19:45+09:00",
  "publish": {
   "state": "green",
-  "label": "1.2 18:47 기준 예측 게시",
+  "label": "1.2 19:47 기준 예측 게시",
   "detail": "시세 23/23종목"
  },
  "daily": null,
