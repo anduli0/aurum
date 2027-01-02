@@ -1,11 +1,11 @@
 {
- "at": "2027-01-02T08:32:00+09:00",
+ "at": "2027-01-02T09:32:03+09:00",
  "sites": [
   {
    "name": "자산시장 종합 관측소",
    "url": "https://anduli0.github.io/market-watcher/",
    "ok": true,
-   "as_of": "2027-01-02T03:04"
+   "as_of": "2027-01-02T08:56"
   },
   {
    "name": "미국 증시 관측소",
@@ -40,7 +40,7 @@
  ],
  "regime": {
   "name": "경기침체 위험",
-  "confidence": 69,
+  "confidence": 70,
   "headline": "위험회피 우위 — 원화 현금·금·현금 등 방어자산 비중 확대"
  },
  "signals": [
@@ -58,7 +58,7 @@
    "target": "US_POLICY_RATE_PATH",
    "hz": "12M",
    "dir": "UP",
-   "confidence": 96,
+   "confidence": 97,
    "move": "50.0",
    "unit": "BPS"
   },
@@ -85,7 +85,7 @@
    "target": "USD_KRW",
    "hz": "1W",
    "dir": "NEUTRAL",
-   "confidence": 41,
+   "confidence": 44,
    "move": "5.0",
    "unit": "KRW"
   },
@@ -94,7 +94,7 @@
    "target": "USD_KRW",
    "hz": "1M",
    "dir": "NEUTRAL",
-   "confidence": 36,
+   "confidence": 42,
    "move": "4.0",
    "unit": "KRW"
   },
@@ -103,7 +103,7 @@
    "target": "USD_KRW",
    "hz": "3M",
    "dir": "DOWN",
-   "confidence": 17,
+   "confidence": 16,
    "move": "-54.0",
    "unit": "KRW"
   },
@@ -112,7 +112,7 @@
    "target": "USD_KRW",
    "hz": "12M",
    "dir": "DOWN",
-   "confidence": 47,
+   "confidence": 50,
    "move": "-6.0",
    "unit": "KRW"
   },
@@ -121,7 +121,7 @@
    "target": "KOSPI200",
    "hz": "D5",
    "dir": "NEUTRAL",
-   "confidence": 48,
+   "confidence": 47,
    "move": null,
    "unit": null
   },

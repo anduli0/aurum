@@ -159,8 +159,8 @@
   "price": 144.7,
   "time": "2027-01-01T06:00+09:00",
   "currency": "USD",
-  "name": "Anthropic, PBC"
+  "name": "Anthropic, PBC Class A Common Stock"
  },
  "source": "https://finance.yahoo.com/quote/ANT/history",
- "fetched_at": "2027-01-02T08:30:26+09:00"
+ "fetched_at": "2027-01-02T09:30:41+09:00"
 }
