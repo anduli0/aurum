@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T16:03+09:00",
+ "at": "2027-01-02T12:06+09:00",
  "fin": {
   "annualAccountsReceivable": [
    [
@@ -314,13 +314,8 @@
  },
  "news": {
   "오너 활동": {
-   "n": 64,
+   "n": 62,
    "links": [
-    {
-     "at": "2026-12-31T22:38+00:00",
-     "source": "Reuters",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdmE3eGRpZHFvWXVoNVUwam1mc0pyLTlyVjdjQ1FBbkJudXNZMHdHOG5SaVNyUlh1ZWcyQnJWT0QyTDdlVUVkRW5iSndTV25razdHOXY5TU5zcm1ZUHRNdld2Ym54UzMtRnBRUDRsaWZld3VhYnNUS3RCS25vUTdmR2tHcEN5T0NYN3FuWkV6R3U3bEFOZjB4VkdQNm8xSXk5NFlUZ0ZhemtSWDdMTW80UUYwd2Foc0Fjal9hSw?oc=5"
-    },
     {
      "at": "2026-12-31T19:18+00:00",
      "source": "The American Bazaar",
@@ -330,11 +325,16 @@
      "at": "2026-12-31T17:21+00:00",
      "source": "Arise News",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUDAzS01PZnk1YVlrenB0YXgtcl9JSG4xb0g5aUlHYmFxSDN4VzhBUXR5TkJ6THNJeUpzbVJwME9DdVYxOEozcmhLYjMyZzIycGg1RDJuZjN0SjlHUnpYRVh5ajRiY3RSWEkzRHJkTWx6U19EakJDclBOUEttMFRnTy1xdXlHRUd1WDdCLTFPZ19obklHMGRaeFVKUl9nQQ?oc=5"
+    },
+    {
+     "at": "2026-12-31T15:55+00:00",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdmE3eGRpZHFvWXVoNVUwam1mc0pyLTlyVjdjQ1FBbkJudXNZMHdHOG5SaVNyUlh1ZWcyQnJWT0QyTDdlVUVkRW5iSndTV25razdHOXY5TU5zcm1ZUHRNdld2Ym54UzMtRnBRUDRsaWZld3VhYnNUS3RCS25vUTdmR2tHcEN5T0NYN3FuWkV6R3U3bEFOZjB4VkdQNm8xSXk5NFlUZ0ZhemtSWDdMTW80UUYwd2Foc0Fjal9hSw?oc=5"
     }
    ]
   },
   "실적·가이던스": {
-   "n": 3,
+   "n": 4,
    "links": [
     {
      "at": "2026-12-31T02:11+00:00",

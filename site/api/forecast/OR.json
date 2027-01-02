@@ -711,13 +711,19 @@
   {
    "item": "미시 Risk·시나리오",
    "state": "확인",
-   "note": "과거 최악의 한 달은 -22.6%, 하위 1% 충격은 -12.7%다. 규제·소송 보도 0건.",
-   "links": []
+   "note": "과거 최악의 한 달은 -22.6%, 하위 1% 충격은 -12.7%다. 규제·소송 보도 1건.",
+   "links": [
+    {
+     "at": "2027-01-01T07:29+00:00",
+     "source": "Luxus Plus",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVzJyV2JCdVc5NnppVWJ0bDExUFNVRHMyTy1ybmNkMm95eHpSRTlzNVBkV3lYV2RmWDRhc3NvRXNmVmdYWWVYRVY4WGRxVGJLbGVnN3g5Q3dNcFBzLUJRMjNSOS1ybExxYWVJbDlpemhpcGdiRm5EdUYtZFlQMjlEaV94b0I4MmRBSS1TWG1mdjY0dzlFQlNTZDF2RWswMm9JTUk4OGxaWTBkSWlBT3J5UlZ5SnJJYUU2czFhbm1mVmNqeTRBLWt4TjQ1cWNGNGhfNnpVdVBuVkxPTThk?oc=5"
+    }
+   ]
   },
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "한 해 자사주 매입 5억 유로. 최근 14일 관련 보도 6건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "한 해 자사주 매입 5억 유로. 최근 14일 관련 보도 5건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-31T10:48+00:00",
@@ -739,17 +745,12 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 14억 유로, 매출의 3.1%. 최근 14일 관련 보도 2건을 분류했다.",
+   "note": "연구개발비 14억 유로, 매출의 3.1%. 최근 14일 관련 보도 1건을 분류했다.",
    "links": [
     {
-     "at": "2026-12-29T08:00+00:00",
+     "at": "2026-12-30T12:54+00:00",
      "source": "yespress.io",
      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFB4Tng2NEp0Qk1tcHZ1RmE4WEh4eExJX1Y5elVsV1pUNVozNkZhQ2NrMnhDZjBrb29maExycmFNZk1LQQ?oc=5"
-    },
-    {
-     "at": "2026-12-18T08:00+00:00",
-     "source": "Webull",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1JZnpwWl9IT0FnREw4SUphbFJGWmJoVU8xV2hHWDhDX0ZydUZDWkw3WnZsamtwb2M0VUVIS3JtS3lodW9oQTVlWUVQVlZ6Q1p0ZGw3cTBSdDM?oc=5"
     }
    ]
   },
@@ -759,6 +760,11 @@
    "note": "분기 수치는 제공처에 없다. 최근 14일 관련 보도 5건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
+     "at": "2027-01-01T02:01+00:00",
+     "source": "IndexBox",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPWlRfdnN3ZFd0YWNUemttY2pLcWN5Y0hOTFpaZVFteVNVdWJxWWR5bWJTRDdtRXFMeUVCT0ZLRE1YQ2FhTE00d3dveUdMbUVuVkZYUmowbzlDZFd4SWpsSEctTmRpRU1JMWF3eWhOdlR6VjRJN2pOVHppUDhaS1lRRTFFRGpGVjVpWmZCS2VjZ0N6bUtIMjFKWGpIZHp6UXpRVGVhaGdhTnJaVjJvdkdBeGpaeHpFeEtwNjRWWGZhZ2h2U3JvNkhQLTdhb09ZeXI1bkNldW9DdVk4NUpNVTlN?oc=5"
+    },
+    {
      "at": "2026-12-28T11:31+00:00",
      "source": "Yahoo Finance",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZllRQno5T09sWUxBTjQycWN3Zlp3aUhETXFzWFA1RmNFbVFhY0pqNGxIMDVNNjFQdGhiOFZjNmdzTHloaFhnOHhvV1Q2eGEzNjZSWDZxZVM1ZVZtV0dIb1hldWtVZlk2STMycktWNnk4YWhrcFlqNUk0Z2hoZnl5OGYtRXJEYm4xWkllRWpEcmlSakxh?oc=5"
@@ -767,18 +773,49 @@
      "at": "2026-12-28T09:17+00:00",
      "source": "Straits Research",
      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPb2ZlSURrYzJRbG81Y3g1Y1ozN01NT3FLMEM3enI3dG9MaHdnRHhPOHVJS1piTHdjN2Nab2hKcDJIYXNzdUVROXY4UkctTmZ2VV82bjZncWU3ajhTZFI4YkdLc3hNVjhkXzc5RW9vNjY4VFBVSWNVSFB2bXg4NGJha1Fn?oc=5"
-    },
-    {
-     "at": "2026-12-23T19:04+00:00",
-     "source": "Oui Speak Fashion",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XZUE4MWN4QTFhajY3S0hxRklxWEJ2eS0wRlRLY09hUUExSktSRnVDVmxwMHZROUN3OHB5c3MxcGtoTXI1ck1sd1ZMZUVfTXBTNlFDZnFTQTNzbnQwQ1RHWW9n?oc=5"
     }
    ]
   },
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 69건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 63건으로 흐름만 봤다.",
+   "links": []
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "신제품과 브랜드",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "경쟁",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
    "links": []
   },
   {
@@ -840,6 +877,32 @@
      "url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST"
     }
    ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": []
+  },
+  {
+   "part": "신제품과 브랜드",
+   "items": []
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": []
+  },
+  {
+   "part": "고객 반응",
+   "items": []
+  },
+  {
+   "part": "경쟁",
+   "items": []
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

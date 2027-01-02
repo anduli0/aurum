@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T16:03+09:00",
+ "at": "2027-01-02T12:06+09:00",
  "fin": {
   "annualFreeCashFlow": [
    [
@@ -649,54 +649,54 @@
      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPRTNNbG9DTXRGU2F2U0Z4emZJSkhMSEtHdDdvMWFXTVcta3lrNHF0OGJzaHBoLU1LMUdZSzRZY1I4ZXlmWGx4MzlKRlFrenBETm44eVdfVjRNX3ZBcHlkNTdzbnRTSXEwMzlXM2JMdFhrWHNqOXEtazJiSmJuYUNOWElGaWtZTENxLV9VNTdPRzlWTTNLNmFhQjROYTlzLVExVFczcmIwZDBJSnRiNnpVWF84b0FzVzZXa1lBY0Q5RzRaY1Rhd0xHcFZwQnd0Zm9feVpoMEFBSF9RNFVicnoySjhrSEhzVTM3dGc?oc=5"
     },
     {
-     "at": "2026-12-20T22:50+00:00",
-     "source": "The Globe and Mail",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWWJTcWtVZ3d5RHVHSDk4cDlMM3lkd2ZjTDdBYjB5dzZubWxFdENvdUFnZ00xZjJwb0M0NXJiNTNLcEdnVU9hLTE5Z21FelpXY05wMUpITlc3X0pUYTUxMEc0TW14TzZlMmU2a3RGVzJyaU1rTFVVbEhnbktqOXpQV2o1a00zV1I5dzBNYWs1c18yXzl1aWhQVk1fR1F3RkYwbWdidWl2aUNLMS1LSjBmN0Z0ZUpXWkxIX3h2TV9SY0pYQTBlRHU0ZFl0TlJaa2htTjNlRXktTTVfZE1BV3VYalU0SnM?oc=5"
-    },
-    {
      "at": "2026-12-20T08:00+00:00",
      "source": "The Motley Fool",
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNktHYkpiTzlzVXNSTmwtRDRuZWZVRi11MENfT254VDZtcUo3ZS1jbGZ2V1M1TVc3dTgzbUl1QUxoYXdhZjV1MnA3SzFjVWdGQ2ZWUW9NWG9sX0JvZ0twamxwNlV2VWt1dnp1a0xmak1SR0E0NW8zNzQyTDlXM1RNaFZaNHplbDdWSm1GOGFyVXNST3RKVlNpaGVYMV90R0NjOGNlcVN6di0yOW9WS1o0?oc=5"
+    },
+    {
+     "at": "2026-12-20T08:00+00:00",
+     "source": "The Globe and Mail",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxONVpFODFydFVxVjc4Q0I4XzMtQXRrOVBEQVhqQ1MtMGNkTzV6bVRnano2TFp2VmsxbVZQQ3Y2bHZWSjU3a1NxQnZZZU9sckppODNyTWpnMDB4cUg5RzNiWjZVbEJRbnRnVzB1UC1XNEw1eVNqOW1ZX2hjVnhuR1E2NFRmNGJueXZNMGRwTzZ1WktLZ1l0QVFTUmpNQTVyYjVEMDZZODFhZmFnUUZmNWtKQy1obURKcEZnVVUxUDNCLUFaYS1wOVJrUDlnRTc0Y1BJazZ5b19nOFV4X0NXOVVJSkVibjE?oc=5"
     }
    ]
   },
   "실적·가이던스": {
-   "n": 12,
+   "n": 14,
    "links": [
+    {
+     "at": "2027-01-01T00:23+00:00",
+     "source": "Stocktwits",
+     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQd2E3ZjdaU0pxUHpJQy1SUVN2NXdaYWRWZmtIU2ZZb3JQa3hoZjI5ZWRnakVidEhsVXltTnQ2cEQ3MWdyc29yek13MmU1c2NKeDg4azRUNG1ITE9wcEFLNzYtMFZkMmJYRHBGTDFUZzlTS0Q2X0E5ZXpYeUtONmc3MmhSUEMwaF9ndTVkZVd5TVdGcjk1TmtQVXlvWldralZ1RHl5b2lnbzJHM1VTdFFpTGhvWXVtR0tJdFcxbU50bUtvN1FrTVFRTEFqSS00NG82RDBYSFlsazZPb1lYT3JUdkw0YVY5a3pQT19PdHFuU3BHajg?oc=5"
+    },
+    {
+     "at": "2026-12-31T18:56+00:00",
+     "source": "FourWeekMBA",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQ2Rhb1dySDJsYW9VMjFBVmtJbG5XbzJzaWREQjZnRGQ1UEtCdGtiYUpWUmlaLVNoRmdLbENHVHFoZnJNSmpVSHhBLUo2U0Y4U1FvT2RiaklNd1lFQVZZaGJ1QklVVllXRWJDdWppQ1RGTTFUSlp3Y1RhalJic1BOUFBydDE5dw?oc=5"
+    },
     {
      "at": "2026-12-31T12:01+00:00",
      "source": "TradingKey",
      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNdmZiYzBJLTFWbTVuYmQ2MG5PaUpidDRLWXd1SlpGNVpEWFNGdURBdW9wNkdRdEVxclgzRTB2cExIVWpvcGw3alY1NGZfSFhDRERTeW8zV1B3MTBuV081WVd5Z19EaVQ1RWx4TzVybXdpRGRaRzJzN19jS3pTcW1XVFlrb3F6N2J5ZUtBUEF0MEY5YjhzM0lCNEtLNkF2MGpKenV1WnE1Yk9fQmhZTXFLWHNHaWVqd21wZ2pVZ1FtTThPVVh2dWRJMDMyMTg2NEVLX3VXM3pRUzU2YmczempsaGd0VWJZeXVNWmdKR0ZPNldKOTdBTXhPeXRNREtZQXlNMFRJamZPWWM2T3JzeVE?oc=5"
-    },
-    {
-     "at": "2026-12-29T06:04+00:00",
-     "source": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZVI4WkVjZUZEdFVCSk1WRW5kcllGS09UNDdEbWZ2UllFM2NGWDROc3dtRFJSZTA2dUE2MFRTeVBMTTI5WFQ4bUlCRnU3THFWa0xUZlhiT1FXaFNvSTl2dkpLYy10MEZFNy1RNnhaY1N6MW1MeS10YTEyMHhXMTl0cGVYTzluOVNIVGRGU1g2Q3FsQQ?oc=5"
-    },
-    {
-     "at": "2026-12-28T08:00+00:00",
-     "source": "Simply Wall St",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOd1NkUDZEbWYtSEpMaGI5UXpVT0UtejYwblBXYU1tSm5LaDBkazFJeUhObWlkYXVhZVJMcUhtUzFFbmp3dnpfdFYtd0hmeTZ5MFc5TjJ4QndwTk1MSzJDLTNDaDVDN2x1SXpCclk3SVVjVTdvU2ppMFlVX2I0NTR5S0FIR1J0WDha?oc=5"
     }
    ]
   },
   "신기술·산업": {
-   "n": 19,
+   "n": 17,
    "links": [
     {
-     "at": "2026-12-31T09:52+00:00",
-     "source": "The Nightly",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQOTNVVmxEWXRXRDdCdnA5TlN2a010akg3TFlfVGVucXdUN3JFc2JXcThRWHZ0MFFjT09jdkFEQ1FrUDJTRFJUcVVrbXNrMUJyM2dmdjlCS2dLTTdzLV9zSFV0NTBMdXVvLTJhSTU4RS1jOExHbzBFSFZ4V25TNlRJeHBrRTVuNUhfTG5PVG44R25mNUU4MTNWcg?oc=5"
-    },
-    {
-     "at": "2026-12-30T13:59+00:00",
-     "source": "AOL.com",
-     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQeWw1b2VoX0M3eFhLUnNySElYcm56eGh2TkRUczl0dERBcDVFNWpEU0QtMUdYbXpQdXEtdkpaNGFjVnVESXUwRzlZNnpMWDJTN25RVmVYeF9rRWROTk1IQU5yWU93T284ZHpYa3I1c29MU0xHc3YyNUV2Ym1vZENxRGJB?oc=5"
-    },
-    {
-     "at": "2026-12-29T14:23+00:00",
+     "at": "2027-01-01T22:52+00:00",
      "source": "TIKR.com",
-     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPRTNNbG9DTXRGU2F2U0Z4emZJSkhMSEtHdDdvMWFXTVcta3lrNHF0OGJzaHBoLU1LMUdZSzRZY1I4ZXlmWGx4MzlKRlFrenBETm44eVdfVjRNX3ZBcHlkNTdzbnRTSXEwMzlXM2JMdFhrWHNqOXEtazJiSmJuYUNOWElGaWtZTENxLV9VNTdPRzlWTTNLNmFhQjROYTlzLVExVFczcmIwZDBJSnRiNnpVWF84b0FzVzZXa1lBY0Q5RzRaY1Rhd0xHcFZwQnd0Zm9feVpoMEFBSF9RNFVicnoySjhrSEhzVTM3dGc?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOcTFLWXM0TThCT19IV3lVMzhvcDVsSVcybHpWNXVVeXJTak1CUXJEWWRBLTdtdW9md1RKWmNxNlhJQ2RkX2htQ0huSEVGeHhXT0oxdWYzTzJXNWxLOUh2eFhtVjJQSmtqODNVZ2xCRFpabXo2TmUtSlc1YWYyeEVfRXVpbl9udjVlYTFQUkgtVHo3SzJZdk9CcWthaUlVSEQyZ1B6SFotQTVNUTNZZGQzdUR4VURrXzY3UHhNaFZJbzhVMXM0OHVvUmp5Vk1za191UWlxVm15Qmh2M3pzWEs0WjZMMA?oc=5"
+    },
+    {
+     "at": "2027-01-01T09:32+00:00",
+     "source": "TipRanks",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVzdOWk5OWEh2MVFPMGVhdC1oZ2Y2R1plSVlIQzk3OVNjSFJnN29WMlVueV9wUTNoRm5FeDVHeWsxSk9EbDR4ZTN3cVBibG1BVk5hZlNJSVlGVjdXZ05oalFOWnlNUjUtUHlyb2RITVROQno5Rm54Q0VqV2NhSmlSM2tPdmQtV3FiWW41MUJuUWx3dzhTMlBmNUcwQVBGQlAydVhZQ1BOaGU0d3VOX1ZOWUtSVFE3OEswWTdzcHpTTQ?oc=5"
+    },
+    {
+     "at": "2026-12-31T18:56+00:00",
+     "source": "FourWeekMBA",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQ2Rhb1dySDJsYW9VMjFBVmtJbG5XbzJzaWREQjZnRGQ1UEtCdGtiYUpWUmlaLVNoRmdLbENHVHFoZnJNSmpVSHhBLUo2U0Y4U1FvT2RiaklNd1lFQVZZaGJ1QklVVllXRWJDdWppQ1RGTTFUSlp3Y1RhalJic1BOUFBydDE5dw?oc=5"
     }
    ]
   },

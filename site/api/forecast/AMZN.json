@@ -728,6 +728,93 @@
    "links": []
   },
   {
+   "item": "무엇으로 버는가",
+   "state": "확인",
+   "note": "2026년 3분기 AWS 매출은 460억 달러로 39% 늘었고 영업이익 178억 달러를 냈다. 북미는 1,129억 달러(6% 증가, 영업이익 87억 달러), 국제는 431억 달러(5% 증가, 영업이익 16억 달러)였다. 매출 규모는 북미 소매가 가장 크지만 이익은 AWS가 절반 넘게 낸다. 소매 이익이 늘어난 것도 분명한 호재이나, 앞으로 한 해의 숫자는 AWS 성장이 이어지는지에 가장 크게 달렸다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Amazon (about Amazon)",
+     "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+    }
+   ]
+  },
+  {
+   "item": "기술과 제품",
+   "state": "확인",
+   "note": "AWS는 re:Invent에서 Trainium3와 짝을 이뤄 추론을 빠르게 하는 새 칩 Trainium3SR을 제한 미리보기로 내놓았고, Trainium4는 2027년 하반기에 나온다고 밝혔다. 또 14초마다 AI 칩 하나를 설치하며 200만개의 Nvidia GPU를 2년 동안 더 들이겠다고 했다. 자체 칩으로 추론까지 한 벌을 갖추면 외부 의존이 줄어 AWS의 원가와 이익률에 유리하다. 다만 제한 미리보기 단계라 당장 매출에 보태는 몫은 작고, 본격 기여는 다음 세대 칩의 일정을 지키는지에 달렸다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Data Center Knowledge",
+     "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr"
+    }
+   ]
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인",
+   "note": "Jassy의 주주서한에 따르면 AWS는 2025년에 3.9GW의 전력 용량을 더했고 2027년 말까지 총 용량을 두 배로 늘릴 예정이지만, 용량 부족으로 채우지 못한 수요가 남아 있다. Trainium2는 대부분 판매됐고 Trainium3는 거의 다 예약됐다. 수요가 공급을 앞선다. 당분간 AWS 매출은 수요가 아니라 증설 속도가 정하므로 전력과 칩이 들어오는 만큼 매출로 옮겨질 가능성이 크다. 다만 증설이 늦으면 제약받은 고객이 다른 클라우드로 옮길 위험도 있다. Amazon은 연말 분기 매출을 2,400억에서 2,470억 달러(12%에서 16% 증가), 영업이익을 285억에서 335억 달러로 내다봤고, 광고 매출은 십 %대 후반 증가를 예상했다. 2026년 10월 회사 발표 기준이다. 회사 전망은 성장이 직전 분기와 비슷하거나 빨라진다는 쪽이다. 명절 수요가 소매를 받치고 AWS는 용량이 허용하는 만큼 늘 것이다. 구간이 넓은 만큼 소비 위축이나 메모리 부족이 하단을 끌어내릴 수 있다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Network World",
+     "url": "https://www.networkworld.com/article/4157477/ai-demand-is-so-high-aws-customers-are-trying-to-buy-out-its-entire-capacity.html"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Amazon (about Amazon)",
+     "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+    }
+   ]
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인",
+   "note": "ACSI 2026 조사에서 Amazon은 온라인 소매 82점으로 Nordstrom, Chewy와 공동 1위이며 전년보다 1% 내렸다. 배송 품질 83, 반품 용이성 80은 올해 처음 잰 항목이고 회사별 격차가 15에서 20점에 이른다. 만족도는 높은 수준이지만 한 점 내려간 것은 경쟁사가 따라붙는다는 신호다. 배송과 반품은 새로 측정되고 회사별 격차가 큰 항목이라, 여기서 우위를 지키는 것이 재구매와 Prime 유지의 핵심이다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "ACSI (American Customer Satisfaction Index)",
+     "url": "https://theacsi.org/news-and-resources/press-releases/2026/01/27/press-release-retail-and-consumer-shipping-study-2026"
+    }
+   ]
+  },
+  {
+   "item": "경쟁",
+   "state": "확인",
+   "note": "Synergy Research에 따르면 2026년 3분기 세계 클라우드 인프라 지출은 1,677억 달러로 55% 늘었고 Amazon 점유율은 26%로 1위다. Microsoft 19%, Google 16%가 뒤따르며 이 둘은 Amazon보다 훨씬 빠르게 자라고 있다. AWS는 규모로 1위지만 경쟁사 성장률이 더 높다는 점은 신경 쓰이는 대목이다. 그래도 시장 전체가 빠르게 커지고 있어 점유율이 조금 내려도 매출은 늘 수 있고, 변수는 용량이 풀리는 속도다. PYMNTS Intelligence 집계로 2026년 둘째 분기 미국 소매 지출에서 Amazon 비중은 9.6%로 역대 최고이고 Walmart는 7.5%로 내려갔다. 식품·식료품은 Walmart 21%, Amazon 3%이며 의류는 Amazon 17.8%, Walmart 6%다. 주문해서 받는 구매가 늘수록 Amazon에 유리한 흐름이고 의류와 가구에서는 Walmart를 앞선다. 식료품은 여전히 Walmart의 자리여서, Amazon의 식료품 확대가 다음 시험대다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "TechInsights (Synergy Research Group)",
+     "url": "https://www.techinsights.com/node/61958"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Talk Business & Politics",
+     "url": "https://talkbusiness.net/2026/09/amazon-leads-u-s-retail-spending-share-lags-walmart-for-grocery-share/"
+    }
+   ]
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인",
+   "note": "Amazon은 2026년 현금 설비투자를 약 2,200억 달러로 계속 예상하며, 최근 12개월 잉여현금흐름은 424억 달러 유출이다. Jassy는 AWS 성장률이 2027년과 2028년에 40%를 넘을 것으로 내다봤다. 투자한 만큼 수요가 따라오는지를 경영진이 스스로 숫자로 걸어 둔 셈이다. 지금은 AWS 성장이 가속해 투자가 정당화되지만, 성장이 기대에 못 미치면 잉여현금흐름 유출이 부담으로 돌아온다. Amazon은 Leo 위성 1,600기 넘게(전체의 절반)를 2026년 기한까지 쏘아야 했으나 발사 로켓 사정으로 지키지 못했고, FCC가 이 중간 목표를 면제했다. 전체 3,232기는 2029년까지 궤도에 올려야 한다. 약속한 발사 속도를 지키지 못한 사례이고, 기한을 푸는 대가로 우선권도 잃었다. 서비스를 시작하더라도 Leo가 회사 숫자를 움직이기까지는 멀며, 발사 차질이 겹치면 투자만 늘 위험이 있다.",
+   "links": [
+    {
+     "at": "2027-01-02",
+     "source": "Amazon (about Amazon)",
+     "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report"
+    },
+    {
+     "at": "2027-01-02",
+     "source": "Engadget",
+     "url": "https://engadget.com/2190255/fcc-relaxes-amazon-leo-satellite-launch-deadline"
+    }
+   ]
+  },
+  {
    "item": "산업 동향",
    "state": "확인",
    "note": "최근 14일 빅테크·플랫폼 산업 보도 65건 가운데 어조가 밝은 것은 7건, 어두운 것은 1건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 14%입니다.",
@@ -796,6 +883,137 @@
      "at": "",
      "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
      "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+    }
+   ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": [
+    {
+     "part": "sells",
+     "fact": "2026년 3분기 AWS 매출은 460억 달러로 39% 늘었고 영업이익 178억 달러를 냈다. 북미는 1,129억 달러(6% 증가, 영업이익 87억 달러), 국제는 431억 달러(5% 증가, 영업이익 16억 달러)였다.",
+     "read": "매출 규모는 북미 소매가 가장 크지만 이익은 AWS가 절반 넘게 낸다. 소매 이익이 늘어난 것도 분명한 호재이나, 앞으로 한 해의 숫자는 AWS 성장이 이어지는지에 가장 크게 달렸다.",
+     "name": "Amazon.com Announces Third Quarter Results",
+     "publisher": "Amazon (about Amazon)",
+     "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "4bf8186ca23e"
+    }
+   ]
+  },
+  {
+   "part": "기술과 제품",
+   "items": [
+    {
+     "part": "tech",
+     "fact": "AWS는 re:Invent에서 Trainium3와 짝을 이뤄 추론을 빠르게 하는 새 칩 Trainium3SR을 제한 미리보기로 내놓았고, Trainium4는 2027년 하반기에 나온다고 밝혔다. 또 14초마다 AI 칩 하나를 설치하며 200만개의 Nvidia GPU를 2년 동안 더 들이겠다고 했다.",
+     "read": "자체 칩으로 추론까지 한 벌을 갖추면 외부 의존이 줄어 AWS의 원가와 이익률에 유리하다. 다만 제한 미리보기 단계라 당장 매출에 보태는 몫은 작고, 본격 기여는 다음 세대 칩의 일정을 지키는지에 달렸다.",
+     "name": "AWS Fills AI Chip Gap with Trainium3SR",
+     "publisher": "Data Center Knowledge",
+     "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "d64468da41ca"
+    }
+   ]
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": [
+    {
+     "part": "demand",
+     "fact": "Jassy의 주주서한에 따르면 AWS는 2025년에 3.9GW의 전력 용량을 더했고 2027년 말까지 총 용량을 두 배로 늘릴 예정이지만, 용량 부족으로 채우지 못한 수요가 남아 있다. Trainium2는 대부분 판매됐고 Trainium3는 거의 다 예약됐다.",
+     "read": "수요가 공급을 앞선다. 당분간 AWS 매출은 수요가 아니라 증설 속도가 정하므로 전력과 칩이 들어오는 만큼 매출로 옮겨질 가능성이 크다. 다만 증설이 늦으면 제약받은 고객이 다른 클라우드로 옮길 위험도 있다.",
+     "name": "AI demand is so high, AWS customers are trying to buy out its entire capacity",
+     "publisher": "Network World",
+     "url": "https://www.networkworld.com/article/4157477/ai-demand-is-so-high-aws-customers-are-trying-to-buy-out-its-entire-capacity.html",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "7f58d768c8b8"
+    },
+    {
+     "part": "demand",
+     "fact": "Amazon은 연말 분기 매출을 2,400억에서 2,470억 달러(12%에서 16% 증가), 영업이익을 285억에서 335억 달러로 내다봤고, 광고 매출은 십 %대 후반 증가를 예상했다. 2026년 10월 회사 발표 기준이다.",
+     "read": "회사 전망은 성장이 직전 분기와 비슷하거나 빨라진다는 쪽이다. 명절 수요가 소매를 받치고 AWS는 용량이 허용하는 만큼 늘 것이다. 구간이 넓은 만큼 소비 위축이나 메모리 부족이 하단을 끌어내릴 수 있다.",
+     "name": "Amazon.com Announces Third Quarter Results (Financial Guidance)",
+     "publisher": "Amazon (about Amazon)",
+     "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "83e504e848fc"
+    }
+   ]
+  },
+  {
+   "part": "고객 반응",
+   "items": [
+    {
+     "part": "people",
+     "fact": "ACSI 2026 조사에서 Amazon은 온라인 소매 82점으로 Nordstrom, Chewy와 공동 1위이며 전년보다 1% 내렸다. 배송 품질 83, 반품 용이성 80은 올해 처음 잰 항목이고 회사별 격차가 15에서 20점에 이른다.",
+     "read": "만족도는 높은 수준이지만 한 점 내려간 것은 경쟁사가 따라붙는다는 신호다. 배송과 반품은 새로 측정되고 회사별 격차가 큰 항목이라, 여기서 우위를 지키는 것이 재구매와 Prime 유지의 핵심이다.",
+     "name": "Retail and Consumer Shipping Study 2026",
+     "publisher": "ACSI (American Customer Satisfaction Index)",
+     "url": "https://theacsi.org/news-and-resources/press-releases/2026/01/27/press-release-retail-and-consumer-shipping-study-2026",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "8111c2c2f8be"
+    }
+   ]
+  },
+  {
+   "part": "경쟁",
+   "items": [
+    {
+     "part": "rival",
+     "fact": "Synergy Research에 따르면 2026년 3분기 세계 클라우드 인프라 지출은 1,677억 달러로 55% 늘었고 Amazon 점유율은 26%로 1위다. Microsoft 19%, Google 16%가 뒤따르며 이 둘은 Amazon보다 훨씬 빠르게 자라고 있다.",
+     "read": "AWS는 규모로 1위지만 경쟁사 성장률이 더 높다는 점은 신경 쓰이는 대목이다. 그래도 시장 전체가 빠르게 커지고 있어 점유율이 조금 내려도 매출은 늘 수 있고, 변수는 용량이 풀리는 속도다.",
+     "name": "Global Cloud Market Reaches $167.7 Billion in Q3 as Growth Hits 55%",
+     "publisher": "TechInsights (Synergy Research Group)",
+     "url": "https://www.techinsights.com/node/61958",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "a00f2d435de1"
+    },
+    {
+     "part": "rival",
+     "fact": "PYMNTS Intelligence 집계로 2026년 둘째 분기 미국 소매 지출에서 Amazon 비중은 9.6%로 역대 최고이고 Walmart는 7.5%로 내려갔다. 식품·식료품은 Walmart 21%, Amazon 3%이며 의류는 Amazon 17.8%, Walmart 6%다.",
+     "read": "주문해서 받는 구매가 늘수록 Amazon에 유리한 흐름이고 의류와 가구에서는 Walmart를 앞선다. 식료품은 여전히 Walmart의 자리여서, Amazon의 식료품 확대가 다음 시험대다.",
+     "name": "Amazon leads U.S. retail spending share, lags Walmart for grocery share",
+     "publisher": "Talk Business & Politics",
+     "url": "https://talkbusiness.net/2026/09/amazon-leads-u-s-retail-spending-share-lags-walmart-for-grocery-share/",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "fc9c63201ac6"
+    }
+   ]
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": [
+    {
+     "part": "boss",
+     "fact": "Amazon은 2026년 현금 설비투자를 약 2,200억 달러로 계속 예상하며, 최근 12개월 잉여현금흐름은 424억 달러 유출이다. Jassy는 AWS 성장률이 2027년과 2028년에 40%를 넘을 것으로 내다봤다.",
+     "read": "투자한 만큼 수요가 따라오는지를 경영진이 스스로 숫자로 걸어 둔 셈이다. 지금은 AWS 성장이 가속해 투자가 정당화되지만, 성장이 기대에 못 미치면 잉여현금흐름 유출이 부담으로 돌아온다.",
+     "name": "Amazon.com Announces Third Quarter Results",
+     "publisher": "Amazon (about Amazon)",
+     "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "b6e691298d4e"
+    },
+    {
+     "part": "boss",
+     "fact": "Amazon은 Leo 위성 1,600기 넘게(전체의 절반)를 2026년 기한까지 쏘아야 했으나 발사 로켓 사정으로 지키지 못했고, FCC가 이 중간 목표를 면제했다. 전체 3,232기는 2029년까지 궤도에 올려야 한다.",
+     "read": "약속한 발사 속도를 지키지 못한 사례이고, 기한을 푸는 대가로 우선권도 잃었다. 서비스를 시작하더라도 Leo가 회사 숫자를 움직이기까지는 멀며, 발사 차질이 겹치면 투자만 늘 위험이 있다.",
+     "name": "FCC relaxes Amazon's satellite internet deadline",
+     "publisher": "Engadget",
+     "url": "https://engadget.com/2190255/fcc-relaxes-amazon-leo-satellite-launch-deadline",
+     "by": "amzn_biz",
+     "on": "2027-01-02",
+     "h": "d6ca28533be8"
     }
    ]
   }

@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T16:03+09:00",
+ "at": "2027-01-02T12:06+09:00",
  "fin": {
   "quarterlyInventory": [
    [
@@ -358,7 +358,7 @@
  },
  "news": {
   "오너 활동": {
-   "n": 6,
+   "n": 5,
    "links": [
     {
      "at": "2026-12-31T10:48+00:00",
@@ -381,6 +381,11 @@
    "n": 5,
    "links": [
     {
+     "at": "2027-01-01T02:01+00:00",
+     "source": "IndexBox",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPWlRfdnN3ZFd0YWNUemttY2pLcWN5Y0hOTFpaZVFteVNVdWJxWWR5bWJTRDdtRXFMeUVCT0ZLRE1YQ2FhTE00d3dveUdMbUVuVkZYUmowbzlDZFd4SWpsSEctTmRpRU1JMWF3eWhOdlR6VjRJN2pOVHppUDhaS1lRRTFFRGpGVjVpWmZCS2VjZ0N6bUtIMjFKWGpIZHp6UXpRVGVhaGdhTnJaVjJvdkdBeGpaeHpFeEtwNjRWWGZhZ2h2U3JvNkhQLTdhb09ZeXI1bkNldW9DdVk4NUpNVTlN?oc=5"
+    },
+    {
      "at": "2026-12-28T11:31+00:00",
      "source": "Yahoo Finance",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZllRQno5T09sWUxBTjQycWN3Zlp3aUhETXFzWFA1RmNFbVFhY0pqNGxIMDVNNjFQdGhiOFZjNmdzTHloaFhnOHhvV1Q2eGEzNjZSWDZxZVM1ZVZtV0dIb1hldWtVZlk2STMycktWNnk4YWhrcFlqNUk0Z2hoZnl5OGYtRXJEYm4xWkllRWpEcmlSakxh?oc=5"
@@ -389,33 +394,29 @@
      "at": "2026-12-28T09:17+00:00",
      "source": "Straits Research",
      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPb2ZlSURrYzJRbG81Y3g1Y1ozN01NT3FLMEM3enI3dG9MaHdnRHhPOHVJS1piTHdjN2Nab2hKcDJIYXNzdUVROXY4UkctTmZ2VV82bjZncWU3ajhTZFI4YkdLc3hNVjhkXzc5RW9vNjY4VFBVSWNVSFB2bXg4NGJha1Fn?oc=5"
-    },
-    {
-     "at": "2026-12-23T19:04+00:00",
-     "source": "Oui Speak Fashion",
-     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1XZUE4MWN4QTFhajY3S0hxRklxWEJ2eS0wRlRLY09hUUExSktSRnVDVmxwMHZROUN3OHB5c3MxcGtoTXI1ck1sd1ZMZUVfTXBTNlFDZnFTQTNzbnQwQ1RHWW9n?oc=5"
     }
    ]
   },
   "신기술·산업": {
-   "n": 2,
+   "n": 1,
    "links": [
     {
-     "at": "2026-12-29T08:00+00:00",
+     "at": "2026-12-30T12:54+00:00",
      "source": "yespress.io",
      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFB4Tng2NEp0Qk1tcHZ1RmE4WEh4eExJX1Y5elVsV1pUNVozNkZhQ2NrMnhDZjBrb29maExycmFNZk1LQQ?oc=5"
-    },
-    {
-     "at": "2026-12-18T08:00+00:00",
-     "source": "Webull",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1JZnpwWl9IT0FnREw4SUphbFJGWmJoVU8xV2hHWDhDX0ZydUZDWkw3WnZsamtwb2M0VUVIS3JtS3lodW9oQTVlWUVQVlZ6Q1p0ZGw3cTBSdDM?oc=5"
     }
    ]
   },
   "규제·소송": {
-   "n": 0,
-   "links": []
+   "n": 1,
+   "links": [
+    {
+     "at": "2027-01-01T07:29+00:00",
+     "source": "Luxus Plus",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVzJyV2JCdVc5NnppVWJ0bDExUFNVRHMyTy1ybmNkMm95eHpSRTlzNVBkV3lYV2RmWDRhc3NvRXNmVmdYWWVYRVY4WGRxVGJLbGVnN3g5Q3dNcFBzLUJRMjNSOS1ybExxYWVJbDlpemhpcGdiRm5EdUYtZFlQMjlEaV94b0I4MmRBSS1TWG1mdjY0dzlFQlNTZDF2RWswMm9JTUk4OGxaWTBkSWlBT3J5UlZ5SnJJYUU2czFhbm1mVmNqeTRBLWt4TjQ1cWNGNGhfNnpVdVBuVkxPTThk?oc=5"
+    }
+   ]
   }
  },
- "news_n": 69
+ "news_n": 63
 }

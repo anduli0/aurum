@@ -673,7 +673,7 @@
   {
    "item": "신기술·산업",
    "state": "확인",
-   "note": "연구개발비 104억 달러, 매출의 16.7%. 최근 14일 관련 보도 11건을 분류했다.",
+   "note": "연구개발비 104억 달러, 매출의 16.7%. 최근 14일 관련 보도 10건을 분류했다.",
    "links": [
     {
      "at": "2026-12-30T18:15+00:00",
@@ -695,7 +695,7 @@
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "2026년 9월 분기 매출 166억 달러, 1년 전보다 0% 줄었다. 최근 14일 관련 보도 12건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "2026년 9월 분기 매출 166억 달러, 1년 전보다 거의 그대로다. 최근 14일 관련 보도 10건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-31T11:39+00:00",
@@ -703,21 +703,57 @@
      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSFFjU0Q0WjdndDR0NGFKOHNLeUlITDVUX0lBR2tSMGMxcHRNLWkxOTA2VzRTYzFjSFh0N0hkTTh1REFIY0MteUdGazhxdDFHSlJzcjZtd2RUelphUjdQQzdHZ0RZejRwX0g4THJJQVRycnF1NTVFcjZnMVVUQVVha3JtTWRYQWZ3X1ZaYUdYbWV0Si01eFdxWU9xdEtjZXBRWGtMUHFZdklsd21RSUxrYWtFLUs?oc=5"
     },
     {
+     "at": "2026-12-30T08:00+00:00",
+     "source": "StockInvest.us",
+     "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE4yV1p4RHQ0SlU1cmdObkY2M29ncmlHR2d6Y2tzNFl0bi1aeG9nU2ZzOThpdGNfd3RsRlNQZUIxWnlqd2hsd1VF?oc=5"
+    },
+    {
      "at": "2026-12-29T11:48+00:00",
      "source": "Trefis",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVjBqbFVSdnFYSUZjZUlxZ1labVBmcXJ1RUNFY200Z3pKaFA4TnpDTjc2cHFzU1pEaTQ2enREYVFPVHdWUzJfWFNteU42OUU1LW5oOU1PMm1qVnhBNFRzd0l4dzY5el9scFZ6ZnJuRXk3M0RYVEZYV3BGVzhUNXhfVDVOcjBwVzFxbFRsT2FfczV2ckVheWZPRTMtNmV6Mk1Hd0N0R0dWVGk3YkE?oc=5"
-    },
-    {
-     "at": "2026-12-27T08:00+00:00",
-     "source": "24/7 Wall St.",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTUJPYTlsQlljbXN0V2YxbzN0eUhJVk5ZaHZLeDR5cVBSb1VtbXA2bng2eDgxSkRiUklNWDRmazI0U3R1TGh2aTFOVi1PZUhIb0xjcGlPNG1yZEhzT1FiaDBzNllqbzZQVzFyOGhTUFEzRV9nbHNhMVlOb005M2p3cUhRdDI4MUpNeUtSN29tcVg?oc=5"
     }
    ]
   },
   {
    "item": "공시·트렌드",
    "state": "일부 확인",
-   "note": "공시 원문은 미연동이다. 최근 14일 보도 61건으로 흐름만 봤다.",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 55건으로 흐름만 봤다.",
+   "links": []
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "신약과 임상",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "경쟁",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
    "links": []
   },
   {
@@ -779,6 +815,32 @@
      "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm"
     }
    ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": []
+  },
+  {
+   "part": "신약과 임상",
+   "items": []
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": []
+  },
+  {
+   "part": "고객 반응",
+   "items": []
+  },
+  {
+   "part": "경쟁",
+   "items": []
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",

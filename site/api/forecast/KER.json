@@ -707,13 +707,8 @@
   {
    "item": "오너 활동",
    "state": "일부 확인",
-   "note": "최근 14일 관련 보도 64건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "note": "최근 14일 관련 보도 62건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
    "links": [
-    {
-     "at": "2026-12-31T22:38+00:00",
-     "source": "Reuters",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdmE3eGRpZHFvWXVoNVUwam1mc0pyLTlyVjdjQ1FBbkJudXNZMHdHOG5SaVNyUlh1ZWcyQnJWT0QyTDdlVUVkRW5iSndTV25razdHOXY5TU5zcm1ZUHRNdld2Ym54UzMtRnBRUDRsaWZld3VhYnNUS3RCS25vUTdmR2tHcEN5T0NYN3FuWkV6R3U3bEFOZjB4VkdQNm8xSXk5NFlUZ0ZhemtSWDdMTW80UUYwd2Foc0Fjal9hSw?oc=5"
-    },
     {
      "at": "2026-12-31T19:18+00:00",
      "source": "The American Bazaar",
@@ -723,6 +718,11 @@
      "at": "2026-12-31T17:21+00:00",
      "source": "Arise News",
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPUDAzS01PZnk1YVlrenB0YXgtcl9JSG4xb0g5aUlHYmFxSDN4VzhBUXR5TkJ6THNJeUpzbVJwME9DdVYxOEozcmhLYjMyZzIycGg1RDJuZjN0SjlHUnpYRVh5ajRiY3RSWEkzRHJkTWx6U19EakJDclBOUEttMFRnTy1xdXlHRUd1WDdCLTFPZ19obklHMGRaeFVKUl9nQQ?oc=5"
+    },
+    {
+     "at": "2026-12-31T15:55+00:00",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQdmE3eGRpZHFvWXVoNVUwam1mc0pyLTlyVjdjQ1FBbkJudXNZMHdHOG5SaVNyUlh1ZWcyQnJWT0QyTDdlVUVkRW5iSndTV25razdHOXY5TU5zcm1ZUHRNdld2Ym54UzMtRnBRUDRsaWZld3VhYnNUS3RCS25vUTdmR2tHcEN5T0NYN3FuWkV6R3U3bEFOZjB4VkdQNm8xSXk5NFlUZ0ZhemtSWDdMTW80UUYwd2Foc0Fjal9hSw?oc=5"
     }
    ]
   },
@@ -735,7 +735,7 @@
   {
    "item": "가이던스와 실적",
    "state": "일부 확인",
-   "note": "분기 수치는 제공처에 없다. 최근 14일 관련 보도 3건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "note": "분기 수치는 제공처에 없다. 최근 14일 관련 보도 4건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
    "links": [
     {
      "at": "2026-12-31T02:11+00:00",
@@ -758,6 +758,42 @@
    "item": "공시·트렌드",
    "state": "일부 확인",
    "note": "공시 원문은 미연동이다. 최근 14일 보도 100건으로 흐름만 봤다.",
+   "links": []
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "신제품과 브랜드",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "경쟁",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
+   "links": []
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인 못 함",
+   "note": "사업 담당이 아직 원문으로 확인하지 못했다.",
    "links": []
   },
   {
@@ -843,6 +879,32 @@
      "url": "https://fred.stlouisfed.org/series/RSAFS"
     }
    ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": []
+  },
+  {
+   "part": "신제품과 브랜드",
+   "items": []
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": []
+  },
+  {
+   "part": "고객 반응",
+   "items": []
+  },
+  {
+   "part": "경쟁",
+   "items": []
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": []
   }
  ],
  "next_event": "미확인 (실적 일정 제공처 미연동)",
