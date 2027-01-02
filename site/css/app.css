@@ -890,3 +890,4 @@ h1.title.doc { max-width: 860px; font-size: 34px; font-weight: 700; line-height:
 .tp .op.up.max { background: #c5352a; color: #fff; } .tp .op.down.max { background: #1b5fc4; color: #fff; } td.max { font-weight: 800; }
 .pk { display: inline-flex; gap: 8px; align-items: center; } .pk:not(:has(button:not([hidden]))) { display: none; } .pk #play { min-width: 122px; } @media (max-width: 640px) { .timebar .pk { order: 1; flex: 1 1 100%; justify-content: center; gap: 14px; } .timebar .pk ~ :not([data-m]) { order: 2; } }
 .share { margin-left: auto; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 50%; background: #fff; color: var(--acc); } .share svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .share + [role=status] { flex: none; }
+.btn + .share { margin-left: 0; }

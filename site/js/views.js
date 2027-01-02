@@ -324,6 +324,9 @@ function md(src, sources) {
   return out.join('');
 }
 
+// 안드로이드의 카카오톡 같은 앱 안에서 열었을 때: 설치한 AURUM으로, 없으면 쓰던 브라우저로 넘긴다. 아이폰은 링크로 홈 화면 앱을 여는 길을 열어 두지 않았다
+const toApp = id => { const u = new URL(`api/share/${id}.html`, location.href.split('#')[0]);
+  return /Android/.test(navigator.userAgent) && /KAKAOTALK|; wv\)/i.test(navigator.userAgent) ? `<a class="btn" style="margin-left:auto" href="intent://${u.host}${u.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(u.href)};end">앱으로 열기</a>` : ''; };
 export async function viewReport(main, id) {
   let r, uni, S;
   try { [r, uni] = await Promise.all([api(`reports/${id}.json`), api('universe.json')]); } catch (e) {
@@ -339,7 +342,7 @@ export async function viewReport(main, id) {
   html = html.replace(/(<td class=""><a [^>]+>)([^<(\u2060]+)\u2060\(([A-Z]+)\)<\/a>/g, '$1$2<small>$3</small></a>'); // 표의 첫 칸은 이름 아래에 약호를 둔다
   main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.published_at)} ${hhmm(r.published_at)} 발행</div>
     <h1 class="title doc">${esc(keep(r.title))}</h1>
-    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}<button class="share" id="share" aria-label="이 리포트 공유"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M8 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-2"/></svg></button></div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}${toApp(r.id)}<button class="share" id="share" aria-label="이 리포트 공유"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M8 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-2"/></svg></button></div>
     <div class="stamps" data-replay role="button" tabindex="0" aria-label="도장을 누르면 보고 장면을 재생합니다" style="cursor:pointer">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : a.result === '반려' ? '반려' : roleOf(a.step, r.kind)}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
     ${r.approval.some(a => a.talk || a.changes) ? `<details class="acc" style="margin-top:16px"><summary><b>결재 기록</b><span class="muted small">오간 의견과 고친 곳 ${r.approval.reduce((n, a) => n + (a.changes?.length || 0), 0)}건</span></summary><p style="padding:14px 16px 0;margin:0"><button class="btn on" id="rec">▶ 보고 녹화 보기</button></p>${signLog(r, S)}</details>` : ''}
     <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div id="tgt">${targetBox(fc, '3m')}</div><table class="t"><tr><th>시점</th><th class="n">목표가</th><th class="n">현재가 대비</th><th class="n">의견</th><th class="n">10% 범위</th></tr>${fc.horizons.filter(x => x.median != null).map(x => `<tr><td style="white-space:nowrap">${esc(x.label)}</td><td class="n"><b>${price(x.median, fc.currency)}</b></td><td class="n">${chg(x.chg)}</td><td class="n ${opc(x.call)}">${x.call || "–"}</td><td class="n">${x.near["10"][2]}%</td></tr>`).join("")}</table><p class="small faint">목표가와 차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}
