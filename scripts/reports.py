@@ -81,14 +81,6 @@ def one_day(name, c):
              f"{name}의 이날 움직임 {last:+.1f}%는 최근 20거래일 하루 평균 변동폭 {avg:.1f}%의 {abs(last) / avg if avg else 0:.1f}배다. 최근 {len(w) - 1}거래일 동안 다음 날도 같은 방향으로 움직인 비율은 {same}%였다. 하루의 움직임만으로 추세를 말하지 않는다.", "다음 날도 같은 방향으로 움직인 비율"]]
 
 
-def said():
-    """담당자가 원문을 읽고 자기 말로 옮긴 발언 (data/voices/decide/said.json: {이름: [{at, said, url}]}). 사흘 안의 것, 공개 주소가 있는 것만 쓴다."""
-    from common import DATA
-    since = (now_kst() - dt.timedelta(days=3)).date().isoformat()
-    d = read_json(DATA / "voices" / "decide" / "said.json") or {}
-    return {k: [x for x in v if isinstance(x, dict) and str(x.get("url", "")).startswith("https://") and str(x.get("at", ""))[:10] >= since and len(str(x.get("said", ""))) >= 12][:3] for k, v in d.items() if isinstance(v, list)}
-
-
 def research_notes(day):
     """연구실장이 쓴 연구 노트를 보고 절차에 올린다: 연구소 부소장 검토, 연구소장 결재. 글은 에이전트가 쓴 그대로다."""
     import agents
@@ -187,16 +179,22 @@ def note(s, bt, peers, vo, all_rank=None):
                      "30% 범위에 든 비율이 30%보다 높을수록 범위를 잡은 것보다 정확했다는 뜻이다. "
                      + (f"반면 12개월 적중률 {t12['hit']}%는 기간이 겹쳐 독립 표본이 {t12['n_eff']:.0f}개에 불과하므로 큰 의미를 두기 어렵다. " if t12.get("n") and t12["n_eff"] < 5 else "")
                      + "그동안 이어진 상승장이 적중률을 끌어올렸을 가능성도 있다.")
-    ev = evidence.paragraph(s, 3 + any(t in v["tickers"] and v["topics"] for v in (vo or {}).get("people", [])))  # 재무제표에서 확인한 것. 자료가 없으면 뺀다
+    import statements
+    talk = [(name, x) for name, L in statements.load().items() for x in L if t in x["hits"]][:3]  # 이 종목에 닿는 주요 인사의 말
+    who_ = [] if talk else [v for v in (vo or {}).get("people", []) if t in v["tickers"] and v["topics"]]
+    v_src = [{"n": 3 + k, "name": "발언 원문", "what": f"{name} · {x['at']}", "url": x["url"]} for k, (name, x) in enumerate(talk)] or ([{"n": 3, "name": "Google 뉴스 검색", "what": "보도 건수와 주제 분류", "url": "https://news.google.com/"}] if who_ else [])
+    ev = evidence.paragraph(s, 3 + len(v_src))  # 재무제표에서 확인한 것. 자료가 없으면 뺀다
     M_ = evidence.metrics(t) or {}
     fin_h = ", ".join([f"매출 {abs(M_['rev_g']):.0f}% {'증가' if M_['rev_g'] >= 0 else '감소'}"] * (M_.get("rev_g") is not None) + [f"영업이익률 {M_['opm']:.1f}%"] * ("opm" in M_))
     ev_sec = f"## #. 실적과 재무{': ' + fin_h if fin_h else ''}\n{ev[0]}\n\n" if ev else ""
-    who_ = [v for v in (vo or {}).get("people", []) if t in v["tickers"] and v["topics"]]
     hand = coach.style(s["senior"])  # 비중과 차례는 작성자의 성향과 회사의 특성을 따른다 (오너: 사업이 꼭 중심일 필요는 없다)
-    biz, biz_src = business.section(s, 3 + bool(who_) + len(ev[1] if ev else []), hand)  # 사업 담당이 원문으로 확인한 것
+    biz, biz_src = business.section(s, 3 + len(v_src) + len(ev[1] if ev else []), hand)  # 사업 담당이 원문으로 확인한 것
     thesis = business.point(s)
     biz_sec = f"## #. 투자 포인트{': ' + thesis if thesis else ''}\n{biz or '사업 담당이 아직 원문으로 확인한 것이 없다. 무엇을 팔아 버는지, 기술과 제품, 수요와 공급, 고객 반응, 경쟁, 경영진의 추진력은 이 노트의 근거에 들어 있지 않다.'}\n\n"
     voice = ""
+    if talk:
+        voice = f"## #. 주요 인사의 말: {talk[0][1]['claim'].rstrip('.')}\n" + "\n\n".join(
+            f"{name}({x['power']}, {x['did']}): {x['said'].rstrip('.')} [{3 + k}]. {x['power_why'].rstrip('.')}. {x['reach'].rstrip('.')}. 이 종목에는 { {'up': '도움이 되는', 'down': '부담이 되는', 'mixed': '엇갈리는'}[x['hits'][t]]} 말로 본다." for k, (name, x) in enumerate(talk)) + "\n\n"
     if who_:
         voice = "## #. 경영진 보도 점검\n" + " ".join(
             f"최근 이틀 동안 {v['name']} 관련 보도는 {v['n']}건이었고, 가장 많이 다뤄진 주제는 {josa(v['topics'][0]['topic'], '이었다', '였다')}({v['topics'][0]['share']}%) [3]." for v in who_) + \
@@ -261,8 +259,7 @@ def note(s, bt, peers, vo, all_rank=None):
     body = f"{summary}\n\n" + "".join(SEC[k] for k in dict.fromkeys((*first, *SEC))) + tail_ + """## 출처
 """
     src = [{"n": 1, "name": "Yahoo Finance", "what": f"{nm} 일봉", "url": px["source"]}, {"n": 2, "name": "Yahoo Finance", "what": "지수·금리·유가 일봉", "url": "https://finance.yahoo.com/markets/"}]
-    if voice:
-        src.append({"n": 3, "name": "Google 뉴스 검색", "what": "보도 건수와 주제 분류", "url": "https://news.google.com/"})
+    src += v_src
     if ev:
         src += ev[1]
     src += biz_src
@@ -372,92 +369,67 @@ def macro_rep(stocks):
                    [s["ticker"] for s, _ in B[:3]], [], "ce", facts=one_day("S&P 500", m["SPX"]["c"]))  # 거시과장이 쓰고 그 라인의 수석 이코노미스트가 검토와 결재를 한다
 
 
-READ = {  # 주제별로 '무엇을 노린 말인가'를 볼 때 던지는 질문과 확인 신호. 해석은 모두 가설(등급 C)
-    "금리·연준": ("금리 이야기는 시장보다 연준을 향한 압박이거나, 자기 정책의 비용을 돌리는 말일 수 있다", "발언 뒤 10년물 금리가 실제로 같은 방향으로 움직였는지"),
-    "관세·무역": ("관세 언급은 시행 예고라기보다 협상 카드일 때가 있다", "공식 문서와 시행일이 나왔는지, 말로만 끝났는지"),
-    "반도체·수출통제": ("공급자는 규제의 피해를, 정책 쪽은 안보를 앞세운다. 어느 쪽 말인지에 따라 뜻이 반대가 된다", "허가 대상 품목 목록이 바뀌었는지"),
-    "AI 안전": ("안전을 강조하는 말은 규칙을 먼저 정하려는 포석이자 경쟁사와의 차별화일 수 있다", "같은 시기에 규제안 의견서나 제품 정책이 바뀌었는지"),
-    "규제·소송·청문회": ("청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다", "일정과 요구 자료, 합의 여부"),
-    "자금·상장·지분": ("지분과 자금 이야기가 늘면 조달이나 지배구조 변화가 가까울 수 있다", "공시로 확인되는 수량과 가격"),
-    "전력·데이터센터": ("전력 부족을 말하는 것은 투자 확대의 명분이자 지연의 사전 설명일 수 있다", "설비투자 계획과 실제 집행액의 차이"),
-    "제품·기술": ("출시 일정 언급은 기대 관리일 수 있다. 날짜가 빠진 말은 약한 약속이다", "날짜와 가격이 붙은 공식 발표가 뒤따르는지"),
-    "우주·위성": ("발사와 위성 이야기는 정부 계약과 상장 기대에 함께 걸려 있다", "계약 공고와 발사 허가"),
-    "고용·일자리": ("일자리 발언은 비용 절감의 예고일 수도, 정치권을 달래는 말일 수도 있다", "채용 공고와 인력 공시"),
-    "안보·전쟁": ("안보를 앞세운 말은 정부 예산을 겨냥할 때가 많다", "예산안과 계약 규모"),
-    "중국": ("중국 언급은 매출 위험의 고백이거나 규제 완화 요청일 수 있다", "지역별 매출과 허가 결과"),
-}
-
-
-FED = ("연준 인사의 말은 다음 회의의 표 계산을 미리 보여 주는 신호일 수 있다. 같은 사람이 지난번에 쓴 표현과 달라진 곳을 본다", "다음 회의의 점도표와 의사록 문구")
-
-
 def voices_rep(stocks):
-    v, prev = feeds.voices()
+    """주요 인사의 발언: 내용, 영향력, 파급력. 원문을 읽은 말만 해석한다."""
+    v, _ = feeds.voices()
     if not v:
         return None
     nm = {s["ticker"]: s["name"] for s in stocks}
     ppl = [p for p in v["people"] if p["n"] >= 5 and p["topics"] and p["topics"][0]["share"] >= 10]
     if not ppl:
         return None
-    old = {p["name"]: {t["topic"]: t["share"] for t in p["topics"]} for p in (prev or {}).get("people", [])}
-    tot = {}
-    for p in ppl:
-        for t in p["topics"]:
-            tot[t["topic"]] = tot.get(t["topic"], 0) + t["n"]
-    hot = sorted(tot, key=lambda t: -tot[t])[:3]
-    sec, low, src = [], [], [{"n": 1, "name": "Google 뉴스 검색", "what": "인물별 최근 이틀 보도", "url": "https://news.google.com/"}]
     import sources
-    SAID, FS = said(), sources.fedspeech()
+    import statements
+    src, sec, low = [{"n": 1, "name": "Google 뉴스 검색", "what": "인물별 최근 이틀 보도", "url": "https://news.google.com/"}], [], []
+    add = lambda name, what, url: src.append({"n": len(src) + 1, "name": name, "what": what, "url": url}) or len(src)
+    SAID, FS = statements.load(), sources.fedspeech()
+    HIT = {"up": "도움", "down": "부담", "mixed": "엇갈림"}
+    rows = sorted(((statements.weight(x), name, x) for name, L in SAID.items() for x in L), key=lambda x: -x[0])  # 파급력이 큰 말부터
+    met = set()
+    for _, name, x in rows:
+        n = add("발언 원문", f"{name} · {x['at']}", x["url"])
+        R = statements.reaction(x)
+        cnt, times, crowd = statements.spread(name)
+        move = (", ".join(f"{josa(nm.get(t_, t_), '은', '는')} {c:+.1f}%(평소 하루 폭의 {k:.1f}배)" for t_, c, k, _ in R[:4]) + f" 움직였다 ({R[0][3][5:].replace('-', '.')} 종가). " + ("그날의 등락에는 다른 까닭도 섞여 있다. " if max(r[2] for r in R) >= 1 else "평소의 흔들림 안이라 시장이 이 말에 크게 반응했다고 보기 어렵다. ")) if R else "발언 뒤로 관련 종목의 장이 아직 열리지 않았다. " if x["hits"] else "담당 종목에 바로 닿는 말은 아니다. "
+        wide = f"최근 이틀 보도는 {cnt}건" + (f"으로 그 전 며칠 평균의 {times:.1f}배다" if times else "이다") + (f". 커뮤니티 글은 {crowd}건이다" if crowd else "") + " [1]."
+        wide = "" if name in met else wide  # 같은 사람의 보도 수는 한 번만 적는다
+        met.add(name)
+        sec.append(f"""## {name}: {x['claim']}
+**무슨 말을 했나.** ({x['at'][5:].replace('-', '.')}) {x['said'].rstrip('.')} [{n}].{' ' + x['aim'].rstrip('.') + '.' if x['aim'] else ''}
+
+**얼마나 힘이 있는 말인가.** { {'결정권': '스스로 정할 수 있는 사람의 말이다', '압박': '정하지는 못하지만 정하는 사람을 움직이려는 말이다', '의견': '정할 힘은 없는 의견이다'}[x['power']]}. { {'실행': '이미 실행에 옮겼다', '예고': '하겠다고 밝힌 단계다', '말': '아직 말뿐이다'}[x['did']]}. {x['power_why'].rstrip('.')}.
+
+**어디로 번지나.** {x['reach'].rstrip('.')}.{ {'바로': ' 영향은 바로 나타난다고 본다.', '몇 주': ' 영향은 몇 주 안에 나타난다고 본다.', '한 해 넘게': ' 영향이 나타나기까지 한 해는 넘게 걸린다고 본다.'}.get(x['when'], '')}{' 닿는 종목은 ' + ', '.join(f"{nm[t_]}({HIT[h]})" for t_, h in x['hits'].items() if t_ in nm) + '다.' if x['hits'] else ''}
+
+**시장과 여론의 반응.** {move}{wide}{f"{NL}{NL}**확인할 신호.** {x['watch'].rstrip('.')}." if x['watch'] else ''}""")
+    fed = [x for x in FS[:4]] if not any(k.startswith("연준") for k in SAID) else []
+    if fed:
+        sec.append("## 연준 인사의 연설 일정" + NL + NL.join(f"- {x['date'][5:].replace('-', '.')} {x['who']}, \"{x['title']}\" [{add('미국 연방준비제도', x['who'] + ' 연설 · ' + x['date'], x['url'])}]" for x in fed) + NL + "제목과 일시까지 확인했다. 연설문을 읽고 옮기지 않았으므로 해석은 달지 않는다.")
     for p in ppl:
-        a = p["topics"][0]
-        ln = []
-        for x in p["links"][:3]:
-            n = len(src) + 1
-            src.append({"n": n, "name": x["source"], "what": f"{p['name']} · {', '.join(x['topics'])} · {x['at'][5:16].replace('T', ' ')}", "url": x["url"]})
-            ln.append(f"[{n}]")
-        mix = ", ".join(f"{t['topic']} {t['share']}%" for t in p["topics"])
-        cov = f"{NL}- 연결 종목: {', '.join(f'{nm[t]}({t})' for t in p['tickers'] if t in nm)}" if any(t in nm for t in p["tickers"]) else ""
-        what = []  # 무슨 말을 했는지: 담당자가 원문을 읽고 옮긴 것, 연준은 누리집의 연설 목록
-        for x in SAID.get(p["name"], []):
-            n = len(src) + 1
-            src.append({"n": n, "name": "발언 원문", "what": f"{p['name']} · {str(x['at'])[:10]}", "url": x["url"]})
-            what.append(f"- 확인한 발언 ({str(x['at'])[5:10].replace('-', '.')}): {str(x['said'])[:220]} [{n}]")
-        if p["name"].startswith("연준"):
-            for x in FS[:4]:
-                n = len(src) + 1
-                src.append({"n": n, "name": "미국 연방준비제도", "what": f"{x['who']} 연설 · {x['date']}", "url": x["url"]})
-                what.append(f"- 연준 누리집에 실린 연설 ({x['date'][5:].replace('-', '.')}): {x['who']}, \"{x['title']}\" [{n}]. 제목과 일시까지 확인했고 연설문의 문장은 옮기지 않았다.")
-        if not what:  # 말한 내용을 모르면 해석하지 않는다
-            low.append(f"- {p['name']}: 보도 {p['n']}건, {mix}. 원문 보도 {' '.join(ln)}")
-            continue
-        r = FED if p["name"].startswith("연준") and a["topic"] == "금리·연준" else READ[a["topic"]]
-        chg = ""
-        if p["name"] in old:
-            was = old[p["name"]].get(a["topic"], 0)
-            chg = f" 직전 수집 때 이 주제의 비중은 {was}%였다." if abs(a["share"] - was) >= 8 else " 직전 수집과 주제 비중이 비슷하다."
-        tone = "부정적 낱말이 더 많았다" if p["tone"] < -0.1 else "긍정적 낱말이 더 많았다" if p["tone"] > 0.1 else "어느 한쪽으로 기울지 않았다"
-        hyp = f"- 행간 (가설, 등급 C): {r[0]}.{NL}- 확인할 신호: {r[1]}.{NL}" if SAID.get(p["name"]) else f"- 해석: 연설 제목만으로는 무슨 말을 했는지 알 수 없어 해석을 달지 않는다.{NL}"  # 읽은 말에만 해석을 단다
-        sec.append(f"""## {p['name']}
-{NL.join(what)}
-- 보도: 최근 이틀 {p['n']}건, {mix} [1]. 제목의 어조는 {tone}.{chg}
-{hyp}- 원문 보도: {' '.join(ln)}{cov}""")
-    known = len(sec)
+        if p["name"] not in SAID:
+            ln = [f"[{add(x['source'], p['name'] + ' · ' + x['at'][5:16].replace('T', ' '), x['url'])}]" for x in p["links"][:2]]
+            low.append(f"- {p['name']}: 가장 많이 다뤄진 주제는 {p['topics'][0]['topic']} {' '.join(ln)}")
     if low:
-        sec.append("## 보도량만 센 인물 (발언 내용은 확인하지 못함)" + NL + "아래 인물은 무슨 말을 했는지 원문으로 확인하지 못했다. 그래서 건수와 주제만 적고 해석은 달지 않는다." + NL + NL.join(low))
-    body = f"""핵심 요약: 추적 인물 {len(ppl)}명 가운데 무슨 말을 했는지 원문이나 공식 목록으로 확인한 사람은 {known}명이다. 나머지 {len(ppl) - known}명은 최근 이틀 보도의 건수와 주제만 셌다 [1]. 보도 {sum(p['n'] for p in ppl)}건에서 가장 많이 나온 주제는 {josa(', '.join(hot), '이다', '다')}. 행간 해석은 담당자가 발언 원문을 읽은 사람에게만 달았고 근거 등급은 모두 C다. 예측 수치에는 넣지 않는다.
+        sec.append("## 아직 원문을 확인하지 못한 사람" + NL + "보도는 있었지만 무슨 말을 했는지 원문으로 확인하지 못했다. 내용을 모르므로 영향력과 파급력을 말하지 않는다." + NL + NL.join(low))
+    top = rows[0] if rows else None
+    lead = (f"최근 나흘 동안 원문을 확인한 발언 {len(rows)}건 가운데 파급력이 가장 크다고 보는 것은 {josa(top[1], '이', '가')} 한 말이다. 요지는 이렇다. {top[2]['claim'].rstrip('.')}. {top[2]['reach'].rstrip('.')}. 순서는 보도가 많은 차례가 아니라 말한 사람의 힘, 이미 실행했는지, 번지는 넓이로 매겼다."
+            if top else f"추적 인물 {len(ppl)}명의 보도는 있었지만 무슨 말을 했는지 원문으로 확인한 것이 없다. 그래서 이 글에서는 영향력과 파급력을 판단하지 않는다.")
+    body = f"""핵심 요약: {lead}
 
 {(NL + NL).join(sec)}
 
-## 한계
-- X와 Threads의 원문은 직접 수집하지 못한다. 두 서비스 모두 공식 수집 통로에 계정 인증이나 비용이 필요하다. 그 자리는 열려 있는 커뮤니티(Hacker News, Bluesky, StockTwits)에서 글이 몇 건이고 어조가 어느 쪽인지 세어 메운다. 글 내용은 저장하지 않는다. 발언 내용은 담당자가 공개 원문을 찾아 읽은 것만 싣는다.
-- 같은 사건을 여러 매체가 다루면 건수가 부풀려진다. 건수는 관심의 크기이지 중요도가 아니다.
+## 읽을 때 알아 둘 것
+- 영향력과 파급 경로는 담당자가 원문을 읽고 내린 판단이다. 등락과 보도 수는 스크립트가 잰 값이며, 그 말 때문에 움직였다는 뜻은 아니다.
+- X와 Threads의 원문은 직접 수집하지 못한다. 공개된 원문과 직접 인용을 실은 보도에서 확인한 것만 싣는다.
 
 ## 출처
 """
     day = v["at"][:10]
-    return publish(f"voices-{day}-{STYLE}", "trends", "주요 인사 발언 보도", f"주요 인사 보도의 중심은 {hot[0]}. {len(ppl)}명 가운데 발언을 확인한 사람은 {known}명", "sns_0", body, src,
-                   sorted({t for p in ppl for t in p["tickers"] if t in nm}), [], "cio", reviewer="reg_0",
-                   facts=[["건수만으로는 그 사람이 무슨 말을 했는지 알 수 없습니다. 보도량이 많다는 것을 중요하다는 뜻으로 읽지 않게 적었습니까?", f"보도가 가장 많았던 인물은 {max(ppl, key=lambda p: p['n'])['name']}({max(p['n'] for p in ppl)}건)이지만, 건수는 같은 일을 여러 매체가 받아 쓴 횟수이기도 하다. 발언을 확인하지 못한 {len(ppl) - known}명에 대해서는 이 리포트로 어떤 판단도 하지 않는다.", "어떤 판단도 하지 않는다"]])
+    nt = top and top[2]["hits"] and next((t_ for t_ in top[2]["hits"] if t_ in nm), None)
+    return publish(f"voices-{day}-{STYLE}", "trends", "주요 인사 발언 분석", f"{top[1]}: {top[2]['claim'].rstrip('.')}" if top else "주요 인사의 보도는 많았지만 원문을 확인한 발언은 없다", "sns_0", body, src,
+                   sorted({t_ for _, _, x in rows for t_ in x["hits"] if t_ in nm} or {t_ for p in ppl for t_ in p["tickers"] if t_ in nm}), [], "cio", reviewer="reg_0",
+                   facts=[["말한 사람이 실제로 정할 수 있는 일인지 나누어 적었습니까?", f"{top[1]}의 말은 {top[2]['power']}에 해당한다. {top[2]['power_why'].rstrip('.')}." if top else "원문을 확인한 발언이 없어 영향력을 판단하지 않는다.", (top[2]["power_why"].rstrip(".") if top else "영향력을 판단하지 않는다")],
+                          ["보도가 많다는 것을 중요하다는 뜻으로 읽지 않게 적었습니까?", "보도 건수는 같은 일을 여러 매체가 받아 쓴 횟수이기도 하다. 이 글의 순서와 판단에는 건수를 쓰지 않았다.", "건수를 쓰지 않았다"]])
 
 
 def daily(stocks, desks, bt, vo, day, prev_rows):
@@ -480,7 +452,8 @@ def daily(stocks, desks, bt, vo, day, prev_rows):
             b = max(q, key=lambda x: ret(x[2]["c"], 20) or -99)
             z = min(q, key=lambda x: ret(x[2]["c"], 20) or 99)
             dk.append(f"{d['name']} 데스크({len(q)}종목)는 최근 20거래일 평균 {P(r20)} 움직였다. 이 가운데 {b[0]['name']}({P(ret(b[2]['c'], 20))})의 흐름이 가장 좋았고 {z[0]['name']}({P(ret(z[2]['c'], 20))})가 가장 약했다.")
-    hv = [p for p in (vo or {}).get("people", []) if p["topics"]][:3]
+    import statements
+    said_ = (NL + NL).join(f"{name}({x['power']}): {x['said'].rstrip('.')}. {x['reach'].rstrip('.')}." for _, name, x in sorted(((statements.weight(x), name, x) for name, L_ in statements.load().items() for x in L_), key=lambda x: -x[0])[:3])
     m0 = mv[0]
     c0 = ret(m0[2]["c"], 1)
     tchg = t["c"][-1] - t["c"][-21]
@@ -499,8 +472,8 @@ def daily(stocks, desks, bt, vo, day, prev_rows):
 ## 3. 거시와 유가
 미국 10년물 금리는 {t['c'][-1]:.2f}%로 20거래일 동안 {tchg:+.2f}%p 움직였고, WTI는 ${w['c'][-1]:.2f}로 같은 기간 {P(ret(w['c'], 20))} 움직였다 [2]. {'금리가 오르는 동안에는 이익이 먼 미래에 몰린 성장주의 값이 더 크게 깎이는 경향이 있으므로, 신성장·반도체 데스크부터 점검한다.' if tchg > 0.1 else '금리가 내려가는 동안에는 성장주에 유리한 환경이 이어지는 경향이 있으나, 이것만으로 방향을 판단하지는 않는다.' if tchg < -0.1 else '금리 움직임이 크지 않아 거시 쪽에서 판단을 바꿀 신호는 없다.'} 자세한 내용은 거시 리포트와 유가 리포트에 있다.
 
-## 4. 주요 인사 보도
-{chr(10).join(f"{p['name']} 관련 보도는 이틀 동안 {p['n']}건이었고, 중심 주제는 {josa(p['topics'][0]['topic'], '이었다', '였다')}." for p in hv) or '이번 실행에서는 보도를 받지 못했다.'} 건수만으로는 방향을 알 수 없어 수치에 바로 넣지 않았고, 담당자가 주가에 닿는다고 판단한 사안만 담당자 의견으로 예측에 반영한다.
+## 4. 주요 인사의 말
+{said_ or "원문을 확인한 발언이 아직 없다. 보도 건수만으로는 뜻을 알 수 없어 적지 않는다."}
 
 ## 5. 산식의 성적
 최근 500거래일 소급 채점에서 방향 적중률은 {agg['hit']}%, 30% 범위에 든 비율은 {agg['cover']}%였다 [1]. 기준선 대비 값은 {agg['skill']:+.3f}로, 산식만으로는 '가격이 그대로일 것'이라는 예측보다 크게 낫지 않았다. 그래서 회사 목표가에는 종목팀이 직접 낸 목표가를 얹는다. 그것이 산식보다 실제 가격에 가까웠는지는 만기가 오는 대로 성적표에서 따로 센다.

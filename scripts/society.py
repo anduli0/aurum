@@ -792,9 +792,10 @@ def briefing(D):
     nm = {s["ticker"]: s["name"] for s in D.soc.stocks}
     up = sorted(chg.items(), key=lambda x: -x[1])[:3]
     dn = sorted(chg.items(), key=lambda x: x[1])[:3]
+    import statements
     vo, _ = feeds.voices()
-    topics = []
-    for p in (vo or {}).get("people", [])[:4]:
+    topics = [f"{name}: {x['said'].rstrip('.')}. {x['reach'].rstrip('.')}." for _, name, x in sorted(((statements.weight(x), name, x) for name, L in statements.load().items() for x in L), key=lambda x: -x[0])[:3]]
+    for p in (vo or {}).get("people", [])[:4] if not topics else ():
         if p.get("topics"):
             topics.append(f"{p['name']} 관련 보도는 {p['n']}건이었고, 가장 많이 다뤄진 주제는 {josa(p['topics'][0]['topic'], '이었다', '였다')}.")
     c, d = BRIEF_CONCEPTS[D.day.toordinal() % len(BRIEF_CONCEPTS)]
@@ -807,7 +808,7 @@ def briefing(D):
     lines += topics[:3]
     D.mk["briefing"] = {"date": D.day.isoformat(), "by": "brief_1", "title": f"{D.day.month}월 {D.day.day}일 사내 시사 브리핑", "lines": lines,
                         "concept": {"name": c, "text": d}, "real": True,
-                        "note": "등락률과 보도 건수는 수집 자료(Yahoo Finance, Google 뉴스 검색)에서 그대로 옮겼다. 원인 해석은 담지 않았다."}
+                        "note": "등락률은 수집 자료(Yahoo Finance)에서 그대로 옮겼다. 주요 인사의 말은 담당자가 공개 원문을 읽고 옮긴 것이고, 어디로 번지는지는 담당자의 판단이다."}
     if D.wd < 5 and D.free("brief_1", 8 * 60, 8 * 60 + 10):
         D.add(8 * 60, "report_publish", "brief_1", "brief_desk", "오늘 시사 브리핑 올렸습니다.", dur=4)
         D.notices.append({"t": at(D.day, 480), "cat": "브리핑", "title": D.mk["briefing"]["title"], "body": lines[0] if lines else "브리핑 자료 없음", "ref": "#/company?tab=brief"})

@@ -81,6 +81,8 @@ def main(offline=False):
         import industry
         step("산업 보도 흐름 집계", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", industry.collect)
         import sources
+        import statements
+        step("발언 원문 대조", "sns_0", "sns_desk", lambda: len(statements.check()), only=True)
         import business
         step("사업 자료 원문 대조", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: business.collect(stocks), only=True)
         step("담당자별 자료 조사", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: sources.collect(stocks))

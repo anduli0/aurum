@@ -75,6 +75,12 @@ def start(rid, kind, kind_name, title, author, body, sources, tickers, related, 
     now = now_kst()
     if now.weekday() >= 5:  # 쓰고 결재할 사람이 쉬는 날이다. 월요일에 그때의 자료로 연다
         return None
+    series = re.match(r"(voices|daily|quant|macro|oil)-", rid)
+    for p in FLOW.glob(f"{series.group(0)}*.json") if series and FLOW.exists() else []:  # 결재를 기다리다 날이 지난 같은 글은 거둔다. 새 자료로 쓴 글이 대신한다
+        x = read_json(p)
+        if x and x["stage"] in STEP:
+            write_json(ROOT / "_held" / p.name, {**x, "stage": "거둠"})
+            p.unlink()
     name, out = slot(now, edition_of(kind, rid, list(tickers)))
     plan = schedule(now, out)
     f = {

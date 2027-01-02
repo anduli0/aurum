@@ -79,6 +79,18 @@ def industry(desk):
              f"{x['name']} 산업 보도 {x['n']}건, 밝은 것 {x['pos']}건·어두운 것 {x['neg']}건" + (f", '{top['topic']}'이 {top['share']}%" if top.get("topic") else "") + (". 지난번과 방향이 바뀌었다" if turn else ""))]
 
 
+def words_of(t=None, words=None):
+    """주요 인사의 발언 가운데 이 종목(t)에 닿거나 이 주제(words)를 말한 것. 무게는 파급력이다 (statements.weight)."""
+    import statements
+    H, out = {"up": "도움", "down": "부담", "mixed": "엇갈림"}, []
+    for name, L in statements.load().items():
+        for x in L:
+            if t and t not in x["hits"] or words and not any(w in x["said"] + x["claim"] + x["reach"] for w in words):
+                continue
+            out.append((min(30, 8 + 1.6 * statements.weight(x)), f"{name}|{x['claim']}", f"{name}의 말({x['at'][5:].replace('-', '.')}, {x['power']}, {x['did']}): {x['said'].rstrip('.')}. {x['power_why'].rstrip('.')}. {x['reach'].rstrip('.')}." + (f" 이 종목에는 {H[x['hits'][t]]}으로 본다." if t else "")))
+    return sorted(out, reverse=True)
+
+
 def voices(words=None):
     """주요 인사 발언 보도. words: 이 말이 들어간 주제만"""
     out = []
@@ -111,7 +123,7 @@ def of(s, stocks):
     for k in cover:
         out += stock(k, name.get(k, k))[:4 if len(cover) == 1 else 1]
         if len(cover) <= 3:
-            out += figure(k)
+            out += words_of(k) or figure(k)
     for w, ks in MACRO:
         if t.startswith(w) or (w in t and len(w) > 2):
             out += [x for k in ks for x in macro(k)]
@@ -126,9 +138,10 @@ def of(s, stocks):
         out += watchers.issue(title=t)
     if d == "여론 분석" or s["room"] == "sns_desk":
         k = {"빅테크": ("AI", "반도체", "자금"), "정책": ("관세", "금리", "규제")}
-        out += voices(next((v for w, v in k.items() if w in t), None))[:3]
+        w_ = next((v for w, v in k.items() if w in t), None)
+        out += words_of(words=w_)[:4] or voices(w_)[:3]
     if d == "규제·뉴스":
-        out += voices(("규제", "관세", "수출"))[:3]
+        out += words_of(words=("규제", "관세", "수출"))[:3] or voices(("규제", "관세", "수출"))[:3]
     if s["room"] == "night_desk" and not out:
         out += sorted((x for z in stocks for x in stock(z["ticker"], z["name"]) if "|live" in x[1]), reverse=True)[:3]
     if s["room"] in ("compliance", "gate_room") or s["id"] == "audit_head":

@@ -50,6 +50,12 @@ class FlowTest(unittest.TestCase):
         self.assertIn("역대급", r["draft"])
         self.assertEqual([s["step"] for s in r["approval"]], seen)
 
+    def test_a_fresh_daily_replaces_the_one_left_waiting(self):
+        go = lambda i: flow.start(i, "trends", "발언", "제목", "sns_0", "본문 [1].", [{"n": 1, "url": "u"}], [], [], "reg_0", "cio")
+        go("voices-2027-01-02-s4"), go("note-x-2027-01-02"), go("voices-2027-01-04-s4")
+        self.assertEqual(sorted(f["id"] for f in flow.open_flows()), ["note-x-2027-01-02", "voices-2027-01-04-s4"])
+        self.assertEqual(read_json(flow.ROOT / "_held" / "voices-2027-01-02-s4.json")["stage"], "거둠")
+
     def test_editions(self):
         at = lambda h, m: dt.datetime(2027, 1, 4, h, m, tzinfo=KST)
         s = lambda *a: (lambda n, x: (n, x.strftime("%d %H:%M")))(*flow.slot(*a))
@@ -213,6 +219,26 @@ class BusinessTest(unittest.TestCase):
             self.assertIsNone(business.verify({**w, "fact": "새 칩은 96GB 메모리를 쓴다."})[0])
             self.assertIsNone(business.verify({**w, "seen": ["Rubin", "delay"]})[0])
             self.assertIsNone(business.verify({**w, "read": "매출이 30% 는다."})[0])  # 판단에 숫자를 지어내지 않는다
+
+
+class StatementTest(unittest.TestCase):
+    """발언은 건수가 아니라 내용과 힘, 번지는 곳으로 본다."""
+    X = {"at": "2027-01-04", "said": "반도체 관세를 25%로 올리겠다고 했다.", "claim": "관세를 실제로 올리겠다는 말", "aim": "협상 상대를 움직이려는 말로 본다", "power": "결정권", "did": "실행", "scope": "경제 전체", "power_why": "관세는 행정명령으로 정할 수 있다",
+         "reach": "수입 원가를 거쳐 서버 가격으로 번진다", "when": "몇 주", "hits": {"NVDA": "down", "없는종목": "up"}, "watch": "시행일이 적힌 문서", "url": "https://x"}
+
+    def test_shape(self):
+        import statements
+        x, err = statements.shape("가", self.X)
+        self.assertEqual((err, x["hits"]), (None, {"NVDA": "down"}))
+        self.assertIsNone(statements.shape("가", {**self.X, "power": "대단함"})[0])
+        self.assertIsNone(statements.shape("가", {**self.X, "reach": "이익이 40% 준다"})[0])  # 해석에 숫자를 지어내지 않는다
+
+    def test_power_outweighs_noise(self):
+        import statements
+        x = statements.shape("가", self.X)[0]
+        with mock.patch.object(statements, "reaction", lambda x: [("NVDA", -3.0, 1.5, "2027-01-05")] if x["power"] == "결정권" else []):
+            self.assertGreater(statements.weight(x), statements.weight({**x, "power": "의견"}))
+            self.assertGreater(statements.weight({**x, "hits": {}}), statements.weight({**x, "did": "예고", "scope": "한 회사"}))  # 서명한 관세가 한 회사의 계획보다 무겁다
 
 
 class WritingTest(unittest.TestCase):
