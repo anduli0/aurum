@@ -20,6 +20,7 @@ def _past(s, i, a, b=0):
 CANDS = {  # 이름: (쉬운 설명, 함수)
     "최근 1년 변동성 섞기": ("가격이 흔들리는 크기를 어림할 때 최근 1년의 흔들림을 절반 섞는다", lambda s, i, h, sig, mean: (_mix(s, i, h, sig, 250), mean)),
     "최근 3개월 변동성 섞기": ("흔들리는 크기를 어림할 때 최근 3개월의 흔들림을 절반 섞는다", lambda s, i, h, sig, mean: (_mix(s, i, h, sig, 63), mean)),
+    "급락 뒤 변동성": ("한 달 사이 크게 내린 종목은 앞으로 더 크게 흔들린다고 본다", lambda s, i, h, sig, mean: (sig * (1 + .5 * max(0, -_past(s, i, 21))), mean)),
     "1개월 되돌림": ("지난 한 달에 많이 오른 종목은 조금 내려오고, 내린 종목은 조금 오른다고 본다", lambda s, i, h, sig, mean: (sig, mean - .05 * _past(s, i, 21))),
     "1년 추세": ("지난 1년의 흐름이 조금 더 이어진다고 본다", lambda s, i, h, sig, mean: (sig, mean + .05 * h / 252 * _past(s, i, 252, 21))),
     "종목의 긴 평균": ("그 종목이 5년 동안 오른 속도를 5분의 1 섞는다", lambda s, i, h, sig, mean: (sig, .8 * mean + .2 * h * max(-.3, min(.5, _past(s, i, 1260) / min(i, 1260) * 252)) / 252)),
