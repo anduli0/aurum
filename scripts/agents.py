@@ -92,6 +92,12 @@ LEAD = ("회장", "부회장", "C-Level", "과장", "연구소장", "부소장",
 EXEC = ("회장", "부회장", "C-Level", "연구소장", "부소장", "감사본부장", "과장")  # 임원진과, 리포트를 검토해 품질을 좌우하는 과장은 가장 깊이 생각하는 모델로 돌린다 (오너 지시)
 
 
+def tier(s):
+    """그 사람을 돌릴 에이전트 종류와 모델. 오늘의 직급만 본다: 승진, 강등, 새 과장 채용이 있으면 그날부터 따라 바뀐다 (2027-01-02 오너 지시)"""
+    r = s["rank"]
+    return ("aurum-chair", "fable") if r == "회장" else ("aurum-exec", "opus") if r in EXEC else ("aurum-lead", "sonnet") if r in LEAD else ("aurum-staff", "haiku")
+
+
 CROWD = {}
 
 
@@ -450,7 +456,7 @@ def todo(day=None, limit=None, night=False):
     out, score, hour = [], {}, now_kst().strftime("%Y%m%d%H")
     duty = ((read_json(ROOT.parent / "society" / "state.json") or {}).get("weekend") or {}).get("days", {}).get(day.isoformat()) if day.weekday() >= 5 else None  # 주말에는 HR이 부른 사람만 에이전트가 돈다
     duty = duty and [*duty, *(c["who"] for c in __import__("duty").calls(day.isoformat()))]  # 당직이 급히 부른 사람도
-    kind = lambda i: "aurum-chair" if S[i]["rank"] == "회장" else "aurum-exec" if S[i]["rank"] in EXEC else "aurum-lead" if S[i]["rank"] in LEAD else "aurum-staff"
+    kind = lambda i: tier(S[i])[0]
     for p in sorted((ROOT / "brief" / day.isoformat()).glob("*.json")):
         i = p.stem
         if i not in S or (duty is not None and i not in duty) or (night and not (day.weekday() in S[i].get("nights", []) or S[i]["room"] == "night_desk" or S[i].get("branch"))):

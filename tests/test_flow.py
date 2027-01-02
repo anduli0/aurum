@@ -390,6 +390,15 @@ class DelayTest(unittest.TestCase):
         self.assertEqual((see(11, at(6, 10)), see(11, at(7, 16))), ([], ["방: 오늘부터 씁니다"]))
 
 
+class TierTest(unittest.TestCase):
+    """모델은 직급을 따른다: 수석이 과장이 되면 opus, 내려오면 sonnet."""
+    def test_follows_rank(self):
+        import agents
+        s = {"rank": "애널리스트"}
+        got = [agents.tier({**s, "rank": r})[1] for r in ("애널리스트", "수석 애널리스트", "과장", "수석 애널리스트", "회장")]
+        self.assertEqual(got, ["haiku", "sonnet", "opus", "sonnet", "fable"])
+
+
 class TieTest(unittest.TestCase):
     def test_close_and_rival_at_once(self):
         import society

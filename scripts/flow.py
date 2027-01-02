@@ -647,8 +647,11 @@ if __name__ == "__main__":
             pass
         t = todo()
         print("차례인 일감", sum(map(len, t.values())), "건")
-        for k, v in t.items():
-            print(k, *v)
+        import agents
+        S = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
+        for k, v in t.items():  # 모델은 담당자의 오늘 직급으로 정한다. 산업 리포트의 담당은 sonnet 아래로 내려가지 않는다
+            m = agents.tier(S[k.split("|")[1]])[1] if k.split("|")[1] in S else "sonnet"
+            print(k, f"모델={'sonnet' if m == 'haiku' and any('industry-' in x for x in v) else m}", *v)
     elif cmd == "apply":
         print("처리", apply(), "건")
     elif cmd == "advance":

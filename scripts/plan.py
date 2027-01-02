@@ -118,7 +118,9 @@ def with_works(day, now, items):
 def export(now=None):
     now = now or now_kst()
     stocks, w = read_json(COMPANY / "universe.json")["stocks"], weekly(now)
-    mon = now.date() - dt.timedelta(days=now.date().weekday())
-    days = [mon + dt.timedelta(days=k) for k in range(35)]  # 이번 주 월요일부터 다섯 주: 달력 한 장
+    import society
+    add = lambda d, k: dt.date(d.year + (d.month - 1 + k) // 12, (d.month - 1 + k) % 12 + 1, 1)
+    a, b = max(add(now.date(), -2), society.START), add(now.date(), 3)  # 지난 두 달(회사가 일을 시작한 날부터)과 앞으로 두 달. 화면에서 달을 고른다
+    days = [a + dt.timedelta(days=k) for k in range((b - a).days)]
     write_json(API / "plan.json", {"at": now.isoformat(timespec="minutes"), "days": [{"date": d.isoformat(), "items": with_works(d, now, day_plan(d, stocks))} for d in days], "week": w})
     return len(w["rows"])
