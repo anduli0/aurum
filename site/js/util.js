@@ -341,8 +341,8 @@ export async function openProfile(key) {
     score: (() => {
       const rows = (track?.backtest.by_ticker || []).filter(r => s.cover.includes(r.ticker));
       return `
-      ${rows.length ? `<table class="t"><tr><th>종목</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">구간 포함</th><th class="n">스킬</th></tr>
-      ${rows.map(r => `<tr class="click" onclick="location.hash='#/track?ticker=${r.ticker}'"><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${r.cover}%</td><td class="n">${r.skill?.toFixed(3)}</td></tr>`).join('')}</table>` : '<div class="empty">담당 종목 성적 없음</div>'}
+      ${rows.length ? `<table class="t"><tr><th>종목</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">목표가 ±10% 안</th><th class="n">스킬</th></tr>
+      ${rows.filter(r => r.n).map(r => `<tr class="click" onclick="location.hash='#/track?ticker=${r.ticker}'"><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near10)}%</td><td class="n">${r.skill?.toFixed(3)}</td></tr>`).join('')}</table>` : '<div class="empty">담당 종목 성적 없음</div>'}
       <p class="small" style="margin-top:14px">실질 파워 <b class="num" style="font-size:18px;color:var(--acc2)">${s.power}</b>${s.power_parts ? `<br><span class="muted">${Object.entries(s.power_parts).filter(([k, v]) => k !== '포상' || v).map(([k, v]) => `${k} ${k === '포상' ? '+' : ''}${v}`).join(' · ')}</span>` : ''}</p>`;
     })(),
     rel: (() => {

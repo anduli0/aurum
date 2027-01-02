@@ -156,6 +156,8 @@ def main(offline=False):
     import coach
     step("리포트 글 점검", "quant_2", "quant_room", coach.progress, only=quiet)
     import improve
+    import selfcheck
+    step("자체 점검 (화면·자료·수집·리포트)", "admin_2", "ops_desk", lambda: selfcheck.run(stocks), only=True)
     if step("자체 개선 점검 (보정 채택·철회)", "valid_0", "valid_desk", lambda: improve.run(hits)):
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "valid_0", "valid_desk", "검증을 통과한 개선을 다음 예측부터 반영합니다.", run_t=now_kst().isoformat(timespec="seconds")))
     import stress
@@ -215,8 +217,8 @@ def quant_report(t0, stocks, bt):
     us_open = todays_session("US", t0)
     body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목팀의 의견은 들어가지 않은 값이며, 의견을 얹은 회사 목표가는 종목 노트와 데일리에 싣는다.
 
-## 1. 구간이 가장 넓은 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
-1개월 기간의 {quant.BAND}% 범위의 폭으로 보면 {vol[0][0]['name']}는 {fmt_price(vol[0][2]['lo'], vol[0][0]['currency'])}~{fmt_price(vol[0][2]['hi'], vol[0][0]['currency'])}다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 구간을 1.5배 넓힌 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
+## 1. 크게 흔들려 맞히기 어려운 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
+{vol[0][0]['name']}의 1개월 목표가는 {fmt_price(vol[0][2]['median'], vol[0][0]['currency'])}이고, 실제 가격이 그 ±10%인 {fmt_price(quant.near(vol[0][2])['10'][0], vol[0][0]['currency'])}~{fmt_price(quant.near(vol[0][2])['10'][1], vol[0][0]['currency'])} 안에서 끝날 확률은 {quant.near(vol[0][2])['10'][2]}%다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 흔들림을 1.5배 크게 잡은 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
 
 ## 2. 소급 산출 기준으로 기준선을 이긴 기간은 {', '.join(win) or '없다'}
 과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 기간은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 기간에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
@@ -225,7 +227,7 @@ def quant_report(t0, stocks, bt):
 {('미국 정규장은 오늘 휴장이다. 이에 미국 종목의 오늘 시가·종가 예측은 내지 않았다.' if us_open is None else '미국 20종목의 오늘 시가·종가 예측을 원장에 기록했다. 개장 15분 전 이후에 기록된 것은 지각으로 표시하고 채점에서 뺀다.')}
 
 ## 주석
-- {quant.BAND}% 범위: 예상 가격을 가운데 두고, 실제 가격이 그 안에서 끝날 확률이 {quant.BAND}%가 되도록 잡은 범위. 10%와 5% 범위도 같은 식으로 더 좁게 낸다.
+- 목표가 ±10%: 목표가보다 10% 싼 값부터 10% 비싼 값까지. 그 안에서 끝날 확률은 그 종목이 평소 얼마나 흔들리는지로 셈한다. ±5%와 ±30%도 같다.
 - EWMA 변동성: 최근 수익률에 큰 가중을 두는 변동성 추정(감쇠 0.94).
 - 스킬 점수: 1 − (AURUM 오차 ÷ 기준선 오차). 0보다 크면 기준선보다 낫다.
 
@@ -268,7 +270,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
                 continue
             st = "채점 완료" if f["key"] in sc else ("지각" if f["stage"] == "지각" else ("미성숙" if years else "진행 중"))
             hz_out.append({**{k: f[k] for k in ("hz", "label", "stage", "issued_at", "as_of", "target", "base", "median", "lo",
-                                                "hi", "bands", "quant", "p_up", "conf", "reason", "prev_median")}, "band": quant.BAND, "conf_hit": f.get("conf_hit"),
+                                                "hi", "bands", "quant", "p_up", "conf", "reason", "prev_median")}, "band": quant.BAND, "near": quant.near(f), "conf_hit": f.get("conf_hit"),
                            "chg": round((f["median"] / price - 1) * 100, 1), "status": st,
                            "actual": sc[f["key"]]["actual"] if f["key"] in sc else None})
         s_obj = quant.Series(px)
@@ -290,7 +292,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
             "early": early, "obs": i + 1, "tags": tags, "horizons": hz_out,
             "facts": quant.facts(s_obj, i, early), "counter": counter,
             "house": {hz: {**latest[hz], "baseline": latest[hz]["quant"]} for hz in house.HZ if (latest.get(hz) or {}).get("views")},
-            "dossier": evidence.build(s), "business": business.view(s),
+            "dossier": evidence.build(s), "business": business.view(s), "thesis": business.point(s),
             "next_event": "미확인 (실적 일정 제공처 미연동)",
             "chart": {"d": px["d"][-260:], "c": px["c"][-260:]},
             "history": [{k: r[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "median", "lo", "hi", "p_up", "reason")}

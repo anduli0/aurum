@@ -102,8 +102,8 @@ def answer_quant(deep):
     t = read_json(API / "track" / "summary.json") or {}
     o, hz = (t.get("backtest") or {}).get("overall") or {}, (t.get("backtest") or {}).get("by_hz") or []
     imp = read_json(API / "improve.json") or {}
-    basis = [f"소급 채점 전체: 방향 적중 {o.get('hit')}%, 30% 범위에 듦 {o.get('cover')}%, 스킬 {o.get('skill')}."] + [f"{h['label']}: 적중 {h.get('hit')}%, 30% 범위에 듦 {h.get('cover')}%, 스킬 {h.get('skill')}." for h in hz if h.get("n")][: 6 if deep else 2]
-    return {"summary": f"같은 산식으로 과거를 다시 채점하면 방향을 맞힌 비율은 {o.get('hit')}%, 30% 범위에 실제 가격이 든 비율은 {o.get('cover')}%입니다. 30%보다 높을수록 말한 것보다 정확했다는 뜻입니다.",
+    basis = [f"소급 채점 전체: 방향 적중 {o.get('hit')}%, {__import__('quant').landed(o)}, 스킬 {o.get('skill')}."] + [f"{h['label']}: 적중 {h.get('hit')}%, {__import__('quant').landed(h, 10)}, 스킬 {h.get('skill')}." for h in hz if h.get("n")][: 6 if deep else 2]
+    return {"summary": f"같은 산식으로 과거를 다시 채점하면 방향을 맞힌 비율은 {o.get('hit')}%, {__import__('quant').landed(o)}입니다. 예고한 확률과 실제가 가까울수록 확률을 정직하게 말했다는 뜻입니다.",
             "more": [f"지금 반영 중인 자체 보정은 {len(imp.get('active', []))}개, 검증 중인 후보는 {len(imp.get('watch', []))}개입니다."], "basis": basis, "flip": ["실제 원장의 만기 성적이 소급 성적과 크게 벌어지면 산식부터 다시 봅니다."],
             "gaps": "소급 산출은 실제 발행 성적이 아니다. 실제 원장은 만기가 온 예측만으로 따로 센다.", "stance": "숫자 그대로", "sources": ["AURUM 성적표(소급 산출)", "자체 개선 기록"]}
 

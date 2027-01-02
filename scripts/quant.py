@@ -15,6 +15,7 @@ BANDS = (30, 10, 5)                   # 발행 범위: 실제 가격이 그 안�
 BAND = BANDS[0]                       # lo, hi 에 적는 범위
 Z = {b: NormalDist().inv_cdf(0.5 + b / 200) for b in BANDS}
 ZB = Z[BAND]
+NEAR = (5, 10, 30)                    # 화면과 글에 쓰는 범위: 목표가에서 ±몇 % (2027-01-02 오너 지시). 30·10·5% 확률 범위는 원장과 채점 안에서만 쓴다
 EMP_FROM = 126                        # 이 기간부터 상승 확률에 과거 상승 빈도를 섞는다
 DRIFT = 0.06 / 252                    # 일 단위 기대 로그수익 (주식 장기 사전값)
 LAMBDA = 0.94                         # EWMA 감쇠
@@ -27,6 +28,22 @@ CONF = ["낮음", "보통", "높음"]
 def bands(median, sigma):
     """목표가를 가운데 둔 세 범위 {"30": [아래, 위], "10": ..., "5": ...}."""
     return {str(b): [round(median * math.exp(-z * sigma), 2), round(median * math.exp(z * sigma), 2)] for b, z in Z.items()}
+
+
+def sigma_of(f):
+    """이 예측의 흔들림. 옛 원장에는 시그마가 없어 범위에서 되짚는다."""
+    return f.get("sigma") or math.log(f["hi"] / f["lo"]) / (2 * NormalDist().inv_cdf(0.5 + f.get("band", 80) / 200))
+
+
+def near(f):
+    """목표가의 ±5·10·30% 가격과, 실제 가격이 그 안에서 끝날 확률 {"5": [아래, 위, 확률 %]}"""
+    s, N = max(sigma_of(f), 1e-6), NormalDist().cdf
+    return {str(k): [round(f["median"] * (1 - k / 100), 2), round(f["median"] * (1 + k / 100), 2), min(99, max(1, round((N(math.log(1 + k / 100) / s) - N(math.log(1 - k / 100) / s)) * 100)))] for k in NEAR}
+
+
+def landed(o, k=5):
+    """성적을 말로: 목표가 ±k% 안에서 끝난 비율과 그때 예고한 확률"""
+    return f"목표가 ±{k}% 안에서 끝난 비율은 {o[f'near{k}']:.0f}%(예고한 확률은 {o[f'say{k}']:.0f}%)" if o.get(f"near{k}") is not None else f"평균 오차는 {o.get('mae')}%"
 
 
 def guard(f):
@@ -276,7 +293,7 @@ def score_row(f, actual):
     z = abs(math.log(actual / f["median"])) / f["sigma"] if f.get("sigma") and band == BAND else None
     return {
         **({f"in{b}": z <= Z[b] for b in BANDS[1:]} if z is not None else {}),
-        "band": band,
+        "band": band, "gap": abs(actual / f["median"] - 1) * 100, "say": [v[2] for v in near(f).values()],
         "err": err, "rw": rw, "hit": (f["p_up"] >= 50) == up, "in": f["lo"] <= actual <= f["hi"],
         "pin": (q(t_lo, f["lo"]) + q(0.5, f["median"]) + q(1 - t_lo, f["hi"])) / 3, "up": up, "p": f["p_up"],
     }
@@ -331,6 +348,7 @@ def aggregate(rows):
         "hit": round(sum(r["hit"] for r in rows) / n * 100, 1),
         "cover": round(sum(r["in"] for r in cov) / len(cov) * 100, 1) if cov else None,
         **{f"cover{b}": round(sum(r[f"in{b}"] for r in cov) / len(cov) * 100, 1) if cov and all(f"in{b}" in r for r in cov) else None for b in BANDS[1:]},
+        **{f"near{b}": round(sum(r["gap"] <= b for r in rows) / n * 100, 1) for b in NEAR}, **{f"say{b}": round(sum(r["say"][j] for r in rows) / n, 1) for j, b in enumerate(NEAR)},
         "pin": round(sum(r["pin"] for r in rows) / n * 100, 3),
         "enough": n_eff >= 30,
     }

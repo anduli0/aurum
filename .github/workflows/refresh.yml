@@ -18,6 +18,8 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
       - run: bash scripts/restore_live.sh
       - run: python -m unittest tests.test_quant tests.test_flow tests.test_house tests.test_improve tests.test_inquiry tests.test_voice tests.test_sources tests.test_hr tests.test_rulebook
       - run: node tests/sim_check.mjs
@@ -25,6 +27,15 @@ jobs:
       - run: node tests/graph_check.mjs
       - run: python scripts/run.py
         env: { GH_TOKEN: "${{ github.token }}", SEC_CONTACT: "${{ secrets.SEC_CONTACT }}" }   # 오너의 요청 이슈를 읽고 답한다. SEC_CONTACT 는 SEC EDGAR 가 요구하는 연락처 (없으면 건너뛴다)
+      - name: 화면 점검 (화면 코드가 바뀌었거나 여섯 시간이 지났을 때. 찾은 것은 selfcheck.py 가 고칠 것으로 올린다)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          v=$(cat site/js/*.js site/css/*.css | sha256sum | cut -c1-12)
+          due=$(python3 -c 'import json,sys,datetime as d; x=json.load(open("data/improve/ui.json")); print(int(x.get("ver")!=sys.argv[1] or (d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(x["at"])).total_seconds()>21600))' "$v" 2>/dev/null || echo 1)
+          [ "$due" = 1 ] || exit 0
+          node tests/ui_check.mjs site /tmp/ui.json
+          mkdir -p data/improve && python3 -c 'import json,sys; x=json.load(open("/tmp/ui.json")); x["ver"]=sys.argv[1]; json.dump(x,open("data/improve/ui.json","w"),ensure_ascii=False,indent=1)' "$v"
       - name: save state
         run: |
           git config user.name "aurum-bot"; git config user.email "actions@users.noreply.github.com"

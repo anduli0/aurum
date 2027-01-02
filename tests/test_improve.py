@@ -31,5 +31,23 @@ class ImproveTest(unittest.TestCase):
         self.assertEqual(self.go(S0, [1], [], [False] * 40)["tilt_scale"], .25)
 
 
+class SelfCheckTest(unittest.TestCase):
+    """찾은 것은 사라졌을 때만 고친 것이 된다."""
+    def test_fixed_only_when_gone(self):
+        import datetime as dt
+        from unittest import mock
+        import selfcheck
+        from common import KST
+        box, now = {}, lambda d: dt.datetime(2027, 1, d, 9, 0, tzinfo=KST)
+        a, b, r = ("화면", "잘린 글"), ("자료", "비었음"), ("리포트", "규칙이 쓴 글")
+        with mock.patch.object(selfcheck, "read_json", lambda p: box.get(p.name)), mock.patch.object(selfcheck, "write_json", lambda p, v: box.__setitem__(p.name, v)):
+            with mock.patch.object(selfcheck, "look", lambda *_: {"1": a, "2": b, "3": r}):
+                self.assertEqual((selfcheck.run([], now(4)), selfcheck.run([], now(5))), (3, 0))
+            with mock.patch.object(selfcheck, "look", lambda *_: {"2": b}):
+                self.assertEqual(selfcheck.run([], now(6)), 1)
+        F = box["found.json"]
+        self.assertEqual((F["fixed_n"], F["fixed"][0]["text"], F["fixed"][0]["fixed"], F["open"]["2"]["since"]), (1, "잘린 글", "2027-01-06", "2027-01-04"))
+
+
 if __name__ == "__main__":
     unittest.main()

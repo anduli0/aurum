@@ -163,7 +163,9 @@ def collect(stocks):
     for s in sorted((s for s in stocks if at(s) < (now - dt.timedelta(hours=HOURS)).isoformat(timespec="minutes")), key=at)[:MAX_PER_RUN]:
         got, miss = fetch(s)
         p = ROOT / f"{s['ticker']}.json"
-        seen = {(x["url"], x["title"]): x for x in (read_json(p) or {}).get("items", []) + got}
+        old = read_json(p) or {}
+        seen = {(x["url"], x["title"]): x for x in old.get("items", []) + got}
+        miss = [{**m, "n": 1 + next((o.get("n", 1) for o in old.get("miss", []) if o["url"] == m["url"]), 0)} for m in miss]  # 몇 번 잇달아 못 읽었나
         write_json(p, {"at": now.isoformat(timespec="minutes"), "items": sorted(seen.values(), key=lambda x: x["at"], reverse=True)[:KEEP], "miss": miss})
         ok.append(s["ticker"])
         bad += miss

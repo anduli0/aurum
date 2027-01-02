@@ -96,6 +96,7 @@ document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|
   window.addEventListener('hashchange', () => { depth++; show(); }); show();
   gb.onclick = () => { if (depth > 0 && history.length > 1) { depth = Math.max(0, depth - 2); history.back(); } else location.hash = '#/'; }; }
 // 긴 글을 읽다가도 뒤로 갈 수 있게, 뒤로 단추는 머리줄 바로 아래에 붙어 따라온다
+{ const gb = document.getElementById('goback'); let y0 = 0; addEventListener('scroll', e => { const el = e.target === document ? pager() : e.target; if (el !== pager()) return; const y = el.scrollTop; if (Math.abs(y - y0) > 6) { gb.classList.toggle('away', y > y0 && y > 120); y0 = y; } }, { passive: true, capture: true }); addEventListener('hashchange', () => { gb.classList.remove('away'); y0 = 0; }); }
 { const top = document.querySelector('.top'), fit = () => document.documentElement.style.setProperty('--top-h', top.offsetHeight + 'px'); fit(); addEventListener('resize', fit); }
 for (const k of ['gesturestart', 'gesturechange']) document.addEventListener(k, e => e.preventDefault(), { passive: false }); // 아이폰은 viewport 설정만으로는 확대를 막지 않는다
 // 떠나기 전에 화면의 자리와 펼친 목록을 적어 두고, 뒤로 돌아오면 그대로 되살린다

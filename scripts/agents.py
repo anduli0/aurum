@@ -136,7 +136,7 @@ def note_material(s, stocks):
     out += [x[2] for x in watchers.issue(("US10Y", "SPX", "DXY"))]
     o = ((read_json(COMPANY.parent / "site" / "api" / "track" / "summary.json") or {}).get("backtest") or {}).get("overall") or {}
     if o.get("hit"):
-        out.append(f"회사 예측을 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, 30% 범위에 든 비율은 {o['cover']}%다")
+        out.append(f"회사 예측을 같은 산식으로 되짚어 채점하면 방향을 맞힌 비율은 {o['hit']}%, {__import__('quant').landed(o)}다")
     return list(dict.fromkeys(out))[:16]
 
 

@@ -71,6 +71,16 @@ class QuantTest(unittest.TestCase):
         cut = {k: v[:1001] for k, v in px.items()}  # 1000일 이후 자료를 지워도 값이 같아야 한다
         self.assertEqual(a, Series(cut).up_freq(1000, 63))
 
+    def test_near_is_a_price_range_around_the_target(self):
+        import quant
+        f = {"median": 100.0, "sigma": .2, "lo": 90.0, "hi": 111.0}
+        N = quant.near(f)
+        self.assertEqual(N["10"][:2], [90.0, 110.0])
+        self.assertTrue(N["5"][2] < N["10"][2] < N["30"][2])
+        self.assertEqual(quant.near({**f, "median": 500.0})["10"][2], N["10"][2])  # 확률은 목표가가 아니라 흔들림에서 나온다
+        b = quant.bands(100.0, .2)["30"]
+        self.assertAlmostEqual(quant.sigma_of({"lo": b[0], "hi": b[1], "band": 30}), .2, 2)  # 옛 원장도 읽는다
+
     def test_bands_cover_what_they_say(self):
         s = Series(synth(n=3000, seed=7))
         hit = [baseline_at(s, i, "1w", 5) for i in range(1300, 2990)]
@@ -78,7 +88,7 @@ class QuantTest(unittest.TestCase):
         self.assertTrue(.24 < inside["30"] < .37 and .06 < inside["10"] < .15 and .02 < inside["5"] < .09, inside)
 
     def test_old_band_rows_not_mixed_into_coverage(self):
-        r = {"err": .1, "rw": .1, "hit": True, "in": True, "pin": .1, "up": True, "p": 60, "hz": "1m"}
+        r = {"err": .1, "rw": .1, "hit": True, "in": True, "gap": 1, "say": [50, 80, 99], "pin": .1, "up": True, "p": 60, "hz": "1m"}
         self.assertIsNone(aggregate([{**r, "band": 80}])["cover"])
 
     def test_headline_classifier(self):
