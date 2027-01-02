@@ -632,8 +632,7 @@
      "cio",
      "ce",
      "qh",
-     "hr_0",
-     "brief_0"
+     "hr_0"
     ],
     "rival": null,
     "collab": []
@@ -17648,7 +17647,8 @@
      "admin_1",
      "admin_2",
      "cafe_0",
-     "records_0"
+     "records_0",
+     "brief_0"
     ],
     "rival": null,
     "collab": []
@@ -33663,7 +33663,7 @@
    "cover": [],
    "power": 53,
    "rel": {
-    "mentor": "vc",
+    "mentor": "hr_0",
     "mentees": [
      "brief_1",
      "brief_2",

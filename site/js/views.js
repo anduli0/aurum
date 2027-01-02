@@ -416,9 +416,12 @@ export async function viewOrg(main) {
   const ob = main.querySelector('#ob');
   const all = [...S.values()];
   const node = (s, extra = '') => `<span class="node" data-staff="${s.id}" role="button" tabindex="0">${face(s)}${esc(s.title)} <small>${esc(s.name)}</small>${extra}</span>`;
-  const group = (name, list, room) => `<li><details><summary><span class="node" style="padding-left:12px">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
-    <ul>${list.map(s => `<li>${node(s)}</li>`).join('')}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
+  const group = (name, list, room) => `<li><details><summary><span class="node team">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
+    <ul class="rail">${list.map(s => `<li>${node(s)}</li>`).join('')}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
   const by = f => all.filter(f);
+  // 조직도: 회장 아래 본부·연구소·컴플라이언스를 한 판씩 두고, 판 안은 책임자마다 한 칸이다. 팀장이 이끄는 팀은 임원과 같은 줄에 두지 않는다
+  const team = (name, dept, room) => { const L = by(s => s.dept === dept); return L.length ? group(name, L, room) : ''; }, rail = L => `<ul class="rail">${L.join('')}</ul>`, under = (id, L) => S.get(id) ? `<li>${node(S.get(id))}${rail(L)}</li>` : L.join('');
+  const col = (id, L) => `<section>${S.get(id) ? node(S.get(id)) : `<span class="node team lead">${id}</span>`}${rail(L)}</section>`, board = (id, name, cols) => `<li><div class="org-b"><header>${node(S.get(id))}<span class="tag">${name}</span></header><div class="org-g">${cols.join('')}</div></div></li>`;
   // 순위: 파워, 평판, 스트레스. 평판과 스트레스는 전날 저녁까지의 사내 시뮬레이션 상태다
   let RANK = 'power';
   const rank = async () => {
@@ -449,28 +452,17 @@ export async function viewOrg(main) {
   const draw = k => {
     if (k === 'tree') {
       const desks = ['bigtech', 'semi', 'growth', 'consumer', 'health'];
-      ob.innerHTML = `<div class="tree"><ul><li>${node(S.get('chairman'))}<ul>
-        ${group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec')}
-        <li>${node(S.get('vc'), ' <small>본부</small>')}<ul>
-          ${group('부회장 비서실', by(s => s.room === 'vc_sec'), 'vc_sec')}
-          <li>${node(S.get('cio'))}<ul>
-            ${desks.map(d => `<li>${node(S.get('head_' + d))}<ul>${group('종목팀', by(s => s.room === d + '_desk'), d + '_desk')}</ul></li>`).join('')}
-            ${by(s => s.dept === '미국 야간').length ? group('미국 야간 데스크', by(s => s.dept === '미국 야간'), 'night_desk') : ''}
-            ${group('여론 분석팀', by(s => s.dept === '여론 분석'), 'sns_desk')}
-            ${group('감독·규제·정치·법률·뉴스 데스크', by(s => s.dept === '규제·뉴스'), 'reg_desk')}
-            ${group('신종목발굴', by(s => s.dept === '신종목발굴'), 'scout_desk')}
-            ${by(s => s.dept === '산업 동향 분석').length ? group('산업 동향 분석팀', by(s => s.dept === '산업 동향 분석'), 'industry_desk') : ''}${by(s => s.dept === '섹터 분석').length ? group('섹터 분석팀', by(s => s.dept === '섹터 분석'), 'sector_desk') : ''}
-          </ul></li>
-          <li>${node(S.get('ce'))}<ul><li>${node(S.get('head_macro'))}<ul>${group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk')}${group('유가 분석팀', by(s => s.dept === '유가 분석'), 'oil_desk')}${by(s => s.dept === '금·가상자산 분석').length ? group('금·가상자산 분석팀', by(s => s.dept === '금·가상자산 분석'), 'alt_desk') : ''}</ul></li></ul></li>
-          <li>${node(S.get('qh'))}<ul>${group('Quant', by(s => s.dept === 'Quant'), 'quant_room')}${group('기술적분석', by(s => s.dept === '기술적분석'), 'ta_desk')}</ul></li>
-          ${group('클라이언트', by(s => s.dept === '클라이언트'), 'client_desk')}
-          <li>${node(S.get('hr_0'))}<ul>${group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk')}${group('행정/서무', by(s => s.dept === '행정/서무'), 'ops_desk')}</ul></li>
-          ${by(s => s.dept === '건물관리').length ? group('건물관리본부', by(s => s.dept === '건물관리'), 'facility_desk') : ''}
-          ${group('정보공유팀 (시사 브리핑·사내 교육)', by(s => s.dept === '정보공유'), 'brief_desk')}
-        </ul></li>
-        <li>${node(S.get('lab_head'), ' <small>연구소</small>')}<ul>${S.get('lab_deputy') ? `<li>${node(S.get('lab_deputy'))}</li>` : ''}${group('연구실 9개 (실장·선임연구원·연구원)', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs')}${group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room')}${group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)}${group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')}</ul></li>
-        <li>${node(S.get('audit_head'), ' <small>컴플라이언스 · 서열 밖 거부권</small>')}<ul>${group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance')}${group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')}</ul></li>
-      </ul></li></ul></div>`;
+      ob.innerHTML = `<div class="org">${node(S.get('chairman'))}${rail([group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec'),
+        board('vc', '본부', [
+          col('cio', [...desks.map(d => under('head_' + d, [group('종목팀', by(s => s.room === d + '_desk'), d + '_desk')])), team('미국 야간 데스크', '미국 야간', 'night_desk'), team('여론 분석팀', '여론 분석', 'sns_desk'), team('규제·뉴스 데스크', '규제·뉴스', 'reg_desk'), team('신종목발굴팀', '신종목발굴', 'scout_desk'), team('산업 동향 분석팀', '산업 동향 분석', 'industry_desk'), team('섹터 분석팀', '섹터 분석', 'sector_desk')]),
+          col('ce', [under('head_macro', [group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk'), team('유가 분석팀', '유가 분석', 'oil_desk'), team('금·가상자산 분석팀', '금·가상자산 분석', 'alt_desk')])]),
+          col('qh', [team('Quant', 'Quant', 'quant_room'), team('기술적분석팀', '기술적분석', 'ta_desk')]),
+          col('hr_0', [group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk'), team('정보공유팀', '정보공유', 'brief_desk'), team('기록연구팀', '기록연구', 'records_desk'), team('행정/서무', '행정/서무', 'ops_desk')]),
+          col('부회장 직속', [group('부회장 비서실', by(s => s.room === 'vc_sec'), 'vc_sec'), team('클라이언트팀', '클라이언트', 'client_desk'), team('건물관리본부', '건물관리', 'facility_desk')])]),
+        board('lab_head', '연구소', [
+          col('lab_deputy', [group('연구실 9곳', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs'), group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room'), group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)]),
+          col('연구소장 직속', [group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')])]),
+        board('audit_head', '컴플라이언스 · 서열 밖 거부권', [col('감사본부장 직속', [group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance'), group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')])])])}</div>`;
     }
     if (k === 'power') rank();
     if (k === 'hr') ob.innerHTML = `${cul.hr_news.map(n => `<div class="hrn"><span class="num faint">${n.date}</span><span><b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span>${n.by && S.get(n.by) ? `<br><span class="small faint">올린 사람 · ${esc(S.get(n.by).title)}</span>` : ''}</span></div>`).join('')}

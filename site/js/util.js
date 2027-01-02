@@ -41,7 +41,7 @@ export const personCard = (s, now, p, more) => { const mood = p ? (p.stress > .6
   return `<div class="pc">${face(s)}<div><b>${esc(s.title)}</b><span>${esc(s.name)} · ${esc(s.rank)}${s.age ? ` · ${s.age}세` : ''}</span></div></div>
     ${now ? `<p class="pc-now">${esc(now)}</p>` : ''}${p?.intent ? `<p class="pc-int">오늘 생각 · ${esc(p.intent)}</p>` : ''}
     <p class="pc-meta">${mood}${p?.reputation ? ` · ${esc(p.reputation)}` : ''}</p>${more ? `<button class="btn on pc-go" data-staff="${s.id}">프로필 상세보기</button>` : ''}`; };
-// 날짜 고르기: 최근 닷새는 단추로, 그 앞 날짜는 접어 둔 목록으로. 원래의 select 는 숨겨 두고 값을 그대로 쓴다
+// 날짜 고르기: 오늘까지 사흘은 단추로, 그 앞은 달력으로 (2027-01-02 오너 지시). 원래의 select 는 숨겨 두고 값을 그대로 쓴다
 let PICKED = null; // 이전 날짜 칸은 거기서 막 고른 날에만 열려 있다. 옆 탭으로 가면 닫힌다
 document.addEventListener('click', e => { if (e.target.closest('[role=tablist] button, .tabbar a, .menu a')) PICKED = null; else { const b = e.target.closest('.dp-more [data-d]'); if (b) PICKED = b.dataset.d; } }, true);
 // 한 달 달력. 기록이 있는 날만 cell(날짜, 일)로 그리고 나머지는 흐린 숫자로 둔다
@@ -51,9 +51,9 @@ export const months = days => [...new Set(days.map(d => d.slice(0, 7)))]; // 받
 export function dayPick(sel) {
   const days = [...sel.options].map(o => o.value), lab = d => `${+d.slice(5, 7)}.${+d.slice(8)} <small>${'일월화수목금토'[new Date(d + 'T12:00:00+09:00').getDay()]}</small>`;
   const box = document.createElement('div'); box.className = 'daypick'; sel.hidden = true; sel.after(box);
-  const draw = () => { const cur = sel.value, n = matchMedia('(max-width: 760px)').matches ? 4 : 5, near = days.slice(0, n), old = days.slice(n), past = old.includes(cur), open = PICKED === cur && past;
+  const draw = () => { const cur = sel.value, near = days.slice(0, 3), old = days.slice(3), past = old.includes(cur), open = PICKED === cur && past;
     const M = months(days), mon = (past ? cur : old[0] || cur).slice(0, 7), grid = x => monthGrid(x, days, (d, k) => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${k}</button>`);
-    box.innerHTML = `<div class="dp-row">${old.length ? `<button class="dp-old ${past ? 'on' : ''}" aria-expanded="${open}">${past ? lab(cur) : '이전'} ▾</button>` : ''}${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<div class="dp-more" ${open ? '' : 'hidden'}>${M.length > 1 ? `<div class="dp-m">${M.map(x => `<button data-m="${x}" class="${x === mon ? 'on' : ''}">${x.slice(0, 4) === M[0].slice(0, 4) ? '' : x.slice(0, 4) + '년 '}${+x.slice(5)}월</button>`).join('')}</div>` : ''}<div class="dp-c">${grid(mon)}</div></div>` : ''}`;
+    box.innerHTML = `<div class="dp-row">${old.length ? `<button class="dp-old ${past ? 'on' : ''}" aria-expanded="${open}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM3 9h14M7 3v4M13 3v4"/></svg>${past ? lab(cur) : '달력'}</button>` : ''}${near.slice().reverse().map(d => `<button data-d="${d}" class="${d === cur ? 'on' : ''}">${lab(d)}</button>`).join('')}</div>${old.length ? `<div class="dp-more" ${open ? '' : 'hidden'}>${M.length > 1 ? `<div class="dp-m">${M.map(x => `<button data-m="${x}" class="${x === mon ? 'on' : ''}">${x.slice(0, 4) === M[0].slice(0, 4) ? '' : x.slice(0, 4) + '년 '}${+x.slice(5)}월</button>`).join('')}</div>` : ''}<div class="dp-c">${grid(mon)}</div></div>` : ''}`;
     const ob = box.querySelector('.dp-old'); if (ob) ob.onclick = () => { const m = box.querySelector('.dp-more'); m.hidden = !m.hidden; ob.setAttribute('aria-expanded', !m.hidden); };
     box.onclick = e => { const b = e.target.closest('[data-d]'), m = e.target.closest('[data-m]'); if (b) { sel.value = b.dataset.d; sel.dispatchEvent(new Event('change')); draw(); }
       if (m) { box.querySelector('.dp-c').innerHTML = grid(m.dataset.m); m.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === m)); } }; };
