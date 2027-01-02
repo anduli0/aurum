@@ -26,4 +26,8 @@ assert(graph('::막대 이상한 줄').startsWith('<p>'));
 { const { heard } = await import('../site/js/sound.js'); // 영어를 소리 나는 대로 쳐도 찾는다
   for (const [w, s] of [['에이엠디', 'AMD'], ['티에스엠씨', 'TSMC ADR'], ['마이크론', 'Micron'], ['구글', 'Google'], ['알파벳', 'Alphabet C'], ['로레알', "L'Oréal"], ['일라이릴리', 'Eli Lilly'], ['앤트로픽', 'Anthropic'], ['팔란티어', 'Palantir'], ['씨아이오', 'CIO']]) assert(heard(s, w), w);
   for (const w of ['회사', '금리', '매출', '유가', '공지', '결재']) for (const s of ['Apple', 'Micron', 'AMD', 'Google', 'Meta Platforms', 'CIO']) assert(!heard(s, w), w + ' ' + s); }
+{ globalThis.addEventListener = () => {}; const { seams, breaks, ratio } = await import('../site/js/typeset.js'); // 양쪽 맞춤: 뜻이 나뉘는 곳에서만 나누고, 마지막 줄을 뺀 모든 줄이 맞출 수 있는 폭 안에 든다
+  const cut = w => seams(w).map(i => w.slice(0, i)); assert.deepEqual(cut('반도체공급망'), ['반도체']); assert(cut('금융거래등제한대상자').includes('금융거래등')); assert.deepEqual(cut('애널리스트'), []); assert.deepEqual(cut('신종목발굴'), []);
+  const W = [3, 4, 2, 5, 3, 4, 3, 2, 4, 5, 3, 3, 4, 2, 3, 5, 4, 3, 2, 4].map(n => n * 16), line = (a, b) => ({ w: W.slice(a, b).reduce((x, y) => x + y, 0) + (b - a - 1) * 5, n: W.slice(a, b).reduce((x, y) => x + y / 16, 0), g: b - a - 1 }), B = breaks(W.length + 1, line, 340, 17.5, () => false);
+  assert.equal(B.at(-1), W.length); for (let i = 0; i < B.length - 1; i++) { const r = ratio(line(i ? B[i - 1] : 0, B[i]), 340, 17.5); assert(r >= -1 && r < 1.9, 'r ' + r); } }
 console.log('그래프 점검 통과');

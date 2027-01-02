@@ -1,4 +1,4 @@
-import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager, monthGrid, months } from './util.js';
+import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager, monthGrid, months, skip5 } from './util.js';
 import { REPLAY, world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
@@ -566,7 +566,7 @@ export async function viewFloor(main, fid, q) {
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
-          <button class="btn" id="play" hidden></button><button class="btn" id="back5" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
+          <button class="btn" id="play" hidden></button><button class="btn" id="back5" aria-label="5초 되감기" hidden>${skip5()}</button><button class="btn" id="fwd5" aria-label="5초 앞으로" hidden>${skip5(1)}</button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
           <div class="chips" id="spd" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="0" max="1439" step="0.25" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${[...new Set([...days, today])].reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
@@ -710,7 +710,8 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
   const realT = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
   const prevDay = () => days.filter(d => d < today).pop();
   let scrubbed = false;
-  const playLabel = () => { const p = main.querySelector('#play'); p.hidden = main.querySelector('#back5').hidden = st.mode === 'live'; p.textContent = scrubbed ? '▶ 여기서부터 재생' : st.paused ? '▶ 이어서 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !scrubbed && !st.paused); };
+  const playLabel = () => { const p = main.querySelector('#play'); p.hidden = main.querySelector('#back5').hidden = main.querySelector('#fwd5').hidden = st.mode === 'live'; p.textContent = scrubbed ? '▶ 여기서부터 재생' : st.paused ? '▶ 이어서 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !scrubbed && !st.paused); };
+  main.querySelector('#fwd5').onclick = () => { st.T = Math.min(1439, st.T + 5 * st.speed / 60); lastT = null; };
   main.querySelector('#back5').onclick = () => { st.T = Math.max(0, st.T - 5 * st.speed / 60); lastT = null; }; // 지금 속도로 5초 동안 본 만큼
   main.querySelector('#play').onclick = () => { if (scrubbed) setMode('replay'); else { st.paused = !st.paused; playLabel(); } };
   const setMode = m => {
@@ -872,9 +873,12 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
           if (st.hl === a.id) { c.strokeStyle = `rgba(27,79,156,${0.65 + Math.sin(t * 5) * 0.35})`; c.lineWidth = 2.6; c.beginPath(); c.ellipse(0, 0, 18, 6, 0, 0, 7); c.stroke(); const by = -58 + Math.sin(t * 4) * 3; c.fillStyle = '#1b4f9c'; c.beginPath(); c.moveTo(-7, by - 9); c.lineTo(7, by - 9); c.lineTo(0, by); c.closePath(); c.fill(); } // 찾아온 사람: 머리 위 화살표
           const dir = a.moving ? a.dir : seated && S0.face === 'back' ? 'back' : S0.face === 'back' ? 'back' : S0.face === 'left' || S0.face === 'right' ? 'side' : 'front';
           const still = !a.moving;
+          const lap = seated && S0.lap, pc = (y, lit) => { rr(c, -9, y, 18, 11, 1.6); c.fillStyle = '#3c4550'; c.fill(); rr(c, -7.6, y + 1.3, 15.2, 8.2, 1); c.fillStyle = lit ? '#9fd0ee' : '#59636f'; c.fill(); c.fillStyle = lit ? '#3c6e93' : '#cfd7df'; if (lit) for (let j = 0; j < 3; j++) c.fillRect(-5.6, y + 3 + j * 1.9, 8 + (j * 3) % 4, .9); else { c.beginPath(); c.arc(0, y + 5.4, 1.2, 0, 7); c.fill(); } }; // 빌린 방에 들고 온 노트북
+          if (lap && dir === 'back') pc(-52, true);
           drawChar(c, s.look, { dir, flip: a.moving ? a.flip : S0.face === 'left', walk: a.moving ? a.phase : null, bag: !!S0.commute, ...(S0.commute ? outfit(wx(br ? fid : 'SEL', st.day, T)) : garden ? { ...outfit(wx('SEL', st.day, T)), umbrella: null } : {}), t: t + (hash(a.id) % 50) / 7, sit: seated,
-            type: seated && S0.type, hold: still ? S0.hold : S0.iv?.role === 'office' || S0.iv?.role === 'queue', cup: still && S0.cup, cheer: still && S0.cheer, talk: still && S0.talk, point: still && S0.point && !S0.say,
+            type: seated && S0.type, lap: seated && S0.lap, hold: still ? S0.hold : S0.iv?.role === 'office' || S0.iv?.role === 'queue', cup: still && S0.cup, cheer: still && S0.cheer, talk: still && S0.talk, point: still && S0.point && !S0.say,
             mood: still && S0.say && !S0.cheer && S0.mood !== 'sad' && S0.mood !== 'stern' ? 'talk' : liveMood.get(a.id) });
+          if (lap && dir === 'front') pc(15, false);
           if (still && !S0.fx && temper(a.id) === 'sad' && soc.people[a.id].stress > .62 && Math.sin(t * 0.7 + hash(a.id)) > 0.6) drawEmote(c, 'sweat', t); // 많이 지친 사람은 가끔 진땀
           if (still && S0.fx) drawEmote(c, S0.fx.fx, t);
           if (S0.award && !a.moving) { const X = S0.face === 'left' ? -13 : S0.face === 'right' ? 13 : 0; c.fillStyle = '#e8b84a'; c.beginPath(); c.moveTo(X - 6, -24); c.lineTo(X + 6, -24); c.quadraticCurveTo(X + 5, -15, X + 1.5, -14); c.lineTo(X + 1.5, -11); c.lineTo(X + 4.5, -9); c.lineTo(X - 4.5, -9); c.lineTo(X - 1.5, -11); c.lineTo(X - 1.5, -14); c.quadraticCurveTo(X - 5, -15, X - 6, -24); c.fill(); c.strokeStyle = '#8a6413'; c.lineWidth = .9; c.stroke(); c.fillStyle = 'rgba(255,255,255,.65)'; c.fillRect(X - 3.6, -22, 1.6, 5); } // 상패

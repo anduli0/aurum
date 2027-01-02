@@ -11,7 +11,7 @@ const READ = ['과묵함', '조용함', '분석적', '꼼꼼함', '신중함', '
 // 보고받는 방식은 성격이 정한다 (scripts/habits.py takes 와 같은 규칙): 먼저 읽기, 설명 듣기, 읽으면서 듣기
 const takes = s => { const p = s?.personality || [], n = p.filter(x => READ.includes(x)).length - p.filter(x => HEAR.includes(x)).length; return n > 0 ? 'read' : n < 0 ? 'hear' : 'along'; };
 // 보고는 소리 내어 하는 말이라 글말 끝(~였다, ~한다, ~이다)을 존댓말로 바꾼다
-const polite = s => { s = s.trim().replace(/\.$/, ''); const e = s.at(-1) || '', b = s.at(-2) || '', k = b.charCodeAt(0) - 0xAC00, c = k % 28, han = k >= 0 && k <= 11171;
+const polite = s => { s = s.trim().replace(/\.$/, ''); if (!s) return ''; const e = s.at(-1) || '', b = s.at(-2) || '', k = b.charCodeAt(0) - 0xAC00, c = k % 28, han = k >= 0 && k <= 11171;
   if (/[\d%)]/.test(e)) return s + '입니다.'; // 숫자에서 말을 끊지 않는다
   if (!s.endsWith('다') || /(니다|시다)$/.test(s)) return s + '.'; // '가져갑시다'는 이미 존댓말이다
   if (!han) return s.slice(0, -1) + '입니다.'; // 52%다
@@ -42,7 +42,7 @@ function script(d, S) {
       const how = takes(S.get(sc.host)), first = who(s.talk[0][0]) === au, rest = first ? s.talk.slice(1) : s.talk;
       if (first) say(au, s.talk[0][1]); else if (how === 'read') say(au, '보고서 가져왔습니다.');
       if (how === 'read') { say(sc.host, first ? '읽어 보겠습니다.' : '이리 주세요. 먼저 읽고 묻겠습니다.'); pages(4.5); }
-      else { if (how === 'along') { say(sc.host, '읽으면서 듣겠습니다. 말씀하세요.'); sc.along = t; } if (!first || how === 'hear') say(au, `요점부터 말씀드리겠습니다. ${polite(gist(d))}`); if (how === 'along') { sc.reads = [[sc.along, t]]; if (first) pages(2.5); } }
+      else { if (how === 'along') { say(sc.host, '읽으면서 듣겠습니다. 말씀하세요.'); sc.along = t; } if (!first || how === 'hear') say(au, `요점부터 말씀드리겠습니다. ${polite(gist(d) || d.title)}`); if (how === 'along') { sc.reads = [[sc.along, t]]; if (first) pages(2.5); } }
       for (const [w, x] of rest) say(who(w), x);
     }
     if (role !== '수정') fix();

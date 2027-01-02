@@ -39,6 +39,8 @@ class Desk(unittest.TestCase):
         self.assertIsNone(intake.leave(uni, t["name"], now)[0])
         for x in [x for x in uni["stocks"] if x["desk"] == t["desk"] and not x.get("leave")][:-1]:
             intake.leave(uni, x["ticker"], now)
+        other = next(x for x in uni["stocks"] if x["desk"] != t["desk"] and sum(y["desk"] == x["desk"] for y in uni["stocks"]) > 1)
+        self.assertEqual((intake.leave(uni, other["ticker"], now, dry=True)[0], other.get("leave")), (other, None))  # 접수만으로는 빠지지 않는다. 오너가 승인해야 한다
         self.assertIn("하나만 남은", intake.leave(uni, next(x["ticker"] for x in uni["stocks"] if x["desk"] == t["desk"] and not x.get("leave")), now)[1])
         for x in uni["stocks"]:
             if x["ticker"] != t["ticker"]:

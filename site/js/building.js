@@ -1,4 +1,4 @@
-import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob } from './util.js';
+import { api, esc, h, nowKst, todayKst, kstTime, md, tip, staff, loadErr, nowLabel, onFresh, openProfile, popover, personCard, touch, prob, skip5 } from './util.js';
 import { gardenStage, roofSvg } from './garden.js';
 import { REPLAY, world, timeline, floorSummary, commuters, PACE, mins, hm, hash } from './sim.js';
 import { drawChar } from './chars.js';
@@ -35,28 +35,29 @@ export async function viewBuilding(main) {
   const load = async d => { const f = d ? await api(`events/${d}.json`).catch(() => ({ real: [], demo: [] })) : { real: [], demo: [] }; return { evf: f, TL: timeline(W, [...f.real, ...f.demo].sort((a, b) => a.t.localeCompare(b.t)), d || today), day: d || today }; };
   await loadWeather();
   let live = await load(today);
-  let cur = live, here = [0, 0]; // 지금 본부와 연구소에 있는 사람 수
+  let cur = live, dirAt = 0, here = [0, 0]; // 지금 본부와 연구소에 있는 사람 수
 
   main.innerHTML = h`
     <div class="eyebrow">본사 · 서울</div>
     <h1 class="title" lang="en">Sharp minds. Honest numbers.</h1><button class="invite-btn" id="invb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>초대 서한 보내기</button>
     <div class="bld-wrap">
       <div><div class="bld-top"><div class="bld-clocks" id="clocks"></div><div class="stage-date" id="sdate"></div></div><div class="bld-frame"><div class="bld-stage"><div id="stage"></div><canvas id="street" aria-hidden="true"></canvas></div></div>
-        <div class="play-bar"><button class="btn on" id="bp" hidden>❚❚ 일시정지</button><button class="btn" id="bk" aria-label="5초 되감기" hidden>↺ 5초</button><button class="btn" id="bl" hidden>실시간</button><div class="chips" id="bx" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 15 ? 'on' : ''}">${s}×</button>`)}</div><input type="range" id="bg" min="0" max="1439" step="0.25" aria-label="시점 선택"><details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l">${[['', '지금', '실시간'], [350, '05:50', '출근길'], [640, '10:40', '한낮'], [1174, '19:34', '퇴근길'], [1312, '21:52', '야간조 교대']].map(([t, at, n]) => `<li><button data-t="${t}"><span class="num">${at}</span><b>${n}</b><span></span></button></li>`)}</ul></details></div>
+        <div class="play-bar"><button class="btn on" id="bp" hidden>❚❚ 일시정지</button><button class="btn" id="bk" aria-label="5초 되감기" hidden>${skip5()}</button><button class="btn" id="bf" aria-label="5초 앞으로" hidden>${skip5(1)}</button><button class="btn" id="bl" hidden>실시간</button><div class="chips" id="bx" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 15 ? 'on' : ''}">${s}×</button>`)}</div><input type="range" id="bg" min="0" max="1439" step="0.25" aria-label="시점 선택"><details class="acc cat-s" id="bsa"><summary><span><b>장면 보기</b></span><span class="tag" id="bsn">실시간</span></summary><ul class="cat-l">${[['', '지금', '실시간'], [350, '05:50', '출근길'], [640, '10:40', '한낮'], [1174, '19:34', '퇴근길'], [1312, '21:52', '야간조 교대']].map(([t, at, n]) => `<li><button data-t="${t}"><span class="num">${at}</span><b>${n}</b><span></span></button></li>`)}</ul></details></div>
         <div class="scene-bar"><span class="num" id="bt"></span><span id="bs" hidden></span><span class="small faint" id="bw"></span></div><div class="news"><span class="lab">사내 소식</span><ul id="news"></ul></div></div>
       <div class="side-col">
-        <div class="directory" id="dir"></div>
         <div class="panel headline" id="headline"></div>
+        <details class="directory" id="dir" ${matchMedia('(min-width: 1000px)').matches ? 'open' : ''}><summary><b>층 안내</b><span class="small faint" id="dirn"></span></summary><div class="co-sets three" role="tablist">${['본부', '연구소', '해외'].map((x, i) => `<button data-g="${i}" class="${i ? '' : 'on'}">${x}</button>`)}</div><div id="dirl"></div></details>
       </div>
     </div>`;
 
+  main.querySelector('#dir .co-sets').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; dirAt = +b.dataset.g; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
   const S_ = { svg: main.querySelector('#stage') }, doorX = id => W.door(W.staff.get(id)).floor === 'A1' ? AX + AW * .68 : TX + TW / 2; // 연구소 사람은 연구소 문으로 드나든다
   renderHeadline(main.querySelector('#headline'), summary, S);
   // 시각: 실시간이거나, 장면 단추나 게이지로 고른 시각부터 sp 배속으로 다시 본다
   let shift = null, last = 0, sp = 15, hold = false;
   const real = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinutes() + (n.getSeconds() + n.getMilliseconds() / 1000) / 60; };
   const scene = t => { let n = '다시 보기'; main.querySelectorAll('#bsa button').forEach(x => { const on = x.dataset.t === t; x.classList.toggle('on', on); if (on) n = x.querySelector('b').textContent; }); main.querySelector('#bsn').textContent = n; };
-  const bar = () => { for (const q of ['#bp', '#bk', '#bl', '#bx']) main.querySelector(q).hidden = !shift; const p = main.querySelector('#bp'); p.textContent = hold ? '▶ 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !hold); };
+  const bar = () => { for (const q of ['#bp', '#bk', '#bf', '#bl', '#bx']) main.querySelector(q).hidden = !shift; const p = main.querySelector('#bp'); p.textContent = hold ? '▶ 재생' : '❚❚ 일시정지'; p.classList.toggle('on', !hold); };
   const goLive = () => { shift = null; hold = false; cur = live; REPLAY.at = null; scene(''); bar(); };
   const seek = t => { shift = { t: Math.max(0, t), p: performance.now() }; bar(); };
   const now = () => {
@@ -69,7 +70,7 @@ export async function viewBuilding(main) {
   const draw = () => {
     drawn = performance.now(); const T = now(), TL = cur.TL, evf = cur.evf, sum = floorSummary(W, TL, T); last = T;
     renderTower(S_.svg, floors, sum, Math.floor(T / 60), roster, T, wx('SEL', cur.day, T), [gardenStage(garden, `${cur.day}T${hm(T)}`), +cur.day.slice(5, 7), building(works, cur.day)]);
-    renderDir(main.querySelector('#dir'), floors, sum); here = [0, 1].map(k => floors.floors.filter(f => !f.branch && /^A\d$/.test(f.id) === !!k).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0));
+    renderDir(main.querySelector('#dirl'), floors, sum, dirAt); main.querySelector('#dirn').textContent = `지금 ${[...sum.values()].reduce((n, f) => n + (f.present || 0), 0)}명`; here = [0, 1].map(k => floors.floors.filter(f => !f.branch && /^A\d$/.test(f.id) === !!k).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0));
     renderNews(main.querySelector('#news'), [...evf.real, ...evf.demo], T, S, W);
   };
   main.querySelector('#invb').onclick = () => import('./letter.js').then(m => m.sendInvite(true));
@@ -82,6 +83,7 @@ export async function viewBuilding(main) {
     scene(b.dataset.t); main.querySelector('#bsa').open = false; draw(); main.querySelector('.bld-frame').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   main.querySelector('#bp').onclick = () => { const t = now(); hold = !hold; seek(t); };
+  main.querySelector('#bf').onclick = () => { seek(now() + 5 * sp / 60); draw(); };
   main.querySelector('#bk').onclick = () => { seek(now() - 5 * sp / 60); draw(); }; // 지금 속도로 5초 동안 본 만큼
   main.querySelector('#bl').onclick = () => { goLive(); draw(); };
   main.querySelectorAll('#bx button').forEach(b => b.onclick = () => { const t = now(); sp = +b.dataset.s; seek(t); main.querySelectorAll('#bx button').forEach(x => x.classList.toggle('on', x === b)); });
@@ -282,21 +284,20 @@ function logoSign(cx, base, night, lab = false) { // lab: 연구소 간판. 같�
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="#0d0b09" stroke="${gold}" stroke-width=".8" ${night ? 'filter="url(#glow)"' : ''}/>
     <rect x="${x + 3.5}" y="${y + 3.5}" width="${w - 7}" height="${h - 7}" fill="none" stroke="${gold}" stroke-width=".35" opacity=".6"/>
     ${logoTile(x + 12, y + 6, 0.95, gold)}
-    <text x="${x + 146}" y="${y + 29}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="25" font-weight="500" letter-spacing="9" fill="${gold}">AURUM</text>
-    <path d="M${x + 76} ${y + 36} H${x + 120} M${x + 172} ${y + 36} H${x + 216}" stroke="${gold}" stroke-width=".4" opacity=".7"/>
-    <text x="${x + 146}" y="${y + 39}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="5.6" letter-spacing="2.6" fill="#a39a86">${lab ? '' : 'EST. MMXXVI'}</text>${lab ? `<text x="${x + 148}" y="${y + 42}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="12" font-weight="700" letter-spacing="7" fill="#e9f3ec">연구소</text>` : ''}</g>`;
+    <text x="${x + 146}" y="${y + (lab ? 20 : 29)}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="${lab ? 17 : 25}" font-weight="500" letter-spacing="${lab ? 7 : 9}" fill="${gold}">AURUM</text>
+    ${lab ? '' : `<path d="M${x + 76} ${y + 36} H${x + 120} M${x + 172} ${y + 36} H${x + 216}" stroke="${gold}" stroke-width=".4" opacity=".7"/>`}
+    <text x="${x + 146}" y="${y + 39}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="5.6" letter-spacing="2.6" fill="#a39a86">${lab ? '' : 'EST. MMXXVI'}</text>${lab ? `<text x="${x + 148}" y="${y + 42.5}" text-anchor="middle" font-family="Pretendard Variable, sans-serif" font-size="21" font-weight="700" letter-spacing="9" fill="#fff">연구소</text>` : ''}</g>`;
 }
 
-function renderDir(el, floors, sum) {
-  const order = ['RF', '13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1', 'A4', 'A3', 'A2', 'A1'];
+function renderDir(el, floors, sum, at) { // at: 0 본부, 1 연구소, 2 해외
+  const order = [['RF', '13F', 'PH', '12F', '11F', '10F', '9F', '8F', '7F', '6F', '5F', 'F', '3F', '2F', '1F', 'B1'], ['A4', 'A3', 'A2', 'A1'], floors.floors.filter(f => f.branch).map(f => f.id)][at];
   const by = Object.fromEntries(floors.floors.map(f => [f.id, f]));
-  el.innerHTML = `<h3>층 안내</h3>` + order.filter(id => by[id]).map(id => {
-    const f = sum.get(id), fl = by[id], head = id === 'RF' ? '<div class="dir-h">본부</div>' : id === 'A4' ? '<div class="dir-h">별관 · 연구소</div>' : '';
-    return `${head}<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id}</span><span>${esc(fl.name)}</span>
+  el.innerHTML = order.filter(id => by[id]).map(id => {
+    const f = sum.get(id), fl = by[id];
+    return `<div class="dir-row" data-floor="${id}" role="link" tabindex="0"><span class="fl">${id}</span><span>${esc(fl.name)}</span>
       <span class="cnt">${f.present}명${f.tasks.length ? ` · <b>${f.tasks.length}건</b>` : ''}</span></div>`;
-  }).join('') + `<div class="dir-h">해외</div><div class="dir-row" data-world="1" role="link" tabindex="0"><span class="fl">해외</span><span>해외 지사 13곳 (지구본)</span><span class="cnt">${floors.floors.filter(f => f.branch).reduce((n, f) => n + (sum.get(f.id)?.present || 0), 0)}명</span></div>`;
+  }).join('');
   el.querySelectorAll('.dir-row').forEach(r => {
-    if (r.dataset.world) { r.onclick = () => location.hash = '#/world'; return; }
     const go = () => location.hash = `#/floor/${r.dataset.floor}`;
     r.onclick = go; r.onkeydown = e => e.key === 'Enter' && go();
     r.onmouseenter = () => document.querySelector(`.floor-hit[data-floor="${r.dataset.floor}"]`)?.classList.add('hl');

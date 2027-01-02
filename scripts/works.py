@@ -200,11 +200,136 @@ def needs(D, L):
 
 
 def closed(day):
-    """그날 공사로 문을 닫는 방 (사람이 일하는 팀 방은 앞 복도에서 공사하므로 닫지 않는다)"""
-    return {p["room"] for p in ledger() if p["from"] <= day.isoformat() <= p["to"] and p["kind"] in ("방 확장", "시설 보수") and not p["room"].endswith("_desk")}
+    """그날 공사로 문을 닫는 방. 그 방에 자리가 있는 사람은 다른 방을 빌려 일한다(away)"""
+    return {p["room"] for p in ledger() if p["from"] <= day.isoformat() <= p["to"] and p["kind"] in SHUT}
 
 
 # ---------- 계약 ----------
+SHUT = ("방 확장", "시설 보수", "가벽 설치", "가벽 철거")  # 그 방 안에서 하는 공사
+BLOCKS = ((9 * 60 + 20, 11 * 60 + 25), (13 * 60 + 10, 15 * 60 + 15), (15 * 60 + 20, 17 * 60 + 25))
+LAPTOP = ["노트북으로 하던 일을 잇는다.", "빌린 자리에서 자료를 마저 본다.", "화면이 작아 표를 나눠 본다.", "충전기 하나를 셋이 돌려 쓴다.", "목소리를 낮춰 통화한다.", "책상이 낮아 허리를 편다."]
+NOISE = [("공사 소리에 통화가 안 됩니다", "오전 내내 드릴 소리가 났어요. 필요한 공사인 건 알지만 통화할 때마다 계단으로 나갔습니다."),
+         ("회의실 살이 이틀째", "노트북 화면으로 표를 보려니 눈이 빠질 것 같아요. 제 모니터가 이렇게 소중한 줄 몰랐습니다."),
+         ("콘센트 자리 구합니다", "빌려 쓰는 방에 콘센트가 네 개뿐입니다. 충전기 들고 눈치 게임 중이에요."),
+         ("먼지 좀 어떻게 안 될까요", "복도까지 하얗습니다. 물티슈로 책상을 세 번 닦았어요."),
+         ("그래도 넓어진다니 참습니다", "시끄럽긴 한데 도면 보니까 기대는 됩니다. 며칠만 버텨 봅시다.")]
+
+
+def moved(S, p):
+    """이 공사 때문에 자리를 비워야 하는 사람들"""
+    return [i for i, s in S.items() if s.get("room") == p["room"] and not s.get("branch")] if p["kind"] in SHUT else []
+
+
+def beside(S, p, who):
+    """공사하는 벽 바로 옆이라 남을 수 없는 사람들. 바닥을 뜯는 보수는 방 전체, 방을 넓히는 공사는 그 벽 쪽 4분의 1, 칸막이는 가운데 4분의 1"""
+    if p["kind"] == "시설 보수":
+        return set(who)
+    rm = next((r for f in (read_json(COMPANY / "floors.json") or {"floors": []})["floors"] for r in f["rooms"] if r["id"] == p["room"]), None)
+    X = {i: rm["seats"][S[i]["seat"][1]]["x"] for i in who if rm and S[i].get("seat") and S[i]["seat"][1] < len(rm["seats"])}
+    at = (rm["rect"][0] + rm["rect"][2]) if rm and p["kind"] == "방 확장" else rm["rect"][0] + rm["rect"][2] / 2 if rm else 0
+    return set(sorted(X, key=lambda i: abs(X[i] - at))[:max(1, len(X) // 4)])
+
+
+def choose(D, p, who, pm=False):
+    """옮길 사람. 벽 옆은 옮겨야 하고, 나머지는 저마다 정한다: 에이전트가 정했으면 그대로, 아니면 소리를 얼마나 못 견디는지와 성향으로 (오너 지시: 일률적으로 하지 않는다)"""
+    must, out = beside(D.S, p, who), []
+    for i in who:
+        say, t = (D.ai.get(i) or {}).get("place"), D.tr[i]
+        mind = .55 * t["N"] + .25 * (1 - t["E"]) + .2 * (1 - t["A"]) + rng("place", p["id"], i).uniform(-.18, .18) + (.06 if pm else 0)  # 오후에는 참다가 옮기는 사람이 더 나온다
+        if i in must or say == "move" or say != "stay" and mind > .52:
+            out.append(i)
+    return out
+
+
+def borrow(near):
+    """빌려 쓸 수 있는 회의실 [(방, 의자 수)]. 가까운 층부터. 임원 회의실과 접견실은 빌리지 않는다"""
+    F = [f for f in (read_json(COMPANY / "floors.json") or {"floors": []})["floors"] if not f.get("branch") and not f["id"].startswith("A")]
+    k = next((n for n, f in enumerate(F) if any(r["id"] == near for r in f["rooms"])), 0)
+    return [(r["id"], f["id"], r["name"], len(r["spots"]["chairs"])) for _, f in sorted(enumerate(F), key=lambda x: abs(x[0] - k)) for r in f["rooms"] if r["type"] == "meeting" and r["id"] not in ("exec_meeting", "reception_room", near) and (r.get("spots") or {}).get("chairs")]
+
+
+def away(D):
+    """공사하는 날: 그 방 사람들은 노트북을 들고 빌린 방에서 일하고, 시끄러운 층에서는 불평이 나온다 (2027-01-02 오너 지시). 그날의 일정이 모두 잡힌 뒤에 부른다."""
+    from needs import workday
+    from society import evmod_min, room_busy
+    S, iso, T = D.S, D.day.isoformat(), team(D.S)
+    if not T or D.wd >= 5:
+        return
+    on = [p for p in ledger() if p["from"] <= iso <= p["to"] and p["kind"] != "옥상정원"]
+    shut, taken = closed(D.day), {}
+    for p in ledger():  # 시작하기 전날: 방을 빌리고 알린다
+        who = moved(S, p)
+        if who and workday(D.day, 1).isoformat() == p["from"] and any(s["k"] == "계약" and s["d"] <= iso for s in p["steps"]):
+            head, R, go = max(who, key=lambda i: S[i]["power"]), borrow(p["room"]), choose(D, p, who)
+            names = ", ".join(f"{f} {n}" for _, f, n, _ in R[:max(1, -(-len(go) // 10))])
+            D.memo(16 * 60 + 20, head, "hr_3" if "hr_3" in S else T[0], "회의실 예약 신청", f"내일부터 {p['name']} 공사입니다. 벽 옆자리와 소리가 힘든 사람까지 {len(go)}명쯤 옮기려 합니다. 앉을 방을 빌려 주세요. 나머지는 자리에 남겠다고 합니다.")
+            D.memo(16 * 60 + 34, "hr_3" if "hr_3" in S else T[0], head, "Re: 회의실 예약 신청", f"{names}를 잡아 두었습니다. 회의가 있는 시간에는 비워 주셔야 합니다. 노트북과 충전기는 오늘 챙겨 가세요.")
+            D.say(16 * 60 + 34, "공사", f"[공간] {p['name']} 공사 동안 {len(go)}명쯤이 {names}에서 일한다. HR이 방을 예약했다. 벽 옆자리가 아니면 남을지 옮길지는 저마다 정한다.", [head])
+    for e in D.E + D.work:  # 공사하는 회의실에서 열려던 회의는 빈 회의실로 옮긴다
+        if e["type"] == "meeting" and e.get("target") in shut:
+            m, d = evmod_min(e), e.get("dur", 20)
+            to = next((rid for rid, _, _, cap in borrow(e["target"]) if rid not in shut and not room_busy(D, rid, m, d)), None)
+            if to:
+                for r in D.meetings:
+                    if r.get("room") == e["target"] and r["t"] == e["t"]:
+                        r["room"] = to
+                e["target"] = to
+    for p in on:
+        who, R = [i for i in moved(S, p) if "seat" in S[i]], borrow(p["room"])
+        am, pm = choose(D, p, who), choose(D, p, who, True)
+        for s, e in BLOCKS:
+            left = list(am if s < 720 else pm)
+            for rid, _, _, cap in R:
+                if not left:
+                    break
+                if rid in shut or room_busy(D, rid, s, e - s):
+                    continue
+                k0 = taken.get((rid, s), 0)
+                sit, left = left[:cap - k0], left[cap - k0:]
+                taken[(rid, s)] = k0 + len(sit)
+                for k, i in enumerate(sit):
+                    B = sorted((a, b) for a, b in D.busy.get(i, []) if b > s and a < e)
+                    t = s
+                    for a, b in [*B, (e, e)]:  # 회의나 보고에 다녀오는 사이를 채운다
+                        if a - 2 - t >= 15 and D.free(i, t + 2, a - 2):
+                            D.add(t + 2, "work_start", i, rid, LAPTOP[(k + s) % len(LAPTOP)], dur=a - 4 - t, tag="빌린 방에서 근무", lap=k0 + k)
+                        t = max(t, b)
+        if who:
+            D.say(9 * 60 + 20, "공사", f"[공간] {p['name']}: {len(am)}명이 노트북을 들고 빌린 회의실로 옮겼고 {len(who) - len(am)}명은 자리에 남았다." + (f" 점심 뒤에 {len(pm) - len(am)}명이 소리를 못 견디고 더 옮겼다." if len(pm) > len(am) else ""), [max(who, key=lambda i: S[i]["power"])])
+            for i in [i for i in who if i not in pm][:3]:  # 남은 사람들의 한마디
+                if D.free(i, 10 * 60 + 40, 10 * 60 + 52):
+                    D.add(10 * 60 + 40, "work_start", i, None, rng("stay", iso, i).choice(["귀마개를 끼니 일할 만하다.", "옮기는 게 더 번거롭다.", "모니터 두 대는 포기 못 한다.", "드릴이 멈춘 사이에 통화를 끝낸다."]), dur=10, tag="자리에 남아 근무")
+        floor = {r["id"]: f["id"] for f in (read_json(COMPANY / "floors.json") or {"floors": []})["floors"] for r in f["rooms"]}
+        near = [i for i, s in S.items() if floor.get(s.get("room")) == floor.get(p["room"]) and i not in T and not s.get("branch")]
+        r = rng("noise", p["id"], iso)
+        for i in near:  # 시끄러우면 조금 지친다
+            D.A[i]["stress"] = min(1, D.A[i]["stress"] + .02 * (1 + D.tr[i]["N"]))
+        if not near:
+            continue
+        first = iso == p["from"]
+        t, b = NOISE[r.randrange(4) if who else r.choice((0, 3))] if first or r.random() < .6 else NOISE[4]
+        D.board.append({"t": f"{iso}T{11 + r.randint(0, 4):02d}:{r.randint(5, 55):02d}+09:00", "cat": "공간", "title": t, "body": b, "likes": r.randint(8, 40), "comments": ["건물관리본부입니다. 소리가 큰 작업은 점심시간과 오후 네 시 뒤로 모으겠습니다."] if t != NOISE[4][0] else ["건물관리본부입니다. 고맙습니다. 약속한 날에 끝내겠습니다."]})
+        ask = max(near, key=lambda i: D.tr[i]["N"] - D.tr[i]["A"] + r.random() * .3)  # 참지 못하고 말하는 사람
+        if first:
+            D.dm(10 * 60 + 25, ask, T[0], [(ask, "두 시에 바깥 분과 통화가 있는데 옆에서 벽을 뜯는 소리가 그대로 들려요."), (T[0], "죄송합니다. 두 시부터 세 시까지는 소리 나는 작업을 멈추겠습니다."), (ask, "그렇게만 해 주셔도 살 것 같습니다.")])
+
+
+def agenda(day, now, L=None):
+    """사내 달력에 올리는 그날의 공사 일정 [(분, 제목, 길이, 방, 사람 수)]. 아직 알리지 않은 앞날은 적지 않는다: 개찰은 공고한 뒤, 공사 기간은 계약한 뒤에 나온다."""
+    iso, at, out = day.isoformat(), now.strftime("%Y-%m-%d %H:%M"), []
+    for p in ledger() if L is None else L:
+        when = {s["k"]: f"{s['d']} {s['m'] // 60:02d}:{s['m'] % 60:02d}" for s in p["steps"]}
+        told = lambda k: p["kind"] == "옥상정원" or when.get(k, "9") <= at  # 옥상정원은 여는 날을 미리 정해 알렸다
+        for s in p["steps"]:
+            if s["d"] == iso and s["k"] in ("공고", "개찰", "계약", "준공") and (when[s["k"]] <= at or told("공고" if s["k"] == "개찰" else "계약")):
+                out.append((s["m"], f"{p['name']} {({'공고': '견적 요청', '개찰': '견적 개봉', '계약': '업체 계약', '준공': '준공 검사'})[s['k']]}", 15, None, 0))
+        if p["from"] <= iso <= p["to"] and day.weekday() < 5 and told("계약"):
+            if p["kind"] in SHUT and any(s.get("room") == p["room"] for s in (read_json(COMPANY / "roster.json") or {"staff": []})["staff"]):
+                out.append((9 * 60 + 20, "일부는 빌린 회의실에서 근무", 485, None, 0))
+            out.append((9 * 60 + 30, f"공사: {p['name']}", 420, p["room"] if p["op"]["do"] in ("wall", "unwall", "widen", "none") else None, p["crew"]))
+    return out
+
+
 def record(firm, L):
     """이 업체의 지난 준공 점수. 처음 맡기는 곳이면 None"""
     v = [p["score"] for p in L if p.get("firm") == firm and p.get("score")]
@@ -339,6 +464,8 @@ def scene(D, p, s, T):
             D.memo(m + 20, "comp_2", lead, "수의계약 사유 확인", f"입찰을 거치지 않은 까닭을 확인했습니다. {p['method_why']}. 기록에 붙여 두겠습니다.")
         d = lambda v: f"{int(v[5:7])}월 {int(v[8:])}일"
         post(f"{p['name']} 공사 안내", f"{josa(firm, '이', '가')} 맡아 {d(p['from'])}" + ("부터 " + d(p["to"]) + "까지" if p["to"] != p["from"] else " 하루 동안") + f" 공사한다. 시간은 09:30부터 16:30까지다. 건물관리본부가 현장을 지킨다. 계약 방식은 {p['method']}, 금액은 {won(p['price'])}이다.")
+        if "hr_3" in S:  # 날짜가 정해지면 HR이 사내 달력에 올린다 (2027-01-02 오너 지시)
+            D.dm(m + 24, lead, "hr_3", [(lead, f"{p['name']} 공사 날짜가 정해졌습니다. {d(p['from'])}에 시작합니다."), ("hr_3", "사내 달력에 올리고, 그동안 자리를 옮길 분이 있는지 제가 챙길게요.")])
         say(f"{josa(firm, '과', '와')} 계약했다. {won(p['price'])}, {p['method']}." + (f" {S[L_[-1]]['title']} 결재." if L_ else " 본부장 전결."), L_)
     elif k == "착공" and p["kind"] != "옥상정원":
         say(f"{firm} 인부 {p['crew']}명이 들어와 공사를 시작했다. 건물관리본부가 감독한다.", T[1:])

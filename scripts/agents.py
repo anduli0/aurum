@@ -62,6 +62,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장. HR 성과평가 담당은 쓰고 싶을 때만, 안 써도 된다). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. 질문은 네 전공이 늘 묻는 것(note_task.asks)에서 나와야 한다. 다른 연구실이 써도 이상하지 않은 글이면 질문을 다시 고른다. note_task.material 의 앞쪽이 네 전공의 자료다. 거기서 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
  "survey": null 또는 (brief 에 class 가 있을 때만. 방금 들은 사내 교육의 설문) {"score": 1~5, "good": "실제로 도움이 된 것 한 문장(없으면 빈 문자열)", "fix": "다음에 고쳤으면 하는 것 한 문장(없으면 빈 문자열)"}. 예의로 높은 점수를 주지 않는다. 네 성격과 일에 비추어 와닿지 않았으면 그렇게 적는다. 교육 담당이 이 답을 읽고 다음 교육을 고친다,
  "roof": true|false|null (brief 에 garden 이 있을 때만. 오늘 옥상정원에 올라가 쉬거나 커피를 마실 마음이 있는가. 네 성격과 취미, 오늘 날씨를 보고 정한다. 밖이 싫으면 false, 아무래도 좋으면 null),
+ "place": "move|stay|null" (brief 에 construction 이 있을 때만. 네 방에서 공사를 한다. 벽 옆자리면 어차피 옮겨야 하고, 아니면 네 성격과 오늘 할 일을 보고 정한다: 소리를 못 견디거나 통화가 많으면 노트북을 들고 빌린 회의실로 옮기고(move), 내 책상이 나으면 남는다(stay)),
  "event": null 또는 (HR 사람만) {"name": "행사 이름(14자 이내)", "date": "YYYY-MM-DD 이틀 뒤부터 30일 안의 평일", "at": "HH:MM 11:00~18:00", "dur": 분 10~60, "place": "홀|옥상|날씨 보고", "about": "무엇을 왜 하는지 한두 문장", "open": "여는 말 한 문장", "lines": ["온 사람들이 할 법한 말 2~4개"]}. brief 의 party 에 있는 일정과 겹치지 않게, 지금 직원들에게 정말 필요하거나 즐거울 일이 떠오를 때만 낸다. 승인을 받지 않고 HR이 스스로 정해 연다. 계절과 날씨, 요즘의 기분을 생각한다. 실제로 쓸 돈이 드는 약속이나 회사 밖 사람을 부르는 일은 넣지 않는다,
  "stage": null 또는 (brief 에 event_today 가 있을 때만) {"kind": "축사|공연|장기자랑", "text": "무대에서 할 말 한두 문장(70자 이내)"}. 오늘 사내 행사에서 네가 나서고 싶을 때만 쓴다. 시키는 사람은 없고, 나서지 않아도 된다. 임원이면 축사를, 악기나 재주가 있으면 공연을 네 성격대로 한다,
  "board": null 또는 {"cat": "칭찬|불만|제안|질문|잡담", "title": "제목", "body": "본문 두 문장 이내"}. 익명이라 편하게 쓴다,
@@ -377,6 +378,10 @@ def brief(day=None):
         import tf
         if tf.of(g, day):
             me["tf"] = tf.of(g, day)
+        import works as works_
+        site = next((p for p in works_.ledger() if p["kind"] in works_.SHUT and p["room"] == S[g]["room"] and p["from"] <= day.isoformat() <= p["to"]), None)
+        if site:
+            me["construction"] = {"공사": site["name"], "기간": f"{site['from']}~{site['to']}", "벽 옆자리": g in works_.beside(S, site, works_.moved(S, site))}
         if g == "hr_1" and day.weekday() == 2:
             me["note_task"] = {"lab": "HR 성과평가·보상", "optional": True, "asks": "세상과 산업이 이렇게 빨리 바뀌는데, 우리는 사람의 성과를 제대로 재고 있는가", "material": hr_material(S, st)}
         if note_due(S[g], S, day):
@@ -588,6 +593,8 @@ def check(day=None):
             rf = can_reform(roster[i]) and __import__("reform").clean(p.get("reform"), i, roster)
             if rf:
                 clean["reform"] = rf
+            if p.get("place") in ("move", "stay"):
+                clean["place"] = p["place"]
             ew = p.get("eval")
             if i in ("hr_0", "hr_1") and isinstance(ew, dict) and isinstance(ew.get("w"), dict) and ew.get("why"):
                 try:

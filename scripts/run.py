@@ -44,6 +44,7 @@ def main(offline=False):
             print("질의 처리 실패", str(e)[:200])
         import rulebook
         rulebook.answers(t0)  # 오너 서한의 승인·반려
+        uni = read_json(COMPANY / "universe.json")  # 승인한 종목 삭제가 있으면 바뀐다
     import needs
     needs.sync(t0)  # 비어 있는 자리, 직원이 낸 요청을 살피고 채용을 명부에 반영한다
     stocks, gone = uni["stocks"], [s for s in uni.get("removed", []) if market.load(s["ticker"])]  # gone: 분석 대상에서 뺀 종목. 새 예측은 없고 낸 예측의 채점만 잇는다

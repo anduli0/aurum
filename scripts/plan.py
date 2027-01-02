@@ -109,10 +109,16 @@ def weekly(now=None):
     return out
 
 
+def with_works(day, now, items):
+    """HR이 달력에 함께 올리는 공사 일정"""
+    import works
+    return sorted(items + [{"m": m, "title": t, "dur": d, "who": None, "room": r, "n": n, "kind": "공사"} for m, t, d, r, n in works.agenda(day, now)], key=lambda x: x["m"])
+
+
 def export(now=None):
     now = now or now_kst()
     stocks, w = read_json(COMPANY / "universe.json")["stocks"], weekly(now)
     mon = now.date() - dt.timedelta(days=now.date().weekday())
     days = [mon + dt.timedelta(days=k) for k in range(35)]  # 이번 주 월요일부터 다섯 주: 달력 한 장
-    write_json(API / "plan.json", {"at": now.isoformat(timespec="minutes"), "days": [{"date": d.isoformat(), "items": day_plan(d, stocks)} for d in days], "week": w})
+    write_json(API / "plan.json", {"at": now.isoformat(timespec="minutes"), "days": [{"date": d.isoformat(), "items": with_works(d, now, day_plan(d, stocks))} for d in days], "week": w})
     return len(w["rows"])

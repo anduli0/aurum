@@ -321,7 +321,34 @@ class RealWorldTest(unittest.TestCase):
         import works
         L = [{"room": "s6_pantry", "kind": "방 확장", "from": "2027-01-06", "to": "2027-01-07"}, {"room": "semi_desk", "kind": "방 확장", "from": "2027-01-06", "to": "2027-01-07"}]
         with mock.patch.object(works, "ledger", lambda: L):
-            self.assertEqual((works.closed(dt.date(2027, 1, 6)), works.closed(dt.date(2027, 1, 8))), ({"s6_pantry"}, set()))
+            self.assertEqual((works.closed(dt.date(2027, 1, 6)), works.closed(dt.date(2027, 1, 8))), ({"s6_pantry", "semi_desk"}, set()))
+
+
+class WorksCalendarTest(unittest.TestCase):
+    """사내 달력의 공사: 계약하기 전에는 공사 날짜를 미리 적지 않는다."""
+    def test_dates_only_after_contract(self):
+        import datetime as dt
+        import works
+        L = [{"name": "6F 탕비실 확장", "kind": "방 확장", "room": "s6_pantry", "op": {"do": "widen"}, "crew": 5, "from": "2027-01-06", "to": "2027-01-07",
+              "steps": [{"d": "2027-01-04", "m": 600, "k": "공고"}, {"d": "2027-01-05", "m": 660, "k": "개찰"}, {"d": "2027-01-05", "m": 900, "k": "계약"}, {"d": "2027-01-06", "m": 570, "k": "착공"}, {"d": "2027-01-07", "m": 1000, "k": "준공"}]}]
+        see = lambda d, now: [x[1] for x in works.agenda(dt.date(2027, 1, d), now, L)]
+        early, late = dt.datetime(2027, 1, 4, 11), dt.datetime(2027, 1, 5, 16)
+        self.assertEqual((see(5, early), see(6, early)), (["6F 탕비실 확장 견적 개봉"], []))
+        self.assertEqual((see(6, late), see(7, late)), (["공사: 6F 탕비실 확장"], ["6F 탕비실 확장 준공 검사", "공사: 6F 탕비실 확장"]))
+
+
+class ConstructionSeatTest(unittest.TestCase):
+    """공사하는 방: 벽 옆은 옮기고, 나머지는 저마다 정한다. 에이전트가 정한 것이 먼저다."""
+    def test_each_decides(self):
+        import types
+        import works
+        S = {f"p{k}": {"room": "x_desk", "seat": ["x_desk", k], "power": k} for k in range(12)}
+        rm = {"floors": [{"id": "6F", "rooms": [{"id": "x_desk", "rect": [0, 0, 600, 200], "seats": [{"x": 50 * k} for k in range(12)]}]}]}
+        p = {"id": "q", "kind": "방 확장", "room": "x_desk"}
+        D = types.SimpleNamespace(S=S, ai={"p0": {"place": "move"}, "p1": {"place": "stay"}}, tr={i: dict(E=.5, A=.5, N=1.0 if i == "p1" else 0.0) for i in S})
+        with mock.patch.object(works, "read_json", lambda f: rm):
+            go = works.choose(D, p, list(S))
+        self.assertEqual(set(go), {"p0", "p9", "p10", "p11"})  # 벽 옆 셋과 스스로 옮기겠다는 한 사람
 
 
 class StatementTest(unittest.TestCase):

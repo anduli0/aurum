@@ -12,7 +12,6 @@ const nowMin = () => { const n = nowKst(); return n.getHours() * 60 + n.getMinut
 const tmin = t => +t.slice(11, 13) * 60 + +t.slice(14, 16);
 const t2 = s => s ? esc(s.title) : '';
 
-const LAST = {}; // 갈래마다 마지막으로 보던 화면
 export async function viewCompany(main, q) {
   let days, P, S;
   try { [days, P, S] = await Promise.all([api('society/index.json'), api('society/people.json'), staff()]); }
@@ -23,11 +22,11 @@ export async function viewCompany(main, q) {
   const live = day === today, cut = live ? nowMin() : 1440, seen = x => tmin(x.t) <= cut;
   // 화면이 열 가지라 네 갈래로 묶는다. 윗줄에서 갈래를, 아랫줄에서 화면을 고른다
   const NAME = { home: '홈', notice: '공지·브리핑', log: '활동 일지', sign: '결재', work: '산출물', minutes: '회의록', plan: '일정', msg: '메신저', board: '익명 게시판', people: '포상·평판', build: '공사·개편' };
-  const SETS = [['홈', ['home']], ['소식', ['notice', 'log']], ['업무', ['sign', 'work', 'minutes', 'plan', 'build']], ['소통', ['msg', 'board', 'people']]], now = tab === 'brief' ? 'notice' : tab, set = SETS.find(s => s[1].includes(now)) || SETS[1]; LAST[set[0]] = now;
+  const SETS = [['홈', ['home']], ['소식', ['notice', 'log']], ['업무', ['sign', 'work', 'minutes', 'plan', 'build']], ['소통', ['msg', 'board', 'people']]], now = tab === 'brief' ? 'notice' : tab, set = SETS.find(s => s[1].includes(now)) || SETS[1]; // 갈래를 누르면 늘 그 갈래의 첫 화면(가장 중요한 것)이 뜬다
   main.innerHTML = `
     <div class="intra-top"><span class="intra-logo">AURUM <b>인트라넷</b></span><span class="intra-day">${esc(day)}${live ? ' · 실시간' : ''}</span></div>
     
-    <div class="co-sets" role="tablist">${SETS.map(([l, ks]) => `<button data-t="${LAST[l] || ks[0]}" class="${l === set[0] ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="co-sets" role="tablist">${SETS.map(([l, ks]) => `<button data-t="${ks[0]}" class="${l === set[0] ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div class="co-bar">${set[1].length > 1 ? `<div class="co-sub" role="tablist">${set[1].map(k => `<button data-t="${k}" class="${k === now ? 'on' : ''}">${NAME[k]}</button>`).join('')}</div>` : ''}
       <select id="co-day" aria-label="날짜">${days.slice().reverse().map(d => `<option ${d === day ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
     <div id="co-body"></div>`;
@@ -74,10 +73,10 @@ async function plan(el, D, P, S) {
   const X = await api('plan.json').catch(() => null); if (!X) { el.innerHTML = '<div class="empty">일정표를 불러오지 못했습니다</div>'; return; }
   const F = await api('org/floors.json'), U = await api('universe.json'), room = id => { for (const f of F.floors) { const r = f.rooms.find(r => r.id === id); if (r) return `${f.id} ${r.name}`; } return ''; };
   const wdn = d => '일월화수목금토'[new Date(d + 'T12:00:00+09:00').getDay()], hhm = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-  const COL = { 정기: '#1b4f9c', 심층: '#7a5ac8', 시장: '#c9a24b', 행사: '#12a150', 교육: '#12a150', 야간: '#d64545' }, today = todayKst();
+  const COL = { 정기: '#1b4f9c', 심층: '#7a5ac8', 시장: '#c9a24b', 행사: '#12a150', 교육: '#12a150', 야간: '#d64545', 공사: '#b5651d' }, today = todayKst();
   const meet = x => x.items.filter(i => i.kind !== '시장'); let sel = X.days.find(x => x.date === today)?.date || X.days[0].date;
   const list = x => `<h3 class="ph">${+x.date.slice(5, 7)}월 ${+x.date.slice(8)}일 (${wdn(x.date)}) · ${x.items.length}건</h3><ul class="sched">${x.items.map(i => `<li><time>${hhm(i.m)}${i.dur ? `<small>${i.dur}분</small>` : ''}</time><div><span class="tag" style="background:${COL[i.kind] || '#6b7684'};color:#fff">${esc(i.kind)}</span> <b>${esc(i.title)}</b><p class="small muted">${[i.room && room(i.room), i.who && S.get(i.who) && '주재 ' + S.get(i.who).title, i.n && i.n + '명'].filter(Boolean).map(esc).join(' · ')}</p></div></li>`).join('') || '<li class="muted none">일정 없음</li>'}</ul>`;
-  const cal = () => `<div class="cal"><div class="cal-h">${['월', '화', '수', '목', '금', '토', '일'].map(d => `<span>${d}</span>`).join('')}</div><div class="cal-g">${X.days.map(x => { const M = meet(x); return `<button data-d="${x.date}" class="${x.date === sel ? 'on' : ''} ${x.date === today ? 'now' : ''} ${x.date < today ? 'past' : ''}"><b>${+x.date.slice(8) === 1 || x === X.days[0] ? +x.date.slice(5, 7) + '.' : ''}${+x.date.slice(8)}</b>${M.slice(0, 3).map(i => `<i style="background:${COL[i.kind] || '#6b7684'}">${esc(i.title)}</i>`).join('')}${M.length > 3 ? `<small>+${M.length - 3}</small>` : ''}</button>`; }).join('')}</div><p class="cal-key">${Object.entries(COL).filter(([k]) => k !== '교육').map(([k, c]) => `<span><i style="background:${c}"></i>${k === '행사' ? '행사·교육' : k}</span>`).join('')}</p></div>`;
+  const cal = () => `<div class="cal"><div class="cal-h">${['월', '화', '수', '목', '금', '토', '일'].map(d => `<span>${d}</span>`).join('')}</div><div class="cal-g">${X.days.map(x => { const M = meet(x).sort((a, b) => (b.kind === '공사') - (a.kind === '공사')); return `<button data-d="${x.date}" class="${x.date === sel ? 'on' : ''} ${x.date === today ? 'now' : ''} ${x.date < today ? 'past' : ''}"><b>${+x.date.slice(8) === 1 || x === X.days[0] ? +x.date.slice(5, 7) + '.' : ''}${+x.date.slice(8)}</b>${M.slice(0, 3).map(i => `<i style="background:${COL[i.kind] || '#6b7684'}">${esc(i.title)}</i>`).join('')}${M.length > 3 ? `<small>+${M.length - 3}</small>` : ''}</button>`; }).join('')}</div><p class="cal-key">${Object.entries(COL).filter(([k]) => k !== '교육').map(([k, c]) => `<span><i style="background:${c}"></i>${k === '행사' ? '행사·교육' : k}</span>`).join('')}</p></div>`;
   const w = X.week, end = new Date(Date.parse(w.week) + 4 * 864e5).toISOString().slice(0, 10);
   el.innerHTML = `<div class="co-grid"><div><div class="eyebrow">회의·일정 달력</div><div id="calbox"></div><div id="callist"></div></div>
     <aside><div class="eyebrow">주간 업무 계획 · ${+w.week.slice(5, 7)}.${+w.week.slice(8)}~${+end.slice(5, 7)}.${+end.slice(8)}</div>${U.desks.map(d => { const l = w.rows.filter(r => r.desk === d.id); return l.length ? `<details class="acc"><summary><span><b>${esc(d.name)}</b></span><span class="tag">${l.length}건</span></summary><ul class="sched">${l.map(r => `<li><time>${r.due}요일<small>까지</small></time><div><b>${esc(r.name)}</b> <button class="facebtn" data-staff="${r.who}">${face(S.get(r.who))}<span>${t2(S.get(r.who))}</span></button><p class="small">${esc(r.what)}</p></div></li>`).join('')}</ul></details>` : ''; }).join('')}<p class="small faint">과장이 ${kstTime(w.at)}에 정리</p></aside></div>`;
@@ -289,12 +288,13 @@ async function work(el, D, P, S) {
   const Wk = await api(`work/${D.date}.json`).catch(() => ({ products: [], orders: [] }));
   const who = i => S.get(i) ? `<button class="facebtn" data-staff="${i}">${face(S.get(i))}<span>${esc(t2(S.get(i)))}</span></button>` : '';
   const ps = Wk.products.slice().reverse(), od = Wk.orders.slice().reverse(), goal = hashArg('doc');
-  el.innerHTML = `${od.length ? `<h2 class="sec">회의에서 맡은 일 ${od.length}건</h2><div class="scroll-x"><table class="t"><tr><th>맡은 사람</th><th>할 일</th><th>정한 회의</th><th>상태</th></tr>
-    ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div>` : ''}
+  const row = p => `<details class="wp" data-doc="${esc(p.subj || p.claim)}"><summary><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span><span class="num faint small">${esc(p.t)}</span><b>${esc(p.subj || p.claim)}</b><em>${esc(t2(S.get(p.by)))}</em></summary>
+        <div class="wp-b"><p>${who(p.by)} <span class="faint">→</span> ${who(p.to)}</p><h3>${esc(p.claim)}</h3><p>${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p><p class="small"><b>${esc(t2(S.get(p.to)))}</b> ${esc(p.word)}</p>${p.order ? `<p class="small"><span class="tag gold">맡은 일</span> ${esc(p.order)}</p>` : ''}</div></details>`;
+  el.innerHTML = `${od.length ? `<details class="acc" ${od.length < 6 ? 'open' : ''}><summary><b>회의에서 맡은 일</b><span class="tag">${od.length}건 · 마침 ${od.filter(o => o.state === '완료').length}</span></summary><div class="scroll-x"><table class="t"><tr><th>맡은 사람</th><th>할 일</th><th>정한 회의</th><th>상태</th></tr>
+    ${od.map(o => `<tr><td>${who(o.who)}</td><td>${esc(o.do)}${o.result ? `<div class="small muted">${esc(o.result)}</div>` : ''}</td><td class="small">${esc(o.from)}<br><span class="faint num">${kstTime(o.at)}</span></td><td><span class="tag ${o.state === '완료' ? 'green' : 'gold'}">${esc(o.state)}</span></td></tr>`).join('')}</table></div></details>` : ''}
     <h2 class="sec" style="margin-top:22px">보고한 산출물 ${ps.length}건 <span class="small muted">통과 ${ps.filter(p => p.ok).length} · 보완 ${ps.filter(p => !p.ok).length}</span></h2>
     ${ps.length ? [...ps.reduce((m, p) => { const k = S.get(p.by)?.dept || '기타'; (m.get(k) || m.set(k, []).get(k)).push(p); return m; }, new Map())].sort((x, y) => y[1].length - x[1].length).map(([dept, l]) => `<details class="acc"><summary><span><b>${esc(dept)}</b></span><span class="tag">${l.length}건${l.some(p => !p.ok) ? ` · 보완 ${l.filter(p => !p.ok).length}` : ''}</span></summary>
-      ${l.map(p => `<details class="wp" data-doc="${esc(p.subj || p.claim)}"><summary><span class="tag ${p.ok ? 'green' : 'red'}">${p.ok ? '통과' : '보완'}</span><span class="num faint small">${esc(p.t)}</span><b>${esc(t2(S.get(p.by)))}</b><em>${esc(p.subj || p.claim)}</em></summary>
-        <div class="wp-b"><p>${who(p.by)} <span class="faint">→</span> ${who(p.to)}</p><h3>${esc(p.claim)}</h3><p>${esc(p.why)}</p><p class="small muted">생각을 바꿀 조건: ${esc(p.flip)}</p><p class="small"><b>${esc(t2(S.get(p.to)))}</b> ${esc(p.word)}</p>${p.order ? `<p class="small"><span class="tag gold">맡은 일</span> ${esc(p.order)}</p>` : ''}</div></details>`).join('')}</details>`).join('') : '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
+      ${l.slice(0, 8).map(row).join('')}${l.length > 8 ? `<details class="wp-more"><summary>나머지 ${l.length - 8}건</summary>${l.slice(8).map(row).join('')}</details>` : ''}</details>`).join('') : '<div class="empty"><b>아직 보고된 산출물이 없습니다</b></div>'}`;
   const hit = goal && [...el.querySelectorAll('[data-doc]')].find(x => x.dataset.doc.startsWith(goal)); if (hit) { hit.open = true; if (FOUND !== goal) { FOUND = goal; reveal(hit); } }
 }
 

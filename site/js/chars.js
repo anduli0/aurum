@@ -183,6 +183,7 @@ function casualTop(c, L, o, side) {
 function pose(o, walking, ph, t) {
   if (o.cheer) { const k = Math.sin(t * 9) * 1.4; return { l: [-12.5, -29 + k], r: [12.5, -29 - k] }; }
   if (o.type) { const k = Math.sin(t * 13); return { front: true, l: [-3.6, -9.6 - Math.max(0, k)], r: [3.6, -9.6 - Math.max(0, -k)] }; }
+  if (o.lap) { const k = Math.sin(t * 11); return { front: true, lap: true, l: [-4, -9.4 - Math.max(0, k) * .8], r: [4, -9.4 - Math.max(0, -k) * .8] }; }
   if (o.hold) return { front: true, paper: true, l: [-4.6, -11.4], r: [4.6, -11.4] };
   if (o.cup) { const sip = Math.sin(t * 0.9) > 0.75; return { front: true, cup: true, l: [-8.6, -9], r: sip ? [4.2, -19] : [5.4, -13] }; }
   if (o.point) return { l: [-9, -8.8], r: [13, -20 + Math.sin(t * 3) * 1.2] };

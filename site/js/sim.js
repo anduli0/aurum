@@ -45,7 +45,7 @@ export function timeline(W, ev, day) {
     const tgtRoom = W.room.has(e.target) ? e.target : null, away = tgtRoom && tgtRoom !== W.staff.get(e.actor)?.room;
     const B = { ...base, me: 'B', bubble: false };
     switch (e.type) {
-      case 'work_start': put(e.actor, { ...base, role: away ? 'room' : 'work', at: tgtRoom }); break;
+      case 'work_start': put(e.actor, e.lap != null && tgtRoom ? { ...base, role: 'lap', at: tgtRoom, chair: e.lap } : { ...base, role: away ? 'room' : 'work', at: tgtRoom }); break;
       case 'work_done': put(e.actor, { ...base, role: away ? 'room' : 'hold', at: tgtRoom }); break;
       case 'attend': (att.get(e.actor) || att.set(e.actor, []).get(e.actor)).push(e); break; // 연차, 반차, 조기 퇴근
       case 'consult': put(e.actor, { ...base, role: 'visit', at: e.target }); put(e.target, { ...B, role: 'listen' }); break;
@@ -285,6 +285,7 @@ export function stateAt(W, TL, id, T) {
         const sp = r.spots?.stand || [], p = sp[hash(iv.ev.t + iv.ev.actor) % Math.max(1, sp.length)] || r.door;
         return at(p[0] + [-19, 19, 0, -19, 19][iv.k % 5], p[1] + (iv.k > 1 ? 34 : 0), false, f, { cup: true, talk: !!say, face: iv.k % 2 ? 'left' : 'right', why });
       } break;
+      case 'lap': if (r?.spots?.chairs) { const c = r.spots.chairs[iv.chair % r.spots.chairs.length]; return at(c[0], c[1], true, W.roomFloor.get(r.id), { chair: true, lap: true, face: iv.chair % 2 ? 'back' : 'front', why: '빌린 방에서 근무' }); } break; // 공사하는 동안
       case 'room': if (r) { const sp = r.spots?.stand || r.seats || []; const p = sp[hash(id) % Math.max(1, sp.length)]; const px = p ? (p.x ?? p[0]) : r.door[0], py = p ? (p.y ?? p[1]) + 12 : r.door[1]; return at(px, py, false, W.roomFloor.get(r.id), { type: true, why: '자리 비움' }); } break;
     }
   }

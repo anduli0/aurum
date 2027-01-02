@@ -1265,7 +1265,11 @@ def intake(D):
             continue
         m, q = int(x["at"][11:13]) * 60 + int(x["at"][14:16]), x.get("name") or x["q"]
         word = "분석 중단" if x["kind"] == "편출" else "분석"
-        D.add(m, "client_request", "client_1", "window_desk", f"오너 지시 접수: {q} {word}.", dur=6)
+        D.add(m, "client_request", "client_1", "window_desk", f"{'오너 승인 도착' if x['status'] == '편출' else '오너 지시 접수'}: {q} {word}.", dur=6)
+        if x["status"] == "승인 대기":  # 빼는 일은 한 번 더 여쭙는다
+            D.dm(m + 4, "client_head", "client_2", [("client_head", f"{q} 분석을 멈춰 달라는 접수입니다. 무엇이 달라지는지 먼저 적어 주세요."), ("client_2", "담당 팀 인원, 남은 예측, 지난 리포트까지 적어 오너 서한으로 올리겠습니다."), ("client_head", "승인이 오기 전에는 팀에 알리지 마세요. 아직 정해진 일이 아닙니다.")])
+            D.say(m + 12, "신종목", f"{q} 분석 중단을 오너 서한으로 여쭈었다. 승인이 올 때까지 담당 팀은 그대로 일한다.", ["client_head", "client_2"])
+            continue
         D.memo(m + 2, "client_1", "client_head", "오너 지시 접수", f"오너가 {q} {word}을 지시했습니다. 확인 결과: {x['reason']}.")
         if x["status"] == "편출":
             head = f"head_{x['desk']}"
@@ -2110,6 +2114,7 @@ def simulate(day, roster, stocks, cut=None):
         friction(D)
         rivalry(D)
         attend.overtime(D)
+        works.away(D)  # 공사하는 방의 사람들은 빌린 방에서 일한다
     import night
     night.run(D)
     newyear(D)
@@ -2347,7 +2352,12 @@ def export(api, roster, stocks):
     for i, t in (last.get("intents") or {}).items():  # 오늘 각자 스스로 정한 생각 (Claude 에이전트)
         if i in people:
             people[i]["intent"] = t
-    write_json(api / "society" / "people.json", {"through": st["through"], "people": people, "awards": st["awards"][-12:], "ai": last.get("ai"),
+    H = read_json(ROOT / "ranks.json") or {}  # 저녁마다의 [파워, 평판, 스트레스]. 전일 대비 순위 변동에 쓴다
+    H[st["through"]] = {i: [soc.S[i]["power"], people[i]["rep"], round(people[i]["stress"] * 100)] for i in people}
+    H = {k: H[k] for k in sorted(H)[-14:]}
+    write_json(ROOT / "ranks.json", H)
+    prev = next((k for k in sorted(H, reverse=True) if k < st["through"]), None)
+    write_json(api / "society" / "people.json", {"through": st["through"], "prev": prev and {"date": prev, "v": H[prev]}, "people": people, "awards": st["awards"][-12:], "ai": last.get("ai"),
                                                  "note": "성격·관계·평판은 사내 시뮬레이션의 상태이며 회사 판단의 가중에 들어간다. 퀀트 기준 예측에는 들어가지 않는다."})
     write_json(api / "society" / "index.json", days)
     for p in (ROOT / "interviews").glob("*.json"):  # 면접 녹화: 사내 공지에서 이용자가 재생한다

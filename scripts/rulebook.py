@@ -94,11 +94,17 @@ def answers(now=None):
         x = m and next((y for y in L if y["id"] == m[2] and y["status"] == "대기"), None)
         if (it.get("author") or {}).get("login") != intake.REPO.split("/")[0] or not x:
             continue
+        stock = x.get("kind") == "stock"
+        if stock and m[1] == "승인":  # 종목 삭제: 창구 담당이 출근해 있을 때 실행한다
+            import attend
+            if not attend.at_work(now, next(s for s in read_json(COMPANY / "roster.json")["staff"] if s["id"] == "client_1")):
+                continue
+            x["note"] = intake.drop(x["ticker"], now)
         x["status"], x["decided"] = m[1], now.isoformat(timespec="minutes")
-        if m[1] == "승인":
+        if m[1] == "승인" and not stock:
             _put(LEDGER, {"id": x["id"], "at": x["decided"], "book": x["book"], "article": x["article"], "text": x["text"], "why": x["why"], "by": x["from"], "sign": "오너 승인"})
         write_json(LETTERS, L)
-        intake.gh("issue", "comment", str(it["number"]), "--body", f"{x['title']}: {m[1]} 처리했습니다." + (" 오늘부터 시행합니다." if m[1] == "승인" else ""))
+        intake.gh("issue", "comment", str(it["number"]), "--body", f"{x['title']}: {m[1]} 처리했습니다." + ("" if m[1] != "승인" else " 오늘부터 시행합니다." if not stock else " " + (x["note"] or "내일부터 분석 대상에서 뺍니다.")))
         intake.gh("issue", "close", str(it["number"]))
         n += 1
     return n

@@ -1,6 +1,6 @@
 // 회의 녹화 재생: 회의실에 들어와 앉고, 주재자가 열고, 차례로 말하고, 마치고 나가는 모습을 처음부터 끝까지 보여 준다.
 // 녹화 자료는 그날의 회의 이벤트(참석자, 회의실, 발언 순서와 발언 내용)다.
-import { api, esc, kstTime, openModal, shortTitle } from './util.js';
+import { api, esc, kstTime, openModal, shortTitle, skip5 } from './util.js';
 import { drawChar } from './chars.js';
 import { drawGarden, gardenLife, ribbon } from './garden.js';
 import { THEME, FLOORPAT, floorPattern } from './local.js';
@@ -20,7 +20,7 @@ export function player({ eyebrow, title, sub, P, W, H, name, scene, extra, at = 
   openModal(`<div class="mt-play"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(title)}</h2>
     <p class="small muted">${sub} <span class="tag demo">시뮬레이션</span></p>
     <div class="mt-stage"><canvas id="mtc" aria-label="녹화 화면. 발언 내용은 아래 목록에 글로 있습니다."></canvas><button class="mt-big" aria-label="재생">▶</button></div>
-    <div class="mt-bar"><button class="btn on" id="mtp">❚❚ 일시정지</button><button class="btn" id="mtb" aria-label="5초 되감기">↺ 5초</button><button class="btn" id="mtr" aria-label="처음부터 다시 재생">처음부터</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span><button class="btn" id="mtx">1.5배</button></div>
+    <div class="mt-bar"><button class="btn on" id="mtp">❚❚ 일시정지</button><button class="btn" id="mtb" aria-label="5초 뒤로">${skip5()}</button><button class="btn" id="mtf" aria-label="5초 앞으로">${skip5(1)}</button><button class="btn" id="mtr" aria-label="처음부터 다시 재생">처음부터</button><button class="btn" id="mtx">1.5배</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span></div>
     <ol class="mt-lines">${P.lines.map((l, i) => `<li data-i="${i}"><button><span class="num">${fmt(l.s)}</span><b>${esc(name(l))}</b><span>${esc(l.text)}</span></button></li>`).join('')}</ol>
     ${extra || ''}</div>`, sheet => {
     sheet.classList.add('wide');
@@ -28,6 +28,7 @@ export function player({ eyebrow, title, sub, P, W, H, name, scene, extra, at = 
     const st = { t: at, play: true, sp: 1.5, last: performance.now() }, bar = sheet.querySelector('#mts'), pb = sheet.querySelector('#mtp'), big = sheet.querySelector('.mt-big'), xs = sheet.querySelector('#mtx'), items = [...sheet.querySelectorAll('.mt-lines li')];
     const set = p => { if (p && st.t >= P.end) st.t = 0; st.play = p; pb.textContent = p ? '❚❚ 일시정지' : '▶ 재생'; big.hidden = p; };
     sheet.querySelector('#mtb').onclick = () => { st.t = Math.max(0, st.t - 5); };
+    sheet.querySelector('#mtf').onclick = () => { st.t = Math.min(P.end - .1, st.t + 5); };
     sheet.querySelector('#mtr').onclick = () => { st.t = 0; set(true); };
     pb.onclick = big.onclick = cv.onclick = () => set(!st.play);
     xs.onclick = () => { st.sp = { 1: 1.5, 1.5: 2, 2: 3, 3: 1 }[st.sp]; xs.textContent = st.sp + '배'; }; // 지난 장면은 조금 빠르게 본다

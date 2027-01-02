@@ -1,4 +1,5 @@
 import { api, esc, h, price, pct, chg, kstTime, hhmm, kstDate, staff, staffAt, face, who, openSearch, openModal, loadErr, REPO_URL, roleOf, signLog, prob, after , fileIssue, deskLinked, deskUnlink, nowKst, reveal, hashArg, groupAcc, byDesk, months } from './util.js';
+import { justify } from './typeset.js';
 
 const HZ = ['open', 'close', '1w', '1m', '3m', '6m', '12m', '2y', '3y', '5y'];
 const roman = i => String(i + 1);
@@ -342,6 +343,7 @@ export async function viewReport(main, id) {
         <p class="route">보고 경로 · ${ap.map(a => `${esc(roleOf(a.step, r.kind))} ${esc(S.get(a.who)?.title || '')}`).join(' → ')}</p>` : ''; })()}</article>
     <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" class="rel"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월 후', '3m': '3개월 후', '12m': '12개월 후' })[x.hz] : ''}</span><span class="num">${x.p_up ? prob(x.p_up) : '→'}</span></a>`).join('')}</div>
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)} <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">링크</a></li>`).join('')}</ol></div></aside></div>`;
+  justify(main.querySelector('article.prose'));
   main.querySelectorAll('[data-fig]').forEach(a => a.onclick = () => { const f = main.querySelector(`#fig-${a.dataset.fig}`); if (!f) return; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.classList.add('found'); setTimeout(() => f.classList.remove('found'), 2400); });
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   const tgt = main.querySelector('#tgt'), pick = hz => { tgt.innerHTML = targetBox(fc, hz); bindHz(tgt, pick); }; if (tgt) bindHz(tgt, pick);
@@ -434,10 +436,12 @@ export async function viewOrg(main) {
     const pl = ob.querySelector('#pl'); let n = 30;
     const show = () => {
       const [, val, col, note] = M[RANK], L = all.filter(s => RANK === 'power' ? s.rank !== '비서' : P.people[s.id]).sort((a, b) => val(b) - val(a)), q = ob.querySelector('#pq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const pv = P.prev?.v, pi = { power: 0, rep: 1, stress: 2 }[RANK], old = new Map(pv ? L.filter(s => pv[s.id]).sort((a, b) => pv[b.id][pi] - pv[a.id][pi]).map((s, i) => [s.id, i]) : []), now = new Map(L.filter(s => old.has(s.id)).map((s, i) => [s.id, i])); // 어제도 있던 사람끼리 견준다
+      const move = s => { if (!pv) return ''; if (!old.has(s.id)) return '<em class="mv new">새로</em>'; const d = old.get(s.id) - now.get(s.id); return d ? `<em class="mv ${(d > 0) === (RANK !== 'stress') ? 'good' : 'bad'}" aria-label="${Math.abs(d)}계단 ${d > 0 ? '상승' : '하락'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</em>` : '<em class="mv">–</em>'; };
       const more = s => RANK !== 'stress' ? '' : `<br><span class="faint small">${[X(s.id).ot ? `이달 야근 ${X(s.id).ot}분` : '', X(s.id).leave != null ? `남은 연차 ${X(s.id).leave}일` : ''].filter(Boolean).join(' · ')}</span>`;
       const R = L.map((s, i) => [s, i]).filter(([s]) => q.every(w => hay(s).includes(w))); // 순위 번호는 전체 순위 그대로 둔다
       ob.querySelector('#rn').textContent = note;
-      pl.innerHTML = R.slice(0, n).map(([s, i]) => `<div class="power-row" data-staff="${s.id}"><span class="num faint">${i + 1}</span>${face(s)}<span>${esc(s.title)} <span class="faint small num">${esc(s.name)}</span>${more(s)}</span><div class="pbar"><i style="width:${val(s)}%;background:${col(val(s))}"></i></div><span class="num">${val(s)}</span></div>`).join('') + (R.length > n ? `<p style="text-align:center"><button class="btn" id="pm">더 보기 (남은 ${R.length - n}명)</button></p>` : '') || '<div class="empty">맞는 직원이 없습니다</div>';
+      pl.innerHTML = (pv && R.length ? `<div class="power-row hd"><span>순위</span><span></span><span>직원</span><span></span><span class="num">점수</span><span>변동<small>(전일 대비)</small></span></div>` : '') + R.slice(0, n).map(([s, i]) => `<div class="power-row ${pv ? 'mvd' : ''}" data-staff="${s.id}"><span class="num faint">${i + 1}</span>${face(s)}<span>${esc(s.title)} <span class="faint small num">${esc(s.name)}</span>${more(s)}</span><div class="pbar"><i style="width:${val(s)}%;background:${col(val(s))}"></i></div><span class="num">${val(s)}</span>${move(s)}</div>`).join('') + (R.length > n ? `<p style="text-align:center"><button class="btn" id="pm">더 보기 (남은 ${R.length - n}명)</button></p>` : '') || '<div class="empty">맞는 직원이 없습니다</div>';
       const pm = pl.querySelector('#pm'); if (pm) pm.onclick = () => { n += 30; show(); };
       const rd = ob.querySelector('#rd'); rd.innerHTML = '';
       if (RANK === 'stress' && L.length) { // 부서마다 얼마나 지쳐 있는지
@@ -451,18 +455,28 @@ export async function viewOrg(main) {
   };
   const draw = k => {
     if (k === 'tree') {
-      const desks = ['bigtech', 'semi', 'growth', 'consumer', 'health'];
-      ob.innerHTML = `<div class="org">${node(S.get('chairman'))}${rail([group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec'),
-        board('vc', '본부', [
-          col('cio', [...desks.map(d => under('head_' + d, [group('종목팀', by(s => s.room === d + '_desk'), d + '_desk')])), team('미국 야간 데스크', '미국 야간', 'night_desk'), team('여론 분석팀', '여론 분석', 'sns_desk'), team('규제·뉴스 데스크', '규제·뉴스', 'reg_desk'), team('신종목발굴팀', '신종목발굴', 'scout_desk'), team('산업 동향 분석팀', '산업 동향 분석', 'industry_desk'), team('섹터 분석팀', '섹터 분석', 'sector_desk')]),
-          col('ce', [under('head_macro', [group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk'), team('유가 분석팀', '유가 분석', 'oil_desk'), team('금·가상자산 분석팀', '금·가상자산 분석', 'alt_desk')])]),
-          col('qh', [team('Quant', 'Quant', 'quant_room'), team('기술적분석팀', '기술적분석', 'ta_desk')]),
-          col('hr_0', [group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk'), team('정보공유팀', '정보공유', 'brief_desk'), team('기록연구팀', '기록연구', 'records_desk'), team('행정/서무', '행정/서무', 'ops_desk')]),
-          col('부회장 직속', [group('부회장 비서실', by(s => s.room === 'vc_sec'), 'vc_sec'), team('클라이언트팀', '클라이언트', 'client_desk'), team('건물관리본부', '건물관리', 'facility_desk')])]),
-        board('lab_head', '연구소', [
-          col('lab_deputy', [group('연구실 9곳', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs'), group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room'), group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)]),
-          col('연구소장 직속', [group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')])]),
-        board('audit_head', '컴플라이언스 · 서열 밖 거부권', [col('감사본부장 직속', [group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance'), group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')])])])}</div>`;
+      const desks = ['bigtech', 'semi', 'growth', 'consumer', 'health'], C = {
+        cio: [...desks.map(d => under('head_' + d, [group('종목팀', by(s => s.room === d + '_desk'), d + '_desk')])), team('미국 야간 데스크', '미국 야간', 'night_desk'), team('여론 분석팀', '여론 분석', 'sns_desk'), team('규제·뉴스 데스크', '규제·뉴스', 'reg_desk'), team('신종목발굴팀', '신종목발굴', 'scout_desk'), team('산업 동향 분석팀', '산업 동향 분석', 'industry_desk'), team('섹터 분석팀', '섹터 분석', 'sector_desk')],
+        ce: [under('head_macro', [group('거시 담당', by(s => s.room === 'macro_desk'), 'macro_desk'), team('유가 분석팀', '유가 분석', 'oil_desk'), team('금·가상자산 분석팀', '금·가상자산 분석', 'alt_desk')])],
+        qh: [team('Quant', 'Quant', 'quant_room'), team('기술적분석팀', '기술적분석', 'ta_desk')],
+        hr_0: [group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk'), team('정보공유팀', '정보공유', 'brief_desk'), team('기록연구팀', '기록연구', 'records_desk'), team('행정/서무', '행정/서무', 'ops_desk')],
+        '부회장 직속': [group('부회장 비서실', by(s => s.room === 'vc_sec'), 'vc_sec'), team('클라이언트팀', '클라이언트', 'client_desk'), team('건물관리본부', '건물관리', 'facility_desk')],
+        lab_deputy: [group('연구실 9곳', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs'), group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room'), group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)],
+        '연구소장 직속': [group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')],
+        '감사본부장 직속': [group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance'), group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')] };
+      const B = { vc: ['본부', ['cio', 'ce', 'qh', 'hr_0', '부회장 직속']], lab_head: ['연구소', ['lab_deputy', '연구소장 직속']], audit_head: ['컴플라이언스 · 서열 밖 거부권', ['감사본부장 직속']] };
+      // 뻗어 나가는 조직도: 위에서 아래로 갈라지고, 고른 가지가 금색으로 이어진다. 누르면 그 아래 조직이 펼쳐진다
+      let one = 'vc', two = 'cio';
+      const pick = (id, on, extra = '') => { const s = S.get(id); return `<button class="ox-n ${on ? 'on' : ''}" ${extra || `data-o="${id}"`}>${s ? face(s) : '<span class="face ox-e">직속</span>'}<b>${esc(s ? s.title.replace(/\s*\(.*\)/, '') : id.replace(' 직속', ''))}</b><small>${esc(s?.name || '직속 조직')}</small></button>`; };
+      const wire = () => { const box = ob.querySelector('.ox'), svg = ob.querySelector('.ox-l'); if (!box) return; const q = box.getBoundingClientRect(), R = [...box.querySelectorAll('.ox-r')].map(r => [...r.children].map(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2 - q.left, t: b.top - q.top, b: b.bottom - q.top, on: e.classList.contains('on') }; })), P = [];
+        for (let i = 0; i + 1 < R.length; i++) { const p = R[i].find(n => n.on); for (const c of R[i + 1]) { const y = (Math.max(...R[i].map(n => n.b)) + c.t) / 2, dx = c.x - p.x, r = Math.min(12, Math.abs(dx) / 2, (c.t - y)), g = Math.sign(dx); P.push([c.on, Math.abs(dx) < 1 ? `M${p.x} ${p.b + 3}V${c.t - 3}` : `M${p.x} ${p.b + 3}V${y - r}Q${p.x} ${y} ${p.x + g * r} ${y}H${c.x - g * r}Q${c.x} ${y} ${c.x} ${y + r}V${c.t - 3}`]); } }
+        const l = R.at(-1).find(n => n.on), pn = box.querySelector('.ox-p').getBoundingClientRect().top - q.top; P.push([true, `M${l.x} ${l.b + 3}V${pn}`]);
+        svg.setAttribute('viewBox', `0 0 ${q.width} ${q.height}`); svg.innerHTML = P.sort((a, b) => a[0] - b[0]).map(([on, d]) => `<path d="${d}" fill="none" stroke="${on ? '#c9a24b' : '#c3cddd'}" stroke-width="${on ? 2.2 : 1.5}" stroke-linecap="round"/>`).join(''); };
+      const spread = () => { const s = S.get(two); ob.querySelector('#ox').innerHTML = `<div class="ox"><svg class="ox-l" aria-hidden="true"></svg><div class="ox-r">${pick('chairman', true, 'data-staff="chairman"')}</div><div class="ox-r">${Object.keys(B).map(id => pick(id, id === one)).join('')}</div><div class="ox-r">${B[one][1].map(id => pick(id, id === two)).join('')}</div>
+        <div class="ox-p org"><header>${s ? node(s) : `<b>${esc(two)}</b>`}<span class="tag">${esc(B[one][0])}</span></header>${rail(C[two].filter(Boolean))}</div></div>`; wire(); };
+      ob.innerHTML = `<div id="ox"></div><details class="acc" style="margin-top:16px"><summary><b>전체 조직도 펼치기</b></summary><div class="org" style="padding:14px 12px 18px">${node(S.get('chairman'))}${rail([group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec'), ...Object.entries(B).map(([id, [n, L]]) => board(id, n, L.map(x => col(x, C[x]))))])}</div></details>`;
+      spread(); ob.querySelector('#ox').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return; const id = b.dataset.o; if (B[id]) { one = id; two = B[id][1][0]; } else two = id; spread(); };
+      new ResizeObserver(wire).observe(ob.querySelector('#ox'));
     }
     if (k === 'power') rank();
     if (k === 'hr') ob.innerHTML = `${cul.hr_news.map(n => `<div class="hrn"><span class="num faint">${n.date}</span><span><b>${esc(n.title)}</b><br><span class="muted">${esc(n.text)}</span>${n.by && S.get(n.by) ? `<br><span class="small faint">올린 사람 · ${esc(S.get(n.by).title)}</span>` : ''}</span></div>`).join('')}
@@ -528,12 +542,12 @@ document.addEventListener('click', e => { if (e.target.closest('#req')) openDesk
 // ---------------- 오너 서한: 오너의 승인이 있어야 하는 일을 회사가 청한다 ----------------
 export async function viewOwner(main) {
   const [S, L] = await Promise.all([staff(), api('owner.json').catch(() => [])]), wait = L.filter(x => x.status === '대기');
-  main.innerHTML = `<div class="eyebrow">오너께 올리는 글</div><h1 class="title">오너 서한</h1><p class="small muted">정관을 바꾸는 일, 예측 방법·공개 범위·저장소에 닿는 일은 오너의 승인이 있어야 시행합니다. 승인을 기다리는 서한 ${wait.length}통, 지난 서한 ${L.length - wait.length}통.</p>
-    ${L.map(x => `<article class="reply" style="margin:16px 0"><header><div class="lh-mark">A</div><div class="lh-name">AURUM</div><div class="lh-sub">COMPLIANCE · SEOUL</div></header>
+  main.innerHTML = `<div class="eyebrow">오너께 올리는 글</div><h1 class="title">오너 서한</h1><p class="small muted">분석하던 종목을 빼는 일, 공개 범위와 저장소에 닿는 일은 오너의 승인이 있어야 시행합니다. 승인을 기다리는 서한 ${wait.length}통, 지난 서한 ${L.length - wait.length}통.</p>
+    ${L.map(x => `<article class="reply" style="margin:16px 0"><header><div class="lh-mark">A</div><div class="lh-name">AURUM</div><div class="lh-sub">${x.kind === 'stock' ? 'CLIENT DESK' : 'COMPLIANCE'} · SEOUL</div></header>
       <p class="lt-date">${kstTime(x.at)} <span class="tag ${x.status === '승인' ? 'green' : x.status === '반려' ? 'red' : 'gold'}">${x.status === '대기' ? '승인 대기' : esc(x.status)}</span></p><p class="lt-to">오너께</p><p class="lt-re">${esc(x.title)}</p>
-      <p class="lt-main">${esc(x.why)}</p><h3>고치려는 조문 · ${esc(x.article)}</h3><ul>${x.text.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <p>심의 회의와 감사본부장의 검토를 마쳤습니다. 승인하시면 그날부터 시행하고, 반려하시면 지금 조문을 그대로 둡니다.</p><p style="text-align:right">${esc(S.get(x.from)?.title || '컴플라이언스')} 올림</p>
-      ${x.status === '대기' ? `<p class="links"><button class="btn on" data-ans="승인" data-id="${esc(x.id)}">승인</button> <button class="btn" data-ans="반려" data-id="${esc(x.id)}">반려</button></p><div data-st="${esc(x.id)}"></div>` : `<p class="small faint">${kstTime(x.decided)} ${esc(x.status)}</p>`}</article>`).join('') || '<div class="empty"><b>지금 승인을 기다리는 서한이 없습니다</b>컴플라이언스가 오너의 승인이 있어야 하는 일을 올리면 여기에 옵니다.</div>'}
+      <p class="lt-main">${esc(x.why)}</p><h3>${x.kind === 'stock' ? '승인하시면 달라지는 것' : `고치려는 조문 · ${esc(x.article)}`}</h3><ul>${x.text.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      <p>${x.kind === 'stock' ? '승인하시면 창구 담당이 근무하는 시간에 처리해 그다음 날부터 뺍니다. 반려하시면 담당 팀이 그대로 이어 맡습니다.' : '심의 회의와 감사본부장의 검토를 마쳤습니다. 승인하시면 그날부터 시행하고, 반려하시면 지금 조문을 그대로 둡니다.'}</p><p style="text-align:right">${esc(S.get(x.from)?.title || '컴플라이언스')} 올림</p>
+      ${x.status === '대기' ? `<p class="links"><button class="btn on" data-ans="승인" data-id="${esc(x.id)}">승인</button> <button class="btn" data-ans="반려" data-id="${esc(x.id)}">반려</button></p><div data-st="${esc(x.id)}"></div>` : `<p class="small faint">${kstTime(x.decided)} ${esc(x.status)}${x.note ? ` · ${esc(x.note)}` : ''}</p>`}</article>`).join('') || '<div class="empty"><b>지금 승인을 기다리는 서한이 없습니다</b>컴플라이언스가 오너의 승인이 있어야 하는 일을 올리면 여기에 옵니다.</div>'}
     ${deskLinked() ? '<p style="margin-top:18px"><button class="btn" id="unlink">이 기기 연결 끊기</button> <span class="small faint">이 기기에 저장한 접수용 토큰을 지웁니다.</span></p>' : ''}`;
   main.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => fileIssue(main.querySelector(`[data-st="${b.dataset.id}"]`), { title: `[${b.dataset.ans}] ${b.dataset.id}`, label: 'owner-approval', done: '다음 갱신(약 5분) 때 서한에 표시됩니다.' }));
   const ul = main.querySelector('#unlink'); if (ul) ul.onclick = () => { deskUnlink(); ul.parentElement.innerHTML = '<span class="small muted">연결을 끊었습니다.</span>'; };
@@ -549,11 +563,12 @@ function deskHours(s) {
   return { open: false, say: `창구 담당이 ${k === 0 ? '오늘' : k === 1 ? '내일' : '일월화수목금토'[(d + k) % 7] + '요일'} ${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}쯤 출근하면 처리합니다.` };
 }
 export async function openDesk() {
-  const [req, inq, uni, S] = await Promise.all([api('requests.json').catch(() => ({ items: [] })), api('inquiries.json').catch(() => []), api('universe.json').catch(() => ({ stocks: [] })), staff()]);
+  const [own, req, inq, uni, S] = await Promise.all([api('owner.json').catch(() => []), api('requests.json').catch(() => ({ items: [] })), api('inquiries.json').catch(() => []), api('universe.json').catch(() => ({ stocks: [] })), staff()]);
   const when = deskHours(S.get('client_1')), wait = req.waiting || [], team = t => [...S.values()].filter(s => s.cover?.length === 1 && s.cover[0] === t).length;
   openModal(`<div class="sheet-body"><div class="eyebrow">1F · 민원 창구</div><h2 class="title" style="font-size:22px">무엇을 도와드릴까요</h2>
     <p class="desk-now ${when.open ? 'on' : ''}"><b>${when.open ? '창구 담당 근무 중' : '창구 담당 퇴근'}</b>접수는 언제든 됩니다. ${when.say}</p>
     ${wait.length ? `<h3 class="ph">처리를 기다리는 접수 ${wait.length}건</h3><ul class="nl">${wait.map(x => `<li><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)} 접수</span></li>`).join('')}</ul>` : ''}
+    ${own.some(x => x.status === '대기') ? `<p><a class="btn on" data-close href="#/owner">승인을 기다리는 서한 ${own.filter(x => x.status === '대기').length}통</a></p>` : ''}
     <h3 class="ph">질의</h3><form id="iq" class="desk-f"><textarea name="q" required maxlength="200" rows="2" placeholder="예: 엔비디아 현금흐름은 믿을 만한가 / 금리가 더 오르면 어떤 종목이 힘든가" aria-label="질문"></textarea><button class="btn on">질의 접수</button></form><div id="iqs"></div>
     <p class="small muted">맞는 부서로 보내, 담당 어시스턴트가 기안하고 전문가가 검토해 과장 전결로 회신합니다. 맡은 사람이 자리에 있을 때 답합니다.</p>
     <p><a class="btn" data-close href="#/inbox">답신함 ${inq.length}통</a></p>${inq.length ? `<ul class="nl">${inq.slice(0, 3).map(x => `<li><a data-close href="#/inquiry/${x.id}"><span class="tag gold">${esc(x.kind)}</span> ${esc(x.q)} <span class="num faint small">${kstTime(x.at)}</span></a></li>`).join('')}</ul>` : ''}
@@ -566,8 +581,8 @@ export async function openDesk() {
     sh.querySelector('#rq').onsubmit = async e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q && await fileIssue(sh.querySelector('#rqs'), { title: `[종목 요청] ${q}`, body: `### 요청 종류\n\n편입\n\n### 종목명\n\n${q}\n\n### 티커\n\n${q}\n\n### 이유\n\n오너 지시`, label: 'stock-request', done: `${when.say} 종목을 확인하면 HR이 팀을 꾸립니다.` })) e.target.reset(); };
     sh.querySelectorAll('#dl button').forEach(b => b.onclick = () => { const s = uni.stocks.find(x => x.ticker === b.dataset.t), box = sh.querySelector('#dls');
       sh.querySelectorAll('#dl button').forEach(x => x.classList.toggle('on', x === b));
-      box.innerHTML = `<p class="small"><b>${esc(s.name)}(${s.ticker})</b> 분석을 멈춥니다. 접수한 다음 날부터 새 예측을 내지 않고, 담당 팀 ${team(s.ticker)}명의 자리도 없어집니다. 지난 예측과 리포트는 남고, 이미 낸 예측은 만기까지 채점합니다. 나중에 다시 추가할 수 있습니다.</p><button class="btn on">${esc(s.name)} 삭제 지시</button><div></div>`;
-      box.querySelector('.btn').onclick = async e => { const go = e.currentTarget; go.disabled = true; if (!await fileIssue(box.lastElementChild, { title: `[종목 삭제] ${s.name}`, body: `### 요청 종류\n\n편출\n\n### 종목명\n\n${s.name}\n\n### 티커\n\n${s.ticker}\n\n### 이유\n\n오너 지시`, label: 'stock-request', done: when.say })) go.disabled = false; }; });
+      box.innerHTML = `<p class="small"><b>${esc(s.name)}(${s.ticker})</b> 분석을 멈춰 달라고 접수합니다. 바로 빠지지 않습니다. 클라이언트팀이 오너 서한으로 여쭙고, 오너가 승인하면 그다음 날부터 새 예측을 내지 않습니다. 담당 팀 ${team(s.ticker)}명의 자리도 없어집니다. 지난 예측과 리포트는 남고, 이미 낸 예측은 만기까지 채점합니다. 나중에 다시 추가할 수 있습니다.</p><button class="btn on">${esc(s.name)} 삭제 승인 요청</button><div></div>`;
+      box.querySelector('.btn').onclick = async e => { const go = e.currentTarget; go.disabled = true; if (!await fileIssue(box.lastElementChild, { title: `[종목 삭제] ${s.name}`, body: `### 요청 종류\n\n편출\n\n### 종목명\n\n${s.name}\n\n### 티커\n\n${s.ticker}\n\n### 이유\n\n오너 지시`, label: 'stock-request', done: `${when.say} 오너 서한이 도착하면 거기서 승인하거나 반려합니다.` })) go.disabled = false; }; });
   });
 }
 
@@ -587,14 +602,14 @@ export async function openLetter(x) { const S = await staff(); mark(x.id); openM
 export function showEnvelope(x, more = 0) {
   document.getElementById('env')?.remove();
   const d = document.createElement('div'); d.id = 'env'; d.className = 'env-back';
-  d.innerHTML = `<button class="env" aria-label="도착한 회신 열기"><span class="env-flap"></span><span class="env-seal">A</span><span class="env-to">오너께</span><span class="env-from">AURUM 민원 창구</span></button><p class="env-hint">회신이 도착했습니다${more ? ` (외 ${more}통)` : ''}<br><small>봉투를 눌러 여세요</small></p><button class="env-later">나중에</button>`;
+  d.innerHTML = `<button class="env" aria-label="도착한 회신 열기"><span class="env-flap"></span><span class="env-seal">A</span><span class="env-to">오너께</span><span class="env-from">AURUM 민원 창구</span></button><p class="env-hint">${x.status === '대기' ? '승인을 청하는 서한이' : '회신이'} 도착했습니다${more ? ` (외 ${more}통)` : ''}<br><small>봉투를 눌러 여세요</small></p><button class="env-later">나중에</button>`;
   document.body.appendChild(d);
-  d.querySelector('.env').onclick = () => { d.classList.add('open'); setTimeout(() => { d.remove(); openLetter(x); }, 620); };
+  d.querySelector('.env').onclick = () => { d.classList.add('open'); setTimeout(() => { d.remove(); if (x.status === '대기') { mark(x.id); location.hash = '#/owner'; } else openLetter(x); }, 620); }; // 승인을 청하는 글이면 오너 서한으로
   d.querySelector('.env-later').onclick = () => d.remove(); // 닫기만 한다. 다음에 다시 뜬다
 }
 export async function checkInbox() {
   if (document.getElementById('env') || document.querySelector('.sheet')) return;
-  const all = await api('inquiries.json').catch(() => []), s = seen(), n = all.filter(x => !s.includes(x.id));
+  const [own, all] = await Promise.all([api('owner.json').catch(() => []), api('inquiries.json').catch(() => [])]), s = seen(), n = [...all, ...own.filter(x => x.status === '대기')].filter(x => !s.includes(x.id));
   if (n.length) showEnvelope(n[n.length - 1], n.length - 1); // 가장 오래 기다린 것부터
 }
 export async function viewInbox(main) {
