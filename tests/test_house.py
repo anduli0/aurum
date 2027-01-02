@@ -233,6 +233,24 @@ class LearnTest(unittest.TestCase):
         self.assertIn(("사례", "사례가 하나도 없었습니다."), x["fix"])
 
 
+class DutyTest(unittest.TestCase):
+    """주말에도 층마다, 지사마다 한 사람은 있다."""
+    def test_one_per_place(self):
+        from types import SimpleNamespace as N
+        import duty
+        from common import COMPANY, read_json
+        S = {s["id"]: s for s in read_json(COMPANY / "roster.json")["staff"]}
+        D = N(S=S, A={i: {"stress": .2} for i in S})
+        taken = set()
+        a, b = duty.pick(D, "2027-01-09", taken), duty.pick(D, "2027-01-10", taken)
+        P = duty.places(S)
+        for got in (a, b):
+            self.assertEqual(sorted(next(p for p, ids in P.items() if i in ids) for i in got), sorted(P))  # 빠진 곳도 겹친 곳도 없다
+            self.assertFalse([i for i in got if S[i]["rank"] in duty.TOP or S[i].get("nights")])
+        self.assertFalse(set(a) & set(b))  # 이틀을 서지 않는다
+        self.assertFalse({*a, *b} & set(duty.pick(D, "2027-01-16", set())) & {i for i in S if len([j for j in P[next(p for p, ids in P.items() if i in ids)] if S[j]["rank"] not in duty.TOP]) > 6})  # 적게 선 사람부터
+
+
 class RemarkFitTest(unittest.TestCase):
     """공지의 댓글은 그 팀에 맞는 말이다."""
     def test_queue_talk_only_where_people_queue(self):

@@ -33,6 +33,7 @@ import rulebook
 import tf
 import people
 import council
+import duty as watch_
 import target as goal
 from chatter import josa
 from common import COMPANY, DATA, read_json, rng, write_json
@@ -1823,8 +1824,8 @@ def hr_review(D):
 
 
 def weekend_plan(D):
-    """금요일에 HR이 주말 근무자를 정한다. 장은 쉬어도 이슈는 생기니, 이번 주에 크게 움직인 종목의 팀과 거시, 그리고 당직(컴플라이언스, HR, 서무)만 나온다.
-    토요일은 이슈 팀 전원, 일요일은 그 팀의 수석과 당직만. 나머지는 쉰다. 에이전트도 나온 사람만 돈다(agents.todo)."""
+    """금요일에 HR이 주말 근무자를 정한다. 장은 쉬어도 이슈는 생기니, 이번 주에 크게 움직인 종목의 팀과 거시, 그리고 층마다·지사마다 한 명의 당직(duty.py)이 나온다.
+    토요일은 이슈 팀 전원, 일요일은 그 팀의 수석만. 당직은 이틀을 나눠 선다. 나머지는 쉰다. 에이전트도 나온 사람만 돈다(agents.todo)."""
     if D.wd != 4:
         return
     S, st, k = D.S, D.st, D.day.toordinal() // 7
@@ -1839,17 +1840,18 @@ def weekend_plan(D):
     mac = [i for i in sorted(S) if S[i]["room"] in ("macro_desk", "oil_desk") and not i.endswith("_ra") and S[i]["rank"] != "과장"]
     for i in (mac[k % len(mac)], mac[(k + 5) % len(mac)]) if mac else ():
         why[i] = "주말 사이의 금리·유가·환율 소식을 본다"
-    duty = [g[k % len(g)] for g in ([f"comp_{n}" for n in range(5) if f"comp_{n}" in S], [f"hr_{n}" for n in range(1, 6) if f"hr_{n}" in S], [f"admin_{n}" for n in range(3) if f"admin_{n}" in S]) if g]
-    for i in duty:
-        why[i] = "주말 당직"
     sat, sund = D.day + dt.timedelta(days=1), D.day + dt.timedelta(days=2)
-    st["weekend"] = {"days": {sat.isoformat(): sorted(why), sund.isoformat(): sorted(set(sun + duty + mac[k % len(mac):k % len(mac) + 1]))}, "why": why, "decided": D.day.isoformat()}
+    team, taken = sorted(why), set(why)
+    d1, d2 = watch_.pick(D, sat.isoformat(), taken), watch_.pick(D, sund.isoformat(), taken)
+    duty = [*d1, *d2]
+    why.update({**d1, **d2})
+    st["weekend"] = {"days": {sat.isoformat(): sorted([*team, *d1]), sund.isoformat(): sorted({*sun, *mac[k % len(mac):k % len(mac) + 1], *d2})}, "why": why, "floors": True, "decided": D.day.isoformat()}
     teams = ", ".join(f"{s['name']} 팀({chg[s['ticker']]:+.1f}%)" for s in hot) or "이슈 종목 없음"
-    D.memo(15 * 60 + 5, "hr_3", "hr_0", "주말 근무 편성안", f"이번 주에 크게 움직인 {teams}과 거시 2명, 당직 {len(duty)}명으로 잡았습니다. 토요일 {len(why)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명이고 나머지는 쉽니다.")
-    D.add(15 * 60 + 12, "approve", "hr_0", "hr_3", "이슈가 있는 팀만 부르는 편성이네요. 그대로 합시다.", dur=1)
-    D.say(15 * 60 + 14, "인사", f"[CPO 결정] 주말 근무: 토요일 {len(why)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명. {teams}, 거시, 당직.", ["hr_0", "hr_3"] + sun)
+    D.memo(15 * 60 + 5, "hr_3", "hr_0", "주말 근무 편성안", f"이번 주에 크게 움직인 {teams}과 거시 2명, 층과 지사마다 하루 한 명씩 당직 {len(duty)}명으로 잡았습니다. 토요일 {len(team) + len(d1)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명이고 나머지는 쉽니다.")
+    D.add(15 * 60 + 12, "approve", "hr_0", "hr_3", "비는 층이 없고, 당직도 하루씩만 서네요. 그대로 합시다.", dur=1)
+    D.say(15 * 60 + 14, "인사", f"[CPO 결정] 주말 근무: 토요일 {len(team) + len(d1)}명, 일요일 {len(st['weekend']['days'][sund.isoformat()])}명. {teams}, 거시, 당직.", ["hr_0", "hr_3"] + sun)
     D.notices.append({"t": at(D.day, 15 * 60 + 20), "cat": "인사", "title": f"[인사] 이번 주말 근무 {len(why)}명", "table": weekend_table(D),
-                      "body": f"장은 쉬지만 이슈는 이어진다. {teams}, 거시, 당직이 나온다. 근무는 이틀 모두 09:10부터 11시 무렵까지다. 표에 없는 사람은 쉰다. 사정이 있으면 오늘 퇴근 전에 조직·배치 담당에게 알려 달라."})
+                      "body": f"장은 쉬지만 이슈는 이어진다. {teams}, 거시가 나오고, 층마다 지사마다 한 명이 당직을 선다. 이슈 팀은 09:10부터 11시 무렵까지, 당직은 18:00까지다(해외 지사는 현지 시각). 당직은 적게 선 사람부터 돌아가며 한 사람이 하루만 선다. 표에 없는 사람은 쉰다. 사정이 있으면 오늘 퇴근 전에 조직·배치 담당에게 알려 달라."})
     weekend_tell(D, why, sat.isoformat(), sund.isoformat())
 
 
@@ -1861,8 +1863,8 @@ def weekend_table(D):
         for i in who:
             s = next((s for s in D.soc.stocks if s["ticker"] in S[i]["cover"]), None) if i in S else None
             if i in S:
-                team.setdefault("당직" if W["why"][i] == "주말 당직" else f"{s['name']} 팀" if s else "거시", []).append(i)
-        for k in sorted(team, key=lambda k: (k == "당직", k == "거시", k)):
+                team.setdefault(("당직 · 해외" if S[i].get("branch") else "당직 · 연구소" if S[i]["dept"] == "연구소" else "당직 · 본사") if watch_.is_duty(W["why"][i]) else f"{s['name']} 팀" if s else "거시", []).append(i)
+        for k in sorted(team, key=lambda k: (k.startswith("당직"), k == "거시", k)):
             rows.append([lab, k, ", ".join(S[i]["title"].removeprefix(k.removesuffix("팀")).replace("리서치 어시스턴트", "RA").replace("담당 애널리스트", "담당").strip() for i in sorted(team[k], key=lambda i: (i.endswith("_ra"), not i.endswith("_sr"), not i.endswith(("_fin", "_fin_ra")))))])
     return {"head": ["날", "팀", "나오는 사람"], "rows": rows}
 
@@ -1874,11 +1876,12 @@ def weekend_tell(D, why, sat, sund):
         return
     YES = ["확인했습니다. 시간 맞춰 나가겠습니다.", "네, 알겠습니다. 월요일 보고에 쓸 것까지 챙겨 보겠습니다.", "나가겠습니다. 볼 자료를 미리 내려받아 두겠습니다.", "확인했습니다. 일요일 점심 약속은 그대로 지킬 수 있겠네요.", "네. 끝나는 대로 당직에게 넘기고 들어가겠습니다."]
     for k, i in enumerate(x for x in sorted(why) if x != me):
-        when = "토요일과 일요일" if i in days[sund] else "토요일"
-        D.memo(15 * 60 + 22 + k // 2, me, i, "주말 근무 안내", f"{when} 09:10까지 나와 주세요. 11시 무렵이면 끝납니다. 모신 까닭은 이렇습니다. {why[i].replace('주말 당직', '이번 주말 당직 차례입니다')}. 사정이 있으면 오늘 퇴근 전에 말씀해 주세요. 바꿀 사람을 찾겠습니다.", cc=["hr_0"] if k == 0 else [])
+        when = "토요일과 일요일" if i in days[sund] and i in days[sat] else "일요일" if i in days[sund] else "토요일"
+        on = watch_.is_duty(why[i])
+        D.memo(15 * 60 + 22 + k // 2, me, i, "주말 근무 안내", f"{when} {'현지 시각 ' if S[i].get('branch') else ''}09:10까지 나와 주세요. " + ("이번 주말 당직 차례입니다. 18:00까지 자리를 지키며 생기는 일을 먼저 봐 주시면 됩니다." if on else f"11시 무렵이면 끝납니다. 모신 까닭은 이렇습니다. {why[i]}.") + " 사정이 있으면 오늘 퇴근 전에 말씀해 주세요. 바꿀 사람을 찾겠습니다.", cc=["hr_0"] if k == 0 else [])
         if r.random() < .6:
             D.memo(15 * 60 + 30 + r.randint(0, 110), i, me, "Re: 주말 근무 안내", r.choice([x for x in YES if "일요일" not in x] if i in days[sund] else YES))
-    for i in [i for i in days[sund] if i in S and i != me and (S[i]["cover"] or S[i]["room"] in ("macro_desk", "oil_desk"))]:  # 이틀 다 나오는 사람에게는 말로도 전한다
+    for i in [i for i in days[sund] if i in days[sat] and i in S and i != me and (S[i]["cover"] or S[i]["room"] in ("macro_desk", "oil_desk"))]:  # 이틀 다 나오는 사람에게는 말로도 전한다
         m = next((m for m in range(15 * 60 + 40, 18 * 60, 4) if D.free(me, m, m + 3) and D.free(i, m, m + 3)), None)
         if m:
             D.add(m, "consult", me, i, "주말 근무 때문에 직접 왔습니다.", dur=3, tag="주말 근무 안내",
@@ -1924,7 +1927,7 @@ def weekend_work(D):
     if D.wd < 5:
         return
     W = D.st.get("weekend") or {}
-    who = [i for i in W.get("days", {}).get(day, []) if i in S]
+    who = [i for i in W.get("days", {}).get(day, []) if i in S and not S[i].get("branch")]
     if not who:
         return
     duty = next((i for i in who if i.startswith("comp_")), who[0])
@@ -1937,12 +1940,14 @@ def weekend_work(D):
             D.memo(9 * 60 + 20, hr_, "hr_0", "주말 근무 출근 확인", f"{len(who)}명 모두 나왔습니다. 11시 무렵 정리하고 당직만 남겠습니다.")
     for k, i in enumerate(who):
         m = 9 * 60 + 10 + (k % 6) * 4
-        j = None if W["why"].get(i) == "주말 당직" else council.judge(D, i, set())
+        if watch_.is_duty(W["why"].get(i)) and W.get("floors") and "(" in W["why"][i]:  # 층 당직의 하루는 duty.work 가 짠다
+            continue
+        j = None if watch_.is_duty(W["why"].get(i)) else council.judge(D, i, set())
         D.add(m, "work_start", i, None, j["why"] if j else "당직 점검표를 돌립니다. 밤사이 들어온 소식과 발행 예정 문서를 봅니다.", dur=110, tag="주말 근무")
         if j and i != duty:
             D.memo(m + 115, i, duty, f"주말 확인: {j.get('subj', S[i]['title'])}", f"{j['why']} {j['pos'] if isinstance(j['pos'], str) else j['pos'][0]} 월요일 아침 보고에 넣겠습니다.")
             got += 1
-    D.say(11 * 60 + 30, "근무", f"[주말 근무] {len(who)}명이 나와 {got}건을 확인해 당직에게 넘겼다. {W['why'].get(who[0], '')}.", who[:6])
+    D.say(11 * 60 + 30, "근무", f"[주말 근무] {len(who)}명이 나와 {got}건을 확인해 당직에게 넘겼다.", who[:6])
 
 
 def scout_review(D):
@@ -2039,7 +2044,9 @@ def simulate(day, roster, stocks, cut=None):
     D.work = base_ev
     for e in base_ev:  # 업무 일정이 잡힌 시간에는 다른 약속을 잡지 않는다
         D.mark([e["actor"]] + e.get("with_", []) + ([e["target"]] if e.get("target") in soc.S else []), evmod_min(e), evmod_min(e) + e.get("dur", 3))
+    watch_.fill(D)
     weekend_work(D)
+    watch_.work(D)
     weekend_off(D)
     attend.step(D)
     if D.wd == 5:  # 토요일: 나온 사람들끼리 일하고 쉰다

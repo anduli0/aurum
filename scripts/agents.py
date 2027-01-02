@@ -74,6 +74,7 @@ world 는 네가 맡은 일에 지금 실제로 벌어지는 일이다(회사가
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
 분담: 종목팀은 한 사람이 다 하지 않는다. 재무 담당은 재무제표와 현금흐름을, 사업 담당은 이 회사가 무엇을 누구에게 팔아 버는지, 그 사업이 지금 잘 되는지, 사는 사람들의 반응이 어떤지(평점, 관심도, 재구매, 불만, 대체재), 경쟁사와 견주어 나은지, 산업과 규제가 어디로 가는지를, 차트 분석 담당은 차트·거래량·매물대를, 어시스턴트는 자료를 찾아 대조하는 일을 맡고, 수석은 그것을 모아 판단한다. team_task.role 이 네 몫이다. 남의 몫을 대신 쓰지 말고, 네 몫에서 찾은 것을 work 에 적어 수석에게 넘긴다. 수석은 team_task.from_team(팀원들이 어제까지 넘긴 것)을 읽고 판단에 쓴다.
 world 에 "관측소의 판단"이 있으면 그것은 오너의 다른 분석 사이트가 낸 의견이다. 근거의 하나로 견주어 보되 그대로 따르지 않는다. 네 판단과 다르면 다르다고 적는다.
+주말 당직: brief 에 weekend_duty 가 있으면 오늘은 주말이고 너는 그 까닭으로 나와 있다. 괄호 안이 네가 지키는 곳이다. 거기서 생긴 일은 담당자가 없어도 네가 먼저 본다: world 에 큰일이 있으면 담당자에게 dm 이나 memo 로 알리고, 네 선에서 할 수 있는 것은 처리한다. 별일이 없으면 만들지 않는다.
 경영진이나 주요 인사에 얽힌 일(소송, 수사, 거취, 추문, 큰 발언)이 주가에 닿는다고 보면 views 의 target 에 반영하고 reason 에 그 일을 적는다. 보도가 많다는 것만으로는 옮기지 않는다. 닿는지 아닌지는 네 판단이다.
 목표가: 범위가 아니라 가격 하나로 짚는다. 틀릴 수 있다는 이유로 기준 예측(forecast_task 의 quant) 곁에 붙여 두지 않는다. 기준 예측은 모든 종목에 같은 기대수익을 더한 값이라 이 회사에 대해 아는 것이 들어 있지 않다. 이익이 어디까지 늘고 줄지, 시장이 그 이익에 몇 배를 쳐 줄지, 이미 주가에 들어간 기대는 얼마인지, 무엇이 그 기대를 깨뜨릴지를 차례로 따져 네 값을 셈한다. 사람들의 쏠림, 공포, 유행처럼 이성적이지 않은 힘도 가격을 움직이니 재료로 셈에 넣되, 네가 거기에 휩쓸리지는 않는다: 오른 것을 더 오른다고, 내린 것을 더 내린다고 이어 붙이지 말고, 지난 네 목표가(my_target)에 매이지도 않는다. 반대쪽이 맞을 이유를 먼저 세워 보고도 남는 값을 낸다. 따져 보니 기준 예측과 같으면 그 값을 그대로 낸다.
 정확도를 높이는 길은 네가 정한다. 퀀트와 맞춰 보기(quant_ask), 셈하는 방식 고치기(method), 모자란 자료 청하기(request), 여럿이 풀 일이면 TF(tf) 가운데 네 성격에 맞는 것을 고른다. 아무것도 안 해도 된다.
@@ -272,6 +273,8 @@ def brief(day=None):
             task[t] = {hz: {"base": last[hz]["base"], "date": last[hz]["target"], "company_target": last[hz]["median"], "p_up": last[hz]["p_up"], "quant": last[hz]["quant"]["median"], "usual_move_pct": round((math.exp(last[hz]["sigma"]) - 1) * 100)} for hz in ("1m", "3m", "12m") if hz in last}
             own.update({(v["id"], t, hz): v["target"] for hz in task[t] for v in last[hz].get("views") or [] if v.get("target")})
     talk_, rec_ = target.tasks(stocks, house.collect(day)), house.record(stocks)  # 퀀트가 볼 종목팀의 목표가, 만기가 온 목표가의 성적
+    W = (read_json(DATA / "society" / "state.json") or {}).get("weekend") or {}
+    on_ = {i: W["why"].get(i) for i in W.get("days", {}).get(day.isoformat(), [])}  # 오늘 나온 주말 근무자와 까닭
     out = ROOT / "brief" / day.isoformat()
     n = 0
     import issues
@@ -292,7 +295,7 @@ def brief(day=None):
                            "personality": s["personality"], "work_style": s["work_style"], "strength": s["strength"], "weakness": s["weakness"], "duties": s.get("duties"), "hobby": s["hobby"], "quirk": s["quirk"],
                            "tendency": s["tendency"], "speech": s.get("speech") or f"{s['voice']['reg']} 말투. 말을 꺼낼 때 " + ", ".join(s["voice"]["open"]) + " 같은 버릇이 있다", "mood": a.get("mood"), "stress": a.get("stress"), "reputation": a.get("rep"),
                            "market_view": a.get("view"), "recent": {"approved": a.get("ok", 0), "rejected": a.get("no", 0), "praised": a.get("praise", 0)},
-                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "team_task": team_task(s, S, stocks), "forecast_task": {t: {hz: {**x, **({"my_target": own[(i, t, hz)]} if (i, t, hz) in own else {})} for hz, x in task[t].items()} for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") and s.get("cover") else {t: {**{hz: {**x, **({"my_target": own[(i, t, hz)]} if (i, t, hz) in own else {})} for hz, x in task[t].items()}, "calls": [{**c, "who": S[c["who"]]["title"]} for c in calls if c["who"] in S]} for t, calls in talk_[i].items() if t in task} if i in talk_ else None, "branch": s.get("branch"),
+                           "close": close, "rivals": rivals, "schedule_hint": sched.get(i, [])[:4], "today_so_far": done.get(i, [])[-6:], "weekend_duty": on_.get(i), "team_task": team_task(s, S, stocks), "forecast_task": {t: {hz: {**x, **({"my_target": own[(i, t, hz)]} if (i, t, hz) in own else {})} for hz, x in task[t].items()} for t in s.get("cover") or [] if t in task} if s["rank"] in ("과장", "수석 애널리스트", "애널리스트") and s.get("cover") else {t: {**{hz: {**x, **({"my_target": own[(i, t, hz)]} if (i, t, hz) in own else {})} for hz, x in task[t].items()}, "calls": [{**c, "who": S[c["who"]]["title"]} for c in calls if c["who"] in S]} for t, calls in talk_[i].items() if t in task} if i in talk_ else None, "branch": s.get("branch"),
                            "candidates": cand})
         me = people[0]
         me["mates"] = [voice_of(S[c]) for c in list(me["candidates"])[:5] if c in S]  # 대화 상대의 말투
@@ -390,7 +393,7 @@ def todo(day=None, limit=None, night=False):
     kind = lambda i: "aurum-exec" if S[i]["rank"] in EXEC else "aurum-lead" if S[i]["rank"] in LEAD else "aurum-staff"
     for p in sorted((ROOT / "brief" / day.isoformat()).glob("*.json")):
         i = p.stem
-        if i not in S or (duty is not None and i not in duty and not S[i].get("branch")) or (night and not (day.weekday() in S[i].get("nights", []) or S[i]["room"] == "night_desk" or S[i].get("branch"))):
+        if i not in S or (duty is not None and i not in duty) or (night and not (day.weekday() in S[i].get("nights", []) or S[i]["room"] == "night_desk" or S[i].get("branch"))):
             continue
         b, d = read_json(p), read_json(ROOT / "decide" / day.isoformat() / p.name)
         if d and d.get("sig") == b["sig"]:

@@ -376,15 +376,15 @@ def here(i, t):
     s = coach.people().get(i)
     if not s:
         return t
-    crew = ((read_json(DATA / "society" / "state.json") or {}).get("weekend") or {}).get("days", {})
+    crew = ((read_json(DATA / "society" / "state.json") or {}).get("weekend") or {})
     for d in range(10):
         day = (t + dt.timedelta(days=d)).replace(hour=0, minute=0, second=0, microsecond=0)
         a, b = s["hours"][0] + 10, s["hours"][1] - 5  # 화면의 출근 시각은 사람마다 몇 분씩 다르다
         off = attend.load(day.date()).get(i)
         if day.weekday() >= 5:
-            if i not in crew.get(day.date().isoformat(), []):
+            if i not in crew.get("days", {}).get(day.date().isoformat(), []):
                 continue
-            a, b = 9 * 60 + 15, 11 * 60  # 주말 근무 시간
+            a, b = 9 * 60 + 15, 17 * 60 + 30 if "(" in (crew.get("why") or {}).get(i, "") else 11 * 60  # 주말 근무 시간. 층 당직은 저녁까지
         elif off and off["kind"] == "연차":
             continue
         elif off:

@@ -70,7 +70,7 @@ def want_of(D, i):
     """지금 이 사람이 마음에 두고 있을 일과 그 세기. 없으면 None"""
     s, a, st = D.S[i], D.A[i], D.st
     c = []
-    if i in ((st.get("weekend") or {}).get("why") or {}) and st["weekend"]["why"][i] != "주말 당직":
+    if i in ((st.get("weekend") or {}).get("why") or {}) and not st["weekend"]["why"][i].startswith("주말 당직"):
         c.append((.35 + a["stress"] * .5, "주말"))
     if a["stress"] > .45 or a["mood"] < .45:
         c.append((a["stress"] * .7 + (1 - a["mood"]) * .5, "이동"))
