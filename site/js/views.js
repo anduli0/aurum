@@ -230,10 +230,11 @@ const repItem = S => r => {
 export async function viewReports(main) {
   let idx, uni; const S = await staff();
   try { [idx, uni] = await Promise.all([api('reports/index.json'), api('universe.json')]); } catch (e) { return loadErr(main, e.message); }
-  const tabs = [['all', '전체'], ['daily', '통합 리포트'], ['notes', '종목 노트'], ['trends', '유가·거시·발언'], ['research', '연구소'], ['quant', '퀀트 일보']];
+  const tabs = [['all', '전체'], ['daily', '통합 리포트'], ['notes', '종목 노트'], ['industry', '산업 리포트'], ['trends', '유가·거시·발언'], ['research', '연구소'], ['quant', '퀀트 일보']];
   const empty = { all: ['리포트 없음', ''], daily: ['AURUM 데일리는 아직 발행 전입니다', '결재선(애널리스트 → 수석 → 과장 → C-Level → 컴플라이언스 → 부회장 → 회장)은 로드맵 3단계에서 가동됩니다.'],
     notes: ['애널리스트 노트 없음', '종목 담당 수석이 쓴 예측 노트가 결재를 마치면 여기에 나옵니다.'],
     trends: ['동향 보고 없음', '일일 종합(규제·뉴스, 거시), 해외 사무소 주간 동향, 주간 외신 동향은 3단계와 6단계에서 가동됩니다.'],
+    industry: ['산업 리포트 없음', '산업 동향 분석팀이 산업마다 한 주에 한 편씩 씁니다. 우리가 맡은 회사만이 아니라 시중의 개발 현황, 될 가능성, 비슷한 과거와 시장의 반응을 봅니다.'],
     research: ['연구 노트 없음', '연구실장 아홉 명이 요일을 나눠 한 주에 한 편씩 씁니다. 부소장 검토와 연구소장 결재를 마치면 여기에 실립니다.'] };
   main.innerHTML = `<div class="eyebrow">리포트</div><h1 class="title">리포트</h1><p class="small muted">정규 발행은 하루 세 번입니다. 아침판 08:30, 낮판 12:30, 오후판 16:30.</p>
     ${tabsHtml(tabs, 'all')}<div id="list"></div>`;
@@ -256,6 +257,8 @@ function ticks(lo, hi) {
 const tk = v => v.toLocaleString('en-US', { maximumFractionDigits: 2 }).replace('-', '−');
 function graph(line) {
   const [head, ...cells] = line.slice(2).split('|').map(x => x.trim()), [, kind, title] = head.match(/^(\S+)\s*(.*)$/) || [, '막대', head], src = cells.filter(x => /^(자료|\[\d)/.test(x)).join(' '), unit = title.match(/\(([^()]*)\)\s*$/)?.[1] || '';
+  if (kind === '풀이') return `<aside class="easy"><b>${esc(title)}</b><p>${esc(cells.join(' '))}</p></aside>`; // 어려운 말을 쉬운 말로
+  if (kind === '사진') { const u = cells.find(x => /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(x)); return u ? `<figure class="ph"><img src="${esc(u)}" alt="${esc(title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${esc(title)}</figcaption><small>${esc(src)}</small></figure>` : ''; }
   const cap0 = `<figcaption>${esc(title)}</figcaption>`, foot0 = src ? `<small>${esc(src)}</small>` : '', num = s => +s.replace(/,/g, '').replace('−', '-');
   if (kind === '범위') { // 이름 아래~가운데~위: 예상 범위처럼 폭이 있는 것
     const R = cells.map(x => x.match(/^(.+)\s([-−]?[\d,.]+)~([-−]?[\d,.]+)~([-−]?[\d,.]+)$/)).filter(Boolean).map(m => ({ n: m[1], lo: num(m[2]), mid: num(m[3]), hi: num(m[4]), t: m[3] })); if (R.length < 1) return `<p>${esc(line.slice(2))}</p>`;

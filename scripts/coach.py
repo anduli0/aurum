@@ -142,6 +142,17 @@ def _docs():
     return _c["d"]
 
 
+def ease(body):
+    """처음 읽는 사람에게 쉬운가 (0~100). 뜻을 밝히지 않은 어려운 말, 긴 문장, 한 문장에 몰린 숫자를 센다. 상사가 볼 참고일 뿐 정답은 아니다."""
+    import flow
+    S = _sents(body)
+    if not S:
+        return 100
+    hard = len(flow._bare(body))
+    heavy = sum(len(re.findall(r"\d+(?:[.,]\d+)*%?", s)) >= 5 for s in S)
+    return max(0, round(100 - 5 * hard - 60 * sum(len(s) > LONG for s in S) / len(S) - 60 * heavy / len(S)))
+
+
 def look(body, rid=None):
     """글을 읽기 어렵게 하는 것을 센다. dup 같은 말을 되풀이한 두 문장, same 다른 리포트에도 있는 문장, long 긴 문장, run 같은 말끝이 이어진 수. score 는 걸리지 않은 문장의 비율."""
     _docs()
@@ -155,7 +166,7 @@ def look(body, rid=None):
         run = run + 1 if a[-3:] == b[-3:] else 1
         best = max(best, run)
     bad = {p[0] for p in dup} | set(same) | set(long)
-    return {"score": round(100 * (1 - len(bad) / len(set(S)))) if S else 100, "dup": dup[:4], "same": same[:4], "long": long[:4], "run": best, "n": [len(dup), len(same), len(long)]}
+    return {"easy": ease(body), "score": round(100 * (1 - len(bad) / len(set(S)))) if S else 100, "dup": dup[:4], "same": same[:4], "long": long[:4], "run": best, "n": [len(dup), len(same), len(long)]}
 
 
 def _habit(docs):

@@ -57,8 +57,9 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "tf": null 또는 {"name": "TF 이름(12자 이내, 예: 관세 영향 점검)", "task": "맡을 일 한 문장", "members": ["함께할 사람의 id 2~5명. candidates 에 있는 사람, 다른 부서 사람이 한 명 이상"], "days": 근무일 3~15, "why": "왜 부서를 넘어 함께 풀어야 하는지 한 문장. world 나 오늘 실제로 본 일에서 나와야 한다"}. 내 팀만으로는 못 푸는 일이 실제로 있을 때만 내고 대개는 null 이다. HR이 상태를 보고 정한다. brief 에 tf 가 있으면 너는 지금 그 TF에 들어가 있다: 본업과 함께 그 일을 생각하고 TF 회의에서 그 일의 판단을 낸다,
  "works": brief 에 can_build 가 있는 사람만. null 또는 {"kind": "방 확장|시설 보수", "room": "can_build.rooms 에 있는 방의 id", "why": "무엇이 불편한지 한두 문장. 오늘 실제로 본 일에서 나와야 한다"}. 건물관리본부가 현장과 도면을 보고 정하고, 공사는 외부 업체가 한다. 대개는 null,
  "reform": brief 에 can_reform 이 있는 사람만. null 또는 {"kind": "팀 신설|팀 분리|팀 통합|회의 신설|회의 폐지|제도", "name": "이름(16자 이내. 회의 폐지면 없앨 회의 이름 그대로)", "what": "무엇을 어떻게 바꾸는지 한두 문장", "why": "왜 지금 바꿔야 하는지 한두 문장", "roles": ["팀 신설일 때 뽑을 사람의 직함 2~6개. 첫 번째가 팀장"], "room": "팀 분리·통합일 때 그 방 id", "day": "회의 신설일 때 월|화|수|목|금", "at": "HH:MM", "dur": 분, "members": ["함께할 사람 id"]}. 회사의 틀은 고정돼 있지 않다. 크고 근본적인 변화도 낼 수 있다. 목적은 하나다: 오너가 읽을 리포트가 더 좋아지는 것. 그 길이 보일 때만 내고 대개는 null 이다. 간부회의가 의결하고, 통과하면 실제로 시행돼 기록에 남는다. 원장과 지난 기록, 면책 문구, 비밀값과 개인정보, 공개 범위, 돈이 드는 바깥 서비스, 예측 산식은 바꿀 수 없다,
+ "eval": hr_0 이나 hr_1 만. null 또는 {"w": {"rep": 평판의 무게 0.5~2, "ok": 결재 통과 한 건의 점수 1~5, "no": 반려 한 건에 빼는 점수 1~6}, "why": "왜 이렇게 바꾸는지 한두 문장"}. 시장과 일이 빨리 바뀌면 재는 방식도 바뀌어야 한다. 네 연구나 실제 기록에서 지금 셈이 엉뚱한 사람을 높이거나 낮춘다고 볼 때만 낸다. 안 내도 된다,
  "staffing": CPO(hr_0)만, 금요일에만. null 또는 {"leave": 이번 주에 계약을 끝낼 수 있는 사람 수 0~5, "swap": 자리를 옮길 수 있는 건수 0~6, "cut": ["꼭 안건에 올리고 싶은 사람 id. 없으면 빈 목록"], "why": "왜 이만큼인지 한두 문장"}. 많이 하라는 뜻도, 아끼라는 뜻도 아니다. 회사에 필요한 만큼을 네가 정한다. 안건이 되면 팀장의 의견을 묻고 부회장이나 회장의 결재를 거친다,
- "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. 질문은 네 전공이 늘 묻는 것(note_task.asks)에서 나와야 한다. 다른 연구실이 써도 이상하지 않은 글이면 질문을 다시 고른다. note_task.material 의 앞쪽이 네 전공의 자료다. 거기서 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
+ "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장. HR 성과평가 담당은 쓰고 싶을 때만, 안 써도 된다). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. 질문은 네 전공이 늘 묻는 것(note_task.asks)에서 나와야 한다. 다른 연구실이 써도 이상하지 않은 글이면 질문을 다시 고른다. note_task.material 의 앞쪽이 네 전공의 자료다. 거기서 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
  "survey": null 또는 (brief 에 class 가 있을 때만. 방금 들은 사내 교육의 설문) {"score": 1~5, "good": "실제로 도움이 된 것 한 문장(없으면 빈 문자열)", "fix": "다음에 고쳤으면 하는 것 한 문장(없으면 빈 문자열)"}. 예의로 높은 점수를 주지 않는다. 네 성격과 일에 비추어 와닿지 않았으면 그렇게 적는다. 교육 담당이 이 답을 읽고 다음 교육을 고친다,
  "roof": true|false|null (brief 에 garden 이 있을 때만. 오늘 옥상정원에 올라가 쉬거나 커피를 마실 마음이 있는가. 네 성격과 취미, 오늘 날씨를 보고 정한다. 밖이 싫으면 false, 아무래도 좋으면 null),
  "event": null 또는 (HR 사람만) {"name": "행사 이름(14자 이내)", "date": "YYYY-MM-DD 이틀 뒤부터 30일 안의 평일", "at": "HH:MM 11:00~18:00", "dur": 분 10~60, "place": "홀|옥상|날씨 보고", "about": "무엇을 왜 하는지 한두 문장", "open": "여는 말 한 문장", "lines": ["온 사람들이 할 법한 말 2~4개"]}. brief 의 party 에 있는 일정과 겹치지 않게, 지금 직원들에게 정말 필요하거나 즐거울 일이 떠오를 때만 낸다. 승인을 받지 않고 HR이 스스로 정해 연다. 계절과 날씨, 요즘의 기분을 생각한다. 실제로 쓸 돈이 드는 약속이나 회사 밖 사람을 부르는 일은 넣지 않는다,
@@ -91,6 +92,27 @@ EXEC = ("회장", "부회장", "C-Level", "연구소장", "부소장", "감사�
 
 
 CROWD = {}
+
+
+def hr_material(S, st):
+    """HR이 성과 관리를 연구할 재료. 모두 회사의 실제 기록이다."""
+    import hr
+    A = {i: a for i, a in (st.get("agents") or {}).items() if i in S}
+    w = hr.weights()
+    R = sorted(A, key=lambda i: hr.score(A[i]), reverse=True)
+    D_ = {}
+    for i in A:
+        D_.setdefault(S[i]["dept"], []).append(A[i])
+    out = [f"지금의 셈은 평판 {w['rep']}배, 결재 통과 한 건에 {w['ok']}점, 반려 한 건에 -{w['no']}점이다.",
+           "부서마다 한 사람이 평균 몇 건을 통과시키고 몇 건을 돌려받았나: " + ", ".join(f"{k} 통과 {sum(a['ok'] for a in v) / len(v):.1f}건 반려 {sum(a['no'] for a in v) / len(v):.1f}건" for k, v in sorted(D_.items()) if len(v) >= 3) + ".",
+           f"낸 것이 한 건도 없어 평판으로만 매겨지는 사람은 {sum(a['ok'] + a['no'] == 0 for a in A.values())}명이다.",
+           f"지금 셈으로 가장 높은 다섯 명의 부서는 {', '.join(S[i]['dept'] for i in R[:5])}, 가장 낮은 다섯 명의 부서는 {', '.join(S[i]['dept'] for i in R[-5:])}이다."]
+    W = (read_json(DATA.parent / "site" / "api" / "writing.json") or [])[-5:]
+    if W:
+        out.append("요즘 리포트의 글 점수: " + ", ".join(f"{x['date']} {x['score']}점" for x in W) + ".")
+    return out
+
+
 can_build = lambda s: s["dept"] == "건물관리" or s["rank"] in LEAD or s["id"] in ("hr_3", "admin_0")
 can_reform = lambda s: s["rank"] in LEAD and not s.get("branch") or s["id"] in ("hr_3", "facility_desk_f0")
 
@@ -355,6 +377,8 @@ def brief(day=None):
         import tf
         if tf.of(g, day):
             me["tf"] = tf.of(g, day)
+        if g == "hr_1" and day.weekday() == 2:
+            me["note_task"] = {"lab": "HR 성과평가·보상", "optional": True, "asks": "세상과 산업이 이렇게 빨리 바뀌는데, 우리는 사람의 성과를 제대로 재고 있는가", "material": hr_material(S, st)}
         if note_due(S[g], S, day):
             me["note_task"] = {"lab": S[g]["title"], "asks": next((v[0] for k, v in FIELD.items() if S[g]["title"].startswith(k)), ""), "material": note_material(S[g], stocks)}
         posts = (read_json(DATA / "society" / "days" / f"{day.isoformat()}.json") or {}).get("board", [])[-8:] if n == 0 else posts  # 오늘 올라온 익명 게시글. 사람마다 다른 두 편을 본다
@@ -436,7 +460,7 @@ def todo(day=None, limit=None, night=False):
             continue
         if not d and rests(S[i], day) and world + min(40, inside) < QUIET:  # 쉬는 날. 일이 생기면(꾸중, 돌려받은 보고, 맡은 일의 이슈) 그날도 판단한다
             continue
-        due = bool(me.get("note_task")) and not ((d or {}).get("people") or [{}])[0].get("note")  # 연구 노트 차례인데 아직 안 쓴 사람은 맨 앞
+        due = bool(me.get("note_task")) and not me["note_task"].get("optional") and not ((d or {}).get("people") or [{}])[0].get("note")  # 연구 노트 차례인데 아직 안 쓴 사람은 맨 앞
         score[i] = (0 if d else 100) + (300 if due else 0) + world + min(40, inside) + {"aurum-exec": 10, "aurum-lead": 5}.get(kind(i), 0)
         if limit and d and not due and world + min(40, inside) < QUIET:  # 가벼운 실행: 오늘 이미 판단했고 그 뒤로 이렇다 할 일이 없는 사람은 다시 돌리지 않는다
             continue
@@ -564,6 +588,12 @@ def check(day=None):
             rf = can_reform(roster[i]) and __import__("reform").clean(p.get("reform"), i, roster)
             if rf:
                 clean["reform"] = rf
+            ew = p.get("eval")
+            if i in ("hr_0", "hr_1") and isinstance(ew, dict) and isinstance(ew.get("w"), dict) and ew.get("why"):
+                try:
+                    clean["eval"] = {"w": {k: round(max(a, min(z, float(ew["w"][k]))), 1) for k, a, z in (("rep", .5, 2), ("ok", 1, 5), ("no", 1, 6))}, "why": clip(ew["why"], 160)}
+                except (KeyError, TypeError, ValueError):
+                    pass
             sf = p.get("staffing")
             if i == "hr_0" and isinstance(sf, dict) and str(sf.get("leave")).isdigit() and str(sf.get("swap")).isdigit() and sf.get("why"):
                 clean["staffing"] = {"leave": int(sf["leave"]), "swap": int(sf["swap"]), "cut": [x for x in sf.get("cut") or [] if x in roster][:5], "why": clip(sf["why"], 200)}

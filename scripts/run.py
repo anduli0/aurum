@@ -88,6 +88,8 @@ def main(offline=False):
         step("발언 원문 대조", "sns_0", "sns_desk", lambda: len(statements.check()), only=True)
         import business
         step("사업 자료 원문 대조", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: business.collect(stocks), only=True)
+        import sectors
+        step("산업 연구 원문 대조", "industry_desk_f0", "industry_desk", sectors.collect, only=True)
         step("주말 비상 호출 확인", "admin_0", "server_room", lambda: duty.watch(t0, stocks), only=True)
         step("담당자별 자료 조사", stocks[0]["team"][2], f"{stocks[0]['desk']}_desk", lambda: sources.collect(stocks))
         step("날씨 수집", "admin_1", "server_room", feeds.collect_weather)
@@ -140,6 +142,8 @@ def main(offline=False):
     desks = {d["id"]: d for d in uni["desks"]}
     made = step("예측 리포트 작성", "quant_2", "quant_room", lambda: reports.write_all([s for s in stocks if market.load(s["ticker"])], desks, bt, t0.date()))
     made = (made or []) + (step("연구 노트 접수", "lab_deputy", "library", lambda: reports.research_notes(t0.date())) or [])
+    import sectors
+    made += step("산업 리포트 자료 준비", "industry_desk_f0", "industry_desk", lambda: sectors.write_all(stocks, t0.date()), only=True) or []
     drafts = len(made) + bool(report)
     if drafts:
         real.append(events.ev(now_kst().isoformat(timespec="minutes"), "work_done", "admin_2", "library",
@@ -356,7 +360,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         "headline": next(({k: r[k] for k in head_keys} for r in reps if r["kind"] == "daily"), None) or ({k: reps[0][k] for k in head_keys} if reps else None),
         "top": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[:3]],
         "bottom": [{"ticker": c["ticker"], "name": c["name"], "p_up": c["m12"].get("p_up"), "chg": c["m12"].get("chg")} for c in rk[-3:][::-1]],
-        "notes": [{k: r[k] for k in head_keys} for r in reps if r["kind"] in ("notes", "trends")][:6], "cards": cards,
+        "notes": [{k: r[k] for k in head_keys} for r in reps if r["kind"] in ("notes", "trends", "industry")][:6], "cards": cards,
     })
     write_json(API / "quotes.json", {"as_of": max(q["time"] for q in quotes) if quotes else None, "delayed": True, "quotes": quotes})
     write_json(API / "universe.json", uni)

@@ -279,6 +279,35 @@ class NewsroomTest(unittest.TestCase):
         self.assertIn("경쟁: 비었음", W)
 
 
+class PictureTest(unittest.TestCase):
+    """이용이 풀린 사진만, 찍은 사람과 조건을 밝혀서."""
+    def test_only_free_pictures(self):
+        import pictures
+        good = "::사진 인슐린 펜 | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/a.jpg/960px-a.jpg | 자료: M. V, CC BY-SA 4.0, 위키미디어 공용"
+        self.assertTrue(pictures.ok(good))
+        for bad in (good.replace("thumb.wikimedia.org", "cdn.news.com"), good.replace("CC BY-SA 4.0", "All rights reserved"), good.replace("https", "http"), "::사진 그림 | https://upload.wikimedia.org/a.jpg"):
+            self.assertFalse(pictures.ok(bad), bad)
+        self.assertEqual(pictures.clean("가\n" + good.replace("thumb.wikimedia.org", "x.com") + "\n나\n" + good), "가\n나\n" + good)
+        self.assertEqual(flow.nums("매출 12%\n" + good), {"12"})  # 사진의 주소는 본문의 숫자가 아니다
+
+    def test_ease(self):
+        import coach
+        easy = "약이 몸에 오래 남는다. 그래서 한 달에 한 번만 맞는다."
+        self.assertGreater(coach.ease(easy), coach.ease("매출 12억, 이익 3억, 비용 9억, 세금 1억, 부채 30억, 현금 4억이 엇갈리며 나타났다."))
+
+
+class SectorTest(unittest.TestCase):
+    """산업 연구는 과거를 길게 보고, 지금은 새것만 본다."""
+    def test_old_cases_are_allowed_only_as_history(self):
+        import business
+        import sectors
+        w = {"part": "past", "at": "2012-05-01", "fact": "옛 약은 부작용으로 거둬들였다.", "read": "이번에도 안전성이 먼저다.", "name": "가", "publisher": "FDA", "url": "https://www.fda.gov/a", "seen": ["a", "b"]}
+        out = {}
+        with mock.patch.object(sectors, "read_json", lambda p: {"items": [w, {**w, "part": "market"}]} if p.parent == sectors.DECIDE else None), mock.patch.object(sectors, "write_json", lambda p, x: out.update(x)), mock.patch.object(business, "verify", lambda w: (business.shape(w), None)):
+            bad = sectors.check("health")
+        self.assertEqual(([x["part"] for x in out["items"]], [e for _, e in bad]), (["past"], ["한 해가 지난 것"]))
+
+
 class StatementTest(unittest.TestCase):
     """발언은 건수가 아니라 내용과 힘, 번지는 곳으로 본다."""
     X = {"at": "2027-01-04", "said": "반도체 관세를 25%로 올리겠다고 했다.", "claim": "관세를 실제로 올리겠다는 말", "aim": "협상 상대를 움직이려는 말로 본다", "power": "결정권", "did": "실행", "scope": "경제 전체", "power_why": "관세는 행정명령으로 정할 수 있다",

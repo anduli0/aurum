@@ -1897,7 +1897,7 @@ def weekend_tell(D, why, sat, sund):
 
 def day_docs(iso):
     """그날 쓰거나 발행한 리포트와 진행 중인 문서."""
-    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "research", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x]
+    docs = [x for x in (read_json(p) for d in ("daily", "quant", "trends", "notes", "research", "industry", "_flow", "_held") for p in sorted((DATA / "reports" / d).glob("*.json"))) if x]
     return [x for x in docs if x.get("date") == iso or any((z.get("at") or "")[:10] == iso for z in x.get("steps") or x.get("approval") or [])]
 
 
@@ -2071,6 +2071,7 @@ def simulate(day, roster, stocks, cut=None):
         hires(D)
         hr.arrivals(D)
         hr.listen(D)
+        hr.retune(D)
         intake(D)
         inquiries(D)
         facility(D)

@@ -91,8 +91,9 @@ def research_notes(day):
         if not n or i not in S or "lab_head" not in S:
             continue
         body = n["body"].strip() + (f"\n\n## 이 노트가 말하지 못하는 것\n{n['limits']}\n" if n.get("limits") else "\n")
-        r = publish(f"research-{day.isoformat()}-{i}", "research", f"연구 노트 · {S[i]['title'].replace(' 연구실장', '')}", n["title"], i, body,
-                    [{"n": 1, "name": "AURUM 사내 자료", "what": "그날의 시세·거시·보도 집계와 회사 성적", "url": "#/status"}], [], [], "lab_head", reviewer="lab_deputy" if "lab_deputy" in S else None,
+        hr_ = i.startswith("hr_")  # HR의 성과 관리 연구는 CPO가 보고 부회장이 결재한다
+        r = publish(f"research-{day.isoformat()}-{i}", "research", "HR 연구 · 성과 관리" if hr_ else f"연구 노트 · {S[i]['title'].replace(' 연구실장', '')}", n["title"], i, body,
+                    [{"n": 1, "name": "AURUM 사내 자료", "what": "그날의 시세·거시·보도 집계와 회사 성적", "url": "#/status"}], [], [], "vc" if hr_ else "lab_head", reviewer="hr_0" if hr_ else "lab_deputy" if "lab_deputy" in S else None,
                     facts=[["이 노트가 회사 예측에 어떻게 쓰이는지 적었습니까?", "이 노트는 연구 기록이다. 회사 예측에 반영할지는 퀀트와 위원회가 따로 정한다.", "연구 기록이다"]])
         if r:
             flow.drafted(r, "연구 노트를 직접 썼다")

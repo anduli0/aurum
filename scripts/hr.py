@@ -36,8 +36,33 @@ def family(s):
     return "연구소" if s["dept"] == "연구소" else "지원" if s["dept"] in SUPPORT else "리서치"
 
 
-def score(a):
-    return a["rep"] + 2 * a["ok"] - 3 * a["no"]
+EVAL = DATA / "society" / "eval.json"  # 평가의 셈: HR이 연구해 바꾼다 (오너 지시 2027-01-02)
+
+
+def weights():
+    """{"rep": 평판, "ok": 통과 한 건, "no": 반려 한 건}"""
+    return ((read_json(EVAL) or [{}])[-1]).get("w") or {"rep": 1, "ok": 2, "no": 3}
+
+
+def score(a, w=None):
+    w = w or weights()
+    return w["rep"] * a["rep"] + w["ok"] * a["ok"] - w["no"] * a["no"]
+
+
+def retune(D):
+    """성과 평가의 셈을 HR의 에이전트가 고친다(결정의 eval). 고친 날과 까닭을 공지하고, 지난 등급은 소급하지 않는다."""
+    i = next((i for i in ("hr_1", "hr_0") if (D.ai.get(i) or {}).get("eval")), None)
+    L, iso, m = read_json(EVAL) or [], D.day.isoformat(), 11 * 60 + 15
+    if i and not any(x["date"] == iso for x in L) and (D.cut is None or m - 60 <= D.cut <= m) and not any((D.day - dt.date.fromisoformat(x["date"])).days < 28 for x in L):
+        L.append({"date": iso, "by": i, "w": D.ai[i]["eval"]["w"], "why": D.ai[i]["eval"]["why"]})
+        write_json(EVAL, L)
+    x = next((x for x in L if x["date"] == iso), None)
+    if not x or x["by"] not in D.S:
+        return
+    w = x["w"]
+    D.memo(m, x["by"], "vc" if "vc" in D.S else "hr_0", "[결재] 성과 평가의 셈", f"{x['why']} 평판 {w['rep']}배, 결재 통과 한 건에 {w['ok']}점, 반려 한 건에 -{w['no']}점으로 바꾸겠습니다. 지난 등급은 그대로 둡니다.")
+    D.notices.append({"t": f"{iso}T11:40+09:00", "cat": "인사", "title": "[HR] 성과 평가의 셈을 바꿉니다", "pin": (D.day + dt.timedelta(days=5)).isoformat(), "body": f"{x['why']} 다음 분기 평가부터 평판 {w['rep']}배, 결재 통과 한 건에 {w['ok']}점, 반려 한 건에 {w['no']}점을 뺀다. 이미 받은 등급은 바뀌지 않는다."})
+    D.say(m + 25, "인사", f"[HR] 성과 평가의 셈을 바꿨다: 평판 {w['rep']}배, 통과 {w['ok']}점, 반려 -{w['no']}점.", [x["by"]])
 
 
 def nm(s):
@@ -414,7 +439,7 @@ def friday(D):
     part = lambda L: ", ".join(f"{k} {c(L, k)}건" for k in ("이동", "평가", "승진", "주말") if c(L, k)) or "없음"
     D.memo(T0 + 20, "hr_3", "hr_0", "이번 주 직원의 목소리", f"공식 면담 요청 {sum(w['via'] == '공식' for w in W)}건, 커피챗에서 들은 것 {sum(w['via'] == '커피챗' for w in W)}건({part(W)}). 익명 게시판의 인사 이야기는 {len(B)}건({part(B)})입니다. 커피챗에서 들은 것은 이름을 밝히지 않고 배치에만 참고하겠습니다.")
     if X["quarter"]:
-        D.memo(T0 + 28, "hr_1", "hr_0", "분기 성과 평가", X["quarter"] + " 기준은 평판에 결재 통과 2점, 반려 -3점입니다.", cc=["vc"])
+        D.memo(T0 + 28, "hr_1", "hr_0", "분기 성과 평가", X["quarter"] + f" 기준은 평판에 결재 통과 {weights()['ok']}점, 반려 -{weights()['no']}점입니다.", cc=["vc"])
         D.notices.append({"t": f"{D.day.isoformat()}T15:50+09:00", "cat": "인사", "title": "[인사] 분기 성과 평가", "body": X["quarter"] + " 등급과 항목별 점수는 본인에게만 알린다."})
     for k, t in enumerate(X["org"]):
         D.memo(T0 + 32 + k * 3, "hr_3", "hr_0", "조직 개편안", t + ".")

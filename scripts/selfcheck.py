@@ -44,7 +44,7 @@ def look(stocks, now):
         if len(v) > 1 and not any(v[-2:]):  # 한 번 삐끗한 것은 세지 않는다
             out[f"운영|{k}"] = ("운영", f"'{k}' 단계가 잇달아 실패했다")
     day = (now.date() - dt.timedelta(days=3)).isoformat()
-    for d in ("daily", "notes", "trends", "quant"):
+    for d in ("daily", "notes", "trends", "quant", "industry"):
         for p in (DATA / "reports" / d).glob("*.json"):
             r = read_json(p) or {}
             if r.get("date", "") >= day and next((a.get("by") for a in r.get("approval", []) if a["step"] == "기안"), None) == "rule":

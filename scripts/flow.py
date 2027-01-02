@@ -13,6 +13,7 @@ import datetime as dt
 import re
 import sys
 
+import pictures
 from common import API, COMPANY, DATA, DISCLAIMER, now_kst, read_json, write_json
 
 ROOT = DATA / "reports"
@@ -26,7 +27,7 @@ EDGE = {"검토": 16, "수정": 12, "협조": 6, "결재": 2}  # 줄이 길어�
 
 def edition_of(kind, rid, tickers):
     """어느 판에 싣는가: 발언·연구 노트는 낮, 파리 종목은 파리 개장 전, 나머지는 출근길."""
-    if kind == "research" or rid.startswith("voices"):
+    if kind in ("research", "industry") or rid.startswith("voices"):
         return "낮판"
     if kind == "notes" and tickers:
         paris = {s["ticker"] for s in (read_json(COMPANY / "universe.json") or {"stocks": []})["stocks"] if s.get("market") == "FR" or s.get("currency") == "EUR"}
@@ -64,7 +65,7 @@ def deadlines(out):
 
 
 NL = chr(10)
-nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", re.sub(r"\[도표 ?\d+\]", "", s or "")))  # 도표 번호는 수치가 아니다
+nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", re.sub(r"\[도표 ?\d+\]|(?m:^::사진.*$)|https?://\S+", "", s or "")))  # 도표 번호와 사진의 주소·이용 조건은 수치가 아니다
 sents = lambda body: [x.strip() for ln in body.split(NL) if ln.strip() and not ln.startswith(("#", "|", "-", "[", "::")) for x in re.split(r"(?<=다\.)\s+", ln.strip()) if x.strip()]
 
 
@@ -120,6 +121,7 @@ def _enrich(f):
             f["evidence"], f["ask"] = [x[0], x[1][0], x[1]], evidence.insights(s)
     if f["kind"] == "notes" and "material" not in f and f["tickers"]:
         f["material"] = _material(f)
+    f["pics"] = f["extra"].pop("pics", None) or f.get("pics") or []  # 이용이 풀린 사진. 넣을지는 작성자가 정한다
     if f["kind"] == "notes" and "series" not in f and f["tickers"]:  # 그래프로 쓸 수 있는 숫자. 넣을지는 작성자와 상사의 성향이 정한다
         import evidence
         s = next((x for x in read_json(COMPANY / "universe.json")["stocks"] if x["ticker"] == f["tickers"][0]), None)
@@ -141,6 +143,10 @@ def _material(f):
             peers.append(f"{x['name']} {h['p_up']}%")
     if peers:
         out["같은 데스크의 닮은 기업"] = "같은 데스크 종목의 12개월 상승 확률은 " + ", ".join(peers) + "입니다."
+    import sectors
+    ind = sectors.brief(s["desk"])  # 산업 팀의 연구: 우리가 맡은 회사만이 아니라 산업 전체의 이야기
+    if ind:
+        out["산업 연구"] = ind
     mac = max((p for d in ("_flow", "trends") for p in (ROOT / d).glob("macro-*.json")), key=lambda p: p.name, default=None)
     lead = mac and next((l for l in (read_json(mac) or {}).get("body", "").split(NL) if l.startswith("핵심 요약:")), None)
     if lead:
@@ -152,7 +158,7 @@ def _beyond(f, P):
     """작성자가 성향대로 고른 숫자 밖의 재료. 추세를 따르는 사람은 차트부터, 아니면 산업부터 본다. 꼼꼼한 사람은 더 많이 넣는다. [(항목, 문단)]"""
     M, p = f.get("material") or {}, P.get(f["author"], {})
     t, per = p.get("tendency") or {}, set(p.get("personality", []))
-    order = ["차트·거래량", "계량 신호", "산업 동향", "섹터 위치"] if t.get("trend", 0) >= .5 else ["산업 동향", "섹터 위치", "차트·거래량", "계량 신호"]
+    order = ["차트·거래량", "계량 신호", "산업 연구", "산업 동향", "섹터 위치"] if t.get("trend", 0) >= .5 else ["산업 연구", "산업 동향", "섹터 위치", "차트·거래량", "계량 신호"]
     order += ["거시", "같은 데스크의 닮은 기업"] if t.get("risk", 0) < .5 else ["같은 데스크의 닮은 기업", "거시"]
     n = 5 if per & {"꼼꼼함", "완벽주의", "신중함", "끈질김", "원칙주의"} else 2 if per & {"쿨함", "대담함", "느긋함"} or "한 장" in p.get("work_style", "") else 3
     return [(k, M[k]) for k in order if k in M and M[k][:30] not in f["body"]][:n]
@@ -361,7 +367,7 @@ def _clean(f, stage, d, banned):
     if stage in ("검토", "결재") and isinstance(qa, dict) and qa.get("q") and qa.get("a") and nums(str(qa["a"])) <= nums(f["body"]) | _known(f):
         out["qa"] = {"key": str(qa.get("key", ""))[:20], "by": f[WHO[stage]], "q": str(qa["q"])[:200], "a": str(qa["a"])[:400]}
     if stage == "기안":  # 작성자가 직접 쓴 본문. 숫자는 받은 자료에 있는 것만, 각주는 자료의 출처만. 주석·출처는 자료의 것을 그대로 붙인다
-        body, title = re.split(r"\n## (?:주석|출처)", str(d.get("body", "")).strip())[0].rstrip(), str(d.get("title") or f["title"]).strip()[:80]
+        body, title = pictures.clean(re.split(r"\n## (?:주석|출처)", str(d.get("body", "")).strip())[0].rstrip()), str(d.get("title") or f["title"]).strip()[:80]
         ok = nums(f["body"]) | nums(f["title"]) | _known(f)
         cited = {int(n) for n in re.findall(r"\[(\d+)\]", body)}
         if len(body) < 200 or not cited or not cited <= {x["n"] for x in f["sources"]} or not nums(body) | nums(title) <= ok or banned(body + title):
@@ -375,6 +381,7 @@ def _clean(f, stage, d, banned):
     if stage == "수정":
         ok = nums(f["body"]) | _known(f)
         ch = [{"before": str(c.get("before", "")), "after": str(c.get("after", ""))[:400], "why": str(c.get("why", ""))[:200]} for c in d.get("changes", []) if isinstance(c, dict)]
+        ch = [{**c, "after": pictures.clean(c["after"])} for c in ch]
         ch = [c for c in ch if (c["before"] or c["after"]) and (not c["before"] or c["before"] in f["body"]) and nums(c["after"]) <= ok and not banned(c["after"])]
         try:  # 상사가 목표가의 근거를 따졌고 작성자가 받아들였으면 가격도 고친다. 고칠지는 작성자의 성향과 판단이다
             p = float(str(d.get("target")).replace(",", "").lstrip("$€")) if f["kind"] == "notes" and f["tickers"] and d.get("target_why") else None
