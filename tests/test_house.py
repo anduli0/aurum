@@ -357,5 +357,18 @@ class PatientTest(unittest.TestCase):
             self.assertEqual(len(n), 1)  # 막는 곳은 다시 두드리지 않는다
 
 
+
+class InterimTest(unittest.TestCase):
+    """중간 점검: 만기 전에 그날까지 와 있어야 할 자리와 견준다. 같은 의견은 한 번만, 만기가 지난 것은 빼고."""
+    def test_progress(self):
+        import datetime as dt
+        days = [(dt.date(2027, 1, 1) + dt.timedelta(days=k)).isoformat() for k in range(20)]
+        row = {"ticker": "X", "hz": "1m", "as_of": "2027-01-01", "target": "2027-01-29", "base": 100, "baseline": {"median": 101}, "views": [{"id": "a", "target": 120, "at": "1"}, {"id": "b", "target": 90, "at": "1"}, {"id": "c", "target": 101, "at": "1"}]}
+        with mock.patch.object(house.market, "load", lambda t: {"d": days, "c": [100 + k / 2 for k in range(20)]}), mock.patch.object(house, "read", lambda t: [row, {**row, "as_of": "2027-01-02"}]):
+            got = house.interim([{"ticker": "X"}], 14, dt.date(2027, 1, 20))
+            self.assertEqual([(x["id"], x["on"], x["closer"], x["side"]) for x in got], [("a", "2027-01-15", True, True), ("b", "2027-01-15", False, False)])
+            self.assertEqual(house.interim([{"ticker": "X"}], 14, dt.date(2027, 1, 14)), [])
+
+
 if __name__ == "__main__":
     unittest.main()

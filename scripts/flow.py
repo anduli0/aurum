@@ -570,7 +570,7 @@ def publish(f, now=None):
             f["body"] = _qa_in(f["body"], f"{coach.people()[q['by']]['title']}: {q['q']}{NL}{NL}{coach.people()[f['author']]['title']}: {q['a']}")
     write_json(ROOT / f["kind"] / f"{f['id']}.json", {
         **{k: f[k] for k in ("id", "kind", "kind_name", "title", "date", "drafted_at", "author", "tickers", "sources", "related", "body")},
-        "date": at[:10], "published_at": at, "edition": f.get("edition"), "disclaimer": DISCLAIMER, "approval": f["steps"], "coach": f.get("coach"), "draft": f["versions"][0]["body"] if len(f["versions"]) > 1 else None, **f["extra"]})
+        "date": at[:10], "published_at": at, "edition": f.get("edition"), **({"slipped": f["slipped"]} if f.get("slipped") else {}), "disclaimer": DISCLAIMER, "approval": f["steps"], "coach": f.get("coach"), "draft": f["versions"][0]["body"] if len(f["versions"]) > 1 else None, **f["extra"]})
     p.unlink(missing_ok=True)
     for d in (FLOW / "decide").glob(f"{f['id']}.*.json"):  # 다 쓴 결정 파일. 내용은 결재 기록에 남았다
         d.unlink()
@@ -578,6 +578,18 @@ def publish(f, now=None):
 
 def open_flows():
     return [read_json(p) for p in sorted(FLOW.glob("*.json"))] if FLOW.exists() else []
+
+
+def slip(f, now):
+    """기한까지 담당자가 못 썼으면 다음 판으로 미루고 더 기다린다. 두 번까지. 그날의 시황을 적는 글은 날을 넘기지 않는다 (오너 지시 2027-01-02: 늦게라도 에이전트가 쓰고, 그래도 안 내면 규칙이 쓴다)"""
+    L, old, left = f.setdefault("slipped", []), dt.datetime.fromisoformat(f["plan"]["발행"]), STEP[STEP.index(f["stage"]):]
+    name, out = slot(max(now, old), None, 10 * len(left) + 5)
+    if len(L) >= 2 or (out.date() != old.date() and f["kind"] in ("daily", "trends", "quant")):
+        return False
+    L.append({"from": f["plan"]["발행"], "to": out.isoformat(timespec="minutes"), "step": f["stage"], "who": f[WHO[f["stage"]]]})
+    f["edition"], f["plan"], f["late"] = name, {**f["plan"], **schedule(now, out, left)}, deadlines(out)
+    write_json(FLOW / f"{f['id']}.json", f)
+    return True
 
 
 def advance(now=None):
@@ -602,8 +614,8 @@ def advance(now=None):
         ready_ = lambda: not f["steps"] or f["steps"][-1]["at"] <= T  # 앞 단계가 아직 끝나지 않았으면 기다린다
         while f["stage"] in STEP and f["plan"][f["stage"]] <= T and ready_() and not away(f, now):
             dec, late = read_json(FLOW / "decide" / f"{f['id']}.{key(f)}.json"), f["late"][f["stage"]]
-            if not dec and late > T:
-                break  # 리포트는 담당 직원(에이전트)이 쓴다. 발행 시각에 대려면 더 기다릴 수 없을 때만 규칙이 대신한다 (오너 지시)
+            if not dec and (late > T or slip(f, now)):
+                break  # 리포트는 담당 직원(에이전트)이 쓴다. 두 번 미뤄도 못 썼을 때만 규칙이 대신한다 (오너 지시)
             act(f, dec, now)
             n += 1
         if f["stage"] == "발행" and (FLOW / f"{f['id']}.json").exists() and f["plan"]["발행"] <= T and ready_():
@@ -615,7 +627,7 @@ def advance(now=None):
 def export():
     """사이트용: 결재가 진행 중인 문서의 단계와 오간 의견. 본문은 결재 뒤에만 공개한다. away: 담당자가 자리에 없어 기다리는 문서가 다시 움직이는 시각."""
     now = now_kst()
-    write_json(API / "reports" / "flow.json", [{k: f[k] for k in ("id", "kind", "kind_name", "title", "author", "date", "drafted_at", "stage", "plan", "steps", "coach", "edition", "late") if k in f} | {"next": f[WHO.get(f["stage"], "approver")]} | ({"away": x.isoformat(timespec="minutes")} if (x := away(f, now)) else {}) for f in open_flows()])
+    write_json(API / "reports" / "flow.json", [{k: f[k] for k in ("id", "kind", "kind_name", "title", "author", "date", "drafted_at", "stage", "plan", "steps", "coach", "edition", "late", "slipped") if k in f} | {"next": f[WHO.get(f["stage"], "approver")]} | ({"away": x.isoformat(timespec="minutes")} if (x := away(f, now)) else {}) for f in open_flows()])
 
 
 def todo():

@@ -67,7 +67,13 @@ class FlowTest(unittest.TestCase):
 
     def test_rule_steps_in_only_at_the_deadline(self):
         f = self.draft("가격은 100이다 [1].")
-        t = dt.datetime.fromisoformat(f["plan"]["발행"])
+        out = lambda: dt.datetime.fromisoformat(flow.open_flows()[0]["plan"]["발행"])
+        for k in (1, 2):  # 기한을 넘기면 두 번까지 다음 판으로 미루고 담당자를 더 기다린다
+            t = out()
+            self.assertEqual(flow.advance(t - dt.timedelta(minutes=5)), 0)
+            self.assertEqual((len(flow.open_flows()[0]["slipped"]), flow.open_flows()[0]["stage"]), (k, "기안"))
+            self.assertGreater(out(), t)
+        t = out()
         self.assertEqual(flow.advance(t - dt.timedelta(minutes=40)), 0)
         self.assertGreater(flow.advance(t - dt.timedelta(minutes=5)), 3)
         self.assertEqual(flow.open_flows()[0]["stage"], "발행")

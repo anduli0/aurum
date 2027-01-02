@@ -2098,6 +2098,7 @@ def simulate(day, roster, stocks, cut=None):
         hr.arrivals(D)
         hr.listen(D)
         hr.retune(D)
+        hr.review(D)
         intake(D)
         inquiries(D)
         facility(D)

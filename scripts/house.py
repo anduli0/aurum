@@ -307,6 +307,27 @@ def record(stocks):
     return {i: list(x.values())[-6:] for i, x in out.items()}
 
 
+def interim(stocks, days, upto):
+    """만기를 기다리지 않는 중간 점검: 목표가를 낸 지 days 일 뒤의 종가가, 그때까지 와 있어야 할 자리에 산식보다 가까웠나 [{id, ticker, hz, on, closer, side}].
+    짧은 기간의 운이 크게 섞이므로 배우는 데만 쓴다. 평판과 반영 비중은 만기의 성적으로만 바꾼다."""
+    out, seen, D = [], set(), dt.date.fromisoformat
+    for s in stocks:
+        px = market.load(s["ticker"])
+        for r in read(s["ticker"]) if px else ():
+            a, z = D(r["as_of"]), D(r["target"])
+            k = next((k for k, d in enumerate(px["d"]) if (a + dt.timedelta(days=days)).isoformat() <= d <= upto.isoformat() and d < r["target"]), None)
+            if k is None:
+                continue
+            part, c, q = (D(px["d"][k]) - a).days / (z - a).days, px["c"][k], r["baseline"]["median"]
+            on = lambda p: r["base"] * (p / r["base"]) ** part  # 그날까지 와 있어야 할 자리
+            for v in r["views"]:
+                once = (v["id"], r["ticker"], r["hz"], v.get("at"))
+                if v.get("target") and once not in seen and abs(v["target"] / q - 1) >= .01:
+                    seen.add(once)
+                    out.append({"id": v["id"], "ticker": r["ticker"], "hz": r["hz"], "on": px["d"][k], "closer": abs(on(v["target"]) - c) < abs(on(q) - c), "side": (v["target"] > q) == (c > on(q))})
+    return out
+
+
 def value_add(stocks):
     """만기가 온 회사 목표가와 같은 날 기준 예측. {기간: (기준의 평균 오차 %, 회사의 평균 오차 %, 건수, 기준이 10% 범위 안에 든 비율, 회사가 든 비율)}"""
     E = {}

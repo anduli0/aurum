@@ -22,6 +22,25 @@ from common import API, COMPANY, DATA, DISCLAIMER, HORIZONS, KST, now_kst, read_
 WD = "월화수목금토일"
 
 
+def share(r):
+    """리포트를 메신저로 보냈을 때 제목과 첫머리가 카드로 펼쳐지는 쪽지. 열면 그 리포트로 간다."""
+    import html
+    q, gist = html.escape, re.sub(r" ?\[\d+\]|[*#`]", "", (r["body"].splitlines() or [""])[0].removeprefix("핵심 요약:")).strip()
+    p = API / "share" / f"{r['id']}.html"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{q(r["title"])} | AURUM</title>
+<meta property="og:type" content="article"><meta property="og:site_name" content="AURUM">
+<meta property="og:title" content="{q(r["title"])}">
+<meta property="og:description" content="{q(r["kind_name"])} · {q(gist[:110])} (AI가 만든 추정이며 투자 권유가 아닙니다)">
+<meta property="og:image" content="https://anduli0.github.io/aurum/img/report-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>location.replace('../../#/report/{r["id"]}');</script></head>
+<body><p><a href="../../#/report/{r["id"]}">{q(r["title"])}</a></p></body></html>
+""", encoding="utf-8", newline="\n")
+
+
 def kst(t):
     return t.strftime("%H:%M")
 
@@ -443,6 +462,7 @@ def export_reports():
                                                for r in idx[:600]])
     for r in reps:
         write_json(API / "reports" / f"{r['id']}.json", r)
+        share(r)
     import flow
     flow.export()
     d = read_json(DATA / "diagnostics" / "latest.json")

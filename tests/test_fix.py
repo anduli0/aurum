@@ -13,5 +13,13 @@ class FixTest(unittest.TestCase):
         self.assertIsNone(re.search(r"(?:^|\})\s*\.fl\s*\{", css, re.M))
 
 
+class CompileTest(unittest.TestCase):
+    """테스트가 부르지 않는 스크립트(run.py 등)도 문법은 맞아야 한다."""
+    def test_every_script(self):
+        for p in (ROOT / "scripts").glob("*.py"):
+            with self.subTest(p.name):
+                compile(p.read_text(encoding="utf-8"), p.name, "exec")
+
+
 if __name__ == "__main__":
     unittest.main()

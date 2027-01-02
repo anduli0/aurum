@@ -70,7 +70,7 @@ function houseView(f, S) {
   return `<div style="margin-top:22px"><h2 class="sec">목표가를 정한 사람들</h2>
     ${H.slice().reverse().map((r, i) => `<details class="acc hv" ${i ? '' : 'open'}><summary><span><b>${esc(r.label)} ${price(r.median, f.currency)}</b><br><span class="muted small">산식만으로는 ${price(r.baseline.median, f.currency)} · 의견 ${r.views.length}건</span></span></summary>
       ${r.drivers ? `<table class="t steps"><tr><td>퀀트 산식이 낸 값 <small class="faint">견줄 기준</small></td><td class="n">${price(r.baseline.median, f.currency)}</td></tr>${Object.entries(r.drivers).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n ${v > 0 ? 'up' : 'down'}">${v > 0 ? '+' : ''}${v.toFixed(1)}%p</td></tr>`).join('')}<tr><td><b>회사 목표가</b></td><td class="n"><b>${price(r.median, f.currency)}</b></td></tr></table>` : ''}
-      <ul>${r.views.map(v => `<li><div><button class="facebtn" data-staff="${v.id}">${face(S.get(v.id))}<span>${esc(S.get(v.id)?.title || v.id)}</span></button>${call(v)}</div><p>${esc(v.reason)}</p>${v.drivers ? `<small>${Object.entries(v.drivers).map(([k, x]) => `${esc(k)} ${x > 0 ? '+' : ''}${x}%p`).join(' · ')}</small>` : ''}${v.doc ? '<small>결재선에서 상사의 지적을 받고 고친 가격</small>' : ''}${v.why?.length ? `<small>목표가에 반영한 비중 ${Math.round(v.q * 100)}%: ${v.why.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ul></details>`).join('')}
+      <ul>${r.views.map(v => `<li><div><button class="facebtn" data-staff="${v.id}">${face(S.get(v.id))}<span>${esc(S.get(v.id)?.title || v.id)}</span></button>${call(v)}</div><p>${esc(v.reason)}</p>${v.drivers ? `<small>${Object.entries(v.drivers).map(([k, x]) => `${esc(k)} ${x > 0 ? '+' : ''}${x}%p`).join(' · ')}</small>` : ''}${v.doc ? '<small>결재선에서 상사의 지적을 받고 고친 가격</small>' : ''}${v.why?.length ? `<small>퀀트 총괄${S.get('qh') ? ` ${esc(S.get('qh').name)}` : ''}의 집계 기준으로 ${Math.round(v.q * 100)}% 반영: ${v.why.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ul></details>`).join('')}
     <p class="small muted">만기에 산식보다 실제 가격에 가까웠으면 평판과 파워가 오르고, 멀었으면 깎입니다. 낮에 낸 가격은 다음 종가의 목표가부터 들어갑니다.</p></div>`;
 }
 
@@ -101,7 +101,7 @@ export async function viewStock(main, tk) {
       <div class="grid2" style="margin-top:22px">
         <div class="panel"><h2 class="sec"><span class="rn">I</span>핵심 근거</h2><ol class="facts">${f.facts.map(x => `<li>${fnLink(esc(x), f)}</li>`).join('')}</ol>
           <h2 class="sec" style="margin-top:20px"><span class="rn">II</span>반증 조건</h2><ul class="facts" style="list-style:none">${f.counter.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div class="panel"><p class="small muted" style="margin:0">${f.disclaimer}</p></div></div>`;
+        </div>`;
     bindHz(body.querySelector('#tgt'), h => { st.hz = h; drawFc(); });
     body.querySelectorAll('[data-why]').forEach(b => b.onclick = () => why(f, b.dataset.why, S));
   };
@@ -339,16 +339,20 @@ export async function viewReport(main, id) {
   html = html.replace(/(<td class=""><a [^>]+>)([^<(\u2060]+)\u2060\(([A-Z]+)\)<\/a>/g, '$1$2<small>$3</small></a>'); // 표의 첫 칸은 이름 아래에 약호를 둔다
   main.innerHTML = `<div class="eyebrow">${esc(r.kind_name)} · ${kstDate(r.published_at)} ${hhmm(r.published_at)} 발행</div>
     <h1 class="title doc">${esc(keep(r.title))}</h1>
-    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}</div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}<button class="share" id="share" aria-label="이 리포트 공유"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M8 10.5H6a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-2"/></svg></button></div>
     <div class="stamps" data-replay role="button" tabindex="0" aria-label="도장을 누르면 보고 장면을 재생합니다" style="cursor:pointer">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : a.result === '반려' ? '반려' : roleOf(a.step, r.kind)}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
     ${r.approval.some(a => a.talk || a.changes) ? `<details class="acc" style="margin-top:16px"><summary><b>결재 기록</b><span class="muted small">오간 의견과 고친 곳 ${r.approval.reduce((n, a) => n + (a.changes?.length || 0), 0)}건</span></summary><p style="padding:14px 16px 0;margin:0"><button class="btn on" id="rec">▶ 보고 녹화 보기</button></p>${signLog(r, S)}</details>` : ''}
-    <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div id="tgt">${targetBox(fc, '3m')}</div><table class="t"><tr><th>시점</th><th class="n">목표가</th><th class="n">현재가 대비</th><th class="n">의견</th><th class="n">10% 범위</th></tr>${fc.horizons.filter(x => x.median != null).map(x => `<tr><td style="white-space:nowrap">${esc(x.label)}</td><td class="n"><b>${price(x.median, fc.currency)}</b></td><td class="n">${chg(x.chg)}</td><td class="n ${opc(x.call)}">${x.call || "–"}</td><td class="n">${x.near["10"][2]}%</td></tr>`).join("")}</table><p class="small faint">목표가와 차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p>
+    <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div id="tgt">${targetBox(fc, '3m')}</div><table class="t"><tr><th>시점</th><th class="n">목표가</th><th class="n">현재가 대비</th><th class="n">의견</th><th class="n">10% 범위</th></tr>${fc.horizons.filter(x => x.median != null).map(x => `<tr><td style="white-space:nowrap">${esc(x.label)}</td><td class="n"><b>${price(x.median, fc.currency)}</b></td><td class="n">${chg(x.chg)}</td><td class="n ${opc(x.call)}">${x.call || "–"}</td><td class="n">${x.near["10"][2]}%</td></tr>`).join("")}</table><p class="small faint">목표가와 차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}
       ${(() => { const ap = r.approval.filter(a => a.result !== '미가동'), fin = ap.at(-1), fs = fin && S.get(fin.who), no = fin?.result === '반려';
         return fin ? `<div class="signoff" data-replay role="button" tabindex="0" aria-label="보고 과정을 녹화로 다시 보기"><div class="so-who"><span>${no ? '반려' : '최종 책임'}</span><b>${esc(fs?.title || '')}</b><em>${esc(fs?.name || '')}</em></div><div class="so-seal ${no ? 'no' : ''}">${no ? '반려' : esc(roleOf(fin.step, r.kind))}</div></div>
         <p class="route">보고 경로 · ${ap.map(a => `${esc(roleOf(a.step, r.kind))} ${esc(S.get(a.who)?.title || '')}`).join(' → ')}</p>` : ''; })()}</article>
     <aside><div class="panel"><div class="eyebrow">관련 예측</div>${(r.related.length ? r.related : r.tickers.slice(0, 6).map(t => ({ ticker: t }))).map(x => `<a href="#/stock/${x.ticker}" class="rel"><span>${x.ticker}${x.hz ? ' · ' + ({ '1m': '1개월 후', '3m': '3개월 후', '12m': '12개월 후' })[x.hz] : ''}</span><span class="num">${x.p_up ? prob(x.p_up) : '→'}</span></a>`).join('')}</div>
     <div class="panel" style="margin-top:16px"><div class="eyebrow">출처</div><ol class="sources" style="padding-left:16px">${r.sources.map(s => `<li id="src-${s.n}">${esc(s.name)} · ${esc(s.what)} <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--acc)">링크</a></li>`).join('')}</ol></div></aside></div>`;
   justify(main.querySelector('article.prose'));
+  main.querySelector('#share').onclick = async e => { // 이 주소는 카카오톡에서 제목과 첫머리가 든 카드로 펼쳐진다 (run.py 가 api/share 에 만든다)
+    const b = e.currentTarget, url = new URL(`api/share/${r.id}.html`, location.href.split('#')[0]).href;
+    if (navigator.share) return navigator.share({ title: r.title, url }).catch(() => {});
+    await navigator.clipboard.writeText(url); b.insertAdjacentHTML('afterend', '<span class="small muted" role="status">주소를 복사했습니다.</span>'); setTimeout(() => b.nextElementSibling?.remove(), 2500); };
   main.querySelectorAll('[data-fig]').forEach(a => a.onclick = () => { const f = main.querySelector(`#fig-${a.dataset.fig}`); if (!f) return; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.classList.add('found'); setTimeout(() => f.classList.remove('found'), 2400); });
   main.querySelectorAll('[data-fn]').forEach(a => a.onclick = e => { e.preventDefault(); const el = main.querySelector(`#src-${a.dataset.fn}`); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1600); });
   const tgt = main.querySelector('#tgt'), pick = hz => { tgt.innerHTML = targetBox(fc, hz); bindHz(tgt, pick); }; if (tgt) bindHz(tgt, pick);
@@ -643,7 +647,7 @@ export async function viewInquiry(main, id) {
       <h2>누가 답했나</h2><p><button class="facebtn" data-staff="${x.expert}">${face(p(x.expert))}<span>${esc(p(x.expert)?.title)}</span></button> ${esc(x.expert_note)}. ${x.stance ? `이 사안을 ${esc(x.stance)}.` : ''}</p>
       <ol class="small">${x.steps.map(s => `<li><b>${esc(s.step)}</b> ${esc(p(s.who)?.title || '')} · ${kstTime(s.at)} · ${esc(s.note)}</li>`).join('')}</ol>
       <p class="small muted">출처: ${esc((x.sources || []).join(', '))}${x.ticker ? ` · <a href="#/stock/${x.ticker}" style="color:var(--acc)">종목 화면</a>` : ''}</p>
-      <p style="border-left:2px solid var(--acc);padding-left:14px" class="small">AURUM의 회신은 AI가 만든 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.</p></article></div>`;
+</article></div>`;
 }
 
 // ---------------- 소개 ----------------
@@ -662,7 +666,7 @@ export async function viewAbout(main) {
       ${[['8F', '1 · Quant', '기준 예측', '과거 수익률과 변동성으로 기간별 분포를 낸다. "의견 없는 상태"의 기준선.'],
         ['5F', '2 · 종목팀', '담당자의 목표가', '수석과 담당 애널리스트가 1·3·12개월 목표가를 가격 하나로 낸다.'],
         ['9F', '3 · 위원회', '회사 목표가', '직급·평판·성적에 성격과 관계를 더해 가중하고, 회사의 가격 하나를 정한다.'],
-        ['8F', '4 · Quant', '나란히 채점', '기준 예측과 회사 목표가를 따로 채점한다. 맞힌 사람은 평판과 파워가 오른다.']].map(([f, k, b, s]) => `<button onclick="location.hash='#/floor/${f}'"><span class="k">${k}</span><b>${b}</b><span>${s}</span></button>`).join('')}
+        ['8F', '4 · Quant', '나란히 채점', '기준 예측과 회사 목표가를 따로 채점한다. 맞힌 사람은 평판과 파워가 오른다.']].map(([f, k, b, s]) => `<button onclick="navigator.standalone?location.replace('#/floor/${f}'):location.hash='#/floor/${f}'"><span class="k">${k}</span><b>${b}</b><span>${s}</span></button>`).join('')}
       </div><p class="small muted">회사 목표가는 담당 애널리스트들이 분석해 낸 가격을 파워와 지난 성적으로 가중해 정합니다. 퀀트의 산식은 견줄 기준이고 만기에는 서로를 검증합니다. 산식에서 평소 움직임의 2.5배보다 먼 값만 거르고, 성격과 관계가 한 사람의 가중치를 바꾸는 폭은 30%까지입니다. 만기 성적이 쌓이면 담당자의 가격을 얼마나 믿을지도 스스로 조정합니다. 장기 기대수익은 연 6%로 두고, 최근 변동성(EWMA)과 장기 변동성을 기간에 따라 섞어, 실제 가격이 목표가의 ±5%·±10%·±30% 안에서 끝날 확률을 셈합니다. 6개월 이상 기간의 상승 확률에는 그 종목이 과거 같은 기간에 실제로 오른 빈도를 섞습니다. 상장 후 250거래일 미만이면 흔들림을 1.5배 크게 잡습니다.</p></div></section>
     <section class="about-sec"><div class="lab">III<b>채점 방법</b></div><div><p>모든 예측은 발행 시각과 함께 추가 전용 원장에 기록하고 고치지 않습니다. 만기가 되면 절대 오차율, 방향 적중, 범위에 든 비율, 분위수 손실로 자동 채점합니다. 대표 성적은 기준선(어제 종가 그대로) 대비 스킬 점수입니다.</p>
       <p>긴 기간은 매일 낸 예측의 기간이 겹쳐 독립된 표본이 아닙니다. 그래서 겹침을 감안한 유효 표본 수를 함께 적고, 표본이 30 미만이면 색을 입히지 않습니다. 개장 15분 전 이후에 기록된 오늘 예측은 지각으로 표시하고 채점에서 뺍니다.</p></div></section>

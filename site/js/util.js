@@ -353,7 +353,7 @@ export async function openProfile(key) {
       const rows = (track?.backtest.by_ticker || []).filter(r => s.cover.includes(r.ticker));
       return `
       ${rows.length ? `<table class="t"><tr><th>종목</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">목표가 ±10% 안</th><th class="n">스킬</th></tr>
-      ${rows.filter(r => r.n).map(r => `<tr class="click" onclick="location.hash='#/track?ticker=${r.ticker}'"><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near10)}%</td><td class="n">${r.skill?.toFixed(3)}</td></tr>`).join('')}</table>` : '<div class="empty">담당 종목 성적 없음</div>'}
+      ${rows.filter(r => r.n).map(r => `<tr class="click" onclick="navigator.standalone?location.replace('#/track?ticker=${r.ticker}'):location.hash='#/track?ticker=${r.ticker}'"><td>${esc(r.name)}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near10)}%</td><td class="n">${r.skill?.toFixed(3)}</td></tr>`).join('')}</table>` : '<div class="empty">담당 종목 성적 없음</div>'}
       <p class="small" style="margin-top:14px">실질 파워 <b class="num" style="font-size:18px;color:var(--acc2)">${s.power}</b>${s.power_parts ? `<br><span class="muted">${Object.entries(s.power_parts).filter(([k, v]) => k !== '포상' || v).map(([k, v]) => `${k} ${k === '포상' ? '+' : ''}${v}`).join(' · ')}</span>` : ''}</p>`;
     })(),
     rel: (() => {
@@ -483,7 +483,7 @@ export function signLog(d, S) {
   const st = d.steps || d.approval || [], au = d.author, name = i => S.get(i)?.title || i, rv = d.reviewer || st.find(x => /검토/.test(x.step))?.who;
   const said = (w, s) => name({ author: au, reviewer: rv, partner: s.step === '협조' ? s.who : 'comp_1', approver: s.who }[w] || s.who);
   const style = (d.coach || []).filter((c, i, a) => S.get(c.boss) && a.findIndex(x => x.boss === c.boss) === i).map(c => `<p class="sl-n" style="margin:10px 16px 0"><b>${esc(name(c.boss))}</b> ${esc(c.looks_for)}.${c.past?.length ? ` 작성자가 기억해 둔 지난 지적 ${c.past.length}가지.` : ''}</p>`).join('');
-  return `${style}<ol class="sl">${st.map(s => `<li><div class="sl-h"><b class="sl-r ${s.result === '반려' ? 'no' : ''}">${roleOf(s.step, d.kind)}</b>${who(S.get(s.who))}<span class="muted small">${s.at ? kstTime(s.at) : ''} ${esc(s.result === roleOf(s.step, d.kind) ? '' : s.result)}${s.by === 'rule' ? ' · 규칙 대행' : ''}</span></div>
+  return `${style}${(d.slipped || []).map(x => `<p class="small muted">${kstTime(x.from)} 발행이 ${esc(x.step)} 지연으로 ${kstTime(x.to)}로 미뤄졌습니다.</p>`).join('')}<ol class="sl">${st.map(s => `<li><div class="sl-h"><b class="sl-r ${s.result === '반려' ? 'no' : ''}">${roleOf(s.step, d.kind)}</b>${who(S.get(s.who))}<span class="muted small">${s.at ? kstTime(s.at) : ''} ${esc(s.result === roleOf(s.step, d.kind) ? '' : s.result)}${s.by === 'rule' ? ' · 규칙 대행' : ''}</span></div>
     ${s.talk?.length ? `<ul class="sl-t">${s.talk.map(([w, x]) => `<li><b>${esc(said(w, s))}</b> ${esc(x)}</li>`).join('')}</ul>` : ''}
     ${s.opinions?.length ? `<div class="sl-b"><h5>검토 의견</h5><ol>${s.opinions.map(o => `<li>${esc(o.text)}${o.target ? `<q>${esc(o.target)}</q>` : ''}</li>`).join('')}</ol></div>` : ''}
     ${s.changes?.length ? `<div class="sl-b"><h5>고친 곳</h5>${s.changes.map(c => `<div class="sl-c">${c.before ? `<del>${esc(c.before)}</del>` : ''}${c.after ? `<ins>${esc(c.after)}</ins>` : ''}<small>${esc(c.why)}</small></div>`).join('')}</div>` : ''}

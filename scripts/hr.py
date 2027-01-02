@@ -7,6 +7,7 @@
 정한 것은 data/society/moves.json 에 쌓고(추가 전용), 사람이 실제로 옮기는 것은 시행일에 people.py 가 한다."""
 import datetime as dt
 
+import house
 import people
 from common import COMPANY, DATA, read_json, rng, write_json
 from needs import workday
@@ -63,6 +64,56 @@ def retune(D):
     D.memo(m, x["by"], "vc" if "vc" in D.S else "hr_0", "[결재] 성과 평가의 셈", f"{x['why']} 평판 {w['rep']}배, 결재 통과 한 건에 {w['ok']}점, 반려 한 건에 -{w['no']}점으로 바꾸겠습니다. 지난 등급은 그대로 둡니다.")
     D.notices.append({"t": f"{iso}T11:40+09:00", "cat": "인사", "title": "[HR] 성과 평가의 셈을 바꿉니다", "pin": (D.day + dt.timedelta(days=5)).isoformat(), "body": f"{x['why']} 다음 분기 평가부터 평판 {w['rep']}배, 결재 통과 한 건에 {w['ok']}점, 반려 한 건에 {w['no']}점을 뺀다. 이미 받은 등급은 바뀌지 않는다."})
     D.say(m + 25, "인사", f"[HR] 성과 평가의 셈을 바꿨다: 평판 {w['rep']}배, 통과 {w['ok']}점, 반려 -{w['no']}점.", [x["by"]])
+
+
+REVIEW = DATA / "society" / "review.json"  # 중간 점검의 주기: [{date, by, days, why}]. 두 주로 시작하고, 나아지는 것을 보며 HR이 늘린다 (오너 제안 2027-01-02)
+LADDER = (14, 28, 56)
+
+
+def cycle(day):
+    """지금 쓰는 주기 {date: 시작한 날, days}"""
+    return next((x for x in reversed(read_json(REVIEW) or []) if x["date"] < day.isoformat()), {"date": "2027-01-04", "days": LADDER[0]})
+
+
+def review_due(day):
+    n = (day - dt.date.fromisoformat(cycle(day)["date"])).days
+    return n > 0 and n % cycle(day)["days"] == 0
+
+
+def reviewed(stocks, day):
+    """이번 주기에 새로 들어온 중간 점검 결과."""
+    n = cycle(day)["days"]
+    return [x for x in house.interim(stocks, n, day - dt.timedelta(days=1)) if x["on"] >= (day - dt.timedelta(days=n)).isoformat()]
+
+
+def tally(rows):
+    return {"n": len(rows), "closer": round(sum(x["closer"] for x in rows) / len(rows) * 100), "side": round(sum(x["side"] for x in rows) / len(rows) * 100)} if rows else {"n": 0}
+
+
+def review(D):
+    """중간 점검 날: 결과를 알리고 다음 주기를 정한다. HR의 에이전트가 정한 것(결정의 review)이 먼저고, 없으면 잘되면 한 칸 늘리고 나쁘면 두 주로 돌아간다."""
+    m, iso, c = 11 * 60 + 45, D.day.isoformat(), cycle(D.day)
+    if not review_due(D.day) or "hr_0" not in D.S or (D.cut is not None and D.cut < m):
+        return
+    rows, L = reviewed(D.soc.stocks, D.day), read_json(REVIEW) or []
+    if not rows:
+        return
+    T, x = tally(rows), next((x for x in L if x["date"] == iso), None)
+    if not x:
+        i = next((i for i in ("hr_0", "hr_1") if (D.ai.get(i) or {}).get("review")), None)
+        k = LADDER.index(c["days"]) if c["days"] in LADDER else 0
+        x = {"by": i, **D.ai[i]["review"]} if i else \
+            {"by": "hr_0", "days": LADDER[min(k + 1, 2)], "why": "산식보다 가까웠던 목표가가 절반을 넘어 점검 사이를 넓힙니다."} if T["n"] >= 30 and T["closer"] >= 55 else \
+            {"by": "hr_0", "days": LADDER[0], "why": "산식보다 나은 목표가가 절반에 못 미쳐 두 주마다 다시 봅니다."} if T["n"] >= 30 and T["closer"] < 45 else \
+            {"by": "hr_0", "days": c["days"], "why": "아직 어느 쪽이라고 말하기 어려워 지금 주기를 지킵니다."}
+        x = {"date": iso, **x}
+        write_json(REVIEW, L + [x])
+    name = {"1m": "1개월", "3m": "3개월", "12m": "12개월"}
+    by = [(h, tally([r for r in rows if r["hz"] == h])) for h in name]
+    D.notices.append({"t": f"{iso}T11:45+09:00", "cat": "HR", "title": f"[중간 점검] 목표가 {T['n']}건, 산식보다 가까웠던 것 {T['closer']}%", "pin": (D.day + dt.timedelta(days=3)).isoformat(),
+                      "table": {"head": ["기간", "건수", "산식보다 가까움", "방향 맞음"], "rows": [[name[h], f"{t['n']}건", f"{t['closer']}%", f"{t['side']}%"] for h, t in by if t["n"]]},
+                      "body": f"목표가를 낸 지 {c['days']}일이 지난 것을 봤습니다. 만기 전의 모습이라 평판과 반영 비중에는 넣지 않습니다. {x['why']} 다음 점검은 {(z := D.day + dt.timedelta(days=x['days'])).month}월 {z.day}일입니다."})
+    D.say(m, "인사", f"[중간 점검] 목표가 {T['n']}건 가운데 {T['closer']}%가 산식보다 가까웠다. 다음 점검은 {x['days']}일 뒤.", [x["by"]])
 
 
 def nm(s):
