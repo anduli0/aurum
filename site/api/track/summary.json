@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-02T11:35+09:00",
+ "as_of": "2027-01-02T11:45+09:00",
  "live": {
   "overall": {
    "n": 149,
@@ -8,7 +8,9 @@
    "rw_mae": 1.2,
    "skill": -0.001,
    "hit": 28.9,
-   "cover": 97.5,
+   "cover": null,
+   "cover10": null,
+   "cover5": null,
    "pin": 0.553,
    "enough": true
   },
@@ -22,7 +24,9 @@
     "rw_mae": 0.53,
     "skill": 0.0,
     "hit": 27.0,
-    "cover": 100.0,
+    "cover": null,
+    "cover10": null,
+    "cover5": null,
     "pin": 0.313,
     "enough": true
    },
@@ -35,7 +39,9 @@
     "rw_mae": 1.3,
     "skill": -0.014,
     "hit": 15.9,
-    "cover": 95.0,
+    "cover": null,
+    "cover10": null,
+    "cover5": null,
     "pin": 0.57,
     "enough": true
    },
@@ -49,6 +55,8 @@
     "skill": 0.016,
     "hit": 69.6,
     "cover": null,
+    "cover10": null,
+    "cover5": null,
     "pin": 1.164,
     "enough": false
    },
@@ -73,7 +81,7 @@
     "n": 0
    }
   ],
-  "ledger_rows": 1638
+  "ledger_rows": 1822
  },
  "backtest": {
   "overall": {
@@ -83,8 +91,10 @@
    "rw_mae": 11.96,
    "skill": 0.012,
    "hit": 58.8,
-   "cover": 53.3,
-   "pin": 5.278,
+   "cover": 33.3,
+   "cover10": 11.5,
+   "cover5": 5.8,
+   "pin": 5.698,
    "enough": true
   },
   "by_hz": [
@@ -97,8 +107,10 @@
     "rw_mae": 1.17,
     "skill": 0.0,
     "hit": 51.5,
-    "cover": 66.0,
-    "pin": 0.539,
+    "cover": 45.0,
+    "cover10": 16.9,
+    "cover5": 9.8,
+    "pin": 0.574,
     "enough": true
    },
    {
@@ -110,8 +122,10 @@
     "rw_mae": 2.01,
     "skill": -0.0,
     "hit": 50.9,
-    "cover": 56.8,
-    "pin": 0.895,
+    "cover": 36.2,
+    "cover10": 12.7,
+    "cover5": 6.5,
+    "pin": 0.97,
     "enough": true
    },
    {
@@ -123,8 +137,10 @@
     "rw_mae": 4.64,
     "skill": 0.0,
     "hit": 52.9,
-    "cover": 53.6,
-    "pin": 2.045,
+    "cover": 33.3,
+    "cover10": 11.8,
+    "cover5": 5.9,
+    "pin": 2.226,
     "enough": true
    },
    {
@@ -136,8 +152,10 @@
     "rw_mae": 9.46,
     "skill": -0.001,
     "hit": 54.7,
-    "cover": 53.3,
-    "pin": 4.177,
+    "cover": 32.6,
+    "cover10": 10.8,
+    "cover5": 5.3,
+    "pin": 4.541,
     "enough": true
    },
    {
@@ -149,8 +167,10 @@
     "rw_mae": 16.11,
     "skill": 0.001,
     "hit": 60.2,
-    "cover": 50.1,
-    "pin": 7.113,
+    "cover": 31.1,
+    "cover10": 10.7,
+    "cover5": 5.7,
+    "pin": 7.739,
     "enough": true
    },
    {
@@ -162,8 +182,10 @@
     "rw_mae": 22.7,
     "skill": 0.015,
     "hit": 68.6,
-    "cover": 50.5,
-    "pin": 9.811,
+    "cover": 29.6,
+    "cover10": 9.4,
+    "cover5": 4.8,
+    "pin": 10.672,
     "enough": true
    },
    {
@@ -175,8 +197,10 @@
     "rw_mae": 28.24,
     "skill": 0.032,
     "hit": 76.8,
-    "cover": 55.0,
-    "pin": 12.746,
+    "cover": 37.9,
+    "cover10": 14.6,
+    "cover5": 7.1,
+    "pin": 13.423,
     "enough": false
    }
   ],
@@ -192,8 +216,10 @@
     "rw_mae": 6.3,
     "skill": 0.028,
     "hit": 62.9,
-    "cover": 50.2,
-    "pin": 2.623,
+    "cover": 30.5,
+    "cover10": 10.5,
+    "cover5": 5.2,
+    "pin": 2.91,
     "enough": true
    },
    {
@@ -207,8 +233,10 @@
     "rw_mae": 6.36,
     "skill": 0.006,
     "hit": 55.8,
-    "cover": 63.4,
-    "pin": 2.839,
+    "cover": 38.8,
+    "cover10": 14.4,
+    "cover5": 7.3,
+    "pin": 3.051,
     "enough": true
    },
    {
@@ -222,8 +250,10 @@
     "rw_mae": 8.06,
     "skill": -0.011,
     "hit": 50.7,
-    "cover": 56.6,
-    "pin": 3.557,
+    "cover": 34.9,
+    "cover10": 11.5,
+    "cover5": 6.8,
+    "pin": 3.893,
     "enough": true
    },
    {
@@ -237,8 +267,10 @@
     "rw_mae": 8.95,
     "skill": -0.001,
     "hit": 55.4,
-    "cover": 43.3,
-    "pin": 3.895,
+    "cover": 26.8,
+    "cover10": 9.0,
+    "cover5": 4.4,
+    "pin": 4.276,
     "enough": true
    },
    {
@@ -252,8 +284,10 @@
     "rw_mae": 7.32,
     "skill": -0.007,
     "hit": 51.7,
-    "cover": 49.9,
-    "pin": 3.226,
+    "cover": 31.0,
+    "cover10": 10.5,
+    "cover5": 5.0,
+    "pin": 3.525,
     "enough": true
    },
    {
@@ -267,8 +301,10 @@
     "rw_mae": 9.76,
     "skill": 0.008,
     "hit": 59.3,
-    "cover": 59.7,
-    "pin": 4.371,
+    "cover": 40.0,
+    "cover10": 14.4,
+    "cover5": 7.8,
+    "pin": 4.716,
     "enough": true
    },
    {
@@ -282,8 +318,10 @@
     "rw_mae": 14.94,
     "skill": 0.005,
     "hit": 60.8,
-    "cover": 46.5,
-    "pin": 6.593,
+    "cover": 28.7,
+    "cover10": 10.5,
+    "cover5": 5.0,
+    "pin": 7.149,
     "enough": true
    },
    {
@@ -297,8 +335,10 @@
     "rw_mae": 17.58,
     "skill": -0.001,
     "hit": 57.3,
-    "cover": 49.1,
-    "pin": 7.941,
+    "cover": 31.1,
+    "cover10": 11.5,
+    "cover5": 6.1,
+    "pin": 8.517,
     "enough": true
    },
    {
@@ -312,8 +352,10 @@
     "rw_mae": 18.7,
     "skill": 0.007,
     "hit": 67.5,
-    "cover": 38.0,
-    "pin": 8.221,
+    "cover": 23.1,
+    "cover10": 7.7,
+    "cover5": 3.4,
+    "pin": 8.918,
     "enough": true
    },
    {
@@ -327,8 +369,10 @@
     "rw_mae": 9.43,
     "skill": 0.022,
     "hit": 64.6,
-    "cover": 47.9,
-    "pin": 3.921,
+    "cover": 27.5,
+    "cover10": 9.3,
+    "cover5": 4.5,
+    "pin": 4.362,
     "enough": true
    },
    {
@@ -342,8 +386,10 @@
     "rw_mae": 23.19,
     "skill": -0.01,
     "hit": 50.2,
-    "cover": 51.2,
-    "pin": 10.274,
+    "cover": 28.9,
+    "cover10": 9.3,
+    "cover5": 4.1,
+    "pin": 11.173,
     "enough": true
    },
    {
@@ -364,8 +410,10 @@
     "rw_mae": 12.59,
     "skill": 0.004,
     "hit": 60.3,
-    "cover": 57.1,
-    "pin": 5.503,
+    "cover": 36.8,
+    "cover10": 13.3,
+    "cover5": 6.8,
+    "pin": 6.018,
     "enough": true
    },
    {
@@ -379,8 +427,10 @@
     "rw_mae": 7.34,
     "skill": -0.005,
     "hit": 57.3,
-    "cover": 90.0,
-    "pin": 5.115,
+    "cover": 73.9,
+    "cover10": 34.0,
+    "cover5": 17.4,
+    "pin": 4.664,
     "enough": false
    },
    {
@@ -394,8 +444,10 @@
     "rw_mae": 10.34,
     "skill": -0.005,
     "hit": 51.5,
-    "cover": 63.4,
-    "pin": 4.648,
+    "cover": 39.7,
+    "cover10": 13.1,
+    "cover5": 6.6,
+    "pin": 5.022,
     "enough": true
    },
    {
@@ -409,8 +461,10 @@
     "rw_mae": 5.61,
     "skill": -0.008,
     "hit": 51.3,
-    "cover": 55.5,
-    "pin": 2.441,
+    "cover": 33.7,
+    "cover10": 11.9,
+    "cover5": 5.8,
+    "pin": 2.694,
     "enough": true
    },
    {
@@ -424,8 +478,10 @@
     "rw_mae": 4.39,
     "skill": -0.022,
     "hit": 49.6,
-    "cover": 55.0,
-    "pin": 1.927,
+    "cover": 30.6,
+    "cover10": 9.4,
+    "cover5": 4.5,
+    "pin": 2.118,
     "enough": true
    },
    {
@@ -439,8 +495,10 @@
     "rw_mae": 8.96,
     "skill": -0.034,
     "hit": 38.8,
-    "cover": 47.2,
-    "pin": 4.052,
+    "cover": 28.4,
+    "cover10": 9.2,
+    "cover5": 4.5,
+    "pin": 4.424,
     "enough": true
    },
    {
@@ -454,8 +512,10 @@
     "rw_mae": 12.12,
     "skill": -0.019,
     "hit": 45.3,
-    "cover": 41.0,
-    "pin": 5.356,
+    "cover": 26.1,
+    "cover10": 9.1,
+    "cover5": 5.0,
+    "pin": 5.899,
     "enough": true
    },
    {
@@ -469,8 +529,10 @@
     "rw_mae": 4.15,
     "skill": 0.02,
     "hit": 58.3,
-    "cover": 64.5,
-    "pin": 1.83,
+    "cover": 41.2,
+    "cover10": 14.9,
+    "cover5": 7.3,
+    "pin": 1.965,
     "enough": true
    },
    {
@@ -484,8 +546,10 @@
     "rw_mae": 4.68,
     "skill": 0.006,
     "hit": 54.8,
-    "cover": 59.3,
-    "pin": 2.041,
+    "cover": 37.3,
+    "cover10": 11.5,
+    "cover5": 6.2,
+    "pin": 2.221,
     "enough": true
    },
    {
@@ -499,8 +563,10 @@
     "rw_mae": 5.28,
     "skill": 0.044,
     "hit": 66.6,
-    "cover": 43.6,
-    "pin": 2.191,
+    "cover": 26.2,
+    "cover10": 8.3,
+    "cover5": 4.8,
+    "pin": 2.408,
     "enough": true
    },
    {
@@ -514,8 +580,10 @@
     "rw_mae": 7.94,
     "skill": 0.004,
     "hit": 58.4,
-    "cover": 52.1,
-    "pin": 3.441,
+    "cover": 31.1,
+    "cover10": 10.5,
+    "cover5": 5.7,
+    "pin": 3.768,
     "enough": true
    }
   ],
@@ -530,8 +598,10 @@
     "rw_mae": 7.4,
     "skill": 0.002,
     "hit": 55.3,
-    "cover": 52.7,
-    "pin": 3.228,
+    "cover": 32.4,
+    "cover10": 11.2,
+    "cover5": 5.7,
+    "pin": 3.531,
     "enough": true
    },
    {
@@ -544,8 +614,10 @@
     "rw_mae": 15.6,
     "skill": 0.003,
     "hit": 59.9,
-    "cover": 48.8,
-    "pin": 6.887,
+    "cover": 29.9,
+    "cover10": 10.4,
+    "cover5": 5.1,
+    "pin": 7.472,
     "enough": true
    },
    {
@@ -558,8 +630,10 @@
     "rw_mae": 11.14,
     "skill": -0.0,
     "hit": 56.0,
-    "cover": 62.6,
-    "pin": 5.079,
+    "cover": 41.1,
+    "cover10": 14.8,
+    "cover5": 7.6,
+    "pin": 5.453,
     "enough": true
    },
    {
@@ -572,8 +646,10 @@
     "rw_mae": 7.05,
     "skill": -0.017,
     "hit": 48.7,
-    "cover": 52.6,
-    "pin": 3.121,
+    "cover": 32.0,
+    "cover10": 10.9,
+    "cover5": 5.4,
+    "pin": 3.42,
     "enough": true
    },
    {
@@ -586,8 +662,10 @@
     "rw_mae": 5.97,
     "skill": 0.017,
     "hit": 59.9,
-    "cover": 51.7,
-    "pin": 2.558,
+    "cover": 31.6,
+    "cover10": 10.1,
+    "cover5": 5.6,
+    "pin": 2.799,
     "enough": true
    }
   ],
@@ -623,28 +701,28 @@
  ],
  "value_add": [
   {
-   "hz": "오늘 종가",
-   "quant": null,
-   "final": null,
-   "note": "애널리스트 조정 가동 전 (최종 = 기준)"
-  },
-  {
    "hz": "1주",
    "quant": null,
    "final": null,
-   "note": "애널리스트 조정 가동 전 (최종 = 기준)"
+   "note": "첫 만기 전"
   },
   {
    "hz": "1개월",
    "quant": null,
    "final": null,
-   "note": "애널리스트 조정 가동 전 (최종 = 기준)"
+   "note": "첫 만기 전"
   },
   {
    "hz": "3개월",
    "quant": null,
    "final": null,
-   "note": "애널리스트 조정 가동 전 (최종 = 기준)"
+   "note": "첫 만기 전"
+  },
+  {
+   "hz": "12개월",
+   "quant": null,
+   "final": null,
+   "note": "첫 만기 전"
   }
  ],
  "lessons": []

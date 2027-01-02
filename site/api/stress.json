@@ -7,190 +7,190 @@
    "name": "인텔",
    "worst_1m": -53.8,
    "tail1_1m": -39.4,
-   "band_lo_1m": -12.4,
+   "band_lo_1m": -18.2,
    "obs": 2492,
-   "gap": 27.0
+   "gap": 21.2
   },
   {
    "ticker": "ALAB",
    "name": "아스테라랩스",
    "worst_1m": -53.0,
    "tail1_1m": -38.7,
-   "band_lo_1m": -17.6,
+   "band_lo_1m": -25.1,
    "obs": 678,
-   "gap": 21.1
+   "gap": 13.6
   },
   {
    "ticker": "TSLA",
    "name": "테슬라",
    "worst_1m": -57.9,
    "tail1_1m": -33.7,
-   "band_lo_1m": -9.4,
+   "band_lo_1m": -13.9,
    "obs": 2492,
-   "gap": 24.3
+   "gap": 19.8
   },
   {
    "ticker": "PLTR",
    "name": "팔란티어",
    "worst_1m": -47.0,
    "tail1_1m": -33.1,
-   "band_lo_1m": -9.8,
+   "band_lo_1m": -14.4,
    "obs": 1550,
-   "gap": 23.4
+   "gap": 18.7
   },
   {
    "ticker": "META",
    "name": "메타",
    "worst_1m": -38.1,
    "tail1_1m": -30.8,
-   "band_lo_1m": -7.1,
+   "band_lo_1m": -10.9,
    "obs": 2492,
-   "gap": 23.7
+   "gap": 20.0
   },
   {
    "ticker": "NVDA",
    "name": "엔비디아",
    "worst_1m": -40.8,
    "tail1_1m": -30.0,
-   "band_lo_1m": -12.2,
+   "band_lo_1m": -17.8,
    "obs": 2492,
-   "gap": 17.8
+   "gap": 12.1
   },
   {
    "ticker": "MU",
    "name": "마이크론",
    "worst_1m": -41.9,
    "tail1_1m": -29.5,
-   "band_lo_1m": -13.4,
+   "band_lo_1m": -19.4,
    "obs": 2492,
-   "gap": 16.2
+   "gap": 10.1
   },
   {
    "ticker": "AMD",
    "name": "AMD",
    "worst_1m": -45.9,
    "tail1_1m": -28.9,
-   "band_lo_1m": -13.0,
+   "band_lo_1m": -18.9,
    "obs": 2492,
-   "gap": 15.9
+   "gap": 10.0
   },
   {
    "ticker": "KER",
    "name": "케링",
    "worst_1m": -37.7,
    "tail1_1m": -24.9,
-   "band_lo_1m": -6.4,
+   "band_lo_1m": -9.6,
    "obs": 2539,
-   "gap": 18.5
+   "gap": 15.3
   },
   {
    "ticker": "AMZN",
    "name": "아마존",
    "worst_1m": -32.3,
    "tail1_1m": -23.2,
-   "band_lo_1m": -5.5,
+   "band_lo_1m": -8.3,
    "obs": 2492,
-   "gap": 17.7
+   "gap": 14.9
   },
   {
    "ticker": "KR",
    "name": "크로거",
    "worst_1m": -26.5,
    "tail1_1m": -18.8,
-   "band_lo_1m": -4.2,
+   "band_lo_1m": -6.9,
    "obs": 2492,
-   "gap": 14.6
+   "gap": 11.9
   },
   {
    "ticker": "TSM",
    "name": "TSMC",
    "worst_1m": -25.2,
    "tail1_1m": -18.5,
-   "band_lo_1m": -8.0,
+   "band_lo_1m": -12.7,
    "obs": 2492,
-   "gap": 10.5
+   "gap": 5.9
   },
   {
    "ticker": "MC",
    "name": "LVMH",
    "worst_1m": -29.6,
    "tail1_1m": -17.9,
-   "band_lo_1m": -4.3,
+   "band_lo_1m": -6.6,
    "obs": 2539,
-   "gap": 13.6
+   "gap": 11.3
   },
   {
    "ticker": "GOOG",
    "name": "알파벳 C",
    "worst_1m": -29.4,
    "tail1_1m": -17.7,
-   "band_lo_1m": -5.9,
+   "band_lo_1m": -9.0,
    "obs": 2492,
-   "gap": 11.8
+   "gap": 8.7
   },
   {
    "ticker": "AAPL",
    "name": "애플",
    "worst_1m": -28.4,
    "tail1_1m": -17.6,
-   "band_lo_1m": -3.9,
+   "band_lo_1m": -5.9,
    "obs": 2492,
-   "gap": 13.7
+   "gap": 11.6
   },
   {
    "ticker": "MSFT",
    "name": "마이크로소프트",
    "worst_1m": -26.3,
    "tail1_1m": -16.0,
-   "band_lo_1m": -4.5,
+   "band_lo_1m": -7.9,
    "obs": 2492,
-   "gap": 11.5
+   "gap": 8.1
   },
   {
    "ticker": "PFE",
    "name": "화이자",
    "worst_1m": -21.2,
    "tail1_1m": -15.8,
-   "band_lo_1m": -3.4,
+   "band_lo_1m": -6.4,
    "obs": 2492,
-   "gap": 12.4
+   "gap": 9.4
   },
   {
    "ticker": "COST",
    "name": "코스트코",
    "worst_1m": -29.9,
    "tail1_1m": -15.3,
-   "band_lo_1m": -2.9,
+   "band_lo_1m": -5.0,
    "obs": 2492,
-   "gap": 12.5
+   "gap": 10.4
   },
   {
    "ticker": "LLY",
    "name": "일라이릴리",
    "worst_1m": -20.9,
    "tail1_1m": -15.1,
-   "band_lo_1m": -4.4,
+   "band_lo_1m": -6.8,
    "obs": 2492,
-   "gap": 10.7
+   "gap": 8.3
   },
   {
    "ticker": "OR",
    "name": "로레알",
    "worst_1m": -22.6,
    "tail1_1m": -12.7,
-   "band_lo_1m": -3.4,
+   "band_lo_1m": -4.8,
    "obs": 2539,
-   "gap": 9.3
+   "gap": 7.9
   },
   {
    "ticker": "JNJ",
    "name": "존슨앤존슨",
    "worst_1m": -25.9,
    "tail1_1m": -11.5,
-   "band_lo_1m": -3.0,
+   "band_lo_1m": -4.7,
    "obs": 2492,
-   "gap": 8.5
+   "gap": 6.8
   }
  ],
- "note": "과거 21거래일 수익률 분포의 최저값과 하위 1%. 1개월 절반 확률 범위의 아래쪽은 절반 확률 구간이라 꼬리 충격보다 얕은 것이 정상이며, 그 거리가 클수록 급락 위험이 구간 밖에 크게 남아 있다는 뜻이다."
+ "note": "과거 21거래일 수익률 분포의 최저값과 하위 1%. 1개월 재검토선은 평소 한 달의 움직임만큼 떨어진 자리라 꼬리 충격보다 얕은 것이 정상이며, 그 거리가 클수록 급락 위험이 그 밖에 크게 남아 있다는 뜻이다."
 }
