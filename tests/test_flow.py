@@ -357,8 +357,10 @@ class OpinionTest(unittest.TestCase):
     def test_call(self):
         import target
         self.assertEqual([target.opinion(x, 252, .3) for x in (12, 6, -1)], ["매수", "중립", "매도"])
+        self.assertEqual([target.opinion(x, 252, .3) for x in (20, -9)], ["적극매수", "적극매도"])
         V = lambda *L: [{"call": c, "w": w} for c, w in L]
         self.assertEqual((target.vote(V(("매수", 60), ("중립", 50))), target.vote(V(("매도", 80), ("매수", 30))), target.vote([{"w": 1}])), ("매수", "매도", None))
+        self.assertEqual((target.vote(V(("적극매수", 60), ("매수", 40))), target.vote(V(("적극매수", 30), ("매수", 70)))), ("적극매수", "매수"))
 
 
 class SignerTest(unittest.TestCase):

@@ -1,5 +1,6 @@
 // 옥상정원. 벽도 복도도 없이 한 장소다: 위쪽은 나무와 연못, 아래쪽은 잔디 마당. 행사 날에만 마당에 무대와 소품을 놓는다. 건물관리본부의 공사 단계(0 빈 옥상 · 1 설계 · 2 바닥 · 3 식재 · 4 마감 · 5 개장)대로 그린다.
 // 가구가 놓이는 자리는 층 자료(scripts/company.py spots)의 좌표를 쓰고, 꽃과 나뭇잎은 달마다 바뀐다.
+import { heavens, moonPath, mix } from './weather.js';
 const hash = s => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; h = Math.imul(h, 3266489917); return (h ^ h >>> 16) >>> 0; }; // 이웃한 이름도 고르게 흩어진다
 const season = m => m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter';
 const GRASS = { spring: ['#8fc06b', '#a3cf7d'], summer: ['#67a84f', '#7cbb60'], autumn: ['#a3a457', '#b6b268'], winter: ['#93a380', '#a6b492'] };
@@ -48,12 +49,15 @@ function shrub(c, x, y, k, s) { shade(c, x, y, 10 * k, 3.5 * k); const G = s ===
 
 // ---------- 도시와 난간 ----------
 function skyline(c, x, y, w, h, o) {
-  const H = o.hour, night = H < 6 || H >= 19, dawn = H >= 6 && H < 8, dusk = H >= 17 && H < 19, grey = o.w && (o.w.wet || o.w.kind === 'cloudy' || o.w.kind === 'fog');
-  const g = c.createLinearGradient(0, y, 0, y + h); const [a, b] = night ? ['#0d1630', '#2b3a63'] : dawn ? ['#6f86b5', '#f6c19a'] : dusk ? ['#5b6aa0', '#f2a071'] : grey ? ['#a9b7c4', '#d6dde2'] : ['#7fb9e6', '#dcefFA'.toLowerCase()];
-  g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(x, y, w, h);
-  if (night && !grey) { for (let i = 0; i < w / 14; i++) { const q = hash(`st${i}`); c.fillStyle = `rgba(255,255,255,${.35 + q % 5 * .12})`; c.fillRect(x + q % w, y + 2 + (q >>> 5) % (h * .5), 1.1, 1.1); } c.fillStyle = '#f4ecd6'; c.beginPath(); c.arc(x + w * .84, y + h * .26, Math.min(9, h * .12), 0, 7); c.fill(); }
-  else if (!grey) { c.fillStyle = dusk || dawn ? '#ffe0a8' : '#fff3c4'; c.beginPath(); c.arc(x + w * (dawn ? .14 : dusk ? .86 : .7), y + h * (dawn || dusk ? .5 : .24), Math.min(10, h * .13), 0, 7); c.fill(); }
-  if (!night) { c.fillStyle = 'rgba(255,255,255,.75)'; for (const [p, q] of [[.18, .2], [.46, .12], [.9, .34]]) { oval(c, x + w * p, y + h * q, 20, 4.5); c.fill(); oval(c, x + w * p + 9, y + h * q - 3, 11, 4.5); c.fill(); } }
+  const S = heavens(o.day, o.at, o.w), night = S.mode === 'night', dusk = S.mode === 'dusk', dawn = S.mode === 'dawn', [s1, s2, s3] = S.sky, low = S.glow, hz = y + h * .8;
+  const g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, s1); g.addColorStop(.45, s2); g.addColorStop(.85, s3); c.fillStyle = g; c.fillRect(x, y, w, h);
+  const spot = q => [x + w * (.04 + q.f * .92), hz - Math.sin(q.alt * Math.PI / 180) * h * .66], r = Math.min(10, h * .13);
+  if (S.dark) for (let i = 0; i < w / 14; i++) { const q = hash(`st${i}`); c.fillStyle = `rgba(255,255,255,${((.35 + q % 5 * .12) * S.dark * S.clear).toFixed(2)})`; c.fillRect(x + q % w, y + 2 + (q >>> 5) % (h * .5), 1.1, 1.1); }
+  if (low * S.clear) { const [sx, sy] = spot(S.sun), q = c.createRadialGradient(sx, Math.min(sy, hz), 0, sx, Math.min(sy, hz), w * .5); c.globalAlpha = low * S.clear; q.addColorStop(0, mix(s3, '#fff0c8', .5)); q.addColorStop(.35, s3 + '80'); q.addColorStop(1, s3 + '00'); c.fillStyle = q; c.fillRect(x, y, w, h); }
+  if (S.moon.alt > -3) { c.save(); c.translate(...spot(S.moon)); c.rotate((S.moon.f - .5) * 1.2); c.globalAlpha = (.3 + .7 * S.dark) * S.clear; c.fillStyle = '#f6eed8'; c.fill(new Path2D(moonPath(r, S.moon.phase))); c.restore(); }
+  if (S.sun.alt > -3) { c.globalAlpha = .15 + .82 * S.clear; c.fillStyle = mix('#fff0b8', '#ff8a4a', low * .75); c.beginPath(); c.arc(...spot(S.sun), r * (1 + low * .3), 0, 7); c.fill(); }
+  if (!night) { c.globalAlpha = .75; c.fillStyle = mix('#ffffff', s3, .2 + low * .6); const cv = o.w?.cloud ?? 30; for (const [p, q] of [[.46, .12], [.18, .2], [.9, .34], [.68, .24], [.05, .1], [.31, .33], [.8, .09]].slice(0, cv < 15 ? 1 : cv < 50 ? 3 : 7)) { oval(c, x + w * p, y + h * q, 20, 4.5); c.fill(); oval(c, x + w * p + 9, y + h * q - 3, 11, 4.5); c.fill(); } }
+  c.globalAlpha = 1;
   const tone = night ? ['#1a2444', '#222f56'] : dusk || dawn ? ['#6d6a8c', '#857d98'] : ['#9fb6c9', '#b5c8d6'];
   for (const [n, k] of [[1, .42], [0, .62]]) for (let i = 0, px = x - 6; px < x + w; i++) { const q = hash(`b${n}${i}`), bw = 12 + q % 20, bh = h * k * (.35 + (q >>> 8) % 75 / 100); c.fillStyle = tone[n]; c.fillRect(px, y + h - bh, bw, bh); if (q % 7 === 0) c.fillRect(px + bw / 2 - .7, y + h - bh - 7, 1.4, 7);
     if (!n) for (let yy = y + h - bh + 4; yy < y + h - 12; yy += 5) for (let xx = px + 3; xx < px + bw - 3; xx += 4.5) if (hash(`w${i}${xx | 0}${yy | 0}`) % (night ? 3 : 7) === 0) { c.fillStyle = night ? 'rgba(255,214,130,.9)' : 'rgba(255,255,255,.4)'; c.fillRect(xx, yy, 2, 2.4); } px += bw + q % 4; }
@@ -219,11 +223,13 @@ export function gardenLife(c, r, t, o) {
   const ps = r.spots?.parts;
   if (ps) { life(c, { ...r, rect: ps.garden }, t, o, false); life(c, { id: 'roof_terrace', rect: ps.yard }, t, o, false); falls(c, r, t, o); } else { life(c, r, t, o, true); falls(c, r, t, o); }
 }
-function falls(c, r, t, o) { // 눈, 비, 꽃잎, 낙엽
-  const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month);
+function falls(c, r, t, o) { // 눈, 비, 꽃잎, 낙엽, 바람, 안개
+  const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month), v = o.w?.wind ?? 8, on = (q, u) => ((q + t * u) % w + w) % w; // on: 바람에 밀려 옆으로 흐르는 자리
   const fall = o.w?.kind === 'snow' ? ['rgba(255,255,255,.95)', 60, 1.5] : k >= 3 && s === 'spring' && o.month === 4 ? ['rgba(247,190,210,.95)', 16, 2] : k >= 3 && s === 'autumn' ? ['rgba(214,120,60,.9)', 10, 2.4] : null;
-  if (fall) for (let i = 0; i < fall[1]; i++) { const q = hash(`f${i}${r.id}`), yy = (q % h + t * (14 + q % 12)) % h, xx = (q >>> 5) % w + Math.sin(t * .8 + i) * 9; c.fillStyle = fall[0]; oval(c, x + Math.max(3, Math.min(w - 3, xx)), y + yy, fall[2], fall[2] * .8); c.fill(); }
-  if (o.w?.kind === 'rain') { c.strokeStyle = 'rgba(190,215,235,.7)'; c.lineWidth = 1; for (let i = 0; i < 46; i++) { const q = hash(`r${i}${r.id}`), yy = (q % h + t * 260) % (h - 10), xx = (q >>> 5) % w; c.beginPath(); c.moveTo(x + xx, y + yy); c.lineTo(x + Math.max(0, xx - 2), y + yy + 8); c.stroke(); } }
+  if (fall) for (let i = 0; i < fall[1]; i++) { const q = hash(`f${i}${r.id}`), yy = (q % h + t * (14 + q % 12)) % h, xx = on((q >>> 5) % w, v * .9) + Math.sin(t * .8 + i) * 9; c.fillStyle = fall[0]; oval(c, x + Math.max(3, Math.min(w - 3, xx)), y + yy, fall[2], fall[2] * .8); c.fill(); }
+  if (o.w?.kind === 'rain') { c.strokeStyle = 'rgba(190,215,235,.7)'; c.lineWidth = 1; for (let i = 0; i < 46; i++) { const q = hash(`r${i}${r.id}`), yy = (q % h + t * 260) % (h - 10), xx = (q >>> 5) % w; c.beginPath(); c.moveTo(x + xx, y + yy); c.lineTo(x + Math.max(0, xx - 1 - v * .22), y + yy + 8); c.stroke(); } }
+  if (v >= 20) { c.lineWidth = 1.2; c.lineCap = 'round'; for (let i = 0; i < Math.min(9, v / 5); i++) { const q = hash(`w${i}${r.id}`), f = (t * (.25 + v / 120) + (q % 100) / 100) % 1, a = x + w * (f * 1.3 - .15), b = y + 20 + (q >>> 7) % Math.max(1, h - 40); c.strokeStyle = `rgba(255,255,255,${(.6 * Math.sin(Math.PI * f)).toFixed(2)})`; c.beginPath(); c.moveTo(Math.max(x, a - 46), b); c.quadraticCurveTo(a - 18, b - 7, Math.min(x + w, a), b - 1); c.stroke(); } } // 센 바람
+  if (o.w?.kind === 'fog') for (let i = 0; i < 7; i++) { const q = hash(`g${i}${r.id}`), a = x + on((q >>> 4) % w, 3 + v * .4), b = y + h * (i + .5) / 7, R = w * .42, g = c.createRadialGradient(a, b, 0, a, b, R); g.addColorStop(0, 'rgba(238,241,244,.5)'); g.addColorStop(1, 'rgba(238,241,244,0)'); c.fillStyle = g; c.fillRect(x, Math.max(y, b - R), w, Math.min(y + h, b + R) - Math.max(y, b - R)); }
 }
 function life(c, r, t, o, alone) {
   const [x, y, w, h] = r.rect, k = o.stage, s = season(o.month), b = band(r), terr = r.id === 'roof_terrace', night = o.hour < 6 || o.hour >= 18;

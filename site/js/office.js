@@ -1,5 +1,5 @@
 import { api, esc, h, md, onFresh, nowKst, todayKst, kstTime, tip, staff, staffAt, loadErr, openModal, openProfile, popover, face, nowLabel, temperOf, liveMood, fav, personCard, touch, dayPick , shortTitle, pager, monthGrid, months, skip5 } from './util.js';
-import { REPLAY, world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
+import { TALK, REPLAY, world, timeline, stateAt, mins, hm, hash, PACE , guests } from './sim.js';
 import { drawChar, drawEmote } from './chars.js';
 import { decorate, cafe, props, banner, pottedPlant, teddy, bunny } from './decor.js';
 import { loadWeather, wx, outfit } from './weather.js';
@@ -566,7 +566,7 @@ export async function viewFloor(main, fid, q) {
 
         <div class="timebar">
           <span class="clockbox"><span class="clock num" id="clk">--:--</span><small class="mhint" id="mhint"></small></span>
-          <button class="btn" id="play" hidden></button><button class="btn" id="back5" aria-label="5초 되감기" hidden>${skip5()}</button><button class="btn" id="fwd5" aria-label="5초 앞으로" hidden>${skip5(1)}</button><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
+          <span class="pk"><button class="btn" id="back5" aria-label="5초 되감기" hidden>${skip5()}</button><button class="btn" id="play" hidden></button><button class="btn" id="fwd5" aria-label="5초 앞으로" hidden>${skip5(1)}</button></span><button class="btn on" data-m="live">실시간</button><button class="btn ghost small" data-m="replay">이날 처음부터</button>
           <div class="chips" id="spd" hidden>${[5, 15, 30, 60, 120].map(s => `<button data-s="${s}" class="${s === 60 ? 'on' : ''}">${s}×</button>`).join('')}</div>
           <input type="range" min="0" max="1439" step="0.25" id="rng" aria-label="시각 선택">
           <select id="day" aria-label="날짜">${[...new Set([...days, today])].reverse().map(d => `<option ${d === st.day ? 'selected' : ''}>${d}</option>`).join('')}</select>
@@ -773,22 +773,31 @@ for (const a of actors.values()) if (a.vis && !roomAt(fl, a.x, a.y)) { mc.fillSt
       a.moving = false;
       if (a.path.length) {
         const p = a.path[0], dx = p[0] - a.x, dy = p[1] - a.y, d = Math.hypot(dx, dy), hurry = a.leave ? 2.3 : 1, step = sp * dt * hurry; // 출퇴근길에는 걸음이 빠르다
-        if (d <= step) { a.x = p[0]; a.y = p[1]; a.path.shift(); }
+        if (d <= step) { a.x = p[0]; a.y = p[1]; a.path.shift(); a.moving = a.path.length > 0; } /* 모퉁이를 돌 때도 걷는 중이다 */
         else { a.x += dx / d * step; a.y += dy / d * step; a.moving = true; a.dir = Math.abs(dx) > Math.abs(dy) ? 'side' : dy < 0 ? 'back' : 'front'; a.flip = dx < 0; }
         a.phase += dt * 4.4 * (a.leave ? 1.7 : 1);
       }
       if (!a.path.length && !here) a.vis = false; // 정문에 닿으면 나가고 엘리베이터에 닿으면 탄다. 시간이 남았다고 그 앞에 서 있지 않는다
       a.state = S0; a.here = here;
     }
+    const party = new Map(); // 같은 대본을 나누는 사람들. 모두 자리에 닿아야 첫마디가 나온다
+    for (const a of actors.values()) { const S0 = a.state, d = a.here && S0.iv?.role !== 'crowd' && (S0.iv ? S0.iv.ev.dlg : S0.dlg); if (d?.length) (party.get(d) || party.set(d, []).get(d)).push(a); }
+    for (const [d, L] of party) {
+      if (jump) TALK.delete(d);
+      const iv = L[0].state.iv, s0 = iv ? mins(iv.ev.t) : null; // 안내를 받아 먼저 온 손님은 시작 시각까지 기다린다
+      if (T < s0 || L.some(a => a.path.length) && !(TALK.get(d) <= T)) { TALK.set(d, Infinity); for (const a of L) { a.state.say = null; a.state.talk = false; } }
+      else if (TALK.get(d) === Infinity) TALK.set(d, T);
+      else if (iv && !TALK.has(d)) TALK.set(d, s0);
+    }
   }
 
   function render(T, now) {
     const hour = Math.floor(local(T) / 60);
-    const w = wx(br ? fid : 'SEL', st.day, T), wk = hour + (w?.kind || '');
+    const w = wx(br ? fid : 'SEL', st.day, T), wk = (garden ? Math.floor(local(T) / 10) : hour) + (w?.kind || ''); /* 옥상은 해가 기우는 것이 보이게 10분마다 다시 그린다 */
     if (garden) { const stage = st.preview ? 5 : gardenStage(garden, `${st.day}T${hm(T)}`), month = +st.day.slice(5, 7); const fair = evs.find(e => e.type === 'ceremony' && e.target === 'roof_garden' && T >= mins(e.t) - 38 && T <= mins(e.t) + (e.dur || 20) + 15)?.title || null; if (GD?.stage !== stage || GD?.month !== month || GD?.props !== fair) bg = null; // 행사 앞뒤로만 무대와 소품이 놓인다
       const show = [...TL.by.values()].some(l => l.some(iv => iv.at === 'roof_garden' && iv.role === 'crowd' && T >= iv.s && T < iv.e));
       const cutter = evs.find(e => e.type === 'ceremony' && e.target === 'roof_garden' && /개소식/.test(e.title || '') && T >= mins(e.t) - 6 && T < mins(e.t) + (e.dur || 15));
-      GD = { props: fair, cut: cutter ? (T - mins(cutter.t) - .6) * 5 < 0 ? 0 : (T - mins(cutter.t) - .6) * 5 : null, stage, month, hour, w, style: garden.style || '숲', name: garden.name || (st.preview ? '옥상정원' : ''), fire: show || hour >= 17, grill: show && evs.some(e => e.target === 'roof_garden' && /바비큐/.test(e.title || '') && T >= mins(e.t) && T < mins(e.t) + (e.dur || 30)) }; }
+      GD = { day: st.day, at: Math.floor(local(T) / 10) / 6, props: fair, cut: cutter ? (T - mins(cutter.t) - .6) * 5 < 0 ? 0 : (T - mins(cutter.t) - .6) * 5 : null, stage, month, hour, w, style: garden.style || '숲', name: garden.name || (st.preview ? '옥상정원' : ''), fire: show || hour >= 17, grill: show && evs.some(e => e.target === 'roof_garden' && /바비큐/.test(e.title || '') && T >= mins(e.t) && T < mins(e.t) + (e.dur || 30)) }; }
     if (!bg || bgHour !== wk) { bg = paintBackground(fl, hour, books, w); bgHour = wk; }
     c.clearRect(0, 0, fl.w, fl.h);
     c.drawImage(bg, 0, 0, fl.w, fl.h);

@@ -20,7 +20,7 @@ export function player({ eyebrow, title, sub, P, W, H, name, scene, extra, at = 
   openModal(`<div class="mt-play"><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(title)}</h2>
     <p class="small muted">${sub} <span class="tag demo">시뮬레이션</span></p>
     <div class="mt-stage"><canvas id="mtc" aria-label="녹화 화면. 발언 내용은 아래 목록에 글로 있습니다."></canvas><button class="mt-big" aria-label="재생">▶</button></div>
-    <div class="mt-bar"><button class="btn on" id="mtp">❚❚ 일시정지</button><button class="btn" id="mtb" aria-label="5초 뒤로">${skip5()}</button><button class="btn" id="mtf" aria-label="5초 앞으로">${skip5(1)}</button><button class="btn" id="mtr" aria-label="처음부터 다시 재생">처음부터</button><button class="btn" id="mtx">1.5배</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span></div>
+    <div class="mt-bar"><button class="btn" id="mtb" aria-label="5초 뒤로">${skip5()}</button><button class="btn on" id="mtp">❚❚ 일시정지</button><button class="btn" id="mtf" aria-label="5초 앞으로">${skip5(1)}</button><button class="btn" id="mtr" aria-label="처음부터 다시 재생">처음부터</button><button class="btn" id="mtx">1.5배</button><input type="range" id="mts" min="0" max="${P.end.toFixed(1)}" step="0.1" value="0" aria-label="재생 위치"><span class="num" id="mtt"></span></div>
     <ol class="mt-lines">${P.lines.map((l, i) => `<li data-i="${i}"><button><span class="num">${fmt(l.s)}</span><b>${esc(name(l))}</b><span>${esc(l.text)}</span></button></li>`).join('')}</ol>
     ${extra || ''}</div>`, sheet => {
     sheet.classList.add('wide');
@@ -119,7 +119,7 @@ export function playCeremony(ev, S, info = {}) {
   const who = k => k === 'A' ? chair : k === '*' ? null : (ev.with || ev.with_ || [])[+k], FY = small ? 330 : 318, cx = W / 2;
   const gap = Math.min(small ? 112 : 150, (W - (small ? 210 : 300)) / Math.max(1, n)), x0 = cx - gap * (n - 1) / 2 + (small ? 62 : 80), pos = up.map((_, k) => x0 + k * gap), podium = small ? 78 : 170;
   // 옥상에서 연 행사: 강당 대신 옥상의 잔디 마당이 뒤로 보인다. 그날의 달과 시각을 쓴다
-  const roof = (ev.target || '').startsWith('roof'), bg = roof && Object.assign(document.createElement('canvas'), { width: W * 2, height: H * 2 }), gr = { id: 'roof_terrace', rect: [0, 0, W / 1.5, H / 1.5], spots: {} }, go = { stage: 5, month: +ev.t.slice(5, 7), hour: +ev.t.slice(11, 13), style: '숲', fire: true, grill: /바비큐/.test(ev.title || '') };
+  const roof = (ev.target || '').startsWith('roof'), bg = roof && Object.assign(document.createElement('canvas'), { width: W * 2, height: H * 2 }), gr = { id: 'roof_terrace', rect: [0, 0, W / 1.5, H / 1.5], spots: {} }, go = { stage: 5, day: ev.t.slice(0, 10), at: +ev.t.slice(11, 13) + ev.t.slice(14, 16) / 60, month: +ev.t.slice(5, 7), hour: +ev.t.slice(11, 13), style: '숲', fire: true, grill: /바비큐/.test(ev.title || '') };
   if (roof) { const b = bg.getContext('2d'); b.scale(3, 3); drawGarden(b, gr, go); }
   const call = P.lines.map((l, i) => { const m = award && l.who === 'A' && l.text.match(/^(금상|은상|동상),/); return m ? [i, ['금상', '은상', '동상'].indexOf(m[1])] : null; }).filter(Boolean); // 이름이 불리는 대목
   player({ eyebrow: `행사 영상 · ${kstTime(ev.t)}${ev.dur ? ` · ${ev.dur}분` : ''}`, title: ev.title || '행사', sub: `${esc(roof ? 'RF 옥상정원' : info.room || '11F AURUM 홀')} · 진행 ${esc(nm(chair))} · 객석 ${crowd.length}명`, P, W, H, name: l => l.who === '*' ? '모두' : nm(who(l.who)), scene });

@@ -197,7 +197,7 @@ def collect_weather():
     import json
     ids = list(CITIES)
     q = urllib.parse.urlencode({"latitude": ",".join(str(CITIES[k][0]) for k in ids), "longitude": ",".join(str(CITIES[k][1]) for k in ids),
-                                "hourly": "temperature_2m,weather_code,precipitation,cloud_cover", "past_days": 1, "forecast_days": 1, "timezone": "Asia/Seoul"})
+                                "hourly": "temperature_2m,weather_code,precipitation,cloud_cover,wind_speed_10m", "past_days": 1, "forecast_days": 1, "timezone": "Asia/Seoul"})
     req = urllib.request.Request(f"https://api.open-meteo.com/v1/forecast?{q}", headers={"User-Agent": "AURUM research bot"})
     def get():
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -209,6 +209,6 @@ def collect_weather():
     for k, x in zip(ids, res):
         hrs = x["hourly"]
         keep = [i for i, t in enumerate(hrs["time"]) if t <= now]  # 지나간 시각만
-        out["cities"][k] = {f: [hrs[f][i] for i in keep] for f in ("time", "temperature_2m", "weather_code", "precipitation", "cloud_cover")}
+        out["cities"][k] = {f: [hrs[f][i] for i in keep] for f in ("time", "temperature_2m", "weather_code", "precipitation", "cloud_cover", "wind_speed_10m")}
     write_json(DATA / "raw" / "weather.json", out)
     return len(out["cities"])

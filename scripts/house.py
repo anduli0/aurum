@@ -43,7 +43,7 @@ def factors(vs, S, traits, stress, rel):
         q = 1 + 0.2 * (t.get("E", .5) - .5) + 0.2 * (t.get("C", .5) - .5)
         if t.get("N", 0) * stress.get(i, 0) > .2:
             q *= 1 - 0.3 * t["N"] * stress[i]
-            why.append("예민한 편인데 지쳐 있어 확신을 낮춰 봄")
+            why.append("예민한 편인데 지친 날이라 무게를 낮춤")
         for o in vs:
             x = rel.get("|".join(sorted((i, o["id"])))) if o is not v else None
             if not x or not v["tilt"] or not o["tilt"]:
@@ -357,8 +357,9 @@ def settle(stocks):
                 if idle:  # 아무 예측도 하지 않은 것은 맞힌 것이 아니다. 크게 움직인 종목 앞에서 몸을 사렸으면 잃는다 (오너 지시 2027-01-02)
                     gain = -1 if big else 0
                 elif v.get("call"):
-                    gain = 1 if (a > r["base"] * 1.005) == (v["call"] == "매수") and abs(a / r["base"] - 1) > .005 else -1
+                    gain = 1 if (a > r["base"] * 1.005) == v["call"].endswith("매수") and abs(a / r["base"] - 1) > .005 else -1
                     gain = gain * 2 if hit == (gain > 0) else gain  # 방향과 가격이 함께 맞으면 두 배
+                    gain += (1 if gain > 0 else -1) if v["call"].startswith("적극") else 0  # 적극은 맞으면 더 얻고 틀리면 더 잃는다
                 else:
                     gain = 1 if hit else -1
                 A[v["id"]]["rep"] = round(min(100, max(0, A[v["id"]].get("rep", 50) + 2 * gain)), 1)

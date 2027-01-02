@@ -220,7 +220,7 @@ def step(D):
         maker = next((i for i in garden.team(S) if i in come), None)
         if maker:
             up = ([maker] + [i for i in up if i != maker])[:4]
-            L.append(["0", f"이름은 '{garden.STYLE[garden.style(S)][0]}'입니다. 제일 오래 고민한 건 나무가 아니라 앉을 자리였습니다."])
+            L.append(["0", f"이름은 '{garden.title(S)}'입니다. 제일 오래 고민한 건 나무가 아니라 앉을 자리였습니다."])
         if top and top[0] in up:
             L.append([str(up.index(top[0])), "일하다 막히면 올라오십시오. 내려갈 때는 답을 하나 들고 가시고요."])
     if top and e["kind"] in ("town", "day100", "workshop"):

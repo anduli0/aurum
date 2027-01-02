@@ -25,7 +25,7 @@ import people
 import people as people_
 import target
 import voice
-from common import COMPANY, DATA, now_kst, read_json, write_json
+from common import API, COMPANY, DATA, now_kst, read_json, write_json
 
 ROOT = DATA / "agents"
 
@@ -62,6 +62,7 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "note": brief 에 note_task 가 있는 사람만(이번 주 연구 노트 차례인 연구실장. HR 성과평가 담당은 쓰고 싶을 때만, 안 써도 된다). {"title": "결론을 담은 제목(60자 이내)", "body": "본문 600~1500자. 소제목(## )을 두세 개 두고 소제목도 결론을 담은 문장으로 쓴다. 질문은 네 전공이 늘 묻는 것(note_task.asks)에서 나와야 한다. 다른 연구실이 써도 이상하지 않은 글이면 질문을 다시 고른다. note_task.material 의 앞쪽이 네 전공의 자료다. 거기서 골라 질문 하나를 세우고, 무엇을 보았고 어떻게 읽는지, 회사의 예측하는 방식에 무엇을 뜻하는지를 쓴다. 자료를 옮겨 적지 않고 네 전공의 생각을 쓴다", "limits": "이 노트가 말하지 못하는 것 한두 문장"}. 숫자는 note_task.material 에 있는 것만 쓴다(없는 숫자가 하나라도 있으면 노트는 버려진다). 문체는 docs/voice-style.md A-2 를 따른다. 연구소 부소장이 검토하고 연구소장이 결재해 리포트의 연구소 갈래에 실린다,
  "survey": null 또는 (brief 에 class 가 있을 때만. 방금 들은 사내 교육의 설문) {"score": 1~5, "good": "실제로 도움이 된 것 한 문장(없으면 빈 문자열)", "fix": "다음에 고쳤으면 하는 것 한 문장(없으면 빈 문자열)"}. 예의로 높은 점수를 주지 않는다. 네 성격과 일에 비추어 와닿지 않았으면 그렇게 적는다. 교육 담당이 이 답을 읽고 다음 교육을 고친다,
  "roof": true|false|null (brief 에 garden 이 있을 때만. 오늘 옥상정원에 올라가 쉬거나 커피를 마실 마음이 있는가. 네 성격과 취미, 오늘 날씨를 보고 정한다. 밖이 싫으면 false, 아무래도 좋으면 null),
+ "garden_name": brief 에 garden_name 이 있을 때만. 총괄(hr_0)은 {"contest": 옥상정원 이름을 사내 공모로 지을지 true|false, "name": "공모를 안 하면 네가 지은 이름(12자 이내)", "why": "까닭 한 문장"}: 네 성격과 이번 주 일의 양을 보고 정한다. 공모 기간의 다른 직원은 null 또는 {"name": "내고 싶은 이름(12자 이내)", "why": "까닭 한 문장"}: 내고 싶은 사람만 낸다,
  "place": "move|stay|null" (brief 에 construction 이 있을 때만. 네 방에서 공사를 한다. 벽 옆자리면 어차피 옮겨야 하고, 아니면 네 성격과 오늘 할 일을 보고 정한다: 소리를 못 견디거나 통화가 많으면 노트북을 들고 빌린 회의실로 옮기고(move), 내 책상이 나으면 남는다(stay)),
  "event": null 또는 (HR 사람만) {"name": "행사 이름(14자 이내)", "date": "YYYY-MM-DD 이틀 뒤부터 30일 안의 평일", "at": "HH:MM 11:00~18:00", "dur": 분 10~60, "place": "홀|옥상|날씨 보고", "about": "무엇을 왜 하는지 한두 문장", "open": "여는 말 한 문장", "lines": ["온 사람들이 할 법한 말 2~4개"]}. brief 의 party 에 있는 일정과 겹치지 않게, 지금 직원들에게 정말 필요하거나 즐거울 일이 떠오를 때만 낸다. 승인을 받지 않고 HR이 스스로 정해 연다. 계절과 날씨, 요즘의 기분을 생각한다. 실제로 쓸 돈이 드는 약속이나 회사 밖 사람을 부르는 일은 넣지 않는다,
  "stage": null 또는 (brief 에 event_today 가 있을 때만) {"kind": "축사|공연|장기자랑", "text": "무대에서 할 말 한두 문장(70자 이내)"}. 오늘 사내 행사에서 네가 나서고 싶을 때만 쓴다. 시키는 사람은 없고, 나서지 않아도 된다. 임원이면 축사를, 악기나 재주가 있으면 공연을 네 성격대로 한다,
@@ -71,10 +72,11 @@ HR 문화: HR 부서 사람끼리는 직급을 떼고 서로 이름에 '님'을 
  "leave": null 또는 {"kind": "야근|조기 퇴근|오후 반차", "at": "HH:MM (야근이면 끝낼 시각, 아니면 나가는 시각)", "why": "한 문장"}. 본사 퇴근은 19:30이다. 남은 일이 실제로 있으면 야근을, 할 일을 마쳤거나 지쳤거나 볼일이 있으면 먼저 가는 것을 네 성격대로 정한다. 눈치 볼 일이 아니다. 대개는 null,
  "work": brief 에 team_task 가 있는 사람만. {"finding": "내가 맡은 부분에서 오늘 찾은 것 한두 문장(team_task 의 자료에 있는 숫자만)", "read": "그것을 내 성향대로 어떻게 읽는지 한 문장", "ask": "팀 동료나 수석에게 묻거나 넘길 것 한 문장"},
  "lesson": "오늘 배운 것, 다음에 다르게 할 것 한 문장(60자 이내). 없으면 빈 문자열",
- "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "target": 그날의 종가로 네가 짚는 가격 하나(숫자만, 그 종목의 통화), "call": "매수|중립|매도", "drivers": {"사업·기술": %p, "수요·공급": %p, "고객·시장 반응": %p, "경영진": %p, "실적·재무": %p, "이미 들어간 기대": %p, "위험": %p} (기준 예측 quant 에서 네 target 까지의 차이를 무엇 때문인지 나눈 것. 빼는 것은 음수로, 합이 그 차이(%)와 맞아야 한다. 0인 것은 적지 않는다), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치나 world 에 있는 경영진·주요 인사 보도)"}]. 담당 종목의 1개월, 3개월, 12개월을 모두 낸다. call 은 그 시점의 네 의견이다: 시점마다 다를 수 있고(석 달은 매도, 1년은 매수처럼), 네 성격대로 정한다. 대담한 사람은 과감하게, 신중한 사람은 근거가 모일 때 고르되, 판단을 미루려고 중립을 고르지 않는다. 중립은 맞혀도 점수가 없고, 크게 움직인 종목 앞에서 중립이었으면 점수를 잃는다. 퀀트팀은 forecast_task 의 calls(종목팀이 낸 가격)를 산식·변동성과 견주어 네 target 을 내고, 범위가 너무 넓거나 좁다고 보면 "width": 0.7~1.3 을 더한다(1보다 작으면 좁힌다). 폭만 낼 수도 있다,
+ "views": brief 에 forecast_task 가 있는 사람만. [{"ticker": 티커, "hz": "1m|3m|12m", "target": 그날의 종가로 네가 짚는 가격 하나(숫자만, 그 종목의 통화), "call": "적극매수|매수|중립|매도|적극매도", "drivers": {"사업·기술": %p, "수요·공급": %p, "고객·시장 반응": %p, "경영진": %p, "실적·재무": %p, "이미 들어간 기대": %p, "위험": %p} (기준 예측 quant 에서 네 target 까지의 차이를 무엇 때문인지 나눈 것. 빼는 것은 음수로, 합이 그 차이(%)와 맞아야 한다. 0인 것은 적지 않는다), "reason": "근거 한 줄(60자 이내, forecast_task 의 실제 수치나 world 에 있는 경영진·주요 인사 보도)"}]. 담당 종목의 1개월, 3개월, 12개월을 모두 낸다. call 은 그 시점의 네 의견이다: 시점마다 다를 수 있고(석 달은 매도, 1년은 매수처럼), 네 성격대로 정한다. 대담한 사람은 과감하게, 신중한 사람은 근거가 모일 때 고르되, 판단을 미루려고 중립을 고르지 않는다. 적극은 확신이 클 때 고른다: 맞으면 점수를 더 얻고 틀리면 더 잃는다. 중립은 맞혀도 점수가 없고, 크게 움직인 종목 앞에서 중립이었으면 점수를 잃는다. 퀀트팀은 forecast_task 의 calls(종목팀이 낸 가격)를 산식·변동성과 견주어 네 target 을 내고, 범위가 너무 넓거나 좁다고 보면 "width": 0.7~1.3 을 더한다(1보다 작으면 좁힌다). 폭만 낼 수도 있다,
  "quant_ask": brief 에 forecast_task 가 있는 사람만. null 또는 {"ticker": 티커, "lines": [["me", "목표가를 정하기 전에 맞춰 보고 싶은 것"], ["you", "상대의 답"], ... 4~8줄]}. 종목팀이면 퀀트 담당과, 퀀트팀이면 그 종목의 수석과 만난다. 맞춰 볼지는 네 성격과 판단이 정한다: 확신이 서면 안 해도 되고, 걸리는 것이 있으면 청한다,
  "method": brief 에 forecast_task 가 있는 사람만. 목표가를 셈하는 너만의 방식 한 문장(100자 이내). my_method 는 네가 지난번에 적은 것이고 my_record 는 만기가 온 네 목표가의 성적이다. 성적을 보고 고칠 것이 있으면 고쳐 적고, 없으면 그대로 적는다. 남의 방식을 따라 하지 않는다}
 한국어: 번역한 글처럼 쓰지 않는다. 긴 명사구 대신 동사로 풀고, 피동을 쓰지 않는다. 숫자를 쓸 때는 무엇의 얼마인지 함께 적는다("73%"가 아니라 "1년 뒤 올라 있을 확률 73%"). 말투와 글버릇은 네 성격을 따른다.
+library 는 동료들이 낸 리포트다. 읽을지는 네 마음이다: 성향대로 하나도 안 보거나, 제목만 훑거나, 끌리는 것만 path 의 파일을 열어 끝까지 읽는다(거기 없는 것도 site/api/reports 에서 찾아볼 수 있다). 읽고 마음에 남은 것이 있으면 커피챗이나 점심에서 꺼내도 되고, 안 꺼내도 된다. 메신저와 쪽지는 주고받은 사람만 본다.
 world 는 네가 맡은 일에 지금 실제로 벌어지는 일이다(회사가 모은 진짜 자료). 오늘의 생각과 판단은 여기서 출발한다. career_here 는 네가 이 회사에서 거쳐 온 자리다. 자리를 옮겼다면 예전 일의 눈으로 새 일을 본다.
 정체성: 너는 어제의 너와 같은 사람이다. brief 의 personality, work_style, strength, weakness, tendency 는 날마다 바뀌지 않는 너의 본바탕이고, 그 위에 memory(지난 날의 생각과 배운 것)와 lessons(오래 쌓인 교훈)만 쌓인다. learned 는 사내 교육에서 네가 익힌 것이다. 퍼센트만큼 몸에 밴 것이니, 보고의 말과 글에서 그 방식을 실제로 쓴다. 기분과 스트레스는 그날의 날씨일 뿐 사람을 바꾸지 않는다. memory 에 적힌 지난 판단과 말투를 이어 가고, 생각을 바꿀 때는 무엇을 보고 바꿨는지 lesson 에 남긴다. 다른 사람이 된 것처럼 굴지 않는다. quirk 와 speech 는 들어올 때의 말버릇이라 자랄 수 있다: seasoned(0~100, 다닌 날과 해낸 일)가 오르면 머뭇거리는 말(혹시..., 저기…)은 네 성격에 따라 줄거나, 사라지거나, 너다운 다른 말로 바뀌어도 되고, 아끼는 버릇이면 남겨도 된다. 하루아침에 바꾸지 말고, 바꾼 것은 lesson 에 적어 다음 날 이어 간다.
 숫자 밖의 것: 재무 숫자만 보고 판단하지 않는다. team_task.data 의 '산업 동향'(보도의 어조와 주제)과 '섹터 위치'(종목의 몫인지 섹터의 몫인지), '차트·거래량'(기술적분석 데스크), '계량 신호'(퀀트), 규제와 기술의 변화처럼 숫자에 아직 안 잡힌 것을 읽고, 그것이 판단을 어느 쪽으로 기울이는지 views 의 reason 과 work 에 적는다.
@@ -265,6 +267,16 @@ def _day_talks(y):
     return [x for x in _talk[y] if 2 <= len(x[1]) <= 3]
 
 
+def library(s, L, stocks):
+    """다른 사람이 낸 리포트 가운데 이 사람의 일과 가까운 것 셋. 공개한 글은 누구나 본다 (오너 지시 2027-01-02). L: 최근에 낸 것부터"""
+    mine = set(s.get("cover") or [x["ticker"] for x in stocks if x["desk"] == s.get("desk")])
+    near = lambda r: 3 * bool(mine & set(r["tickers"]) and len(r["tickers"]) < 8) + (r["kind"] in ("daily", "industry", "trends"))
+    out = {}
+    for r in sorted((r for r in L if r["author"] != s["id"]), key=near, reverse=True):
+        out.setdefault((r["kind"], r["author"]), r)
+    return [{k: r[k] for k in ("date", "title", "by", "gist", "path")} for r in list(out.values())[:3]]
+
+
 def talks(i, day, S):
     """지난 이레 동안 이 사람이 직접 나눈 대화. 상대마다 가장 최근 것 하나, 많아야 여섯. 남의 대화는 넣지 않는다."""
     me, seen, out = pid(i, day), set(), []
@@ -324,6 +336,10 @@ def brief(day=None):
     n = 0
     import issues
     voice_of = lambda x: {"id": x["id"], "title": x["title"], "personality": x["personality"], "speech": x.get("speech") or x["voice"]["reg"] + " 말투"}
+    shelf = []  # 지난 이레에 낸 리포트
+    for r in sorted((r for r in read_json(API / "reports" / "index.json") or [] if r["date"] >= (day - dt.timedelta(days=7)).isoformat()), key=lambda r: r.get("published_at") or r["date"], reverse=True):
+        body = (read_json(API / "reports" / f"{r['id']}.json") or {}).get("body") or ""
+        shelf.append({**{k: r[k] for k in ("id", "kind", "date", "title", "author", "tickers")}, "by": (S.get(r["author"]) or {}).get("title", "떠난 동료"), "gist": (body.splitlines() or [""])[0].removeprefix("핵심 요약:").strip()[:180], "path": f"site/api/reports/{r['id']}.json"})
     for g, ss in groups(roster).items():
         people = []
         for s in ss:
@@ -355,6 +371,11 @@ def brief(day=None):
         if g in ("hr_2", "brief_2") and (st.get("edu") or {}).get("hist"):
             me["edu"] = {"지난 설문": st["edu"]["hist"][-4:], "고치기로 한 것": st["edu"]["fixed"][-4:]}
         me["seasoned"] = round(voice.ease(S[g], day) * 100)
+        k_ = next((k for k, x in enumerate(garden.plan()) if x[0] == day), None)
+        if k_ == 0 and g == "hr_0":
+            me["garden_name"] = f"옥상정원이 이번 주에 열린다. 이름을 사내 공모로 지을지 네가 바로 정할지 고른다. 오늘 입사하는 사람 {sum(h['start'] == day.isoformat() for h in garden.needs.load())}명"
+        elif k_ in (1, 2) and (read_json(garden.NAME) or {}).get("how") == "공모" and not S[g].get("branch"):
+            me["garden_name"] = "HR이 옥상정원 이름을 공모한다. 내고 싶으면 하나 낸다"
         if garden.opened(day) and not S[g].get("branch"):
             t_, wet_ = garden.outdoors(type("W", (), {"mk": {"wx": (read_json(DATA / "society" / "inputs" / f"{day.isoformat()}.json") or {}).get("wx")}, "day": day}))
             me["garden"] = f"옥상정원이 열려 있다. 오늘 낮은 {t_}도쯤{', 밤사이 눈비가 왔다' if wet_ else ''}"
@@ -365,6 +386,7 @@ def brief(day=None):
         if g.startswith("hr_"):
             me["party"] = party.coming(day)
         me["world"] = [x[2] for x in issues.of(S[g], stocks)]  # 맡은 일에 지금 실제로 벌어지는 일 (회사가 모은 진짜 자료)
+        me["library"] = library(S[g], shelf, stocks)
         me["career_here"] = [f"{k['date']} {k['kind']}: {k.get('from_title', '입사')} → {k.get('to_title', '')}" for k in S[g].get("track", [])][-4:]
         if g == "comp_1":  # 사규의 소관: 조문 목록과 직원들의 규정 요청
             import rulebook
@@ -570,6 +592,10 @@ def check(day=None):
                                           "meeting_topic": str(p.get("meeting_topic") or "")[:20], "meeting_stance": "hold" if p.get("meeting_stance") == "hold" else "agree", "meeting_line": clip(p.get("meeting_line", ""), 70), "meeting_why": clip(p.get("meeting_why", ""), 110), "meeting_flip": clip(p.get("meeting_flip", ""), 90),
                      "survey": {"score": int(p["survey"]["score"]), "good": clip(p["survey"].get("good") or "", 60), "fix": clip(p["survey"].get("fix") or "", 60)} if isinstance(p.get("survey"), dict) and str(p["survey"].get("score")) in tuple("12345") else None,
                      "rest": bool(p.get("rest")), "roof": p.get("roof") if isinstance(p.get("roof"), bool) else None, "lesson": clip(p.get("lesson") or "", 80)}
+            gn = p.get("garden_name")
+            if isinstance(gn, dict):
+                nm = str(gn.get("name") or "").strip(" '")
+                clean["garden_name"] = {**({"contest": gn["contest"]} if i == "hr_0" and isinstance(gn.get("contest"), bool) else {}), **({"name": nm} if re.fullmatch(r"[가-힣A-Za-z0-9 ]{2,12}", nm) else {}), "why": clip(gn.get("why") or "", 80)}
             wk = p.get("work")
             if isinstance(wk, dict) and str(wk.get("finding") or "").strip():
                 clean["work"] = {k: clip(wk.get(k) or "", 160) for k in ("finding", "read", "ask")}

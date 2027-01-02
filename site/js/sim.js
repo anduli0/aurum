@@ -203,10 +203,12 @@ function buildBreaks(W, TL) {
 // 지금 이 사람이 말하는 줄. 대본을 구간 길이로 고르게 나눈다
 export const PACE = { x: 1, w: 1 }; // 화면이 흐르는 빠르기(실시간 1). office.js 가 알려 준다
 export const REPLAY = { at: null }; // 다시 보기 중인 날짜·시각·속도. 실시간을 누르기 전까지 건물과 층을 오가도 이어진다
+export const TALK = new WeakMap(); // 대본 → 이야기를 꺼낸 시각. 다 모이기 전에는 Infinity 다. office.js 가 걸음을 보고 적는다
 function lineOf(iv, dlg, T) {
   if (!dlg || !dlg.length) return null;
+  const from = TALK.get(dlg) ?? iv.s; if (from > T) return null;
   // 한 마디는 실제 시간으로 4.5초쯤. 실시간에서 다음 말까지 몇 분씩 비지 않게 하고, 다 말하면 잠깐 쉬었다가 다시 나눈다
-  const n = dlg.length, step = Math.min((iv.e - iv.s) / n, 4.5 * PACE.x / 60), k = Math.floor(((T - iv.s) % (step * n + 12 * PACE.x / 60)) / step);
+  const n = dlg.length, step = Math.min((iv.e - from) / n, 4.5 * PACE.x / 60), k = Math.floor(((T - from) % (step * n + 12 * PACE.x / 60)) / step);
   if (k >= n || k < 0) return null;
   const [who, text] = dlg[k];
   if (who === iv.me) return { text, k };
@@ -291,7 +293,7 @@ export function stateAt(W, TL, id, T) {
   }
   const b = !iv && (TL.fill.get(id) || []).find(x => T >= x.s && T < x.e);
   if (b) {
-    const ln = lineOf(b, b.dlg, T), ex = { filler: b.kind, say: ln, face: b.face };
+    const ln = lineOf(b, b.dlg, T), ex = { filler: b.kind, dlg: b.dlg, say: ln, face: b.face };
     if (b.kind === 'lunch' && b.floor) return at(b.x, b.y, true, b.floor, { chair: true, face: b.face, why: '점심' });
     if (b.kind === 'lunch') return { away: true, floor: home.floor, x: seat.x, y: seat.y, why: '점심 외출' };
     if (b.kind === 'chatted') return at(seat.x, seat.y, true, null, { ...ex, filler: 'chat' });

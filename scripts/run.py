@@ -46,6 +46,7 @@ def main(offline=False):
         rulebook.answers(t0)  # 오너 서한의 승인·반려
         uni = read_json(COMPANY / "universe.json")  # 승인한 종목 삭제가 있으면 바뀐다
     import needs
+    __import__("garden").naming(t0)  # 옥상정원 이름: 공모를 열지, 무엇이 뽑혔는지
     needs.sync(t0)  # 비어 있는 자리, 직원이 낸 요청을 살피고 채용을 명부에 반영한다
     stocks, gone = uni["stocks"], [s for s in uni.get("removed", []) if market.load(s["ticker"])]  # gone: 분석 대상에서 뺀 종목. 새 예측은 없고 낸 예측의 채점만 잇는다
     log, real = [], []
@@ -276,7 +277,7 @@ def export(t0, uni, scores, bt, notes, log, col, real):
             st = "채점 완료" if f["key"] in sc else ("지각" if f["stage"] == "지각" else ("미성숙" if years else "진행 중"))
             hz_out.append({"label": label, **{k: f[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "base", "median", "lo",
                                                 "hi", "bands", "quant", "p_up", "conf", "reason", "prev_median")}, "band": quant.BAND, "near": quant.near(f), "conf_hit": f.get("conf_hit"),
-                           "chg": round((f["median"] / price - 1) * 100, 1), "status": st, "call": None if hz in ("open", "close") else f.get("call") or __import__("target").opinion((f["median"] / f["base"] - 1) * 100, quant.trading_days_between(s["market"], dt.date.fromisoformat(f["as_of"]), dt.date.fromisoformat(f["target"])), quant.sigma_of(f)),
+                           "chg": round((f["median"] / price - 1) * 100, 1), "status": st, "called": any(v.get("call") for v in f.get("views") or []), "call": None if hz in ("open", "close") else f.get("call") or __import__("target").opinion((f["median"] / f["base"] - 1) * 100, quant.trading_days_between(s["market"], dt.date.fromisoformat(f["as_of"]), dt.date.fromisoformat(f["target"])), quant.sigma_of(f)),
                            "actual": sc[f["key"]]["actual"] if f["key"] in sc else None})
         s_obj = quant.Series(px)
         i = len(px["d"]) - 1
