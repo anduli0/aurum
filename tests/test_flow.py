@@ -4,6 +4,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
@@ -349,6 +350,15 @@ class ConstructionSeatTest(unittest.TestCase):
         with mock.patch.object(works, "read_json", lambda f: rm):
             go = works.choose(D, p, list(S))
         self.assertEqual(set(go), {"p0", "p9", "p10", "p11"})  # 벽 옆 셋과 스스로 옮기겠다는 한 사람
+
+
+class OpinionTest(unittest.TestCase):
+    def test_same_rule_in_site_and_report(self):
+        import re
+        import target
+        self.assertEqual([target.opinion(x) for x in (15, 14.9, -9.9, -10)], ["매수", "중립", "중립", "매도"])
+        js = (Path(__file__).resolve().parents[1] / "site" / "js" / "views.js").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"c >= (\d+) \? \['매수'.*?c <= -(\d+) \? \['매도'", js), [("15", "10")])
 
 
 class TieTest(unittest.TestCase):

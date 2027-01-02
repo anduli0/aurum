@@ -146,9 +146,11 @@ function why(f, hz, S) {
 
 const BAND = [['5', .5], ['10', .3], ['30', .14]];  // 목표가에서 ±몇 %. 표의 색 표시와 차트가 같은 색이다
 // 목표가와 ±5·10·30% 가격, 기간 고르기, 차트
+// 투자의견: 12개월 목표가가 15% 넘게 높으면 매수, 10% 넘게 낮으면 매도, 그 사이는 중립 (업무지침 제19조, scripts/target.py 의 opinion 과 같은 기준)
+const opinion = c => c >= 15 ? ['매수', 'up'] : c <= -10 ? ['매도', 'down'] : ['중립', ''];
 function targetBox(f, hz) {
   const sel = f.horizons.find(x => x.hz === hz), cur = f.currency;
-  return `${sel?.median ? `<div class="tp"><div class="tp-h"><span>${esc(sel.label)} 목표가</span><b>${price(sel.median, cur)}</b><em>${chg(sel.chg)}</em></div>
+  return `${sel?.median ? `<div class="tp"><div class="tp-h"><span>${esc(sel.label)} 목표가</span><b>${price(sel.median, cur)}</b><em>${chg(sel.chg)}</em>${hz === '12m' ? `<span class="op ${opinion(sel.chg)[1]}">${opinion(sel.chg)[0]} 의견</span>` : ''}</div>${hz === '12m' ? '<p class="op-n">의견은 12개월 목표가와 지금 가격의 차이로 적은 회사의 생각일 뿐이며, 사고팔라는 권유가 아닙니다.</p>' : ''}
       <div class="tp-b"><p>이 안에서 끝날 확률</p>${BAND.map(([b, o]) => `<div><i style="background:rgba(27,79,156,${o})"></i><b>±${b}%</b><span>${sel.near[b].slice(0, 2).map(v => price(v, cur)).join(' ~ ')}</span><em><u style="width:${sel.near[b][2]}%"></u></em><strong>${sel.near[b][2]}%</strong></div>`).join('')}</div></div>` : ''}<div class="chips hz" data-hzs>${f.horizons.filter(x => x.median != null).map(x => `<button data-h="${x.hz}" class="${x.hz === hz ? 'on' : ''}">${esc(x.label)}</button>`).join('')}</div>
       <div class="chart-box">${fanChart(f, hz)}</div>`;
 }
@@ -418,8 +420,10 @@ export async function viewOrg(main) {
   const ob = main.querySelector('#ob');
   const all = [...S.values()];
   const node = (s, extra = '') => `<span class="node" data-staff="${s.id}" role="button" tabindex="0">${face(s)}${esc(s.title)} <small>${esc(s.name)}</small>${extra}</span>`;
+  // 팀 안의 위아래: 사수가 같은 묶음에 있으면 그 아래로 들어간다. 실장 아래 선임연구원과 연구원, 지사장 아래 지사 사람들
+  const rank3 = list => { const ids = new Set(list.map(s => s.id)), kids = i => list.filter(s => s.rel?.mentor === i), all_ = i => kids(i).flatMap(k => [k, ...all_(k.id)]), row = s => { const K = kids(s.id); return `<li>${node(s)}${K.length ? `<details class="sub"><summary>아래 ${all_(s.id).length}명</summary><ul class="rail">${K.map(row).join('')}</ul></details>` : ''}</li>`; }; return list.filter(s => !ids.has(s.rel?.mentor)).map(row).join(''); };
   const group = (name, list, room) => `<li><details><summary><span class="node team">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
-    <ul class="rail">${list.map(s => `<li>${node(s)}</li>`).join('')}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
+    <ul class="rail">${rank3(list)}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
   const by = f => all.filter(f);
   // 조직도: 회장 아래 본부·연구소·컴플라이언스를 한 판씩 두고, 판 안은 책임자마다 한 칸이다. 팀장이 이끄는 팀은 임원과 같은 줄에 두지 않는다
   const team = (name, dept, room) => { const L = by(s => s.dept === dept); return L.length ? group(name, L, room) : ''; }, rail = L => `<ul class="rail">${L.join('')}</ul>`, under = (id, L) => S.get(id) ? `<li>${node(S.get(id))}${rail(L)}</li>` : L.join('');
@@ -464,18 +468,19 @@ export async function viewOrg(main) {
         lab_deputy: [group('연구실 9곳', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs'), group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room'), group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)],
         '연구소장 직속': [group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')],
         '감사본부장 직속': [group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance'), group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')] };
-      const B = { vc: ['본부', ['cio', 'ce', 'qh', 'hr_0', '부회장 직속']], lab_head: ['연구소', ['lab_deputy', '연구소장 직속']], audit_head: ['컴플라이언스 · 서열 밖 거부권', ['감사본부장 직속']] };
+      C['회장 직속'] = [group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec')];
+      const B = { vc: ['본부', ['cio', 'ce', 'qh', 'hr_0']], lab_head: ['연구소', ['lab_deputy']], audit_head: ['컴플라이언스 · 서열 밖 거부권', []] }, OWN = { chairman: '회장 직속', vc: '부회장 직속', lab_head: '연구소장 직속', audit_head: '감사본부장 직속' };
       // 뻗어 나가는 조직도: 위에서 아래로 갈라지고, 고른 가지가 금색으로 이어진다. 누르면 그 아래 조직이 펼쳐진다
-      let one = 'vc', two = 'cio';
-      const pick = (id, on, extra = '') => { const s = S.get(id); return `<button class="ox-n ${on ? 'on' : ''}" ${extra || `data-o="${id}"`}>${s ? face(s) : '<span class="face ox-e">직속</span>'}<b>${esc(s ? s.title.replace(/\s*\(.*\)/, '') : id.replace(' 직속', ''))}</b><small>${esc(s?.name || '직속 조직')}</small></button>`; };
-      const wire = () => { const box = ob.querySelector('.ox'), svg = ob.querySelector('.ox-l'); if (!box) return; const q = box.getBoundingClientRect(), R = [...box.querySelectorAll('.ox-r')].map(r => [...r.children].map(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2 - q.left, t: b.top - q.top, b: b.bottom - q.top, on: e.classList.contains('on') }; })), P = [];
+      let one = 'vc', two = 'cio'; const S_ = Object.fromEntries([...S.keys()].map(k => [k, 1]));
+      const pick = (id, on, extra = '') => { const s = S.get(id); return `<div class="ox-c"><button class="ox-n ${on ? 'on' : ''}" ${extra || `data-o="${id}"`}>${face(s)}<b>${esc(s.title.replace(/\s*\(.*\)/, ''))}</b><small>${esc(s.name)}</small></button>${on && OWN[id] ? `<button class="ox-s ${two === OWN[id] ? 'on' : ''}" data-o="${OWN[id]}"><i></i><span>${OWN[id].replace(' ', '<br>')}</span></button>` : ''}</div>`; }; // 직속 조직은 임원과 같은 줄에 두지 않고 그 옆의 작은 동그라미로 둔다
+      const wire = () => { const box = ob.querySelector('.ox'), svg = ob.querySelector('.ox-l'); if (!box) return; const q = box.getBoundingClientRect(), R = [...box.querySelectorAll('.ox-r')].map(r => [...r.querySelectorAll('.ox-n')].map(e => { const b = e.getBoundingClientRect(); return { x: b.left + b.width / 2 - q.left, t: b.top - q.top, b: b.bottom - q.top, on: e.classList.contains('on') }; })), P = [];
         for (let i = 0; i + 1 < R.length; i++) { const p = R[i].find(n => n.on); for (const c of R[i + 1]) { const y = (Math.max(...R[i].map(n => n.b)) + c.t) / 2, dx = c.x - p.x, r = Math.min(12, Math.abs(dx) / 2, (c.t - y)), g = Math.sign(dx); P.push([c.on, Math.abs(dx) < 1 ? `M${p.x} ${p.b + 3}V${c.t - 3}` : `M${p.x} ${p.b + 3}V${y - r}Q${p.x} ${y} ${p.x + g * r} ${y}H${c.x - g * r}Q${c.x} ${y} ${c.x} ${y + r}V${c.t - 3}`]); } }
-        const l = R.at(-1).find(n => n.on), pn = box.querySelector('.ox-p').getBoundingClientRect().top - q.top; P.push([true, `M${l.x} ${l.b + 3}V${pn}`]);
+        const l = two in S_ ? R.at(-1).find(n => n.on) : null, pn = box.querySelector('.ox-p').getBoundingClientRect().top - q.top; if (l) P.push([true, `M${l.x} ${l.b + 3}V${pn}`]);
         svg.setAttribute('viewBox', `0 0 ${q.width} ${q.height}`); svg.innerHTML = P.sort((a, b) => a[0] - b[0]).map(([on, d]) => `<path d="${d}" fill="none" stroke="${on ? '#c9a24b' : '#c3cddd'}" stroke-width="${on ? 2.2 : 1.5}" stroke-linecap="round"/>`).join(''); };
-      const spread = () => { const s = S.get(two); ob.querySelector('#ox').innerHTML = `<div class="ox"><svg class="ox-l" aria-hidden="true"></svg><div class="ox-r">${pick('chairman', true, 'data-staff="chairman"')}</div><div class="ox-r">${Object.keys(B).map(id => pick(id, id === one)).join('')}</div><div class="ox-r">${B[one][1].map(id => pick(id, id === two)).join('')}</div>
+      const spread = () => { const s = S.get(two); ob.querySelector('#ox').innerHTML = `<div class="ox"><svg class="ox-l" aria-hidden="true"></svg><div class="ox-r">${pick('chairman', true, 'data-staff="chairman"')}</div><div class="ox-r">${Object.keys(B).map(id => pick(id, id === one)).join('')}</div>${B[one][1].length ? `<div class="ox-r">${B[one][1].map(id => pick(id, id === two)).join('')}</div>` : ''}
         <div class="ox-p org"><header>${s ? node(s) : `<b>${esc(two)}</b>`}<span class="tag">${esc(B[one][0])}</span></header>${rail(C[two].filter(Boolean))}</div></div>`; wire(); };
-      ob.innerHTML = `<div id="ox"></div><details class="acc" style="margin-top:16px"><summary><b>전체 조직도 펼치기</b></summary><div class="org" style="padding:14px 12px 18px">${node(S.get('chairman'))}${rail([group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec'), ...Object.entries(B).map(([id, [n, L]]) => board(id, n, L.map(x => col(x, C[x]))))])}</div></details>`;
-      spread(); ob.querySelector('#ox').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return; const id = b.dataset.o; if (B[id]) { one = id; two = B[id][1][0]; } else two = id; spread(); };
+      ob.innerHTML = `<div id="ox"></div><details class="acc" style="margin-top:16px"><summary><b>전체 조직도 펼치기</b></summary><div class="org" style="padding:14px 12px 18px">${node(S.get('chairman'))}${rail([group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec'), ...Object.entries(B).map(([id, [n, L]]) => board(id, n, [...L, OWN[id]].map(x => col(x, C[x]))))])}</div></details>`;
+      spread(); ob.querySelector('#ox').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return; const id = b.dataset.o; if (B[id]) { one = id; two = B[id][1][0] || OWN[id]; } else two = two === id && !S.get(id) ? B[one][1][0] || id : id; spread(); }; // 직속 동그라미는 다시 누르면 접힌다
       new ResizeObserver(wire).observe(ob.querySelector('#ox'));
     }
     if (k === 'power') rank();

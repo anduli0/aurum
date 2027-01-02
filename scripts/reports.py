@@ -15,6 +15,7 @@ import flow
 import house
 import market
 import quant
+import target
 from common import COMPANY, DATA, DISCLAIMER, HORIZONS, now_kst, read_json, write_json
 
 HZN = {h[0]: h[1] + (" 후" if re.search(r"(주|개월|년)$", h[1]) else "") for h in HORIZONS}
@@ -201,7 +202,7 @@ def note(s, bt, peers, vo, all_rank=None):
             f"최근 이틀 동안 {v['name']} 관련 보도는 {v['n']}건이었고, 가장 많이 다뤄진 주제는 {josa(v['topics'][0]['topic'], '이었다', '였다')}({v['topics'][0]['share']}%) [3]." for v in who_) + \
             " 보도가 많다는 것만으로는 방향을 알 수 없어 건수를 수치에 바로 넣지는 않았다. 담당자가 주가에 닿는다고 판단한 사안은 담당자 의견으로 예측에 반영한다.\n\n"
     up_y = (y["median"] / y["base"] - 1) * 100
-    summary = (f"핵심 요약: {nm}({t})의 12개월 목표가는 {tp}다. 지금 가격보다 {abs(up_y):.1f}% {'높다' if up_y >= 0 else '낮다'} [1]. 그때 지금보다 올라 있을 확률은 {p12}%로, 분석 대상 종목 {N}개 가운데 {rk}번째로 높다 [1]. "
+    summary = (f"핵심 요약: {nm}({t})의 12개월 목표가는 {tp}다. 지금 가격보다 {abs(up_y):.1f}% {'높다' if up_y >= 0 else '낮다'} [1]. 투자의견은 {target.opinion(up_y)}이다. 의견일 뿐 사고팔라는 권유는 아니다. 그때 지금보다 올라 있을 확률은 {p12}%로, 분석 대상 종목 {N}개 가운데 {rk}번째로 높다 [1]. "
                + (f"다만 1개월 상승 확률은 {p1}%로 반반에 가깝다. 즉 이 예측은 '오른다'는 판단이라기보다 '기간이 길수록 오르는 쪽으로 기운다'는 판단에 가깝다." if p1 < 58 else
                   f"1개월 상승 확률도 {p1}%로, 짧은 기간까지 같은 방향을 가리킨다."))
     where = '즉 1년 가운데 비싼 편에 속한다는 뜻이다.' if pos >= 70 else '즉 1년 가운데 싼 편에 속한다는 뜻이다.' if pos <= 30 else '즉 1년 범위의 가운데쯤에 있다는 뜻이다.'
