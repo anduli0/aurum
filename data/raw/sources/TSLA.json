@@ -1,0 +1,58 @@
+{
+ "at": "2027-01-02T06:56+09:00",
+ "by": "tsla_biz",
+ "how": "agent",
+ "got": [
+  {
+   "id": "finra",
+   "name": "일별 공매도 거래량",
+   "publisher": "미국 금융산업규제국(FINRA)",
+   "fact": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 43.8%다.",
+   "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
+   "why": "하락에 거는 거래가 늘었는지"
+  },
+  {
+   "id": "fedreg",
+   "name": "연방관보",
+   "publisher": "미국 연방정부",
+   "fact": "최근 60일 미국 연방관보에 인공지능 안전 관련 문서가 25건 실렸다. 가장 최근 것은 2026-12-29자다.",
+   "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant",
+   "why": "아직 가격에 덜 비친 규제 변화"
+  },
+  {
+   "id": "interest",
+   "name": "제품 관심도",
+   "publisher": "위키미디어 재단 조회 통계",
+   "fact": "영문 위키백과의 모델 Y 문서를 최근 4주 동안 본 횟수는 25,647회로, 한 해 전 같은 4주보다 5% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 32%p 높다.",
+   "url": "https://en.wikipedia.org/wiki/Tesla_Model_Y",
+   "why": "사람들이 이 제품을 전보다 더 찾아보는지"
+  },
+  {
+   "id": "ratings",
+   "name": "앱 평점",
+   "publisher": "애플 앱스토어",
+   "fact": "미국 앱스토어에서 테슬라 앱의 평점은 5점 만점에 4.7점, 평가한 사람은 138,538명이다.",
+   "url": "https://apps.apple.com/us/app/id582007913",
+   "why": "쓰는 사람이 만족하는지"
+  },
+  {
+   "id": "treasury",
+   "name": "국채 수익률 곡선",
+   "publisher": "미국 재무부",
+   "fact": "미국 국채 금리는 12/31/2026 기준 2년 4.98%, 10년 5.21%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+   "why": "할인율과 경기 신호"
+  }
+ ],
+ "miss": [],
+ "decision": {
+  "pick": [
+   "finra",
+   "fedreg",
+   "interest",
+   "ratings",
+   "treasury"
+  ],
+  "web": []
+ }
+}

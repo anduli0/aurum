@@ -1,0 +1,374 @@
+{
+ "week": "2026-12-28",
+ "at": "2026-12-31T21:54+09:00",
+ "rows": [
+  {
+   "desk": "bigtech",
+   "ticker": "AAPL",
+   "name": "애플",
+   "who": "aapl_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "AAPL",
+   "name": "애플",
+   "who": "aapl_fin",
+   "what": "생각을 바꿀 조건 점검: 잉여현금이 한 해라도 680억 달러 아래로 줄면 결론을 다시 쓰겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "AMZN",
+   "name": "아마존",
+   "who": "amzn_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "AMZN",
+   "name": "아마존",
+   "who": "amzn_biz",
+   "what": "생각을 바꿀 조건 점검: 하루에 8% 넘게 빠지면 이 답부터 폐기하겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "META",
+   "name": "메타",
+   "who": "meta_biz",
+   "what": "오너 활동: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "META",
+   "name": "메타",
+   "who": "meta_biz",
+   "what": "생각을 바꿀 조건 점검: 다음 분기 매출 증가율이 13% 아래로 내려오면 생각을 바꾸겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "GOOG",
+   "name": "알파벳 C",
+   "who": "goog_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "GOOG",
+   "name": "알파벳 C",
+   "who": "goog_fin",
+   "what": "생각을 바꿀 조건 점검: 매출채권 증가율이 매출 증가율(15%)을 넘어서면 이익의 질을 다시 따져 보겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "MSFT",
+   "name": "마이크로소프트",
+   "who": "msft_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "bigtech",
+   "ticker": "MSFT",
+   "name": "마이크로소프트",
+   "who": "msft_fin",
+   "what": "생각을 바꿀 조건 점검: 다음 결산에서 영업이익률이 46.2%를 지나 반대쪽으로 가면 지금 해석을 버리겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "semi",
+   "ticker": "NVDA",
+   "name": "엔비디아",
+   "who": "nvda_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "semi",
+   "ticker": "NVDA",
+   "name": "엔비디아",
+   "who": "nvda_fin",
+   "what": "생각을 바꿀 조건 점검: 잉여현금이 한 해라도 483억 달러 아래로 줄면 결론을 다시 쓰겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "semi",
+   "ticker": "AMD",
+   "name": "AMD",
+   "who": "amd_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "semi",
+   "ticker": "AMD",
+   "name": "AMD",
+   "who": "amd_biz",
+   "what": "생각을 바꿀 조건 점검: 하루에 10% 넘게 빠지면 이 답부터 폐기하겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "semi",
+   "ticker": "INTC",
+   "name": "인텔",
+   "who": "intc_biz",
+   "what": "오너 활동: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "semi",
+   "ticker": "INTC",
+   "name": "인텔",
+   "who": "intc_biz",
+   "what": "생각을 바꿀 조건 점검: 다음 분기 매출 증가율이 10% 아래로 내려오면 생각을 바꾸겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "semi",
+   "ticker": "MU",
+   "name": "마이크론",
+   "who": "mu_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "semi",
+   "ticker": "MU",
+   "name": "마이크론",
+   "who": "mu_fin",
+   "what": "생각을 바꿀 조건 점검: 매출채권 증가율이 매출 증가율(256%)을 넘어서면 이익의 질을 다시 따져 보겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "semi",
+   "ticker": "TSM",
+   "name": "TSMC",
+   "who": "tsm_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "semi",
+   "ticker": "TSM",
+   "name": "TSMC",
+   "who": "tsm_fin",
+   "what": "생각을 바꿀 조건 점검: 다음 결산에서 영업이익률이 48.3%를 지나 반대쪽으로 가면 지금 해석을 버리겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "semi",
+   "ticker": "ALAB",
+   "name": "아스테라랩스",
+   "who": "alab_biz",
+   "what": "오너 활동: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "semi",
+   "ticker": "ALAB",
+   "name": "아스테라랩스",
+   "who": "alab_biz",
+   "what": "생각을 바꿀 조건 점검: 투자 비중이 5%p 넘게 늘었는데 매출 증가율이 꺾이면 투자에 대한 이 판단을 다시 보고드리겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "growth",
+   "ticker": "ANT",
+   "name": "앤트로픽",
+   "who": "ant_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "growth",
+   "ticker": "ANT",
+   "name": "앤트로픽",
+   "who": "ant_biz",
+   "what": "생각을 바꿀 조건 점검: 투자 비중이 5%p 넘게 늘었는데 매출 증가율이 꺾이면 투자에 대한 이 판단을 다시 보고드리겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "growth",
+   "ticker": "PLTR",
+   "name": "팔란티어",
+   "who": "pltr_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "growth",
+   "ticker": "PLTR",
+   "name": "팔란티어",
+   "who": "pltr_biz",
+   "what": "생각을 바꿀 조건 점검: 하루에 11% 넘게 빠지면 이 답부터 폐기하겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "growth",
+   "ticker": "SPCX",
+   "name": "스페이스X",
+   "who": "spcx_fin",
+   "what": "미시 Risk·시나리오: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "growth",
+   "ticker": "SPCX",
+   "name": "스페이스X",
+   "who": "spcx_biz",
+   "what": "생각을 바꿀 조건 점검: 다음 분기 매출 증가율이 81% 아래로 내려오면 생각을 바꾸겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "growth",
+   "ticker": "TSLA",
+   "name": "테슬라",
+   "who": "tsla_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "growth",
+   "ticker": "TSLA",
+   "name": "테슬라",
+   "who": "tsla_fin",
+   "what": "생각을 바꿀 조건 점검: 매출채권 증가율이 매출 증가율(-3%)을 넘어서면 이익의 질을 다시 따져 보겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "KR",
+   "name": "크로거",
+   "who": "kr_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "KR",
+   "name": "크로거",
+   "who": "kr_fin",
+   "what": "생각을 바꿀 조건 점검: 잉여현금이 한 해라도 17억 달러 아래로 줄면 결론을 다시 쓰겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "COST",
+   "name": "코스트코",
+   "who": "cost_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "COST",
+   "name": "코스트코",
+   "who": "cost_biz",
+   "what": "생각을 바꿀 조건 점검: 하루에 5% 넘게 빠지면 이 답부터 폐기하겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "MC",
+   "name": "LVMH",
+   "who": "mc_biz",
+   "what": "오너 활동: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "MC",
+   "name": "LVMH",
+   "who": "mc_fin",
+   "what": "생각을 바꿀 조건 점검: 매출채권 증가율이 매출 증가율(-5%)을 넘어서면 이익의 질을 다시 따져 보겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "KER",
+   "name": "케링",
+   "who": "ker_biz",
+   "what": "신기술·산업: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "KER",
+   "name": "케링",
+   "who": "ker_fin",
+   "what": "생각을 바꿀 조건 점검: 다음 결산에서 영업이익률이 12.8%를 지나 반대쪽으로 가면 지금 해석을 버리겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "OR",
+   "name": "로레알",
+   "who": "or_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "consumer",
+   "ticker": "OR",
+   "name": "로레알",
+   "who": "or_biz",
+   "what": "생각을 바꿀 조건 점검: 투자 비중이 5%p 넘게 늘었는데 매출 증가율이 꺾이면 투자에 대한 이 판단을 다시 보고드리겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "health",
+   "ticker": "PFE",
+   "name": "화이자",
+   "who": "pfe_fin",
+   "what": "가이던스와 실적: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "health",
+   "ticker": "PFE",
+   "name": "화이자",
+   "who": "pfe_fin",
+   "what": "생각을 바꿀 조건 점검: 잉여현금이 한 해라도 45억 달러 아래로 줄면 결론을 다시 쓰겠습니다.",
+   "due": "금"
+  },
+  {
+   "desk": "health",
+   "ticker": "JNJ",
+   "name": "존슨앤존슨",
+   "who": "jnj_biz",
+   "what": "공시·트렌드: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "금"
+  },
+  {
+   "desk": "health",
+   "ticker": "JNJ",
+   "name": "존슨앤존슨",
+   "who": "jnj_biz",
+   "what": "생각을 바꿀 조건 점검: 하루에 4% 넘게 빠지면 이 답부터 폐기하겠습니다.",
+   "due": "목"
+  },
+  {
+   "desk": "health",
+   "ticker": "LLY",
+   "name": "일라이릴리",
+   "who": "lly_biz",
+   "what": "오너 활동: 원문을 찾아 확인하고 자료철을 채운다",
+   "due": "목"
+  },
+  {
+   "desk": "health",
+   "ticker": "LLY",
+   "name": "일라이릴리",
+   "who": "lly_biz",
+   "what": "생각을 바꿀 조건 점검: 다음 분기 매출 증가율이 19% 아래로 내려오면 생각을 바꾸겠습니다.",
+   "due": "금"
+  }
+ ]
+}

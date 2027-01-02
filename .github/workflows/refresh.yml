@@ -1,0 +1,71 @@
+# 갱신: 시세 수집 → 예측 → 채점 → 보고 절차 → 내보내기 → Pages 배포. 끝나면 다음 5분에 맞춰 스스로 다시 부른다.
+# 멈추려면 Actions 화면에서 이 워크플로를 Disable 한다. 예약(cron)은 이어달리기가 끊겼을 때 다시 잇는 용도다.
+name: refresh
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push: { branches: [main], paths: ["data/agents/decide/**", "data/inquiries/decide/**", "data/sources/decide/**"] }   # 에이전트 판단이 올라오면 바로 반영 (봇 커밋은 다시 부르지 않는다)
+concurrency: { group: refresh, cancel-in-progress: false }
+permissions: { contents: write, pages: write, id-token: write, actions: write, issues: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: bash scripts/restore_live.sh
+      - run: python -m unittest tests.test_quant tests.test_flow tests.test_house tests.test_improve tests.test_inquiry tests.test_voice tests.test_sources tests.test_hr tests.test_rulebook
+      - run: node tests/sim_check.mjs
+      - run: node tests/speech_check.mjs
+      - run: node tests/graph_check.mjs
+      - run: python scripts/run.py
+        env: { GH_TOKEN: "${{ github.token }}", SEC_CONTACT: "${{ secrets.SEC_CONTACT }}" }   # 오너의 요청 이슈를 읽고 답한다. SEC_CONTACT 는 SEC EDGAR 가 요구하는 연락처 (없으면 건너뛴다)
+      - name: 화면 점검 (화면 코드가 바뀌었거나 여섯 시간이 지났을 때. 찾은 것은 selfcheck.py 가 고칠 것으로 올린다)
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          v=$(cat site/js/*.js site/css/*.css | sha256sum | cut -c1-12)
+          due=$(python3 -c 'import json,sys,datetime as d; x=json.load(open("data/improve/ui.json")); print(int(x.get("ver")!=sys.argv[1] or (d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(x["at"])).total_seconds()>21600))' "$v" 2>/dev/null || echo 1)
+          [ "$due" = 1 ] || exit 0
+          node tests/ui_check.mjs site /tmp/ui.json
+          mkdir -p data/improve && python3 -c 'import json,sys; x=json.load(open("/tmp/ui.json")); x["ver"]=sys.argv[1]; json.dump(x,open("data/improve/ui.json","w"),ensure_ascii=False,indent=1)' "$v"
+      - name: save state
+        run: |
+          git config user.name "aurum-bot"; git config user.email "actions@users.noreply.github.com"
+          last=$(git show HEAD:site/api/summary.json | python3 -c 'import json,sys,datetime as d; print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(sys.stdin)["generated_at"])).total_seconds()//60))')
+          git add -A data site/api company
+          if [ "$last" -ge 60 ] || ! git diff --cached --quiet -- data/forecasts data/reports company/universe.json company/rooms.json; then
+            git diff --cached --quiet || git commit -q -m "refresh $(date -u +%FT%TZ)"
+            git pull -q --rebase origin main   # 실행 중에 에이전트 결정이 먼저 올라와도 밀리지 않게
+            git push -q origin HEAD:main
+          fi
+          git push -q -f origin "$(git commit-tree "$(git write-tree)" -m live):refs/heads/live"
+      - run: git fetch -q origin main && git checkout -q origin/main -- site/js site/css site/index.html site/sw.js   # 실행하는 사이에 화면 코드가 새로 올라왔으면 그것으로 배포한다 (옛 코드로 되돌리지 않게)
+      - run: 'for f in site/js/*.js; do node --input-type=module --check < "$f" || { echo "문법 오류: $f"; exit 1; }; done'   # 깨진 화면 코드는 배포하지 않는다
+      - run: cat site/js/*.js site/css/*.css site/index.html | sha256sum > site/version.txt   # 열려 있는 화면이 새 코드를 알아채는 표시
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
+        id: d1
+        continue-on-error: true
+      - if: steps.d1.outcome == 'failure'   # GitHub 쪽 일시 오류면 자료를 다시 올려 한 번 더
+        uses: actions/upload-pages-artifact@v3
+        with: { path: site, name: github-pages-retry }
+      - if: steps.d1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: { artifact_name: github-pages-retry }
+      - name: next run
+        if: ${{ !cancelled() }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sleep $((300 - $(date +%s) % 300))
+          # 예약 실행이나 에이전트 판단으로 이미 다음 실행이 줄 서 있으면 부르지 않는다 (이어달리기가 여러 줄로 늘지 않게)
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w refresh.yml -L 20 --json status -q '[.[] | select(.status != "completed")] | length')
+          for k in 1 2 3 4 5; do { [ "$n" -gt 1 ] || gh workflow run refresh.yml -R "$GITHUB_REPOSITORY" --ref main; } && break; sleep $((k * 10)); done   # 서버 오류로 이어달리기가 끊기지 않게

@@ -1,0 +1,2977 @@
+{
+ "ticker": "MC",
+ "name": "LVMH",
+ "en": "LVMH",
+ "exchange": "Euronext Paris",
+ "currency": "EUR",
+ "desk": "consumer",
+ "desk_name": "소비재·럭셔리",
+ "senior": "mc_sr",
+ "team": [
+  "mc_sr",
+  "mc_fin",
+  "mc_biz"
+ ],
+ "head": "head_consumer",
+ "price": 367.45,
+ "price_date": "2026-12-31",
+ "live": false,
+ "band": 30,
+ "quote_time": "2026-12-31T22:03+09:00",
+ "early": false,
+ "obs": 2560,
+ "tags": [
+  "휴장"
+ ],
+ "horizons": [
+  {
+   "label": "시가 예측",
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "base": 373.05,
+   "median": 373.05,
+   "lo": 371.38,
+   "hi": 374.73,
+   "bands": {
+    "30": [
+     371.38,
+     374.73
+    ],
+    "10": [
+     372.5,
+     373.6
+    ],
+    "5": [
+     372.78,
+     373.32
+    ]
+   },
+   "quant": {
+    "median": 373.05,
+    "p_up": 50
+   },
+   "p_up": 50,
+   "conf": "보통",
+   "reason": "첫 예측",
+   "prev_median": null,
+   "band": 30,
+   "near": {
+    "5": [
+     363.72,
+     382.38,
+     97
+    ],
+    "10": [
+     354.4,
+     391.7,
+     99
+    ],
+    "20": [
+     335.75,
+     410.36,
+     99
+    ],
+    "30": [
+     317.09,
+     429.01,
+     99
+    ]
+   },
+   "conf_hit": null,
+   "chg": 1.5,
+   "status": "채점 완료",
+   "called": false,
+   "call": null,
+   "actual": 372.05
+  },
+  {
+   "label": "종가 예측",
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "base": 373.05,
+   "median": 373.14,
+   "lo": 371.04,
+   "hi": 375.25,
+   "bands": {
+    "30": [
+     371.04,
+     375.25
+    ],
+    "10": [
+     372.45,
+     373.83
+    ],
+    "5": [
+     372.8,
+     373.48
+    ]
+   },
+   "quant": {
+    "median": 373.14,
+    "p_up": 51
+   },
+   "p_up": 51,
+   "conf": "보통",
+   "reason": "첫 예측",
+   "prev_median": null,
+   "band": 30,
+   "near": {
+    "5": [
+     363.81,
+     382.47,
+     91
+    ],
+    "10": [
+     354.48,
+     391.8,
+     99
+    ],
+    "20": [
+     335.83,
+     410.45,
+     99
+    ],
+    "30": [
+     317.17,
+     429.11,
+     99
+    ]
+   },
+   "conf_hit": null,
+   "chg": 1.5,
+   "status": "채점 완료",
+   "called": false,
+   "call": null,
+   "actual": 370.75
+  },
+  {
+   "label": "1주",
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "base": 367.45,
+   "median": 367.8,
+   "lo": 363.25,
+   "hi": 372.41,
+   "bands": {
+    "30": [
+     363.25,
+     372.41
+    ],
+    "10": [
+     366.31,
+     369.3
+    ],
+    "5": [
+     367.06,
+     368.55
+    ]
+   },
+   "quant": {
+    "median": 367.89,
+    "p_up": 51
+   },
+   "p_up": 51,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 367.89,
+   "band": 30,
+   "near": {
+    "5": [
+     358.61,
+     377.0,
+     56
+    ],
+    "10": [
+     349.41,
+     386.19,
+     88
+    ],
+    "20": [
+     331.02,
+     404.58,
+     99
+    ],
+    "30": [
+     312.63,
+     422.97,
+     99
+    ]
+   },
+   "conf_hit": 43.3,
+   "chg": 0.1,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "1개월",
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-01",
+   "base": 367.45,
+   "median": 368.9,
+   "lo": 358.77,
+   "hi": 379.31,
+   "bands": {
+    "30": [
+     358.77,
+     379.31
+    ],
+    "10": [
+     365.57,
+     372.26
+    ],
+    "5": [
+     367.23,
+     370.58
+    ]
+   },
+   "quant": {
+    "median": 369.29,
+    "p_up": 53
+   },
+   "p_up": 52,
+   "conf": "낮음",
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 369.29에서 -0.1% 옮김",
+   "prev_median": 368.71,
+   "band": 30,
+   "near": {
+    "5": [
+     359.68,
+     378.12,
+     27
+    ],
+    "10": [
+     350.45,
+     387.34,
+     51
+    ],
+    "20": [
+     332.01,
+     405.79,
+     83
+    ],
+    "30": [
+     313.56,
+     424.23,
+     96
+    ]
+   },
+   "conf_hit": 44.3,
+   "chg": 0.4,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3개월",
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-02",
+   "base": 367.45,
+   "median": 373.0,
+   "lo": 353.51,
+   "hi": 393.56,
+   "bands": {
+    "30": [
+     353.51,
+     393.56
+    ],
+    "10": [
+     366.53,
+     379.58
+    ],
+    "5": [
+     369.76,
+     376.27
+    ]
+   },
+   "quant": {
+    "median": 373.0,
+    "p_up": 54
+   },
+   "p_up": 54,
+   "conf": "낮음",
+   "reason": "종목팀 의견 3건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 372.66,
+   "band": 30,
+   "near": {
+    "5": [
+     363.68,
+     382.32,
+     14
+    ],
+    "10": [
+     354.35,
+     391.65,
+     28
+    ],
+    "20": [
+     335.7,
+     410.3,
+     53
+    ],
+    "30": [
+     317.05,
+     428.95,
+     72
+    ]
+   },
+   "conf_hit": 49.4,
+   "chg": 1.5,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "6개월",
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-06-30",
+   "base": 367.45,
+   "median": 378.51,
+   "lo": 349.63,
+   "hi": 409.77,
+   "bands": {
+    "30": [
+     349.63,
+     409.77
+    ],
+    "10": [
+     368.84,
+     388.43
+    ],
+    "5": [
+     373.65,
+     383.43
+    ]
+   },
+   "quant": {
+    "median": 378.64,
+    "p_up": 59
+   },
+   "p_up": 59,
+   "conf": "보통",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 378.64,
+   "band": 30,
+   "near": {
+    "5": [
+     369.05,
+     387.97,
+     10
+    ],
+    "10": [
+     359.58,
+     397.44,
+     19
+    ],
+    "20": [
+     340.66,
+     416.36,
+     37
+    ],
+    "30": [
+     321.73,
+     435.29,
+     54
+    ]
+   },
+   "conf_hit": 59.7,
+   "chg": 3.0,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "12개월",
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-12-23",
+   "base": 367.45,
+   "median": 389.77,
+   "lo": 347.92,
+   "hi": 436.65,
+   "bands": {
+    "30": [
+     347.92,
+     436.65
+    ],
+    "10": [
+     375.6,
+     404.48
+    ],
+    "5": [
+     382.63,
+     397.04
+    ]
+   },
+   "quant": {
+    "median": 390.17,
+    "p_up": 61
+   },
+   "p_up": 61,
+   "conf": "보통",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 390.17에서 -0.1% 옮김",
+   "prev_median": 396.14,
+   "band": 30,
+   "near": {
+    "5": [
+     380.03,
+     399.51,
+     7
+    ],
+    "10": [
+     370.28,
+     409.26,
+     13
+    ],
+    "20": [
+     350.79,
+     428.75,
+     27
+    ],
+    "30": [
+     331.3,
+     448.24,
+     39
+    ]
+   },
+   "conf_hit": 71.6,
+   "chg": 6.1,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "2년",
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "base": 367.45,
+   "median": 415.26,
+   "lo": 352.82,
+   "hi": 488.75,
+   "bands": {
+    "30": [
+     352.82,
+     488.75
+    ],
+    "10": [
+     393.77,
+     437.92
+    ],
+    "5": [
+     404.39,
+     426.42
+    ]
+   },
+   "quant": {
+    "median": 415.68,
+    "p_up": 64
+   },
+   "p_up": 64,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 415.68에서 -0.1% 옮김",
+   "prev_median": 415.68,
+   "band": 30,
+   "near": {
+    "5": [
+     404.88,
+     425.64,
+     5
+    ],
+    "10": [
+     394.5,
+     436.02,
+     9
+    ],
+    "20": [
+     373.73,
+     456.79,
+     19
+    ],
+    "30": [
+     352.97,
+     477.55,
+     28
+    ]
+   },
+   "conf_hit": 71.6,
+   "chg": 13.0,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3년",
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "base": 367.45,
+   "median": 441.88,
+   "lo": 361.84,
+   "hi": 539.62,
+   "bands": {
+    "30": [
+     361.84,
+     539.62
+    ],
+    "10": [
+     414.0,
+     471.63
+    ],
+    "5": [
+     427.74,
+     456.49
+    ]
+   },
+   "quant": {
+    "median": 442.33,
+    "p_up": 65
+   },
+   "p_up": 65,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 442.33에서 -0.1% 옮김",
+   "prev_median": 442.33,
+   "band": 30,
+   "near": {
+    "5": [
+     430.83,
+     452.93,
+     4
+    ],
+    "10": [
+     419.79,
+     463.97,
+     8
+    ],
+    "20": [
+     397.69,
+     486.07,
+     15
+    ],
+    "30": [
+     375.6,
+     508.16,
+     23
+    ]
+   },
+   "conf_hit": 71.6,
+   "chg": 20.3,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "5년",
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "base": 367.45,
+   "median": 500.36,
+   "lo": 386.48,
+   "hi": 647.79,
+   "bands": {
+    "30": [
+     386.48,
+     647.79
+    ],
+    "10": [
+     459.95,
+     544.32
+    ],
+    "5": [
+     479.77,
+     521.84
+    ]
+   },
+   "quant": {
+    "median": 500.87,
+    "p_up": 69
+   },
+   "p_up": 69,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 500.87에서 -0.1% 옮김",
+   "prev_median": 500.87,
+   "band": 30,
+   "near": {
+    "5": [
+     487.85,
+     512.87,
+     3
+    ],
+    "10": [
+     475.34,
+     525.38,
+     6
+    ],
+    "20": [
+     450.32,
+     550.4,
+     12
+    ],
+    "30": [
+     425.31,
+     575.41,
+     18
+    ]
+   },
+   "conf_hit": 71.6,
+   "chg": 36.2,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  }
+ ],
+ "facts": [
+  "최근 20거래일 종가 수익률 -7.1% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 기준 예측에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 22%, 장기 29%다 [1]. 즉, 짧은 기간의 범위는 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -43.7%, 저점 대비 +2.7% 위치다 [1]."
+ ],
+ "counter": [
+  "종가가 재검토선(€343.19~€396.54)을 벗어나면 한 달의 평소 움직임을 넘은 것으로 보고 목표가를 다시 낸다.",
+  "실적 발표일이 기간 안에 들어오면 범위를 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함)."
+ ],
+ "house": {
+  "1m": {
+   "key": "MC|1m|2026-12-31|정기|b30",
+   "ticker": "MC",
+   "hz": "1m",
+   "label": "1개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-01",
+   "base": 367.45,
+   "median": 368.9,
+   "lo": 358.77,
+   "hi": 379.31,
+   "band": 30,
+   "p_up": 52,
+   "conf": "낮음",
+   "sigma": 0.07225,
+   "early": false,
+   "conf_hit": 44.3,
+   "bands": {
+    "30": [
+     358.77,
+     379.31
+    ],
+    "10": [
+     365.57,
+     372.26
+    ],
+    "5": [
+     367.23,
+     370.58
+    ]
+   },
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 369.29에서 -0.1% 옮김",
+   "prev_median": 368.71,
+   "views": [
+    {
+     "id": "mc_sr",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.8,
+     "w": 61.46,
+     "q": 0.966,
+     "why": [
+      "친한 사이(LVMH 사업 담당 애널리스트)와 같은 방향이라 낮춰 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "종가가 50일 평균보다 4.8% 낮고 내림 배열이에요"
+    },
+    {
+     "id": "mc_fin",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 40.89,
+     "q": 1.0,
+     "why": [],
+     "reason": "상승 확률 53%, 재무로 한 달을 움직일 근거 없음"
+    },
+    {
+     "id": "mc_biz",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -1.11,
+     "w": 34.55,
+     "q": 0.92,
+     "why": [
+      "친한 사이(LVMH 수석)와 같은 방향이라 낮춰 봄",
+      "평소 낙관적이라 하향을 더 무겁게 봄"
+     ],
+     "reason": "내림 배열, 종가 370.75가 매물대 394.05 아래, 닮은 20번 중 9번 상승"
+    }
+   ],
+   "quant": {
+    "median": 369.29,
+    "p_up": 53
+   },
+   "baseline": {
+    "median": 369.29,
+    "p_up": 53
+   }
+  },
+  "3m": {
+   "key": "MC|3m|2026-12-31|정기|b30",
+   "ticker": "MC",
+   "hz": "3m",
+   "label": "3개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-02",
+   "base": 367.45,
+   "median": 373.0,
+   "lo": 353.51,
+   "hi": 393.56,
+   "band": 30,
+   "p_up": 54,
+   "conf": "낮음",
+   "sigma": 0.13926,
+   "early": false,
+   "conf_hit": 49.4,
+   "bands": {
+    "30": [
+     353.51,
+     393.56
+    ],
+    "10": [
+     366.53,
+     379.58
+    ],
+    "5": [
+     369.76,
+     376.27
+    ]
+   },
+   "reason": "종목팀 의견 3건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 372.66,
+   "views": [
+    {
+     "id": "mc_sr",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 66.81,
+     "q": 1.05,
+     "why": [],
+     "reason": "마진 원인 미확인이라 퀀트 기준에 동의해요"
+    },
+    {
+     "id": "mc_fin",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 40.89,
+     "q": 1.0,
+     "why": [],
+     "reason": "분기 수치가 제공처에 없어 54%에서 가를 수 없음"
+    },
+    {
+     "id": "mc_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 37.56,
+     "q": 1.0,
+     "why": [],
+     "reason": "섹터 -4.1%로 2.3%p 뒤졌으나 관보 24건 분류 전이라 54% 동의"
+    }
+   ],
+   "quant": {
+    "median": 373.0,
+    "p_up": 54
+   },
+   "baseline": {
+    "median": 373.0,
+    "p_up": 54
+   }
+  },
+  "12m": {
+   "key": "MC|12m|2026-12-31|정기|b30",
+   "ticker": "MC",
+   "hz": "12m",
+   "label": "12개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-12-23",
+   "base": 367.45,
+   "median": 389.77,
+   "lo": 347.92,
+   "hi": 436.65,
+   "band": 30,
+   "p_up": 61,
+   "conf": "보통",
+   "sigma": 0.29477,
+   "early": false,
+   "conf_hit": 71.6,
+   "bands": {
+    "30": [
+     347.92,
+     436.65
+    ],
+    "10": [
+     375.6,
+     404.48
+    ],
+    "5": [
+     382.63,
+     397.04
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 390.17에서 -0.1% 옮김",
+   "prev_median": 396.14,
+   "views": [
+    {
+     "id": "mc_sr",
+     "tilt": 1,
+     "at": "2027-01-01",
+     "adj": 1.2,
+     "w": 73.68,
+     "q": 1.158,
+     "why": [
+      "친한 사이(LVMH 재무 담당 애널리스트)인데도 다르게 말해 높여 봄",
+      "친한 사이(소비재·럭셔리과장)인데도 다르게 말해 높여 봄",
+      "평소 신중한 편이라 상향을 더 무겁게 봄"
+     ],
+     "reason": "순이익 100당 영업현금 174로 현금의 질이 좋아요"
+    },
+    {
+     "id": "head_consumer",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.8,
+     "w": 72.34,
+     "q": 0.93,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄",
+      "친한 사이(LVMH 수석)인데도 다르게 말해 높여 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "미 10년물 금리 5.20%는 고가 소비에 부담, 오너 보도는 근거로 안 본다"
+    },
+    {
+     "id": "mc_fin",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.98,
+     "w": 42.94,
+     "q": 1.05,
+     "why": [
+      "친한 사이(LVMH 수석)인데도 다르게 말해 높여 봄"
+     ],
+     "reason": "매출 5% 감소, 영업이익률 23.1%→21.9%, 순차입금 279억 유로"
+    },
+    {
+     "id": "mc_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 37.56,
+     "q": 1.0,
+     "why": [],
+     "reason": "보도 56건 중 밝은 것 10건, 어두운 것 3건이나 확신 낮아 61% 유지"
+    }
+   ],
+   "quant": {
+    "median": 390.17,
+    "p_up": 61
+   },
+   "baseline": {
+    "median": 390.17,
+    "p_up": 61
+   }
+  }
+ },
+ "dossier": [
+  {
+   "item": "회계",
+   "state": "확인",
+   "note": "영업현금흐름 189억 유로, 순이익 109억 유로. 매출채권은 8% 줄었다(매출은 5% 줄었다).",
+   "links": []
+  },
+  {
+   "item": "재무",
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 808억 유로, 전년보다 5% 줄었다. 영업이익률 21.9%(전년 23.1%). 순차입금 279억 유로.",
+   "links": []
+  },
+  {
+   "item": "미시 Risk·시나리오",
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -29.6%, 하위 1% 충격은 -17.9%다. 규제·소송 보도 3건.",
+   "links": [
+    {
+     "at": "2027-01-01T07:29+00:00",
+     "source": "Luxus Plus",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVzJyV2JCdVc5NnppVWJ0bDExUFNVRHMyTy1ybmNkMm95eHpSRTlzNVBkV3lYV2RmWDRhc3NvRXNmVmdYWWVYRVY4WGRxVGJLbGVnN3g5Q3dNcFBzLUJRMjNSOS1ybExxYWVJbDlpemhpcGdiRm5EdUYtZFlQMjlEaV94b0I4MmRBSS1TWG1mdjY0dzlFQlNTZDF2RWswMm9JTUk4OGxaWTBkSWlBT3J5UlZ5SnJJYUU2czFhbm1mVmNqeTRBLWt4TjQ1cWNGNGhfNnpVdVBuVkxPTThk?oc=5"
+    },
+    {
+     "at": "2026-12-31T12:58+00:00",
+     "source": "Quartz",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE01TzVGYTh1NmtNOTZtUEtDM3ZnODlVaDZ4M3JzYlJzaEhtdS1xRjVtazlreVNXemNISWRmaFZRLXUwaC1qTHZhcjJGeUZyZ0JsYU9LX19xakRQNXRoc2NlSE5mQ1RYNWtzdFJaRHRpQkd5bF8yUzJDN09zVnFwX0k?oc=5"
+    },
+    {
+     "at": "2026-12-31T00:53+00:00",
+     "source": "Billionaires.Africa",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOcnVvNzZNNm1Qcms5LWZ6QU5tZ3ZJMG1DWnlVdGhKQjJmRGVNdnNSR1JGa3NUY2xnUmpXbUJTN1Z3aHNid2dpUG9RbzIzTmRibktEbmFjQnpmLVo5RFkwdlJtS205aElicUswVnQ0ZjZ0elpTeHZMU0hiaFdxVENqTm9XRlNMV0RvWm9UbzZEZHZ0TUJ4bEluZ2VIaFNXa3NtaE5aMlpSeVVtOHpjQWRyRV9Sb3NNUkRlMTZOTEZUZ3NXSjdOWXZwOHJyZmdMem5IVUktSkJB?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "오너 활동",
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 16억 유로. 최근 14일 관련 보도 15건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2027-01-01T16:11+00:00",
+     "source": "AD HOC NEWS",
+     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOSFNqY1dpS1ptY2RfUklFbWRDMzJYOWJHc2lqR09CMmc0Y0tHOExDUUYxeG9wWGFIbXlJd05sbElLRVI5Tl9QSWltTlVxN1UtVjFlQVlaaTdNT3F1SWdwZkt0VFQ3WDZELWVFdnA0b3dpYlZxeUFMNkZ0U3FtT05vS0FwUGZ0NmxNeklHR0ZtOHNtVTRza3dyWUxNcDZMQWZuRTNoRnJmQUcyMWpCeTRJZW5wVEJ3X09LZnVCN2Zyd1dTMFBUSzBFTFcyckRxU0w3UV90YjZpdVBmQTdhUXJpc1NIa2xfU0J1dExEMUVVZXQyZHpsa3poM1l4bmdHZw?oc=5"
+    },
+    {
+     "at": "2026-12-31T19:11+00:00",
+     "source": "Billionaires.Africa",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWjZnZEJHXzFjV04yOC1jN1ljYlhqNHlUM3BJVEVYVWQ5OThTRm9QZURjTm1Hakc4TUxvc3ZCUG14UUZncmVXMzljRDFhY0ppWDhZekZqN3N2Y1QwVEtLdmZZand2WW1VT1pnb1o0RFQ2NHpYekJud0EwYUEzMGhBaFZPWmQ3cGxzZTZ6YmNKRGlqZ1lrRDZYSmFvRDdnMVF4Ump4ZGRNYjZQZnVUYnhxYnF2c2MxUGpiM2NwSnVnV3dsaVdJT0Jxeg?oc=5"
+    },
+    {
+     "at": "2026-12-31T10:54+00:00",
+     "source": "Premium Beauty News",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdXRhdTdWb1BKMzBNSUdjcFlSaWVuZGtPa3FxYWJTZ1ZJbWZ6WjZ1RlBuaXk5V2FvYldYZEIyM2pGanVqb1daaHRSc21ESWVxZmVTUDBaYVlCS19UbGlNWkFUVlZsVm43RWNoSHJyUnR5eEFleC04dGNDQmhzOTBtdQ?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "신기술·산업",
+   "state": "일부 확인",
+   "note": "연구개발비를 따로 밝히지 않는다. 최근 14일 관련 보도 1건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-24T04:05+00:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE00YlN3Uk5CSnhzSTF3QjRNdFdhVXhzUV9jR3pwaTI1ODJKTmZsSmk4NXhyZnJ2U2t3NThKb29MRFZIT1ExdkJCTHdUY1prTHhLbDZGdld4SWIxU3NqVU1LVlpVbk94U3JVMmYxVWstRm1jZjNuN1E?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "가이던스와 실적",
+   "state": "일부 확인",
+   "note": "분기 수치는 제공처에 없다. 최근 14일 관련 보도 4건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-30T17:51+00:00",
+     "source": "StockInvest.us",
+     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1fSlg1V2N5bi1SanBQeWw0bDdnTllvanZZbUpwNnR2UkVSNl95YWlKTDR5UWpTTXVicG5BS1FhUTFvYXZXWE14cmxR?oc=5"
+    },
+    {
+     "at": "2026-12-30T08:00+00:00",
+     "source": "StockInvest.us",
+     "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5WTVZHMWlHazh6Vm92QnhfQTI3ZURnS2Z6VDBmUlg2dk8yRzBsdWNVVWdjX1ZUUUlLQm1VX2dHNG9oWnNabVZTRllB?oc=5"
+    },
+    {
+     "at": "2026-12-24T17:59+00:00",
+     "source": "TipRanks",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90djlUWkhFdXlEWGpZaXhaWnlmSDBScjE4dkJScUo5azBjcnoyOW9DaFNiaUdicEFDd3h3YlFlVmwyc1BkYnJrXzlPblFQV0lvZ2J2eE1vaXUyQQ?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "공시·트렌드",
+   "state": "확인",
+   "note": "회사와 당국이 최근 30일 동안 직접 낸 발표와 기록은 8건이고, 가장 최근 것은 12월 30일 크리스챤 디올(LVMH 지배회사)에서 나왔다.",
+   "links": [
+    {
+     "at": "2026-12-30",
+     "source": "크리스챤 디올(LVMH 지배회사)",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-agm-du-30-decembre-2026-approbation-de-lensemble-des-resolutions-dont-la-fusion-absorption-dagache-et-la-transformation-en-commandite-par-actions-f6865ddc"
+    },
+    {
+     "at": "2026-12-30",
+     "source": "크리스챤 디올(LVMH 지배회사)",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-combined-shareholders-meeting-held-on-december-30-2026-approval-of-all-resolutions-including-the-merger-of-agache-into-christian-dior-and-the-conversion-into-a-limited-joint-stock-partnership-adde88df"
+    },
+    {
+     "at": "2026-12-23",
+     "source": "크리스챤 디올(LVMH 지배회사)",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-projet-doffre-publique-du-groupe-familial-arnault-sur-les-actions-christian-dior-4a23ef3e"
+    }
+   ]
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인",
+   "note": "2026년 상반기 매출은 386억 유로, 본업에서 번 영업이익은 87억 유로, 영업이익률은 22.5%였다. 이익의 열에 일곱가량이 패션·가죽제품에서 나왔는데 이 부문 이익은 7% 줄었다. 시계·보석 이익은 9%, 와인·증류주 이익은 11% 늘었다. 매출은 여러 사업이 나눠 벌지만 이익은 가방과 옷에 몰려 있다. 보석과 세포라가 잘 팔려도 패션이 줄면 그룹 이익은 함께 준다. 이달 말 나올 연간 실적에서 패션 부문 이익이 더 크게 줄었는지를 가장 먼저 보겠다. 로이터가 전한 Visible Alpha 집계로 루이 비통은 그룹 한 해 매출의 약 4분의 1, 이익의 절반 이상을 차지한다. 2026년 3분기 루이 비통 매출은 약 4% 줄었을 것으로 추정됐다. LVMH의 시가총액은 2026년 들어 이 보도 때까지 약 40% 줄었다. 회사는 브랜드별 매출을 밝히지 않는다. 이 회사의 주가는 사실상 루이 비통 한 브랜드에 걸려 있다. 다만 매출 감소 폭은 회사 발표가 아니라 증권가 추정이다. 주가가 이미 많이 내린 만큼 루이 비통이 줄지 않는다는 신호만 나와도 반응이 클 수 있고, 감소가 이어지면 이익 전망이 더 내려간다.",
+   "links": [
+    {
+     "at": "2026-07-27",
+     "source": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-accelerating-growth-in-the-second-quarter-solid-first-half-results-12048259"
+    },
+    {
+     "at": "2026-11-30",
+     "source": "Business Day(로이터)",
+     "url": "https://www.businessday.co.za/world/international-companies/2026-11-30-lvmh-names-new-ceo-at-louis-vuitton-amid-sliding-global-sales/"
+    }
+   ]
+  },
+  {
+   "item": "신제품과 브랜드",
+   "state": "확인",
+   "note": "회사는 디올에서 조너선 앤더슨이 디자인한 옷과 가죽제품의 수요가 특히 강했다고 밝혔다. 루이 비통은 모노그램 무늬 130주년에 맞춰 새 원단 Monogram Emblème를 내놓았고, 불가리의 고급 보석과 시계 제품군 에클레티카는 매출 기록을 새로 썼다. 디올은 새 디자인이 팔리기 시작했지만 가장 큰 루이 비통은 오래된 무늬를 다시 꺼낸 쪽에 가깝다. 디올의 호조만으로는 패션 부문 감소를 막지 못했다. 루이 비통에서 새로 나온 가방이 잘 팔린다는 말이 나오면 이 판단을 바꾸겠다. 쇼핑 플랫폼 Lyst의 2026년 여름 분기 인기 브랜드 순위에서 LVMH의 셀린느가 다섯 계단 올라 처음으로 10위 안에 들었다. 셀린느가 리복과 함께 낸 운동화는 인기 제품 가운데 세 번째였다. 브랜드 순위의 맨 위는 경쟁사 프라다였다. 디자이너를 바꾼 효과가 회사 밖의 자료에서도 셀린느에서는 보인다. 다만 작은 브랜드라 그룹 실적을 움직일 크기는 아니고, 이 순위는 매출이 아니라 관심을 잰 것이다. 디올과 루이 비통까지 같은 흐름이 번져야 이익이 달라진다.",
+   "links": [
+    {
+     "at": "2026-10-12",
+     "source": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53"
+    },
+    {
+     "at": "2026-10-28",
+     "source": "The Impression",
+     "url": "https://theimpression.com/prada-reclaims-lysts-top-spot-as-celine-enters-top-10/"
+    }
+   ]
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인",
+   "note": "환율과 사업 범위를 맞춘 비교로 2026년 3분기 그룹 매출은 1% 늘었다. 패션·가죽제품은 중국 수요 둔화로 5% 줄었고 시계·보석은 6%, 세포라가 속한 셀렉티브 리테일은 8% 늘었다. 회사는 미국, 유럽, 일본은 잘 자랐다고 밝혔다. 패션은 봄에 잠깐 늘었다가 다시 줄었으니 회복이 시작됐다고 보기는 이르다. 중국이 약한 동안 미국과 세포라가 전체 매출을 지키겠지만 이익까지 지키기는 어렵다. 연말 석 달의 패션 감소 폭이 이보다 작아지면 바닥을 지났다고 보겠다. 베인앤컴퍼니는 옷, 가방, 보석 같은 개인 명품 시장이 2027년에 0~4% 자랄 가능성이 가장 높다고 보았다. 미주가 성장을 이끌고 중국의 회복은 약할 것으로 예상했다. 중국은 2026년 상반기에 좋았다가 하반기에 더 크게 줄고 있다고 했다. 시장이 이 정도만 자라면 LVMH도 2027년에 값을 크게 올려 매출을 늘리기는 어렵다. 중국이 살아나거나 중동 긴장이 풀리면 예상보다 나을 수 있다. 중국 매장의 손님 수가 늘어나는지가 전망을 올릴 첫 조건이다.",
+   "links": [
+    {
+     "at": "2026-10-12",
+     "source": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53"
+    },
+    {
+     "at": "2026-11-18",
+     "source": "Bain & Company",
+     "url": "https://www.bain.com/about/media-center/press-releases/2026/global-luxury-holds-steady-at-1.5-trillion-as-experiences-and-new-consumer-priorities-reshape-growth-bain-company"
+    }
+   ]
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인",
+   "note": "AFP가 상하이의 중고 명품 매장에서 만난 24세 손님은 루이 비통의 모노그램 무늬가 낡아 보이고 어머니 세대에 어울린다고 말했다. 중국의 중고 명품 시장은 2025년에 15~20% 컸다. 루이 비통은 두 해 사이 중국 본토 매장 다섯 곳을 닫았다. 손님 한 명의 말이라 전체로 넓힐 수는 없지만, 값이 아니라 무늬가 오래됐다는 불만이라 할인으로 풀 수 없다. 중국의 젊은 손님이 중고와 자국 브랜드로 옮겨 가는 흐름이 굳으면 경기가 나아져도 루이 비통의 매출이 예전만큼 돌아오지 않을 수 있다. 보스턴컨설팅그룹이 명품 소비자 10,000명 넘게 물은 조사에서 70%가 값이 납득되지 않아 사려던 것을 그만둔 적이 있다고 답했다. 물건을 고를 때 디자인과 품질을 가장 중시했고, 로고가 잘 보이는지는 가장 덜 중요하게 여겼다. 특정 브랜드가 아니라 명품 전체에 대한 답이다. 그래도 로고가 크게 드러나는 루이 비통에는 불리하고, 값을 더 올려 이익을 지키는 방법도 한계에 가깝다는 뜻이다. 품질이 나아졌다고 느낄 만한 새 제품이 나와야 떠난 손님이 돌아온다.",
+   "links": [
+    {
+     "at": "2026-10-19",
+     "source": "Euronews(AFP)",
+     "url": "https://www.euronews.com/2026/10/19/can-european-luxury-brands-still-count-on-china-for-growth"
+    },
+    {
+     "at": "2026-07-07",
+     "source": "Boston Consulting Group",
+     "url": "https://www.bcg.com/publications/2026/luxury-healthier-foundations-and-genai"
+    }
+   ]
+  },
+  {
+   "item": "경쟁",
+   "state": "확인",
+   "note": "까르띠에와 반클리프 아펠을 가진 리치몬트는 2026년 9월까지 여섯 달 동안 보석 브랜드 매출이 환율 영향을 빼고 19% 늘었다. 최근 석 달만 보면 14% 늘었다. 보석 부문의 영업이익률은 일회성 이익을 빼고 33.4%였다. 보석 시장이 크게 자라는 동안 LVMH의 티파니와 불가리도 늘었지만 속도는 리치몬트에 못 미친다. 보석이 패션의 빈자리를 메운다는 기대는 절반만 맞다. LVMH의 보석 성장률이 리치몬트를 따라잡으면 이 평가를 높이겠다. 브랜드 평가 회사 인터브랜드의 2026년 순위에서 에르메스가 처음으로 루이 비통을 앞질러 가장 값진 명품 브랜드가 됐다. 에르메스의 브랜드 가치는 10.6% 올랐고 루이 비통은 6.9%, 디올은 5.0% 내렸다. 티파니는 6.2% 올랐다. 적게 만들어 귀하게 파는 에르메스가 넓게 파는 루이 비통보다 불황에 강하다는 평가다. 브랜드 가치는 평가 회사의 계산이라 매출과 같지는 않다. 그래도 최상위 손님이 에르메스로 옮겨 가면 루이 비통은 값을 올릴 힘을 잃는다.",
+   "links": [
+    {
+     "at": "2026-11-13",
+     "source": "Richemont",
+     "url": "https://www.richemont.com/news-media/press-releases-news/richemont-posts-strong-results-for-the-six-month-period-ended-30-september-2026-driven-by-sustained-double-digit-sales-growth/"
+    },
+    {
+     "at": "2026-10-28",
+     "source": "Retail Times",
+     "url": "https://retailtimes.co.uk/the-luxury-category-experiences-significant-shifts-in-value-across-interbrands-best-global-brands-2026/"
+    }
+   ]
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인",
+   "note": "LVMH를 지배하는 상장회사 크리스티앙 디올의 주주총회가 아르노 가문의 지주회사 아가슈를 합치고 주식합자회사로 바꾸는 안을 승인했다. 회사 이름도 아가슈로 바뀐다. 가문은 나머지 주주의 주식을 주당 426유로에 현금으로 사겠다고 했다. 가문이 여러 겹이던 지배 회사를 하나로 묶어 경영권을 더 단단히 했다. 장기 투자를 밀고 가기에는 좋지만, 실적이 나빠도 바깥 주주가 경영진을 바꾸기는 어렵다. LVMH의 매출이나 이익이 이 일로 달라지지는 않는다. LVMH는 다미앵 베르트랑을 2027년 1월 1일부터 루이 비통 대표로 임명했다. 그는 로로 피아나 대표를 지냈고 2025년 6월부터 루이 비통 부대표로 일했다. 전임 피에트로 베카리는 회장으로 남아 LVMH의 패션 브랜드 전체를 이끄는 일에 집중한다. 부진한 브랜드의 대표를 바꿨지만 안에서 올린 사람이고 전임자도 회장으로 남아, 방향을 크게 틀기보다 제품을 손보는 쪽으로 읽힌다. 새 대표의 제품이 매장에 깔리기까지는 시간이 걸린다. 디자이너까지 바뀌면 더 큰 변화로 보겠다.",
+   "links": [
+    {
+     "at": "2026-12-30",
+     "source": "Christian Dior",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-combined-shareholders-meeting-held-on-december-30-2026-approval-of-all-resolutions-including-the-merger-of-agache-into-christian-dior-and-the-conversion-into-a-limited-joint-stock-partnership-adde88df"
+    },
+    {
+     "at": "2026-11-30",
+     "source": "LVMH",
+     "url": "https://www.lvmh.com/fr/publications/annonce-concernant-louis-vuitton"
+    }
+   ]
+  },
+  {
+   "item": "산업 동향",
+   "state": "확인",
+   "note": "최근 14일 소비재·럭셔리 산업 보도 58건 가운데 어조가 밝은 것은 11건, 어두운 것은 5건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 7%입니다.",
+   "links": []
+  },
+  {
+   "item": "섹터 위치",
+   "state": "확인",
+   "note": "소비재·럭셔리 섹터는 20거래일 동안 평균 -5.3% 움직여 S&P 500보다 3.5%p 뒤졌습니다. 다섯 섹터 가운데 3번째이고, 5종목 중 1종목이 50일 평균 위에 있습니다.",
+   "links": []
+  },
+  {
+   "item": "차트·거래량",
+   "state": "확인",
+   "note": "LVMH의 종가는 200일 평균보다 -16.5%, 50일 평균보다 -5.5% 떨어져 있습니다. 종가, 20일, 50일, 200일 평균이 아래에서부터 차례로 놓인 내림 배열입니다. LVMH에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 394.05~406.17이고 전체 거래량의 24%가 여기서 오갔습니다. 지금 종가 367.45는 그 아래에 있습니다. LVMH의 마지막 거래일 거래량은 20일 평균의 0.4배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 0.95배입니다.",
+   "links": []
+  },
+  {
+   "item": "계량 신호",
+   "state": "확인",
+   "note": "LVMH의 지금(20일 수익률 -7.1%, 60일 수익률 -5.4%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 7번이고 가운데 값은 -1.9%였습니다. LVMH를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 -20%, 그냥 들고 있었으면 -47%였습니다. 규칙이 시장에 들어가 있던 날은 42%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "links": []
+  },
+  {
+   "item": "연방관보",
+   "state": "확인",
+   "note": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 24건 실렸다. 가장 최근 것은 2027-01-04자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2027/01/04/2026-26695/carbon-steel-butt-weld-pipe-fittings-from-brazil-china-japan-taiwan-and-thailand-institution-of"
+    }
+   ]
+  },
+  {
+   "item": "앱 평점",
+   "state": "확인",
+   "note": "미국 앱스토어에서 세포라 앱의 평점은 5점 만점에 4.9점, 평가한 사람은 426,041명이다.",
+   "links": [
+    {
+     "at": "",
+     "source": "앱 평점 · 애플 앱스토어",
+     "url": "https://apps.apple.com/us/app/id393328150"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 루이 비통 문서를 최근 4주 동안 본 횟수는 24,676회로, 한 해 전 같은 4주보다 43% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목과 비슷하다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Louis_Vuitton"
+    }
+   ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": [
+    {
+     "part": "sells",
+     "at": "2026-07-27",
+     "fact": "2026년 상반기 매출은 386억 유로, 본업에서 번 영업이익은 87억 유로, 영업이익률은 22.5%였다. 이익의 열에 일곱가량이 패션·가죽제품에서 나왔는데 이 부문 이익은 7% 줄었다. 시계·보석 이익은 9%, 와인·증류주 이익은 11% 늘었다.",
+     "read": "매출은 여러 사업이 나눠 벌지만 이익은 가방과 옷에 몰려 있다. 보석과 세포라(화장품 전문 유통 매장)가 잘 팔려도 패션이 줄면 그룹 이익은 함께 준다. 이달 말 나올 연간 실적에서 패션 부문 이익이 더 크게 줄었는지를 가장 먼저 보겠다.",
+     "name": "LVMH 2026년 상반기 실적 발표",
+     "publisher": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-accelerating-growth-in-the-second-quarter-solid-first-half-results-12048259",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "91a97962fa45",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "sells",
+     "at": "2026-11-30",
+     "fact": "로이터가 전한 Visible Alpha(증권사 전망치를 모아 집계하는 회사) 집계로 루이 비통은 그룹 한 해 매출의 약 4분의 1, 이익의 절반 이상을 차지한다. 2026년 3분기 루이 비통 매출은 약 4% 줄었을 것으로 추정됐다. LVMH의 시가총액은 2026년 들어 이 보도 때까지 약 40% 줄었다. 회사는 브랜드별 매출을 밝히지 않는다.",
+     "read": "이 회사의 주가는 사실상 루이 비통 한 브랜드에 걸려 있다. 다만 매출 감소 폭은 회사 발표가 아니라 증권가 추정이다. 주가가 이미 많이 내린 만큼 루이 비통이 줄지 않는다는 신호만 나와도 반응이 클 수 있고, 감소가 이어지면 이익 전망이 더 내려간다.",
+     "name": "판매 부진 속 루이 비통 새 대표 지명",
+     "publisher": "Business Day(로이터)",
+     "url": "https://www.businessday.co.za/world/international-companies/2026-11-30-lvmh-names-new-ceo-at-louis-vuitton-amid-sliding-global-sales/",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "fe29a5d896c7",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "신제품과 브랜드",
+   "items": [
+    {
+     "part": "tech",
+     "at": "2026-10-12",
+     "fact": "회사는 디올에서 조너선 앤더슨(디올의 옷과 가방을 맡은 디자이너)이 디자인한 옷과 가죽제품의 수요가 특히 강했다고 밝혔다. 루이 비통은 모노그램 무늬 130주년에 맞춰 새 원단 Monogram Emblème(루이비통의 새 무늬 원단)를 내놓았고, 불가리(LVMH가 가진 이탈리아 보석 브랜드)의 고급 보석과 시계 제품군 에클레티카(불가리의 고급 보석과 시계 제품군)는 매출 기록을 새로 썼다.",
+     "read": "디올은 새 디자인이 팔리기 시작했지만 가장 큰 루이 비통은 오래된 무늬를 다시 꺼낸 쪽에 가깝다. 디올의 호조만으로는 패션 부문 감소를 막지 못했다. 루이 비통에서 새로 나온 가방이 잘 팔린다는 말이 나오면 이 판단을 바꾸겠다.",
+     "name": "LVMH 2026년 3분기 매출 발표",
+     "publisher": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "dcc9a8374f3b",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "tech",
+     "at": "2026-10-28",
+     "fact": "쇼핑 플랫폼 Lyst(여러 브랜드의 옷과 가방을 모아 보여 주는 쇼핑 누리집)의 2026년 여름 분기 인기 브랜드 순위에서 LVMH의 셀린느(LVMH가 가진 프랑스 패션 브랜드)가 다섯 계단 올라 처음으로 10위 안에 들었다. 셀린느가 리복과 함께 낸 운동화는 인기 제품 가운데 세 번째였다. 브랜드 순위의 맨 위는 경쟁사 프라다였다.",
+     "read": "디자이너를 바꾼 효과가 회사 밖의 자료에서도 셀린느에서는 보인다. 다만 작은 브랜드라 그룹 실적을 움직일 크기는 아니고, 이 순위는 매출이 아니라 관심을 잰 것이다. 디올과 루이 비통까지 같은 흐름이 번져야 이익이 달라진다.",
+     "name": "Lyst 3분기 순위, 프라다 1위와 셀린느 첫 10위권",
+     "publisher": "The Impression",
+     "url": "https://theimpression.com/prada-reclaims-lysts-top-spot-as-celine-enters-top-10/",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "949ae154383c",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": [
+    {
+     "part": "demand",
+     "at": "2026-10-12",
+     "fact": "환율과 사업 범위를 맞춘 비교로 2026년 3분기 그룹 매출은 1% 늘었다. 패션·가죽제품은 중국 수요 둔화로 5% 줄었고 시계·보석은 6%, 세포라가 속한 셀렉티브 리테일(여러 브랜드를 모아 파는 유통 사업)은 8% 늘었다. 회사는 미국, 유럽, 일본은 잘 자랐다고 밝혔다.",
+     "read": "패션은 봄에 잠깐 늘었다가 다시 줄었으니 회복이 시작됐다고 보기는 이르다. 중국이 약한 동안 미국과 세포라가 전체 매출을 지키겠지만 이익까지 지키기는 어렵다. 연말 석 달의 패션 감소 폭이 이보다 작아지면 바닥을 지났다고 보겠다.",
+     "name": "LVMH 2026년 3분기 매출 발표",
+     "publisher": "LVMH",
+     "url": "https://mfn.se/one/a/lvmh/lvmh-continued-growth-in-the-third-quarter-of-2026-1a460e53",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "6bc726080978",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "demand",
+     "at": "2026-11-18",
+     "fact": "베인앤컴퍼니(명품 시장 보고서를 내는 경영 컨설팅 회사)는 옷, 가방, 보석 같은 개인 명품 시장이 2027년에 0~4% 자랄 가능성이 가장 높다고 보았다. 미주가 성장을 이끌고 중국의 회복은 약할 것으로 예상했다. 중국은 2026년 상반기에 좋았다가 하반기에 더 크게 줄고 있다고 했다.",
+     "read": "시장이 이 정도만 자라면 LVMH도 2027년에 값을 크게 올려 매출을 늘리기는 어렵다. 중국이 살아나거나 중동 긴장이 풀리면 예상보다 나을 수 있다. 중국 매장의 손님 수가 늘어나는지가 전망을 올릴 첫 조건이다.",
+     "name": "2026년 세계 명품 시장 조사",
+     "publisher": "Bain & Company",
+     "url": "https://www.bain.com/about/media-center/press-releases/2026/global-luxury-holds-steady-at-1.5-trillion-as-experiences-and-new-consumer-priorities-reshape-growth-bain-company",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "c566dfff5749",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "고객 반응",
+   "items": [
+    {
+     "part": "people",
+     "at": "2026-10-19",
+     "fact": "AFP가 상하이의 중고 명품 매장에서 만난 24세 손님은 루이 비통의 모노그램 무늬가 낡아 보이고 어머니 세대에 어울린다고 말했다. 중국의 중고 명품 시장은 2025년에 15~20% 컸다. 루이 비통은 두 해 사이 중국 본토 매장 다섯 곳을 닫았다.",
+     "read": "손님 한 명의 말이라 전체로 넓힐 수는 없지만, 값이 아니라 무늬가 오래됐다는 불만이라 할인으로 풀 수 없다. 중국의 젊은 손님이 중고와 자국 브랜드로 옮겨 가는 흐름이 굳으면 경기가 나아져도 루이 비통의 매출이 예전만큼 돌아오지 않을 수 있다.",
+     "name": "유럽 명품은 아직 중국에 기댈 수 있을까",
+     "publisher": "Euronews(AFP)",
+     "url": "https://www.euronews.com/2026/10/19/can-european-luxury-brands-still-count-on-china-for-growth",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "8731b0b9ed38",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "people",
+     "at": "2026-07-07",
+     "fact": "보스턴컨설팅그룹(기업에 경영 자문을 하는 미국 회사)이 명품 소비자 10,000명 넘게 물은 조사에서 70%가 값이 납득되지 않아 사려던 것을 그만둔 적이 있다고 답했다. 물건을 고를 때 디자인과 품질을 가장 중시했고, 로고가 잘 보이는지는 가장 덜 중요하게 여겼다.",
+     "read": "특정 브랜드가 아니라 명품 전체에 대한 답이다. 그래도 로고가 크게 드러나는 루이 비통에는 불리하고, 값을 더 올려 이익을 지키는 방법도 한계에 가깝다는 뜻이다. 품질이 나아졌다고 느낄 만한 새 제품이 나와야 떠난 손님이 돌아온다.",
+     "name": "2026년 명품 소비자 조사",
+     "publisher": "Boston Consulting Group",
+     "url": "https://www.bcg.com/publications/2026/luxury-healthier-foundations-and-genai",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "75b4bc2ff7cc",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경쟁",
+   "items": [
+    {
+     "part": "rival",
+     "at": "2026-11-13",
+     "fact": "까르띠에와 반클리프 아펠(리치몬트가 가진 프랑스 보석 브랜드)을 가진 리치몬트(까르띠에를 가진 스위스 명품 그룹)는 2026년 9월까지 여섯 달 동안 보석 브랜드 매출이 환율 영향을 빼고 19% 늘었다. 최근 석 달만 보면 14% 늘었다. 보석 부문의 영업이익률은 일회성 이익을 빼고 33.4%였다.",
+     "read": "보석 시장이 크게 자라는 동안 LVMH의 티파니(LVMH가 가진 미국 보석 브랜드)와 불가리도 늘었지만 속도는 리치몬트에 못 미친다. 보석이 패션의 빈자리를 메운다는 기대는 절반만 맞다. LVMH의 보석 성장률이 리치몬트를 따라잡으면 이 평가를 높이겠다.",
+     "name": "리치몬트 2026년 4~9월 실적 발표",
+     "publisher": "Richemont",
+     "url": "https://www.richemont.com/news-media/press-releases-news/richemont-posts-strong-results-for-the-six-month-period-ended-30-september-2026-driven-by-sustained-double-digit-sales-growth/",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "fa8bc0948f35",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "rival",
+     "at": "2026-10-28",
+     "fact": "브랜드 평가 회사 인터브랜드(해마다 브랜드의 값을 매기는 회사)의 2026년 순위에서 에르메스가 처음으로 루이 비통을 앞질러 가장 값진 명품 브랜드가 됐다. 에르메스의 브랜드 가치는 10.6% 올랐고 루이 비통은 6.9%, 디올은 5.0% 내렸다. 티파니는 6.2% 올랐다.",
+     "read": "적게 만들어 귀하게 파는 에르메스가 넓게 파는 루이 비통보다 불황에 강하다는 평가다. 브랜드 가치는 평가 회사의 계산이라 매출과 같지는 않다. 그래도 최상위 손님이 에르메스로 옮겨 가면 루이 비통은 값을 올릴 힘을 잃는다.",
+     "name": "인터브랜드 2026년 명품 브랜드 가치 순위",
+     "publisher": "Retail Times",
+     "url": "https://retailtimes.co.uk/the-luxury-category-experiences-significant-shifts-in-value-across-interbrands-best-global-brands-2026/",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "a8b771b50692",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": [
+    {
+     "part": "boss",
+     "at": "2026-12-30",
+     "fact": "LVMH를 지배하는 상장회사 크리스티앙 디올의 주주총회가 아르노 가문의 지주회사 아가슈(아르노 가문이 LVMH를 지배하는 지주회사)를 합치고 주식합자회사(경영을 맡은 쪽이 지배권을 쥐는 회사 형태)로 바꾸는 안을 승인했다. 회사 이름도 아가슈로 바뀐다. 가문은 나머지 주주의 주식을 주당 426유로에 현금으로 사겠다고 했다.",
+     "read": "가문이 여러 겹이던 지배 회사를 하나로 묶어 경영권을 더 단단히 했다. 장기 투자를 밀고 가기에는 좋지만, 실적이 나빠도 바깥 주주가 경영진을 바꾸기는 어렵다. LVMH의 매출이나 이익이 이 일로 달라지지는 않는다.",
+     "name": "크리스티앙 디올 주주총회 결과",
+     "publisher": "Christian Dior",
+     "url": "https://mfn.se/one/a/christian-dior/christian-dior-combined-shareholders-meeting-held-on-december-30-2026-approval-of-all-resolutions-including-the-merger-of-agache-into-christian-dior-and-the-conversion-into-a-limited-joint-stock-partnership-adde88df",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "7658d5360fc8",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "boss",
+     "at": "2026-11-30",
+     "fact": "LVMH는 다미앵 베르트랑을 2027년 1월 1일부터 루이 비통 대표로 임명했다. 그는 로로 피아나(LVMH가 가진 이탈리아 고급 의류 브랜드) 대표를 지냈고 2025년 6월부터 루이 비통 부대표로 일했다. 전임 피에트로 베카리는 회장으로 남아 LVMH의 패션 브랜드 전체를 이끄는 일에 집중한다.",
+     "read": "부진한 브랜드의 대표를 바꿨지만 안에서 올린 사람이고 전임자도 회장으로 남아, 방향을 크게 틀기보다 제품을 손보는 쪽으로 읽힌다. 새 대표의 제품이 매장에 깔리기까지는 시간이 걸린다. 디자이너까지 바뀌면 더 큰 변화로 보겠다.",
+     "name": "루이 비통 새 대표 임명 발표",
+     "publisher": "LVMH",
+     "url": "https://www.lvmh.com/fr/publications/annonce-concernant-louis-vuitton",
+     "by": "mc_biz",
+     "on": "2027-01-02",
+     "h": "9cbc7b521159",
+     "grade": "원문",
+     "stale": false
+    }
+   ]
+  }
+ ],
+ "thesis": "보석과 세포라가 버텨 주지만 주가는 루이 비통의 회복에 달렸다",
+ "next_event": "미확인 (실적 일정 제공처 미연동)",
+ "chart": {
+  "d": [
+   "2025-12-24",
+   "2025-12-29",
+   "2025-12-30",
+   "2025-12-31",
+   "2026-01-02",
+   "2026-01-05",
+   "2026-01-06",
+   "2026-01-07",
+   "2026-01-08",
+   "2026-01-09",
+   "2026-01-12",
+   "2026-01-13",
+   "2026-01-14",
+   "2026-01-15",
+   "2026-01-16",
+   "2026-01-19",
+   "2026-01-20",
+   "2026-01-21",
+   "2026-01-22",
+   "2026-01-23",
+   "2026-01-26",
+   "2026-01-27",
+   "2026-01-28",
+   "2026-01-29",
+   "2026-01-30",
+   "2026-02-02",
+   "2026-02-03",
+   "2026-02-04",
+   "2026-02-05",
+   "2026-02-06",
+   "2026-02-09",
+   "2026-02-10",
+   "2026-02-11",
+   "2026-02-12",
+   "2026-02-13",
+   "2026-02-16",
+   "2026-02-17",
+   "2026-02-18",
+   "2026-02-19",
+   "2026-02-20",
+   "2026-02-23",
+   "2026-02-24",
+   "2026-02-25",
+   "2026-02-26",
+   "2026-02-27",
+   "2026-03-02",
+   "2026-03-03",
+   "2026-03-04",
+   "2026-03-05",
+   "2026-03-06",
+   "2026-03-09",
+   "2026-03-10",
+   "2026-03-11",
+   "2026-03-12",
+   "2026-03-13",
+   "2026-03-16",
+   "2026-03-17",
+   "2026-03-18",
+   "2026-03-19",
+   "2026-03-20",
+   "2026-03-23",
+   "2026-03-24",
+   "2026-03-25",
+   "2026-03-26",
+   "2026-03-27",
+   "2026-03-30",
+   "2026-03-31",
+   "2026-04-01",
+   "2026-04-02",
+   "2026-04-07",
+   "2026-04-08",
+   "2026-04-09",
+   "2026-04-10",
+   "2026-04-13",
+   "2026-04-14",
+   "2026-04-15",
+   "2026-04-16",
+   "2026-04-17",
+   "2026-04-20",
+   "2026-04-21",
+   "2026-04-22",
+   "2026-04-23",
+   "2026-04-24",
+   "2026-04-27",
+   "2026-04-28",
+   "2026-04-29",
+   "2026-04-30",
+   "2026-05-04",
+   "2026-05-05",
+   "2026-05-06",
+   "2026-05-07",
+   "2026-05-08",
+   "2026-05-11",
+   "2026-05-12",
+   "2026-05-13",
+   "2026-05-14",
+   "2026-05-15",
+   "2026-05-18",
+   "2026-05-19",
+   "2026-05-20",
+   "2026-05-21",
+   "2026-05-22",
+   "2026-05-25",
+   "2026-05-26",
+   "2026-05-27",
+   "2026-05-28",
+   "2026-05-29",
+   "2026-06-01",
+   "2026-06-02",
+   "2026-06-03",
+   "2026-06-04",
+   "2026-06-05",
+   "2026-06-08",
+   "2026-06-09",
+   "2026-06-10",
+   "2026-06-11",
+   "2026-06-12",
+   "2026-06-15",
+   "2026-06-16",
+   "2026-06-17",
+   "2026-06-18",
+   "2026-06-19",
+   "2026-06-22",
+   "2026-06-23",
+   "2026-06-24",
+   "2026-06-25",
+   "2026-06-26",
+   "2026-06-29",
+   "2026-06-30",
+   "2026-07-01",
+   "2026-07-02",
+   "2026-07-03",
+   "2026-07-06",
+   "2026-07-07",
+   "2026-07-08",
+   "2026-07-09",
+   "2026-07-10",
+   "2026-07-13",
+   "2026-07-14",
+   "2026-07-15",
+   "2026-07-16",
+   "2026-07-17",
+   "2026-07-20",
+   "2026-07-21",
+   "2026-07-22",
+   "2026-07-23",
+   "2026-07-24",
+   "2026-07-27",
+   "2026-07-28",
+   "2026-07-29",
+   "2026-07-30",
+   "2026-07-31",
+   "2026-08-03",
+   "2026-08-04",
+   "2026-08-05",
+   "2026-08-06",
+   "2026-08-07",
+   "2026-08-10",
+   "2026-08-11",
+   "2026-08-12",
+   "2026-08-13",
+   "2026-08-14",
+   "2026-08-17",
+   "2026-08-18",
+   "2026-08-19",
+   "2026-08-20",
+   "2026-08-21",
+   "2026-08-24",
+   "2026-08-25",
+   "2026-08-26",
+   "2026-08-27",
+   "2026-08-28",
+   "2026-08-31",
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-04",
+   "2026-09-07",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18",
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "c": [
+   632.1,
+   633.2,
+   639.3,
+   645.0,
+   641.8,
+   642.8,
+   644.4,
+   629.3,
+   634.5,
+   652.1,
+   648.3,
+   646.6,
+   637.9,
+   625.7,
+   609.2,
+   582.8,
+   570.0,
+   585.2,
+   595.7,
+   591.4,
+   588.0,
+   589.3,
+   542.8,
+   542.4,
+   546.9,
+   538.3,
+   529.0,
+   536.1,
+   538.2,
+   536.2,
+   535.4,
+   537.7,
+   525.1,
+   524.5,
+   514.2,
+   518.3,
+   527.7,
+   533.9,
+   531.5,
+   554.7,
+   558.0,
+   561.8,
+   553.0,
+   551.6,
+   544.1,
+   520.5,
+   502.2,
+   507.4,
+   505.8,
+   502.2,
+   497.7,
+   504.5,
+   500.3,
+   495.0,
+   473.7,
+   479.0,
+   472.25,
+   468.55,
+   460.25,
+   457.95,
+   466.6,
+   460.75,
+   462.35,
+   458.3,
+   455.75,
+   463.65,
+   463.1,
+   471.1,
+   471.05,
+   466.85,
+   498.85,
+   483.95,
+   483.3,
+   481.75,
+   481.45,
+   481.9,
+   484.05,
+   499.4,
+   490.55,
+   486.0,
+   474.3,
+   475.2,
+   471.65,
+   467.45,
+   454.75,
+   448.45,
+   451.4,
+   444.95,
+   450.95,
+   474.0,
+   478.3,
+   472.7,
+   452.0,
+   453.05,
+   452.3,
+   460.85,
+   455.6,
+   456.25,
+   462.0,
+   473.8,
+   473.55,
+   472.6,
+   477.9,
+   469.2,
+   483.95,
+   480.95,
+   473.05,
+   469.8,
+   475.0,
+   460.85,
+   474.1,
+   479.05,
+   482.45,
+   492.3,
+   487.65,
+   493.2,
+   510.6,
+   512.6,
+   520.3,
+   511.0,
+   505.1,
+   499.25,
+   481.35,
+   483.7,
+   493.0,
+   494.4,
+   495.75,
+   492.3,
+   484.1,
+   481.0,
+   497.95,
+   495.7,
+   491.4,
+   495.8,
+   484.9,
+   492.95,
+   489.9,
+   491.5,
+   482.95,
+   495.8,
+   503.1,
+   495.1,
+   486.85,
+   478.55,
+   474.0,
+   453.55,
+   461.7,
+   466.8,
+   470.3,
+   467.95,
+   473.3,
+   475.15,
+   486.9,
+   485.0,
+   479.7,
+   481.45,
+   480.0,
+   482.45,
+   478.8,
+   464.95,
+   460.0,
+   458.4,
+   446.0,
+   447.75,
+   456.0,
+   443.1,
+   452.5,
+   459.35,
+   450.7,
+   453.8,
+   447.4,
+   458.15,
+   453.3,
+   445.0,
+   439.0,
+   431.05,
+   429.1,
+   431.2,
+   426.55,
+   411.25,
+   406.5,
+   415.3,
+   417.45,
+   406.45,
+   410.95,
+   412.3,
+   402.8,
+   405.5,
+   401.95,
+   396.9,
+   397.1,
+   396.85,
+   398.8,
+   394.6,
+   390.0,
+   379.5,
+   378.55,
+   380.9,
+   385.6,
+   388.45,
+   380.9,
+   380.0,
+   384.5,
+   384.05,
+   389.55,
+   398.3,
+   397.0,
+   390.0,
+   386.75,
+   388.6,
+   387.8,
+   383.0,
+   385.4,
+   388.25,
+   385.0,
+   383.85,
+   387.0,
+   393.65,
+   401.5,
+   416.25,
+   418.65,
+   408.75,
+   402.45,
+   401.0,
+   403.1,
+   404.7,
+   403.45,
+   404.0,
+   393.0,
+   388.1,
+   391.9,
+   381.95,
+   388.8,
+   394.7,
+   391.0,
+   401.05,
+   400.95,
+   395.75,
+   398.0,
+   395.45,
+   398.8,
+   396.65,
+   399.0,
+   395.05,
+   395.85,
+   386.7,
+   388.0,
+   380.55,
+   370.4,
+   357.7,
+   362.95,
+   368.05,
+   369.8,
+   367.5,
+   372.3,
+   373.2,
+   375.5,
+   372.3,
+   370.75,
+   367.45
+  ]
+ },
+ "history": [
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2026-12-28",
+   "median": 368.49,
+   "lo": 350.93,
+   "hi": 386.92,
+   "p_up": 51,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-01-20",
+   "median": 369.89,
+   "lo": 333.66,
+   "hi": 410.07,
+   "p_up": 52,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-03-19",
+   "median": 373.61,
+   "lo": 310.25,
+   "hi": 449.91,
+   "p_up": 54,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-06-18",
+   "median": 379.26,
+   "lo": 290.26,
+   "hi": 495.55,
+   "p_up": 56,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-12-13",
+   "median": 390.81,
+   "lo": 267.26,
+   "hi": 571.48,
+   "p_up": 58,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2028-12-18",
+   "median": 416.26,
+   "lo": 241.5,
+   "hi": 717.49,
+   "p_up": 61,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2029-12-18",
+   "median": 442.95,
+   "lo": 227.14,
+   "hi": 863.79,
+   "p_up": 64,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2031-12-18",
+   "median": 501.57,
+   "lo": 211.54,
+   "hi": 1189.25,
+   "p_up": 68,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-04",
+   "median": 373.64,
+   "lo": 357.23,
+   "hi": 390.81,
+   "p_up": 51,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-26",
+   "median": 375.07,
+   "lo": 340.2,
+   "hi": 413.52,
+   "p_up": 53,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-03-25",
+   "median": 378.84,
+   "lo": 315.77,
+   "hi": 454.51,
+   "p_up": 54,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-06-24",
+   "median": 384.57,
+   "lo": 294.78,
+   "hi": 501.7,
+   "p_up": 56,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-12-17",
+   "median": 396.28,
+   "lo": 271.21,
+   "hi": 579.03,
+   "p_up": 58,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2028-12-22",
+   "median": 422.09,
+   "lo": 245.13,
+   "hi": 726.79,
+   "p_up": 61,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2029-12-24",
+   "median": 449.15,
+   "lo": 230.61,
+   "hi": 874.8,
+   "p_up": 64,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2031-12-24",
+   "median": 508.59,
+   "lo": 214.84,
+   "hi": 1203.96,
+   "p_up": 68,
+   "reason": "기준 종가 368.05 → 373.20 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-05",
+   "median": 375.1,
+   "lo": 359.02,
+   "hi": 391.89,
+   "p_up": 51,
+   "reason": "기준 종가 373.20 → 374.65 반영, 중앙값 +0.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-27",
+   "median": 375.07,
+   "lo": 340.2,
+   "hi": 413.52,
+   "p_up": 53,
+   "reason": "변경 폭 +0.39%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-03-30",
+   "median": 378.84,
+   "lo": 315.77,
+   "hi": 454.51,
+   "p_up": 54,
+   "reason": "변경 폭 +0.39%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-06-25",
+   "median": 384.57,
+   "lo": 294.78,
+   "hi": 501.7,
+   "p_up": 56,
+   "reason": "변경 폭 +0.39%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-12-20",
+   "median": 396.28,
+   "lo": 271.21,
+   "hi": 579.03,
+   "p_up": 58,
+   "reason": "변경 폭 +0.39%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2028-12-28",
+   "median": 422.09,
+   "lo": 245.13,
+   "hi": 726.79,
+   "p_up": 61,
+   "reason": "변경 폭 +0.46%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2029-12-28",
+   "median": 449.15,
+   "lo": 230.61,
+   "hi": 874.8,
+   "p_up": 64,
+   "reason": "변경 폭 +0.46%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2031-12-26",
+   "median": 508.59,
+   "lo": 214.84,
+   "hi": 1203.96,
+   "p_up": 68,
+   "reason": "변경 폭 +0.41%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 373.05,
+   "lo": 367.52,
+   "hi": 378.66,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 373.14,
+   "lo": 366.2,
+   "hi": 380.21,
+   "p_up": 51,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 373.49,
+   "lo": 357.78,
+   "hi": 389.9,
+   "p_up": 51,
+   "reason": "기준 종가 374.65 → 373.05 반영, 중앙값 -0.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-28",
+   "median": 375.07,
+   "lo": 340.2,
+   "hi": 413.52,
+   "p_up": 53,
+   "reason": "변경 폭 -0.04%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-03-31",
+   "median": 378.84,
+   "lo": 315.77,
+   "hi": 454.51,
+   "p_up": 54,
+   "reason": "변경 폭 -0.04%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-06-28",
+   "median": 384.57,
+   "lo": 294.78,
+   "hi": 501.7,
+   "p_up": 56,
+   "reason": "변경 폭 -0.04%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-21",
+   "median": 396.28,
+   "lo": 271.21,
+   "hi": 579.03,
+   "p_up": 58,
+   "reason": "변경 폭 -0.04%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 422.09,
+   "lo": 245.13,
+   "hi": 726.79,
+   "p_up": 61,
+   "reason": "변경 폭 +0.03%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 449.15,
+   "lo": 230.61,
+   "hi": 874.8,
+   "p_up": 64,
+   "reason": "변경 폭 +0.01%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 508.59,
+   "lo": 214.84,
+   "hi": 1203.96,
+   "p_up": 68,
+   "reason": "변경 폭 -0.02%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 371.99,
+   "lo": 356.68,
+   "hi": 387.96,
+   "p_up": 51,
+   "reason": "기준 종가 373.05 → 371.55 반영, 중앙값 -0.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-29",
+   "median": 375.07,
+   "lo": 340.2,
+   "hi": 413.52,
+   "p_up": 53,
+   "reason": "변경 폭 -0.44%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-01",
+   "median": 378.84,
+   "lo": 315.77,
+   "hi": 454.51,
+   "p_up": 54,
+   "reason": "변경 폭 -0.44%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-06-29",
+   "median": 384.57,
+   "lo": 294.78,
+   "hi": 501.7,
+   "p_up": 56,
+   "reason": "변경 폭 -0.44%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-22",
+   "median": 396.28,
+   "lo": 271.21,
+   "hi": 579.03,
+   "p_up": 58,
+   "reason": "변경 폭 -0.44%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 422.09,
+   "lo": 245.13,
+   "hi": 726.79,
+   "p_up": 61,
+   "reason": "변경 폭 -0.40%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 449.15,
+   "lo": 230.61,
+   "hi": 874.8,
+   "p_up": 64,
+   "reason": "변경 폭 -0.42%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 508.59,
+   "lo": 214.84,
+   "hi": 1203.96,
+   "p_up": 68,
+   "reason": "변경 폭 -0.42%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 372.74,
+   "lo": 364.38,
+   "hi": 381.3,
+   "p_up": 51,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-28",
+   "median": 374.17,
+   "lo": 355.92,
+   "hi": 393.35,
+   "p_up": 53,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-03-31",
+   "median": 377.93,
+   "lo": 343.75,
+   "hi": 415.51,
+   "p_up": 54,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-06-28",
+   "median": 383.64,
+   "lo": 333.75,
+   "hi": 440.98,
+   "p_up": 59,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-21",
+   "median": 395.1,
+   "lo": 323.8,
+   "hi": 482.1,
+   "p_up": 61,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 421.37,
+   "lo": 316.55,
+   "hi": 560.9,
+   "p_up": 64,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 448.28,
+   "lo": 315.79,
+   "hi": 636.34,
+   "p_up": 65,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 507.48,
+   "lo": 322.8,
+   "hi": 797.83,
+   "p_up": 69,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 371.19,
+   "lo": 363.06,
+   "hi": 379.51,
+   "p_up": 51,
+   "reason": "기준 종가 372.30 → 370.75 반영, 중앙값 -0.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-29",
+   "median": 374.17,
+   "lo": 355.92,
+   "hi": 393.35,
+   "p_up": 53,
+   "reason": "변경 폭 -0.42%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-01",
+   "median": 377.93,
+   "lo": 343.75,
+   "hi": 415.51,
+   "p_up": 54,
+   "reason": "변경 폭 -0.42%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-06-29",
+   "median": 383.64,
+   "lo": 333.75,
+   "hi": 440.98,
+   "p_up": 59,
+   "reason": "변경 폭 -0.42%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-22",
+   "median": 394.98,
+   "lo": 323.7,
+   "hi": 481.95,
+   "p_up": 61,
+   "reason": "변경 폭 -0.41%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 421.37,
+   "lo": 316.55,
+   "hi": 560.9,
+   "p_up": 64,
+   "reason": "변경 폭 -0.44%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 448.28,
+   "lo": 315.79,
+   "hi": 636.34,
+   "p_up": 65,
+   "reason": "변경 폭 -0.44%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T17:35:21+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 507.48,
+   "lo": 322.8,
+   "hi": 797.83,
+   "p_up": 69,
+   "reason": "변경 폭 -0.42%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-01T01:40:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 367.89,
+   "lo": 359.95,
+   "hi": 376.0,
+   "p_up": 51,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -0.9%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T02:30:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-01",
+   "median": 368.71,
+   "lo": 351.18,
+   "hi": 387.12,
+   "p_up": 52,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T02:30:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-02",
+   "median": 372.66,
+   "lo": 339.25,
+   "hi": 409.36,
+   "p_up": 54,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T01:40:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-06-30",
+   "median": 378.64,
+   "lo": 329.53,
+   "hi": 435.07,
+   "p_up": 59,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T02:30:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-12-23",
+   "median": 396.14,
+   "lo": 324.72,
+   "hi": 483.29,
+   "p_up": 63,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T01:40:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 415.68,
+   "lo": 312.53,
+   "hi": 552.89,
+   "p_up": 64,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -1.4%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T01:40:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 442.33,
+   "lo": 311.77,
+   "hi": 627.57,
+   "p_up": 65,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T01:40:18+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 500.87,
+   "lo": 318.72,
+   "hi": 787.12,
+   "p_up": 69,
+   "reason": "기준 종가 370.75 → 367.45 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 367.8,
+   "lo": 363.25,
+   "hi": 372.41,
+   "p_up": 51,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-01",
+   "median": 368.9,
+   "lo": 358.77,
+   "hi": 379.31,
+   "p_up": 52,
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 369.29에서 -0.1% 옮김"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-02",
+   "median": 373.0,
+   "lo": 353.51,
+   "hi": 393.56,
+   "p_up": 54,
+   "reason": "종목팀 의견 3건을 반영해 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-06-30",
+   "median": 378.51,
+   "lo": 349.63,
+   "hi": 409.77,
+   "p_up": 59,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-12-23",
+   "median": 389.77,
+   "lo": 347.92,
+   "hi": 436.65,
+   "p_up": 61,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 390.17에서 -0.1% 옮김"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 415.26,
+   "lo": 352.82,
+   "hi": 488.75,
+   "p_up": 64,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 415.68에서 -0.1% 옮김"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 441.88,
+   "lo": 361.84,
+   "hi": 539.62,
+   "p_up": 65,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 442.33에서 -0.1% 옮김"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 500.36,
+   "lo": 386.48,
+   "hi": 647.79,
+   "p_up": 69,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 500.87에서 -0.1% 옮김"
+  }
+ ],
+ "track": {
+  "open": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 0.79,
+   "rw_mae": 0.79,
+   "skill": 0.0,
+   "hit": 45.8,
+   "cover": 51.2,
+   "cover10": 19.4,
+   "cover5": 10.6,
+   "near5": 96.4,
+   "near10": 98.6,
+   "near20": 99.8,
+   "near30": 100.0,
+   "say5": 92.1,
+   "say10": 99.0,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 0.391,
+   "enough": true
+  },
+  "close": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 1.36,
+   "rw_mae": 1.36,
+   "skill": -0.002,
+   "hit": 46.0,
+   "cover": 37.2,
+   "cover10": 10.8,
+   "cover5": 5.4,
+   "near5": 85.4,
+   "near10": 98.0,
+   "near20": 99.8,
+   "near30": 100.0,
+   "say5": 82.2,
+   "say10": 98.3,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 0.653,
+   "enough": true
+  },
+  "1w": {
+   "n": 496,
+   "n_eff": 99.2,
+   "mae": 3.26,
+   "rw_mae": 3.23,
+   "skill": -0.007,
+   "hit": 42.3,
+   "cover": 33.3,
+   "cover10": 10.3,
+   "cover5": 5.4,
+   "near5": 49.2,
+   "near10": 79.6,
+   "near20": 97.8,
+   "near30": 99.8,
+   "say5": 46.2,
+   "say10": 77.4,
+   "say20": 97.5,
+   "say30": 99.0,
+   "pin": 1.558,
+   "enough": true
+  },
+  "1m": {
+   "n": 480,
+   "n_eff": 22.9,
+   "mae": 7.33,
+   "rw_mae": 7.18,
+   "skill": -0.02,
+   "hit": 39.8,
+   "cover": 30.8,
+   "cover10": 10.8,
+   "cover5": 4.2,
+   "near5": 23.3,
+   "near10": 47.1,
+   "near20": 75.4,
+   "near30": 88.8,
+   "say5": 23.3,
+   "say10": 44.6,
+   "say20": 76.1,
+   "say30": 91.8,
+   "pin": 3.509,
+   "enough": false
+  },
+  "3m": {
+   "n": 438,
+   "n_eff": 7.0,
+   "mae": 18.18,
+   "rw_mae": 17.38,
+   "skill": -0.046,
+   "hit": 33.8,
+   "cover": 20.1,
+   "cover10": 6.2,
+   "cover5": 3.7,
+   "near5": 7.5,
+   "near10": 16.4,
+   "near20": 33.3,
+   "near30": 49.8,
+   "say5": 13.5,
+   "say10": 26.6,
+   "say20": 50.4,
+   "say30": 69.3,
+   "pin": 8.67,
+   "enough": false
+  },
+  "6m": {
+   "n": 375,
+   "n_eff": 3.0,
+   "mae": 25.06,
+   "rw_mae": 23.07,
+   "skill": -0.086,
+   "hit": 29.9,
+   "cover": 7.5,
+   "cover10": 2.9,
+   "cover5": 1.6,
+   "near5": 2.9,
+   "near10": 4.8,
+   "near20": 8.5,
+   "near30": 23.7,
+   "say5": 9.7,
+   "say10": 19.1,
+   "say20": 37.3,
+   "say30": 53.5,
+   "pin": 11.781,
+   "enough": false
+  },
+  "12m": {
+   "n": 249,
+   "n_eff": 1.0,
+   "mae": 32.07,
+   "rw_mae": 25.69,
+   "skill": -0.249,
+   "hit": 18.5,
+   "cover": 29.3,
+   "cover10": 9.6,
+   "cover5": 4.8,
+   "near5": 6.0,
+   "near10": 14.9,
+   "near20": 28.5,
+   "near30": 38.6,
+   "say5": 7.0,
+   "say10": 13.9,
+   "say20": 27.0,
+   "say30": 39.9,
+   "pin": 15.384,
+   "enough": false
+  }
+ },
+ "sources": [
+  {
+   "n": 1,
+   "name": "Yahoo Finance 일봉",
+   "url": "https://finance.yahoo.com/quote/MC.PA/history"
+  }
+ ],
+ "disclaimer": "AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다."
+}

@@ -1,0 +1,280 @@
+{
+ "id": "2027-01-01-kitchen",
+ "v": 3,
+ "where": "주방",
+ "cast": [
+  {
+   "id": "x0",
+   "title": "지원자 Ellis",
+   "name": "Ellis Marchetti",
+   "look": {
+    "g": "m",
+    "skin": "#f9d9c2",
+    "hair": "#2c3550",
+    "style": "bald",
+    "eyes": "#1f1a18",
+    "eye": "round",
+    "brow": "thick",
+    "mouth": "cat",
+    "face": "round",
+    "h": 1.04,
+    "suit": "#22303f",
+    "pattern": "pinstripe",
+    "vest": false,
+    "tie": "#5a2a5e",
+    "tie_kind": "tie",
+    "shoes": "#17181c",
+    "bottom": "pants",
+    "beard": "stubble",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f7b0a0",
+    "hairpin": null,
+    "glasses": "round",
+    "acc": [
+     "cuff",
+     "watch"
+    ]
+   },
+   "personality": [
+    "사교적",
+    "경쟁적",
+    "눈치 빠름"
+   ],
+   "pid": "x0"
+  },
+  {
+   "id": "c1",
+   "title": "지원자 Verity",
+   "name": "Verity Delacroix",
+   "look": {
+    "g": "f",
+    "skin": "#fde6d6",
+    "hair": "#6e4c31",
+    "style": "long",
+    "eyes": "#3e6b52",
+    "eye": "droopy",
+    "brow": "arched",
+    "mouth": "cat",
+    "face": "long",
+    "h": 1.0,
+    "suit": "#22304a",
+    "pattern": "plain",
+    "vest": false,
+    "tie": "#3a7a8a",
+    "tie_kind": "none",
+    "shoes": "#6b1f2a",
+    "bottom": "pants",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f29aa8",
+    "hairpin": "band",
+    "glasses": "round",
+    "acc": [
+     "earrings",
+     "scarf"
+    ]
+   },
+   "personality": [
+    "느긋함",
+    "겸손함",
+    "수줍음"
+   ],
+   "pid": "c1"
+  },
+  {
+   "id": "c0",
+   "title": "지원자 Delphine",
+   "name": "Delphine Fairfax",
+   "look": {
+    "g": "f",
+    "skin": "#fde6d6",
+    "hair": "#2c3550",
+    "style": "pixie",
+    "eyes": "#6b4a2a",
+    "eye": "sharp",
+    "brow": "soft",
+    "mouth": "small",
+    "face": "soft",
+    "h": 1.05,
+    "suit": "#d9c7e0",
+    "pattern": "check",
+    "vest": false,
+    "tie": "#5a2a5e",
+    "tie_kind": "ribbon",
+    "shoes": "#c99a7a",
+    "bottom": "skirt",
+    "beard": "none",
+    "freckles": false,
+    "mole": false,
+    "blush": "#f4a39a",
+    "hairpin": "ribbon",
+    "glasses": "half",
+    "acc": [
+     "scarf",
+     "watch"
+    ]
+   },
+   "personality": [
+    "수다쟁이",
+    "다정함",
+    "츤데레"
+   ],
+   "pid": "c0"
+  }
+ ],
+ "rounds": [
+  {
+   "t": "2027-01-01T10:33+09:00",
+   "title": "주방 2차 면접",
+   "target": "edu_room",
+   "dur": 16,
+   "actor": "hr_5",
+   "with": [
+    "admin_0",
+    "hr_1",
+    "x0",
+    "c1",
+    "c0"
+   ],
+   "dlg": [
+    [
+     "A",
+     "안녕하세요, 채용 담당 Miru입니다. 혹시... 물 한 잔 먼저 드릴까요?"
+    ],
+    [
+     "A",
+     "주방 면접을 시작하겠습니다. 한 분씩 소개 부탁드립니다."
+    ],
+    [
+     "2",
+     "Ellis Marchetti입니다. 경제학을 전공했고, 첫 일은 글로벌 전략 컨설팅펌 비즈니스 애널리스트, 직전은 글로벌 전략 컨설팅펌 인게이지먼트 매니저입니다."
+    ],
+    [
+     "3",
+     "Verity Delacroix입니다. 조리를 전공했고, 첫 일은 호텔 주방 조리사, 직전은 단체급식 조리사입니다."
+    ],
+    [
+     "4",
+     "안녕하세요, Delphine Fairfax입니다. 직전에는 대기업 구내식당 조리장에 있었습니다. 전공은 조리인데, 일은 현장에서 더 배웠습니다."
+    ],
+    [
+     "0",
+     "삼백 명이 먹습니다. 식단을 짤 때 무엇을 먼저 정합니까?"
+    ],
+    [
+     "2",
+     "인기 있는 메뉴를 자주 내겠습니다."
+    ],
+    [
+     "0",
+     "그렇게 했다가 틀린 적은 없었습니까?"
+    ],
+    [
+     "2",
+     "지금 바로 떠오르는 일은 없습니다."
+    ],
+    [
+     "3",
+     "월요일은 속이 편한 국으로 시작합니다. 사람들이 지쳐 있거든요."
+    ],
+    [
+     "4",
+     "못 드시는 재료부터 뺍니다. 그다음이 맛이고, 그다음이 값입니다."
+    ],
+    [
+     "1",
+     "같이 일한 분들은 본인을 어떤 사람이라고 하던가요?"
+    ],
+    [
+     "2",
+     "단골 이름을 제일 먼저 외우는 사람이라고 하더군요."
+    ],
+    [
+     "3",
+     "손은 빠른데 말은 느리다고들 합니다."
+    ],
+    [
+     "4",
+     "실수하면 숨기지 않고 먼저 말하는 편이라고요."
+    ],
+    [
+     "A",
+     "혹시... 저희에게 궁금한 점 있으세요?"
+    ],
+    [
+     "2",
+     "하루 중 가장 붐비는 때가 언제입니까?"
+    ],
+    [
+     "0",
+     "아침 보고 직전과 점심 직후입니다. 다들 제일 예민할 때이기도 하고요."
+    ],
+    [
+     "A",
+     "오늘 긴 시간 고맙습니다. 결과는 제가 직접 연락드리겠습니다."
+    ]
+   ],
+   "minutes": [
+    "지원 18건 가운데 서류로 6명을 불렀다. 녹화에는 3명만 담았다.",
+    "Ellis Marchetti: 직무 66점, 팀과의 호흡 66점. 경력은 좋으나 이 자리의 질문에 답이 얕았다.",
+    "Verity Delacroix: 직무 94점, 팀과의 호흡 87점. 임원 면접으로 올린다.",
+    "Delphine Fairfax: 직무 93점, 팀과의 호흡 94점. 임원 면접으로 올린다."
+   ]
+  },
+  {
+   "t": "2027-01-01T10:52+09:00",
+   "title": "주방 3차 임원 면접",
+   "target": "vc_office",
+   "dur": 10,
+   "actor": "vc",
+   "with": [
+    "hr_5",
+    "c1",
+    "c0"
+   ],
+   "dlg": [
+    [
+     "0",
+     "주방 최종 후보입니다. 2차 기록은 앞에 두었습니다."
+    ],
+    [
+     "A",
+     "읽었습니다. 저는 두 가지만 묻겠습니다. 왜 여기입니까?"
+    ],
+    [
+     "1",
+     "전 직장은 손님이 날마다 바뀌었습니다. 같은 분들을 매일 뵙는 일을 해 보고 싶었습니다."
+    ],
+    [
+     "2",
+     "지원하기 전에 로비에 한 시간 앉아 있어 봤습니다. 다들 바쁜데 인사는 하고 지나가시더군요."
+    ],
+    [
+     "A",
+     "손님이 크게 언짢아하신 날, 무엇을 합니까?"
+    ],
+    [
+     "1",
+     "먼저 다시 해 드립니다. 이유는 그다음에 여쭙니다."
+    ],
+    [
+     "2",
+     "그날 적어 둡니다. 같은 말이 두 번 나오면 제 방식이 틀린 겁니다."
+    ],
+    [
+     "A",
+     "함께 일해 봅시다. 첫 달은 얼굴과 이름부터 익히세요."
+    ],
+    [
+     "0",
+     "넵! 바로 품의 올리겠습니다."
+    ]
+   ],
+   "minutes": [
+    "부회장 의견: 합격. Verity Delacroix, Delphine Fairfax 외 1명."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-02",
+ "by": "records_2",
+ "files_before": 1563,
+ "files_after": 1563,
+ "bytes_before": 21343831,
+ "bytes_after": 21343831,
+ "removed": 0,
+ "slimmed": 0,
+ "kept": [
+  "예측 원장",
+  "리포트",
+  "이벤트 기록",
+  "실행 기록",
+  "시세 원자료"
+ ]
+}

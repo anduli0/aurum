@@ -1,0 +1,2948 @@
+{
+ "ticker": "JNJ",
+ "name": "존슨앤존슨",
+ "en": "Johnson & Johnson",
+ "exchange": "NYSE",
+ "currency": "USD",
+ "desk": "health",
+ "desk_name": "헬스케어",
+ "senior": "jnj_sr",
+ "team": [
+  "jnj_sr",
+  "jnj_fin",
+  "jnj_biz"
+ ],
+ "head": "head_health",
+ "price": 257.09,
+ "price_date": "2026-12-31",
+ "live": false,
+ "band": 30,
+ "quote_time": "2027-01-01T06:00+09:00",
+ "early": false,
+ "obs": 2513,
+ "tags": [
+  "휴장"
+ ],
+ "horizons": [
+  {
+   "hz": "open",
+   "label": "시가 예측",
+   "status": "휴장"
+  },
+  {
+   "hz": "close",
+   "label": "종가 예측",
+   "status": "휴장"
+  },
+  {
+   "label": "1주",
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "base": 257.09,
+   "median": 257.4,
+   "lo": 254.84,
+   "hi": 259.98,
+   "bands": {
+    "30": [
+     254.84,
+     259.98
+    ],
+    "10": [
+     256.56,
+     258.24
+    ],
+    "5": [
+     256.98,
+     257.82
+    ]
+   },
+   "quant": {
+    "median": 257.4,
+    "p_up": 52
+   },
+   "p_up": 52,
+   "conf": "보통",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 257.41,
+   "band": 30,
+   "near": {
+    "5": [
+     250.96,
+     263.83,
+     67
+    ],
+    "10": [
+     244.53,
+     270.27,
+     95
+    ],
+    "20": [
+     231.66,
+     283.14,
+     99
+    ],
+    "30": [
+     218.79,
+     296.01,
+     99
+    ]
+   },
+   "conf_hit": 59.4,
+   "chg": 0.1,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "1개월",
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 257.09,
+   "median": 258.38,
+   "lo": 253.17,
+   "hi": 263.7,
+   "bands": {
+    "30": [
+     253.17,
+     263.7
+    ],
+    "10": [
+     256.67,
+     260.1
+    ],
+    "5": [
+     257.52,
+     259.24
+    ]
+   },
+   "quant": {
+    "median": 258.38,
+    "p_up": 54
+   },
+   "p_up": 54,
+   "conf": "보통",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 257.96,
+   "band": 30,
+   "near": {
+    "5": [
+     251.92,
+     264.84,
+     36
+    ],
+    "10": [
+     245.46,
+     271.3,
+     66
+    ],
+    "20": [
+     232.54,
+     284.22,
+     94
+    ],
+    "30": [
+     219.62,
+     297.14,
+     99
+    ]
+   },
+   "conf_hit": 61.6,
+   "chg": 0.5,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3개월",
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 257.09,
+   "median": 260.98,
+   "lo": 251.98,
+   "hi": 270.3,
+   "bands": {
+    "30": [
+     251.98,
+     270.3
+    ],
+    "10": [
+     258.01,
+     263.98
+    ],
+    "5": [
+     259.49,
+     262.47
+    ]
+   },
+   "quant": {
+    "median": 260.98,
+    "p_up": 57
+   },
+   "p_up": 57,
+   "conf": "높음",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 260.99,
+   "band": 30,
+   "near": {
+    "5": [
+     254.46,
+     267.5,
+     22
+    ],
+    "10": [
+     247.93,
+     274.03,
+     42
+    ],
+    "20": [
+     234.88,
+     287.08,
+     73
+    ],
+    "30": [
+     221.83,
+     300.13,
+     90
+    ]
+   },
+   "conf_hit": 66.8,
+   "chg": 1.5,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "6개월",
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "base": 257.09,
+   "median": 264.13,
+   "lo": 251.38,
+   "hi": 277.53,
+   "bands": {
+    "30": [
+     251.38,
+     277.53
+    ],
+    "10": [
+     259.9,
+     268.43
+    ],
+    "5": [
+     262.01,
+     266.27
+    ]
+   },
+   "quant": {
+    "median": 264.92,
+    "p_up": 61
+   },
+   "p_up": 60,
+   "conf": "높음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 264.92에서 -0.3% 옮김",
+   "prev_median": 264.93,
+   "band": 30,
+   "near": {
+    "5": [
+     257.53,
+     270.73,
+     15
+    ],
+    "10": [
+     250.92,
+     277.34,
+     30
+    ],
+    "20": [
+     237.72,
+     290.54,
+     56
+    ],
+    "30": [
+     224.51,
+     303.75,
+     76
+    ]
+   },
+   "conf_hit": 75.7,
+   "chg": 2.7,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "12개월",
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 257.09,
+   "median": 270.57,
+   "lo": 252.29,
+   "hi": 290.17,
+   "bands": {
+    "30": [
+     252.29,
+     290.17
+    ],
+    "10": [
+     264.47,
+     276.81
+    ],
+    "5": [
+     267.51,
+     273.67
+    ]
+   },
+   "quant": {
+    "median": 272.99,
+    "p_up": 66
+   },
+   "p_up": 64,
+   "conf": "보통",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 272.99에서 -0.9% 옮김",
+   "prev_median": 274.81,
+   "band": 30,
+   "near": {
+    "5": [
+     263.81,
+     277.33,
+     11
+    ],
+    "10": [
+     257.04,
+     284.1,
+     22
+    ],
+    "20": [
+     243.51,
+     297.63,
+     42
+    ],
+    "30": [
+     229.98,
+     311.16,
+     59
+    ]
+   },
+   "conf_hit": 78.9,
+   "chg": 5.2,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "2년",
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "base": 257.09,
+   "median": 287.78,
+   "lo": 260.5,
+   "hi": 317.91,
+   "bands": {
+    "30": [
+     260.5,
+     317.91
+    ],
+    "10": [
+     278.58,
+     297.28
+    ],
+    "5": [
+     283.15,
+     292.48
+    ]
+   },
+   "quant": {
+    "median": 290.35,
+    "p_up": 68
+   },
+   "p_up": 67,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 290.35에서 -0.9% 옮김",
+   "prev_median": 290.36,
+   "band": 30,
+   "near": {
+    "5": [
+     280.59,
+     294.97,
+     8
+    ],
+    "10": [
+     273.39,
+     302.17,
+     15
+    ],
+    "20": [
+     259.0,
+     316.56,
+     30
+    ],
+    "30": [
+     244.61,
+     330.95,
+     44
+    ]
+   },
+   "conf_hit": 78.9,
+   "chg": 11.9,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3년",
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "base": 257.09,
+   "median": 306.23,
+   "lo": 270.95,
+   "hi": 346.1,
+   "bands": {
+    "30": [
+     270.95,
+     346.1
+    ],
+    "10": [
+     294.25,
+     318.7
+    ],
+    "5": [
+     300.19,
+     312.39
+    ]
+   },
+   "quant": {
+    "median": 308.97,
+    "p_up": 73
+   },
+   "p_up": 72,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 308.97에서 -0.9% 옮김",
+   "prev_median": 308.98,
+   "band": 30,
+   "near": {
+    "5": [
+     298.57,
+     313.89,
+     6
+    ],
+    "10": [
+     290.92,
+     321.54,
+     13
+    ],
+    "20": [
+     275.61,
+     336.85,
+     25
+    ],
+    "30": [
+     260.3,
+     352.16,
+     37
+    ]
+   },
+   "conf_hit": 78.9,
+   "chg": 19.1,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "5년",
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "base": 257.09,
+   "median": 346.76,
+   "lo": 295.94,
+   "hi": 406.3,
+   "bands": {
+    "30": [
+     295.94,
+     406.3
+    ],
+    "10": [
+     329.29,
+     365.15
+    ],
+    "5": [
+     337.93,
+     355.82
+    ]
+   },
+   "quant": {
+    "median": 349.86,
+    "p_up": 79
+   },
+   "p_up": 78,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 349.86에서 -0.9% 옮김",
+   "prev_median": 349.87,
+   "band": 30,
+   "near": {
+    "5": [
+     338.09,
+     355.43,
+     5
+    ],
+    "10": [
+     329.42,
+     364.1,
+     10
+    ],
+    "20": [
+     312.08,
+     381.44,
+     19
+    ],
+    "30": [
+     294.75,
+     398.77,
+     29
+    ]
+   },
+   "conf_hit": 78.9,
+   "chg": 34.9,
+   "status": "미성숙",
+   "called": false,
+   "call": "매수",
+   "actual": null
+  }
+ ],
+ "facts": [
+  "최근 20거래일 종가 수익률 -3.9% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 기준 예측에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 18%, 장기 18%다 [1]. 즉, 짧은 기간의 범위는 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -10.0%, 저점 대비 +25.8% 위치다 [1]."
+ ],
+ "counter": [
+  "종가가 재검토선($245.07~$272.41)을 벗어나면 한 달의 평소 움직임을 넘은 것으로 보고 목표가를 다시 낸다.",
+  "실적 발표일이 기간 안에 들어오면 범위를 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함)."
+ ],
+ "house": {
+  "1m": {
+   "key": "JNJ|1m|2026-12-31|정기|b30",
+   "ticker": "JNJ",
+   "hz": "1m",
+   "label": "1개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 257.09,
+   "median": 258.38,
+   "lo": 253.17,
+   "hi": 263.7,
+   "band": 30,
+   "p_up": 54,
+   "conf": "보통",
+   "sigma": 0.05287,
+   "early": false,
+   "conf_hit": 61.6,
+   "bands": {
+    "30": [
+     253.17,
+     263.7
+    ],
+    "10": [
+     256.67,
+     260.1
+    ],
+    "5": [
+     257.52,
+     259.24
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 257.96,
+   "views": [
+    {
+     "id": "head_health",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 70.89,
+     "q": 0.975,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "한 달 뒤 오를 확률 54%로 동전 던지기에 가깝다"
+    },
+    {
+     "id": "jnj_sr",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 58.21,
+     "q": 1.0,
+     "why": [],
+     "reason": "상승 확률 54%, 종가 257.09가 매물대 위라 기준에 동의"
+    },
+    {
+     "id": "jnj_fin",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 38.53,
+     "q": 0.979,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "하위 1% 충격 -11.5%로 얕고 한 달 상승 확률 54%에 동의"
+    },
+    {
+     "id": "jnj_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 34.01,
+     "q": 1.0,
+     "why": [],
+     "reason": "닮은 과거 20번 중 10번 상승, 가운데 값 +0.6%라 54%에 동의"
+    }
+   ],
+   "quant": {
+    "median": 258.38,
+    "p_up": 54
+   },
+   "baseline": {
+    "median": 258.38,
+    "p_up": 54
+   }
+  },
+  "3m": {
+   "key": "JNJ|3m|2026-12-31|정기|b30",
+   "ticker": "JNJ",
+   "hz": "3m",
+   "label": "3개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 257.09,
+   "median": 260.98,
+   "lo": 251.98,
+   "hi": 270.3,
+   "band": 30,
+   "p_up": 57,
+   "conf": "높음",
+   "sigma": 0.09105,
+   "early": false,
+   "conf_hit": 66.8,
+   "bands": {
+    "30": [
+     251.98,
+     270.3
+    ],
+    "10": [
+     258.01,
+     263.98
+    ],
+    "5": [
+     259.49,
+     262.47
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 260.99,
+   "views": [
+    {
+     "id": "head_health",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 70.89,
+     "q": 0.975,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "의약품 회수 0건은 안심거리지만 주가를 올릴 재료는 아니다"
+    },
+    {
+     "id": "jnj_sr",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 58.21,
+     "q": 1.0,
+     "why": [],
+     "reason": "섹터 -5.8%는 섹터 몫, 닮은 과거 20번 중 10번 상승"
+    },
+    {
+     "id": "jnj_fin",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 38.53,
+     "q": 0.979,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "9월 분기 매출 254억 달러로 6% 증가, 움직일 근거 부족"
+    },
+    {
+     "id": "jnj_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 34.01,
+     "q": 1.0,
+     "why": [],
+     "reason": "섹터 20거래일 -3.9%는 섹터 몫, FDA 회수 0건이라 기울이지 않음"
+    }
+   ],
+   "quant": {
+    "median": 260.98,
+    "p_up": 57
+   },
+   "baseline": {
+    "median": 260.98,
+    "p_up": 57
+   }
+  },
+  "12m": {
+   "key": "JNJ|12m|2026-12-31|정기|b30",
+   "ticker": "JNJ",
+   "hz": "12m",
+   "label": "12개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 257.09,
+   "median": 270.57,
+   "lo": 252.29,
+   "hi": 290.17,
+   "band": 30,
+   "p_up": 64,
+   "conf": "보통",
+   "sigma": 0.18149,
+   "early": false,
+   "conf_hit": 78.9,
+   "bands": {
+    "30": [
+     252.29,
+     290.17
+    ],
+    "10": [
+     264.47,
+     276.81
+    ],
+    "5": [
+     267.51,
+     273.67
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 272.99에서 -0.9% 옮김",
+   "prev_median": 274.81,
+   "views": [
+    {
+     "id": "head_health",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 70.89,
+     "q": 0.975,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "12개월 오를 확률 66%에 동의한다. 더 얹을 근거는 없다"
+    },
+    {
+     "id": "jnj_sr",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -1.01,
+     "w": 53.56,
+     "q": 0.92,
+     "why": [
+      "친한 사이(존슨앤존슨 재무 담당 애널리스트)와 같은 방향이라 낮춰 봄"
+     ],
+     "reason": "영업현금 245억<순이익 268억, 채권 16% 증가 원인 미확인"
+    },
+    {
+     "id": "jnj_fin",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.91,
+     "w": 35.46,
+     "q": 0.901,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄",
+      "친한 사이(존슨앤존슨 수석)와 같은 방향이라 낮춰 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "영업현금흐름 245억이 순이익 268억 달러 미달, 채권 16% 증가"
+    },
+    {
+     "id": "jnj_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 34.01,
+     "q": 1.0,
+     "why": [],
+     "reason": "연구개발비 매출의 15.6%, 자사주 60억 달러로 66%에 이견 없음"
+    }
+   ],
+   "quant": {
+    "median": 272.99,
+    "p_up": 66
+   },
+   "baseline": {
+    "median": 272.99,
+    "p_up": 66
+   }
+  }
+ },
+ "dossier": [
+  {
+   "item": "회계",
+   "state": "확인",
+   "note": "영업현금흐름 245억 달러, 순이익 268억 달러. 이익보다 현금이 덜 들어왔다. 매출채권은 16% 늘었다(매출은 6% 늘었다).",
+   "links": []
+  },
+  {
+   "item": "재무",
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 942억 달러, 전년보다 6% 늘었다. 영업이익률 27.2%(전년 23.9%). 순차입금 282억 달러.",
+   "links": []
+  },
+  {
+   "item": "미시 Risk·시나리오",
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -25.9%, 하위 1% 충격은 -11.5%다. 규제·소송 보도 2건.",
+   "links": [
+    {
+     "at": "2026-12-23T21:02+00:00",
+     "source": "PrimeXBT",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWng0MVhiNmxQclRVb3lsU2JvOG9UdW01M1JpMDViQU5EYXVILV9qWXc1WDY1eFlRc0VOQUtTTGloa3QtR0FnVE5qRnQ4ZlpMSXZ5VWZmVzNmOWNWY1hBLU5reWtlNHYwSUdZb01Ya1BWWmJVOUhXQlRsM0xHRnlRRjktN09FekJ4VXRLZV9NZEI5NUg3dm9B?oc=5"
+    },
+    {
+     "at": "2026-12-22T08:00+00:00",
+     "source": "Seeking Alpha",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTWExcTVteXN5REVpM1ZLMUpJS3pOZHlPcEtoNjZyaEJqVE5jTjlQTlp4dVROQm9kemlOYkh0X1AwWHZLaXhUZGVvWGFNVk1GdS1xVm5mSkNsV2lyZGdNaHdCcVh1blhvdG5ad19IN2FzalRSb183Uk5PWVdsOXhQQnhqRHA4OTg5U3ZhNTJLWGp0V2dTN1BkN2Fpd25XdURTOGdya3c5VGNCTVBVYTQxUjlwaGlkTUhl?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "오너 활동",
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 60억 달러. 최근 14일 관련 보도 1건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-23T08:00+00:00",
+     "source": "AktienCheck.de",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9aeV9qd3ZDa3Q2ZEJjUGFNWDlPQU5VdFY0cVhlY0kwZFV2dmlFSkVOc1pEWjFnX2lOZ2ZNNUprUjRzc2NheXNxR2xzWHhwQ2EzUDlkVkN3VFZmemxLNm1Ka25ET2tqLUUzSlE?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "신기술·산업",
+   "state": "확인",
+   "note": "연구개발비 147억 달러, 매출의 15.6%. 최근 14일 관련 보도 6건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-29T22:22+00:00",
+     "source": "TIKR.com",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQQkJ1NUVDTU9JUmlxVkszRzhIV3hBSDFPYW1QUG9lSlJFdzhWY2w4UkpTa1hpWGFvR2tRWG9HZDc3amdIVFVOVHdCaFE1OHB5Y3pvUlVPYjU2ck83RVpjWmZqWmZaMlRGNXFLZnppajRJMUJvV0JPelF3SXZ1VzlFTV9ya3d0VllhZTA4aG96TFBLREt2c1pMd2ZQTS04ZFRjdVFfYnl2YjJiUzRNLWhicFQ2U0tmVVNQeWRaWGlYdGxzU0ZWUTNkbEpxSWN2T3c?oc=5"
+    },
+    {
+     "at": "2026-12-29T00:30+00:00",
+     "source": "Moomoo",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcDdPT0czRDVuSDdFRDZBNlRJVTJIWFBfaXdNTDg3ZmJnNEVmcDBXVUlCX2lITEs3X1J4bHM2YzhzNDNreEhWY1hlWVBaSkFYZndXb3k1bktySEVNNFpnVkV0eF9vX01LaEF1NTdWQWNHUWZlQnhUa3YtVTFCdzJIaUdtVFcyX2FvOTRlOXg4VkFNeVFHNE9aWmlOMHFJLUczUE5zclF2YlNjQQ?oc=5"
+    },
+    {
+     "at": "2026-12-28T21:32+00:00",
+     "source": "The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNc2Z0UkpraXhKclMtbUNXU0VkUWRCRGZtZGx0YUMxZ2JyUEUzaVZEaXFHS1NKeWphVEVNWWUzZDYzelJsMlZUUUhJYzV0ZTlzNmpCWnBMRFBCU18xWG5yRzNMRWhMWEFKUkhTem1XWks3TGhGbnlDdDU1Qng2XzdFRGZHUlZTaTVkSS03UUVCNjBlS3RBeTg1UExQcW1GaVhReXhWeE9ISDB2RWZs?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "가이던스와 실적",
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 254억 달러, 1년 전보다 6% 늘었다. 최근 14일 관련 보도 4건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-29T22:22+00:00",
+     "source": "TIKR.com",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQQkJ1NUVDTU9JUmlxVkszRzhIV3hBSDFPYW1QUG9lSlJFdzhWY2w4UkpTa1hpWGFvR2tRWG9HZDc3amdIVFVOVHdCaFE1OHB5Y3pvUlVPYjU2ck83RVpjWmZqWmZaMlRGNXFLZnppajRJMUJvV0JPelF3SXZ1VzlFTV9ya3d0VllhZTA4aG96TFBLREt2c1pMd2ZQTS04ZFRjdVFfYnl2YjJiUzRNLWhicFQ2U0tmVVNQeWRaWGlYdGxzU0ZWUTNkbEpxSWN2T3c?oc=5"
+    },
+    {
+     "at": "2026-12-29T08:00+00:00",
+     "source": "StockInvest.us",
+     "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5UckRiODRCT3FXSlFOMm1GV244RHFETXAzODBJN3p3RlRWMmQ5OUZJb3VHZ1JYN1BoSXFSdTc4ZE0wNmQwV0ww?oc=5"
+    },
+    {
+     "at": "2026-12-22T08:00+00:00",
+     "source": "AktienCheck.de",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9fT3FQaXF4bGpPeUJTcTVieEZQZGktUTVQN0hBaElHek9nMDNNRXNUQVF0LXVOMUdmOE5jVzVkdjczSjdjVGNOcnNMZmVkeGRTaE15cGpQeWc3MmQxY1dma0JURHFSNUtvVkM0YVJ6a1FtZ2xiVERrZQ?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "공시·트렌드",
+   "state": "확인",
+   "note": "회사와 당국이 최근 30일 동안 직접 낸 발표와 기록은 17건이고, 가장 최근 것은 12월 28일 존슨앤드존슨에서 나왔다.",
+   "links": [
+    {
+     "at": "2026-12-28",
+     "source": "존슨앤드존슨",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Completes-Acquisition-of-Ollin-Biosciences-Strengthening-Ophthalmology-Pipeline/default.aspx"
+    },
+    {
+     "at": "2026-12-28",
+     "source": "미국 임상시험 등록처",
+     "url": "https://clinicaltrials.gov/study/NCT06852222"
+    },
+    {
+     "at": "2026-12-22",
+     "source": "미국 임상시험 등록처",
+     "url": "https://clinicaltrials.gov/study/NCT05550532"
+    }
+   ]
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인",
+   "note": "2026년 3분기 매출은 254억 달러로 5.9% 늘었다. 환율을 빼면 신약 부문이 7.9%, 의료기기가 2.5% 늘었고, 스텔라라 감소가 신약 성장률을 약 6.9%포인트 깎았다. 탈크 소송 합의 비용 등으로 주당순이익은 0.09 달러에 그쳤다. 성장은 신약이 끌고 의료기기는 더디다. 스텔라라는 남은 매출이 작아진 만큼 앞으로 깎을 폭도 작아져 신약 성장률은 더 오를 여지가 있다. 다만 의료기기가 다음 분기에도 이 속도면 회사 전체 목표가 무거워진다. 3분기 트렘피야 매출은 24억 달러로 1년 전 14.2억 달러에서 68.3% 늘었다. 같은 기간 스텔라라는 15.7억 달러에서 7.2억 달러로 54.4% 줄었다. 면역 부문 전체는 1.3% 늘었다. 트렘피야가 늘린 금액이 스텔라라가 잃은 금액을 넘어섰다. 옛 주력 약의 빈자리를 새 주력 약이 메운 첫 그림이라 앞으로는 면역 부문이 성장에 보탬이 된다. 트렘피야 증가세가 스텔라라 감소보다 먼저 꺾이면 이 판단은 바뀐다.",
+   "links": [
+    {
+     "at": "2026-10-13",
+     "source": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx"
+    },
+    {
+     "at": "2026-10-13",
+     "source": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx"
+    }
+   ]
+  },
+  {
+   "item": "신약과 임상",
+   "state": "확인",
+   "note": "FDA 가 탈베이와 다잘렉스 파스프로를 함께 쓰는 요법을 한 번 이상 치료받은 다발골수종 환자에게 승인했다. 864명이 참여한 3상에서 병이 나빠지거나 숨질 위험이 기존 요법보다 크게 낮았다. 가장 많이 팔리는 다잘렉스에 새 약을 묶어 더 이른 환자에게 쓰는 전략이 허가로 이어졌다. 다잘렉스 뒤를 이을 약으로 처방을 옮겨 둘 길이 넓어진 셈이다. 면역 과잉 반응을 지켜봐야 하는 약이라 큰 병원 밖으로 퍼지지 못하면 매출은 늦게 온다. J&J 와 브리스톨 마이어스 스퀴브가 함께 개발하는 먹는 혈전 예방약 밀벡시안이 12,000명 넘게 참여한 3상에서 뇌졸중 재발을 뜻있게 줄이지 못했다. 같은 계열의 바이엘 약은 이미 FDA 승인을 받았고, 심방세동 시험 결과는 2027년 1분기에 나온다. 심혈관 쪽 새 기둥 하나가 크게 흔들렸다. 심방세동 시험까지 실패하면 이 약의 매출 기대는 지우는 것이 맞고, 성공하면 되살아난다. 면역과 암 쪽 기둥은 그대로라 회사 전체 성장 그림을 바꿀 정도는 아니라고 본다.",
+   "links": [
+    {
+     "at": "2026-12-10",
+     "source": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-receives-FDA-approval-for-TALVEY-talquetamab-tgvs-plus-DARZALEX-FASPRO-daratumumab-and-hyaluronidase-fihj-the-first-and-only-GPRC5D-targeted-regimen-as-early-as-second-line-relapsed-or-refractory-multiple-myeloma/default.aspx"
+    },
+    {
+     "at": "2026-12-14",
+     "source": "BioSpace",
+     "url": "https://www.biospace.com/drug-development/bms-milvexian-suffers-stunning-stroke-failure-clouding-growth-picture"
+    }
+   ]
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인",
+   "note": "회사는 2027년 매출이 환율을 빼고 5-6% 늘고, 2026~2032년에는 해마다 평균 7-9% 늘 것으로 봤다. 2029년에는 두 자릿수 성장을 기대한다. 다잘렉스, 트렘피야, 이코트로키냐, 라만타미그는 각각 최대 연 매출 150억 달러를 넘을 수 있다고 했다. 내년보다 그 뒤가 더 빠르다는 약속이라, 믿음의 근거는 이미 팔리는 트렘피야와 막 팔기 시작한 이코트로키냐다. 라만타미그는 아직 승인 전이니 덜어 놓고 봐야 한다. 이코트로키냐 처방이 내년에 주춤하면 뒤쪽 숫자부터 깎인다. 미국 정부가 메디케어 약값 협상 결과를 발표했다. J&J 의 전립선암 약 얼리다는 30일분이 14,253 달러에서 7,004 달러로 51% 낮아지고 2028년부터 적용된다. 2025년 메디케어가 이 약에 쓴 돈은 2,076,066,000 달러였다. 수요가 늘어도 값은 정부가 깎는다는 뜻이다. 이 약은 지금 성장에 보태는 쪽이지만 협상 값이 적용되는 해부터는 짐이 된다. 해마다 협상 대상이 늘기 때문에 다음 명단에 더 큰 약이 오르는지를 보고 장기 매출 전망을 고쳐야 한다.",
+   "links": [
+    {
+     "at": "2026-12-08",
+     "source": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-outlines-strategy-for-accelerating-growth-and-innovation/default.aspx"
+    },
+    {
+     "at": "2026-11",
+     "source": "미국 메디케어·메디케이드 서비스센터",
+     "url": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf"
+    }
+   ]
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인",
+   "note": "암스테르담대 의료센터 혈액내과 교수는 라만타미그를 쓴 새 환자 21명 모두에게서 남은 암세포가 잡히지 않은 것을 두고 전례가 없다고 말했다. 다만 환자 대부분이 심한 부작용을 겪었고, 2명은 피부 발진 때문에 약을 끊었다. 의사들의 기대가 큰 약이지만 환자 수가 적고 지켜본 기간도 짧다. 발진을 줄이려고 함께 쓰던 약을 빼는 다음 시험에서 효과가 유지되고 중단이 줄어야 회사가 말하는 매출을 믿을 수 있다. 3분기 설명회 취재에 따르면 먹는 건선약 이코트로키냐를 시작한 환자는 약 20,000명, 처방한 의료진은 약 9,000명이다. 회사는 매출을 따로 밝히지 않았고, 투자자들은 새 약의 기여가 작다며 아쉬워했다. 처방하는 의료진이 빨리 늘어난 것은 먹는 약을 기다린 환자가 있었다는 신호다. 다만 회사가 준 숫자이고 무료로 준 약이 얼마나 섞였는지 모른다. 회사가 매출을 따로 밝히기 시작하면 그때 기대를 올려도 늦지 않다.",
+   "links": [
+    {
+     "at": "2026-12-23",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html"
+    },
+    {
+     "at": "2026-10-13",
+     "source": "BioSpace",
+     "url": "https://www.biospace.com/j-js-innovative-medicines-carried-q3-as-medtech-disappoints-but-newer-medicines-absent"
+    }
+   ]
+  },
+  {
+   "item": "경쟁",
+   "state": "확인",
+   "note": "이코트로키냐는 건선성 관절염 3상에서 환자 58%가 증상이 20% 이상 나아져 가짜 약 41%를 앞섰다. 증권사 BMO 는 가짜 약과의 차이가 17%로 애브비 스카이리지의 23%에 못 미친다며, 효과보다 편리함이 처방을 이끌 것으로 봤다. 이코트로키냐는 스카이리지를 쓰는 환자를 빼앗기보다 주사를 싫어하는 환자를 새로 데려오는 약에 가깝다. 시장이 커지면 둘 다 자라지만, 관절염까지 겹친 환자는 애브비가 지킬 가능성이 높다. 서로 다른 시험을 견준 것이라 직접 비교 결과가 나오면 다시 본다. 수술 로봇 1위 인튜이티브는 3분기 매출이 30.5억 달러로 22% 늘었다. 다빈치로 한 수술은 약 14% 늘었고, 새로 들여놓은 다빈치는 546대로 1년 전 427대보다 많았다. 병원에 깔린 다빈치는 모두 12,094대다. J&J 는 올해 첫 수술 로봇 오타바를 미국에서 허가받았지만, 상대는 이미 병원에 깔려 있고 지금도 빠르게 늘고 있다. 의사가 손에 익은 장비를 바꾸는 데는 시간이 걸려 당분간 매출 보탬은 작다고 본다. 큰 병원 묶음이 오타바를 여러 대 들이면 생각을 바꾼다.",
+   "links": [
+    {
+     "at": "2026-11-09",
+     "source": "BioSpace",
+     "url": "https://www.biospace.com/drug-development/j-j-and-protagonists-icotyde-improves-psoriatic-arthritis-but-abbvies-skyrizi-likely-to-reign"
+    },
+    {
+     "at": "2026-10-20",
+     "source": "Intuitive(BioSpace 게재)",
+     "url": "https://www.biospace.com/press-releases/intuitive-announces-third-quarter-2026-earnings"
+    }
+   ]
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인",
+   "note": "J&J 가 눈 질환 신약 회사 올린 바이오사이언스를 22억 달러에 사들였다. 황반변성을 겨냥한 3상 단계 약 OLN324 를 얻는 대신, 조정 주당순이익이 2026년에 약 0.90 달러, 2027년에 0.07 달러 줄어든다. 경영진은 눈앞의 이익을 깎더라도 다음 약을 사는 쪽을 골랐다. 현금을 잘 버는 회사라 감당할 수 있지만, 이런 인수가 해마다 이어지면 일회성이라고 보기 어렵다. 황반변성은 강한 약이 이미 있는 시장이라 3상 비교 결과가 값을 정한다. 의료기기 부문을 이끌던 팀 슈미드가 물러난다. 2027년 1월 4일부터 수술, 심혈관, 시력 사업 책임자가 두아토 최고경영자에게 바로 보고하고, 최고재무책임자 조 울크는 경영위원회 부의장을 함께 맡는다. 더딘 의료기기를 최고경영자가 직접 챙기겠다는 뜻으로 읽는다. 결정은 빨라지겠지만 수술 로봇을 막 내놓고 정형외과를 떼어 내는 때에 책임자가 비는 것은 부담이다. 심혈관과 수술 성장률이 다음 두세 분기 안에 오르는지로 판단한다.",
+   "links": [
+    {
+     "at": "2026-12-28",
+     "source": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Completes-Acquisition-of-Ollin-Biosciences-Strengthening-Ophthalmology-Pipeline/default.aspx"
+    },
+    {
+     "at": "2026-12-14",
+     "source": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Executive-Committee-Retirements-and-Appointments/default.aspx"
+    }
+   ]
+  },
+  {
+   "item": "산업 동향",
+   "state": "확인",
+   "note": "최근 14일 헬스케어 산업 보도 72건 가운데 어조가 밝은 것은 8건, 어두운 것은 13건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 15%입니다.",
+   "links": []
+  },
+  {
+   "item": "섹터 위치",
+   "state": "확인",
+   "note": "헬스케어 섹터는 20거래일 동안 평균 -5.8% 움직여 S&P 500보다 4.0%p 뒤졌습니다. 다섯 섹터 가운데 4번째이고, 3종목 중 0종목이 50일 평균 위에 있습니다.",
+   "links": []
+  },
+  {
+   "item": "차트·거래량",
+   "state": "확인",
+   "note": "존슨앤존슨의 종가는 200일 평균보다 +1.5%, 50일 평균보다 -3.9% 떨어져 있습니다. 이동평균이 서로 엇갈린 상태입니다. 존슨앤존슨에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 253.48~256.70이고 전체 거래량의 17%가 여기서 오갔습니다. 지금 종가 257.09는 그 위에 있습니다. 존슨앤존슨의 마지막 거래일 거래량은 20일 평균의 0.7배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.00배입니다.",
+   "links": []
+  },
+  {
+   "item": "계량 신호",
+   "state": "확인",
+   "note": "존슨앤존슨의 지금(20일 수익률 -3.9%, 60일 수익률 +0.9%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 10번이고 가운데 값은 +1.1%였습니다. 존슨앤존슨을 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +29%, 그냥 들고 있었으면 +79%였습니다. 규칙이 시장에 들어가 있던 날은 63%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "links": []
+  },
+  {
+   "item": "ClinicalTrials.gov",
+   "state": "확인",
+   "note": "지금 참가자를 모집 중인 존슨앤존슨 주관 임상시험은 91건이다.",
+   "links": [
+    {
+     "at": "",
+     "source": "ClinicalTrials.gov · 미국 국립보건원(NIH)",
+     "url": "https://clinicaltrials.gov/search?lead=Janssen&aggFilters=status%3Arec"
+    }
+   ]
+  },
+  {
+   "item": "연방관보",
+   "state": "확인",
+   "note": "최근 60일 미국 연방관보에 처방약 가격 관련 문서가 19건 실렸다. 가장 최근 것은 2026-12-28자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26306/agency-information-collection-activities-submission-for-omb-review-comment-request"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 다잘렉스(다라투무맙) 문서를 최근 4주 동안 본 횟수는 2,209회로, 한 해 전 같은 4주보다 12% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 25%p 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Daratumumab"
+    }
+   ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": [
+    {
+     "part": "sells",
+     "at": "2026-10-13",
+     "fact": "2026년 3분기 매출은 254억 달러로 5.9% 늘었다. 환율을 빼면 신약 부문이 7.9%, 의료기기가 2.5% 늘었고, 스텔라라(J&J의 건선 등 면역 질환 주사) 감소가 신약 성장률을 약 6.9%포인트 깎았다. 탈크 소송 합의 비용 등으로 주당순이익은 0.09 달러에 그쳤다.",
+     "read": "성장은 신약이 끌고 의료기기는 더디다. 스텔라라는 남은 매출이 작아진 만큼 앞으로 깎을 폭도 작아져 신약 성장률은 더 오를 여지가 있다. 다만 의료기기가 다음 분기에도 이 속도면 회사 전체 목표가 무거워진다.",
+     "name": "2026년 3분기 실적 발표",
+     "publisher": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "96e57a31897a",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "sells",
+     "at": "2026-10-13",
+     "fact": "3분기 트렘피야(J&J의 건선 치료 주사) 매출은 24억 달러로 1년 전 14.2억 달러에서 68.3% 늘었다. 같은 기간 스텔라라는 15.7억 달러에서 7.2억 달러로 54.4% 줄었다. 면역 부문 전체는 1.3% 늘었다.",
+     "read": "트렘피야가 늘린 금액이 스텔라라가 잃은 금액을 넘어섰다. 옛 주력 약의 빈자리를 새 주력 약이 메운 첫 그림이라 앞으로는 면역 부문이 성장에 보탬이 된다. 트렘피야 증가세가 스텔라라 감소보다 먼저 꺾이면 이 판단은 바뀐다.",
+     "name": "2026년 3분기 제품별 매출표",
+     "publisher": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "0fccb1c182e9",
+     "grade": "원문",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "신약과 임상",
+   "items": [
+    {
+     "part": "tech",
+     "at": "2026-12-10",
+     "fact": "FDA 가 탈베이(J&J의 다발골수종 치료 주사)와 다잘렉스 파스프로(다잘렉스를 피부 아래에 놓게 바꾼 주사)를 함께 쓰는 요법을 한 번 이상 치료받은 다발골수종(뼈속 형질세포에 생기는 혈액암) 환자에게 승인했다. 864명이 참여한 3상(약이 듣는지 많은 환자로 확인하는 마지막 시험 단계)에서 병이 나빠지거나 숨질 위험이 기존 요법보다 크게 낮았다.",
+     "read": "가장 많이 팔리는 다잘렉스에 새 약을 묶어 더 이른 환자에게 쓰는 전략이 허가로 이어졌다. 다잘렉스 뒤를 이을 약으로 처방을 옮겨 둘 길이 넓어진 셈이다. 면역 과잉 반응을 지켜봐야 하는 약이라 큰 병원 밖으로 퍼지지 못하면 매출은 늦게 온다.",
+     "name": "탈베이와 다잘렉스 병용 FDA 승인",
+     "publisher": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-receives-FDA-approval-for-TALVEY-talquetamab-tgvs-plus-DARZALEX-FASPRO-daratumumab-and-hyaluronidase-fihj-the-first-and-only-GPRC5D-targeted-regimen-as-early-as-second-line-relapsed-or-refractory-multiple-myeloma/default.aspx",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "af5d864e4631",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "tech",
+     "at": "2026-12-14",
+     "fact": "J&J 와 브리스톨 마이어스 스퀴브(암과 심장 약을 파는 미국 제약사)가 함께 개발하는 먹는 혈전 예방약 밀벡시안(J&J와 브리스톨이 함께 개발하는 먹는 혈전 예방약)이 12,000명 넘게 참여한 3상에서 뇌졸중 재발을 뜻있게 줄이지 못했다. 같은 계열의 바이엘(약과 농약을 함께 파는 독일 회사) 약은 이미 FDA 승인을 받았고, 심방세동(심장이 불규칙하게 뛰어 혈전이 생기기 쉬운 병) 시험 결과는 2027년 1분기에 나온다.",
+     "read": "심혈관 쪽 새 기둥 하나가 크게 흔들렸다. 심방세동 시험까지 실패하면 이 약의 매출 기대는 지우는 것이 맞고, 성공하면 되살아난다. 면역과 암 쪽 기둥은 그대로라 회사 전체 성장 그림을 바꿀 정도는 아니라고 본다.",
+     "name": "밀벡시안 뇌졸중 3상 실패",
+     "publisher": "BioSpace",
+     "url": "https://www.biospace.com/drug-development/bms-milvexian-suffers-stunning-stroke-failure-clouding-growth-picture",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "10db5005c8e2",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": [
+    {
+     "part": "demand",
+     "at": "2026-12-08",
+     "fact": "회사는 2027년 매출이 환율을 빼고 5-6% 늘고, 2026~2032년에는 해마다 평균 7-9% 늘 것으로 봤다. 2029년에는 두 자릿수 성장을 기대한다. 다잘렉스, 트렘피야, 이코트로키냐(J&J가 승인받은 먹는 건선 치료약), 라만타미그(J&J가 시험 중인 다발골수종 주사)는 각각 최대 연 매출 150억 달러를 넘을 수 있다고 했다.",
+     "read": "내년보다 그 뒤가 더 빠르다는 약속이라, 믿음의 근거는 이미 팔리는 트렘피야와 막 팔기 시작한 이코트로키냐다. 라만타미그는 아직 승인 전이니 덜어 놓고 봐야 한다. 이코트로키냐 처방이 내년에 주춤하면 뒤쪽 숫자부터 깎인다.",
+     "name": "기업설명회 장기 전망 발표",
+     "publisher": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-outlines-strategy-for-accelerating-growth-and-innovation/default.aspx",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "aa47729afc09",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "demand",
+     "at": "2026-11",
+     "fact": "미국 정부가 메디케어(미국의 고령자 공공 의료보험) 약값 협상 결과를 발표했다. J&J 의 전립선암 약 얼리다(J&J의 먹는 전립선암 치료약)는 30일분이 14,253 달러에서 7,004 달러로 51% 낮아지고 2028년부터 적용된다. 2025년 메디케어가 이 약에 쓴 돈은 2,076,066,000 달러였다.",
+     "read": "수요가 늘어도 값은 정부가 깎는다는 뜻이다. 이 약은 지금 성장에 보태는 쪽이지만 협상 값이 적용되는 해부터는 짐이 된다. 해마다 협상 대상이 늘기 때문에 다음 명단에 더 큰 약이 오르는지를 보고 장기 매출 전망을 고쳐야 한다.",
+     "name": "메디케어 협상 약값 자료",
+     "publisher": "미국 메디케어·메디케이드 서비스센터",
+     "url": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "e3d84f349fb7",
+     "grade": "원문",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "고객 반응",
+   "items": [
+    {
+     "part": "people",
+     "at": "2026-12-23",
+     "fact": "암스테르담대 의료센터 혈액내과 교수는 라만타미그를 쓴 새 환자 21명 모두에게서 남은 암세포가 잡히지 않은 것을 두고 전례가 없다고 말했다. 다만 환자 대부분이 심한 부작용을 겪었고, 2명은 피부 발진 때문에 약을 끊었다.",
+     "read": "의사들의 기대가 큰 약이지만 환자 수가 적고 지켜본 기간도 짧다. 발진을 줄이려고 함께 쓰던 약을 빼는 다음 시험에서 효과가 유지되고 중단이 줄어야 회사가 말하는 매출을 믿을 수 있다.",
+     "name": "라만타미그에 대한 의사와 환자의 말",
+     "publisher": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "a73f20085dab",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "people",
+     "at": "2026-10-13",
+     "fact": "3분기 설명회 취재에 따르면 먹는 건선약 이코트로키냐를 시작한 환자는 약 20,000명, 처방한 의료진은 약 9,000명이다. 회사는 매출을 따로 밝히지 않았고, 투자자들은 새 약의 기여가 작다며 아쉬워했다.",
+     "read": "처방하는 의료진이 빨리 늘어난 것은 먹는 약을 기다린 환자가 있었다는 신호다. 다만 회사가 준 숫자이고 무료로 준 약이 얼마나 섞였는지 모른다. 회사가 매출을 따로 밝히기 시작하면 그때 기대를 올려도 늦지 않다.",
+     "name": "3분기 실적과 새 약에 대한 반응",
+     "publisher": "BioSpace",
+     "url": "https://www.biospace.com/j-js-innovative-medicines-carried-q3-as-medtech-disappoints-but-newer-medicines-absent",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "6c5f9238e77f",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경쟁",
+   "items": [
+    {
+     "part": "rival",
+     "at": "2026-11-09",
+     "fact": "이코트로키냐는 건선성 관절염(건선 환자에게 함께 오는 관절 염증) 3상에서 환자 58%가 증상이 20% 이상 나아져 가짜 약 41%를 앞섰다. 증권사 BMO(캐나다계 투자은행 겸 증권사) 는 가짜 약과의 차이가 17%로 애브비(스카이리지를 만드는 미국 제약사) 스카이리지(애브비의 건선 치료 주사)의 23%에 못 미친다며, 효과보다 편리함이 처방을 이끌 것으로 봤다.",
+     "read": "이코트로키냐는 스카이리지를 쓰는 환자를 빼앗기보다 주사를 싫어하는 환자를 새로 데려오는 약에 가깝다. 시장이 커지면 둘 다 자라지만, 관절염까지 겹친 환자는 애브비가 지킬 가능성이 높다. 서로 다른 시험을 견준 것이라 직접 비교 결과가 나오면 다시 본다.",
+     "name": "이코트로키냐 관절염 결과와 스카이리지",
+     "publisher": "BioSpace",
+     "url": "https://www.biospace.com/drug-development/j-j-and-protagonists-icotyde-improves-psoriatic-arthritis-but-abbvies-skyrizi-likely-to-reign",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "e693a585f411",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "rival",
+     "at": "2026-10-20",
+     "fact": "수술 로봇 1위 인튜이티브(수술 로봇 다빈치를 만드는 미국 회사)는 3분기 매출이 30.5억 달러로 22% 늘었다. 다빈치(인튜이티브의 수술 로봇)로 한 수술은 약 14% 늘었고, 새로 들여놓은 다빈치는 546대로 1년 전 427대보다 많았다. 병원에 깔린 다빈치는 모두 12,094대다.",
+     "read": "J&J 는 올해 첫 수술 로봇 오타바(J&J가 새로 내놓은 수술 로봇)를 미국에서 허가받았지만, 상대는 이미 병원에 깔려 있고 지금도 빠르게 늘고 있다. 의사가 손에 익은 장비를 바꾸는 데는 시간이 걸려 당분간 매출 보탬은 작다고 본다. 큰 병원 묶음이 오타바를 여러 대 들이면 생각을 바꾼다.",
+     "name": "인튜이티브 2026년 3분기 실적",
+     "publisher": "Intuitive(BioSpace 게재)",
+     "url": "https://www.biospace.com/press-releases/intuitive-announces-third-quarter-2026-earnings",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "7541f3903a95",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": [
+    {
+     "part": "boss",
+     "at": "2026-12-28",
+     "fact": "J&J 가 눈 질환 신약 회사 올린 바이오사이언스(눈 질환 약을 개발하던 미국 신약 회사)를 22억 달러에 사들였다. 황반변성(눈 안쪽 시력 중심부가 망가지는 병)을 겨냥한 3상 단계 약 OLN324(눈 속 혈관이 새는 것을 막는 시험 단계 주사) 를 얻는 대신, 조정 주당순이익이 2026년에 약 0.90 달러, 2027년에 0.07 달러 줄어든다.",
+     "read": "경영진은 눈앞의 이익을 깎더라도 다음 약을 사는 쪽을 골랐다. 현금을 잘 버는 회사라 감당할 수 있지만, 이런 인수가 해마다 이어지면 일회성이라고 보기 어렵다. 황반변성은 강한 약이 이미 있는 시장이라 3상 비교 결과가 값을 정한다.",
+     "name": "올린 바이오사이언스 인수 완료",
+     "publisher": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Completes-Acquisition-of-Ollin-Biosciences-Strengthening-Ophthalmology-Pipeline/default.aspx",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "cd13ddb7e455",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "boss",
+     "at": "2026-12-14",
+     "fact": "의료기기 부문을 이끌던 팀 슈미드가 물러난다. 2027년 1월 4일부터 수술, 심혈관, 시력 사업 책임자가 두아토 최고경영자에게 바로 보고하고, 최고재무책임자 조 울크는 경영위원회 부의장을 함께 맡는다.",
+     "read": "더딘 의료기기를 최고경영자가 직접 챙기겠다는 뜻으로 읽는다. 결정은 빨라지겠지만 수술 로봇을 막 내놓고 정형외과를 떼어 내는 때에 책임자가 비는 것은 부담이다. 심혈관과 수술 성장률이 다음 두세 분기 안에 오르는지로 판단한다.",
+     "name": "경영위원회 퇴임과 선임 발표",
+     "publisher": "Johnson & Johnson",
+     "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Executive-Committee-Retirements-and-Appointments/default.aspx",
+     "by": "jnj_biz",
+     "on": "2027-01-02",
+     "h": "800957364ca2",
+     "grade": "원문",
+     "stale": false
+    }
+   ]
+  }
+ ],
+ "thesis": "옛 주력 약의 빈자리는 메웠고, 이제 새 약과 의료기기가 약속을 숫자로 보여 줄 차례다",
+ "next_event": "미확인 (실적 일정 제공처 미연동)",
+ "chart": {
+  "d": [
+   "2025-12-18",
+   "2025-12-19",
+   "2025-12-22",
+   "2025-12-23",
+   "2025-12-24",
+   "2025-12-26",
+   "2025-12-29",
+   "2025-12-30",
+   "2025-12-31",
+   "2026-01-02",
+   "2026-01-05",
+   "2026-01-06",
+   "2026-01-07",
+   "2026-01-08",
+   "2026-01-09",
+   "2026-01-12",
+   "2026-01-13",
+   "2026-01-14",
+   "2026-01-15",
+   "2026-01-16",
+   "2026-01-20",
+   "2026-01-21",
+   "2026-01-22",
+   "2026-01-23",
+   "2026-01-26",
+   "2026-01-27",
+   "2026-01-28",
+   "2026-01-29",
+   "2026-01-30",
+   "2026-02-02",
+   "2026-02-03",
+   "2026-02-04",
+   "2026-02-05",
+   "2026-02-06",
+   "2026-02-09",
+   "2026-02-10",
+   "2026-02-11",
+   "2026-02-12",
+   "2026-02-13",
+   "2026-02-17",
+   "2026-02-18",
+   "2026-02-19",
+   "2026-02-20",
+   "2026-02-23",
+   "2026-02-24",
+   "2026-02-25",
+   "2026-02-26",
+   "2026-02-27",
+   "2026-03-02",
+   "2026-03-03",
+   "2026-03-04",
+   "2026-03-05",
+   "2026-03-06",
+   "2026-03-09",
+   "2026-03-10",
+   "2026-03-11",
+   "2026-03-12",
+   "2026-03-13",
+   "2026-03-16",
+   "2026-03-17",
+   "2026-03-18",
+   "2026-03-19",
+   "2026-03-20",
+   "2026-03-23",
+   "2026-03-24",
+   "2026-03-25",
+   "2026-03-26",
+   "2026-03-27",
+   "2026-03-30",
+   "2026-03-31",
+   "2026-04-01",
+   "2026-04-02",
+   "2026-04-06",
+   "2026-04-07",
+   "2026-04-08",
+   "2026-04-09",
+   "2026-04-10",
+   "2026-04-13",
+   "2026-04-14",
+   "2026-04-15",
+   "2026-04-16",
+   "2026-04-17",
+   "2026-04-20",
+   "2026-04-21",
+   "2026-04-22",
+   "2026-04-23",
+   "2026-04-24",
+   "2026-04-27",
+   "2026-04-28",
+   "2026-04-29",
+   "2026-04-30",
+   "2026-05-01",
+   "2026-05-04",
+   "2026-05-05",
+   "2026-05-06",
+   "2026-05-07",
+   "2026-05-08",
+   "2026-05-11",
+   "2026-05-12",
+   "2026-05-13",
+   "2026-05-14",
+   "2026-05-15",
+   "2026-05-18",
+   "2026-05-19",
+   "2026-05-20",
+   "2026-05-21",
+   "2026-05-22",
+   "2026-05-26",
+   "2026-05-27",
+   "2026-05-28",
+   "2026-05-29",
+   "2026-06-01",
+   "2026-06-02",
+   "2026-06-03",
+   "2026-06-04",
+   "2026-06-05",
+   "2026-06-08",
+   "2026-06-09",
+   "2026-06-10",
+   "2026-06-11",
+   "2026-06-12",
+   "2026-06-15",
+   "2026-06-16",
+   "2026-06-17",
+   "2026-06-18",
+   "2026-06-22",
+   "2026-06-23",
+   "2026-06-24",
+   "2026-06-25",
+   "2026-06-26",
+   "2026-06-29",
+   "2026-06-30",
+   "2026-07-01",
+   "2026-07-02",
+   "2026-07-06",
+   "2026-07-07",
+   "2026-07-08",
+   "2026-07-09",
+   "2026-07-10",
+   "2026-07-13",
+   "2026-07-14",
+   "2026-07-15",
+   "2026-07-16",
+   "2026-07-17",
+   "2026-07-20",
+   "2026-07-21",
+   "2026-07-22",
+   "2026-07-23",
+   "2026-07-24",
+   "2026-07-27",
+   "2026-07-28",
+   "2026-07-29",
+   "2026-07-30",
+   "2026-07-31",
+   "2026-08-03",
+   "2026-08-04",
+   "2026-08-05",
+   "2026-08-06",
+   "2026-08-07",
+   "2026-08-10",
+   "2026-08-11",
+   "2026-08-12",
+   "2026-08-13",
+   "2026-08-14",
+   "2026-08-17",
+   "2026-08-18",
+   "2026-08-19",
+   "2026-08-20",
+   "2026-08-21",
+   "2026-08-24",
+   "2026-08-25",
+   "2026-08-26",
+   "2026-08-27",
+   "2026-08-28",
+   "2026-08-31",
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-04",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18",
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "c": [
+   208.31,
+   206.37,
+   207.32,
+   205.78,
+   207.78,
+   207.63,
+   207.56,
+   206.91,
+   206.95,
+   207.35,
+   204.31,
+   204.79,
+   207.49,
+   205.75,
+   204.39,
+   209.72,
+   213.65,
+   218.55,
+   219.57,
+   218.66,
+   218.21,
+   218.01,
+   218.49,
+   220.14,
+   221.49,
+   224.44,
+   227.72,
+   227.29,
+   227.25,
+   230.75,
+   233.1,
+   234.47,
+   237.79,
+   239.99,
+   238.64,
+   238.35,
+   240.86,
+   244.55,
+   243.45,
+   243.33,
+   244.99,
+   246.91,
+   242.49,
+   245.84,
+   246.28,
+   245.17,
+   243.47,
+   248.43,
+   248.56,
+   246.75,
+   245.3,
+   239.63,
+   240.4,
+   242.59,
+   243.71,
+   242.99,
+   242.04,
+   241.52,
+   243.19,
+   238.11,
+   237.28,
+   237.6,
+   235.37,
+   235.42,
+   235.27,
+   239.93,
+   239.24,
+   240.45,
+   242.49,
+   244.44,
+   244.12,
+   243.04,
+   240.97,
+   238.41,
+   241.3,
+   241.31,
+   238.46,
+   237.96,
+   240.1,
+   238.67,
+   234.54,
+   234.18,
+   230.69,
+   226.16,
+   226.1,
+   230.65,
+   227.5,
+   225.34,
+   227.79,
+   227.35,
+   229.85,
+   227.19,
+   224.2,
+   225.55,
+   224.62,
+   222.51,
+   221.32,
+   221.43,
+   224.26,
+   230.42,
+   230.8,
+   226.71,
+   228.92,
+   230.0,
+   229.32,
+   231.73,
+   234.34,
+   230.18,
+   231.29,
+   230.8,
+   225.33,
+   223.51,
+   222.89,
+   223.24,
+   228.17,
+   232.77,
+   232.16,
+   237.0,
+   238.49,
+   238.33,
+   240.87,
+   235.66,
+   235.18,
+   234.2,
+   228.39,
+   231.29,
+   239.08,
+   241.0,
+   244.88,
+   254.66,
+   258.51,
+   253.97,
+   253.98,
+   263.04,
+   259.33,
+   267.24,
+   263.4,
+   259.1,
+   256.98,
+   257.77,
+   253.85,
+   247.02,
+   249.97,
+   253.04,
+   248.82,
+   250.61,
+   255.63,
+   259.27,
+   263.4,
+   265.95,
+   266.73,
+   265.53,
+   255.82,
+   256.35,
+   254.41,
+   254.93,
+   257.59,
+   256.98,
+   259.24,
+   261.81,
+   259.8,
+   260.86,
+   262.08,
+   260.35,
+   262.37,
+   271.11,
+   273.41,
+   267.37,
+   270.24,
+   273.04,
+   273.14,
+   270.0,
+   265.77,
+   268.04,
+   265.85,
+   271.19,
+   275.21,
+   278.43,
+   275.23,
+   269.12,
+   267.08,
+   266.35,
+   265.58,
+   266.32,
+   267.2,
+   267.28,
+   270.22,
+   269.99,
+   269.47,
+   269.19,
+   269.17,
+   270.68,
+   271.22,
+   271.95,
+   267.57,
+   264.74,
+   258.66,
+   256.03,
+   252.93,
+   254.78,
+   258.45,
+   256.48,
+   261.44,
+   263.73,
+   248.61,
+   253.91,
+   253.28,
+   255.56,
+   253.79,
+   259.36,
+   257.78,
+   267.61,
+   263.81,
+   266.3,
+   268.73,
+   271.04,
+   275.2,
+   273.2,
+   270.56,
+   266.17,
+   276.32,
+   272.32,
+   276.22,
+   282.11,
+   280.78,
+   280.41,
+   283.52,
+   285.75,
+   282.55,
+   278.7,
+   272.7,
+   267.14,
+   270.47,
+   270.05,
+   276.46,
+   273.94,
+   275.51,
+   270.96,
+   265.81,
+   267.53,
+   264.38,
+   268.29,
+   267.91,
+   267.84,
+   266.58,
+   257.19,
+   258.48,
+   259.54,
+   255.67,
+   253.5,
+   252.92,
+   254.11,
+   254.43,
+   254.42,
+   256.17,
+   257.76,
+   259.13,
+   259.8,
+   257.93,
+   257.09
+  ]
+ },
+ "history": [
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2026-12-28",
+   "median": 254.41,
+   "lo": 244.39,
+   "hi": 264.84,
+   "p_up": 52,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-01-21",
+   "median": 255.38,
+   "lo": 236.31,
+   "hi": 275.99,
+   "p_up": 53,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-03-23",
+   "median": 257.95,
+   "lo": 228.04,
+   "hi": 291.78,
+   "p_up": 56,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-06-23",
+   "median": 261.85,
+   "lo": 221.55,
+   "hi": 309.48,
+   "p_up": 59,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-12-21",
+   "median": 269.82,
+   "lo": 213.62,
+   "hi": 340.82,
+   "p_up": 63,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2028-12-18",
+   "median": 286.92,
+   "lo": 205.84,
+   "hi": 399.93,
+   "p_up": 68,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2029-12-18",
+   "median": 305.31,
+   "lo": 202.96,
+   "hi": 459.28,
+   "p_up": 72,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2031-12-18",
+   "median": 345.72,
+   "lo": 203.74,
+   "hi": 586.63,
+   "p_up": 77,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-04",
+   "median": 258.07,
+   "lo": 248.84,
+   "hi": 267.64,
+   "p_up": 52,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-27",
+   "median": 259.05,
+   "lo": 240.98,
+   "hi": 278.48,
+   "p_up": 54,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-03-30",
+   "median": 261.66,
+   "lo": 232.12,
+   "hi": 294.94,
+   "p_up": 56,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-06-29",
+   "median": 265.61,
+   "lo": 225.02,
+   "hi": 313.52,
+   "p_up": 59,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-12-28",
+   "median": 273.7,
+   "lo": 216.77,
+   "hi": 345.58,
+   "p_up": 63,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2028-12-22",
+   "median": 291.04,
+   "lo": 208.89,
+   "hi": 405.49,
+   "p_up": 68,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2029-12-24",
+   "median": 309.7,
+   "lo": 205.99,
+   "hi": 465.61,
+   "p_up": 72,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2031-12-24",
+   "median": 350.68,
+   "lo": 206.82,
+   "hi": 594.62,
+   "p_up": 77,
+   "reason": "기준 종가 254.11 → 257.76 반영, 중앙값 +1.4%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-05",
+   "median": 258.71,
+   "lo": 249.7,
+   "hi": 268.05,
+   "p_up": 52,
+   "reason": "기준 종가 257.76 → 258.40 반영, 중앙값 +0.2%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-28",
+   "median": 259.05,
+   "lo": 240.98,
+   "hi": 278.48,
+   "p_up": 54,
+   "reason": "변경 폭 +0.25%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-03-31",
+   "median": 261.66,
+   "lo": 232.12,
+   "hi": 294.94,
+   "p_up": 56,
+   "reason": "변경 폭 +0.25%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-06-30",
+   "median": 265.61,
+   "lo": 225.02,
+   "hi": 313.52,
+   "p_up": 59,
+   "reason": "변경 폭 +0.25%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-12-29",
+   "median": 273.7,
+   "lo": 216.77,
+   "hi": 345.58,
+   "p_up": 63,
+   "reason": "변경 폭 +0.25%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2028-12-28",
+   "median": 291.04,
+   "lo": 208.89,
+   "hi": 405.49,
+   "p_up": 68,
+   "reason": "변경 폭 +0.32%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2029-12-28",
+   "median": 309.7,
+   "lo": 205.99,
+   "hi": 465.61,
+   "p_up": 72,
+   "reason": "변경 폭 +0.32%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2031-12-26",
+   "median": 350.68,
+   "lo": 206.82,
+   "hi": 594.62,
+   "p_up": 77,
+   "reason": "변경 폭 +0.27%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 258.25,
+   "lo": 255.58,
+   "hi": 260.95,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 258.31,
+   "lo": 254.31,
+   "hi": 262.37,
+   "p_up": 51,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 258.56,
+   "lo": 249.74,
+   "hi": 267.68,
+   "p_up": 52,
+   "reason": "기준 종가 258.40 → 258.25 반영, 중앙값 -0.1%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 259.05,
+   "lo": 240.98,
+   "hi": 278.48,
+   "p_up": 54,
+   "reason": "변경 폭 +0.19%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 261.66,
+   "lo": 232.12,
+   "hi": 294.94,
+   "p_up": 56,
+   "reason": "변경 폭 +0.19%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 265.61,
+   "lo": 225.02,
+   "hi": 313.52,
+   "p_up": 59,
+   "reason": "변경 폭 +0.19%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 273.7,
+   "lo": 216.77,
+   "hi": 345.58,
+   "p_up": 63,
+   "reason": "변경 폭 +0.19%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 291.04,
+   "lo": 208.89,
+   "hi": 405.49,
+   "p_up": 68,
+   "reason": "변경 폭 +0.26%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 309.7,
+   "lo": 205.99,
+   "hi": 465.61,
+   "p_up": 72,
+   "reason": "변경 폭 +0.24%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 350.68,
+   "lo": 206.82,
+   "hi": 594.62,
+   "p_up": 77,
+   "reason": "변경 폭 +0.21%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 259.51,
+   "lo": 250.9,
+   "hi": 268.42,
+   "p_up": 52,
+   "reason": "기준 종가 258.25 → 259.20 반영, 중앙값 +0.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 259.05,
+   "lo": 240.98,
+   "hi": 278.48,
+   "p_up": 54,
+   "reason": "변경 폭 +0.56%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 261.66,
+   "lo": 232.12,
+   "hi": 294.94,
+   "p_up": 56,
+   "reason": "변경 폭 +0.56%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 265.61,
+   "lo": 225.02,
+   "hi": 313.52,
+   "p_up": 59,
+   "reason": "변경 폭 +0.56%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 273.7,
+   "lo": 216.77,
+   "hi": 345.58,
+   "p_up": 63,
+   "reason": "변경 폭 +0.56%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 291.04,
+   "lo": 208.89,
+   "hi": 405.49,
+   "p_up": 68,
+   "reason": "변경 폭 +0.60%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 309.7,
+   "lo": 205.99,
+   "hi": 465.61,
+   "p_up": 72,
+   "reason": "변경 폭 +0.58%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 350.68,
+   "lo": 206.82,
+   "hi": 594.62,
+   "p_up": 77,
+   "reason": "변경 폭 +0.58%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 260.11,
+   "lo": 255.41,
+   "hi": 264.9,
+   "p_up": 52,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 261.1,
+   "lo": 251.68,
+   "hi": 270.87,
+   "p_up": 54,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 263.73,
+   "lo": 247.85,
+   "hi": 280.62,
+   "p_up": 56,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 267.71,
+   "lo": 245.45,
+   "hi": 292.0,
+   "p_up": 61,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 275.87,
+   "lo": 244.08,
+   "hi": 311.79,
+   "p_up": 66,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 293.55,
+   "lo": 246.52,
+   "hi": 349.56,
+   "p_up": 68,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 312.3,
+   "lo": 252.04,
+   "hi": 386.96,
+   "p_up": 73,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 353.54,
+   "lo": 267.91,
+   "hi": 466.55,
+   "p_up": 79,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.93,
+   "lo": 256.52,
+   "hi": 259.35,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.99,
+   "lo": 255.92,
+   "hi": 260.08,
+   "p_up": 51,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 258.24,
+   "lo": 253.65,
+   "hi": 262.91,
+   "p_up": 52,
+   "reason": "기준 종가 259.80 → 257.93 반영, 중앙값 -0.7%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 261.1,
+   "lo": 251.68,
+   "hi": 270.87,
+   "p_up": 54,
+   "reason": "변경 폭 -0.72%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 263.47,
+   "lo": 247.61,
+   "hi": 280.35,
+   "p_up": 56,
+   "reason": "변경 폭 -0.72%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 267.71,
+   "lo": 245.45,
+   "hi": 292.0,
+   "p_up": 61,
+   "reason": "변경 폭 -0.72%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 280.35,
+   "lo": 248.04,
+   "hi": 316.85,
+   "p_up": 69,
+   "reason": "변경 폭 -0.72%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 293.55,
+   "lo": 246.52,
+   "hi": 349.56,
+   "p_up": 68,
+   "reason": "변경 폭 -0.74%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 312.3,
+   "lo": 252.04,
+   "hi": 386.96,
+   "p_up": 73,
+   "reason": "변경 폭 -0.74%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 353.54,
+   "lo": 267.91,
+   "hi": 466.55,
+   "p_up": 79,
+   "reason": "변경 폭 -0.72%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "open",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.93,
+   "lo": 256.52,
+   "hi": 259.35,
+   "p_up": 50,
+   "reason": "기준 종가 257.93 → 257.93 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.99,
+   "lo": 255.92,
+   "hi": 260.08,
+   "p_up": 51,
+   "reason": "기준 종가 257.93 → 257.93 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "open",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.93,
+   "lo": 256.52,
+   "hi": 259.35,
+   "p_up": 50,
+   "reason": "기준 종가 257.93 → 257.93 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 257.99,
+   "lo": 255.92,
+   "hi": 260.08,
+   "p_up": 51,
+   "reason": "기준 종가 257.93 → 257.93 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 257.41,
+   "lo": 252.95,
+   "hi": 261.94,
+   "p_up": 52,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -0.3%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 257.96,
+   "lo": 248.92,
+   "hi": 267.32,
+   "p_up": 53,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -1.0%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 260.99,
+   "lo": 245.44,
+   "hi": 277.51,
+   "p_up": 57,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -1.0%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 264.93,
+   "lo": 242.95,
+   "hi": 288.9,
+   "p_up": 61,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -1.0%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 274.81,
+   "lo": 243.15,
+   "hi": 310.6,
+   "p_up": 67,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -1.0%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 290.36,
+   "lo": 243.91,
+   "hi": 345.66,
+   "p_up": 68,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -1.1%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 308.98,
+   "lo": 249.39,
+   "hi": 382.81,
+   "p_up": 73,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -1.1%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 349.87,
+   "lo": 265.12,
+   "hi": 461.71,
+   "p_up": 79,
+   "reason": "기준 종가 257.93 → 257.10 반영, 중앙값 -1.0%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 257.4,
+   "lo": 254.84,
+   "hi": 259.98,
+   "p_up": 52,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 258.38,
+   "lo": 253.17,
+   "hi": 263.7,
+   "p_up": 54,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 260.98,
+   "lo": 251.98,
+   "hi": 270.3,
+   "p_up": 57,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 264.13,
+   "lo": 251.38,
+   "hi": 277.53,
+   "p_up": 60,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 264.92에서 -0.3% 옮김"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 270.57,
+   "lo": 252.29,
+   "hi": 290.17,
+   "p_up": 64,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 272.99에서 -0.9% 옮김"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 287.78,
+   "lo": 260.5,
+   "hi": 317.91,
+   "p_up": 67,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 290.35에서 -0.9% 옮김"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 306.23,
+   "lo": 270.95,
+   "hi": 346.1,
+   "p_up": 72,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 308.97에서 -0.9% 옮김"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 346.76,
+   "lo": 295.94,
+   "hi": 406.3,
+   "p_up": 78,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 349.86에서 -0.9% 옮김"
+  }
+ ],
+ "track": {
+  "open": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 0.5,
+   "rw_mae": 0.5,
+   "skill": 0.0,
+   "hit": 50.4,
+   "cover": 37.8,
+   "cover10": 12.8,
+   "cover5": 8.4,
+   "near5": 98.8,
+   "near10": 99.8,
+   "near20": 100.0,
+   "near30": 100.0,
+   "say5": 99.0,
+   "say10": 99.0,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 0.244,
+   "enough": true
+  },
+  "close": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 0.95,
+   "rw_mae": 0.95,
+   "skill": 0.002,
+   "hit": 54.4,
+   "cover": 35.2,
+   "cover10": 11.0,
+   "cover5": 5.0,
+   "near5": 95.4,
+   "near10": 99.4,
+   "near20": 100.0,
+   "near30": 100.0,
+   "say5": 94.2,
+   "say10": 99.0,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 0.454,
+   "enough": true
+  },
+  "1w": {
+   "n": 496,
+   "n_eff": 99.2,
+   "mae": 2.24,
+   "rw_mae": 2.26,
+   "skill": 0.008,
+   "hit": 60.1,
+   "cover": 29.6,
+   "cover10": 9.3,
+   "cover5": 5.2,
+   "near5": 62.9,
+   "near10": 92.7,
+   "near20": 99.6,
+   "near30": 100.0,
+   "say5": 64.8,
+   "say10": 92.1,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 1.067,
+   "enough": true
+  },
+  "1m": {
+   "n": 480,
+   "n_eff": 22.9,
+   "mae": 4.71,
+   "rw_mae": 4.82,
+   "skill": 0.023,
+   "hit": 64.6,
+   "cover": 29.8,
+   "cover10": 8.8,
+   "cover5": 4.6,
+   "near5": 34.4,
+   "near10": 55.4,
+   "near20": 90.8,
+   "near30": 98.5,
+   "say5": 36.2,
+   "say10": 65.0,
+   "say20": 93.0,
+   "say30": 98.5,
+   "pin": 2.254,
+   "enough": false
+  },
+  "3m": {
+   "n": 438,
+   "n_eff": 7.0,
+   "mae": 8.6,
+   "rw_mae": 9.22,
+   "skill": 0.066,
+   "hit": 76.3,
+   "cover": 18.5,
+   "cover10": 6.8,
+   "cover5": 4.6,
+   "near5": 13.5,
+   "near10": 27.2,
+   "near20": 55.3,
+   "near30": 80.4,
+   "say5": 22.4,
+   "say10": 43.0,
+   "say20": 74.4,
+   "say30": 90.9,
+   "pin": 4.096,
+   "enough": false
+  },
+  "6m": {
+   "n": 375,
+   "n_eff": 3.0,
+   "mae": 13.63,
+   "rw_mae": 16.13,
+   "skill": 0.155,
+   "hit": 99.7,
+   "cover": 11.2,
+   "cover10": 1.1,
+   "cover5": 0.5,
+   "near5": 2.4,
+   "near10": 10.7,
+   "near20": 34.9,
+   "near30": 50.1,
+   "say5": 16.3,
+   "say10": 31.9,
+   "say20": 58.9,
+   "say30": 78.2,
+   "pin": 6.428,
+   "enough": false
+  },
+  "12m": {
+   "n": 249,
+   "n_eff": 1.0,
+   "mae": 27.66,
+   "rw_mae": 31.87,
+   "skill": 0.132,
+   "hit": 100.0,
+   "cover": 0.0,
+   "cover10": 0.0,
+   "cover5": 0.0,
+   "near5": 0.0,
+   "near10": 0.0,
+   "near20": 0.0,
+   "near30": 1.6,
+   "say5": 11.6,
+   "say10": 22.5,
+   "say20": 43.7,
+   "say30": 61.3,
+   "pin": 13.288,
+   "enough": false
+  }
+ },
+ "sources": [
+  {
+   "n": 1,
+   "name": "Yahoo Finance 일봉",
+   "url": "https://finance.yahoo.com/quote/JNJ/history"
+  }
+ ],
+ "disclaimer": "AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다."
+}

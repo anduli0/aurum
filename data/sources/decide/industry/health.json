@@ -1,0 +1,227 @@
+{
+ "by": "industry_desk_f5",
+ "topic": "앞선 두 회사보다 늦게 나오는 비만약은 무엇이 달라야 팔릴까?",
+ "claim": "늦게 온 비만약은 편리함만으로 부족하고 효과나 견디기가 나아야 팔린다",
+ "pics": [
+  "injection pen",
+  "pharmacy",
+  "laboratory"
+ ],
+ "items": [
+  {
+   "part": "now",
+   "at": "2026-08-27",
+   "fact": "비만약 판매액은 2025년에 66 billion 달러였다. 릴리와 노보 노디스크가 초기 시장을 잡았고 로슈, 아스트라제네카, 화이자, 암젠, 애브비와 바이킹 같은 작은 회사가 셋째 자리를 다툰다. 로슈 후보는 중간 단계 시험에서 체중을 22.5% 줄였다.",
+   "read": "두 회사가 앞서고 큰 회사와 작은 회사가 함께 뒤쫓는 시장이다. 체중을 많이 줄이는 것은 이제 입장권에 가깝다. 여럿이 비슷한 숫자를 들고 오면 환자와 보험사가 약을 바꿀 까닭을 누가 보이느냐가 갈림길이 된다.",
+   "name": "비만약 셋째 자리를 노리는 회사들",
+   "publisher": "BioSpace",
+   "url": "https://www.biospace.com/drug-development/myriad-catalysts-on-deck-for-obesitys-brightest-stars-as-market-continues-to-accelerate",
+   "seen": [
+    "third place",
+    "enicepatide",
+    "William Blair",
+    "Viking Therapeutics"
+   ]
+  },
+  {
+   "part": "now",
+   "at": "2026-12-07",
+   "fact": "릴리는 한 달에 한 번 맞는 브레니파타이드의 초기 시험에서 20주 만에 체중이 9.7%에서 13.7% 줄었다고 밝혔다. 다음 해에 허가용 시험을 시작한다. 석 달에 한 번 맞는 약을 겨냥한 과제도 15개다.",
+   "read": "후발 회사가 내세우던 한 달에 한 번이라는 차이를 선두가 따라 만들고 있다. 화이자와 암젠의 약이 먼저 나와도 혼자 누릴 시간은 길지 않을 수 있다. 릴리의 허가용 시험이 늦어지면 후발 쪽에 시간이 생긴다.",
+   "name": "월 1회 비만 주사를 준비하는 릴리",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/07/eli-lilly-monthly-obesity-drug-brenipatide.html",
+   "seen": [
+    "brenipatide",
+    "quarterly dosing",
+    "registration studies"
+   ]
+  },
+  {
+   "part": "now",
+   "at": "2026-12-21",
+   "fact": "애브비가 중국 레이노벤트의 비만 주사 RAY1225 를 들여온다. 먼저 150 million 달러를 내고, 성과에 따라 최대 2.05 billion 달러를 더 낸다. 중국 3상에서 52주 뒤 체중이 용량에 따라 13%에서 22% 줄었고, 두 주에 한 번 맞는 약이 될 수 있다.",
+   "read": "중국에서 마지막 단계 시험을 마친 약인데도 먼저 내는 돈은 크지 않다. 비슷한 약을 파는 곳이 많아졌다는 신호로 본다. 늦게 온 큰 회사가 싸게 들어올 길이 열린 만큼, 앞서 비싸게 산 회사는 더 나은 결과를 보여야 한다.",
+   "name": "애브비, 중국산 비만 주사 도입",
+   "publisher": "BioSpace",
+   "url": "https://www.biospace.com/deals/obesity-latecomer-abbvie-snags-phase-3-glp-1-gip-asset-with-up-to-2b-china-deal",
+   "seen": [
+    "Raynovent",
+    "RAY1225",
+    "REBUILDING-2",
+    "upfront"
+   ]
+  },
+  {
+   "part": "odds",
+   "at": "2025-04-28",
+   "fact": "컨설팅 회사 L.E.K.가 2012년에서 2023년 사이 미국에서 승인된 후발 약 189개를 살폈다. 다섯 해 안에 미국 매출 1 billion 달러를 넘긴 것은 18개, 순서로 본 기대보다 잘 판 것은 22개였다. 잘 판 약의 절반 가까이는 효과가 더 좋았고, 넷 중 하나쯤은 더 안전했다.",
+   "read": "늦게 온 약이 큰 약이 될 확률은 열에 하나가 안 된다. 이긴 약에는 대개 효과나 안전이라는 뚜렷한 이유가 있었다. 비만은 시장이 워낙 커서 이 비율보다 나을 수 있지만, 편리함 하나에 건 회사의 예상 매출은 깎아 보는 것이 맞다.",
+   "name": "너무 늦은 때는 언제인가: 후발 약의 성적",
+   "publisher": "L.E.K. Consulting",
+   "url": "https://www.lek.com/insights/hea/us/ei/when-it-too-late-drivers-commercial-performance-late-entrants-biopharma",
+   "seen": [
+    "189 late entrants",
+    "superior efficacy",
+    "convenience"
+   ]
+  },
+  {
+   "part": "odds",
+   "at": "2021-02",
+   "fact": "미국 바이오협회가 2011년에서 2020년까지의 신약 개발을 세어 보니, 3상에 들어간 과제 가운데 57.8%가 다음 단계인 허가 신청으로 넘어갔다. 평균보다 낮은 분야는 모두 환자가 많은 병을 다루는 곳이었다.",
+   "read": "마지막 시험도 동전 던지기보다 조금 나은 정도라는 기준선이다. 비만 후발 약은 이미 통한 원리를 쓰니 시험을 통과할 가능성은 이보다 높다고 본다. 그래서 진짜 위험은 시험에서 지는 것보다, 통과하고도 팔리지 않는 쪽에 있다.",
+   "name": "임상 개발 성공률 2011년에서 2020년",
+   "publisher": "BIO·Informa·QLS",
+   "url": "https://go.bio.org/rs/490-EHZ-999/images/ClinicalDevelopmentSuccessRates2011_2020.pdf",
+   "seen": [
+    "Phase III transition success rate",
+    "large patient populations",
+    "Biomedtracker"
+   ]
+  },
+  {
+   "part": "odds",
+   "at": "2026-05-25",
+   "fact": "비만이거나 과체중인 성인 351명에게 물으니 매주 맞는 주사는 25.4%, 한 달에 한 번 맞는 주사는 17.7%가 쓰지 않겠다고 했다. 효과와 부작용이 같다면 매주 맞는 주사보다 날마다 먹는 알약을 더 골랐다. 릴리 직원이 함께 쓴 연구다.",
+   "read": "주사를 한 달에 한 번으로 바꾸면 마음을 여는 사람이 늘지만 그 폭은 작다. 편리함을 찾는 사람의 첫 선택은 알약일 수 있어, 새 주사는 기존 주사뿐 아니라 알약과도 겨룬다. 알약을 파는 회사가 낀 조사라 덜어 놓고 읽는다.",
+   "name": "비만약에 대한 환자의 선호 조사(VOICE)",
+   "publisher": "Obesity Pillars(Europe PMC)",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:42245198&resultType=core&format=json",
+   "seen": [
+    "VOICE study",
+    "unwilling to use monthly injections",
+    "once-daily pill"
+   ]
+  },
+  {
+   "part": "past",
+   "at": "2011-12-28",
+   "fact": "콜레스테롤 약 리피토는 1997년 초 같은 계열의 다섯째로 나왔다. 앞선 약 가운데 셋은 이미 한 해 1 billion 달러 넘게 팔렸다. 그러나 1996년 연구에서 나쁜 콜레스테롤을 훨씬 크게 낮췄고, 값도 경쟁 약보다 쌌다. 모두 125 billion 달러 넘게 팔렸다.",
+   "read": "성공한 예다. 늦었지만 한눈에 보이는 효과 차이, 낮은 값, 화이자의 판매망이 겹쳤다. 비만에서 이 길에 가까운 것은 지금 약보다 체중을 더 줄이는 후보다. 효과가 비슷한 약은 리피토가 아니라 그 앞의 약들과 같은 자리에 선다.",
+   "name": "Against odds, Lipitor became world's top seller",
+   "publisher": "6abc",
+   "url": "https://6abc.com/archive/8482113/",
+   "seen": [
+    "fifth drug",
+    "Warner-Lambert",
+    "priced below rival drugs",
+    "statin"
+   ]
+  },
+  {
+   "part": "past",
+   "at": "2018-10-03",
+   "fact": "GSK 의 당뇨 주사 탄제움은 2014년 미국과 유럽에 나왔다. 날마다 맞던 경쟁 약과 달리 주 1회라 몫을 빼앗을 것으로 기대됐다. 그러나 릴리의 주 1회 약 트룰리시티에 밀려 부진했고, 심장병과 뇌졸중 등을 22% 줄인 연구가 발표됐을 때는 이미 판매를 접은 뒤였다.",
+   "read": "실패한 예다. 지금의 비만약과 같은 계열에서, 맞는 횟수를 줄인 장점이 경쟁사의 같은 횟수 약이 나오자 사라졌다. 월 1회를 내세운 회사들이 가장 무겁게 볼 선례다. 좋은 장기 자료도 늦게 나오면 약을 살리지 못했다.",
+   "name": "GSK 당뇨 주사의 고전",
+   "publisher": "Pharmaceutical Technology",
+   "url": "https://www.pharmaceutical-technology.com/comment/easd-2018-struggles-gsks-glp-1-receptor-agonist/",
+   "seen": [
+    "Tanzeum",
+    "Trulicity",
+    "sluggish sales",
+    "once-weekly"
+   ]
+  },
+  {
+   "part": "past",
+   "at": "2007-10-18",
+   "fact": "화이자는 들이마시는 인슐린 엑수베라를 접으며 2.8 billion 달러를 비용으로 처리했다. 2006년에 승인받은 첫 흡입형 인슐린이었다. 당시 최고경영자는 환자와 의사가 받아들이지 않았다고 말했다.",
+   "read": "실패한 예다. 늦게 온 약은 아니지만, 주삿바늘을 없앤다는 편리함만으로는 처방을 바꾸지 못했다. 회사가 생각한 편리함과 환자가 느끼는 편리함은 다를 수 있다. 한 달에 한 번 맞는 약도 실제로 바꿔 타는 사람이 얼마인지 봐야 안다.",
+   "name": "화이자, 흡입형 인슐린 철수",
+   "publisher": "CNBC(Reuters)",
+   "url": "https://www.cnbc.com/2007/10/18/pfizer-earnings-fall-77-hurt-by-insulin-drug-exit.html",
+   "seen": [
+    "Exubera",
+    "failed to gain the acceptance",
+    "inhaled insulin"
+   ]
+  },
+  {
+   "part": "market",
+   "at": "2026-02-23",
+   "fact": "노보 노디스크의 새 비만 주사가 릴리 약과 직접 겨룬 시험에서 84주 뒤 체중을 20.2% 줄여 릴리의 23.6%에 못 미쳤다. 이날 노보 주가는 코펜하겐에서 한때 16.5% 떨어졌고, 릴리는 미국 개장 전 거래에서 한때 4.2% 올랐다.",
+   "read": "체중을 크게 줄이고도 선두에 조금 못 미친 것이 벌이 됐다. 시장은 절대 숫자보다 선두와의 차이로 값을 매긴다. 직접 비교 시험은 후발 약에 가장 큰 기회이자 위험이며, 비교를 미루는 회사에는 그 까닭을 물어야 한다.",
+   "name": "노보의 새 비만 주사, 릴리 약에 못 미쳐",
+   "publisher": "Bloomberg Law",
+   "url": "https://news.bloomberglaw.com/health-law-and-business/novo-next-generation-obesity-shot-falls-short-of-lilly-rival-1",
+   "seen": [
+    "CagriSema",
+    "tirzepatide",
+    "Copenhagen"
+   ]
+  },
+  {
+   "part": "market",
+   "at": "2026-10-01",
+   "fact": "질랜드와 베링거인겔하임의 비만 주사 서보두타이드가 두 번째 3상에서 주된 목표를 이뤘다. 그러나 체중 감소가 최대 9.8%로 경쟁 약보다 작다는 평가가 나왔고, 질랜드 주가는 덴마크 시장에서 8% 넘게 떨어졌다.",
+   "read": "시험은 성공했는데 주가는 내렸다. 가짜 약을 이기는 것만으로는 더 이상 값을 쳐주지 않는다는 뜻이다. 앞으로 나올 후발 약의 발표도 성공이라는 제목보다 선두 약과의 차이, 도중에 그만둔 사람의 비율을 먼저 읽어야 한다.",
+   "name": "목표를 이루고도 내린 질랜드 주가",
+   "publisher": "BioSpace",
+   "url": "https://www.biospace.com/drug-development/zealand-dips-as-boehringer-ingelheim-partnered-weight-loss-drug-fails-to-impress-again",
+   "seen": [
+    "survodutide",
+    "SYNCHRONIZE-2",
+    "Boehringer"
+   ]
+  },
+  {
+   "part": "rule",
+   "at": "2026-12-15",
+   "fact": "메디케어가 비만약을 한 달 50 달러에 쓰게 해 주는 임시 제도에 석 달 만에 1.1 million 명쯤이 들어왔다. 제도는 2027년 말에 끝나고 뒤를 이을 것이 없다. 위고비 성분의 메디케어 협상 값은 2027년에 한 달 274 달러로, 정가보다 71% 낮다.",
+   "read": "후발 약 대부분은 이 임시 제도가 끝난 뒤에 나온다. 고령층 보험이 비어 있을 수 있고, 정부가 정한 낮은 값이 새 약 값의 눈높이가 된다. 뒤를 이을 제도가 생기면 늦게 온 회사가 크게 덕을 본다. 글쓴이는 보험 확대를 주장하는 학자다.",
+   "name": "메디케어 비만약 지원이 끝난 뒤",
+   "publisher": "STAT",
+   "url": "https://www.statnews.com/2026/12/15/medicare-obesity-drugs-coverage-glp-1-bridge-program/",
+   "seen": [
+    "Medicare GLP-1 Bridge",
+    "temporary demonstration",
+    "semaglutide"
+   ]
+  },
+  {
+   "part": "rule",
+   "at": "2026-12-23",
+   "fact": "미국 식품의약국이 신약 허가에 잘 설계된 임상시험을 기본 두 건이 아니라 한 건만 요구하는 쪽으로 기준을 바꿨다. 2월에 발표했고 6월에 지침 초안이 나왔다. 많은 회사가 덕을 볼 것이라는 분석이 나왔다.",
+   "read": "문턱이 낮아지면 늦게 온 회사가 시간을 아끼지만, 뒤따르는 경쟁자도 함께 빨라진다. 허가의 희소성이 줄어 승부는 보험과 판매 쪽으로 옮겨 간다. 아직 초안이고 오래 쓰는 비만약은 안전 자료가 많이 필요해, 효과를 크게 잡기는 이르다.",
+   "name": "허가용 임상시험, 기본 한 건으로",
+   "publisher": "BioSpace",
+   "url": "https://www.biospace.com/business/obesity-pills-layoffs-hair-loss-and-fda-top-biospaces-stories-of-2026",
+   "seen": [
+    "default to one clinical trial",
+    "draft guidance",
+    "Makary"
+   ]
+  },
+  {
+   "part": "next",
+   "at": "2026-09-17",
+   "fact": "암젠이 월 1회 이하로 맞는 약으로 키우는 마리타이드의 비만 3상 MARITIME-1 은 3,853명이 참여해 72주 뒤 체중 변화를 본다. 등록처에 적힌 1차 결과 수집 완료 예정일은 2027년 1월 21일이다.",
+   "read": "편리함을 앞세운 후발 약의 첫 큰 성적표다. 체중 감소가 지금 약과 비슷하고 부작용으로 그만둔 사람이 적으면 우리 답을 고쳐야 한다. 그만둔 사람이 많으면 같은 길을 가는 화이자에 대한 기대도 함께 낮춘다. 발표는 수집이 끝난 뒤에 나온다.",
+   "name": "MARITIME-1 임상시험 등록 기록(NCT06858839)",
+   "publisher": "미국 임상시험 등록처(ClinicalTrials.gov)",
+   "url": "https://clinicaltrials.gov/study/NCT06858839",
+   "seen": [
+    "MARITIME-1",
+    "Maridebart Cafraglutide",
+    "Week 72"
+   ]
+  },
+  {
+   "part": "next",
+   "at": "2026-12-29",
+   "fact": "화이자는 위고비나 제프바운드 성분으로 이미 살을 뺀 사람 660명을 모집 중이다. 쓰던 약을 이어 가는 쪽과 월 1회 베로베나타이드로 바꾸는 쪽으로 나눠 견주는 3상이다. 32주 뒤 체중 변화를 보며, 1차 결과 수집 완료 예정은 2028년 2월이다.",
+   "read": "남의 약을 쓰던 사람이 월 1회 약으로 갈아타도 체중이 유지되는지 묻는 시험이라 이 연구의 물음에 가장 바로 답한다. 유지되면 빼는 약이 아니라 지키는 약이라는 자리가 생긴다. 체중이 다시 늘면 편리함의 값어치는 더 작아진다.",
+   "name": "월 1회 약으로 바꿔 타기 3상 등록 기록(NCT07845500)",
+   "publisher": "미국 임상시험 등록처(ClinicalTrials.gov)",
+   "url": "https://clinicaltrials.gov/study/NCT07845500",
+   "seen": [
+    "berobenatide",
+    "RECRUITING",
+    "already lost weight",
+    "Week 32"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "id": "voices-2026-12-31-s4",
+ "kind": "trends",
+ "kind_name": "주요 인사 발언 보도",
+ "title": "주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적",
+ "date": "2026-12-31",
+ "drafted_at": "2026-12-31T15:40+09:00",
+ "author": "sns_0",
+ "tickers": [
+  "AMD",
+  "ANT",
+  "META",
+  "MSFT",
+  "NVDA",
+  "SPCX",
+  "TSLA"
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "name": "Google 뉴스 검색",
+   "what": "인물별 최근 이틀 보도",
+   "url": "https://news.google.com/"
+  },
+  {
+   "n": 2,
+   "name": "NDTV Profit",
+   "what": "도널드 트럼프 · 관세·무역, 자금·상장·지분 · 12-31 13:24",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOdENYRHAxOW1rVloydTVaWEdzS3ZISzdrSVhhWlhYdWZJTE15WnFRTTIwZzg2dnpwRG1MTFFPQkh3NHhDcWkxVEkxaGhtOENNQ2hjaXowNE56RVhZTjJOTW52TXY5a00zclhtblNHRzFJaTJERmJLWmMydjRuVmlWbE1HOEd5WWpPR3R1WUlnMzFjaThuSkRmeXhCZkFQeVpPeHp4MVdQVVFLbjd6QndmY054TjNndG5fWlpPT0dmTGxJLU92dUxVeERkNXF5TC1TMmhTWVQxVdIB3wFBVV95cUxPZTdla2FXNjgzWFJweVl5YVFWeG9vbzhDeTR6X0o3MXVkbFBibnRVNHZrM3JHTmEtbVU4U2pmMDdmdUt4Z2lucVZ5YldVOF82UTlZVzJ3bDBVeGpwcktxUEN6U1Jockx4RWptTmpUb1c1M1VYSmI2RldDakhWYXBXVUVTandzbTY1NU9STU94NC05ZFpIQk1YS3AtX2twajJTUXNMRDRONkE1TGtqREEtWU9EdVV5aUc5Ym5ldUMxRG5vUGlUd01PNEoyVmxtZ0dESkwtYkdRV1pCb2dNeTM4?oc=5"
+  },
+  {
+   "n": 3,
+   "name": "Upstox",
+   "what": "도널드 트럼프 · 관세·무역, 자금·상장·지분 · 12-31 13:09",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMkVnV3FQQ2tNc0xOS1FDNktTTHFRWkhhTERZZFhZTThsamlxQUxqTlAyRVdMS0pCNnNZWE56cVoxTmdDYXZyVnA4OTBuX3RDS3B4dVdWeEtzeDhURE9nNGQyeXBGN1hyUnc1NVhKczhnY3FWVzc2SDJGT2UwV0FhdldCUXl0bVhRbHNMX0ZsSmFUR1h1TmVpdmU4eXNlU2Z2cUtQSEpicEh3QU1zNHl3STV6VF9CbDQwdkp2b1NadVdzM3NNMWtfbjFhV0hXWC1YY1habnZIQThRRk5sVGc?oc=5"
+  },
+  {
+   "n": 4,
+   "name": "eNCA",
+   "what": "도널드 트럼프 · 규제·소송·청문회 · 12-31 12:49",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdDY3TnZMWHZic2R0aXY1c3J3cE9lVTZ4SE9QWWhNZk5WV3lVNHEtSGtaZTRDalBJYWFOWGdsYzVZMjZSVkt1ZmpjUjBVcEh4cldZWXhZVHRhZ054c2N4YVlVSmF0T1E2Q0FaU0JlOWFieG5xNExIQUxkalY5YWJTeUt6UWpMZWZsRFhISGRsYzB4X3NTVzVrRGlNanVXU1g5aHRnZk9ZU1NXeUpVNkdr?oc=5"
+  },
+  {
+   "n": 5,
+   "name": "The National",
+   "what": "연준 의장·위원 · 금리·연준 · 12-31 11:26",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRjNHX25VUS1UcjBuU3lJb2RtY25COHRLYUlXb3o2N3VscWw3UDlGUktMZkc3X2RSMkNTMlE4ejBjWGJLSmhqRmZ3SEpUSmhTVDliR3RCVGRFRU5ZMWQ0TXYtTnFSeUpVNEpYamtlcEVTYVc0NkpYUDBmbjVvb285NlprWlVVR1lwOG93?oc=5"
+  },
+  {
+   "n": 6,
+   "name": "Pluang",
+   "what": "연준 의장·위원 · 금리·연준 · 12-31 10:08",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPV2VNMEZjV1lPcGFKYnUwbnpYcnBxOXdfZzJiREIyV2VmbnhEc1hOdVo1UnF1U0V2Tm1SSTN0ck9Ed19NVVNmaXJxcjVSZnlhaHhEcW9Rc1c3RU00TG1DdEtOby1ZLUZWQjZoek5WOTcwbGRENU1ieFlrQUdjRWZHU0JlZFF4VUNWb3E1Nm93NWZ6SzRz?oc=5"
+  },
+  {
+   "n": 7,
+   "name": "The Economic Times",
+   "what": "연준 의장·위원 · 금리·연준 · 12-31 09:57",
+   "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNWnowSEpVZjJ2Rmt5emprY3JQcndOUDFrN3B1MVFlQUpLMVhqUHo2ODE4RFRxYlptUFRISU11TVpLV3YxRE1hMkhaVU41WUxTLTdRR3hxSzBRVU92VFJ4cWlYVnpvWHhoeUd0Z1l5czZEdEJGYW5mSW1BbUxUMWE1SFhfdk1fTlVqb3RKeTIwWnJSX2hYRFRGd1QzcURvN3JfaEE2bFQ5NWJQMjJLQ1ZSa3NOV3RMZDhLVjBaMllxSDBWQXUtM205dFljQjR1Z3NEMk9RSzFlb05Nc3J3VzJkWk9mQm1vdkJmbE8zSE5CeG9WejRpZXp1NlZub3hpVVo4Ylg2TGVVY2vSAY4CQVVfeXFMTW5YY2lPcWRQQVhyazZOLTJJdWpIVUhCemRvTHY1b083ZndmY09VSWhmRmt1OEdPWkVnUkRUbUZKT1hyaE05b2ctSndxVEFLUVVRZFMyQWVBOTZMa1AyS0RDek1YbFhvdWpraE5iR2NUNWVobHhkWmFqOVp1MjR6Y3JPcU5PdlV1aXJYZ1JrTGw2Qkt6Qzc5aXhhV1ZQNWlwbWhTT2RzdjVzaHEtd0U1RjZBOXpvNFRFUTQycTAzbFoyeXBucDBPWXBmeGFfVDQxanFpejlmb1pJM1VzU1pBaXQ4amlLTGx3V3JQWGl5QlNGb2NDMGphQ3FBXzNhYlR5NkFVdGlCX0hJNTlucU53?oc=5"
+  },
+  {
+   "n": 8,
+   "name": "Digg",
+   "what": "일론 머스크 · 제품·기술 · 12-31 13:04",
+   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBnbHd3QU5ZZ212bTNVRlZTNFJESEEyMms2SnktWlJQQjJrOFdvVmRVZ3dSLWtxQ2dSVUo5ckkwWTh5Zw?oc=5"
+  },
+  {
+   "n": 9,
+   "name": "CEOWORLD magazine",
+   "what": "일론 머스크 · 자금·상장·지분 · 12-31 12:48",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV21WMWZlN2JGVTY4OVZVSGtWOXlveTQyZXY5ZWZNTFdEcEREOW84WTVaZ0w0OC1tNk52TVJNRXFmMnZwd1dvbTNfRnlNdUNZYWZaYVlDWEdyQ2JxS2hNY3RfQmJxdjl2WEZ5LWd6Q3hjdVd4QU0zX1lPZ180TGpFUXBXZFhzLThWXzVBSXlqUHZkLVM1dDRYTXVVN1J3WTdDMXhCS2hmSDhoMENN?oc=5"
+  },
+  {
+   "n": 10,
+   "name": "BigGo Finance",
+   "what": "일론 머스크 · 자금·상장·지분 · 12-31 12:05",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56a1hxYmx1LWp1Y21NX0N6eUJIaXRuODY5dnJaQWRaTG1obDdJb2YtTUJWMVhBMEhhRE02blEtbEUtNWtsbUxqQ24wOHh4WGR3dVEyenRrTkNnRTJDWDhEQlNPalZmOUdoajkycC12eG1Tc1ZDSEE?oc=5"
+  },
+  {
+   "n": 11,
+   "name": "The Statesman",
+   "what": "다리오 아모데이 · AI 안전 · 12-31 13:09",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPcnJQQ3pySVJ3MWMyYTIzWmZGWlRyWUl6WGtIczRSMllYejlVVGdIYzRPWF9WdnBYSzRodWVzb2I2ZEd1Uzl1MjNzU0xLakxMVzJTeW5KS295RV9HaUNvMVJHUXFxbFYteHFWWXZSdHZMLXhjS2lsRjNVdkU1SnlxR3NzUmc2UTFMRFZTcVM5QW1oQVN5UVp4T0dlcXlzZ1VKbDhONHJpdHQ2SzI0RUxBV3hBWXVZQmJlZ3lqaWFVX1Y2aXJUY1oydXozOEc4OEE2M3F5ekhLbEUzdFJBa2ZIYkNoNDNnNGlHX0Zn0gHwAUFVX3lxTE1RZFpWYTJLMmRIMlhNcW1LaXEtekhSd1drN1hLWHZWbDRYc1JxVUNJRWc3M0pBTDZQZm5HYURZcDhILUhHajd5NHhuT005R2hjRmhBaTRkNGtTbWEyY3poQ3IyUHJGbnJQMHlzc29JUnl3c19ONzNyWUdnckZqV3VsUEo4V2hhdXh0VTFkN3VHOTljMTFXczBjdXpHSXE0OHRZRS1DcVltQWpHaW8wVGlMbTBCSGZhaXRxZTlEejloUjE1MU1vNkNocVdkbV96OV9zYkYxTTVyaG1oYktzWWlDaGtmUjlhVmtwZUROc3hDLQ?oc=5"
+  },
+  {
+   "n": 12,
+   "name": "Upstox",
+   "what": "다리오 아모데이 · 자금·상장·지분 · 12-31 13:06",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeTVkVTAxa0lCMjJVZFVzME1xSTI5MzlaWFJneUF4RDlUZ0NuS0tDWUJXdkM4bXE0d2VPUGcweXA4VFVhbGxfTk1FOFc0NzhRZ2MxdkdrVzJsMGxFb1c5QmxkaUdEU1FoX0ttT21EcFUxNENKYkNySXhUbXRmbnJsZG8wOXhMMWgxRzZwb0paZTl5XzZjelMydVJyQ3RlWko0eUtxcmlMeXZNSXRDQ1BINEU3VWtHNWo3Nmo5WXZSN0F2cWNtalpUdDlETC04d05nQ1RXN0kzLXoydkE2d1FrSFlpbEowN21PaVlKNkdIcw?oc=5"
+  },
+  {
+   "n": 13,
+   "name": "Digg",
+   "what": "다리오 아모데이 · 제품·기술 · 12-31 13:05",
+   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBuSU5wZmNxdUptdnNyWG85UDVTOTZiUzZqWVh2aFlJV3M1V2E4SW1hd2s3c0hkeVo1UEdwcmhpc09odw?oc=5"
+  },
+  {
+   "n": 14,
+   "name": "Tempo.co English",
+   "what": "다니엘라 아모데이·Anthropic 임원 · 제품·기술 · 12-30 21:37",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeXl6MVpOeXdzdGJSZDkwWEliM2tna25BVVFxSE5XZHR1RS1NZThqa3RHTGw5bTRrckFSWHc5Z0Y0ZWszcGRtVjAtOGZTS21SR0JUaDFRQUdMa3U2a0NzZnlpZWpNbDFPRW5PczM1UUVOM3BBLXZwVmswRGo3VDQ2ZTVpRnRCckk4bkhRUQ?oc=5"
+  },
+  {
+   "n": 15,
+   "name": "Digg",
+   "what": "다니엘라 아모데이·Anthropic 임원 · 고용·일자리 · 12-30 03:44",
+   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5ZMXJDa0VpU3JSX1BaMGl3ZS1naVhIOU5IVGFNaWlUcEJRTzVNakwyR3JyVDJQMkx3dTNESVJLRU14QQ?oc=5"
+  },
+  {
+   "n": 16,
+   "name": "India's News.Net",
+   "what": "샘 올트먼 · AI 안전, 규제·소송·청문회 · 12-31 05:22",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ09MT1JmelVuRzJTQUtHSFpKeWJjRVFwOW1CclNBbnJfWG9lRTNNblVHbmNrMHV0YU45WlJkcW1aVEVrR0tyZE5FTkswT1huUTU2YnEtb0dIaHFtbHRsZEplX1V6aDQwRXdLRHpfalh5Z2VtVlF1QXFHN0xzckxxcWU3aS1pSzlqd1pzd3ZKYWdYZkdrLXQ1Z3VpSE8?oc=5"
+  },
+  {
+   "n": 17,
+   "name": "NBC Palm Springs",
+   "what": "샘 올트먼 · 규제·소송·청문회 · 12-31 05:19",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPY2lfN0o4b2RiRXYySXR1S3RNcDNoaHNoWUVxQ0xFT0dBSzlmYUE1SFV4THFtMk5IeldTcDI1ZE9kYW5IOTNVbVM0dDN4V2dLQ0hTaDJ5djNxN1AwamdPN2FhMTNWVmNFZl9yRTRxbFdQdlo5Z0o4ZHdwalFHRVZvNzh5bTVQa1dDYkZGMkFwSjliTlAzQnNhV0pZQmRxNjAyTGFLNHhoMHVHeDZ5YTJfVHoxVmdTRExUVENoRnZNMW95MldlUEpQdg?oc=5"
+  },
+  {
+   "n": 18,
+   "name": "OfficeChai",
+   "what": "샘 올트먼 · 제품·기술 · 12-30 23:51",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTDBDSDMyb0MzcGRtZktjZGF1RWUzemlWMFB6S21GMkRjWjA2NTB4LUZMSWNmeHhlcFZzdnp0MVF3QlRYdE1kRHNEMF9VNE45elNHSGZfWjBUVDNCWEk5VllkOHduYjRwNjNBdDB0dkVkNFZzUG1EeTR4M3RBdkg1WFVBaXF5eTY2OWM1bDNNclBGS25Tb0swTkhVMl8xOGJCZkg1YnBIc0dzWW9tQk1TamgzU0JHWmNuM3N0YjJFNEh5YUpfVDljY2lPME9uZzJlM1Y0?oc=5"
+  },
+  {
+   "n": 19,
+   "name": "MEAWW News",
+   "what": "젠슨 황 · 중국 · 12-31 13:13",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVkFGSXVDaS1qc1g0NENhNGEwN3VNSkpvX0F5dUNYV2kxQlFJRDhVMVpXLTJ2aHRsWFVRS2IyWUUtTUtsdUlqNFZSVnQ4NVFpYy13QXhLWl9yOWFjelBiU1JVNHBTTmw4cTZodzF6OV9EMUxnU2lQU0o2ZW9vWDc5RGRDcU1FY3RmOXRFcnhUaUVoWU1pQk5GbmU4NV9UNHBmRW9OTVgwcGkxbHBiNTlsb1pCYXZnRVFVdVE?oc=5"
+  },
+  {
+   "n": 20,
+   "name": "The Betoota Advocate",
+   "what": "젠슨 황 · 중국 · 12-31 11:12",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSzY1WW1SNEVrOVI5dTBxVzhEVm5DUnFHUmQtWWxLTFp3Nk9pLW5nVVpTaE9XVGlCaXI0S1B2VWEzN0pXNW1RYnFHWVJHX29jQ2F2RUNzTlp3cThKc2RsRTBEdTZwX29VeHBaU0lnbFI5TWw5a0twRkJ4OXJiLTVNVjE5cWlrZWhDd3VIOHBvSFA5bFFCeTdQSUhqdUI4aTNNVTA4S1VDcXlNUE9aelFTT2NqSzV0R3ZNX3J1b2F6eXpVR20wWmczYXVvVkFwbVd5dF9z?oc=5"
+  },
+  {
+   "n": 21,
+   "name": "AOL.com",
+   "what": "젠슨 황 · 중국 · 12-31 04:48",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPY1VSeHd1VUdidkV4OVZUZFlkNi1rV0I1clM1OGtyVVFXT21kYjRnU0ROanVITTJuRHNqX1JoVDgyMlUtQmlnd2JBT3FWcFpmQ2Q2d0p5SURCaFBvYVRSR2JxaU9Ha1ItbXZ3ZGliVE4wakJDSnFyMnFWLVFpbHVpUTFxVkI4ZEJld1Vv?oc=5"
+  },
+  {
+   "n": 22,
+   "name": "Lokmat Times",
+   "what": "마크 저커버그 · 규제·소송·청문회 · 12-31 12:57",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV3NJNlA1STZJajNZU1BKZzUybUxlRER5bWpXQUZEdFFzajNnTDZWczg3Vzd1XzNTNHU0VVk3bXJETElEZ09Kd2pXMW90TDV1U3MzUWVEWWE4RG1fVG1BS1JnTGlPSlNfSHBpTjBNTzgyQnpRTzM4WUJUX05URFdTZWo4WU9pTG9CVWg2bFY0cy1BT0lYTnNXY0hDM3d2YUgxV3daTGZ2Y1VReEdjeGNtNWcyZlUyWE1fXzJkU0pyaUVXZDJkenfSAcsBQVVfeXFMT01HMGFxekE2UzVTYmQyMlQ0UlFIc3lKZVdiWW9oVWxzc29LWXBCQzNoUS1fZ1lzRzNhSFQ4SW53OUJRZ3RsbTV6Y0hCRmhCU1hLRXA0Yll3OVhCZno1ZzQ5aVJ4bnR3bW8yX01nbWlRVzRBbEVHd1JjM09OQ0RDNmk5WkRfR0ZqT1UzQk1NN1dwQ1JmUVNnNUk1ZHhHWEEzZU55U2FmclI4T1lmek94RE9hcXZyVDBRM1RLdmFVZmF4MnEybFBpMENlWUk?oc=5"
+  },
+  {
+   "n": 23,
+   "name": "NewsBreak: Local News & Alerts",
+   "what": "마크 저커버그 · 자금·상장·지분 · 12-31 11:53",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeGpYZ2tiYlFMSWxOY1RfazJ1S1hvMndkQVMwbW1wX29XNTlOVTlDdlRyb0dyTUdKak1zMlYtM05ULUZZRE5kcmpadml0bkF6UGRGbk9aMURfUFBGNG9XZms2eGk2RU41SGhVa0h1MEdVQ2ZBLTR2akRmNGJtb1NteVVCVlNNaVlqYnJGQ2hnbEtNMXFjNW1qS3NzZjZwVmZzWTR3STVEZlhyckJrODc0ak02dXVfVGZvQklXSHZGMnduV204dWVHbEgzTmZiY3hjaDRHTnMxbUt6QllBdWZLUkE3NDZqZGs?oc=5"
+  },
+  {
+   "n": 24,
+   "name": "Fortune",
+   "what": "마크 저커버그 · 전력·데이터센터 · 12-31 07:00",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeVpwa21Vc2JNRVJkd2hJOTFkbUQzQXcwY3FTUnhmcDNuU1lQcW04ckdlNmprbWRsQW9GSElYXzVsTEdteHAycG8wTjc3QVVZc01heHkzZkVSbG1oZzRLcUNJTi1wNEszaHZLdnljaThELURyaGJSOWtDcFlZaDBvNFhPYUZKMUlz?oc=5"
+  },
+  {
+   "n": 25,
+   "name": "TradingView",
+   "what": "사티아 나델라 · 자금·상장·지분 · 12-31 13:09",
+   "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPTzJISkVlQy1feEZaX3dKNzZyQW1BSEdjWXpBQXZ6UXdodGFXWG94VWRjRWEzcThoLVJFUm5hdWtRWERGYUlDTktlbHlic0U1S0c3OTFXUjZwZGZqUE1VOEZud092dENoNnhIemQ5N21MZTZ0b2Z0V05sSUFhWWJHYmVHMG1vNFBTQy1YazU1aUhIUUdMdkpvQTZQU1BVcS0zRURweGJaNjc5TzhSSDlIR2JLcWRtcVJOWDhVQ2puTWd1N1hoc0VrVS1WNkVLSVRkS1IyYW9BWXNGY0J0UUpkd0VHS3FYVkxqbU1pdGFIWHlmQi1fMTFlYnFoS2EtN2Q4bF9B?oc=5"
+  },
+  {
+   "n": 26,
+   "name": "BigGo Finance",
+   "what": "사티아 나델라 · 자금·상장·지분 · 12-31 03:08",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1HMEJnQzZnc0hfeVY3M29JV19XY1lPRkFac01aaDlZelNveHJtNmRzS1ZubmtVNEhwMjQzQkpVSGc2UkpvT0Q2OGRDYVdWdkh2Sm11dEJreHRKc2M?oc=5"
+  },
+  {
+   "n": 27,
+   "name": "BusinessDesk",
+   "what": "사티아 나델라 · 고용·일자리 · 12-31 01:02",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPRTEzS1FpVkxQaUxjM2hmbElkSk9HR2NBcENvdGhONkluOW9FTElYT2Rfc0h6QThNU0lac1hmR1JSOHppOFIwMjNpbURETWM2OXo3dndyTjN3N1RnUjRiZjdKSHBUeUtiUnhtY2hBMTIxRlVqR3lRS3YzZHVLYnlRVVhhcVdhX2tsTmhORndOaV92YkFRVjQ5WXJpQlZHcFdSaUtYa1FOTWZsalc5RmFwaGR3dmJKVlBxWm1qZ2liLVN0dmpiajNOMFgyZXBEeWpKOGxoNnJQZFY?oc=5"
+  },
+  {
+   "n": 28,
+   "name": "Benzinga",
+   "what": "리사 수 · 자금·상장·지분 · 12-30 21:57",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnhHOUFyMEFPaUM1ajJabENQVU15U2dtQVFVNjkwUEk1c2Rrb1p3T1haWkZwSGZ2UFctVHY5UnFXTlAwbEMyX2N2a3pDenU3RlZ2MHVXUUxic2hXQTlJbmhmWHNPVXdfVFVMbGRmWkt1a3lNaWtuNm1mZUVXdXFya3QwU1JQVTZybW5hdDBvV3hXWEFVWUJDcS1oQUt0bzlTYU9CaUU2TEs?oc=5"
+  },
+  {
+   "n": 29,
+   "name": "AOL.com",
+   "what": "리사 수 · 자금·상장·지분 · 12-29 22:52",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE93TmZ6anlHWGdvUzJjSzhFYVZ6TDNSZXEtQ0dPTTM0UzJ2SldEeXIxSzJ6Y0d2RkNiS09pVHZfSmV4M1dFTmNBUVBJOFdTNm10OHZIUm1aSGxDRWhnMms5eUp3RHBmQXZzWWEzbjJSRDhaLXAtTWE1ZmExMA?oc=5"
+  },
+  {
+   "n": 30,
+   "name": "BBN Times",
+   "what": "리사 수 · 반도체·수출통제, 자금·상장·지분 · 12-29 17:48",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYWxmbms4WFZXemVQZkV3blZOa2EtMDVuOXVBVTRYdW1HeXh1S1liWWxMb3pXMWFTS2pZRkVGOFZaTDFaZUZrMUdZVW50NGN3a1ZCSzV6R0FYTkFRSWV1R25jc2kxVUZ3OVVjZWZFUG1TYk14YkFwQVdrT3k2eVlkTmhxZVdiTGl1ZzBkQnEwaHR4RnQ0Q2k3WEduMWRMQlB4ZFB5Y3prTlRYMWhnWjl0cjBn?oc=5"
+  }
+ ],
+ "related": [],
+ "body": "핵심 요약: 추적 인물 10명의 최근 이틀 보도 493건에서 가장 많이 나온 주제는 규제·소송·청문회, 자금·상장·지분, 우주·위성다 [1]. 이 리포트는 보도 제목을 스크립트로 분류한 것이며, 발언 원문을 읽고 해석한 것이 아니다. 행간 해석은 주제별로 미리 정한 가설이고 근거 등급은 모두 C다. 예측 수치에는 넣지 않는다.\n\n## 도널드 트럼프: 규제·소송·청문회 비중 46%\n최근 이틀 보도 54건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 46%, 관세·무역 15%, 자금·상장·지분 15%, 금리·연준 15%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다.\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [2] [3] [4]\n## 연준 의장·위원: 금리·연준 비중 82%\n최근 이틀 보도 44건을 제목으로 분류했다. 많은 순서로 금리·연준 82%, 자금·상장·지분 11%, 안보·전쟁 5%, 전력·데이터센터 2%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다.\n- 행간 (가설, 등급 C): 연준 인사의 말은 다음 회의의 표 계산을 미리 보여 주는 신호일 수 있다. 같은 사람이 지난번에 쓴 표현과 달라진 곳을 본다.\n- 확인할 신호: 다음 회의의 점도표와 의사록 문구.\n- 원문 보도: [5] [6] [7]\n## 일론 머스크: 우주·위성 비중 47%\n최근 이틀 보도 100건을 제목으로 분류했다. 많은 순서로 우주·위성 47%, 제품·기술 28%, 자금·상장·지분 17%, 반도체·수출통제 10%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 테슬라(TSLA), 스페이스X(SPCX).\n- 행간 (가설, 등급 C): 발사와 위성 이야기는 정부 계약과 상장 기대에 함께 걸려 있다.\n- 확인할 신호: 계약 공고와 발사 허가.\n- 원문 보도: [8] [9] [10]\n## 다리오 아모데이: 규제·소송·청문회 비중 45%\n최근 이틀 보도 100건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 45%, AI 안전 13%, 제품·기술 7%, 자금·상장·지분 4%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: 앤트로픽(ANT).\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [11] [12] [13]\n## 다니엘라 아모데이·Anthropic 임원: 제품·기술 비중 11%\n최근 이틀 보도 9건을 제목으로 분류했다. 많은 순서로 제품·기술 11%, 고용·일자리 11%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 앤트로픽(ANT).\n- 행간 (가설, 등급 C): 출시 일정 언급은 기대 관리일 수 있다. 날짜가 빠진 말은 약한 약속이다.\n- 확인할 신호: 날짜와 가격이 붙은 공식 발표가 뒤따르는지.\n- 원문 보도: [14] [15]\n## 샘 올트먼: 규제·소송·청문회 비중 18%\n최근 이틀 보도 50건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 18%, AI 안전 12%, 자금·상장·지분 10%, 제품·기술 6%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 마이크로소프트(MSFT), 앤트로픽(ANT).\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [16] [17] [18]\n## 젠슨 황: 반도체·수출통제 비중 75%\n최근 이틀 보도 40건을 제목으로 분류했다. 많은 순서로 반도체·수출통제 75%, 자금·상장·지분 25%, 중국 22%, 규제·소송·청문회 5%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 엔비디아(NVDA).\n- 행간 (가설, 등급 C): 공급자는 규제의 피해를, 정책 쪽은 안보를 앞세운다. 어느 쪽 말인지에 따라 뜻이 반대가 된다.\n- 확인할 신호: 허가 대상 품목 목록이 바뀌었는지.\n- 원문 보도: [19] [20] [21]\n## 마크 저커버그: 규제·소송·청문회 비중 16%\n최근 이틀 보도 50건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 16%, 자금·상장·지분 6%, 전력·데이터센터 2%, 제품·기술 2%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: 메타(META).\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [22] [23] [24]\n## 사티아 나델라: 자금·상장·지분 비중 13%\n최근 이틀 보도 39건을 제목으로 분류했다. 많은 순서로 자금·상장·지분 13%, AI 안전 10%, 고용·일자리 5%, 전력·데이터센터 5%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: 마이크로소프트(MSFT).\n- 행간 (가설, 등급 C): 지분과 자금 이야기가 늘면 조달이나 지배구조 변화가 가까울 수 있다.\n- 확인할 신호: 공시로 확인되는 수량과 가격.\n- 원문 보도: [25] [26] [27]\n## 리사 수: 자금·상장·지분 비중 43%\n최근 이틀 보도 7건을 제목으로 분류했다. 많은 순서로 자금·상장·지분 43%, 반도체·수출통제 14%, 중국 14%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: AMD(AMD).\n- 행간 (가설, 등급 C): 지분과 자금 이야기가 늘면 조달이나 지배구조 변화가 가까울 수 있다.\n- 확인할 신호: 공시로 확인되는 수량과 가격.\n- 원문 보도: [28] [29] [30]\n\n## 한계\n- X와 Threads의 원문은 직접 수집하지 못한다. 두 서비스 모두 공식 수집 통로에 계정 인증이나 비용이 필요하다. 지금은 그 게시물을 다룬 보도로 대신한다.\n- 같은 사건을 여러 매체가 다루면 건수가 부풀려진다. 건수는 관심의 크기이지 중요도가 아니다.\n\n## 검토에서 보강한 내용\n하루의 움직임이다. 같은 방향이 이어지는지는 다음 거래일 자료로 다시 확인한다.\n\n## 출처\n",
+ "published_at": "2026-12-31T16:24+09:00",
+ "disclaimer": "AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다.",
+ "approval": [
+  {
+   "who": "sns_0",
+   "step": "기안",
+   "result": "기안",
+   "at": "2026-12-31T15:40+09:00",
+   "talk": [],
+   "note": "1안을 올렸다"
+  },
+  {
+   "who": "reg_0",
+   "step": "검토",
+   "at": "2026-12-31T15:51+09:00",
+   "result": "수정 요청",
+   "opinions": [
+    {
+     "kind": "보강",
+     "target": "",
+     "text": "하루의 움직임을 추세로 읽을 위험을 적었습니까?",
+     "answer": "하루의 움직임이다. 같은 방향이 이어지는지는 다음 거래일 자료로 다시 확인한다."
+    }
+   ],
+   "talk": [
+    [
+     "reviewer",
+     "하루의 움직임을 추세로 읽을 위험을 적었습니까?"
+    ],
+    [
+     "author",
+     "본문에 없습니다. 근거와 함께 넣겠습니다."
+    ]
+   ],
+   "note": "의견 1건을 달아 돌려보냈다"
+  },
+  {
+   "who": "sns_0",
+   "step": "수정",
+   "at": "2026-12-31T16:00+09:00",
+   "changes": [
+    {
+     "before": "",
+     "after": "하루의 움직임이다. 같은 방향이 이어지는지는 다음 거래일 자료로 다시 확인한다.",
+     "why": "하루의 움직임을 추세로 읽을 위험을 적었습니까?"
+    }
+   ],
+   "talk": [
+    [
+     "author",
+     "의견 1건을 반영했습니다. 바뀐 문장에 표시해 두었습니다."
+    ],
+    [
+     "reviewer",
+     "확인했습니다. 협조로 넘기세요."
+    ]
+   ],
+   "result": "수정",
+   "note": "의견을 반영해 1곳을 고친 2안을 올렸다"
+  },
+  {
+   "who": "comp_1",
+   "step": "협조",
+   "at": "2026-12-31T16:24+09:00",
+   "result": "협조",
+   "note": "각주 30개를 출처 30건과 대조했다. 면책 문구를 붙였다.",
+   "talk": [
+    [
+     "author",
+     "2안입니다. 출처 확인 부탁드립니다."
+    ],
+    [
+     "partner",
+     "각주 30개 모두 출처가 있습니다. 투자 권유로 읽힐 문장도 없습니다."
+    ]
+   ]
+  },
+  {
+   "who": "cio",
+   "step": "결재",
+   "at": "2026-12-31T16:24+09:00",
+   "result": "결재",
+   "note": "고친 곳 1건과 답변을 확인하고 결재했다",
+   "talk": [
+    [
+     "author",
+     "시장과 다르게 본 대목부터 말씀드리겠습니다. 주요 인사 보도의 중심은 규제·소송·청문회. 도널드 트럼프 등 10명 추적."
+    ],
+    [
+     "approver",
+     "검토에서 1건을 고쳤군요. 남은 걱정은 없습니까?"
+    ],
+    [
+     "author",
+     "확인하지 못한 것은 본문에 못 했다고 적었습니다."
+    ],
+    [
+     "approver",
+     "그 해석은 처음 듣네요. 살려 둡시다."
+    ]
+   ]
+  }
+ ],
+ "coach": [
+  {
+   "boss": "reg_0",
+   "style": "최악",
+   "looks_for": "잘못됐을 때 얼마나 나쁜지를 먼저 본다",
+   "past": []
+  },
+  {
+   "boss": "cio",
+   "style": "새로움",
+   "looks_for": "남들이 이미 쓴 말이면 돌려보내고, 다르게 읽은 대목을 찾는다",
+   "past": []
+  }
+ ],
+ "draft": "핵심 요약: 추적 인물 10명의 최근 이틀 보도 493건에서 가장 많이 나온 주제는 규제·소송·청문회, 자금·상장·지분, 우주·위성다 [1]. 이 리포트는 보도 제목을 스크립트로 분류한 것이며, 발언 원문을 읽고 해석한 것이 아니다. 행간 해석은 주제별로 미리 정한 가설이고 근거 등급은 모두 C다. 예측 수치에는 넣지 않는다.\n\n## 도널드 트럼프: 규제·소송·청문회 비중 46%\n최근 이틀 보도 54건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 46%, 관세·무역 15%, 자금·상장·지분 15%, 금리·연준 15%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다.\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [2] [3] [4]\n## 연준 의장·위원: 금리·연준 비중 82%\n최근 이틀 보도 44건을 제목으로 분류했다. 많은 순서로 금리·연준 82%, 자금·상장·지분 11%, 안보·전쟁 5%, 전력·데이터센터 2%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다.\n- 행간 (가설, 등급 C): 연준 인사의 말은 다음 회의의 표 계산을 미리 보여 주는 신호일 수 있다. 같은 사람이 지난번에 쓴 표현과 달라진 곳을 본다.\n- 확인할 신호: 다음 회의의 점도표와 의사록 문구.\n- 원문 보도: [5] [6] [7]\n## 일론 머스크: 우주·위성 비중 47%\n최근 이틀 보도 100건을 제목으로 분류했다. 많은 순서로 우주·위성 47%, 제품·기술 28%, 자금·상장·지분 17%, 반도체·수출통제 10%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 테슬라(TSLA), 스페이스X(SPCX).\n- 행간 (가설, 등급 C): 발사와 위성 이야기는 정부 계약과 상장 기대에 함께 걸려 있다.\n- 확인할 신호: 계약 공고와 발사 허가.\n- 원문 보도: [8] [9] [10]\n## 다리오 아모데이: 규제·소송·청문회 비중 45%\n최근 이틀 보도 100건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 45%, AI 안전 13%, 제품·기술 7%, 자금·상장·지분 4%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: 앤트로픽(ANT).\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [11] [12] [13]\n## 다니엘라 아모데이·Anthropic 임원: 제품·기술 비중 11%\n최근 이틀 보도 9건을 제목으로 분류했다. 많은 순서로 제품·기술 11%, 고용·일자리 11%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 앤트로픽(ANT).\n- 행간 (가설, 등급 C): 출시 일정 언급은 기대 관리일 수 있다. 날짜가 빠진 말은 약한 약속이다.\n- 확인할 신호: 날짜와 가격이 붙은 공식 발표가 뒤따르는지.\n- 원문 보도: [14] [15]\n## 샘 올트먼: 규제·소송·청문회 비중 18%\n최근 이틀 보도 50건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 18%, AI 안전 12%, 자금·상장·지분 10%, 제품·기술 6%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 마이크로소프트(MSFT), 앤트로픽(ANT).\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [16] [17] [18]\n## 젠슨 황: 반도체·수출통제 비중 75%\n최근 이틀 보도 40건을 제목으로 분류했다. 많은 순서로 반도체·수출통제 75%, 자금·상장·지분 25%, 중국 22%, 규제·소송·청문회 5%다 [1]. 보도 제목의 어조는 부정적 낱말이 더 많았다. 연결 종목: 엔비디아(NVDA).\n- 행간 (가설, 등급 C): 공급자는 규제의 피해를, 정책 쪽은 안보를 앞세운다. 어느 쪽 말인지에 따라 뜻이 반대가 된다.\n- 확인할 신호: 허가 대상 품목 목록이 바뀌었는지.\n- 원문 보도: [19] [20] [21]\n## 마크 저커버그: 규제·소송·청문회 비중 16%\n최근 이틀 보도 50건을 제목으로 분류했다. 많은 순서로 규제·소송·청문회 16%, 자금·상장·지분 6%, 전력·데이터센터 2%, 제품·기술 2%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: 메타(META).\n- 행간 (가설, 등급 C): 청문회와 소송 국면의 발언은 투자자보다 당국과 여론을 향한다.\n- 확인할 신호: 일정과 요구 자료, 합의 여부.\n- 원문 보도: [22] [23] [24]\n## 사티아 나델라: 자금·상장·지분 비중 13%\n최근 이틀 보도 39건을 제목으로 분류했다. 많은 순서로 자금·상장·지분 13%, AI 안전 10%, 고용·일자리 5%, 전력·데이터센터 5%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: 마이크로소프트(MSFT).\n- 행간 (가설, 등급 C): 지분과 자금 이야기가 늘면 조달이나 지배구조 변화가 가까울 수 있다.\n- 확인할 신호: 공시로 확인되는 수량과 가격.\n- 원문 보도: [25] [26] [27]\n## 리사 수: 자금·상장·지분 비중 43%\n최근 이틀 보도 7건을 제목으로 분류했다. 많은 순서로 자금·상장·지분 43%, 반도체·수출통제 14%, 중국 14%다 [1]. 보도 제목의 어조는 어느 한쪽으로 기울지 않았다. 연결 종목: AMD(AMD).\n- 행간 (가설, 등급 C): 지분과 자금 이야기가 늘면 조달이나 지배구조 변화가 가까울 수 있다.\n- 확인할 신호: 공시로 확인되는 수량과 가격.\n- 원문 보도: [28] [29] [30]\n\n## 한계\n- X와 Threads의 원문은 직접 수집하지 못한다. 두 서비스 모두 공식 수집 통로에 계정 인증이나 비용이 필요하다. 지금은 그 게시물을 다룬 보도로 대신한다.\n- 같은 사건을 여러 매체가 다루면 건수가 부풀려진다. 건수는 관심의 크기이지 중요도가 아니다.\n\n## 출처\n"
+}

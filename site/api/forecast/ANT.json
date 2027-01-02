@@ -1,0 +1,2366 @@
+{
+ "ticker": "ANT",
+ "name": "앤트로픽",
+ "en": "Anthropic",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "desk": "growth",
+ "desk_name": "신성장",
+ "senior": "ant_sr",
+ "team": [
+  "ant_sr",
+  "ant_fin",
+  "ant_biz"
+ ],
+ "head": "head_growth",
+ "price": 144.7,
+ "price_date": "2026-12-31",
+ "live": false,
+ "band": 30,
+ "quote_time": "2027-01-01T06:00+09:00",
+ "early": true,
+ "obs": 29,
+ "tags": [
+  "상장 초기",
+  "휴장"
+ ],
+ "horizons": [
+  {
+   "hz": "open",
+   "label": "시가 예측",
+   "status": "휴장"
+  },
+  {
+   "hz": "close",
+   "label": "종가 예측",
+   "status": "휴장"
+  },
+  {
+   "label": "1주",
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "base": 144.7,
+   "median": 144.83,
+   "lo": 134.05,
+   "hi": 156.48,
+   "bands": {
+    "30": [
+     134.05,
+     156.48
+    ],
+    "10": [
+     141.22,
+     148.53
+    ],
+    "5": [
+     143.02,
+     146.66
+    ]
+   },
+   "quant": {
+    "median": 144.87,
+    "p_up": 50
+   },
+   "p_up": 50,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 144.87,
+   "band": 30,
+   "near": {
+    "5": [
+     141.21,
+     148.45,
+     10
+    ],
+    "10": [
+     137.59,
+     152.07,
+     20
+    ],
+    "20": [
+     130.35,
+     159.31,
+     38
+    ],
+    "30": [
+     123.11,
+     166.55,
+     55
+    ]
+   },
+   "conf_hit": null,
+   "chg": 0.1,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "1개월",
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 144.7,
+   "median": 145.25,
+   "lo": 123.79,
+   "hi": 170.44,
+   "bands": {
+    "30": [
+     123.79,
+     170.44
+    ],
+    "10": [
+     137.87,
+     153.03
+    ],
+    "5": [
+     141.52,
+     149.08
+    ]
+   },
+   "quant": {
+    "median": 145.43,
+    "p_up": 50
+   },
+   "p_up": 50,
+   "conf": "낮음",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 145.43에서 -0.1% 옮김",
+   "prev_median": 145.3,
+   "band": 30,
+   "near": {
+    "5": [
+     141.62,
+     148.88,
+     5
+    ],
+    "10": [
+     137.99,
+     152.51,
+     10
+    ],
+    "20": [
+     130.72,
+     159.78,
+     19
+    ],
+    "30": [
+     123.46,
+     167.04,
+     28
+    ]
+   },
+   "conf_hit": null,
+   "chg": 0.4,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3개월",
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 144.7,
+   "median": 146.54,
+   "lo": 110.72,
+   "hi": 193.95,
+   "bands": {
+    "30": [
+     110.72,
+     193.95
+    ],
+    "10": [
+     133.74,
+     160.57
+    ],
+    "5": [
+     140.01,
+     153.38
+    ]
+   },
+   "quant": {
+    "median": 146.89,
+    "p_up": 51
+   },
+   "p_up": 51,
+   "conf": "낮음",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 146.89에서 -0.2% 옮김",
+   "prev_median": 146.67,
+   "band": 30,
+   "near": {
+    "5": [
+     142.88,
+     150.2,
+     3
+    ],
+    "10": [
+     139.21,
+     153.87,
+     5
+    ],
+    "20": [
+     131.89,
+     161.19,
+     11
+    ],
+    "30": [
+     124.56,
+     168.52,
+     16
+    ]
+   },
+   "conf_hit": null,
+   "chg": 1.3,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "6개월",
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "base": 144.7,
+   "median": 148.46,
+   "lo": 99.66,
+   "hi": 221.15,
+   "bands": {
+    "30": [
+     99.66,
+     221.15
+    ],
+    "10": [
+     130.37,
+     169.06
+    ],
+    "5": [
+     139.14,
+     158.41
+    ]
+   },
+   "quant": {
+    "median": 149.11,
+    "p_up": 51
+   },
+   "p_up": 51,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 149.11에서 -0.4% 옮김",
+   "prev_median": 149.11,
+   "band": 30,
+   "near": {
+    "5": [
+     144.75,
+     152.17,
+     2
+    ],
+    "10": [
+     141.04,
+     155.88,
+     4
+    ],
+    "20": [
+     133.61,
+     163.31,
+     8
+    ],
+    "30": [
+     126.19,
+     170.73,
+     12
+    ]
+   },
+   "conf_hit": null,
+   "chg": 2.6,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "12개월",
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 144.7,
+   "median": 152.38,
+   "lo": 86.66,
+   "hi": 267.94,
+   "bands": {
+    "30": [
+     86.66,
+     267.94
+    ],
+    "10": [
+     126.76,
+     183.17
+    ],
+    "5": [
+     139.01,
+     167.04
+    ]
+   },
+   "quant": {
+    "median": 153.65,
+    "p_up": 52
+   },
+   "p_up": 52,
+   "conf": "낮음",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 153.65에서 -0.8% 옮김",
+   "prev_median": 152.14,
+   "band": 30,
+   "near": {
+    "5": [
+     148.57,
+     156.19,
+     1
+    ],
+    "10": [
+     144.76,
+     160.0,
+     3
+    ],
+    "20": [
+     137.14,
+     167.62,
+     5
+    ],
+    "30": [
+     129.52,
+     175.24,
+     8
+    ]
+   },
+   "conf_hit": null,
+   "chg": 5.3,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "2년",
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "base": 144.7,
+   "median": 162.07,
+   "lo": 72.55,
+   "hi": 362.05,
+   "bands": {
+    "30": [
+     72.55,
+     362.05
+    ],
+    "10": [
+     124.7,
+     210.64
+    ],
+    "5": [
+     142.2,
+     184.72
+    ]
+   },
+   "quant": {
+    "median": 163.42,
+    "p_up": 52
+   },
+   "p_up": 52,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 163.42에서 -0.8% 옮김",
+   "prev_median": 163.42,
+   "band": 30,
+   "near": {
+    "5": [
+     158.02,
+     166.12,
+     1
+    ],
+    "10": [
+     153.97,
+     170.17,
+     2
+    ],
+    "20": [
+     145.86,
+     178.28,
+     4
+    ],
+    "30": [
+     137.76,
+     186.38,
+     6
+    ]
+   },
+   "conf_hit": null,
+   "chg": 12.0,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3년",
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "base": 144.7,
+   "median": 172.46,
+   "lo": 64.22,
+   "hi": 463.17,
+   "bands": {
+    "30": [
+     64.22,
+     463.17
+    ],
+    "10": [
+     124.96,
+     238.02
+    ],
+    "5": [
+     146.85,
+     202.54
+    ]
+   },
+   "quant": {
+    "median": 173.9,
+    "p_up": 53
+   },
+   "p_up": 53,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 173.90에서 -0.8% 옮김",
+   "prev_median": 173.9,
+   "band": 30,
+   "near": {
+    "5": [
+     168.15,
+     176.77,
+     1
+    ],
+    "10": [
+     163.84,
+     181.08,
+     2
+    ],
+    "20": [
+     155.21,
+     189.71,
+     3
+    ],
+    "30": [
+     146.59,
+     198.33,
+     5
+    ]
+   },
+   "conf_hit": null,
+   "chg": 19.2,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "5년",
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "base": 144.7,
+   "median": 195.28,
+   "lo": 54.35,
+   "hi": 701.67,
+   "bands": {
+    "30": [
+     54.35,
+     701.67
+    ],
+    "10": [
+     128.68,
+     296.35
+    ],
+    "5": [
+     158.58,
+     240.47
+    ]
+   },
+   "quant": {
+    "median": 196.91,
+    "p_up": 54
+   },
+   "p_up": 54,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 196.91에서 -0.8% 옮김",
+   "prev_median": 196.91,
+   "band": 30,
+   "near": {
+    "5": [
+     190.4,
+     200.16,
+     1
+    ],
+    "10": [
+     185.52,
+     205.04,
+     1
+    ],
+    "20": [
+     175.75,
+     214.81,
+     2
+    ],
+    "30": [
+     165.99,
+     224.57,
+     4
+    ]
+   },
+   "conf_hit": null,
+   "chg": 35.0,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  }
+ ],
+ "facts": [
+  "최근 20거래일 종가 수익률 +29.5% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 기준 예측에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 95%, 장기 98%다 [1]. 즉, 짧은 기간의 범위는 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "상장 후 29거래일로 이력이 250거래일 미만이다 [1]. 상장 초기 특례로 구간을 1.5배 넓히고 신뢰도를 한 단계 낮췄다."
+ ],
+ "counter": [
+  "종가가 재검토선($95.92~$219.96)을 벗어나면 한 달의 평소 움직임을 넘은 것으로 보고 목표가를 다시 낸다.",
+  "실적 발표일이 기간 안에 들어오면 범위를 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함)."
+ ],
+ "house": {
+  "1m": {
+   "key": "ANT|1m|2026-12-31|정기|b30",
+   "ticker": "ANT",
+   "hz": "1m",
+   "label": "1개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 144.7,
+   "median": 145.25,
+   "lo": 123.79,
+   "hi": 170.44,
+   "band": 30,
+   "p_up": 50,
+   "conf": "낮음",
+   "sigma": 0.41499,
+   "early": true,
+   "conf_hit": null,
+   "bands": {
+    "30": [
+     123.79,
+     170.44
+    ],
+    "10": [
+     137.87,
+     153.03
+    ],
+    "5": [
+     141.52,
+     149.08
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 145.43에서 -0.1% 옮김",
+   "prev_median": 145.3,
+   "views": [
+    {
+     "id": "head_growth",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -1.18,
+     "w": 60.78,
+     "q": 0.92,
+     "why": [
+      "친한 사이(앤트로픽 수석)와 같은 방향이라 낮춰 봄",
+      "평소 낙관적이라 하향을 더 무겁게 봄"
+     ],
+     "reason": "직전 거래일 5.7% 하락에 10년물 금리 5.20%까지 겹쳐 한 달은 부담이 남는다"
+    },
+    {
+     "id": "ant_sr",
+     "tilt": -1,
+     "at": "2027-01-02",
+     "adj": -0.79,
+     "w": 58.18,
+     "q": 0.931,
+     "why": [
+      "친한 사이(앤트로픽 사업 담당 애널리스트)와 같은 방향이라 낮춰 봄",
+      "친한 사이(신성장과장)와 같은 방향이라 낮춰 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "10년물 5.20%(+14bp), 영업현금흐름 -26억 달러, RSI 65"
+    },
+    {
+     "id": "ant_fin",
+     "tilt": 0,
+     "at": "2027-01-02",
+     "adj": 0,
+     "w": 42.2,
+     "q": 1.0,
+     "why": [],
+     "reason": "금리 5.20%와 유가 5.9% 움직임이 섞여 단기 방향을 정하기 어렵다"
+    },
+    {
+     "id": "ant_biz",
+     "tilt": -1,
+     "at": "2027-01-02",
+     "adj": -0.78,
+     "w": 37.45,
+     "q": 0.966,
+     "why": [
+      "친한 사이(앤트로픽 수석)와 같은 방향이라 낮춰 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "1개월 중앙값 145.43, 상승 확률 50%. 섹터가 먼저 올라 조금 내려 봅니다."
+    }
+   ],
+   "quant": {
+    "median": 145.43,
+    "p_up": 50
+   },
+   "baseline": {
+    "median": 145.43,
+    "p_up": 50
+   }
+  },
+  "3m": {
+   "key": "ANT|3m|2026-12-31|정기|b30",
+   "ticker": "ANT",
+   "hz": "3m",
+   "label": "3개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 144.7,
+   "median": 146.54,
+   "lo": 110.72,
+   "hi": 193.95,
+   "band": 30,
+   "p_up": 51,
+   "conf": "낮음",
+   "sigma": 0.7274,
+   "early": true,
+   "conf_hit": null,
+   "bands": {
+    "30": [
+     110.72,
+     193.95
+    ],
+    "10": [
+     133.74,
+     160.57
+    ],
+    "5": [
+     140.01,
+     153.38
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 146.89에서 -0.2% 옮김",
+   "prev_median": 146.67,
+   "views": [
+    {
+     "id": "head_growth",
+     "tilt": 0,
+     "at": "2026-12-31",
+     "adj": 0,
+     "w": 66.06,
+     "q": 1.0,
+     "why": [],
+     "reason": "51%에 구간 95.61~253.51, 방향보다 폭이 큼"
+    },
+    {
+     "id": "ant_sr",
+     "tilt": -1,
+     "at": "2027-01-02",
+     "adj": -0.79,
+     "w": 63.25,
+     "q": 1.012,
+     "why": [
+      "친한 사이(앤트로픽 재무 담당 애널리스트)와 같은 방향이라 낮춰 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "순차입금 244억 달러라 금리 부담, 회사 전망 원문 미확인"
+    },
+    {
+     "id": "ant_biz",
+     "tilt": 0,
+     "at": "2027-01-02",
+     "adj": 0,
+     "w": 40.7,
+     "q": 1.05,
+     "why": [],
+     "reason": "3개월 중앙값 146.89, 상승 확률 51%. 사업 근거가 없어 기준에 동의합니다."
+    },
+    {
+     "id": "ant_fin",
+     "tilt": -1,
+     "at": "2027-01-02",
+     "adj": -1.29,
+     "w": 38.82,
+     "q": 0.92,
+     "why": [
+      "친한 사이(앤트로픽 수석)와 같은 방향이라 낮춰 봄",
+      "평소 낙관적이라 하향을 더 무겁게 봄"
+     ],
+     "reason": "잉여현금 -28억 달러에 순차입금 244억 달러라 금리 부담이 커진다"
+    }
+   ],
+   "quant": {
+    "median": 146.89,
+    "p_up": 51
+   },
+   "baseline": {
+    "median": 146.89,
+    "p_up": 51
+   }
+  },
+  "12m": {
+   "key": "ANT|12m|2026-12-31|정기|b30",
+   "ticker": "ANT",
+   "hz": "12m",
+   "label": "12개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 144.7,
+   "median": 152.38,
+   "lo": 86.66,
+   "hi": 267.94,
+   "band": 30,
+   "p_up": 52,
+   "conf": "낮음",
+   "sigma": 1.46473,
+   "early": true,
+   "conf_hit": null,
+   "bands": {
+    "30": [
+     86.66,
+     267.94
+    ],
+    "10": [
+     126.76,
+     183.17
+    ],
+    "5": [
+     139.01,
+     167.04
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 153.65에서 -0.8% 옮김",
+   "prev_median": 152.14,
+   "views": [
+    {
+     "id": "ant_sr",
+     "tilt": 0,
+     "at": "2027-01-02",
+     "adj": 0,
+     "w": 68.75,
+     "q": 1.1,
+     "why": [],
+     "reason": "매출 1088% 성장과 현금 공백이 맞서 퀀트 기준 유지"
+    },
+    {
+     "id": "head_growth",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 66.06,
+     "q": 1.0,
+     "why": [],
+     "reason": "하락 원인을 아직 못 갈랐다. 1년 뒤 오를 확률 52%에 동의한다"
+    },
+    {
+     "id": "ant_fin",
+     "tilt": -1,
+     "at": "2027-01-02",
+     "adj": -1.29,
+     "w": 45.57,
+     "q": 1.08,
+     "why": [
+      "경쟁 상대(앤트로픽 사업 담당 애널리스트)와 같은 결론이라 높여 봄",
+      "평소 낙관적이라 하향을 더 무겁게 봄"
+     ],
+     "reason": "매출은 1127% 늘었지만 영업현금흐름은 -26억 달러라 체질 개선은 미확인"
+    },
+    {
+     "id": "ant_biz",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.78,
+     "w": 43.96,
+     "q": 1.134,
+     "why": [
+      "경쟁 상대(앤트로픽 재무 담당 애널리스트)와 같은 결론이라 높여 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "연구개발비가 매출의 138.2%인데 회수 시점이 없어 상승 확률 52%는 근거가 약함"
+    }
+   ],
+   "quant": {
+    "median": 153.65,
+    "p_up": 52
+   },
+   "baseline": {
+    "median": 153.65,
+    "p_up": 52
+   }
+  }
+ },
+ "dossier": [
+  {
+   "item": "회계",
+   "state": "확인",
+   "note": "영업현금흐름 -26억 달러, 순이익 -420억 달러. 매출채권은 857% 늘었다(매출은 1088% 늘었다).",
+   "links": []
+  },
+  {
+   "item": "재무",
+   "state": "확인",
+   "note": "2025년 12월 결산 매출 46억 달러, 전년보다 1088% 늘었다. 영업이익률 -143.1%(전년 -772.0%). 순차입금 244억 달러.",
+   "links": []
+  },
+  {
+   "item": "미시 Risk·시나리오",
+   "state": "일부 확인",
+   "note": "규제·소송 보도 1건.",
+   "links": [
+    {
+     "at": "2026-12-31T16:36+00:00",
+     "source": "Stocks Down Under",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82UHFYVHpyNTMzTVBvcjJHbnFOUGQyMWNGS01zWHkyclJZTnJmWGdJaHhDbExaNGJsMEtDekxlSXZIelhCakgyZ1pfQWc4RmQwRXcwc3g4SEtlUDc5OVlocEJwTmxMQXpyQlZvUXZ4ZXFYcXRVOGkyRjUxcw?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "오너 활동",
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 1억 달러. 최근 14일 관련 보도 4건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-31T15:51+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcVAwVklhZm1yN3c2cmRBbEE2d1ZYOXFTSXdRSVN4Yy1KemsySExoeUpWMkpIV3ZEOWtTbnNJX1hYdF9kQlduVV8xNENrMjBHM2lGUzJNQzNJTFlIQXBYLU5TMm9YbXpVTTJnTHYtZ0hoemVpaTZTQk9FZjItMzJrX3k5SzhKQUlUdDFjam1Ja25TaE9uWjdERFBHYjhMaWlwYW12eU1NUXlUeHNYYVVvSXducDdlTHdqZnFfMHpMdTNnZ2VUa2VLbFdtT1BVRVpsU1BTSVd3?oc=5"
+    },
+    {
+     "at": "2026-12-31T14:39+00:00",
+     "source": "The Globe and Mail",
+     "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPM014MWJNZHpxSGdVNGJJeU1zdlhrcktqU0VmaXhWOXk3RzBicjh1N01KNE0xVHlRNDMzTm5NNFQ1X3dQU2dLb0VncXFlRlViQ191Zy1VMTQ3R0xqSUZnR0dFb3N6dXJFZmQ5N3JpUXhhZUtzeGIyWHdES2VzbTNnY2ZnXzNVUlR1WDJkX1ZybjFBU09vWXAxcW9GaVRtVXIyUXh3eHBQS0EtMzgwdzZIcVhUTzhDMkRBUWY1cDV4TzlnemEtVEplSGY5NXFPS0RtWjBrMW1tQ3N5dERRUnZ2ZVhFY1RqTDg2SGFzeUZ0RmZ5V1FQSEw2R04xVnVnVUREWVF4QnBGQjRVNUw1VHp0Ylhhem5lMWhnNW1hSExhcWM3SHk2U2F2ZmJFb2RSMkY0ZF9iU01mNA?oc=5"
+    },
+    {
+     "at": "2026-12-31T14:11+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZ0hjMEhOSUU1TUotTzhiSzMxQXZtSGhLYkw2cXNvU0tOcmljWFlUNFRUZjdJSm83UnljclFaWnQ1alFpV0hKSkR0OFhUdnFsVGJuSVZEN09hSkp5LWFUb3BoejJpbWJUSm9rZjRpR25FaGo3WFNBSWdSTmVjWmJfaDczSkhPNDQyZjhkZVNOblo?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "신기술·산업",
+   "state": "확인",
+   "note": "연구개발비 63억 달러, 매출의 138.2%. 최근 14일 관련 보도 5건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-30T11:14+00:00",
+     "source": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTWZ0LUpLNE11bGl0Qm1kLUktMUhORGNkUERseUJkdTJHc0ZmZERaOHQzMThScE9ZeFZRbXdEWnQtU0l0a2N1NnlkU0w4aENmX0ZVN0FsZjNIaDJNNFlYTzAwUDlZUTYtY1puSHdZWWVUOE9Ic19Qb0VGZnByVTl1WEhmNHEzUTNWRF9QWklkU3VwRVVLenVuaVJ2M0hlS09fVjI5SGZGQXIzLVNrYTlURQ?oc=5"
+    },
+    {
+     "at": "2026-12-30T02:26+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONnY0anRmeElHMW1sY0F3Z3k4Y2l3aUZlNi1ialQ3TTBPMzBEQ0g5aTlrb0dtakozQ3RrV1dQR1R6ZmY3TEtSdTlGY2pYclVIdVlGdEhuWURabzRRM0h4bW1pN3VqdUhFYi1VWFlpSnhHQ2ZkZGRRVjFPeTBlZVU2NHdCZnI3ZUtyWV90QzM4SldOQVF0ZkxZbEp3?oc=5"
+    },
+    {
+     "at": "2026-12-26T10:48+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcDczNWNMak1KNFYzQWFlbzkzM1NCdnp0djFyZGhVZ2VXb2dhUjNNMDdTZVJ4TEhpZkgxSlZseUlkamFqeW5DejZxR3BoQmxNNVZCUVJSTFNXYWpOWWRCcVJjUjA1MjI5TkVndmpQYU1YOG5UWFhGNmZwUVFPazUzR29CVWI2WGNCSU1XWXpoYlhSLS1jb0hJOQ?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "가이던스와 실적",
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 170억 달러, 1년 전보다 1127% 늘었다. 최근 14일 관련 보도 3건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2027-01-01T21:42+00:00",
+     "source": "FXEmpire",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQVUlmZ2c4SUpBdEtvOEJXVThvNnA4UlBVSGdrZGIzdEU3SEk2RmZYZmNFQ0VXeGlXTFVwckxOZDl6UUlUcjNlTkc0NWRtX2taVmlyZzQ1YjhSYU14aUVoUEJyaWpvZ2JSR3J5UUVjQXFGakQweHUwZFJ2TnU3bHItSWpRWmtJQlFiWDlwNjJHSlR4cTZhV195NU5VM1FUZk5TRFlublBGYl9jNnFtYlN0bW1FTWZmSjZ6b1RnZg?oc=5"
+    },
+    {
+     "at": "2026-12-30T16:03+00:00",
+     "source": "Barron's",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPOVBXaTNmTVF5S3l5dXZOUjVPdmVQTmoxSnFHSHR3d2lEVmxjd3VtUlRGYUJXdkdTTWJxTEJLRms1bWFERzNNMHpyMlp2TjZiUktBcTc5bDRra1FJbXhYS0hOUk5BajM1bDBpUmRBRWNhUVVKUWtTMFl5NlJFODBYdkFDaEZ5VU0?oc=5"
+    },
+    {
+     "at": "2026-12-28T14:57+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcVFkTlRDLXJyaXh2cXgwekRHQVlIblRneWtCaHBZbWlhOVNMc1VIQUFNVGdNS0k4TEpGNG9sc0xILXlQUlZZZmpZWGFqQ3VjbDdZcWttNGdIQmxROGttUkZGdTc2M2xleEl2SENnSWtvWWEtekdUSEVyUXZUcTBHdGJQdHRuSzlBSjdhZDdFWFVuVVBjSHA1OTdpRHduVVh2U1JsMUZ5MWVWbUlz?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "공시·트렌드",
+   "state": "확인",
+   "note": "회사와 당국이 최근 30일 동안 직접 낸 발표와 기록은 9건이고, 가장 최근 것은 12월 21일 앤트로픽에서 나왔다.",
+   "links": [
+    {
+     "at": "2026-12-21",
+     "source": "앤트로픽",
+     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    },
+    {
+     "at": "2026-12-21",
+     "source": "앤트로픽",
+     "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    },
+    {
+     "at": "2026-12-21",
+     "source": "앤트로픽",
+     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+    }
+   ]
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인",
+   "note": "앤트로픽은 미국 연방조달청과 새 계약을 맺고 정부 기관에 Claude 기업용, 정부용 제품과 개발자용 접속 요금을 40% 깎아 준다. 최소 사용 약속은 없고 쓴 만큼 낸다. 연방, 주, 지방 정부 기관 약 500곳이 Claude를 쓰고 있다. 당장의 이익보다 자리를 먼저 잡는 장사다. 정부는 한번 들인 도구를 오래 쓰는 편이라 길게는 안정된 매출이 될 수 있다. 다만 최소 사용 약속이 없어 계약이 곧 매출은 아니다. 할인 뒤에도 사용량이 늘어나는지 숫자로 나와야 이 계약을 이익으로 쳐 줄 수 있다. 2026년 3분기 매출은 169.6억 달러로 앞 분기보다 46.7% 늘었지만 5.7억 달러 영업손실이 났다. 급히 빌린 컴퓨터 값 50억 달러와 기부 비용이 컸다. 1~9월 매출의 79%는 쓴 만큼 받는 요금, 21%는 구독료다. 컴퓨터를 쓰기로 맺은 약정은 모두 8,954억 달러다. 매출 대부분이 쓴 만큼 내는 돈이라 고객이 바쁠 때 빨리 늘고, 아끼기 시작하면 바로 줄 수 있다. 반면 컴퓨터 약정은 대부분 물러설 수 없다. 급히 빌리는 비중이 줄어 영업이익이 흑자로 돌아오면 좋게 보고, 매출 증가가 약정보다 느려지면 판단을 낮춘다.",
+   "links": [
+    {
+     "at": "2026-10-27",
+     "source": "Anthropic",
+     "url": "https://www.anthropic.com/news/expanding-partnership-gsa"
+    },
+    {
+     "at": "2026-11-03",
+     "source": "PPC Land",
+     "url": "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/"
+    }
+   ]
+  },
+  {
+   "item": "기술과 제품",
+   "state": "확인",
+   "note": "앤트로픽은 Claude Opus 5.6과 Sonnet 5.6을 앞 모델과 같은 값에 내놓았다. Opus 5.6은 백만 토큰당 입력 $4, 출력 $20이다. 회사가 공개한 코딩 시험 점수는 57.6%로 GPT-6.3 Astra의 44.1%보다 높지만, 업무 처리 시험은 63.0%로 Gemini 4 Neon의 71.0%보다 낮다. 값을 올리지 않고 성능을 높인 것은 고객을 지키는 데는 좋지만 단가를 올릴 힘은 크지 않다는 뜻이기도 하다. 강점은 코딩이고 사무 업무에서는 앞선다고 말하기 어렵다. 회사가 고른 시험 결과이므로 외부 평가에서도 코딩 우위가 이어지는지 본다. 새 Claude 모델은 보안, 생물학, 암호 같은 민감한 요청을 거절하거나 옛 모델로 넘긴다. 회사 시험에서 보안과 생물학은 각각 사용의 0.5% 미만에서 걸렸다. Forrester 분석가는 드물어도 규제가 센 업무에서는 모델이 바뀌는 것 자체가 관리 위험이라고 말했다. 대부분의 고객은 느끼지 못하겠지만 보안 회사처럼 걸리는 일이 많은 고객에게는 다른 회사 모델을 함께 둘 이유가 된다. 걸러내는 범위가 좁아지면 문제가 작아지고, 앞으로 더 넓어지면 금융과 보안 고객의 확대 속도를 낮춰 잡아야 한다.",
+   "links": [
+    {
+     "at": "2026-12-21",
+     "source": "Anthropic",
+     "url": "https://www.anthropic.com/news/claude-opus-5-6"
+    },
+    {
+     "at": "2026-12-22",
+     "source": "InfoWorld",
+     "url": "https://www.infoworld.com/article/4264397/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions-2.html"
+    }
+   ]
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인",
+   "note": "영국 은행 바클레이스는 코딩 도구 Claude Code를 쓰는 개발자를 2026년 말까지 50%로 늘리고 2027년에는 과반으로 넓힐 계획이다. 고객 응대 직원 16,000명 넘게 이미 Claude로 만든 안내 도구를 쓴다. 규제가 센 대형 은행이 시험 단계를 넘어 전사로 넓히는 사례다. 이런 고객이 늘면 한 사람당 사용량이 줄어도 쓰는 사람 수로 메울 수 있다. 다만 회사가 고른 성공 사례이고 계약 금액은 밝히지 않았다. 은행 쪽에서 실제 사용률이 나오는지 확인해야 한다. 카드와 지출 관리 회사 Ramp의 고객 기업 자료에서 미국 추수감사절이 낀 달의 AI 모델 지출은 전체로 앞 달보다 0.6% 느는 데 그쳤다. 앤트로픽은 5.5% 늘었다. 기업 한 곳의 AI 지출은 첫해에 한 달 평균 23.6%씩 늘다가 열여덟 달째에는 증가율이 6.8%로 낮아졌다. 앤트로픽은 시장보다 잘하고 있지만 시장의 속도는 느려지고 있다. 기존 고객이 쓰는 돈이 끝없이 늘 것이라는 가정은 위험하다. 다만 미국 기업 일부만 본 자료이고 연휴의 영향도 있다. 새해 들어서도 전체 지출이 제자리면 매출 증가 전망을 낮춘다.",
+   "links": [
+    {
+     "at": "2026-10-01",
+     "source": "Anthropic",
+     "url": "https://www.anthropic.com/news/barclays-scales-claude"
+    },
+    {
+     "at": "2026-12-09",
+     "source": "Ramp",
+     "url": "https://ramp.com/data/ai-index-dec-2026"
+    }
+   ]
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인",
+   "note": "앤트로픽은 부정 사용을 막으려고 일부 개인 계정의 컴퓨터용 Claude에서 정보를 모으던 시험을 비판 끝에 멈추고 자료를 지우겠다고 했다. 대상은 개인 요금제 계정의 10% 미만이고 기업용은 빠졌다. CrowdStrike 대표는 신뢰는 한꺼번에 사라진다고 꼬집었다. 빨리 물러섰고 기업용은 빠져 있어 당장의 매출 충격은 작아 보인다. 문제는 기업 고객도 이 회사를 자기 컴퓨터 안에 들인다는 점이다. 비슷한 일이 또 생기거나 기업의 보안 부서가 설치를 막기 시작하면 가벼운 소동이 아니라 매출 문제로 봐야 한다. 조사 회사 ETR이 기술 책임자 200명에게 물은 결과 Claude는 여섯 달째 만족도가 가장 높았다. 널리 쓴다는 회사는 지난여름 첫 조사 때 38%에서 이번에 62%로 늘었고, Claude 고객의 81%가 앞으로 열두 달 동안 돈을 더 쓸 것이라고 했다. 반면 사용 한도에 걸리는 일은 비교한 도구 가운데 가장 잦았다. 고객은 만족하지만 비싸고 자주 막힌다고 느낀다. 지금은 공급이 모자라 생기는 불만이라 컴퓨터가 늘면 매출로 바뀔 수 있다. 그러나 한도에 걸린 고객이 일감을 다른 회사로 옮기는 비율이 커지면 만족도가 높아도 점유율을 잃는다.",
+   "links": [
+    {
+     "at": "2026-12-29",
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
+    },
+    {
+     "at": "2026-11-12",
+     "source": "ETR",
+     "url": "https://research.etr.ai/etr-data-drop/as-anthropic-hits-the-road-quality-is-still-winning-the-ai-budget"
+    }
+   ]
+  },
+  {
+   "item": "경쟁",
+   "state": "확인",
+   "note": "Ramp 고객 기업의 AI 사용료에서 앤트로픽의 몫은 성탄절이 낀 한 주에 58.5%로 가장 컸지만 한 달 전 65.8%보다 줄었다. 같은 기간 OpenAI는 31.0%에서 38.4%로 늘었다. 한 달 단위로 가장 최근 집계에서 앤트로픽에 돈을 낸 기업은 45.6%, OpenAI는 40.6%였다. 앤트로픽이 앞서지만 한 달 만에 몫이 크게 움직였다. 기업이 모델을 쉽게 바꾼다는 뜻이라 지금의 선두를 굳은 자리로 보면 안 된다. 다만 연휴 한 주의 숫자라 흔들림이 클 수 있다. 새해 첫 달에도 OpenAI가 계속 따라오면 가격을 더 내려야 할 가능성을 반영한다. OpenAI가 GPT-6 Sol과 Luna의 사용료를 앞 세대의 절반으로 내린 날, 앤트로픽도 Claude Opus 5.5의 토큰 값을 Opus 5보다 20% 낮췄다. Gartner 분석가는 기업들이 범용 모델을 서로 바꿔 쓸 수 있는 것으로 보기 시작했다고 말했다. 값 경쟁은 한 번으로 끝날 일이 아니다. 단가가 내려가는 만큼 사용량이 더 늘고 모델을 돌리는 비용도 같이 줄어야 이익이 남는다. 다음 모델에서 또 값을 내리는데 사용량이 따라오지 못하면 이익률 전망을 낮춰야 한다.",
+   "links": [
+    {
+     "at": "2026-12-25",
+     "source": "Ramp",
+     "url": "https://ramp.com/data/ai-index"
+    },
+    {
+     "at": "2026-09-23",
+     "source": "InfoWorld",
+     "url": "https://www.infoworld.com/article/4225637/openai-anthropic-cut-ai-model-costs-as-price-performance-race-intensifies.html"
+    }
+   ]
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인",
+   "note": "앤트로픽은 다음 Opus 모델부터 대형 언어 모델을 처음부터 학습시키는 연구에 Claude를 쓰지 못하게 막겠다고 했다. 모든 사용자에게 적용하지만 회사 안의 연구용 모델은 뺀다. 공동창업자는 인기 없는 결정이며 이미 일부 고객이 불만을 느낀다고 인정했다. 손해를 보더라도 안전 원칙을 밀고 가는 경영진이라는 점이 다시 드러났다. 막힌 분야가 좁아 매출 손실은 작아 보이지만, 경쟁사를 견제한다는 의심도 산다. 회사는 막는 범위를 더 넓힐 수 있다고 했다. 일반 코딩까지 번지면 고객 이탈 위험으로 다시 계산한다. 앤트로픽은 주당 $83.00에 상장을 마치고 916억 달러를 받았다. 따로 NVIDIA, Google, Microsoft, AMD, Broadcom, Micron, TSMC 쪽에 주식을 팔아 약 260억 달러를 더 모았다. 경영진은 컴퓨터를 먼저 확보하는 싸움에 쓸 현금을 크게 마련했다. 칩과 클라우드를 대는 회사가 주주가 되어 공급은 든든해졌지만, 받은 돈이 다시 그들에게 나가는 구조이기도 하다. 이 돈이 급히 빌리는 비싼 컴퓨터를 줄이는 데 쓰이는지가 평가 기준이다.",
+   "links": [
+    {
+     "at": "2026-12-18",
+     "source": "Anthropic",
+     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+     "at": "2026-11-20",
+     "source": "Anthropic",
+     "url": "https://www.anthropic.com/news/ipo-close"
+    }
+   ]
+  },
+  {
+   "item": "산업 동향",
+   "state": "확인",
+   "note": "최근 14일 신성장(AI·전기차·우주) 산업 보도 63건 가운데 어조가 밝은 것은 10건, 어두운 것은 10건입니다. 가장 많이 다뤄진 주제는 중국으로, 전체의 16%입니다.",
+   "links": []
+  },
+  {
+   "item": "섹터 위치",
+   "state": "확인",
+   "note": "신성장 섹터는 20거래일 동안 평균 +5.1% 움직여 S&P 500보다 6.9%p 앞섰습니다. 다섯 섹터 가운데 1번째이고, 3종목 중 3종목이 50일 평균 위에 있습니다.",
+   "links": []
+  },
+  {
+   "item": "차트·거래량",
+   "state": "일부 확인",
+   "note": "앤트로픽의 14일 RSI는 65입니다. 최근 14거래일 가운데 오른 날은 9일입니다. 거래량은 아직 받지 못해 매물대는 보지 못했습니다.",
+   "links": []
+  },
+  {
+   "item": "연방관보",
+   "state": "확인",
+   "note": "최근 60일 미국 연방관보에 인공지능 안전 관련 문서가 25건 실렸다. 가장 최근 것은 2026-12-29자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26468/joint-employer-status-under-the-fair-labor-standards-act-family-and-medical-leave-act-and-migrant"
+    }
+   ]
+  },
+  {
+   "item": "앱 평점",
+   "state": "확인",
+   "note": "미국 앱스토어에서 클로드 앱의 평점은 5점 만점에 4.8점, 평가한 사람은 405,894명이다.",
+   "links": [
+    {
+     "at": "",
+     "source": "앱 평점 · 애플 앱스토어",
+     "url": "https://apps.apple.com/us/app/id6473753684"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 클로드 문서를 최근 4주 동안 본 횟수는 167,055회로, 한 해 전 같은 4주보다 145% 많다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 182%p 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Claude_%28AI%29"
+    }
+   ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": [
+    {
+     "part": "sells",
+     "at": "2026-10-27",
+     "fact": "앤트로픽은 미국 연방조달청(미국 정부 기관의 물품 구매를 맡는 곳)과 새 계약을 맺고 정부 기관에 Claude 기업용, 정부용 제품과 개발자용 접속 요금을 40% 깎아 준다. 최소 사용 약속은 없고 쓴 만큼 낸다. 연방, 주, 지방 정부 기관 약 500곳이 Claude를 쓰고 있다.",
+     "read": "당장의 이익보다 자리를 먼저 잡는 장사다. 정부는 한번 들인 도구를 오래 쓰는 편이라 길게는 안정된 매출이 될 수 있다. 다만 최소 사용 약속이 없어 계약이 곧 매출은 아니다. 할인 뒤에도 사용량이 늘어나는지 숫자로 나와야 이 계약을 이익으로 쳐 줄 수 있다.",
+     "name": "미국 연방조달청과 협력 확대",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "a1b49bf5fd7f",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "sells",
+     "at": "2026-11-03",
+     "fact": "2026년 3분기 매출은 169.6억 달러로 앞 분기보다 46.7% 늘었지만 5.7억 달러 영업손실이 났다. 급히 빌린 컴퓨터 값 50억 달러와 기부 비용이 컸다. 1~9월 매출의 79%는 쓴 만큼 받는 요금, 21%는 구독료다. 컴퓨터를 쓰기로 맺은 약정은 모두 8,954억 달러다.",
+     "read": "매출 대부분이 쓴 만큼 내는 돈이라 고객이 바쁠 때 빨리 늘고, 아끼기 시작하면 바로 줄 수 있다. 반면 컴퓨터 약정은 대부분 물러설 수 없다. 급히 빌리는 비중이 줄어 영업이익이 흑자로 돌아오면 좋게 보고, 매출 증가가 약정보다 느려지면 판단을 낮춘다.",
+     "name": "3분기 실적을 더한 상장 서류 분석",
+     "publisher": "PPC Land",
+     "url": "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "2a828452a9bd",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "기술과 제품",
+   "items": [
+    {
+     "part": "tech",
+     "at": "2026-12-21",
+     "fact": "앤트로픽은 Claude Opus 5.6(앤트로픽이 연말에 낸 상위 AI 모델)과 Sonnet 5.6(앤트로픽의 일상 업무용 중급 AI 모델)을 앞 모델과 같은 값에 내놓았다. Opus 5.6은 백만 토큰당 입력 $4, 출력 $20이다. 회사가 공개한 코딩 시험 점수는 57.6%로 GPT-6.3 Astra(오픈AI의 최상위 AI 모델)의 44.1%보다 높지만, 업무 처리 시험은 63.0%로 Gemini 4 Neon(구글의 최신 AI 모델)의 71.0%보다 낮다.",
+     "read": "값을 올리지 않고 성능을 높인 것은 고객을 지키는 데는 좋지만 단가를 올릴 힘은 크지 않다는 뜻이기도 하다. 강점은 코딩이고 사무 업무에서는 앞선다고 말하기 어렵다. 회사가 고른 시험 결과이므로 외부 평가에서도 코딩 우위가 이어지는지 본다.",
+     "name": "Claude Opus 5.6과 Sonnet 5.6 출시",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/news/claude-opus-5-6",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "e6eb2d9ca0d6",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "tech",
+     "at": "2026-12-22",
+     "fact": "새 Claude 모델은 보안, 생물학, 암호 같은 민감한 요청을 거절하거나 옛 모델로 넘긴다. 회사 시험에서 보안과 생물학은 각각 사용의 0.5% 미만에서 걸렸다. Forrester(기술 시장을 분석해 전망을 내는 조사 회사) 분석가는 드물어도 규제가 센 업무에서는 모델이 바뀌는 것 자체가 관리 위험이라고 말했다.",
+     "read": "대부분의 고객은 느끼지 못하겠지만 보안 회사처럼 걸리는 일이 많은 고객에게는 다른 회사 모델을 함께 둘 이유가 된다. 걸러내는 범위가 좁아지면 문제가 작아지고, 앞으로 더 넓어지면 금융과 보안 고객의 확대 속도를 낮춰 잡아야 한다.",
+     "name": "Claude 새 모델, 옛 모델로 넘어갈 수 있다",
+     "publisher": "InfoWorld",
+     "url": "https://www.infoworld.com/article/4264397/anthropics-claude-5-6-models-may-quietly-switch-to-older-versions-2.html",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "03f8bceae29a",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": [
+    {
+     "part": "demand",
+     "at": "2026-10-01",
+     "fact": "영국 은행 바클레이스(영국의 대형 은행)는 코딩 도구 Claude Code(앤트로픽의 코딩용 AI 도구)를 쓰는 개발자를 2026년 말까지 50%로 늘리고 2027년에는 과반으로 넓힐 계획이다. 고객 응대 직원 16,000명 넘게 이미 Claude로 만든 안내 도구를 쓴다.",
+     "read": "규제가 센 대형 은행이 시험 단계를 넘어 전사로 넓히는 사례다. 이런 고객이 늘면 한 사람당 사용량이 줄어도 쓰는 사람 수로 메울 수 있다. 다만 회사가 고른 성공 사례이고 계약 금액은 밝히지 않았다. 은행 쪽에서 실제 사용률이 나오는지 확인해야 한다.",
+     "name": "바클레이스, Claude 사용 확대",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/news/barclays-scales-claude",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "b75e8110f9d9",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "demand",
+     "at": "2026-12-09",
+     "fact": "카드와 지출 관리 회사 Ramp(기업 카드와 지출 관리를 하는 미국 회사)의 고객 기업 자료에서 미국 추수감사절이 낀 달의 AI 모델 지출은 전체로 앞 달보다 0.6% 느는 데 그쳤다. 앤트로픽은 5.5% 늘었다. 기업 한 곳의 AI 지출은 첫해에 한 달 평균 23.6%씩 늘다가 열여덟 달째에는 증가율이 6.8%로 낮아졌다.",
+     "read": "앤트로픽은 시장보다 잘하고 있지만 시장의 속도는 느려지고 있다. 기존 고객이 쓰는 돈이 끝없이 늘 것이라는 가정은 위험하다. 다만 미국 기업 일부만 본 자료이고 연휴의 영향도 있다. 새해 들어서도 전체 지출이 제자리면 매출 증가 전망을 낮춘다.",
+     "name": "12월 기업 AI 지출 지수",
+     "publisher": "Ramp",
+     "url": "https://ramp.com/data/ai-index-dec-2026",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "a7825901b4de",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "고객 반응",
+   "items": [
+    {
+     "part": "people",
+     "at": "2026-12-29",
+     "fact": "앤트로픽은 부정 사용을 막으려고 일부 개인 계정의 컴퓨터용 Claude에서 정보를 모으던 시험을 비판 끝에 멈추고 자료를 지우겠다고 했다. 대상은 개인 요금제 계정의 10% 미만이고 기업용은 빠졌다. CrowdStrike(미국의 컴퓨터 보안 회사) 대표는 신뢰는 한꺼번에 사라진다고 꼬집었다.",
+     "read": "빨리 물러섰고 기업용은 빠져 있어 당장의 매출 충격은 작아 보인다. 문제는 기업 고객도 이 회사를 자기 컴퓨터 안에 들인다는 점이다. 비슷한 일이 또 생기거나 기업의 보안 부서가 설치를 막기 시작하면 가벼운 소동이 아니라 매출 문제로 봐야 한다.",
+     "name": "사생활 논란에 정보 수집 시험 중단",
+     "publisher": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "33be5a0195db",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "people",
+     "at": "2026-11-12",
+     "fact": "조사 회사 ETR(기업의 기술 지출을 조사하는 미국 회사)이 기술 책임자 200명에게 물은 결과 Claude는 여섯 달째 만족도가 가장 높았다. 널리 쓴다는 회사는 지난여름 첫 조사 때 38%에서 이번에 62%로 늘었고, Claude 고객의 81%가 앞으로 열두 달 동안 돈을 더 쓸 것이라고 했다. 반면 사용 한도에 걸리는 일은 비교한 도구 가운데 가장 잦았다.",
+     "read": "고객은 만족하지만 비싸고 자주 막힌다고 느낀다. 지금은 공급이 모자라 생기는 불만이라 컴퓨터가 늘면 매출로 바뀔 수 있다. 그러나 한도에 걸린 고객이 일감을 다른 회사로 옮기는 비율이 커지면 만족도가 높아도 점유율을 잃는다.",
+     "name": "11월 기업 AI 도구 조사",
+     "publisher": "ETR",
+     "url": "https://research.etr.ai/etr-data-drop/as-anthropic-hits-the-road-quality-is-still-winning-the-ai-budget",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "b070dc9daba7",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경쟁",
+   "items": [
+    {
+     "part": "rival",
+     "at": "2026-12-25",
+     "fact": "Ramp 고객 기업의 AI 사용료에서 앤트로픽의 몫은 성탄절이 낀 한 주에 58.5%로 가장 컸지만 한 달 전 65.8%보다 줄었다. 같은 기간 OpenAI는 31.0%에서 38.4%로 늘었다. 한 달 단위로 가장 최근 집계에서 앤트로픽에 돈을 낸 기업은 45.6%, OpenAI는 40.6%였다.",
+     "read": "앤트로픽이 앞서지만 한 달 만에 몫이 크게 움직였다. 기업이 모델을 쉽게 바꾼다는 뜻이라 지금의 선두를 굳은 자리로 보면 안 된다. 다만 연휴 한 주의 숫자라 흔들림이 클 수 있다. 새해 첫 달에도 OpenAI가 계속 따라오면 가격을 더 내려야 할 가능성을 반영한다.",
+     "name": "기업 AI 사용료 점유율 주간 집계",
+     "publisher": "Ramp",
+     "url": "https://ramp.com/data/ai-index",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "4c5e61ad860e",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "rival",
+     "at": "2026-09-23",
+     "fact": "OpenAI가 GPT-6 Sol과 Luna(오픈AI가 값을 낮춰 낸 보급형 AI 모델들)의 사용료를 앞 세대의 절반으로 내린 날, 앤트로픽도 Claude Opus 5.5(앤트로픽이 값을 낮춰 내놓은 상위 AI 모델)의 토큰(AI가 글을 읽고 쓸 때 쓰는 작은 글자 조각) 값을 Opus 5(앤트로픽의 이전 상위 AI 모델)보다 20% 낮췄다. Gartner 분석가는 기업들이 범용 모델을 서로 바꿔 쓸 수 있는 것으로 보기 시작했다고 말했다.",
+     "read": "값 경쟁은 한 번으로 끝날 일이 아니다. 단가가 내려가는 만큼 사용량이 더 늘고 모델을 돌리는 비용도 같이 줄어야 이익이 남는다. 다음 모델에서 또 값을 내리는데 사용량이 따라오지 못하면 이익률 전망을 낮춰야 한다.",
+     "name": "OpenAI와 앤트로픽의 가격 인하 경쟁",
+     "publisher": "InfoWorld",
+     "url": "https://www.infoworld.com/article/4225637/openai-anthropic-cut-ai-model-costs-as-price-performance-race-intensifies.html",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "ceca58d55625",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": [
+    {
+     "part": "boss",
+     "at": "2026-12-18",
+     "fact": "앤트로픽은 다음 Opus 모델부터 대형 언어 모델을 처음부터 학습시키는 연구에 Claude를 쓰지 못하게 막겠다고 했다. 모든 사용자에게 적용하지만 회사 안의 연구용 모델은 뺀다. 공동창업자는 인기 없는 결정이며 이미 일부 고객이 불만을 느낀다고 인정했다.",
+     "read": "손해를 보더라도 안전 원칙을 밀고 가는 경영진이라는 점이 다시 드러났다. 막힌 분야가 좁아 매출 손실은 작아 보이지만, 경쟁사를 견제한다는 의심도 산다. 회사는 막는 범위를 더 넓힐 수 있다고 했다. 일반 코딩까지 번지면 고객 이탈 위험으로 다시 계산한다.",
+     "name": "AI 연구에 대한 안전장치 확대",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "9d8ebd211d76",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "boss",
+     "at": "2026-11-20",
+     "fact": "앤트로픽은 주당 $83.00에 상장을 마치고 916억 달러를 받았다. 따로 NVIDIA, Google, Microsoft, AMD, Broadcom, Micron, TSMC(세계 최대 반도체 위탁 생산 회사) 쪽에 주식을 팔아 약 260억 달러를 더 모았다.",
+     "read": "경영진은 컴퓨터를 먼저 확보하는 싸움에 쓸 현금을 크게 마련했다. 칩과 클라우드를 대는 회사가 주주가 되어 공급은 든든해졌지만, 받은 돈이 다시 그들에게 나가는 구조이기도 하다. 이 돈이 급히 빌리는 비싼 컴퓨터를 줄이는 데 쓰이는지가 평가 기준이다.",
+     "name": "상장 완료와 별도 주식 매각",
+     "publisher": "Anthropic",
+     "url": "https://www.anthropic.com/news/ipo-close",
+     "by": "ant_biz",
+     "on": "2027-01-02",
+     "h": "3c6cc83d8295",
+     "grade": "원문",
+     "stale": false
+    }
+   ]
+  }
+ ],
+ "thesis": "매출은 빠르게 늘지만 컴퓨터 빌리는 값과 가격 경쟁을 이겨내고 흑자를 굳혀야 한다",
+ "next_event": "미확인 (실적 일정 제공처 미연동)",
+ "chart": {
+  "d": [
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "c": [
+   97.17,
+   88.91,
+   87.64,
+   81.91,
+   82.79,
+   91.88,
+   106.45,
+   110.76,
+   111.78,
+   121.04,
+   126.0,
+   115.68,
+   116.8,
+   118.47,
+   116.2,
+   121.64,
+   123.21,
+   129.22,
+   131.4,
+   137.5,
+   155.07,
+   148.5,
+   137.85,
+   152.91,
+   157.05,
+   154.16,
+   150.34,
+   153.37,
+   144.7
+  ]
+ },
+ "history": [
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2026-12-28",
+   "median": 155.25,
+   "lo": 118.18,
+   "hi": 203.97,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-01-21",
+   "median": 155.85,
+   "lo": 89.43,
+   "hi": 271.59,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-03-23",
+   "median": 157.41,
+   "lo": 60.7,
+   "hi": 408.2,
+   "p_up": 51,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-06-23",
+   "median": 159.79,
+   "lo": 41.77,
+   "hi": 611.34,
+   "p_up": 51,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-12-21",
+   "median": 164.66,
+   "lo": 24.74,
+   "hi": 1095.74,
+   "p_up": 52,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2028-12-18",
+   "median": 175.09,
+   "lo": 11.81,
+   "hi": 2595.19,
+   "p_up": 52,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2029-12-18",
+   "median": 186.32,
+   "lo": 6.77,
+   "hi": 5127.72,
+   "p_up": 53,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2031-12-18",
+   "median": 210.97,
+   "lo": 2.88,
+   "hi": 15438.83,
+   "p_up": 54,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-04",
+   "median": 157.24,
+   "lo": 119.07,
+   "hi": 207.64,
+   "p_up": 50,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-27",
+   "median": 157.84,
+   "lo": 89.51,
+   "hi": 278.33,
+   "p_up": 50,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-03-30",
+   "median": 159.42,
+   "lo": 60.05,
+   "hi": 423.22,
+   "p_up": 51,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-06-29",
+   "median": 161.83,
+   "lo": 40.85,
+   "hi": 641.2,
+   "p_up": 51,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-12-28",
+   "median": 166.76,
+   "lo": 23.83,
+   "hi": 1166.89,
+   "p_up": 52,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2028-12-22",
+   "median": 177.33,
+   "lo": 11.14,
+   "hi": 2823.15,
+   "p_up": 52,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2029-12-24",
+   "median": 188.7,
+   "lo": 6.28,
+   "hi": 5670.45,
+   "p_up": 53,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2031-12-24",
+   "median": 213.67,
+   "lo": 2.61,
+   "hi": 17521.51,
+   "p_up": 54,
+   "reason": "기준 종가 155.07 → 157.05 반영, 중앙값 +1.3%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-05",
+   "median": 154.73,
+   "lo": 118.05,
+   "hi": 202.8,
+   "p_up": 50,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.6%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-28",
+   "median": 155.32,
+   "lo": 89.24,
+   "hi": 270.33,
+   "p_up": 50,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.6%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-03-31",
+   "median": 156.88,
+   "lo": 60.13,
+   "hi": 409.33,
+   "p_up": 51,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.6%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-06-30",
+   "median": 159.25,
+   "lo": 41.05,
+   "hi": 617.87,
+   "p_up": 51,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.6%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-12-29",
+   "median": 164.1,
+   "lo": 24.13,
+   "hi": 1116.19,
+   "p_up": 52,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.6%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2028-12-28",
+   "median": 174.62,
+   "lo": 11.33,
+   "hi": 2691.98,
+   "p_up": 52,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2029-12-28",
+   "median": 185.82,
+   "lo": 6.45,
+   "hi": 5349.33,
+   "p_up": 53,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2031-12-26",
+   "median": 210.31,
+   "lo": 2.73,
+   "hi": 16203.53,
+   "p_up": 54,
+   "reason": "기준 종가 157.05 → 154.54 반영, 중앙값 -1.6%"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 156.84,
+   "lo": 146.95,
+   "hi": 167.41,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 156.88,
+   "lo": 139.46,
+   "hi": 176.48,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 157.03,
+   "lo": 120.67,
+   "hi": 204.35,
+   "p_up": 50,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 157.63,
+   "lo": 91.79,
+   "hi": 270.69,
+   "p_up": 50,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 159.22,
+   "lo": 62.27,
+   "hi": 407.1,
+   "p_up": 51,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 161.62,
+   "lo": 42.78,
+   "hi": 610.55,
+   "p_up": 51,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 166.54,
+   "lo": 25.41,
+   "hi": 1091.67,
+   "p_up": 52,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 177.22,
+   "lo": 12.12,
+   "hi": 2591.75,
+   "p_up": 52,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 188.54,
+   "lo": 7.0,
+   "hi": 5076.49,
+   "p_up": 53,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 213.44,
+   "lo": 3.01,
+   "hi": 15123.84,
+   "p_up": 54,
+   "reason": "기준 종가 154.54 → 156.84 반영, 중앙값 +1.5%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 154.73,
+   "lo": 119.54,
+   "hi": 200.28,
+   "p_up": 50,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 155.32,
+   "lo": 91.28,
+   "hi": 264.31,
+   "p_up": 50,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 156.89,
+   "lo": 62.06,
+   "hi": 396.58,
+   "p_up": 51,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 159.26,
+   "lo": 42.73,
+   "hi": 593.62,
+   "p_up": 51,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 164.11,
+   "lo": 25.49,
+   "hi": 1056.65,
+   "p_up": 52,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 174.59,
+   "lo": 12.28,
+   "hi": 2482.72,
+   "p_up": 52,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 185.74,
+   "lo": 7.13,
+   "hi": 4837.23,
+   "p_up": 53,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 210.32,
+   "lo": 3.09,
+   "hi": 14313.15,
+   "p_up": 54,
+   "reason": "기준 종가 156.84 → 154.55 반영, 중앙값 -1.5%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 150.52,
+   "lo": 130.97,
+   "hi": 172.98,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 151.09,
+   "lo": 113.5,
+   "hi": 201.14,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 152.61,
+   "lo": 92.74,
+   "hi": 251.13,
+   "p_up": 51,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 154.92,
+   "lo": 76.47,
+   "hi": 313.83,
+   "p_up": 51,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 159.64,
+   "lo": 58.79,
+   "hi": 433.5,
+   "p_up": 52,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 169.87,
+   "lo": 40.84,
+   "hi": 706.59,
+   "p_up": 52,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 180.72,
+   "lo": 31.41,
+   "hi": 1039.69,
+   "p_up": 53,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 204.59,
+   "lo": 21.27,
+   "hi": 1968.14,
+   "p_up": 54,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.37,
+   "lo": 148.27,
+   "hi": 158.65,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.41,
+   "lo": 144.41,
+   "hi": 162.97,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 153.55,
+   "lo": 134.1,
+   "hi": 175.82,
+   "p_up": 50,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 154.14,
+   "lo": 116.59,
+   "hi": 203.78,
+   "p_up": 50,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 155.99,
+   "lo": 95.79,
+   "hi": 253.99,
+   "p_up": 51,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 158.04,
+   "lo": 79.11,
+   "hi": 315.72,
+   "p_up": 51,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 160.58,
+   "lo": 60.29,
+   "hi": 427.71,
+   "p_up": 52,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 173.25,
+   "lo": 42.88,
+   "hi": 700.08,
+   "p_up": 52,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 184.32,
+   "lo": 33.18,
+   "hi": 1023.91,
+   "p_up": 53,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 208.71,
+   "lo": 22.67,
+   "hi": 1921.67,
+   "p_up": 54,
+   "reason": "기준 종가 150.34 → 153.37 반영, 중앙값 +2.0%"
+  },
+  {
+   "hz": "open",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.37,
+   "lo": 148.27,
+   "hi": 158.64,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 153.37 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.41,
+   "lo": 144.41,
+   "hi": 162.97,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 153.37 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "open",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.37,
+   "lo": 148.27,
+   "hi": 158.64,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 153.37 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 153.41,
+   "lo": 144.41,
+   "hi": 162.97,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 153.37 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 144.87,
+   "lo": 126.53,
+   "hi": 165.87,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.7%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 145.3,
+   "lo": 109.82,
+   "hi": 192.22,
+   "p_up": 50,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.7%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 146.67,
+   "lo": 89.79,
+   "hi": 239.56,
+   "p_up": 51,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.7%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 149.11,
+   "lo": 74.22,
+   "hi": 299.53,
+   "p_up": 51,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.7%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 152.14,
+   "lo": 56.65,
+   "hi": 408.59,
+   "p_up": 52,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.6%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 163.42,
+   "lo": 40.02,
+   "hi": 667.32,
+   "p_up": 52,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.7%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 173.9,
+   "lo": 30.85,
+   "hi": 980.23,
+   "p_up": 53,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.7%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 196.91,
+   "lo": 20.99,
+   "hi": 1847.61,
+   "p_up": 54,
+   "reason": "기준 종가 153.37 → 144.70 반영, 중앙값 -5.7%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 144.83,
+   "lo": 134.05,
+   "hi": 156.48,
+   "p_up": 50,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 145.25,
+   "lo": 123.79,
+   "hi": 170.44,
+   "p_up": 50,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 145.43에서 -0.1% 옮김"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 146.54,
+   "lo": 110.72,
+   "hi": 193.95,
+   "p_up": 51,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 146.89에서 -0.2% 옮김"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 148.46,
+   "lo": 99.66,
+   "hi": 221.15,
+   "p_up": 51,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 149.11에서 -0.4% 옮김"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 152.38,
+   "lo": 86.66,
+   "hi": 267.94,
+   "p_up": 52,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 153.65에서 -0.8% 옮김"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 162.07,
+   "lo": 72.55,
+   "hi": 362.05,
+   "p_up": 52,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 163.42에서 -0.8% 옮김"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 172.46,
+   "lo": 64.22,
+   "hi": 463.17,
+   "p_up": 53,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 173.90에서 -0.8% 옮김"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 195.28,
+   "lo": 54.35,
+   "hi": 701.67,
+   "p_up": 54,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 196.91에서 -0.8% 옮김"
+  }
+ ],
+ "track": {
+  "open": {
+   "n": 0
+  },
+  "close": {
+   "n": 0
+  },
+  "1w": {
+   "n": 0
+  },
+  "1m": {
+   "n": 0
+  },
+  "3m": {
+   "n": 0
+  },
+  "6m": {
+   "n": 0
+  },
+  "12m": {
+   "n": 0
+  }
+ },
+ "sources": [
+  {
+   "n": 1,
+   "name": "Yahoo Finance 일봉",
+   "url": "https://finance.yahoo.com/quote/ANT/history"
+  }
+ ],
+ "disclaimer": "AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다."
+}

@@ -1,0 +1,213 @@
+{
+ "as_of": "2027-01-01T06:01+09:00",
+ "delayed": true,
+ "quotes": [
+  {
+   "ticker": "AAPL",
+   "name": "애플",
+   "price": 337.33,
+   "chg": -0.78,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "AMZN",
+   "name": "아마존",
+   "price": 270.02,
+   "chg": -0.67,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "META",
+   "name": "메타",
+   "price": 703.13,
+   "chg": -0.29,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "GOOG",
+   "name": "알파벳 C",
+   "price": 277.68,
+   "chg": -0.26,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "MSFT",
+   "name": "마이크로소프트",
+   "price": 457.31,
+   "chg": -1.05,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "NVDA",
+   "name": "엔비디아",
+   "price": 134.85,
+   "chg": -1.33,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "AMD",
+   "name": "AMD",
+   "price": 466.37,
+   "chg": -1.41,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "INTC",
+   "name": "인텔",
+   "price": 55.52,
+   "chg": -1.86,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "MU",
+   "name": "마이크론",
+   "price": 680.03,
+   "chg": -2.61,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "TSM",
+   "name": "TSMC",
+   "price": 339.09,
+   "chg": -0.67,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "ALAB",
+   "name": "아스테라랩스",
+   "price": 193.04,
+   "chg": -1.02,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "ANT",
+   "name": "앤트로픽",
+   "price": 144.7,
+   "chg": -5.65,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "PLTR",
+   "name": "팔란티어",
+   "price": 210.54,
+   "chg": -1.12,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "SPCX",
+   "name": "스페이스X",
+   "price": 152.34,
+   "chg": 0.89,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "TSLA",
+   "name": "테슬라",
+   "price": 389.99,
+   "chg": 0.63,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "KR",
+   "name": "크로거",
+   "price": 68.1,
+   "chg": 0.01,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "COST",
+   "name": "코스트코",
+   "price": 1051.37,
+   "chg": -0.23,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "MC",
+   "name": "LVMH",
+   "price": 367.45,
+   "chg": -0.89,
+   "currency": "EUR",
+   "date": "2026-12-31",
+   "time": "2026-12-31T22:03+09:00"
+  },
+  {
+   "ticker": "KER",
+   "name": "케링",
+   "price": 145.42,
+   "chg": -1.12,
+   "currency": "EUR",
+   "date": "2026-12-31",
+   "time": "2026-12-31T22:00+09:00"
+  },
+  {
+   "ticker": "OR",
+   "name": "로레알",
+   "price": 452.5,
+   "chg": -0.22,
+   "currency": "EUR",
+   "date": "2026-12-31",
+   "time": "2026-12-31T22:02+09:00"
+  },
+  {
+   "ticker": "PFE",
+   "name": "화이자",
+   "price": 26.41,
+   "chg": -0.53,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:01+09:00"
+  },
+  {
+   "ticker": "JNJ",
+   "name": "존슨앤존슨",
+   "price": 257.09,
+   "chg": -0.33,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  },
+  {
+   "ticker": "LLY",
+   "name": "일라이릴리",
+   "price": 1326.73,
+   "chg": -0.93,
+   "currency": "USD",
+   "date": "2026-12-31",
+   "time": "2027-01-01T06:00+09:00"
+  }
+ ]
+}

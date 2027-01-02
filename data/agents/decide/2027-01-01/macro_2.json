@@ -1,0 +1,38 @@
+{
+ "sig": "43a01e0647a6",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "macro_2",
+   "intent": "14bp를 유가와 함께 다시 세우고, 오늘 안에 Risk 담당님께 답합니다.",
+   "coffee_with": [],
+   "lunch_with": [],
+   "chats": [],
+   "topic": "금리와 유가",
+   "meeting_topic": "금리 급등 원인",
+   "meeting_stance": "hold",
+   "meeting_line": "14bp는 유가와 함께 다시 읽고, 결론은 숫자를 채운 뒤에 내겠습니다.",
+   "meeting_why": "미 10년물 금리 +14bp(5.20%)가 WTI +5.6%와 같은 날 나와서, 어느 쪽 탓인지 갈라 봐야 합니다.",
+   "meeting_flip": "유가 상승이 하루에 그치는데도 금리만 계속 오르면 제 판단이 틀린 겁니다.",
+   "dm": {
+    "to": "macro_1",
+    "lines": [
+     ["me", "Risk 담당님, 오전에 물어보신 14bp 건 아직 답을 못 드렸어요."],
+     ["you", "아직 괜찮아요. 유가도 같이 보셨어요?"],
+     ["me", "네, WTI가 5.6% 뛴 날이라 같이 봐야 할 것 같아요."],
+     ["you", "그럼 유가 탓이면 금리 쪽은 어떻게 되나요?"],
+     ["me", "그건 숫자를 하나씩 채워서 말씀드릴게요. 오늘 안에요."],
+     ["you", "좋아요. 서두르진 말고요."]
+    ]
+   },
+   "memo": null,
+   "request": null,
+   "board": null,
+   "rest": false,
+   "views": [],
+   "lesson": "유가와 금리를 같은 날 나란히 놓고 읽은 뒤에 말하기.",
+   "tf": null,
+   "rule": null
+  }
+ ]
+}

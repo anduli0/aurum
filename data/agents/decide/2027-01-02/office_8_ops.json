@@ -1,0 +1,48 @@
+{
+  "sig": "9ac899bdb279",
+  "decided_by": "claude-code agent",
+  "people": [
+    {
+      "id": "office_8_ops",
+      "intent": "…시장이 가라앉을 때까지 계약 서명은 미루고 정산부터 끝낸다.",
+      "coffee_with": ["office_8"],
+      "lunch_with": ["office_8_l2"],
+      "chats": [
+        {
+          "with": "office_8",
+          "topic": "아침 금리 급등",
+          "lines": [
+            ["me", "…커피 한 잔 하시겠어요? 시간 얼마나 있어요?"],
+            ["you", "당연하죠! 금리 5.20%라고 다들 뉴스만 보고 있더라고요."],
+            ["me", "10년물이 +14bp 올랐습니다. 유가도 +5.9%입니다."],
+            ["you", "그럼 오늘 서명은 다 미룰까요? 저는 밀어붙이고 싶은데."],
+            ["me", "계약 조건이 하루 새 바뀔 수 있습니다. 미루는 게 맞습니다."],
+            ["you", "고집은 있어도 숫자 앞에선 접어야죠. 정산은 끝낼 거죠?"],
+            ["me", "네, 정산 서류부터 순서대로 끝내겠습니다."],
+            ["you", "좋아요. 오늘 커피는 제가 살게요, 오전이 힘들어 보이니까요."],
+            ["me", "…고맙습니다. 커피 없이는 오전이 없으니까요."]
+          ]
+        }
+      ],
+      "topic": "아침 금리 급등",
+      "meeting_topic": "금리·유가 급변 점검",
+      "meeting_stance": "hold",
+      "meeting_line": "오늘 계약 서명은 보류하시죠. 정산 서류부터 순서대로 끝내겠습니다.",
+      "meeting_why": "미 10년물 금리가 +14bp 올라 5.20%가 됐고 WTI 유가도 +5.9% 움직였습니다. 계약 조건이 하루 새 바뀔 수 있습니다.",
+      "meeting_flip": "금리와 유가가 오전 안에 제자리로 돌아오면 서명 일정을 그대로 잡겠습니다.",
+      "dm": null,
+      "memo": null,
+      "request": null,
+      "rule": null,
+      "tf": null,
+      "note": null,
+      "board": null,
+      "comments": [],
+      "rest": false,
+      "leave": null,
+      "work": null,
+      "lesson": "",
+      "views": []
+    }
+  ]
+}

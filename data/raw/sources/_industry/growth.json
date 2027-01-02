@@ -1,0 +1,213 @@
+{
+ "items": [
+  {
+   "part": "now",
+   "at": "2026-12-09",
+   "fact": "컴퓨터 대여값을 재는 실리콘데이터의 집계다. 앤트로픽이 약정한 컴퓨터 값은 900.9 billion 달러로 최근 매출을 한 해치로 늘려 잡은 금액의 약 11배, 오픈AI는 약 750 billion 달러로 약 15배다. 오픈AI의 그 매출은 9월부터 11월까지 약 50 billion 달러에 머물렀다.",
+   "read": "연봉의 열 배가 넘는 집세를 여러 해에 나눠 내기로 한 것과 비슷하다. 한꺼번에 낼 돈은 아니지만 매출이 계속 커져야 버틴다. 같은 자료에서 앤트로픽의 매출은 크게 늘었으니, 산업 전체가 한꺼번에 되거나 안 되는 문제가 아니라 회사마다 갈리는 문제로 본다.",
+   "name": "두 AI 회사의 컴퓨터 약정과 매출",
+   "publisher": "Silicon Data",
+   "url": "https://www.silicondata.com/blog/anthropic-s1-openai-compute-commitments",
+   "h": "762e83c2d3ac",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "now",
+   "at": "2026-11-11",
+   "fact": "기업 카드 회사 램프의 고객 자료에서 오픈AI와 앤트로픽이 받은 돈의 80%는 기업 1%에서 나왔다. 부서별로는 개발 부서가 72%를 썼다. 10월 AI 지출은 한 달 전보다 1.65% 늘었고, 토큰 백만 개의 평균 값은 한 달 새 21% 내렸다.",
+   "read": "쓰는 회사는 많아졌지만 큰돈은 소수의 기술 회사가 낸다. 단골 몇 명이 떠받치는 가게와 같아서, 이들이 함께 아끼면 여러 AI 회사가 한꺼번에 흔들린다. 개발 밖의 부서가 얼마나 쓰느냐가 다음 성장을 정한다. 다만 램프 고객은 미국 기업에 치우쳐 있다.",
+   "name": "11월 기업 AI 지출 지수",
+   "publisher": "Ramp Economics Lab",
+   "url": "https://ramp.com/data/ai-index-nov-2026",
+   "h": "035cdaf7786e",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "now",
+   "at": "2026-09-14",
+   "fact": "조사 회사 퓨처럼이 기업의 기술 책임자에게 물은 결과 46.9%가 AI에 예산보다 많이 썼다. 예산을 넘긴 기업 가운데 47.6%는 추가 예산을 신청했고 43.3%는 다음 예산으로 넘겼다. AI 사업을 줄이거나 멈춘 곳은 여섯에 하나쯤이었다.",
+   "read": "기업들은 아직 돈이 모자라도 멈추지 않는다. 수요가 꺾였다는 주장에 맞서는 증거다. 다만 넘친 비용을 다음 예산으로 미룬 곳이 많아, 새 예산을 짤 때 한꺼번에 따져 물을 수 있다.",
+   "name": "AI 예산을 넘긴 기업들",
+   "publisher": "The Futurum Group",
+   "url": "https://futurumgroup.com/?p=95504",
+   "h": "ac922b8682bc",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "odds",
+   "at": "2026-02-10",
+   "fact": "모건스탠리 산하 연구진이 미국 상장사의 1950년부터 2024년까지 매출을 살폈다. 매출 10~15 billion 달러에서 출발해 다섯 해 동안 해마다 72.7%씩 큰 회사는 표본 거의 3,700건 가운데 하나도 없었다. 오픈AI의 2030년 매출 전망이 이 속도를 전제한다.",
+   "read": "과거만 보면 이 약정은 아무도 달려 본 적 없는 속도를 믿고 맺은 것이다. 연구진도 세상이 바뀌면 확률이 바뀐다고 덧붙였으니 불가능하다는 뜻은 아니다. 그래도 계획대로 된다는 쪽보다 늦어진다는 쪽에 무게를 둔다.",
+   "name": "과거의 성장 기록으로 본 AI 매출 전망",
+   "publisher": "Morgan Stanley Counterpoint Global",
+   "url": "https://www.eatonvance.com/content/dam/im/assets/publication/thought-leadership/consilient-observer/article_bayesandbaserates_ltr.pdf",
+   "h": "663ee2cb2d27",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "odds",
+   "at": "2026-08-27",
+   "fact": "연구 기관 에포크 AI에 따르면 오픈AI와 앤트로픽을 합쳐 한 해치로 환산한 매출은 2024년에 세 배, 2025년에 네 배 넘게 늘었다. 2026년에도 8월까지 30 billion 달러에서 105 billion 달러로 3.5배가 됐다.",
+   "read": "과거 기록이 전부는 아니라는 반대 증거다. 두 회사는 이미 드문 속도를 여러 해 이어 왔다. 그러나 이 글 뒤로 오픈AI가 멈췄다는 보도가 나왔다. 여름까지의 속도를 그대로 이어 그리면 안 된다.",
+   "name": "AI에서 가장 중요한 숫자, 매출 성장",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/gradient-updates/an-update-on-ais-most-important-number",
+   "h": "63990cffa798",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "odds",
+   "at": "2026-12",
+   "fact": "아폴로의 2027년 전망 자료에서 토큰 값이 1% 내릴 때 사용량이 늘어나는 정도는 2026년 2분기 5.5%에서 4분기 1.2%로 줄었다. 1%면 값을 내려도 전체 지출은 그대로다.",
+   "read": "빵값을 내리면 손님이 몇 배로 오던 때에서, 내린 만큼만 더 팔리는 때로 다가간다는 뜻이다. 값을 내려 매출을 키우는 방식이 한계에 가깝다. 한 중개 사이트의 자료라 전체 시장으로 넓히려면 조심해야 하지만, 이 물음에서 가장 무겁게 보는 숫자다.",
+   "name": "2027년 데이터센터 전망",
+   "publisher": "Apollo Global Management",
+   "url": "https://www.apollo.com/content/dam/apolloaem/pdf/daily-spark/2026/dec/16/121626-DataCenters.pdf",
+   "h": "b4e73722c888",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "past",
+   "at": "2002-12-01",
+   "fact": "실패한 예다. 미국 통신 회사들은 1996년부터 다섯 해 동안 통신망에 500 billion 달러 넘게 썼다. 그러나 북미에 깔린 장거리 용량 가운데 쓰인 것은 2%를 넘지 않았고, 값이 떨어져 많은 회사가 빚을 갚지 못했다. 주주들은 약 2 trillion 달러를 잃었다.",
+   "read": "인터넷이 커진다는 예상은 맞았지만 얼마나 빨리 커지는지를 틀렸다. 기술이 옳아도 빚 갚을 날이 수요보다 먼저 오면 망한다. 지금과 다른 점은 남아도는 설비가 아직 보이지 않는다는 것이다.",
+   "name": "통신 산업의 붕괴, 이제 무엇을 할까",
+   "publisher": "Brookings Institution",
+   "url": "https://www.brookings.edu/articles/the-telecommunications-crash-what-to-do-now",
+   "h": "7ce2f19b9c5c",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "past",
+   "at": "2016-04-28",
+   "fact": "성공한 예다. 아마존의 클라우드 사업은 2016년 1분기 매출이 2,566 million 달러로 1년 전보다 64% 늘었고, 영업이익은 195 million 달러에서 604 million 달러로 커졌다.",
+   "read": "컴퓨터를 빌려주는 장사도 큰 설비를 먼저 지어야 하지만 이익을 냈다. 통신망과 갈린 지점은 설비를 지었느냐가 아니라 돈 내는 손님이 함께 늘었느냐라고 본다. AI 회사도 매출과 컴퓨터 값 가운데 무엇이 더 빨리 크는지 보면 된다.",
+   "name": "아마존 2016년 1분기 실적",
+   "publisher": "Amazon",
+   "url": "https://press.aboutamazon.com/2016/4/amazon-com-announces-first-quarter-sales-up-28-to-29-1-billion",
+   "h": "b37e46ba9c2d",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "past",
+   "at": "2025-10-15",
+   "fact": "에포크 AI가 지난 50년의 미국 기업에서 세 해 만에 매출이 1 billion 달러 아래에서 10 billion 달러 위로 뛴 곳을 찾으니 모더나, 셰니어, 우버, 구글 넷이었다. 이 가운데 100 billion 달러까지 간 곳은 구글뿐이다.",
+   "read": "빨리 크는 일과 계속 크는 일은 다르다. 모더나는 전염병, 셰니어는 가스 붐이라는 한때의 수요를 탔고 그 뒤로는 그만큼 뛰지 못했다. 구글은 쓰임새가 계속 넓어졌다. AI가 개발 부서 밖으로 퍼지는지가 어느 쪽을 닮을지 가른다.",
+   "name": "전례 없는 매출 성장을 내다본 오픈AI",
+   "publisher": "Epoch AI",
+   "url": "https://epoch.ai/gradient-updates/openai-is-projecting-unprecedented-revenue-growth",
+   "h": "e7eab9556496",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "market",
+   "at": "2026-12-05",
+   "fact": "오픈AI 매출이 내부 목표에 못 미친다는 보도와 엔비디아의 보고서 지연 소식이 겹친 12월 4일, 코어위브는 12.23%, 오라클은 9.44%, 엔비디아는 7.81% 떨어졌다. 같은 날 앤트로픽은 4.1% 올랐다.",
+   "read": "시장은 AI 전체를 판 것이 아니라 컴퓨터를 대는 쪽을 골라 팔았다. 한 고객의 매출이 여러 공급 회사의 값을 흔들 수 있음을 보여 준 날이다. 다른 악재도 겹쳤으니 모두 오픈AI 탓으로 돌릴 수는 없다.",
+   "name": "12월 4일 AI 주가 급락 정리",
+   "publisher": "Value Add VC",
+   "url": "https://valueaddvc.com/pulse/nvidia-ai-stocks-sell-off-cerebras-coreweave-december-4-2026",
+   "h": "d153ccb3f221",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "market",
+   "at": "2026-12-09",
+   "fact": "컴퓨터를 빌리는 값은 내리지 않았다. 엔비디아 칩 H100의 시간당 대여료는 12월 5일 3.18 달러로 10월 26일보다 10% 올랐다. 다만 더 새로운 칩 B300은 24개월 계약 값이 당장 빌리는 값보다 20% 낮다.",
+   "read": "주가는 겁을 먹었지만 컴퓨터는 아직 모자란다. 약정을 맺은 회사가 남는 몫을 다시 빌려줄 수 있으니 당장 무너질 상황은 아니다. 그러나 시장은 두 해쯤 뒤에는 넉넉해진다고 값을 매기고 있어, 긴 약정을 비싸게 맺은 곳일수록 위험하다.",
+   "name": "오픈AI가 멈춰도 오른 컴퓨터 대여료",
+   "publisher": "Silicon Data",
+   "url": "https://www.silicondata.com/blog/anthropic-s1-openai-compute-commitments",
+   "h": "7a9829d0c6e1",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "rule",
+   "at": "2026-11-26",
+   "fact": "영국 중앙은행은 금융안정보고서에서 대형 클라우드 회사들의 빚과 장부 밖 약정을 합친 금액이 4 trillion 달러를 조금 넘는다고 추정했다. 7월 보고서 이후 신용이 낮은 일부 AI 관련 회사가 빚을 낼 때 더 얹어 주는 금리가 특히 크게 올랐다고도 밝혔다.",
+   "read": "당국이 AI를 기술만이 아니라 빚의 문제로도 보기 시작했다. 대출을 막는 규칙은 아니지만 은행과 보험사가 더 까다로워질 까닭은 된다. 가장 먼저 막히는 곳은 현금이 많은 대기업이 아니라 빌려서 짓는 작은 개발사일 것이다.",
+   "name": "2026년 11월 금융안정보고서",
+   "publisher": "Bank of England",
+   "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026?view=full",
+   "h": "c9e7973c4a05",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "rule",
+   "at": "2026-05-07",
+   "fact": "미국 증권거래위원회의 셰리 요크 부수석회계사는 AI 데이터센터의 자금 구조를 재무제표에 올릴지 정하려면 회사가 여러 요소를 따져야 한다며 분명한 공시가 중요하다고 말했다. 이 문제로 위원회에 회계 문의가 쏟아지고 있다고 한다.",
+   "read": "강제 규칙이 아니라 실무자의 경고다. 그래도 장부 밖에 있던 약속을 드러내라는 압력은 커진다. 이익만 보지 말고 보고서 뒤쪽의 약정 금액을 함께 읽어야 한다. 공시가 자세해지면 부담이 큰 회사와 작은 회사의 값 차이가 벌어질 것으로 본다.",
+   "name": "AI 데이터센터 자금 공시를 강조한 미국 당국",
+   "publisher": "Bloomberg Law",
+   "url": "https://news.bloomberglaw.com/financial-accounting/sec-calls-for-clear-disclosure-about-ai-data-center-financing",
+   "h": "1cb1b3c2289f",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "next",
+   "at": "2026-12-10",
+   "fact": "데이터센터 개발사 엔스케일은 웨스트버지니아의 8기가와트 단지 공사를 멈추며 2027년 첫 분기에 새 자금을 마련하기를 바란다고 했다. 지금 시장 여건 때문에 시간이 더 걸린다고도 밝혔다.",
+   "read": "이 분기 안에 돈이 구해지는지가 첫 시험이다. 구하면 약정이 실제 설비로 이어진다는 뜻이고, 또 미루면 AI 회사의 매출보다 자금줄이 먼저 막힌 것이다. 쓸 손님이 정해진 단지조차 막힌다면 산업 전체에 더 나쁜 신호로 읽겠다.",
+   "name": "공사를 멈춘 엔스케일 데이터센터",
+   "publisher": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
+   "h": "c1d3b6588a1d",
+   "on": "2027-01-02"
+  },
+  {
+   "part": "next",
+   "at": "2026-08-20",
+   "fact": "오픈AI의 세라 프라이어 최고재무책임자는 직원들에게 회사가 2027년에, 성장이 빠르면 더 일찍 상장할 것이라고 말했다. 상장 서류는 지난여름 비공개로 냈고 구체적인 날짜는 밝히지 않았다.",
+   "read": "상장 서류가 공개되면 보도로만 알던 매출과 약정을 처음으로 회사의 숫자로 볼 수 있다. 확인할 것은 약정 가운데 취소할 수 있는 몫과 해마다 내야 하는 금액이다. 상장이 더 밀리면 매출이 계획보다 느리다는 신호로 받아들이겠다.",
+   "name": "2027년 상장을 예고한 오픈AI",
+   "publisher": "The Next Web",
+   "url": "https://thenextweb.com/news/openai-ipo-2027-friar-all-hands-valuation",
+   "h": "d5c9e13f6e8b",
+   "on": "2027-01-02"
+  }
+ ],
+ "done": [
+  "762e83c2d3ac",
+  "035cdaf7786e",
+  "ac922b8682bc",
+  "663ee2cb2d27",
+  "63990cffa798",
+  "b4e73722c888",
+  "7ce2f19b9c5c",
+  "b37e46ba9c2d",
+  "e7eab9556496",
+  "d153ccb3f221",
+  "7a9829d0c6e1",
+  "c9e7973c4a05",
+  "1cb1b3c2289f",
+  "c1d3b6588a1d",
+  "d5c9e13f6e8b"
+ ],
+ "bad": [],
+ "pics": [
+  {
+   "q": "data center",
+   "line": "::사진 사진 설명을 쓴다 | https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Virginia_Tech_-_data_center.jpg/960px-Virginia_Tech_-_data_center.jpg | 자료: Christopher Bowns, CC BY-SA 2.0, 위키미디어 공용"
+  },
+  {
+   "q": "data center",
+   "line": "::사진 사진 설명을 쓴다 | https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Data_center_roof.jpg/960px-Data_center_roof.jpg | 자료: Rsparks3, CC0, 위키미디어 공용"
+  },
+  {
+   "q": "server room",
+   "line": "::사진 사진 설명을 쓴다 | https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/139_Server_Room_01.jpg/960px-139_Server_Room_01.jpg | 자료: Indrajit Das, CC BY-SA 3.0, 위키미디어 공용"
+  },
+  {
+   "q": "server room",
+   "line": "::사진 사진 설명을 쓴다 | https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/PDC_server_room.jpg/960px-PDC_server_room.jpg | 자료: Esquilo, CC BY-SA 3.0, 위키미디어 공용"
+  },
+  {
+   "q": "fiber optic cable",
+   "line": "::사진 사진 설명을 쓴다 | https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Fiber_optic_cable_installation_%28rubin-20170124-101126%29.jpg/960px-Fiber_optic_cable_installation_%28rubin-20170124-101126%29.jpg | 자료: Rubin Observatory/ NSF /AURA, CC BY 4.0, 위키미디어 공용"
+  },
+  {
+   "q": "fiber optic cable",
+   "line": "::사진 사진 설명을 쓴다 | https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Optic_fiber_cables_03.jpg/960px-Optic_fiber_cables_03.jpg | 자료: SwarmCheng, CC BY-SA 4.0, 위키미디어 공용"
+  }
+ ]
+}

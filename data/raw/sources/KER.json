@@ -1,0 +1,41 @@
+{
+ "at": "2027-01-02T17:26+09:00",
+ "by": "ker_biz",
+ "how": "self",
+ "got": [
+  {
+   "id": "fedreg",
+   "name": "연방관보",
+   "publisher": "미국 연방정부",
+   "fact": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 24건 실렸다. 가장 최근 것은 2027-01-04자다.",
+   "url": "https://www.federalregister.gov/documents/2027/01/04/2026-26695/carbon-steel-butt-weld-pipe-fittings-from-brazil-china-japan-taiwan-and-thailand-institution-of",
+   "why": "아직 가격에 덜 비친 규제 변화"
+  },
+  {
+   "id": "interest",
+   "name": "제품 관심도",
+   "publisher": "위키미디어 재단 조회 통계",
+   "fact": "영문 위키백과의 구찌 문서를 최근 4주 동안 본 횟수는 34,534회로, 한 해 전 같은 4주보다 55% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 18%p 낮다.",
+   "url": "https://en.wikipedia.org/wiki/Gucci",
+   "why": "사람들이 이 제품을 전보다 더 찾아보는지"
+  },
+  {
+   "id": "fred",
+   "name": "FRED 경제통계",
+   "publisher": "세인트루이스 연방준비은행",
+   "fact": "미시간대 소비자심리지수: 2026-11-01 기준 51.50, 그 전(2026-10-01)에는 48.00였다.",
+   "url": "https://fred.stlouisfed.org/series/UMCSENT",
+   "why": "이 업종에 먼저 닿는 경제지표"
+  },
+  {
+   "id": "treasury",
+   "name": "국채 수익률 곡선",
+   "publisher": "미국 재무부",
+   "fact": "미국 국채 금리는 12/31/2026 기준 2년 4.98%, 10년 5.21%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
+   "why": "할인율과 경기 신호"
+  }
+ ],
+ "miss": [],
+ "decision": {}
+}

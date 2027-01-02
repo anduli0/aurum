@@ -1,0 +1,40 @@
+{
+ "at": "2027-01-02T06:51+09:00",
+ "by": "intc_biz",
+ "how": "agent",
+ "got": [
+  {
+   "id": "finra",
+   "name": "일별 공매도 거래량",
+   "publisher": "미국 금융산업규제국(FINRA)",
+   "fact": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 37.8%다.",
+   "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
+   "why": "하락에 거는 거래가 늘었는지"
+  },
+  {
+   "id": "fedreg",
+   "name": "연방관보",
+   "publisher": "미국 연방정부",
+   "fact": "최근 60일 미국 연방관보에 반도체 수출통제 관련 문서가 15건 실렸다. 가장 최근 것은 2026-12-22자다.",
+   "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list",
+   "why": "아직 가격에 덜 비친 규제 변화"
+  },
+  {
+   "id": "interest",
+   "name": "제품 관심도",
+   "publisher": "위키미디어 재단 조회 통계",
+   "fact": "영문 위키백과의 인텔 코어 문서를 최근 4주 동안 본 횟수는 12,429회로, 한 해 전 같은 4주보다 48% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 11%p 낮다.",
+   "url": "https://en.wikipedia.org/wiki/Intel_Core",
+   "why": "사람들이 이 제품을 전보다 더 찾아보는지"
+  }
+ ],
+ "miss": [],
+ "decision": {
+  "pick": [
+   "finra",
+   "ratings",
+   "fedreg"
+  ],
+  "web": []
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "team": "sfo_head",
+ "decided_by": "claude-code agent",
+ "people": [
+  {
+   "id": "office_12",
+   "intent": "어, 뭐였지. 여긴 새벽 두 시 사십 분이다. 서울 인사는 해 뜨면 보내고 더 자자.",
+   "coffee_with": [],
+   "lunch_with": [],
+   "chats": [],
+   "topic": "새벽 두 시 사십 분",
+   "meeting_stance": "agree",
+   "meeting_line": "연휴에 낄 현지 동향은 하루씩 쪼개지 말고 이유를 붙여 한 번에 보냅시다.",
+   "meeting_why": "오늘 동향은 03시 45분에 통과했고, 이제 본사도 우리도 연휴에 들어갑니다.",
+   "meeting_flip": "본사에서 연휴에도 매일 필요하다고 하면 하루 한 줄씩 나눠 보내겠습니다.",
+   "dm": null,
+   "memo": null,
+   "request": null,
+   "board": null,
+   "rest": true
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "at": "2027-01-02T20:56+09:00",
+ "items": [
+  {
+   "at": "2026-12-29",
+   "title": "60 of our biggest announcements in 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-29",
+   "title": "The latest AI news we announced in December 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-29",
+   "title": "Unauthorized exfiltration from a testing environment",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-28",
+   "title": "6 ways to stick to your 2027 resolutions with Search",
+   "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-23",
+   "title": "How we’re partnering with Japan’s creative community to build AI responsibly",
+   "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-22",
+   "title": "How we got Gemini back to the frontier",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-22",
+   "title": "GM is building its new in-car OnStar assistant with Google Cloud and Gemini",
+   "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-22",
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-21",
+   "title": "Spot market shifts faster with Google Trends in Ask Advisor.",
+   "url": "https://blog.google/products/marketingplatform/analytics/google-trends-ask-advisor/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-21",
+   "title": "70 of our most helpful tips and prompts of 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-18",
+   "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-18",
+   "title": "Introducing Gemini Helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "Here’s how we help cities time traffic lights to cut emissions.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-ask-a-scientist-video/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "Google.org supports pediatric literacy in Georgia.",
+   "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/wellstar-small-talk-georgia-literacy/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "Inside our project to curb stop-and-go traffic",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "Google Play introduced more ways to reach, build, and grow in 2026.",
+   "url": "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "A new fund to help scientists validate AI-generated ideas",
+   "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+   "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "Introducing EmbeddingGemma for Biomedicine",
+   "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-12-17",
+   "title": "What artists taught us about creative tools in 2026",
+   "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+   "who": "구글",
+   "body": true
+  },
+  {
+   "at": "2026-10-28",
+   "title": "Alphabet Announces Third Quarter 2026 Results",
+   "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Third-Quarter-2026-Results-2026-FCcqxfIfmh/default.aspx",
+   "who": "알파벳",
+   "body": true
+  },
+  {
+   "at": "2026-10-22",
+   "title": "Alphabet Announces Dividend on Series A and Series B Mandatory Convertible Preferred Stock",
+   "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Dividend-on-Series-A-and-Series-B-Mandatory-Convertible-Preferred-Stock-2026-FUVJcWKE7H/default.aspx",
+   "who": "알파벳",
+   "body": true
+  },
+  {
+   "at": "2026-07-22",
+   "title": "Alphabet Announces Second Quarter 2026 Results",
+   "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Second-Quarter-2026-Results-2026-Y3uQ6H4ZJa/default.aspx",
+   "who": "알파벳",
+   "body": true
+  },
+  {
+   "at": "2026-06-03",
+   "title": "Alphabet Announces Upsize and Pricing of $84.75 Billion Equity Capital Raise to Expand AI Infrastructure  and Compute",
+   "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Upsize-and-Pricing-of-84-75-Billion-Equity-Capital-Raise-to-Expand-AI-Infrastructure--and-Compute-2026-QzN3D9yMAj/default.aspx",
+   "who": "알파벳",
+   "body": true
+  },
+  {
+   "at": "2026-06-01",
+   "title": "Alphabet Announces Proposed $80 Billion Equity Capital Raise to Expand AI Infrastructure and Compute",
+   "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-Proposed-80-Billion-Equity-Capital-Raise-to-Expand-AI-Infrastructure-and-Compute-2026-b0myAMewCa/default.aspx",
+   "who": "알파벳",
+   "body": true
+  },
+  {
+   "at": "2026-04-29",
+   "title": "Alphabet Announces First Quarter 2026 Results",
+   "url": "https://abc.xyz/investor/news/news-details/2026/Alphabet-Announces-First-Quarter-2026-Results-2026-X-ge4Dm6bf/default.aspx",
+   "who": "알파벳",
+   "body": true
+  }
+ ],
+ "miss": []
+}

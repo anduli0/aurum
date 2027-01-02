@@ -1,0 +1,26 @@
+[
+ {
+  "pid": "or_fin",
+  "kind": "이동",
+  "from": "or_fin",
+  "date": "2027-01-04",
+  "decided": "2027-01-01",
+  "why": "본인 적성과 경력을 보고 HR이 먼저 권했다",
+  "from_title": "로레알 재무 담당 애널리스트",
+  "to": "amd_fin",
+  "to_title": "AMD 재무 담당 애널리스트",
+  "with": "amd_fin"
+ },
+ {
+  "pid": "amd_fin",
+  "kind": "이동",
+  "from": "amd_fin",
+  "date": "2027-01-04",
+  "decided": "2027-01-01",
+  "why": "로레알 재무 담당 애널리스트와 자리를 맞바꾼다",
+  "from_title": "AMD 재무 담당 애널리스트",
+  "to": "or_fin",
+  "to_title": "로레알 재무 담당 애널리스트",
+  "with": "or_fin"
+ }
+]

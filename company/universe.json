@@ -1,0 +1,403 @@
+{
+ "verified_at": "2026-12-19",
+ "verified_with": "Yahoo Finance chart API (longName, currency, firstTradeDate)",
+ "desks": [
+  {
+   "id": "bigtech",
+   "name": "빅테크·플랫폼",
+   "floor": "5F"
+  },
+  {
+   "id": "semi",
+   "name": "반도체",
+   "floor": "6F"
+  },
+  {
+   "id": "growth",
+   "name": "신성장",
+   "floor": "5F"
+  },
+  {
+   "id": "consumer",
+   "name": "소비재·럭셔리",
+   "floor": "4F"
+  },
+  {
+   "id": "health",
+   "name": "헬스케어",
+   "floor": "4F"
+  }
+ ],
+ "stocks": [
+  {
+   "ticker": "AAPL",
+   "name": "애플",
+   "en": "Apple",
+   "desk": "bigtech",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "AAPL",
+   "senior": "aapl_sr",
+   "team": [
+    "aapl_sr",
+    "aapl_fin",
+    "aapl_biz"
+   ]
+  },
+  {
+   "ticker": "AMZN",
+   "name": "아마존",
+   "en": "Amazon",
+   "desk": "bigtech",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "AMZN",
+   "senior": "amzn_sr",
+   "team": [
+    "amzn_sr",
+    "amzn_fin",
+    "amzn_biz"
+   ]
+  },
+  {
+   "ticker": "META",
+   "name": "메타",
+   "en": "Meta Platforms",
+   "desk": "bigtech",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "META",
+   "senior": "meta_sr",
+   "team": [
+    "meta_sr",
+    "meta_fin",
+    "meta_biz"
+   ]
+  },
+  {
+   "ticker": "GOOG",
+   "name": "알파벳 C",
+   "en": "Alphabet C",
+   "desk": "bigtech",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "GOOG",
+   "senior": "goog_sr",
+   "team": [
+    "goog_sr",
+    "goog_fin",
+    "goog_biz"
+   ]
+  },
+  {
+   "ticker": "MSFT",
+   "name": "마이크로소프트",
+   "en": "Microsoft",
+   "desk": "bigtech",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "MSFT",
+   "senior": "msft_sr",
+   "team": [
+    "msft_sr",
+    "msft_fin",
+    "msft_biz"
+   ]
+  },
+  {
+   "ticker": "NVDA",
+   "name": "엔비디아",
+   "en": "NVIDIA",
+   "desk": "semi",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "NVDA",
+   "senior": "nvda_sr",
+   "team": [
+    "nvda_sr",
+    "nvda_fin",
+    "nvda_biz"
+   ]
+  },
+  {
+   "ticker": "AMD",
+   "name": "AMD",
+   "en": "AMD",
+   "desk": "semi",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "AMD",
+   "senior": "amd_sr",
+   "team": [
+    "amd_sr",
+    "amd_fin",
+    "amd_biz"
+   ]
+  },
+  {
+   "ticker": "INTC",
+   "name": "인텔",
+   "en": "Intel",
+   "desk": "semi",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "INTC",
+   "senior": "intc_sr",
+   "team": [
+    "intc_sr",
+    "intc_fin",
+    "intc_biz"
+   ]
+  },
+  {
+   "ticker": "MU",
+   "name": "마이크론",
+   "en": "Micron",
+   "desk": "semi",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "MU",
+   "senior": "mu_sr",
+   "team": [
+    "mu_sr",
+    "mu_fin",
+    "mu_biz"
+   ]
+  },
+  {
+   "ticker": "TSM",
+   "name": "TSMC",
+   "en": "TSMC ADR",
+   "desk": "semi",
+   "exchange": "NYSE",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "TSM",
+   "senior": "tsm_sr",
+   "team": [
+    "tsm_sr",
+    "tsm_fin",
+    "tsm_biz"
+   ]
+  },
+  {
+   "ticker": "ALAB",
+   "name": "아스테라랩스",
+   "en": "Astera Labs",
+   "desk": "semi",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "ALAB",
+   "senior": "alab_sr",
+   "team": [
+    "alab_sr",
+    "alab_fin",
+    "alab_biz"
+   ]
+  },
+  {
+   "ticker": "ANT",
+   "name": "앤트로픽",
+   "en": "Anthropic",
+   "desk": "growth",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "ANT",
+   "listed": "2026-11-19",
+   "senior": "ant_sr",
+   "team": [
+    "ant_sr",
+    "ant_fin",
+    "ant_biz"
+   ]
+  },
+  {
+   "ticker": "PLTR",
+   "name": "팔란티어",
+   "en": "Palantir",
+   "desk": "growth",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "PLTR",
+   "senior": "pltr_sr",
+   "team": [
+    "pltr_sr",
+    "pltr_fin",
+    "pltr_biz"
+   ]
+  },
+  {
+   "ticker": "SPCX",
+   "name": "스페이스X",
+   "en": "SpaceX",
+   "desk": "growth",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "SPCX",
+   "listed": "2026-06-12",
+   "senior": "spcx_sr",
+   "team": [
+    "spcx_sr",
+    "spcx_fin",
+    "spcx_biz"
+   ]
+  },
+  {
+   "ticker": "TSLA",
+   "name": "테슬라",
+   "en": "Tesla",
+   "desk": "growth",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "TSLA",
+   "senior": "tsla_sr",
+   "team": [
+    "tsla_sr",
+    "tsla_fin",
+    "tsla_biz"
+   ]
+  },
+  {
+   "ticker": "KR",
+   "name": "크로거",
+   "en": "Kroger",
+   "desk": "consumer",
+   "exchange": "NYSE",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "KR",
+   "senior": "kr_sr",
+   "team": [
+    "kr_sr",
+    "kr_fin",
+    "kr_biz"
+   ]
+  },
+  {
+   "ticker": "COST",
+   "name": "코스트코",
+   "en": "Costco",
+   "desk": "consumer",
+   "exchange": "NASDAQ",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "COST",
+   "senior": "cost_sr",
+   "team": [
+    "cost_sr",
+    "cost_fin",
+    "cost_biz"
+   ]
+  },
+  {
+   "ticker": "MC",
+   "name": "LVMH",
+   "en": "LVMH",
+   "desk": "consumer",
+   "exchange": "Euronext Paris",
+   "market": "PA",
+   "currency": "EUR",
+   "yahoo": "MC.PA",
+   "senior": "mc_sr",
+   "team": [
+    "mc_sr",
+    "mc_fin",
+    "mc_biz"
+   ]
+  },
+  {
+   "ticker": "KER",
+   "name": "케링",
+   "en": "Kering",
+   "desk": "consumer",
+   "exchange": "Euronext Paris",
+   "market": "PA",
+   "currency": "EUR",
+   "yahoo": "KER.PA",
+   "senior": "ker_sr",
+   "team": [
+    "ker_sr",
+    "ker_fin",
+    "ker_biz"
+   ]
+  },
+  {
+   "ticker": "OR",
+   "name": "로레알",
+   "en": "L'Oréal",
+   "desk": "consumer",
+   "exchange": "Euronext Paris",
+   "market": "PA",
+   "currency": "EUR",
+   "yahoo": "OR.PA",
+   "senior": "or_sr",
+   "team": [
+    "or_sr",
+    "or_fin",
+    "or_biz"
+   ]
+  },
+  {
+   "ticker": "PFE",
+   "name": "화이자",
+   "en": "Pfizer",
+   "desk": "health",
+   "exchange": "NYSE",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "PFE",
+   "senior": "pfe_sr",
+   "team": [
+    "pfe_sr",
+    "pfe_fin",
+    "pfe_biz"
+   ]
+  },
+  {
+   "ticker": "JNJ",
+   "name": "존슨앤존슨",
+   "en": "Johnson & Johnson",
+   "desk": "health",
+   "exchange": "NYSE",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "JNJ",
+   "senior": "jnj_sr",
+   "team": [
+    "jnj_sr",
+    "jnj_fin",
+    "jnj_biz"
+   ]
+  },
+  {
+   "ticker": "LLY",
+   "name": "일라이릴리",
+   "en": "Eli Lilly",
+   "desk": "health",
+   "exchange": "NYSE",
+   "market": "US",
+   "currency": "USD",
+   "yahoo": "LLY",
+   "senior": "lly_sr",
+   "team": [
+    "lly_sr",
+    "lly_fin",
+    "lly_biz"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+name: 오너 서한 회신
+description: 오너 서한의 승인 요청에 답합니다. 제목의 [승인] 또는 [반려]와 서한 번호만 읽습니다.
+title: "[승인] "
+labels: [owner-approval]
+body:
+  - type: textarea
+    id: note
+    attributes: { label: 의견, description: "남기고 싶은 말이 있으면 적습니다. 처리에는 제목만 씁니다." }

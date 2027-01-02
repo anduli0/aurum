@@ -1,0 +1,2933 @@
+{
+ "ticker": "NVDA",
+ "name": "엔비디아",
+ "en": "NVIDIA",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "desk": "semi",
+ "desk_name": "반도체",
+ "senior": "nvda_sr",
+ "team": [
+  "nvda_sr",
+  "nvda_fin",
+  "nvda_biz"
+ ],
+ "head": "head_semi",
+ "price": 134.85,
+ "price_date": "2026-12-31",
+ "live": false,
+ "band": 30,
+ "quote_time": "2027-01-01T06:00+09:00",
+ "early": false,
+ "obs": 2513,
+ "tags": [
+  "휴장"
+ ],
+ "horizons": [
+  {
+   "hz": "open",
+   "label": "시가 예측",
+   "status": "휴장"
+  },
+  {
+   "hz": "close",
+   "label": "종가 예측",
+   "status": "휴장"
+  },
+  {
+   "label": "1주",
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "base": 134.85,
+   "median": 134.97,
+   "lo": 129.45,
+   "hi": 140.73,
+   "bands": {
+    "30": [
+     129.45,
+     140.73
+    ],
+    "10": [
+     133.14,
+     136.82
+    ],
+    "5": [
+     134.06,
+     135.89
+    ]
+   },
+   "quant": {
+    "median": 135.01,
+    "p_up": 50
+   },
+   "p_up": 50,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 135.01,
+   "band": 30,
+   "near": {
+    "5": [
+     131.6,
+     138.34,
+     18
+    ],
+    "10": [
+     128.22,
+     141.72,
+     36
+    ],
+    "20": [
+     121.47,
+     148.47,
+     64
+    ],
+    "30": [
+     114.72,
+     155.22,
+     83
+    ]
+   },
+   "conf_hit": 54.3,
+   "chg": 0.1,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "1개월",
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 134.85,
+   "median": 135.38,
+   "lo": 125.31,
+   "hi": 146.26,
+   "bands": {
+    "30": [
+     125.31,
+     146.26
+    ],
+    "10": [
+     132.01,
+     138.83
+    ],
+    "5": [
+     133.69,
+     137.09
+    ]
+   },
+   "quant": {
+    "median": 135.53,
+    "p_up": 51
+   },
+   "p_up": 51,
+   "conf": "보통",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 135.53에서 -0.1% 옮김",
+   "prev_median": 135.39,
+   "band": 30,
+   "near": {
+    "5": [
+     132.0,
+     138.76,
+     10
+    ],
+    "10": [
+     128.61,
+     142.15,
+     20
+    ],
+    "20": [
+     121.84,
+     148.92,
+     38
+    ],
+    "30": [
+     115.07,
+     155.69,
+     55
+    ]
+   },
+   "conf_hit": 55.1,
+   "chg": 0.4,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3개월",
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 134.85,
+   "median": 136.53,
+   "lo": 121.8,
+   "hi": 153.04,
+   "bands": {
+    "30": [
+     121.8,
+     153.04
+    ],
+    "10": [
+     131.54,
+     141.71
+    ],
+    "5": [
+     134.02,
+     139.09
+    ]
+   },
+   "quant": {
+    "median": 136.89,
+    "p_up": 52
+   },
+   "p_up": 52,
+   "conf": "보통",
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 136.89에서 -0.3% 옮김",
+   "prev_median": 136.54,
+   "band": 30,
+   "near": {
+    "5": [
+     133.12,
+     139.94,
+     7
+    ],
+    "10": [
+     129.7,
+     143.36,
+     13
+    ],
+    "20": [
+     122.88,
+     150.18,
+     27
+    ],
+    "30": [
+     116.05,
+     157.01,
+     39
+    ]
+   },
+   "conf_hit": 63.9,
+   "chg": 1.2,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "6개월",
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "base": 134.85,
+   "median": 138.92,
+   "lo": 119.7,
+   "hi": 161.23,
+   "bands": {
+    "30": [
+     119.7,
+     161.23
+    ],
+    "10": [
+     132.33,
+     145.83
+    ],
+    "5": [
+     135.59,
+     142.33
+    ]
+   },
+   "quant": {
+    "median": 138.96,
+    "p_up": 70
+   },
+   "p_up": 70,
+   "conf": "높음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 138.96,
+   "band": 30,
+   "near": {
+    "5": [
+     135.45,
+     142.39,
+     5
+    ],
+    "10": [
+     131.97,
+     145.87,
+     10
+    ],
+    "20": [
+     125.03,
+     152.81,
+     20
+    ],
+    "30": [
+     118.08,
+     159.76,
+     30
+    ]
+   },
+   "conf_hit": 71.9,
+   "chg": 3.0,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "12개월",
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 134.85,
+   "median": 143.82,
+   "lo": 117.08,
+   "hi": 176.67,
+   "bands": {
+    "30": [
+     117.08,
+     176.67
+    ],
+    "10": [
+     134.49,
+     153.8
+    ],
+    "5": [
+     139.08,
+     148.72
+    ]
+   },
+   "quant": {
+    "median": 143.19,
+    "p_up": 66
+   },
+   "p_up": 66,
+   "conf": "보통",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 143.19에서 +0.4% 옮김",
+   "prev_median": 144.22,
+   "band": 30,
+   "near": {
+    "5": [
+     140.22,
+     147.42,
+     4
+    ],
+    "10": [
+     136.63,
+     151.01,
+     7
+    ],
+    "20": [
+     129.44,
+     158.2,
+     15
+    ],
+    "30": [
+     122.25,
+     165.39,
+     22
+    ]
+   },
+   "conf_hit": 77.4,
+   "chg": 6.7,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "2년",
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "base": 134.85,
+   "median": 152.97,
+   "lo": 114.16,
+   "hi": 204.97,
+   "bands": {
+    "30": [
+     114.16,
+     204.97
+    ],
+    "10": [
+     139.05,
+     168.29
+    ],
+    "5": [
+     145.86,
+     160.43
+    ]
+   },
+   "quant": {
+    "median": 152.3,
+    "p_up": 67
+   },
+   "p_up": 67,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 152.30에서 +0.4% 옮김",
+   "prev_median": 152.3,
+   "band": 30,
+   "near": {
+    "5": [
+     149.15,
+     156.79,
+     3
+    ],
+    "10": [
+     145.32,
+     160.62,
+     5
+    ],
+    "20": [
+     137.67,
+     168.27,
+     11
+    ],
+    "30": [
+     130.02,
+     175.92,
+     16
+    ]
+   },
+   "conf_hit": 77.4,
+   "chg": 13.4,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3년",
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "base": 134.85,
+   "median": 162.78,
+   "lo": 113.61,
+   "hi": 233.24,
+   "bands": {
+    "30": [
+     113.61,
+     233.24
+    ],
+    "10": [
+     144.76,
+     183.04
+    ],
+    "5": [
+     153.53,
+     172.59
+    ]
+   },
+   "quant": {
+    "median": 162.06,
+    "p_up": 66
+   },
+   "p_up": 66,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 162.06에서 +0.4% 옮김",
+   "prev_median": 162.06,
+   "band": 30,
+   "near": {
+    "5": [
+     158.71,
+     166.85,
+     2
+    ],
+    "10": [
+     154.64,
+     170.92,
+     4
+    ],
+    "20": [
+     146.5,
+     179.06,
+     9
+    ],
+    "30": [
+     138.36,
+     187.2,
+     13
+    ]
+   },
+   "conf_hit": 77.4,
+   "chg": 20.7,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "5년",
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "base": 134.85,
+   "median": 184.32,
+   "lo": 115.7,
+   "hi": 293.63,
+   "bands": {
+    "30": [
+     115.7,
+     293.63
+    ],
+    "10": [
+     158.35,
+     214.55
+    ],
+    "5": [
+     170.87,
+     198.83
+    ]
+   },
+   "quant": {
+    "median": 183.51,
+    "p_up": 64
+   },
+   "p_up": 64,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 183.51에서 +0.4% 옮김",
+   "prev_median": 183.51,
+   "band": 30,
+   "near": {
+    "5": [
+     179.71,
+     188.93,
+     2
+    ],
+    "10": [
+     175.1,
+     193.54,
+     3
+    ],
+    "20": [
+     165.89,
+     202.75,
+     7
+    ],
+    "30": [
+     156.67,
+     211.97,
+     10
+    ]
+   },
+   "conf_hit": 77.4,
+   "chg": 36.7,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  }
+ ],
+ "facts": [
+  "최근 20거래일 종가 수익률 -11.1% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 기준 예측에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 80%, 장기 53%다 [1]. 즉, 짧은 기간의 범위는 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -43.6%, 저점 대비 +13.1% 위치다 [1]."
+ ],
+ "counter": [
+  "종가가 재검토선($110.78~$165.44)을 벗어나면 한 달의 평소 움직임을 넘은 것으로 보고 목표가를 다시 낸다.",
+  "실적 발표일이 기간 안에 들어오면 범위를 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함)."
+ ],
+ "house": {
+  "1m": {
+   "key": "NVDA|1m|2026-12-31|정기|b30",
+   "ticker": "NVDA",
+   "hz": "1m",
+   "label": "1개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 134.85,
+   "median": 135.38,
+   "lo": 125.31,
+   "hi": 146.26,
+   "band": 30,
+   "p_up": 51,
+   "conf": "보통",
+   "sigma": 0.20054,
+   "early": false,
+   "conf_hit": 55.1,
+   "bands": {
+    "30": [
+     125.31,
+     146.26
+    ],
+    "10": [
+     132.01,
+     138.83
+    ],
+    "5": [
+     133.69,
+     137.09
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 135.53에서 -0.1% 옮김",
+   "prev_median": 135.39,
+   "views": [
+    {
+     "id": "head_semi",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 77.88,
+     "q": 0.978,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "1개월 뒤 올라 있을 확률 51%, 어느 쪽으로도 걸 근거가 없다"
+    },
+    {
+     "id": "nvda_sr",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -1.23,
+     "w": 55.84,
+     "q": 0.948,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄",
+      "친한 사이(엔비디아 사업 담당 애널리스트)와 같은 방향이라 낮춰 봄",
+      "평소 낙관적이라 하향을 더 무겁게 봄"
+     ],
+     "reason": "50일 평균보다 -16.2%, 섹터 6종목 중 0종목이 50일선 위"
+    },
+    {
+     "id": "nvda_fin",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.98,
+     "w": 38.74,
+     "q": 0.892,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄",
+      "경쟁 상대(엔비디아 사업 담당 애널리스트)와 같은 결론이라 높여 봄"
+     ],
+     "reason": "퀀트 상승 확률 51%에서 한 칸 내림. 영업현금 86%, 채권 67% 증가."
+    },
+    {
+     "id": "nvda_biz",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.89,
+     "w": 37.06,
+     "q": 0.994,
+     "why": [
+      "경쟁 상대(엔비디아 재무 담당 애널리스트)와 같은 결론이라 높여 봄",
+      "친한 사이(엔비디아 수석)와 같은 방향이라 낮춰 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "수출통제 보도 89%, 섹터 뒤처짐이 커서 한 단계 내림"
+    }
+   ],
+   "quant": {
+    "median": 135.53,
+    "p_up": 51
+   },
+   "baseline": {
+    "median": 135.53,
+    "p_up": 51
+   }
+  },
+  "3m": {
+   "key": "NVDA|3m|2026-12-31|정기|b30",
+   "ticker": "NVDA",
+   "hz": "3m",
+   "label": "3개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 134.85,
+   "median": 136.53,
+   "lo": 121.8,
+   "hi": 153.04,
+   "band": 30,
+   "p_up": 52,
+   "conf": "보통",
+   "sigma": 0.29633,
+   "early": false,
+   "conf_hit": 63.9,
+   "bands": {
+    "30": [
+     121.8,
+     153.04
+    ],
+    "10": [
+     131.54,
+     141.71
+    ],
+    "5": [
+     134.02,
+     139.09
+    ]
+   },
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 136.89에서 -0.3% 옮김",
+   "prev_median": 136.54,
+   "views": [
+    {
+     "id": "nvda_sr",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 60.73,
+     "q": 1.031,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "7월 분기 매출 106% 증가와 수출통제 부담이 맞섬"
+    },
+    {
+     "id": "nvda_biz",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.89,
+     "w": 40.26,
+     "q": 1.08,
+     "why": [
+      "경쟁 상대(엔비디아 재무 담당 애널리스트)와 같은 결론이라 높여 봄",
+      "평소 신중한 편이라 하향을 덜어 봄"
+     ],
+     "reason": "3개월 상승 확률 52%, 관보 수출통제 문서 16건을 무겁게 봄"
+    },
+    {
+     "id": "nvda_fin",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -0.98,
+     "w": 38.74,
+     "q": 0.892,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄",
+      "경쟁 상대(엔비디아 사업 담당 애널리스트)와 같은 결론이라 높여 봄"
+     ],
+     "reason": "퀀트 상승 확률 52%에서 한 칸 내림. 석 달 안 채권 회수 지연이 걸림."
+    }
+   ],
+   "quant": {
+    "median": 136.89,
+    "p_up": 52
+   },
+   "baseline": {
+    "median": 136.89,
+    "p_up": 52
+   }
+  },
+  "12m": {
+   "key": "NVDA|12m|2026-12-31|정기|b30",
+   "ticker": "NVDA",
+   "hz": "12m",
+   "label": "12개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 134.85,
+   "median": 143.82,
+   "lo": 117.08,
+   "hi": 176.67,
+   "band": 30,
+   "p_up": 66,
+   "conf": "보통",
+   "sigma": 0.53394,
+   "early": false,
+   "conf_hit": 77.4,
+   "bands": {
+    "30": [
+     117.08,
+     176.67
+    ],
+    "10": [
+     134.49,
+     153.8
+    ],
+    "5": [
+     139.08,
+     148.72
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 143.19에서 +0.4% 옮김",
+   "prev_median": 144.22,
+   "views": [
+    {
+     "id": "head_semi",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 77.88,
+     "q": 0.978,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "수출통제 보도가 많지만 보도량만으로는 옮기지 않는다"
+    },
+    {
+     "id": "nvda_sr",
+     "tilt": 1,
+     "at": "2027-01-01",
+     "adj": 0.77,
+     "w": 60.73,
+     "q": 1.031,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄",
+      "평소 낙관적이라 상향을 덜어 봄"
+     ],
+     "reason": "연매출 65% 증가·영업이익률 60.4%, 수출통제는 반증 조건"
+    },
+    {
+     "id": "nvda_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 37.28,
+     "q": 1.0,
+     "why": [],
+     "reason": "12개월 상승 확률 66%는 무겁다. 그대로 두고 동의"
+    },
+    {
+     "id": "nvda_fin",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 35.87,
+     "q": 0.826,
+     "why": [
+      "예민한 편인데 지쳐 있어 확신을 낮춰 봄"
+     ],
+     "reason": "퀀트 상승 확률 66%는 그대로 둠. 영업이익률 2.0%p 하락은 조금 걸린다."
+    }
+   ],
+   "quant": {
+    "median": 143.19,
+    "p_up": 66
+   },
+   "baseline": {
+    "median": 143.19,
+    "p_up": 66
+   }
+  }
+ },
+ "dossier": [
+  {
+   "item": "회계",
+   "state": "확인",
+   "note": "영업현금흐름 1,027억 달러, 순이익 1,201억 달러. 이익보다 현금이 덜 들어왔다. 매출채권은 67% 늘었다(매출은 65% 늘었다).",
+   "links": []
+  },
+  {
+   "item": "재무",
+   "state": "확인",
+   "note": "2026년 1월 결산 매출 2,159억 달러, 전년보다 65% 늘었다. 영업이익률 60.4%(전년 62.4%). 순차입금 4억 달러.",
+   "links": []
+  },
+  {
+   "item": "미시 Risk·시나리오",
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -40.8%, 하위 1% 충격은 -30.0%다. 규제·소송 보도 0건.",
+   "links": []
+  },
+  {
+   "item": "오너 활동",
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 401억 달러. 최근 14일 관련 보도 11건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2027-01-01T12:58+00:00",
+     "source": "Fortune",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcHFuYmRHeXNmekxwWE5ibEhvOFpZMWlhNDJBc1BBSG0wX1pabFlyUlVUbXIxdWp2SHg1a2JZYzYxWlM1RVlwN3BxQ2dfMjNMalU5ODJIQ2pOeTloZE1XSFhjbWc1Zko1Nm5SM2ZWNmlhTUdyYXVReXNGT01Nd0VHc2dtbXhMSUM2Q2hGRGFHcDA4YVlEZXA3TlpfSlRBdw?oc=5"
+    },
+    {
+     "at": "2026-12-30T21:06+00:00",
+     "source": "Barron's",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdnl5NDByOTk0dzNqTEtfZjFOWV9DejdFQ0RPSlgycnZNNjBBQWVFU0x6Y0M1RFVGX0NvVVI3MG52OUcwa3hobWFUYUdRcmsxTnhOLVEwU0Y4X2JrajcwZEg0NEp4YVVKVkotQnB6aUtXTWN4Y3lka3hubmdGYklzcnJn?oc=5"
+    },
+    {
+     "at": "2026-12-30T12:07+00:00",
+     "source": "TheStreet",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNS1JERF9hemdoekliN2xQOUEwdk5saFFEZV9tZ0pKWG1XUGVIejJGcE9fSnV2OHBybl9VZUhfR2JfUzJMNDlwR3JzNkg1SFJYak93bWFyZm5oR2h3WHpmczRxTElqZmZ3d0ZtTTNKcHFDaC1lNU8xN0JXMk4zMDZTdjZwODN1T0MwbG0zSmVabVJxWHRteC1WMHhxZjdxYUtfUWJwdA?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "신기술·산업",
+   "state": "확인",
+   "note": "연구개발비 185억 달러, 매출의 8.6%. 최근 14일 관련 보도 7건을 분류했다.",
+   "links": [
+    {
+     "at": "2026-12-30T16:03+00:00",
+     "source": "Nasdaq",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTjdiWmRoNWtGS2h0Y3paUUplSlR2MTFpOTc4blljV25wNktZeTBtcXowUEt3WjdpaXpCVkZsaGdpRnJZMXp2WC1XVnY5YVctdXhqRjlXc1J4WDZGRWlZdVNubEU2MHc3MFZDUGdta0s0bVFTM0JORk1qUzluME92ZmwxRkVDYjNncjMyck9RVF84TzByWm15X1pLMUxoOTFoQWpfRFhfVnRmQW9tLVpmQ3I2U3BlN1M2?oc=5"
+    },
+    {
+     "at": "2026-12-30T15:43+00:00",
+     "source": "The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQZ1NNdEcxSWZfNlBrMUVESFd4aFR4Y05EZS1saW80ZTJLcmJVZnI1YVI4UHJHQkVuRnJZbk42Qm9ScTZ1LUQzeVFFdi1UdW5JSG9DNEZnYWFxNWFEdDdaOEEwQzdnV1J4cDcwcWdwemxuUmpxOWI0ZkIwT0xfY3NTZGxDWENGQ0F6SVlTWXpYN3dyQ3hsNzNoRzhuZE5LWjBTYi1icTRoYUVaZFJ6WFlCZGtYazNlY0hjWjBZTkl6TUI2Zy1xaUJYRmlEYUxLbWx5Y2xOVTZwckhDNkQtZWM0QnJCZzB1cEE?oc=5"
+    },
+    {
+     "at": "2026-12-28T16:03+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPOEJTUGliYTMxUk9UblVMVXNnZzBHSmJ0MXY2UjIySGtNZXhGYUlCTUE4eE1FX05JYXZKUkFEX2ZGOFlOUDRiME9NZTVzbmNlX0hNeDgyUWtrelhITnZHamRJWmgwSkNMcFhnQjlNb19iUmFERnJkTkFnRXk0OGlvODR5Q1FocjdPb2dWREtBOEJWcGxUb2s1VkN5Q19wN0xyU1d6OXRIM0pyYTNHRUlKeThGNlctaWQ3ZV9ZZ2JyMHhNOUZKYkJHb2FFY08yUU0taDVhRF91NXNuUVU4Zm9Pc0xra0lDNENGWnAteU11SkhUSXZZVWJWMVR1cnVsTEZSQmZjT1NCenExdw?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "가이던스와 실적",
+   "state": "일부 확인",
+   "note": "2026년 7월 분기 매출 962억 달러, 1년 전보다 106% 늘었다. 최근 14일 관련 보도 3건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-25T20:28+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNdDZGWjJPYmdIMmxhOHBITGpCa0VobzVmWXU2T19zSzVlNGF1RGs0dVRmbkhJMGZIdGlXdmpLalZmTTdtenRDdWxiTnlZWVFTVlR3Q0N6MUpFWG9ZX3ZsdjBMdHBLNmRuSWdqTmJEOGREbVU4Uk41RjFqMXN4OWw3RzlUT3Y3OW16MlBsaVY5SHRwYTVITXdOMWI2eFpVVnc?oc=5"
+    },
+    {
+     "at": "2026-12-25T20:08+00:00",
+     "source": "The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQeC1kT0xUeUl4UVlVZEhXOHY2SE5ya0hXMWYxWmJ6VjQ0RlZmWjJLQ2JNUkMtVFZ4elBtM2kwUy1welFzb19LN01Gd2VrbnJ2WTlaN3laRzhFdkM5dlJBa2R6MHdraHJmVTd1N1FBOE1wdjVHS0hZWEVqb0J3TmtZeFBHM3F3anBhSzJ4REF5R0tVVWRyMU5HRTMtUjBoRHdZM0JEOTRiQWtVRGN6RDR4MjJEaXBEUWpaZXFoS055STBhSmI5eUxuN204ZGNsR3BwaFc0OQ?oc=5"
+    },
+    {
+     "at": "2026-12-23T08:00+00:00",
+     "source": "The Motley Fool",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcnNfYkdvWldzdl9NV0wzQnZGb0tNdkQyNFNsYzgzZW5XSWRLV2trWjgtRFE3OXV4X1BkUk96amN6NkdGZl9lY3hxT1Qxdlp4aTVxR1hPcEpWV2Q5bDduZWJJbWRYaUdTN2FSTlB0SFRqcTQ5cmpSSkJfeWxpdG9TNXR2UFlkX1NCNUNIbDV5Umd6WGVpSTZrUEI4WmpLengya2JCdUJabUZYck5YVTE4RkJDSkZwU3c4WlpnXzdVNTMtdzdi?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "공시·트렌드",
+   "state": "일부 확인",
+   "note": "공시 원문은 미연동이다. 최근 14일 보도 100건으로 흐름만 봤다.",
+   "links": []
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인",
+   "note": "2026년 10월에 끝난 분기 매출은 1,158억 달러로 1년 전보다 103% 늘었고, 그중 데이터센터가 1,076억 달러다. 다음 분기 매출은 1,300억 달러(위아래 3%)로 내다봤다. 매출총이익률은 74.8%에서 71.0~72.0%로 내려갈 것으로 봤고, 중국 데이터센터용 계산 칩 매출은 전망에 넣지 않았다. 거의 모든 돈이 데이터센터 한 곳에서 나온다. 이제는 매출보다 이익률을 먼저 본다. 이익률이 회사가 말한 범위의 아래쪽을 뚫으면 늘어난 원가를 고객에게 넘기지 못한다는 뜻이라 이익 전망을 낮춰야 한다. 중국 판매가 다시 열리면 전망에 없던 덤이 된다. 데이터센터 매출 가운데 초대형 클라우드 회사가 낸 돈이 601억 달러로 1년 전보다 71% 늘었고, 나머지 AI 클라우드와 기업 고객은 475억 달러로 195% 늘었다. 회사는 오른 부품값을 지금은 떠안고, 다음 회계연도에 값을 새로 매겨 이익률을 72~73%로 되돌리겠다고 했다. 고객층이 넓어진 것은 좋지만, 빨리 느는 쪽에는 빚으로 장비를 사는 회사가 섞여 있어 금리와 대출 사정에 더 약하다고 본다. 다음 회계연도 이익은 값을 올려도 주문이 줄지 않느냐에 달렸다. 인상 뒤에도 초대형 고객의 주문이 늘면 더 좋게 보고, 이익률 회복이 늦어지면 낮춰 본다.",
+   "links": [
+    {
+     "at": "2026-11-17",
+     "source": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+    },
+    {
+     "at": "2026-11-18",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised"
+    }
+   ]
+  },
+  {
+   "item": "기술과 제품",
+   "state": "확인",
+   "note": "새 서버 베라 루빈 NVL72 는 업계 공동 성능 시험인 MLPerf 의 AI 학습 부문에서 같은 규모의 앞 세대 GB300 보다 최대 2배 빨랐다. 이번 학습 시험의 모든 종목에 결과를 낸 곳은 엔비디아뿐이었다. 추론에서 전력당 처리량이 10배 넘게 늘었다는 결과는 아직 잠정치다. AI 를 가르치는 일에서는 맞설 상대가 드물다는 뜻이라 새 제품을 비싸게 팔 근거가 된다. 다만 자기 회사 앞 세대와 견준 값이고 발표할 사례도 회사가 골랐다. 구글이나 AMD 가 같은 종목에 결과를 내고 차이를 좁히면 이 판단은 약해진다. 조사 회사 세미애널리시스가 AI 비서처럼 여러 번 묻고 답하는 일로 베라 루빈을 재 보니, 실제 서비스에 많이 쓰는 속도에서 같은 비용으로 앞 세대보다 1.4배에서 3배 많은 일을 했다. 제목에 내건 67배는 아주 빠른 속도에서만 나온다. 정식 출시 전 소프트웨어로 잰 값이다. 고객이 실제로 얻는 이득은 눈에 띄는 숫자보다 작지만 장비를 바꿀 이유로는 충분해 교체 주문이 이어질 것으로 본다. 정식 소프트웨어가 나온 뒤에도 이 차이가 벌어지지 않으면 고객은 값이 싼 앞 세대나 다른 회사 칩을 더 오래 쓸 것이다.",
+   "links": [
+    {
+     "at": "2026-11-16",
+     "source": "NVIDIA",
+     "url": "https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/"
+    },
+    {
+     "at": "2026-09-14",
+     "source": "SemiAnalysis",
+     "url": "https://newsletter.semianalysis.com/p/vera-rubin-nvl72-agentic-inference"
+    }
+   ]
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인",
+   "note": "엔비디아는 칩을 얹는 기판과 마지막 조립 공정을 더 확보하는 계약을 늘렸다. 대만 킨서스는 엔비디아 전용 기판 설비를 지금의 3.5배 넘게 늘리는데 생산은 2027년 하반기에 시작한다. 앰코와 맺은 미국과 한국 증설 계약은 30억 달러에 가깝고 미리 주는 돈이 들어 있다. 새 설비가 빨라야 올해 하반기에 돌아가므로 그때까지는 만드는 대로 팔리고, 경쟁사가 끼어들 생산 자리도 좁다고 본다. 반대로 돈을 먼저 냈으니 주문이 꺾이면 부담이 엔비디아에 남는다. 확보 계약은 느는데 매출 전망이 제자리면 경고로 읽는다. 시장조사 회사 IDC 는 2027년 메모리를 뺀 계산용 반도체 매출이 30% 늘고 반도체 생산 설비는 2027년 내내 모자랄 것으로 봤다. 조정은 2028년에 올 수 있지만, 북미 클라우드 회사가 투자를 일찍 줄이면 2027년 하반기로 당겨질 수 있다고 했다. 회사 밖의 눈도 올해 상반기까지는 공급이 모자란다고 본다. 진짜 시험은 그 뒤다. 곧 나올 클라우드 회사들의 올해 투자 계획이 늘지 않으면 엔비디아 매출 전망도 함께 내려야 한다. 회사가 내건 고성장은 이 투자가 계속 는다는 전제 위에 있다.",
+   "links": [
+    {
+     "at": "2026-11-17",
+     "source": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout"
+    },
+    {
+     "at": "2026-12-14",
+     "source": "IDC(I-Connect007 게재)",
+     "url": "https://iconnect007.com/article/152737/idc-releases-2027-global-semiconductor-industry-predictions/152734/ein"
+    }
+   ]
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인",
+   "note": "마이크로소프트의 기업 사업 책임자는 엔비디아를 좋은 동반자라고 부르면서도 한 공급사에 매이고 싶지 않다고 로이터에 말했다. 유통업체와 자주 이야기하는 업계 임원 한 명은 최근 몇 달 주문 취소가 늘었다고 전했다. 경영진 혼란, 중국 반출 조사, 어려워진 자금 조달을 까닭으로 들었다. 큰 고객이 대안을 드러내 놓고 말하게 된 것 자체가 달라진 점이다. 당장 떠나기보다 값을 깎는 데 쓸 것으로 본다. 취소는 한 사람의 말이라 크기를 알 수 없다. 다음 실적에서 재고가 매출보다 빨리 늘면 이 말이 맞았다고 보고 전망을 낮춘다. 세미애널리시스는 AI 서버를 빌려 쓰는 이용자를 200명 넘게 만나며 대여 회사 77곳을 평가했다. 베라 루빈의 초기 수요는 앞 세대로 넘어올 때보다 탄탄하고, 예상보다 일찍 들여놓는다는 대여 회사가 많으며, 가동 준비도 놀랄 만큼 매끄럽다고 적었다. 앞 세대는 구조가 크게 바뀌어 들여놓기가 까다로웠는데 이번에는 그 위험이 작다는 현장의 말이다. 그래서 다음 몇 분기 출하 전망은 믿을 만하다고 본다. 대량 설치가 시작된 뒤 고장이나 지연을 말하는 고객이 늘면 이 믿음을 거둔다.",
+   "links": [
+    {
+     "at": "2026-12-30",
+     "source": "Reuters(Korea Times 게재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist"
+    },
+    {
+     "at": "2026-09-23",
+     "source": "SemiAnalysis",
+     "url": "https://newsletter.semianalysis.com/p/clustermax-30-the-industry-standard"
+    }
+   ]
+  },
+  {
+   "item": "경쟁",
+   "state": "확인",
+   "note": "비영리 연구 단체 에포크 AI 는 2026년 둘째 분기에 팔린 AI 칩의 계산 능력 가운데 엔비디아 몫을 62.5%로 어림했다. 앞 분기의 68%에서 줄었다. 구글은 18.5%에서 25.4%로 늘었고 AMD 는 4.1%였다. 실제 성능이 아니라 제원으로 셈한 추정치다. 시장이 빨리 커서 몫이 줄어도 매출은 늘 수 있다. 그러나 줄어든 만큼을 구글 한 곳이 가져갔다는 점이 무겁다. 구글이 칩을 바깥에 더 많이 팔수록 엔비디아의 값 올리기는 어려워진다. 베라 루빈이 본격 출하된 뒤의 몫이 다시 늘면 걱정을 줄인다. AMD 의 데이터센터 매출은 85억 달러로 1년 전보다 97% 늘어 가장 많았다. 랙 단위 AI 서버 Helios 의 첫 물량에서 앤트로픽, 메타, 마이크로소프트, 오픈AI, 오라클이 일을 돌리고 있다. 다음 분기 회사 전체 매출은 약 170억 달러(위아래 3%)로 내다봤다. 규모는 아직 한참 작지만 첫 고객 명단이 엔비디아의 큰 고객과 겹친다. 매출을 빼앗기기 전에 가격 협상에서 견줄 대상이 먼저 생긴 셈이다. AMD 가 올해 이 고객들에게서 추가 주문을 받으면 위협을 더 크게 보고, 시험 물량에 그치면 줄여 본다.",
+   "links": [
+    {
+     "at": "2027-01-01",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute"
+    },
+    {
+     "at": "2026-11-03",
+     "source": "AMD",
+     "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results"
+    }
+   ]
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인",
+   "note": "이사회는 물러났던 젠슨 황을 만장일치로 대표이사에 되돌렸고, 미국 정부 고위층의 의견을 들어 국가안보 위험이 없다고 확신한다고 밝혔다. 황이 외국 정보 활동의 표적이었다는 보도를 살피는 독립 조사는 끝까지 이어 간다. 법규 준수를 맡는 최고 책임자 자리도 새로 만든다. 공급사와 고객을 직접 묶어 온 창업자가 돌아와 제품 일정은 흔들리지 않을 것으로 본다. 그러나 조사는 끝나지 않았다. 중국 반출을 알고도 넘겼다는 결론이 나오면 수출 허가와 경영진이 함께 흔들리므로, 그때는 실적과 상관없이 판단을 바꾼다. 엔비디아가 회계연도 둘째 분기 말까지 사기로 약속한 부품과 생산 자리는 2,790억 달러, 남의 임대료 등을 대신 갚을 수 있는 보증은 최대 1,085억 달러였다. 보증은 거의 다 오픈AI 쪽이 쓸 오하이오 데이터센터 몫이다. 황도 여름 임원 회의에서 구매 약속의 크기를 걱정했다고 한다. 경쟁사보다 먼저 생산 자리를 잡고 고객의 돈줄까지 대 주는 공격적인 방식이다. 수요가 이어지면 몫을 지키는 힘이 되지만, 오픈AI 의 사업이 흔들리면 매출 감소와 보증 손실을 한꺼번에 맞는다. 보증이 다른 고객으로 더 번지면 위험을 높여 잡는다.",
+   "links": [
+    {
+     "at": "2026-11-23",
+     "source": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+    },
+    {
+     "at": "2026-11-16",
+     "source": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-amassed-usd530-billion-in-financial-guarantees-to-corner-the-ai-market-supply-commitments-rose-by-nearly-a-quarter-of-a-trillion-dollars-in-a-single-quarter"
+    }
+   ]
+  },
+  {
+   "item": "산업 동향",
+   "state": "확인",
+   "note": "최근 14일 반도체 산업 보도 100건 가운데 어조가 밝은 것은 11건, 어두운 것은 11건입니다. 가장 많이 다뤄진 주제는 반도체·수출통제로, 전체의 92%입니다.",
+   "links": []
+  },
+  {
+   "item": "섹터 위치",
+   "state": "확인",
+   "note": "반도체 섹터는 20거래일 동안 평균 -6.4% 움직여 S&P 500보다 4.6%p 뒤졌습니다. 다섯 섹터 가운데 5번째이고, 6종목 중 0종목이 50일 평균 위에 있습니다.",
+   "links": []
+  },
+  {
+   "item": "차트·거래량",
+   "state": "확인",
+   "note": "엔비디아의 종가는 200일 평균보다 -31.6%, 50일 평균보다 -16.2% 떨어져 있습니다. 이동평균이 서로 엇갈린 상태입니다. 엔비디아에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 209.24~219.24이고 전체 거래량의 16%가 여기서 오갔습니다. 지금 종가 134.85는 그 아래에 있습니다. 엔비디아의 마지막 거래일 거래량은 20일 평균의 0.6배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.09배입니다.",
+   "links": []
+  },
+  {
+   "item": "계량 신호",
+   "state": "확인",
+   "note": "엔비디아의 지금(20일 수익률 -11.1%, 60일 수익률 -43.6%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 13번이고 가운데 값은 +6.8%였습니다. 엔비디아를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 -27%, 그냥 들고 있었으면 -3%였습니다. 규칙이 시장에 들어가 있던 날은 56%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "links": []
+  },
+  {
+   "item": "연방관보",
+   "state": "확인",
+   "note": "최근 60일 미국 연방관보에 반도체 수출통제 관련 문서가 15건 실렸다. 가장 최근 것은 2026-12-22자다.",
+   "links": [
+    {
+     "at": "",
+     "source": "연방관보 · 미국 연방정부",
+     "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list"
+    }
+   ]
+  },
+  {
+   "item": "일별 공매도 거래량",
+   "state": "확인",
+   "note": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 23.3%다.",
+   "links": [
+    {
+     "at": "",
+     "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
+     "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 엔비디아 RTX 문서를 최근 4주 동안 본 횟수는 8,464회로, 한 해 전 같은 4주보다 27% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 10%p 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Nvidia_RTX"
+    }
+   ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": [
+    {
+     "part": "sells",
+     "at": "2026-11-17",
+     "fact": "2026년 10월에 끝난 분기 매출은 1,158억 달러로 1년 전보다 103% 늘었고, 그중 데이터센터가 1,076억 달러다. 다음 분기 매출은 1,300억 달러(위아래 3%)로 내다봤다. 매출총이익률은 74.8%에서 71.0~72.0%로 내려갈 것으로 봤고, 중국 데이터센터용 계산 칩 매출은 전망에 넣지 않았다.",
+     "read": "거의 모든 돈이 데이터센터 한 곳에서 나온다. 이제는 매출보다 이익률을 먼저 본다. 이익률이 회사가 말한 범위의 아래쪽을 뚫으면 늘어난 원가를 고객에게 넘기지 못한다는 뜻이라 이익 전망을 낮춰야 한다. 중국 판매가 다시 열리면 전망에 없던 덤이 된다.",
+     "name": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+     "publisher": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "480087b8f097",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "sells",
+     "at": "2026-11-18",
+     "fact": "데이터센터 매출 가운데 초대형 클라우드 회사가 낸 돈이 601억 달러로 1년 전보다 71% 늘었고, 나머지 AI 클라우드와 기업 고객은 475억 달러로 195% 늘었다. 회사는 오른 부품값을 지금은 떠안고, 다음 회계연도에 값을 새로 매겨 이익률을 72~73%로 되돌리겠다고 했다.",
+     "read": "고객층이 넓어진 것은 좋지만, 빨리 느는 쪽에는 빚으로 장비를 사는 회사가 섞여 있어 금리와 대출 사정에 더 약하다고 본다. 다음 회계연도 이익은 값을 올려도 주문이 줄지 않느냐에 달렸다. 인상 뒤에도 초대형 고객의 주문이 늘면 더 좋게 보고, 이익률 회복이 늦어지면 낮춰 본다.",
+     "name": "Nvidia's revenue hits $115.8 billion as Vera Rubin generates $20 billion",
+     "publisher": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-revenue-hits-usd115-8-billion-as-vera-rubin-generates-usd20-billion-in-another-record-setting-quarter-commitments-increase-to-usd390-billion-fy28-forecast-raised",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "8101ed97c975",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "기술과 제품",
+   "items": [
+    {
+     "part": "tech",
+     "at": "2026-11-16",
+     "fact": "새 서버 베라 루빈(엔비디아가 지난가을 출하를 시작한 최신 AI 칩) NVL72(엔비디아가 랙 하나에 가속기를 묶어 파는 서버) 는 업계 공동 성능 시험인 MLPerf(여러 회사가 함께 만든 AI 장비 성능 시험) 의 AI 학습 부문에서 같은 규모의 앞 세대 GB300(베라 루빈 바로 앞 세대의 엔비디아 AI 서버) 보다 최대 2배 빨랐다. 이번 학습 시험의 모든 종목에 결과를 낸 곳은 엔비디아뿐이었다. 추론(학습을 마친 AI가 실제 질문에 답하는 일)에서 전력당 처리량이 10배 넘게 늘었다는 결과는 아직 잠정치다.",
+     "read": "AI 를 가르치는 일에서는 맞설 상대가 드물다는 뜻이라 새 제품을 비싸게 팔 근거가 된다. 다만 자기 회사 앞 세대와 견준 값이고 발표할 사례도 회사가 골랐다. 구글이나 AMD 가 같은 종목에 결과를 내고 차이를 좁히면 이 판단은 약해진다.",
+     "name": "NVIDIA Sweeps MLPerf Training and Endpoints as Vera Rubin Debuts",
+     "publisher": "NVIDIA",
+     "url": "https://blogs.nvidia.com/blog/mlperf-training-endpoints-vera-rubin/",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "ca25c38f5fdb",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "tech",
+     "at": "2026-09-14",
+     "fact": "조사 회사 세미애널리시스(반도체와 AI 설비를 조사하는 미국 회사)가 AI 비서처럼 여러 번 묻고 답하는 일로 베라 루빈을 재 보니, 실제 서비스에 많이 쓰는 속도에서 같은 비용으로 앞 세대보다 1.4배에서 3배 많은 일을 했다. 제목에 내건 67배는 아주 빠른 속도에서만 나온다. 정식 출시 전 소프트웨어로 잰 값이다.",
+     "read": "고객이 실제로 얻는 이득은 눈에 띄는 숫자보다 작지만 장비를 바꿀 이유로는 충분해 교체 주문이 이어질 것으로 본다. 정식 소프트웨어가 나온 뒤에도 이 차이가 벌어지지 않으면 고객은 값이 싼 앞 세대나 다른 회사 칩을 더 오래 쓸 것이다.",
+     "name": "Vera Rubin NVL72 Agentic Inference",
+     "publisher": "SemiAnalysis",
+     "url": "https://newsletter.semianalysis.com/p/vera-rubin-nvl72-agentic-inference",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "de3440b1146f",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": [
+    {
+     "part": "demand",
+     "at": "2026-11-17",
+     "fact": "엔비디아는 칩을 얹는 기판과 마지막 조립 공정을 더 확보하는 계약을 늘렸다. 대만 킨서스(칩을 얹는 기판을 만드는 대만 회사)는 엔비디아 전용 기판 설비를 지금의 3.5배 넘게 늘리는데 생산은 2027년 하반기에 시작한다. 앰코(칩의 마지막 조립과 검사를 맡는 회사)와 맺은 미국과 한국 증설 계약은 30억 달러에 가깝고 미리 주는 돈이 들어 있다.",
+     "read": "새 설비가 빨라야 올해 하반기에 돌아가므로 그때까지는 만드는 대로 팔리고, 경쟁사가 끼어들 생산 자리도 좁다고 본다. 반대로 돈을 먼저 냈으니 주문이 꺾이면 부담이 엔비디아에 남는다. 확보 계약은 느는데 매출 전망이 제자리면 경고로 읽는다.",
+     "name": "NVIDIA Expands Commitments With Supply Chain Partners",
+     "publisher": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "6729f8dd7db7",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "demand",
+     "at": "2026-12-14",
+     "fact": "시장조사 회사 IDC(스마트폰 출하량 등을 집계하는 조사 회사) 는 2027년 메모리를 뺀 계산용 반도체 매출이 30% 늘고 반도체 생산 설비는 2027년 내내 모자랄 것으로 봤다. 조정은 2028년에 올 수 있지만, 북미 클라우드 회사가 투자를 일찍 줄이면 2027년 하반기로 당겨질 수 있다고 했다.",
+     "read": "회사 밖의 눈도 올해 상반기까지는 공급이 모자란다고 본다. 진짜 시험은 그 뒤다. 곧 나올 클라우드 회사들의 올해 투자 계획이 늘지 않으면 엔비디아 매출 전망도 함께 내려야 한다. 회사가 내건 고성장은 이 투자가 계속 는다는 전제 위에 있다.",
+     "name": "IDC Releases 2027 Global Semiconductor Industry Predictions",
+     "publisher": "IDC(I-Connect007 게재)",
+     "url": "https://iconnect007.com/article/152737/idc-releases-2027-global-semiconductor-industry-predictions/152734/ein",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "24c014111cd6",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "고객 반응",
+   "items": [
+    {
+     "part": "people",
+     "at": "2026-12-30",
+     "fact": "마이크로소프트의 기업 사업 책임자는 엔비디아를 좋은 동반자라고 부르면서도 한 공급사에 매이고 싶지 않다고 로이터에 말했다. 유통업체와 자주 이야기하는 업계 임원 한 명은 최근 몇 달 주문 취소가 늘었다고 전했다. 경영진 혼란, 중국 반출 조사, 어려워진 자금 조달을 까닭으로 들었다.",
+     "read": "큰 고객이 대안을 드러내 놓고 말하게 된 것 자체가 달라진 점이다. 당장 떠나기보다 값을 깎는 데 쓸 것으로 본다. 취소는 한 사람의 말이라 크기를 알 수 없다. 다음 실적에서 재고가 매출보다 빨리 늘면 이 말이 맞았다고 보고 전망을 낮춘다.",
+     "name": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+     "publisher": "Reuters(Korea Times 게재)",
+     "url": "https://koreatimes.co.kr/world/20261230/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "0c231aa93184",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "people",
+     "at": "2026-09-23",
+     "fact": "세미애널리시스는 AI 서버를 빌려 쓰는 이용자를 200명 넘게 만나며 대여 회사 77곳을 평가했다. 베라 루빈의 초기 수요는 앞 세대로 넘어올 때보다 탄탄하고, 예상보다 일찍 들여놓는다는 대여 회사가 많으며, 가동 준비도 놀랄 만큼 매끄럽다고 적었다.",
+     "read": "앞 세대는 구조가 크게 바뀌어 들여놓기가 까다로웠는데 이번에는 그 위험이 작다는 현장의 말이다. 그래서 다음 몇 분기 출하 전망은 믿을 만하다고 본다. 대량 설치가 시작된 뒤 고장이나 지연을 말하는 고객이 늘면 이 믿음을 거둔다.",
+     "name": "ClusterMAX 3.0: GPU Cloud Rating System Returns",
+     "publisher": "SemiAnalysis",
+     "url": "https://newsletter.semianalysis.com/p/clustermax-30-the-industry-standard",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "16d75a7bce5d",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경쟁",
+   "items": [
+    {
+     "part": "rival",
+     "at": "2027-01-01",
+     "fact": "비영리 연구 단체 에포크 AI(AI 산업의 자료를 모으는 비영리 연구 단체) 는 2026년 둘째 분기에 팔린 AI 칩의 계산 능력 가운데 엔비디아 몫을 62.5%로 어림했다. 앞 분기의 68%에서 줄었다. 구글은 18.5%에서 25.4%로 늘었고 AMD 는 4.1%였다. 실제 성능이 아니라 제원으로 셈한 추정치다.",
+     "read": "시장이 빨리 커서 몫이 줄어도 매출은 늘 수 있다. 그러나 줄어든 만큼을 구글 한 곳이 가져갔다는 점이 무겁다. 구글이 칩을 바깥에 더 많이 팔수록 엔비디아의 값 올리기는 어려워진다. 베라 루빈이 본격 출하된 뒤의 몫이 다시 늘면 걱정을 줄인다.",
+     "name": "Google's TPUs emerge as Nvidia's chief rival in the AI race",
+     "publisher": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "9cf2930de97d",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "rival",
+     "at": "2026-11-03",
+     "fact": "AMD 의 데이터센터 매출은 85억 달러로 1년 전보다 97% 늘어 가장 많았다. 랙 단위 AI 서버 Helios(AMD가 GPU와 CPU와 랙을 묶어 내놓은 AI 서버) 의 첫 물량에서 앤트로픽(클로드라는 AI 모델을 만드는 미국 회사), 메타, 마이크로소프트, 오픈AI(챗GPT를 만든 미국 AI 회사), 오라클이 일을 돌리고 있다. 다음 분기 회사 전체 매출은 약 170억 달러(위아래 3%)로 내다봤다.",
+     "read": "규모는 아직 한참 작지만 첫 고객 명단이 엔비디아의 큰 고객과 겹친다. 매출을 빼앗기기 전에 가격 협상에서 견줄 대상이 먼저 생긴 셈이다. AMD 가 올해 이 고객들에게서 추가 주문을 받으면 위협을 더 크게 보고, 시험 물량에 그치면 줄여 본다.",
+     "name": "AMD Reports Third Quarter 2026 Financial Results",
+     "publisher": "AMD",
+     "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "45a13e0dd4fd",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": [
+    {
+     "part": "boss",
+     "at": "2026-11-23",
+     "fact": "이사회는 물러났던 젠슨 황을 만장일치로 대표이사에 되돌렸고, 미국 정부 고위층의 의견을 들어 국가안보 위험이 없다고 확신한다고 밝혔다. 황이 외국 정보 활동의 표적이었다는 보도를 살피는 독립 조사는 끝까지 이어 간다. 법규 준수를 맡는 최고 책임자 자리도 새로 만든다.",
+     "read": "공급사와 고객을 직접 묶어 온 창업자가 돌아와 제품 일정은 흔들리지 않을 것으로 본다. 그러나 조사는 끝나지 않았다. 중국 반출을 알고도 넘겼다는 결론이 나오면 수출 허가와 경영진이 함께 흔들리므로, 그때는 실적과 상관없이 판단을 바꾼다.",
+     "name": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
+     "publisher": "NVIDIA",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "3f8cac09eaa1",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "boss",
+     "at": "2026-11-16",
+     "fact": "엔비디아가 회계연도 둘째 분기 말까지 사기로 약속한 부품과 생산 자리는 2,790억 달러, 남의 임대료 등을 대신 갚을 수 있는 보증은 최대 1,085억 달러였다. 보증은 거의 다 오픈AI 쪽이 쓸 오하이오 데이터센터 몫이다. 황도 여름 임원 회의에서 구매 약속의 크기를 걱정했다고 한다.",
+     "read": "경쟁사보다 먼저 생산 자리를 잡고 고객의 돈줄까지 대 주는 공격적인 방식이다. 수요가 이어지면 몫을 지키는 힘이 되지만, 오픈AI 의 사업이 흔들리면 매출 감소와 보증 손실을 한꺼번에 맞는다. 보증이 다른 고객으로 더 번지면 위험을 높여 잡는다.",
+     "name": "Nvidia amassed $530 billion in financial guarantees",
+     "publisher": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-amassed-usd530-billion-in-financial-guarantees-to-corner-the-ai-market-supply-commitments-rose-by-nearly-a-quarter-of-a-trillion-dollars-in-a-single-quarter",
+     "by": "nvda_biz",
+     "on": "2027-01-02",
+     "h": "2ecefaf5f97b",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  }
+ ],
+ "thesis": "수요는 넘치지만 큰 고객이 대체 칩을 함께 쓰면서 비싸게 파는 힘이 시험대에 올랐다",
+ "next_event": "미확인 (실적 일정 제공처 미연동)",
+ "chart": {
+  "d": [
+   "2025-12-18",
+   "2025-12-19",
+   "2025-12-22",
+   "2025-12-23",
+   "2025-12-24",
+   "2025-12-26",
+   "2025-12-29",
+   "2025-12-30",
+   "2025-12-31",
+   "2026-01-02",
+   "2026-01-05",
+   "2026-01-06",
+   "2026-01-07",
+   "2026-01-08",
+   "2026-01-09",
+   "2026-01-12",
+   "2026-01-13",
+   "2026-01-14",
+   "2026-01-15",
+   "2026-01-16",
+   "2026-01-20",
+   "2026-01-21",
+   "2026-01-22",
+   "2026-01-23",
+   "2026-01-26",
+   "2026-01-27",
+   "2026-01-28",
+   "2026-01-29",
+   "2026-01-30",
+   "2026-02-02",
+   "2026-02-03",
+   "2026-02-04",
+   "2026-02-05",
+   "2026-02-06",
+   "2026-02-09",
+   "2026-02-10",
+   "2026-02-11",
+   "2026-02-12",
+   "2026-02-13",
+   "2026-02-17",
+   "2026-02-18",
+   "2026-02-19",
+   "2026-02-20",
+   "2026-02-23",
+   "2026-02-24",
+   "2026-02-25",
+   "2026-02-26",
+   "2026-02-27",
+   "2026-03-02",
+   "2026-03-03",
+   "2026-03-04",
+   "2026-03-05",
+   "2026-03-06",
+   "2026-03-09",
+   "2026-03-10",
+   "2026-03-11",
+   "2026-03-12",
+   "2026-03-13",
+   "2026-03-16",
+   "2026-03-17",
+   "2026-03-18",
+   "2026-03-19",
+   "2026-03-20",
+   "2026-03-23",
+   "2026-03-24",
+   "2026-03-25",
+   "2026-03-26",
+   "2026-03-27",
+   "2026-03-30",
+   "2026-03-31",
+   "2026-04-01",
+   "2026-04-02",
+   "2026-04-06",
+   "2026-04-07",
+   "2026-04-08",
+   "2026-04-09",
+   "2026-04-10",
+   "2026-04-13",
+   "2026-04-14",
+   "2026-04-15",
+   "2026-04-16",
+   "2026-04-17",
+   "2026-04-20",
+   "2026-04-21",
+   "2026-04-22",
+   "2026-04-23",
+   "2026-04-24",
+   "2026-04-27",
+   "2026-04-28",
+   "2026-04-29",
+   "2026-04-30",
+   "2026-05-01",
+   "2026-05-04",
+   "2026-05-05",
+   "2026-05-06",
+   "2026-05-07",
+   "2026-05-08",
+   "2026-05-11",
+   "2026-05-12",
+   "2026-05-13",
+   "2026-05-14",
+   "2026-05-15",
+   "2026-05-18",
+   "2026-05-19",
+   "2026-05-20",
+   "2026-05-21",
+   "2026-05-22",
+   "2026-05-26",
+   "2026-05-27",
+   "2026-05-28",
+   "2026-05-29",
+   "2026-06-01",
+   "2026-06-02",
+   "2026-06-03",
+   "2026-06-04",
+   "2026-06-05",
+   "2026-06-08",
+   "2026-06-09",
+   "2026-06-10",
+   "2026-06-11",
+   "2026-06-12",
+   "2026-06-15",
+   "2026-06-16",
+   "2026-06-17",
+   "2026-06-18",
+   "2026-06-22",
+   "2026-06-23",
+   "2026-06-24",
+   "2026-06-25",
+   "2026-06-26",
+   "2026-06-29",
+   "2026-06-30",
+   "2026-07-01",
+   "2026-07-02",
+   "2026-07-06",
+   "2026-07-07",
+   "2026-07-08",
+   "2026-07-09",
+   "2026-07-10",
+   "2026-07-13",
+   "2026-07-14",
+   "2026-07-15",
+   "2026-07-16",
+   "2026-07-17",
+   "2026-07-20",
+   "2026-07-21",
+   "2026-07-22",
+   "2026-07-23",
+   "2026-07-24",
+   "2026-07-27",
+   "2026-07-28",
+   "2026-07-29",
+   "2026-07-30",
+   "2026-07-31",
+   "2026-08-03",
+   "2026-08-04",
+   "2026-08-05",
+   "2026-08-06",
+   "2026-08-07",
+   "2026-08-10",
+   "2026-08-11",
+   "2026-08-12",
+   "2026-08-13",
+   "2026-08-14",
+   "2026-08-17",
+   "2026-08-18",
+   "2026-08-19",
+   "2026-08-20",
+   "2026-08-21",
+   "2026-08-24",
+   "2026-08-25",
+   "2026-08-26",
+   "2026-08-27",
+   "2026-08-28",
+   "2026-08-31",
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-04",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18",
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "c": [
+   174.14,
+   180.99,
+   183.69,
+   189.21,
+   188.61,
+   190.53,
+   188.22,
+   187.54,
+   186.5,
+   188.85,
+   188.12,
+   187.24,
+   189.11,
+   185.04,
+   184.86,
+   184.94,
+   185.81,
+   183.14,
+   187.05,
+   186.23,
+   178.07,
+   183.32,
+   184.84,
+   187.67,
+   186.47,
+   188.52,
+   191.52,
+   192.51,
+   191.13,
+   185.61,
+   180.34,
+   174.19,
+   171.88,
+   185.41,
+   190.04,
+   188.54,
+   190.05,
+   186.94,
+   182.81,
+   184.97,
+   187.98,
+   187.9,
+   189.82,
+   191.55,
+   192.85,
+   195.56,
+   184.89,
+   177.19,
+   182.48,
+   180.05,
+   183.04,
+   183.34,
+   177.82,
+   182.65,
+   184.77,
+   186.03,
+   183.14,
+   180.25,
+   183.22,
+   181.93,
+   180.4,
+   178.56,
+   172.7,
+   175.64,
+   175.2,
+   178.68,
+   171.24,
+   167.52,
+   165.17,
+   174.4,
+   175.75,
+   177.39,
+   177.64,
+   178.1,
+   182.08,
+   183.91,
+   188.63,
+   189.31,
+   196.51,
+   198.87,
+   198.35,
+   201.68,
+   202.06,
+   199.88,
+   202.5,
+   199.64,
+   208.27,
+   216.61,
+   213.17,
+   209.25,
+   199.57,
+   198.45,
+   198.48,
+   196.5,
+   207.83,
+   211.5,
+   215.2,
+   219.44,
+   220.78,
+   225.83,
+   235.74,
+   225.32,
+   222.32,
+   220.61,
+   223.47,
+   219.51,
+   215.33,
+   214.86,
+   212.6,
+   214.25,
+   211.14,
+   224.36,
+   222.82,
+   214.75,
+   218.66,
+   205.1,
+   208.64,
+   208.19,
+   200.42,
+   204.87,
+   205.19,
+   212.45,
+   207.41,
+   204.65,
+   210.69,
+   208.65,
+   200.04,
+   199.0,
+   195.74,
+   192.53,
+   194.97,
+   200.09,
+   197.58,
+   194.83,
+   195.55,
+   196.93,
+   204.12,
+   202.78,
+   210.96,
+   203.53,
+   211.8,
+   212.5,
+   207.4,
+   202.81,
+   203.28,
+   207.29,
+   212.06,
+   208.76,
+   206.84,
+   196.51,
+   197.01,
+   190.01,
+   195.04,
+   200.75,
+   206.64,
+   211.94,
+   219.22,
+   218.99,
+   223.96,
+   217.55,
+   217.5,
+   224.09,
+   225.3,
+   225.16,
+   225.01,
+   219.74,
+   217.56,
+   216.85,
+   214.72,
+   208.48,
+   213.05,
+   209.66,
+   227.98,
+   217.55,
+   220.78,
+   217.44,
+   224.41,
+   228.45,
+   230.36,
+   225.73,
+   223.67,
+   218.36,
+   218.29,
+   210.96,
+   212.17,
+   213.9,
+   219.34,
+   222.27,
+   227.38,
+   228.87,
+   225.51,
+   224.58,
+   225.07,
+   228.86,
+   227.21,
+   228.38,
+   230.86,
+   233.95,
+   238.9,
+   239.24,
+   237.47,
+   230.48,
+   229.28,
+   226.32,
+   228.52,
+   221.3,
+   217.23,
+   214.13,
+   217.09,
+   216.47,
+   221.97,
+   212.21,
+   210.96,
+   216.0,
+   217.94,
+   215.38,
+   213.66,
+   204.64,
+   202.06,
+   206.69,
+   200.13,
+   181.6,
+   186.64,
+   178.67,
+   168.89,
+   173.73,
+   166.19,
+   162.85,
+   156.14,
+   155.46,
+   150.96,
+   145.98,
+   125.53,
+   165.05,
+   155.38,
+   149.3,
+   150.49,
+   152.55,
+   156.67,
+   151.72,
+   150.57,
+   138.81,
+   130.87,
+   129.86,
+   132.82,
+   125.57,
+   127.53,
+   123.62,
+   119.22,
+   123.28,
+   137.77,
+   141.22,
+   141.44,
+   134.93,
+   140.81,
+   141.83,
+   141.85,
+   140.11,
+   136.67,
+   134.85
+  ]
+ },
+ "history": [
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2026-12-28",
+   "median": 141.39,
+   "lo": 119.6,
+   "hi": 167.15,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-01-21",
+   "median": 141.93,
+   "lo": 105.44,
+   "hi": 191.04,
+   "p_up": 51,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-03-23",
+   "median": 143.35,
+   "lo": 95.49,
+   "hi": 215.21,
+   "p_up": 52,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-06-23",
+   "median": 145.52,
+   "lo": 87.79,
+   "hi": 241.21,
+   "p_up": 53,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-12-21",
+   "median": 149.95,
+   "lo": 75.37,
+   "hi": 298.34,
+   "p_up": 54,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2028-12-18",
+   "median": 159.45,
+   "lo": 60.05,
+   "hi": 423.43,
+   "p_up": 56,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2029-12-18",
+   "median": 169.68,
+   "lo": 51.06,
+   "hi": 563.8,
+   "p_up": 58,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2031-12-18",
+   "median": 192.13,
+   "lo": 40.57,
+   "hi": 909.81,
+   "p_up": 60,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-04",
+   "median": 142.0,
+   "lo": 121.7,
+   "hi": 165.68,
+   "p_up": 50,
+   "reason": "기준 종가 141.22 → 141.83 반영, 중앙값 +0.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-27",
+   "median": 141.93,
+   "lo": 105.44,
+   "hi": 191.04,
+   "p_up": 51,
+   "reason": "변경 폭 +0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-03-30",
+   "median": 143.35,
+   "lo": 95.49,
+   "hi": 215.21,
+   "p_up": 52,
+   "reason": "변경 폭 +0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-06-29",
+   "median": 145.52,
+   "lo": 87.79,
+   "hi": 241.21,
+   "p_up": 53,
+   "reason": "변경 폭 +0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-12-28",
+   "median": 149.95,
+   "lo": 75.37,
+   "hi": 298.34,
+   "p_up": 54,
+   "reason": "변경 폭 +0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2028-12-22",
+   "median": 159.45,
+   "lo": 60.05,
+   "hi": 423.43,
+   "p_up": 56,
+   "reason": "변경 폭 +0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2029-12-24",
+   "median": 169.68,
+   "lo": 51.06,
+   "hi": 563.8,
+   "p_up": 58,
+   "reason": "변경 폭 +0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2031-12-24",
+   "median": 192.13,
+   "lo": 40.57,
+   "hi": 909.81,
+   "p_up": 60,
+   "reason": "변경 폭 +0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-05",
+   "median": 138.79,
+   "lo": 119.38,
+   "hi": 161.35,
+   "p_up": 50,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-28",
+   "median": 139.32,
+   "lo": 105.99,
+   "hi": 183.13,
+   "p_up": 51,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -1.8%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-03-31",
+   "median": 140.72,
+   "lo": 95.24,
+   "hi": 207.92,
+   "p_up": 52,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -1.8%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-06-30",
+   "median": 142.85,
+   "lo": 86.74,
+   "hi": 235.24,
+   "p_up": 53,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -1.8%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-12-29",
+   "median": 147.2,
+   "lo": 74.21,
+   "hi": 291.98,
+   "p_up": 54,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -1.8%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2028-12-28",
+   "median": 156.63,
+   "lo": 59.04,
+   "hi": 415.56,
+   "p_up": 56,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -1.8%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2029-12-28",
+   "median": 166.68,
+   "lo": 50.28,
+   "hi": 552.55,
+   "p_up": 58,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -1.8%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2031-12-26",
+   "median": 188.65,
+   "lo": 40.05,
+   "hi": 888.47,
+   "p_up": 60,
+   "reason": "기준 종가 141.83 → 138.62 반영, 중앙값 -1.8%"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 142.01,
+   "lo": 137.21,
+   "hi": 146.98,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 142.05,
+   "lo": 132.8,
+   "hi": 151.94,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 142.18,
+   "lo": 122.91,
+   "hi": 164.48,
+   "p_up": 50,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 142.73,
+   "lo": 109.34,
+   "hi": 186.31,
+   "p_up": 51,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 144.16,
+   "lo": 98.01,
+   "hi": 212.05,
+   "p_up": 52,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 146.34,
+   "lo": 89.0,
+   "hi": 240.63,
+   "p_up": 53,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 150.8,
+   "lo": 76.04,
+   "hi": 299.05,
+   "p_up": 54,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 160.46,
+   "lo": 60.5,
+   "hi": 425.64,
+   "p_up": 56,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 170.71,
+   "lo": 51.55,
+   "hi": 565.35,
+   "p_up": 58,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 193.26,
+   "lo": 41.05,
+   "hi": 909.9,
+   "p_up": 60,
+   "reason": "기준 종가 138.62 → 142.01 반영, 중앙값 +2.4%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 138.89,
+   "lo": 120.51,
+   "hi": 160.06,
+   "p_up": 50,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 139.42,
+   "lo": 107.37,
+   "hi": 181.02,
+   "p_up": 51,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 140.82,
+   "lo": 96.07,
+   "hi": 206.4,
+   "p_up": 52,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 142.94,
+   "lo": 87.05,
+   "hi": 234.73,
+   "p_up": 53,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 147.3,
+   "lo": 74.31,
+   "hi": 291.96,
+   "p_up": 54,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 156.7,
+   "lo": 59.17,
+   "hi": 415.0,
+   "p_up": 56,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 166.71,
+   "lo": 50.42,
+   "hi": 551.24,
+   "p_up": 58,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 188.77,
+   "lo": 40.14,
+   "hi": 887.9,
+   "p_up": 60,
+   "reason": "기준 종가 142.01 → 138.72 반영, 중앙값 -2.3%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 140.28,
+   "lo": 129.91,
+   "hi": 151.47,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 140.81,
+   "lo": 122.37,
+   "hi": 162.04,
+   "p_up": 51,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 142.23,
+   "lo": 116.07,
+   "hi": 174.27,
+   "p_up": 52,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 144.38,
+   "lo": 111.12,
+   "hi": 187.59,
+   "p_up": 71,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 148.77,
+   "lo": 103.76,
+   "hi": 213.32,
+   "p_up": 66,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 158.31,
+   "lo": 94.74,
+   "hi": 264.55,
+   "p_up": 67,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 168.42,
+   "lo": 89.68,
+   "hi": 316.32,
+   "p_up": 66,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 190.67,
+   "lo": 84.36,
+   "hi": 430.95,
+   "p_up": 63,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 136.67,
+   "lo": 134.22,
+   "hi": 139.17,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 136.7,
+   "lo": 132.04,
+   "hi": 141.52,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 136.83,
+   "lo": 126.94,
+   "hi": 147.5,
+   "p_up": 50,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 137.36,
+   "lo": 119.65,
+   "hi": 157.68,
+   "p_up": 51,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 138.74,
+   "lo": 113.4,
+   "hi": 169.73,
+   "p_up": 52,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 140.83,
+   "lo": 108.46,
+   "hi": 182.87,
+   "p_up": 70,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 144.86,
+   "lo": 101.05,
+   "hi": 207.66,
+   "p_up": 66,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 154.39,
+   "lo": 92.46,
+   "hi": 257.79,
+   "p_up": 67,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 164.25,
+   "lo": 87.52,
+   "hi": 308.25,
+   "p_up": 66,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 185.98,
+   "lo": 82.32,
+   "hi": 420.19,
+   "p_up": 63,
+   "reason": "기준 종가 140.11 → 136.67 반영, 중앙값 -2.5%"
+  },
+  {
+   "hz": "open",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 136.67,
+   "lo": 134.22,
+   "hi": 139.17,
+   "p_up": 50,
+   "reason": "기준 종가 136.67 → 136.67 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 136.7,
+   "lo": 132.04,
+   "hi": 141.52,
+   "p_up": 50,
+   "reason": "기준 종가 136.67 → 136.67 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "open",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 136.67,
+   "lo": 134.22,
+   "hi": 139.17,
+   "p_up": 50,
+   "reason": "기준 종가 136.67 → 136.67 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 136.7,
+   "lo": 132.04,
+   "hi": 141.52,
+   "p_up": 50,
+   "reason": "기준 종가 136.67 → 136.67 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 135.01,
+   "lo": 125.49,
+   "hi": 145.25,
+   "p_up": 50,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 135.39,
+   "lo": 118.25,
+   "hi": 155.0,
+   "p_up": 51,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 136.54,
+   "lo": 111.8,
+   "hi": 166.74,
+   "p_up": 52,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 138.96,
+   "lo": 107.07,
+   "hi": 180.34,
+   "p_up": 70,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 144.22,
+   "lo": 100.61,
+   "hi": 206.74,
+   "p_up": 67,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 152.3,
+   "lo": 91.25,
+   "hi": 254.18,
+   "p_up": 67,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.4%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 162.06,
+   "lo": 86.35,
+   "hi": 304.15,
+   "p_up": 66,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 183.51,
+   "lo": 81.22,
+   "hi": 414.61,
+   "p_up": 64,
+   "reason": "기준 종가 136.67 → 134.85 반영, 중앙값 -1.3%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 134.97,
+   "lo": 129.45,
+   "hi": 140.73,
+   "p_up": 50,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 135.38,
+   "lo": 125.31,
+   "hi": 146.26,
+   "p_up": 51,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 135.53에서 -0.1% 옮김"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 136.53,
+   "lo": 121.8,
+   "hi": 153.04,
+   "p_up": 52,
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 136.89에서 -0.3% 옮김"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 138.92,
+   "lo": 119.7,
+   "hi": 161.23,
+   "p_up": 70,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 143.82,
+   "lo": 117.08,
+   "hi": 176.67,
+   "p_up": 66,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측 143.19에서 +0.4% 옮김"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 152.97,
+   "lo": 114.16,
+   "hi": 204.97,
+   "p_up": 67,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 152.30에서 +0.4% 옮김"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 162.78,
+   "lo": 113.61,
+   "hi": 233.24,
+   "p_up": 66,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 162.06에서 +0.4% 옮김"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 184.32,
+   "lo": 115.7,
+   "hi": 293.63,
+   "p_up": 64,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 183.51에서 +0.4% 옮김"
+  }
+ ],
+ "track": {
+  "open": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 1.42,
+   "rw_mae": 1.42,
+   "skill": 0.0,
+   "hit": 56.0,
+   "cover": 38.4,
+   "cover10": 14.8,
+   "cover5": 9.0,
+   "near5": 87.4,
+   "near10": 96.6,
+   "near20": 99.4,
+   "near30": 99.8,
+   "say5": 80.7,
+   "say10": 98.0,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 0.691,
+   "enough": true
+  },
+  "close": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 2.2,
+   "rw_mae": 2.2,
+   "skill": -0.0,
+   "hit": 51.0,
+   "cover": 32.6,
+   "cover10": 11.2,
+   "cover5": 5.8,
+   "near5": 66.6,
+   "near10": 92.8,
+   "near20": 99.0,
+   "near30": 99.4,
+   "say5": 65.4,
+   "say10": 90.6,
+   "say20": 98.1,
+   "say30": 98.9,
+   "pin": 1.054,
+   "enough": true
+  },
+  "1w": {
+   "n": 496,
+   "n_eff": 99.2,
+   "mae": 4.9,
+   "rw_mae": 4.91,
+   "skill": 0.001,
+   "hit": 54.4,
+   "cover": 33.3,
+   "cover10": 10.9,
+   "cover5": 6.5,
+   "near5": 34.3,
+   "near10": 60.7,
+   "near20": 88.1,
+   "near30": 97.2,
+   "say5": 32.8,
+   "say10": 59.4,
+   "say20": 87.6,
+   "say30": 95.7,
+   "pin": 2.343,
+   "enough": true
+  },
+  "1m": {
+   "n": 480,
+   "n_eff": 22.9,
+   "mae": 9.43,
+   "rw_mae": 9.43,
+   "skill": -0.0,
+   "hit": 55.2,
+   "cover": 39.4,
+   "cover10": 11.0,
+   "cover5": 5.8,
+   "near5": 20.0,
+   "near10": 39.0,
+   "near20": 64.6,
+   "near30": 81.5,
+   "say5": 15.2,
+   "say10": 29.9,
+   "say20": 55.5,
+   "say30": 74.3,
+   "pin": 4.524,
+   "enough": false
+  },
+  "3m": {
+   "n": 438,
+   "n_eff": 7.0,
+   "mae": 15.37,
+   "rw_mae": 15.63,
+   "skill": 0.016,
+   "hit": 69.2,
+   "cover": 48.4,
+   "cover10": 21.9,
+   "cover5": 11.4,
+   "near5": 18.3,
+   "near10": 32.2,
+   "near20": 49.8,
+   "near30": 62.6,
+   "say5": 7.9,
+   "say10": 15.9,
+   "say20": 31.3,
+   "say30": 45.6,
+   "pin": 7.612,
+   "enough": false
+  },
+  "6m": {
+   "n": 375,
+   "n_eff": 3.0,
+   "mae": 19.05,
+   "rw_mae": 20.32,
+   "skill": 0.062,
+   "hit": 83.2,
+   "cover": 44.8,
+   "cover10": 16.8,
+   "cover5": 9.3,
+   "near5": 9.6,
+   "near10": 18.9,
+   "near20": 34.4,
+   "near30": 44.3,
+   "say5": 5.6,
+   "say10": 10.9,
+   "say20": 21.6,
+   "say30": 32.1,
+   "pin": 9.275,
+   "enough": false
+  },
+  "12m": {
+   "n": 249,
+   "n_eff": 1.0,
+   "mae": 25.13,
+   "rw_mae": 27.5,
+   "skill": 0.086,
+   "hit": 83.1,
+   "cover": 38.6,
+   "cover10": 3.2,
+   "cover5": 0.8,
+   "near5": 0.8,
+   "near10": 1.6,
+   "near20": 5.6,
+   "near30": 18.5,
+   "say5": 4.0,
+   "say10": 7.8,
+   "say20": 15.0,
+   "say30": 22.8,
+   "pin": 11.38,
+   "enough": false
+  }
+ },
+ "sources": [
+  {
+   "n": 1,
+   "name": "Yahoo Finance 일봉",
+   "url": "https://finance.yahoo.com/quote/NVDA/history"
+  }
+ ],
+ "disclaimer": "AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다."
+}

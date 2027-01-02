@@ -1,0 +1,25 @@
+name: 종목 요청
+description: 커버리지 종목의 편입 또는 편출을 요청합니다. 클라이언트팀이 접수하고 오너 승인 뒤 반영합니다.
+title: "[종목 요청] "
+labels: [stock-request]
+body:
+  - type: dropdown
+    id: kind
+    attributes: { label: 요청 종류, options: [편입, 편출] }
+    validations: { required: true }
+  - type: input
+    id: name
+    attributes: { label: 종목명 }
+    validations: { required: true }
+  - type: input
+    id: ticker
+    attributes: { label: 티커 }
+    validations: { required: true }
+  - type: input
+    id: exchange
+    attributes: { label: 거래소 }
+    validations: { required: true }
+  - type: input
+    id: reason
+    attributes: { label: 사유 한 줄 }
+    validations: { required: true }

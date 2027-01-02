@@ -1,0 +1,286 @@
+{
+ "at": "2027-01-02T21:21+09:00",
+ "items": [
+  {
+   "at": "2026-10-21",
+   "title": "Tesla Releases Third Quarter 2026 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-third-quarter-2026-financial-ptza7z4lqz4d.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2026-10-02",
+   "title": "Tesla Third Quarter 2026 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-third-quarter-2026-production-deliveries-o1tzpvzmhzj6.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2026-09-01",
+   "title": "Recall 26V558000: SUSPENSION:CRITICAL FASTENERS (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2026-07-22",
+   "title": "Tesla Releases Second Quarter 2026 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-second-quarter-2026-financial-opf5vkit2vhk.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2026-07-07",
+   "title": "Recall 26V445000: STRUCTURE:BODY:BUMPERS (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2026-07-02",
+   "title": "Tesla Second Quarter 2026 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-second-quarter-2026-production-deliveries-0bz965j2wqeu.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2026-05-19",
+   "title": "Recall 26V315000: EQUIPMENT:OTHER:LABELS (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2026-05-19",
+   "title": "Recall 26V315000: EQUIPMENT:OTHER:LABELS (model y 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2026-04-22",
+   "title": "Tesla Releases First Quarter 2026 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-first-quarter-2026-financial-g9p9xvgv33t0.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2026-04-22",
+   "title": "Recall 26V255000: WHEELS:LUGS/NUTS/BOLTS/STUDS (cybertruck 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=cybertruck&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2026-04-22",
+   "title": "Recall 26V255000: WHEELS:LUGS/NUTS/BOLTS/STUDS (cybertruck 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=cybertruck&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2026-04-02",
+   "title": "Tesla First Quarter 2026 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-first-quarter-2026-production-deliveries-3n6nqf50ed47.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2026-01-28",
+   "title": "Tesla Releases Fourth Quarter and Full Year 2025 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-fourth-quarter-and-full-year-2025-financial-ziq1redlxuq4.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2026-01-02",
+   "title": "Tesla Fourth Quarter 2025 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-fourth-quarter-2025-production-deliveries-3md45ty36wls.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-10-22",
+   "title": "Tesla Releases Third Quarter 2025 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-third-quarter-2025-financial-h55dpuft5uaz.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-10-15",
+   "title": "Recall 25V699000: EXTERIOR LIGHTING (cybertruck 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=cybertruck&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-10-15",
+   "title": "Recall 25V699000: EXTERIOR LIGHTING (cybertruck 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=cybertruck&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-10-10",
+   "title": "Recall 25V690000: ELECTRICAL SYSTEM:PROPULSION SYSTEM:FUSES, RELAYS, CONTACTS, AND SHUNTS (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-10-10",
+   "title": "Recall 25V690000: ELECTRICAL SYSTEM:PROPULSION SYSTEM:FUSES, RELAYS, CONTACTS, AND SHUNTS (model 3 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+3&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-10-02",
+   "title": "Tesla Third Quarter 2025 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-third-quarter-2025-production-deliveries-6lp0btmiy42u.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-10-02",
+   "title": "Recall 25V658000: ELECTRICAL SYSTEM:WIRING (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-07-28",
+   "title": "Recall 25V490000: ELECTRICAL SYSTEM:HORN (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-07-23",
+   "title": "Tesla Releases Second Quarter 2025 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-second-quarter-2025-financial-20cfid9psfsx.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-07-02",
+   "title": "Tesla Second Quarter 2025 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-second-quarter-2025-production-deliveries-obloejgnymfh.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-06-18",
+   "title": "Recall 25V410000: SEATS:CRITICAL FASTENERS (model 3 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+3&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-06-18",
+   "title": "Recall 25V410000: SEATS:CRITICAL FASTENERS (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-05-30",
+   "title": "Recall 25V359000: VISIBILITY:WINDSHIELD WIPER/WASHER:LINKAGES (model y 2026)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2026",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-04-22",
+   "title": "Tesla Reports Q1 2025 Financial Results: Revenue Down 9% as Model Y Production Updates Impact Deliveries",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-first-quarter-2025-financial-pqd83154gd3n.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-04-02",
+   "title": "Tesla First Quarter 2025 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-first-quarter-2025-production-deliveries-v6hp2vaq7aa2.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-03-19",
+   "title": "Recall 25V170000: STRUCTURE:BODY (cybertruck 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=cybertruck&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-01-29",
+   "title": "Tesla Releases Fourth Quarter and Full Year 2024 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-fourth-quarter-and-full-year-2024-financial-7bsc7b2rbrd0.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2025-01-07",
+   "title": "Recall 25V002000: BACK OVER PREVENTION:SOFTWARE (model 3 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+3&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-01-07",
+   "title": "Recall 25V002000: BACK OVER PREVENTION:SOFTWARE (model y 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2025-01-02",
+   "title": "Tesla Fourth Quarter 2024 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-fourth-quarter-2024-production-deliveries-hhh9ja2t6m61.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2024-12-17",
+   "title": "Recall 24V935000: TIRES:PRESSURE MONITORING AND REGULATING SYSTEMS (model 3 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+3&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2024-12-17",
+   "title": "Recall 24V935000: TIRES:PRESSURE MONITORING AND REGULATING SYSTEMS (model y 2025)",
+   "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=tesla&model=model+y&modelYear=2025",
+   "who": "미국 도로교통안전국",
+   "body": true
+  },
+  {
+   "at": "2024-10-23",
+   "title": "Tesla Releases Third Quarter 2024 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-third-quarter-2024-financial-kgsk2qlzvk66.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2024-10-02",
+   "title": "Tesla Third Quarter 2024 Production, Deliveries & Deployments",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-third-quarter-2024-production-deliveries-amp-hke0qfe3z6fj.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2024-07-23",
+   "title": "Tesla Releases Second Quarter 2024 Financial Results",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-second-quarter-2024-financial-bmsdokds6555.html",
+   "who": "테슬라",
+   "body": false
+  },
+  {
+   "at": "2024-06-14",
+   "title": "Tesla Releases Results of 2024 Annual Meeting of Stockholders",
+   "url": "https://www.stocktitan.net/news/TSLA/tesla-releases-results-of-2024-annual-meeting-of-h79dajmigbwm.html",
+   "who": "테슬라",
+   "body": false
+  }
+ ],
+ "miss": []
+}

@@ -1,0 +1,709 @@
+{
+ "at": "2027-01-02T10:03+09:00",
+ "fin": {
+  "annualNetIncome": [
+   [
+    "2023-06-30",
+    72361000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    88136000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    101832000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    133749000000.0,
+    "USD"
+   ]
+  ],
+  "annualRepurchaseOfCapitalStock": [
+   [
+    "2023-06-30",
+    -22245000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    -17254000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    -18420000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    -22271000000.0,
+    "USD"
+   ]
+  ],
+  "annualInventory": [
+   [
+    "2023-06-30",
+    2500000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    1246000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    938000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1397000000.0,
+    "USD"
+   ]
+  ],
+  "annualAccountsReceivable": [
+   [
+    "2023-06-30",
+    48688000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    56924000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    69905000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    80876000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyCashAndCashEquivalents": [
+   [
+    "2025-09-30",
+    28849000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    24296000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    32105000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    20935000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    20281000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyGrossProfit": [
+   [
+    "2025-09-30",
+    53630000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    55295000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    56058000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    60482000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    62559000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyInventory": [
+   [
+    "2025-09-30",
+    1130000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1059000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    1219000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1397000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    1835000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyFreeCashFlow": [
+   [
+    "2025-09-30",
+    25663000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    5882000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    15803000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    19639000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    18633000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyTotalDebt": [
+   [
+    "2025-09-30",
+    60556000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    57607000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    56965000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    56826000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    57200000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyResearchAndDevelopment": [
+   [
+    "2025-09-30",
+    8146000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    8504000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    8915000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    9997000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    9047000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyOperatingCashFlow": [
+   [
+    "2025-09-30",
+    45057000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    35758000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    46679000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    55441000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    58000000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyOperatingRevenue": [
+   [
+    "2025-09-30",
+    77673000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    81273000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    82886000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    90007000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    92279000000.0,
+    "USD"
+   ]
+  ],
+  "annualOperatingIncome": [
+   [
+    "2023-06-30",
+    88523000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    109433000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    128528000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    155237000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyNetIncome": [
+   [
+    "2025-09-30",
+    27747000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    38458000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    31778000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    35766000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    36629000000.0,
+    "USD"
+   ]
+  ],
+  "annualCashAndCashEquivalents": [
+   [
+    "2023-06-30",
+    34704000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    18315000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    30242000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    20935000000.0,
+    "USD"
+   ]
+  ],
+  "annualOperatingCashFlow": [
+   [
+    "2023-06-30",
+    87582000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    118548000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    136162000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    182935000000.0,
+    "USD"
+   ]
+  ],
+  "annualResearchAndDevelopment": [
+   [
+    "2023-06-30",
+    27195000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    29510000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    32488000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    35562000000.0,
+    "USD"
+   ]
+  ],
+  "annualOperatingRevenue": [
+   [
+    "2023-06-30",
+    211915000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    245122000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    281724000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    331839000000.0,
+    "USD"
+   ]
+  ],
+  "annualGrossProfit": [
+   [
+    "2023-06-30",
+    146052000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    171008000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    193893000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    225465000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyCapitalExpenditure": [
+   [
+    "2025-09-30",
+    -19394000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    -29876000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    -30876000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    -35802000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    -39367000000.0,
+    "USD"
+   ]
+  ],
+  "annualCapitalExpenditure": [
+   [
+    "2023-06-30",
+    -28107000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    -44477000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    -64551000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    -115948000000.0,
+    "USD"
+   ]
+  ],
+  "annualTotalDebt": [
+   [
+    "2023-06-30",
+    59965000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    67127000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    60588000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    56826000000.0,
+    "USD"
+   ]
+  ],
+  "annualFreeCashFlow": [
+   [
+    "2023-06-30",
+    59475000000.0,
+    "USD"
+   ],
+   [
+    "2024-06-30",
+    74071000000.0,
+    "USD"
+   ],
+   [
+    "2025-06-30",
+    71611000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    66987000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyRepurchaseOfCapitalStock": [
+   [
+    "2025-09-30",
+    -5650000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    -7415000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    -4627000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    -4579000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    -4379000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyOperatingIncome": [
+   [
+    "2025-09-30",
+    37961000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    38275000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    38398000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    40603000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    45915000000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyAccountsReceivable": [
+   [
+    "2025-09-30",
+    52894000000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    56535000000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    60041000000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    80876000000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    62084000000.0,
+    "USD"
+   ]
+  ]
+ },
+ "news": {
+  "오너 활동": {
+   "n": 6,
+   "links": [
+    {
+     "at": "2027-01-01T22:23+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOOHZkRGlVUnU0cEtzbVVIMDhxeUI3OFlXelZybGJJUGF4c3U3TkRVWGR1MmU4Z25DdVIyMk96Z3lFTWxJaDlLV0ZweGFTbjdRVFlTU3NVN2dwSFljZWVxQTZCT3l4NUNnMVp6WWVzY2FDYUFxc3VZbENMQ2VGQUswaTQtcmJOQUcyNEoxXzdDZmd4blM4cEJFZlU4NzBweDdYWGJHWUE4anhIamFSMzYtX0ROcEFOdjE4cldiRk5PS0xlMHBuVnlwUnJPX0g0S1ZNY2drX3B5eWtFUWxvUnFaMEVGT1dTTnA1NlJXQmkxNTk0N3M4NXFfUDdFNmZkdjRjWkNSSnZtRlItMVlULVlUb0ZNNlRlT185c3p5NHRNYTFJMzQ1MnZaSkdDSFFtNlM0b1JJeHVqTTdxSU1vdTVLTEFxdldIWExySW41Y3VaQQ?oc=5"
+    },
+    {
+     "at": "2026-12-30T08:23+00:00",
+     "source": "Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRXowUENWOXVGTkdVblVHRXhyVkNSSWZ2aWtPekhBS3lZR1pYcV8xQTFFVExsS01Rb3lCSERfTUtxTWk3NFJCbjlPeHV1cTBBclhtem01eGk3SlpYRklVb3pjUDZOYVNsTlBIS0pQbFdlWUlJMklxSzRWU0JjLWVhZUhldnNyZ0Z1a1ppVWpCdC16bXo0bUV2UHpTLXFqWXdyUnhRWGlBbVcyRFhmbDA4dy04c2ZaQUM3REhOWGNDRE1aZw?oc=5"
+    },
+    {
+     "at": "2026-12-29T04:50+00:00",
+     "source": "TheStreet",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOb0NyY3dMdXhpV1hwTmQ2NERfNzF1Xy1leE9tMWt4OURtZElVVXN3b3h2NUFzRW5xbmp1OEJnWXo5X3FkeTJxSURtUFBqVlpyVlhFVHVHSGQ4Sy1mOTg0UTNHS0h4bHAybGFrQzFZejNrLVQ3cjByNWs5d19QT1NPMkhrc2VtMnE3MWg1SjlwdzdHS1BTZjA2a3ZsVjA?oc=5"
+    }
+   ]
+  },
+  "실적·가이던스": {
+   "n": 7,
+   "links": [
+    {
+     "at": "2026-12-31T14:58+00:00",
+     "source": "Traders Union",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbjc0TGdxYlhfN2ZCNHMzX3U1MDNPRmdndkdaQnljNU1fNVJCcWs1c1hZUTlNenphS3RPaGxyLTQ5SjlWTmplMFNHTUtRLUZCVk9SenRiak1WdHl0aHNhclpFaEpyQWEwdUJ3VzhGRDJyVVk0bmRSd0NrYWdMdlZ2bUk1azl2TUx2eUg1TTN2ajJ6WThr?oc=5"
+    },
+    {
+     "at": "2026-12-30T17:15+00:00",
+     "source": "Traders Union",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONzh0QzJOaHBFS2RXODJjcFBYdjJYVzVMOFdnUS1RbU9CYlZ4a3FVRTY3WDlXNndvdUEwOUxaVnR1M3Ryd2RjekNlT0g3c2REc1pQOWxpbjN5TVcwMjRmcER2Nnd1aFNhWGpzbC1HRmE0VTlBdjdGVkluVW9NdFVJYldEdGRTeGw0OVA0QzNqb2lHM0Y0?oc=5"
+    },
+    {
+     "at": "2026-12-30T16:35+00:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vYjNHbXYzZ19ia2VBcDNoVGExRFg0TkozNG1DWW9Eejh3Y0cxUVprbjBfbFR6MmFsaVNoM1pOcklYODJfTWJNMmVFbmxTTm5Gb1dlRkt5cnZnRThsWnZHVndITG9ES3ZhVFQ0cEp0NkppX1RsR1E?oc=5"
+    }
+   ]
+  },
+  "신기술·산업": {
+   "n": 25,
+   "links": [
+    {
+     "at": "2027-01-01T13:04+00:00",
+     "source": "Seeking Alpha",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaUZ6ZWYxdjNIOXN6Smt5cU9USldncHF2eHZoZFdMbEhUYTJtRGQ2aWZDYjNWNWVrMlBKZ2Z3c1hvVGwyWFRULWJyUkhRVGQwRzBJVWxfV0Z6RlJmTkp1c3Q3NkJjN29LeGNEZWhCR05FOEtzR0ZhcWw5ajEtWXZIbVJpZkJzWUhJX1N4bWxJV1NCZFI0ekdGVW82anVERE44?oc=5"
+    },
+    {
+     "at": "2026-12-31T15:33+00:00",
+     "source": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0tsRHVBQ3ZuRVZxSjE2VUI1Y3Ffdmszam5maDh4emZVdkdYUmZ1S2tGM1h4ZmYwQzhtR1E3QmNxeXdOZ2xuTjFFNDRIbkVGdnJKaFRzWHJMNEVrbHJMT2hkdGpNcXB2YjQtckN0NVlUMGRGcUtmNFZ0bTZJOXMtbTRuX2VDSmQ3ajdHbTRpYWstalNRbGljcE5VNGVPWU9SR2xKRVVMYjkyY2ViYmpTT1lDYlhnaTB4em9ZaHB3?oc=5"
+    },
+    {
+     "at": "2026-12-31T13:37+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQb2Q2eTAyRWQzZWFqX1BuQ2s5S1VYT0QxQ24yUnlOcklZZDRVcDRfMmVtbEthQlpXQUR6UTVyaHVIODdTV0tickZpNVAzMlJqRWFyX0J4OV9FcjNySTl2am4yOFdtZlJ0SDdMN0c3NW5id3RWdW9VTzdPelpCbkh5eU9rN0p1WFE3NmtGZXJ0aF80bEg2QkJyc1Y3OXZYVHctUnFweXM1RVdkSTlxeW1yME9GeHRHa2xzaUItOW5YRENtLUNxU3VqRng4bUdOdGFUQ01zdHdfdWMzYlRrNlRHd2pZS1JPV252RUx4MQ?oc=5"
+    }
+   ]
+  },
+  "규제·소송": {
+   "n": 0,
+   "links": []
+  }
+ },
+ "news_n": 100
+}

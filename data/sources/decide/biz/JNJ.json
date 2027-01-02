@@ -1,0 +1,174 @@
+{
+ "by": "jnj_biz",
+ "thesis": "옛 주력 약의 빈자리는 메웠고, 이제 새 약과 의료기기가 약속을 숫자로 보여 줄 차례다",
+ "items": [
+  {
+   "part": "sells",
+   "at": "2026-10-13",
+   "fact": "2026년 3분기 매출은 25.4 billion 달러로 5.9% 늘었다. 환율을 빼면 신약 부문이 7.9%, 의료기기가 2.5% 늘었고, 스텔라라 감소가 신약 성장률을 약 690 basis points 깎았다. 탈크 소송 합의 비용 등으로 주당순이익은 0.09 달러에 그쳤다.",
+   "read": "성장은 신약이 끌고 의료기기는 더디다. 스텔라라는 남은 매출이 작아진 만큼 앞으로 깎을 폭도 작아져 신약 성장률은 더 오를 여지가 있다. 다만 의료기기가 다음 분기에도 이 속도면 회사 전체 목표가 무거워진다.",
+   "name": "2026년 3분기 실적 발표",
+   "publisher": "Johnson & Johnson",
+   "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx",
+   "seen": [
+    "690 basis points",
+    "MedTech worldwide operational sales",
+    "proposed talc litigation resolution"
+   ]
+  },
+  {
+   "part": "sells",
+   "at": "2026-10-13",
+   "fact": "3분기 트렘피야 매출은 2,396 million 달러로 1년 전 1,424 million 달러에서 68.3% 늘었다. 같은 기간 스텔라라는 1,570 million 달러에서 716 million 달러로 54.4% 줄었다. 면역 부문 전체는 1.3% 늘었다.",
+   "read": "트렘피야가 늘린 금액이 스텔라라가 잃은 금액을 넘어섰다. 옛 주력 약의 빈자리를 새 주력 약이 메운 첫 그림이라 앞으로는 면역 부문이 성장에 보탬이 된다. 트렘피야 증가세가 스텔라라 감소보다 먼저 꺾이면 이 판단은 바뀐다.",
+   "name": "2026년 3분기 제품별 매출표",
+   "publisher": "Johnson & Johnson",
+   "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-reports-Q3-2026-results-raises-2026-guidance/default.aspx",
+   "seen": [
+    "TREMFYA",
+    "STELARA",
+    "IMMUNOLOGY"
+   ]
+  },
+  {
+   "part": "tech",
+   "at": "2026-12-10",
+   "fact": "FDA 가 탈베이와 다잘렉스 파스프로를 함께 쓰는 요법을 한 번 이상 치료받은 다발골수종 환자에게 승인했다. 864명이 참여한 3상에서 병이 나빠지거나 숨질 위험이 기존 요법보다 크게 낮았다.",
+   "read": "가장 많이 팔리는 다잘렉스에 새 약을 묶어 더 이른 환자에게 쓰는 전략이 허가로 이어졌다. 다잘렉스 뒤를 이을 약으로 처방을 옮겨 둘 길이 넓어진 셈이다. 면역 과잉 반응을 지켜봐야 하는 약이라 큰 병원 밖으로 퍼지지 못하면 매출은 늦게 온다.",
+   "name": "탈베이와 다잘렉스 병용 FDA 승인",
+   "publisher": "Johnson & Johnson",
+   "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-receives-FDA-approval-for-TALVEY-talquetamab-tgvs-plus-DARZALEX-FASPRO-daratumumab-and-hyaluronidase-fihj-the-first-and-only-GPRC5D-targeted-regimen-as-early-as-second-line-relapsed-or-refractory-multiple-myeloma/default.aspx",
+   "seen": [
+    "MonumenTAL-3",
+    "GPRC5D",
+    "N=864"
+   ]
+  },
+  {
+   "part": "tech",
+   "at": "2026-12-14",
+   "fact": "J&J 와 브리스톨 마이어스 스퀴브가 함께 개발하는 먹는 혈전 예방약 밀벡시안이 12,000명 넘게 참여한 3상에서 뇌졸중 재발을 뜻있게 줄이지 못했다. 같은 계열의 바이엘 약은 이미 FDA 승인을 받았고, 심방세동 시험 결과는 2027년 1분기에 나온다.",
+   "read": "심혈관 쪽 새 기둥 하나가 크게 흔들렸다. 심방세동 시험까지 실패하면 이 약의 매출 기대는 지우는 것이 맞고, 성공하면 되살아난다. 면역과 암 쪽 기둥은 그대로라 회사 전체 성장 그림을 바꿀 정도는 아니라고 본다.",
+   "name": "밀벡시안 뇌졸중 3상 실패",
+   "publisher": "BioSpace",
+   "url": "https://www.biospace.com/drug-development/bms-milvexian-suffers-stunning-stroke-failure-clouding-growth-picture",
+   "seen": [
+    "LIBREXIA Stroke",
+    "milvexian",
+    "Sunharbo"
+   ]
+  },
+  {
+   "part": "demand",
+   "at": "2026-12-08",
+   "fact": "회사는 2027년 매출이 환율을 빼고 5-6% 늘고, 2026~2032년에는 해마다 평균 7-9% 늘 것으로 봤다. 2029년에는 두 자릿수 성장을 기대한다. 다잘렉스, 트렘피야, 이코트로키냐, 라만타미그는 각각 최대 연 매출 15 billion 달러를 넘을 수 있다고 했다.",
+   "read": "내년보다 그 뒤가 더 빠르다는 약속이라, 믿음의 근거는 이미 팔리는 트렘피야와 막 팔기 시작한 이코트로키냐다. 라만타미그는 아직 승인 전이니 덜어 놓고 봐야 한다. 이코트로키냐 처방이 내년에 주춤하면 뒤쪽 숫자부터 깎인다.",
+   "name": "기업설명회 장기 전망 발표",
+   "publisher": "Johnson & Johnson",
+   "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-outlines-strategy-for-accelerating-growth-and-innovation/default.aspx",
+   "seen": [
+    "double-digit operational sales",
+    "ramantamig",
+    "53rd week"
+   ]
+  },
+  {
+   "part": "demand",
+   "at": "2026-11",
+   "fact": "미국 정부가 메디케어 약값 협상 결과를 발표했다. J&J 의 전립선암 약 얼리다는 30일분이 14,253 달러에서 7,004 달러로 51% 낮아지고 2028년부터 적용된다. 2025년 메디케어가 이 약에 쓴 돈은 2,076,066,000 달러였다.",
+   "read": "수요가 늘어도 값은 정부가 깎는다는 뜻이다. 이 약은 지금 성장에 보태는 쪽이지만 협상 값이 적용되는 해부터는 짐이 된다. 해마다 협상 대상이 늘기 때문에 다음 명단에 더 큰 약이 오르는지를 보고 장기 매출 전망을 고쳐야 한다.",
+   "name": "메디케어 협상 약값 자료",
+   "publisher": "미국 메디케어·메디케이드 서비스센터",
+   "url": "https://www.cms.gov/files/document/fact-sheet-negotiated-prices-ipay-2028.pdf",
+   "seen": [
+    "Erleada",
+    "Janssen Biotech",
+    "Prostate cancer"
+   ]
+  },
+  {
+   "part": "people",
+   "at": "2026-12-23",
+   "fact": "암스테르담대 의료센터 혈액내과 교수는 라만타미그를 쓴 새 환자 21명 모두에게서 남은 암세포가 잡히지 않은 것을 두고 전례가 없다고 말했다. 다만 환자 대부분이 심한 부작용을 겪었고, 2명은 피부 발진 때문에 약을 끊었다.",
+   "read": "의사들의 기대가 큰 약이지만 환자 수가 적고 지켜본 기간도 짧다. 발진을 줄이려고 함께 쓰던 약을 빼는 다음 시험에서 효과가 유지되고 중단이 줄어야 회사가 말하는 매출을 믿을 수 있다.",
+   "name": "라만타미그에 대한 의사와 환자의 말",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/23/jj-ramantamig-multiple-myeloma.html",
+   "seen": [
+    "Niels van de Donk",
+    "really unprecedented",
+    "severe rashes"
+   ]
+  },
+  {
+   "part": "people",
+   "at": "2026-10-13",
+   "fact": "3분기 설명회 취재에 따르면 먹는 건선약 이코트로키냐를 시작한 환자는 약 20,000명, 처방한 의료진은 약 9,000명이다. 회사는 매출을 따로 밝히지 않았고, 투자자들은 새 약의 기여가 작다며 아쉬워했다.",
+   "read": "처방하는 의료진이 빨리 늘어난 것은 먹는 약을 기다린 환자가 있었다는 신호다. 다만 회사가 준 숫자이고 무료로 준 약이 얼마나 섞였는지 모른다. 회사가 매출을 따로 밝히기 시작하면 그때 기대를 올려도 늦지 않다.",
+   "name": "3분기 실적과 새 약에 대한 반응",
+   "publisher": "BioSpace",
+   "url": "https://www.biospace.com/j-js-innovative-medicines-carried-q3-as-medtech-disappoints-but-newer-medicines-absent",
+   "seen": [
+    "Icotyde",
+    "prescribers",
+    "Guggenheim"
+   ]
+  },
+  {
+   "part": "rival",
+   "at": "2026-10-20",
+   "fact": "수술 로봇 1위 인튜이티브는 3분기 매출이 3.05 billion 달러로 22% 늘었다. 다빈치로 한 수술은 약 14% 늘었고, 새로 들여놓은 다빈치는 546대로 1년 전 427대보다 많았다. 병원에 깔린 다빈치는 모두 12,094대다.",
+   "read": "J&J 는 올해 첫 수술 로봇 오타바를 미국에서 허가받았지만, 상대는 이미 병원에 깔려 있고 지금도 빠르게 늘고 있다. 의사가 손에 익은 장비를 바꾸는 데는 시간이 걸려 당분간 매출 보탬은 작다고 본다. 큰 병원 묶음이 오타바를 여러 대 들이면 생각을 바꾼다.",
+   "name": "인튜이티브 2026년 3분기 실적",
+   "publisher": "Intuitive(BioSpace 게재)",
+   "url": "https://www.biospace.com/press-releases/intuitive-announces-third-quarter-2026-earnings",
+   "seen": [
+    "546 da Vinci surgical systems",
+    "12,094 systems",
+    "installed base"
+   ]
+  },
+  {
+   "part": "rival",
+   "at": "2026-11-09",
+   "fact": "이코트로키냐는 건선성 관절염 3상에서 환자 58%가 증상이 20% 이상 나아져 가짜 약 41%를 앞섰다. 증권사 BMO 는 가짜 약과의 차이가 17%로 애브비 스카이리지의 23%에 못 미친다며, 효과보다 편리함이 처방을 이끌 것으로 봤다.",
+   "read": "이코트로키냐는 스카이리지를 쓰는 환자를 빼앗기보다 주사를 싫어하는 환자를 새로 데려오는 약에 가깝다. 시장이 커지면 둘 다 자라지만, 관절염까지 겹친 환자는 애브비가 지킬 가능성이 높다. 서로 다른 시험을 견준 것이라 직접 비교 결과가 나오면 다시 본다.",
+   "name": "이코트로키냐 관절염 결과와 스카이리지",
+   "publisher": "BioSpace",
+   "url": "https://www.biospace.com/drug-development/j-j-and-protagonists-icotyde-improves-psoriatic-arthritis-but-abbvies-skyrizi-likely-to-reign",
+   "seen": [
+    "ICONIC-PsA 1",
+    "BMO Capital Markets",
+    "Skyrizi"
+   ]
+  },
+  {
+   "part": "boss",
+   "at": "2026-12-28",
+   "fact": "J&J 가 눈 질환 신약 회사 올린 바이오사이언스를 2.2 billion 달러에 사들였다. 황반변성을 겨냥한 3상 단계 약 OLN324 를 얻는 대신, 조정 주당순이익이 2026년에 약 0.90 달러, 2027년에 0.07 달러 줄어든다.",
+   "read": "경영진은 눈앞의 이익을 깎더라도 다음 약을 사는 쪽을 골랐다. 현금을 잘 버는 회사라 감당할 수 있지만, 이런 인수가 해마다 이어지면 일회성이라고 보기 어렵다. 황반변성은 강한 약이 이미 있는 시장이라 3상 비교 결과가 값을 정한다.",
+   "name": "올린 바이오사이언스 인수 완료",
+   "publisher": "Johnson & Johnson",
+   "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Completes-Acquisition-of-Ollin-Biosciences-Strengthening-Ophthalmology-Pipeline/default.aspx",
+   "seen": [
+    "OLN324",
+    "$2.2 billion upfront",
+    "diabetic macular edema"
+   ]
+  },
+  {
+   "part": "boss",
+   "at": "2026-12-14",
+   "fact": "의료기기 부문을 이끌던 팀 슈미드가 물러난다. 2027년 1월 4일부터 수술, 심혈관, 시력 사업 책임자가 두아토 최고경영자에게 바로 보고하고, 최고재무책임자 조 울크는 경영위원회 부의장을 함께 맡는다.",
+   "read": "더딘 의료기기를 최고경영자가 직접 챙기겠다는 뜻으로 읽는다. 결정은 빨라지겠지만 수술 로봇을 막 내놓고 정형외과를 떼어 내는 때에 책임자가 비는 것은 부담이다. 심혈관과 수술 성장률이 다음 두세 분기 안에 오르는지로 판단한다.",
+   "name": "경영위원회 퇴임과 선임 발표",
+   "publisher": "Johnson & Johnson",
+   "url": "https://www.investor.jnj.com/investor-news/news-details/2026/Johnson--Johnson-Announces-Executive-Committee-Retirements-and-Appointments/default.aspx",
+   "seen": [
+    "Tim Schmid",
+    "report directly to Mr. Duato",
+    "Vice Chairman"
+   ]
+  }
+ ]
+}

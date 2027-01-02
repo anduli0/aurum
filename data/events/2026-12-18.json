@@ -1,0 +1,11661 @@
+{
+ "date": "2026-12-18",
+ "real": [],
+ "demo": [
+  {
+   "t": "2026-12-18T00:30+09:00",
+   "type": "coffee",
+   "actor": "office_0_l1",
+   "target": "lon_pantry",
+   "text": "구내식당 오늘 메뉴 괜찮네요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "구내식당 오늘 메뉴 괜찮네요."
+    ],
+    [
+     "1",
+     "디저트까지 나오더라고요."
+    ]
+   ],
+   "topic": "일상",
+   "with": [
+    "office_0_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T00:40+09:00",
+   "type": "report",
+   "actor": "office_3_ops",
+   "target": "office_3",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T00:45+09:00",
+   "type": "approve",
+   "actor": "office_3",
+   "target": "office_3_ops",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T05:30+09:00",
+   "type": "coffee",
+   "actor": "office_3_d",
+   "target": "nyc_pantry",
+   "text": "연말에 휴가 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "연말에 휴가 가세요?"
+    ],
+    [
+     "1",
+     "1월에 며칠 쉬려고요."
+    ]
+   ],
+   "topic": "일상",
+   "with": [
+    "office_3_l2"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:15+09:00",
+   "type": "rally",
+   "actor": "head_bigtech",
+   "target": "bigtech_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "틀리면?"
+    ],
+    [
+     "*",
+     "지우지 않고, 고쳐서 이긴다!"
+    ]
+   ],
+   "with": [
+    "aapl_sr",
+    "aapl_fin",
+    "aapl_fin_ra",
+    "aapl_biz_ra",
+    "amzn_sr",
+    "amzn_fin",
+    "amzn_fin_ra",
+    "amzn_biz",
+    "meta_sr",
+    "meta_fin",
+    "meta_biz",
+    "meta_biz_ra",
+    "goog_sr",
+    "goog_fin",
+    "goog_fin_ra",
+    "goog_biz_ra",
+    "msft_sr",
+    "msft_fin_ra",
+    "msft_biz",
+    "msft_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:15+09:00",
+   "type": "rally",
+   "actor": "head_semi",
+   "target": "semi_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "오늘도 AURUM답게!"
+    ],
+    [
+     "*",
+     "AURUM답게!"
+    ]
+   ],
+   "with": [
+    "nvda_sr",
+    "nvda_fin",
+    "nvda_biz",
+    "nvda_biz_ra",
+    "amd_sr",
+    "amd_fin",
+    "amd_fin_ra",
+    "amd_biz",
+    "intc_sr",
+    "intc_fin_ra",
+    "intc_biz",
+    "intc_biz_ra",
+    "mu_sr",
+    "mu_fin",
+    "mu_fin_ra",
+    "mu_biz_ra",
+    "tsm_sr",
+    "tsm_fin",
+    "tsm_fin_ra",
+    "tsm_biz",
+    "alab_sr",
+    "alab_fin",
+    "alab_biz",
+    "alab_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:15+09:00",
+   "type": "rally",
+   "actor": "head_growth",
+   "target": "growth_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "최고의 인재가?"
+    ],
+    [
+     "*",
+     "최고의 기준으로!"
+    ]
+   ],
+   "with": [
+    "ant_sr",
+    "ant_fin",
+    "ant_fin_ra",
+    "ant_biz_ra",
+    "pltr_sr",
+    "pltr_fin_ra",
+    "pltr_biz",
+    "pltr_biz_ra",
+    "spcx_sr",
+    "spcx_fin",
+    "spcx_biz",
+    "spcx_biz_ra",
+    "tsla_sr",
+    "tsla_fin",
+    "tsla_fin_ra",
+    "tsla_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:15+09:00",
+   "type": "rally",
+   "actor": "head_consumer",
+   "target": "consumer_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "우리가 누구죠?"
+    ],
+    [
+     "*",
+     "AURUM!"
+    ]
+   ],
+   "with": [
+    "kr_sr",
+    "kr_fin_ra",
+    "kr_biz",
+    "kr_biz_ra",
+    "cost_sr",
+    "cost_fin",
+    "cost_fin_ra",
+    "cost_biz_ra",
+    "mc_sr",
+    "mc_fin",
+    "mc_fin_ra",
+    "mc_biz",
+    "mc_biz_ra",
+    "ker_sr",
+    "ker_fin",
+    "ker_fin_ra",
+    "ker_biz",
+    "ker_biz_ra",
+    "or_sr",
+    "or_fin",
+    "or_fin_ra",
+    "or_biz",
+    "or_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:15+09:00",
+   "type": "rally",
+   "actor": "head_health",
+   "target": "health_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "최고의 인재가?"
+    ],
+    [
+     "*",
+     "최고의 기준으로!"
+    ]
+   ],
+   "with": [
+    "pfe_sr",
+    "pfe_fin",
+    "pfe_fin_ra",
+    "pfe_biz",
+    "jnj_sr",
+    "jnj_fin",
+    "jnj_biz",
+    "jnj_biz_ra",
+    "lly_sr",
+    "lly_fin",
+    "lly_fin_ra",
+    "lly_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:15+09:00",
+   "type": "rally",
+   "actor": "oil_0",
+   "target": "oil_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "우리가 누구죠?"
+    ],
+    [
+     "*",
+     "AURUM!"
+    ]
+   ],
+   "with": [
+    "oil_1",
+    "oil_2",
+    "oil_1_ra",
+    "oil_2_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:15+09:00",
+   "type": "rally",
+   "actor": "sns_0",
+   "target": "sns_desk",
+   "text": "아침 구호로 하루를 연다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "우리가 누구죠?"
+    ],
+    [
+     "*",
+     "AURUM!"
+    ]
+   ],
+   "with": [
+    "sns_1",
+    "sns_2",
+    "sns_3",
+    "sns_1_ra",
+    "sns_2_ra",
+    "sns_3_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "amzn_fin",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "amzn_biz",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "meta_biz_ra",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "msft_fin_ra",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_semi",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "tsm_fin_ra",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_growth",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "pltr_biz_ra",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "tsla_fin_ra",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_consumer",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "kr_fin_ra",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "mc_sr",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "mc_biz",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "ker_sr",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "ker_biz",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "or_sr",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "or_biz",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "head_health",
+   "target": null,
+   "text": "데스크 아침 점검 시작합시다.",
+   "demo": true,
+   "dur": 12
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "pfe_fin",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "pfe_biz",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "pfe_fin_ra",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "jnj_biz",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "lly_sr",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "macro_7",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "macro_9",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "oil_1",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "oil_2_ra",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:18+09:00",
+   "type": "work_start",
+   "actor": "sns_3",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "aapl_fin",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "goog_fin_ra",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "nvda_biz",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "nvda_biz_ra",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "intc_sr",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "mu_fin",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "tsm_fin",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "ant_sr",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "pltr_sr",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "spcx_biz",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "tsla_biz",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "kr_biz",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "mc_fin_ra",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "ker_fin",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "ker_fin_ra",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "ker_biz_ra",
+   "target": null,
+   "text": "케링 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KER"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "or_fin",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "jnj_biz_ra",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "lly_fin",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "macro_2",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "oil_1_ra",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "sns_1",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:19+09:00",
+   "type": "work_start",
+   "actor": "sns_3_ra",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "aapl_sr",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "aapl_fin_ra",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz_ra",
+   "target": null,
+   "text": "애플 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "meta_sr",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "goog_sr",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "msft_biz_ra",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "amd_sr",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "amd_biz",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "amd_fin_ra",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "intc_biz",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "intc_fin_ra",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "mu_sr",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "mu_fin_ra",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "mu_biz_ra",
+   "target": null,
+   "text": "마이크론 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "tsm_sr",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "alab_sr",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "alab_biz",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "ant_fin_ra",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "pltr_biz",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "pltr_fin_ra",
+   "target": null,
+   "text": "팔란티어 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "spcx_sr",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "spcx_fin",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "tsla_sr",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "cost_fin",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "mc_biz_ra",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "or_fin_ra",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "pfe_sr",
+   "target": null,
+   "text": "화이자 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/PFE"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "jnj_fin",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "macro_7_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "macro_9_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "macro_10",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "macro_10_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:20+09:00",
+   "type": "work_start",
+   "actor": "sns_0",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "amzn_sr",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "amzn_fin_ra",
+   "target": null,
+   "text": "아마존 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMZN"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "meta_fin",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "meta_biz",
+   "target": null,
+   "text": "메타 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "goog_fin",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "goog_biz_ra",
+   "target": null,
+   "text": "알파벳 C 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/GOOG"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "msft_sr",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "msft_biz",
+   "target": null,
+   "text": "마이크로소프트 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "nvda_sr",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "nvda_fin",
+   "target": null,
+   "text": "엔비디아 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/NVDA"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "amd_fin",
+   "target": null,
+   "text": "AMD 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "intc_biz_ra",
+   "target": null,
+   "text": "인텔 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/INTC"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "tsm_biz",
+   "target": null,
+   "text": "TSMC 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSM"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "alab_fin",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "alab_biz_ra",
+   "target": null,
+   "text": "아스테라랩스 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "ant_fin",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "ant_biz_ra",
+   "target": null,
+   "text": "앤트로픽 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/ANT"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "spcx_biz_ra",
+   "target": null,
+   "text": "스페이스X 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/SPCX"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "tsla_fin",
+   "target": null,
+   "text": "테슬라 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "kr_sr",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "kr_biz_ra",
+   "target": null,
+   "text": "크로거 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/KR"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "cost_sr",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "cost_fin_ra",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "cost_biz_ra",
+   "target": null,
+   "text": "코스트코 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "mc_fin",
+   "target": null,
+   "text": "LVMH 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/MC"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "or_biz_ra",
+   "target": null,
+   "text": "로레알 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/OR"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "jnj_sr",
+   "target": null,
+   "text": "존슨앤존슨 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "lly_fin_ra",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "lly_biz_ra",
+   "target": null,
+   "text": "일라이릴리 아침 점검 시작합니다.",
+   "demo": true,
+   "dur": 9,
+   "ref": "#/stock/LLY"
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "macro_1",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "macro_1_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "macro_6_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:21+09:00",
+   "type": "work_start",
+   "actor": "sns_2_ra",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "consult",
+   "actor": "aapl_fin_ra",
+   "target": "aapl_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "consult",
+   "actor": "goog_fin_ra",
+   "target": "goog_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 같은 경우가 있었는지 봐 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "consult",
+   "actor": "tsm_fin_ra",
+   "target": "tsm_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "consult",
+   "actor": "cost_fin_ra",
+   "target": "cost_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "consult",
+   "actor": "mc_fin_ra",
+   "target": "mc_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 같은 경우가 있었는지 봐 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "macro_2_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "macro_4",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "macro_5",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "macro_8",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "oil_0",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "oil_2",
+   "target": null,
+   "text": "밤사이 원유 시세와 재고 자료를 봅니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "sns_2",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:22+09:00",
+   "type": "work_start",
+   "actor": "sns_1_ra",
+   "target": null,
+   "text": "밤사이 주요 인사 발언을 모읍니다.",
+   "demo": true,
+   "dur": 26
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "consult",
+   "actor": "msft_biz_ra",
+   "target": "msft_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "consult",
+   "actor": "intc_biz_ra",
+   "target": "intc_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "consult",
+   "actor": "ant_fin_ra",
+   "target": "ant_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "consult",
+   "actor": "mc_biz_ra",
+   "target": "mc_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 같은 경우가 있었는지 봐 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "consult",
+   "actor": "ker_fin_ra",
+   "target": "ker_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "consult",
+   "actor": "lly_fin_ra",
+   "target": "lly_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 같은 경우가 있었는지 봐 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_3",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_4_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_6",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_11",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_11_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:23+09:00",
+   "type": "work_start",
+   "actor": "macro_12",
+   "target": null,
+   "text": "담당 지표 점검 시작합니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "amzn_fin_ra",
+   "target": "amzn_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 같은 경우가 있었는지 봐 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "nvda_biz_ra",
+   "target": "nvda_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "amd_fin_ra",
+   "target": "amd_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "mu_fin_ra",
+   "target": "mu_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "alab_biz_ra",
+   "target": "alab_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "spcx_biz_ra",
+   "target": "spcx_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 같은 경우가 있었는지 봐 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "tsla_fin_ra",
+   "target": "tsla_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "or_fin_ra",
+   "target": "or_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "or_biz_ra",
+   "target": "or_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "pfe_fin_ra",
+   "target": "pfe_fin",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "consult",
+   "actor": "jnj_biz_ra",
+   "target": "jnj_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "work_start",
+   "actor": "macro_5_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "work_start",
+   "actor": "macro_8_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:24+09:00",
+   "type": "work_start",
+   "actor": "macro_12_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:25+09:00",
+   "type": "consult",
+   "actor": "meta_biz_ra",
+   "target": "meta_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:25+09:00",
+   "type": "consult",
+   "actor": "pltr_biz_ra",
+   "target": "pltr_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:25+09:00",
+   "type": "consult",
+   "actor": "kr_biz_ra",
+   "target": "kr_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:25+09:00",
+   "type": "consult",
+   "actor": "ker_biz_ra",
+   "target": "ker_biz",
+   "text": "맡긴 자료 가져왔습니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "B",
+     "과거 같은 경우가 있었는지 봐 줘요."
+    ],
+    [
+     "A",
+     "사례 뽑아서 공유 폴더에 올렸어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:25+09:00",
+   "type": "work_start",
+   "actor": "macro_3_ra",
+   "target": null,
+   "text": "지표 원자료 내려받습니다.",
+   "demo": true,
+   "dur": 22
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "nvda_fin",
+   "target": "nvda_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "amd_fin",
+   "target": "amd_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "mu_fin",
+   "target": "mu_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "spcx_fin",
+   "target": "spcx_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "tsla_fin",
+   "target": "tsla_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "cost_fin",
+   "target": "cost_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "ker_fin",
+   "target": "ker_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "jnj_fin",
+   "target": "jnj_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:27+09:00",
+   "type": "consult",
+   "actor": "lly_fin",
+   "target": "lly_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "aapl_fin",
+   "target": "aapl_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "amzn_fin",
+   "target": "amzn_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "meta_fin",
+   "target": "meta_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "goog_fin",
+   "target": "goog_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "tsm_fin",
+   "target": "tsm_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "alab_fin",
+   "target": "alab_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "ant_fin",
+   "target": "ant_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "mc_fin",
+   "target": "mc_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "or_fin",
+   "target": "or_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:28+09:00",
+   "type": "consult",
+   "actor": "pfe_fin",
+   "target": "pfe_sr",
+   "text": "재무 항목 점검 끝났습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "재무 항목 점검 끝났습니다."
+    ],
+    [
+     "B",
+     "이상한 숫자는 없었고요?"
+    ],
+    [
+     "A",
+     "두 곳은 각주까지 확인했습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:32+09:00",
+   "type": "report",
+   "actor": "aapl_sr",
+   "target": "head_bigtech",
+   "text": "애플 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "광고 경기가 꺾이면 뭐가 먼저 무너져요?"
+    ],
+    [
+     "A",
+     "광고 단가입니다. 단가와 물량을 따로 흔들어 봤습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:32+09:00",
+   "type": "report",
+   "actor": "nvda_sr",
+   "target": "head_semi",
+   "text": "엔비디아 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "재고가 쌓여서 는 매출인지, 진짜 수요인지 어떻게 구분했죠?"
+    ],
+    [
+     "A",
+     "고객사 재고 일수와 출하를 나눠서 봤습니다. 부록 표에 있습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:32+09:00",
+   "type": "report",
+   "actor": "ant_sr",
+   "target": "head_growth",
+   "text": "앤트로픽 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "이 성장률, 누가 믿어 줍니까? 근거 등급이 뭐죠?"
+    ],
+    [
+     "A",
+     "회사 발표를 그대로 옮겼습니다…"
+    ],
+    [
+     "B",
+     "제가 물은 걸 고객은 안 물을까요? 보완하세요."
+    ],
+    [
+     "A",
+     "죄송합니다. 바로 고치겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:32+09:00",
+   "type": "report",
+   "actor": "kr_sr",
+   "target": "head_consumer",
+   "text": "크로거 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "가격을 올려서 큰 건지, 많이 팔려서 큰 건지요?"
+    ],
+    [
+     "A",
+     "가격과 물량 기여를 나눴습니다. 두 번째 장입니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:32+09:00",
+   "type": "report",
+   "actor": "pfe_sr",
+   "target": "head_health",
+   "text": "화이자 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "특허 끝난 뒤는요? 그 다음 해가 비어 있는데."
+    ],
+    [
+     "A",
+     "만료 연도별 매출 절벽 표를 붙였습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "됐습니다. 이름 걸고 냅시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:35+09:00",
+   "type": "report_queue",
+   "actor": "amzn_sr",
+   "target": "head_bigtech",
+   "text": "아마존 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:35+09:00",
+   "type": "report_queue",
+   "actor": "amd_sr",
+   "target": "head_semi",
+   "text": "AMD 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:35+09:00",
+   "type": "report_queue",
+   "actor": "pltr_sr",
+   "target": "head_growth",
+   "text": "팔란티어 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:35+09:00",
+   "type": "report_queue",
+   "actor": "cost_sr",
+   "target": "head_consumer",
+   "text": "코스트코 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:35+09:00",
+   "type": "report_queue",
+   "actor": "jnj_sr",
+   "target": "head_health",
+   "text": "존슨앤존슨 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:37+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "aapl_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:37+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "nvda_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:37+09:00",
+   "type": "reject",
+   "actor": "head_growth",
+   "target": "ant_sr",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "이 성장률, 누가 믿어 줍니까? 근거 등급이 뭐죠?",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:37+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "kr_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:37+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "pfe_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:39+09:00",
+   "type": "report",
+   "actor": "amzn_sr",
+   "target": "head_bigtech",
+   "text": "아마존 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "설비투자가 늘면 현금흐름은요? 이익만 보면 안 되죠."
+    ],
+    [
+     "A",
+     "잉여현금흐름 기준으로 다시 계산해 뒀습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "질문할 게 없네요. 올립시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:39+09:00",
+   "type": "report",
+   "actor": "amd_sr",
+   "target": "head_semi",
+   "text": "AMD 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "공급이 풀리면 이 마진 가정, 그대로 갑니까?"
+    ],
+    [
+     "A",
+     "아니요. 공급 정상화 시나리오에서 마진을 낮춰 잡았습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:39+09:00",
+   "type": "work_start",
+   "actor": "ant_sr",
+   "target": null,
+   "text": "여기 근거가 비었네. 자료부터 찾자.",
+   "demo": true,
+   "dur": 20,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T06:39+09:00",
+   "type": "report",
+   "actor": "pltr_sr",
+   "target": "head_growth",
+   "text": "팔란티어 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "이 성장률, 누가 믿어 줍니까? 근거 등급이 뭐죠?"
+    ],
+    [
+     "A",
+     "공시로 확인된 부분은 A, 추정은 C로 나눠 적었습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:39+09:00",
+   "type": "report",
+   "actor": "cost_sr",
+   "target": "head_consumer",
+   "text": "코스트코 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "환율 효과를 걷어내면 남는 게 있어요?"
+    ],
+    [
+     "A",
+     "고정환율 기준 표가 따로 있습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:39+09:00",
+   "type": "report",
+   "actor": "jnj_sr",
+   "target": "head_health",
+   "text": "존슨앤존슨 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "임상이 실패하면 어떤 숫자부터 바뀝니까?"
+    ],
+    [
+     "A",
+     "실패 확률은 적었는데 숫자는 아직입니다…"
+    ],
+    [
+     "B",
+     "AURUM 이름으로 그렇게 못 나갑니다. 다시."
+    ],
+    [
+     "A",
+     "맞는 지적입니다. 보완하겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:42+09:00",
+   "type": "report_queue",
+   "actor": "meta_sr",
+   "target": "head_bigtech",
+   "text": "메타 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:42+09:00",
+   "type": "report_queue",
+   "actor": "intc_sr",
+   "target": "head_semi",
+   "text": "인텔 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:42+09:00",
+   "type": "report_queue",
+   "actor": "spcx_sr",
+   "target": "head_growth",
+   "text": "스페이스X 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:42+09:00",
+   "type": "report_queue",
+   "actor": "mc_sr",
+   "target": "head_consumer",
+   "text": "LVMH 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:42+09:00",
+   "type": "report_queue",
+   "actor": "lly_sr",
+   "target": "head_health",
+   "text": "일라이릴리 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:43+09:00",
+   "type": "consult",
+   "actor": "ant_fin",
+   "target": "ant_sr",
+   "text": "보완 자료를 찾아 왔습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:44+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "amzn_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:44+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "amd_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:44+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "pltr_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:44+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "cost_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:44+09:00",
+   "type": "reject",
+   "actor": "head_health",
+   "target": "jnj_sr",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "임상이 실패하면 어떤 숫자부터 바뀝니까?",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:46+09:00",
+   "type": "report",
+   "actor": "meta_sr",
+   "target": "head_bigtech",
+   "text": "메타 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "설비투자가 늘면 현금흐름은요? 이익만 보면 안 되죠."
+    ],
+    [
+     "A",
+     "잉여현금흐름 기준으로 다시 계산해 뒀습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:46+09:00",
+   "type": "report",
+   "actor": "intc_sr",
+   "target": "head_semi",
+   "text": "인텔 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "재고가 쌓여서 는 매출인지, 진짜 수요인지 어떻게 구분했죠?"
+    ],
+    [
+     "A",
+     "고객사 재고 일수와 출하를 나눠서 봤습니다. 부록 표에 있습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "됐습니다. 이름 걸고 냅시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:46+09:00",
+   "type": "report",
+   "actor": "spcx_sr",
+   "target": "head_growth",
+   "text": "스페이스X 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "이력이 짧은데 왜 이렇게 자신 있어요?"
+    ],
+    [
+     "A",
+     "그래서 신뢰도를 한 단계 낮췄습니다. 특례 규칙대로입니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:46+09:00",
+   "type": "report",
+   "actor": "mc_sr",
+   "target": "head_consumer",
+   "text": "LVMH 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "가격을 올려서 큰 건지, 많이 팔려서 큰 건지요?"
+    ],
+    [
+     "A",
+     "가격과 물량 기여를 나눴습니다. 두 번째 장입니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "됐습니다. 이름 걸고 냅시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:46+09:00",
+   "type": "work_start",
+   "actor": "jnj_sr",
+   "target": null,
+   "text": "이번엔 질문 세 개까지 미리 준비하자.",
+   "demo": true,
+   "dur": 6,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T06:46+09:00",
+   "type": "report",
+   "actor": "lly_sr",
+   "target": "head_health",
+   "text": "일라이릴리 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "특허 끝난 뒤는요? 그 다음 해가 비어 있는데."
+    ],
+    [
+     "A",
+     "만료 이후는 못 봤습니다."
+    ],
+    [
+     "B",
+     "제가 물은 걸 고객은 안 물을까요? 보완하세요."
+    ],
+    [
+     "A",
+     "죄송합니다. 바로 고치겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:46+09:00",
+   "type": "meeting",
+   "actor": "head_macro",
+   "target": "macro_meeting",
+   "text": "거시 판단 하나로 묶읍시다.",
+   "demo": true,
+   "dur": 14,
+   "title": "거시 아침 조율",
+   "dlg": [
+    [
+     "A",
+     "각자 결론 한 문장씩, 짧게."
+    ],
+    [
+     "1",
+     "금리 쪽은 방향 유지입니다."
+    ],
+    [
+     "A",
+     "반대로 볼 근거는 없어요?"
+    ],
+    [
+     "2",
+     "있습니다. 표로 붙였습니다."
+    ],
+    [
+     "0",
+     "유가 쪽 변수도 같이 넣어 주세요."
+    ],
+    [
+     "A",
+     "좋아요. 하나로 묶읍시다."
+    ]
+   ],
+   "with": [
+    "oil_0",
+    "macro_1",
+    "macro_2",
+    "macro_3",
+    "macro_4",
+    "macro_5",
+    "macro_6",
+    "macro_7",
+    "macro_8",
+    "macro_9",
+    "macro_10",
+    "macro_11",
+    "macro_12"
+   ]
+  },
+  {
+   "t": "2026-12-18T06:49+09:00",
+   "type": "report_queue",
+   "actor": "goog_sr",
+   "target": "head_bigtech",
+   "text": "알파벳 C 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:49+09:00",
+   "type": "report_queue",
+   "actor": "mu_sr",
+   "target": "head_semi",
+   "text": "마이크론 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:49+09:00",
+   "type": "report_queue",
+   "actor": "tsla_sr",
+   "target": "head_growth",
+   "text": "테슬라 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:49+09:00",
+   "type": "report_queue",
+   "actor": "ker_sr",
+   "target": "head_consumer",
+   "text": "케링 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:50+09:00",
+   "type": "consult",
+   "actor": "jnj_fin",
+   "target": "jnj_sr",
+   "text": "보완 자료를 찾아 왔습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:51+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "meta_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:51+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "intc_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:51+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "spcx_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:51+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "mc_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:51+09:00",
+   "type": "reject",
+   "actor": "head_health",
+   "target": "lly_sr",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "특허 끝난 뒤는요? 그 다음 해가 비어 있는데.",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:53+09:00",
+   "type": "report",
+   "actor": "goog_sr",
+   "target": "head_bigtech",
+   "text": "알파벳 C 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "광고 경기가 꺾이면 뭐가 먼저 무너져요?"
+    ],
+    [
+     "A",
+     "광고 단가입니다. 단가와 물량을 따로 흔들어 봤습니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:53+09:00",
+   "type": "report",
+   "actor": "mu_sr",
+   "target": "head_semi",
+   "text": "마이크론 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "재고가 쌓여서 는 매출인지, 진짜 수요인지 어떻게 구분했죠?"
+    ],
+    [
+     "A",
+     "고객사 재고 일수와 출하를 나눠서 봤습니다. 부록 표에 있습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "질문할 게 없네요. 올립시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:53+09:00",
+   "type": "report",
+   "actor": "tsla_sr",
+   "target": "head_growth",
+   "text": "테슬라 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "이 성장률, 누가 믿어 줍니까? 근거 등급이 뭐죠?"
+    ],
+    [
+     "A",
+     "공시로 확인된 부분은 A, 추정은 C로 나눠 적었습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "됐습니다. 이름 걸고 냅시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:53+09:00",
+   "type": "report",
+   "actor": "ker_sr",
+   "target": "head_consumer",
+   "text": "케링 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "가격을 올려서 큰 건지, 많이 팔려서 큰 건지요?"
+    ],
+    [
+     "A",
+     "가격과 물량 기여를 나눴습니다. 두 번째 장입니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "됐습니다. 이름 걸고 냅시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:53+09:00",
+   "type": "report",
+   "actor": "jnj_sr",
+   "target": "head_health",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "실패 시나리오의 숫자를 채우고 반증 조건에 넣었습니다."
+    ],
+    [
+     "B",
+     "봐요, 할 수 있잖아요. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:53+09:00",
+   "type": "work_start",
+   "actor": "lly_sr",
+   "target": null,
+   "text": "이번엔 질문 세 개까지 미리 준비하자.",
+   "demo": true,
+   "dur": -1,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T06:53+09:00",
+   "type": "report",
+   "actor": "lly_sr",
+   "target": "head_health",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "만료 이후 구간을 채웠습니다. 후속 품목도 따로 뺐습니다."
+    ],
+    [
+     "B",
+     "봐요, 할 수 있잖아요. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:56+09:00",
+   "type": "report_queue",
+   "actor": "msft_sr",
+   "target": "head_bigtech",
+   "text": "마이크로소프트 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:56+09:00",
+   "type": "report_queue",
+   "actor": "tsm_sr",
+   "target": "head_semi",
+   "text": "TSMC 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:56+09:00",
+   "type": "report_queue",
+   "actor": "or_sr",
+   "target": "head_consumer",
+   "text": "로레알 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T06:56+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "jnj_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:56+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "lly_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:56+09:00",
+   "type": "consult",
+   "actor": "comp_1",
+   "target": "audit_sec1",
+   "text": "감사본부장님 보고 일정 여쭤보러 왔습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "감사본부장님께 보고드릴 게 있는데요."
+    ],
+    [
+     "B",
+     "07:19에 비어 있습니다. 그때 오세요."
+    ],
+    [
+     "A",
+     "감사합니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:57+09:00",
+   "type": "consult",
+   "actor": "lly_fin",
+   "target": "lly_sr",
+   "text": "보완 자료를 찾아 왔습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "B",
+     "이 자료 원문 좀 찾아 줄래요?"
+    ],
+    [
+     "A",
+     "네! 원문이랑 표까지 정리해 드릴게요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:58+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "goog_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:58+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "mu_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:58+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "tsla_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T06:58+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "ker_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:00+09:00",
+   "type": "report",
+   "actor": "msft_sr",
+   "target": "head_bigtech",
+   "text": "마이크로소프트 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "광고 경기가 꺾이면 뭐가 먼저 무너져요?"
+    ],
+    [
+     "A",
+     "음… 전체 매출로만 봤습니다."
+    ],
+    [
+     "B",
+     "AURUM 이름으로 그렇게 못 나갑니다. 다시."
+    ],
+    [
+     "A",
+     "제가 놓쳤습니다. 다시 가져오겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:00+09:00",
+   "type": "report",
+   "actor": "tsm_sr",
+   "target": "head_semi",
+   "text": "TSMC 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "공급이 풀리면 이 마진 가정, 그대로 갑니까?"
+    ],
+    [
+     "A",
+     "아니요. 공급 정상화 시나리오에서 마진을 낮춰 잡았습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:00+09:00",
+   "type": "report",
+   "actor": "ant_sr",
+   "target": "head_growth",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "발표와 확인된 사실을 갈랐습니다. 추정에는 전부 C를 달았습니다."
+    ],
+    [
+     "B",
+     "이 버전이 훨씬 강합니다. 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:00+09:00",
+   "type": "report",
+   "actor": "or_sr",
+   "target": "head_consumer",
+   "text": "로레알 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "환율 효과를 걷어내면 남는 게 있어요?"
+    ],
+    [
+     "A",
+     "고정환율 기준 표가 따로 있습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:03+09:00",
+   "type": "report_queue",
+   "actor": "alab_sr",
+   "target": "head_semi",
+   "text": "아스테라랩스 보고 대기. 예상 질문을 다시 읽는다.",
+   "demo": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T07:03+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "ant_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:04+09:00",
+   "type": "report",
+   "actor": "head_macro",
+   "target": "ce",
+   "text": "오늘 거시 판단 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "지표 하나로 결론 낸 거 아니죠? 수정치는 봤어요?"
+    ],
+    [
+     "A",
+     "발표치와 수정치를 나란히 놓고 봤습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "질문할 게 없네요. 올립시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:05+09:00",
+   "type": "reject",
+   "actor": "head_bigtech",
+   "target": "msft_sr",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "광고 경기가 꺾이면 뭐가 먼저 무너져요?",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:05+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "tsm_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:05+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "or_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:07+09:00",
+   "type": "work_start",
+   "actor": "msft_sr",
+   "target": null,
+   "text": "지적받은 질문부터 다시 풀겠습니다.",
+   "demo": true,
+   "dur": -1,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T07:07+09:00",
+   "type": "report",
+   "actor": "msft_sr",
+   "target": "head_bigtech",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "단가와 물량을 나눠 민감도를 새로 붙였습니다."
+    ],
+    [
+     "B",
+     "이 버전이 훨씬 강합니다. 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:07+09:00",
+   "type": "report",
+   "actor": "alab_sr",
+   "target": "head_semi",
+   "text": "아스테라랩스 아침 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "공급이 풀리면 이 마진 가정, 그대로 갑니까?"
+    ],
+    [
+     "A",
+     "그 경우는 생각을 못 했습니다."
+    ],
+    [
+     "B",
+     "근거 없는 확신은 우리 게 아닙니다. 다시 봅시다."
+    ],
+    [
+     "A",
+     "죄송합니다. 바로 고치겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:09+09:00",
+   "type": "approve",
+   "actor": "ce",
+   "target": "head_macro",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:10+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "msft_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:10+09:00",
+   "type": "work_start",
+   "actor": "comp_1",
+   "target": null,
+   "text": "통합 원고 팩트체크 시작합니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-18T07:10+09:00",
+   "type": "work_start",
+   "actor": "comp_0",
+   "target": null,
+   "text": "조정 크기 상한 점검합니다.",
+   "demo": true,
+   "dur": 8
+  },
+  {
+   "t": "2026-12-18T07:11+09:00",
+   "type": "work_start",
+   "actor": "head_consumer",
+   "target": null,
+   "text": "(전화) 비서실에 CIO님 보고 일정 문의",
+   "demo": true,
+   "sim": true,
+   "dur": 2,
+   "tag": "통화 중"
+  },
+  {
+   "t": "2026-12-18T07:11+09:00",
+   "type": "work_start",
+   "actor": "vc_sec2",
+   "target": null,
+   "text": "(전화) 소비재·럭셔리 과장 보고 07:36로 잡았습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 2,
+   "tag": "통화 중"
+  },
+  {
+   "t": "2026-12-18T07:12+09:00",
+   "type": "reject",
+   "actor": "head_semi",
+   "target": "alab_sr",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "공급이 풀리면 이 마진 가정, 그대로 갑니까?",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:12+09:00",
+   "type": "report",
+   "actor": "head_health",
+   "target": "cio",
+   "text": "데스크 요약 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "한 문장으로. 그래서 결론이 뭡니까?"
+    ],
+    [
+     "A",
+     "방향은 유지, 확신은 한 단계 낮춤입니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "질문할 게 없네요. 올립시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:14+09:00",
+   "type": "work_start",
+   "actor": "alab_sr",
+   "target": null,
+   "text": "이번엔 질문 세 개까지 미리 준비하자.",
+   "demo": true,
+   "dur": -1,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T07:14+09:00",
+   "type": "report",
+   "actor": "alab_sr",
+   "target": "head_semi",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "공급 정상화 시나리오를 추가하고 반증 조건으로 걸었습니다."
+    ],
+    [
+     "B",
+     "이 버전이 훨씬 강합니다. 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:17+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "alab_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:17+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_health",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:18+09:00",
+   "type": "consult",
+   "actor": "alab_fin",
+   "target": "alab_sr",
+   "text": "보완 자료를 찾아 왔습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "B",
+     "이 부분 초안 맡겨도 될까요?"
+    ],
+    [
+     "A",
+     "맡겨 주세요. 점심 전까지 할게요!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:19+09:00",
+   "type": "report",
+   "actor": "comp_1",
+   "target": "audit_head",
+   "text": "관문 점검 결과 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "출처 주소 전부 열어 봤습니까? 전부요."
+    ],
+    [
+     "A",
+     "대부분은… 열어 봤습니다."
+    ],
+    [
+     "B",
+     "AURUM 이름으로 그렇게 못 나갑니다. 다시."
+    ],
+    [
+     "A",
+     "제가 놓쳤습니다. 다시 가져오겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:20+09:00",
+   "type": "report",
+   "actor": "head_growth",
+   "target": "cio",
+   "text": "데스크 요약 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "한 문장으로. 그래서 결론이 뭡니까?"
+    ],
+    [
+     "A",
+     "방향은 유지, 확신은 한 단계 낮춤입니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:24+09:00",
+   "type": "reject",
+   "actor": "audit_head",
+   "target": "comp_1",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "출처 주소 전부 열어 봤습니까? 전부요.",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:25+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_growth",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:26+09:00",
+   "type": "work_start",
+   "actor": "comp_1",
+   "target": null,
+   "text": "여기 근거가 비었네. 자료부터 찾자.",
+   "demo": true,
+   "dur": 11,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T07:28+09:00",
+   "type": "report",
+   "actor": "head_bigtech",
+   "target": "cio",
+   "text": "데스크 요약 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "반대편에 선 사람은 뭐라고 할까요?"
+    ],
+    [
+     "A",
+     "반대 의견은 정리를 못 했습니다."
+    ],
+    [
+     "B",
+     "질문 하나에 무너지면 안 되죠. 고쳐 오세요."
+    ],
+    [
+     "A",
+     "맞는 지적입니다. 보완하겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:33+09:00",
+   "type": "reject",
+   "actor": "cio",
+   "target": "head_bigtech",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "반대편에 선 사람은 뭐라고 할까요?",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:35+09:00",
+   "type": "work_start",
+   "actor": "head_bigtech",
+   "target": null,
+   "text": "이번엔 질문 세 개까지 미리 준비하자.",
+   "demo": true,
+   "dur": 36,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T07:35+09:00",
+   "type": "meeting",
+   "actor": "head_growth",
+   "target": "f5_meeting",
+   "text": "팔란티어 긴급 점검 회의 (+6.5%)",
+   "demo": true,
+   "sim": true,
+   "dur": 12,
+   "title": "팔란티어 긴급 점검 회의 (+6.5%)",
+   "dlg": [],
+   "kind": "수시",
+   "with": [
+    "pltr_sr",
+    "pltr_biz",
+    "pltr_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T07:36+09:00",
+   "type": "report",
+   "actor": "head_consumer",
+   "target": "cio",
+   "text": "데스크 요약 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "반대편에 선 사람은 뭐라고 할까요?"
+    ],
+    [
+     "A",
+     "가장 강한 반론을 세 번째 장에 실었습니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:38+09:00",
+   "type": "report",
+   "actor": "comp_1",
+   "target": "audit_head",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "전부 다시 열었습니다. 안 열리던 것은 교체했습니다."
+    ],
+    [
+     "B",
+     "이 버전이 훨씬 강합니다. 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:39+09:00",
+   "type": "consult",
+   "actor": "aapl_sr",
+   "target": "head_bigtech",
+   "text": "보완 자료를 찾아 왔습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:41+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_consumer",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:41+09:00",
+   "type": "approve",
+   "actor": "audit_head",
+   "target": "comp_1",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:44+09:00",
+   "type": "report",
+   "actor": "head_semi",
+   "target": "cio",
+   "text": "데스크 요약 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "반대편에 선 사람은 뭐라고 할까요?"
+    ],
+    [
+     "A",
+     "가장 강한 반론을 세 번째 장에 실었습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "질문할 게 없네요. 올립시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T07:49+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_semi",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T08:00+09:00",
+   "type": "report_publish",
+   "actor": "brief_1",
+   "target": "brief_desk",
+   "text": "오늘 시사 브리핑 올렸습니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 4
+  },
+  {
+   "t": "2026-12-18T08:12+09:00",
+   "type": "report",
+   "actor": "head_bigtech",
+   "target": "cio",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "레드팀 반론을 받아 본문에 넣었습니다."
+    ],
+    [
+     "B",
+     "이 버전이 훨씬 강합니다. 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T08:15+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "head_bigtech",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T08:20+09:00",
+   "type": "meeting",
+   "actor": "cio",
+   "target": "board_room",
+   "text": "오늘 결론부터 보고드립니다.",
+   "demo": true,
+   "dur": 16,
+   "title": "AURUM 데일리 보고 회의",
+   "dlg": [
+    [
+     "A",
+     "오늘 결론부터 보고드립니다."
+    ],
+    [
+     "0",
+     "한 문장으로 줄이면?"
+    ],
+    [
+     "A",
+     "방향 유지, 확신은 한 단계 낮춤입니다."
+    ],
+    [
+     "1",
+     "어제와 달라진 이유는요?"
+    ],
+    [
+     "2",
+     "거시 변수 하나가 바뀌었습니다."
+    ],
+    [
+     "4",
+     "출처와 근거 등급은 전부 확인했습니다."
+    ],
+    [
+     "0",
+     "좋습니다. AURUM 이름으로 냅시다."
+    ]
+   ],
+   "with": [
+    "chairman",
+    "vc",
+    "ce",
+    "qh",
+    "audit_head",
+    "head_macro"
+   ]
+  },
+  {
+   "t": "2026-12-18T08:37+09:00",
+   "type": "approve",
+   "actor": "vc",
+   "target": "cio",
+   "text": "제목과 결론 맞습니다. 올리세요.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-18T08:39+09:00",
+   "type": "approve",
+   "actor": "chairman",
+   "target": "vc",
+   "text": "결론 한 문장, 좋습니다. 발행.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-18T08:42+09:00",
+   "type": "report_publish",
+   "actor": "admin_2",
+   "target": "library",
+   "text": "AURUM 데일리 발행 처리합니다.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-18T08:47+09:00",
+   "type": "report",
+   "actor": "chair_sec3",
+   "target": "chairman",
+   "text": "오너 브리핑 다섯 줄 올렸습니다.",
+   "demo": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T09:18+09:00",
+   "type": "work_start",
+   "actor": "sns_1",
+   "target": null,
+   "text": "발언 원문과 지난 발언을 나란히 비교합니다.",
+   "demo": true,
+   "dur": 40
+  },
+  {
+   "t": "2026-12-18T09:20+09:00",
+   "type": "work_start",
+   "actor": "oil_1",
+   "target": null,
+   "text": "원유 수급표 갱신합니다.",
+   "demo": true,
+   "dur": 35
+  },
+  {
+   "t": "2026-12-18T09:20+09:00",
+   "type": "meeting",
+   "actor": "office_7",
+   "target": "tyo_meeting",
+   "text": "도쿄 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "도쿄 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "도쿄 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_7_d",
+    "office_7_l1",
+    "office_7_l2",
+    "office_7_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T09:21+09:00",
+   "type": "work_start",
+   "actor": "sns_2",
+   "target": null,
+   "text": "발언 원문과 지난 발언을 나란히 비교합니다.",
+   "demo": true,
+   "dur": 40
+  },
+  {
+   "t": "2026-12-18T09:24+09:00",
+   "type": "work_start",
+   "actor": "sns_3",
+   "target": null,
+   "text": "발언 원문과 지난 발언을 나란히 비교합니다.",
+   "demo": true,
+   "dur": 40
+  },
+  {
+   "t": "2026-12-18T09:25+09:00",
+   "type": "work_start",
+   "actor": "oil_2",
+   "target": null,
+   "text": "에너지 지정학 메모 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-18T09:30+09:00",
+   "type": "report",
+   "actor": "lab_6_r",
+   "target": "lab_6_s",
+   "text": "언론·미디어 연구 노트 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T09:35+09:00",
+   "type": "work_start",
+   "actor": "ta_0",
+   "target": null,
+   "text": "단기 신호표 갱신합니다.",
+   "demo": true,
+   "dur": 40
+  },
+  {
+   "t": "2026-12-18T09:35+09:00",
+   "type": "approve",
+   "actor": "lab_6_s",
+   "target": "lab_6_r",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T09:39+09:00",
+   "type": "work_start",
+   "actor": "ta_1",
+   "target": null,
+   "text": "단기 신호표 갱신합니다.",
+   "demo": true,
+   "dur": 40
+  },
+  {
+   "t": "2026-12-18T09:40+09:00",
+   "type": "meeting",
+   "actor": "meta_sr",
+   "target": "f5_meeting",
+   "text": "메타 심층 분석",
+   "demo": true,
+   "dur": 25,
+   "title": "메타 심층 분석",
+   "dlg": [],
+   "with": [
+    "meta_fin",
+    "meta_biz",
+    "head_bigtech",
+    "meta_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T09:42+09:00",
+   "type": "report",
+   "actor": "lab_6_s",
+   "target": "lab_6",
+   "text": "언론·미디어 연구 노트 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면요?"
+    ],
+    [
+     "A",
+     "그건 아직…"
+    ],
+    [
+     "B",
+     "보완해서 다시 오세요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T09:47+09:00",
+   "type": "reject",
+   "actor": "lab_6",
+   "target": "lab_6_s",
+   "text": "보완 지시",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T09:52+09:00",
+   "type": "work_start",
+   "actor": "lab_6_s",
+   "target": null,
+   "text": "지적받은 곳부터 고칩니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 16,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T10:00+09:00",
+   "type": "work_start",
+   "actor": "reg_0",
+   "target": null,
+   "text": "규제·뉴스 영향표 정리합니다.",
+   "demo": true,
+   "dur": 50
+  },
+  {
+   "t": "2026-12-18T10:03+09:00",
+   "type": "work_start",
+   "actor": "reg_1",
+   "target": null,
+   "text": "규제·뉴스 영향표 정리합니다.",
+   "demo": true,
+   "dur": 50
+  },
+  {
+   "t": "2026-12-18T10:06+09:00",
+   "type": "work_start",
+   "actor": "reg_2",
+   "target": null,
+   "text": "규제·뉴스 영향표 정리합니다.",
+   "demo": true,
+   "dur": 50
+  },
+  {
+   "t": "2026-12-18T10:08+09:00",
+   "type": "work_start",
+   "actor": "meta_sr",
+   "target": null,
+   "text": "메타 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-18T10:09+09:00",
+   "type": "report",
+   "actor": "lab_6_s",
+   "target": "lab_6",
+   "text": "수정본 다시 올립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T10:09+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "아메리카노 준비됐어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T10:10+09:00",
+   "type": "report",
+   "actor": "oil_0",
+   "target": "head_macro",
+   "text": "유가 영향 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "금리가 반대로 가면 이 문장, 책임질 수 있어요?"
+    ],
+    [
+     "A",
+     "반대 경우를 두 번째 문단에 이미 적었습니다."
+    ],
+    [
+     "B",
+     "우리 지난번 예측은 맞았어요?"
+    ],
+    [
+     "A",
+     "빗나갔습니다. 어디서 틀렸는지 첫 장에 적었습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T10:10+09:00",
+   "type": "coffee",
+   "actor": "lab_7_r",
+   "target": "a2_pantry",
+   "text": "요즘도 요리하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 요리하세요?"
+    ],
+    [
+     "1",
+     "라타투이 했는데 망했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(프랑스 요리)",
+   "with": [
+    "lab_4_r"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:11+09:00",
+   "type": "coffee",
+   "actor": "comp_2",
+   "target": "c9_pantry",
+   "text": "요즘도 요리하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 요리하세요?"
+    ],
+    [
+     "1",
+     "라타투이 했는데 망했어요."
+    ]
+   ],
+   "info": null,
+   "topic": "프랑스 요리",
+   "with": [
+    "audit_head"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:12+09:00",
+   "type": "approve",
+   "actor": "lab_6",
+   "target": "lab_6_s",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T10:12+09:00",
+   "type": "coffee",
+   "actor": "msft_sr",
+   "target": "lobby_cafe",
+   "text": "하아… 마이크로소프트 +4.0%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "하아… 마이크로소프트 +4.0%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "하아… 요즘 어떻게 지내세요?"
+    ],
+    [
+     "1",
+     "푹 잤어요. 그게 다예요."
+    ]
+   ],
+   "info": "마이크로소프트 +4.0%",
+   "topic": "일상",
+   "with": [
+    "pltr_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:14+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "오늘 원두 괜찮아요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T10:15+09:00",
+   "type": "consult",
+   "actor": "meta_sr",
+   "target": "macro_3",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-18T10:15+09:00",
+   "type": "approve",
+   "actor": "head_macro",
+   "target": "oil_0",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T10:15+09:00",
+   "type": "coffee",
+   "actor": "macro_10_ra",
+   "target": "m7_pantry",
+   "text": "전시 다녀오셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "전시 다녀오셨어요?"
+    ],
+    [
+     "1",
+     "현대미술관 갔다 왔어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(미술관 순례)",
+   "with": [
+    "oil_2_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:15+09:00",
+   "type": "coffee",
+   "actor": "admin_2",
+   "target": "b1_store",
+   "text": "연말에 휴가 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "연말에 휴가 가세요?"
+    ],
+    [
+     "1",
+     "1월에 며칠 쉬려고요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "jnj_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:16+09:00",
+   "type": "coffee",
+   "actor": "mu_biz_ra",
+   "target": "s6_pantry",
+   "text": "마이크론 +7.2%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "마이크론 +7.2%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "보드게임 모임 언제예요?"
+    ],
+    [
+     "1",
+     "금요일 저녁이요. 오세요."
+    ]
+   ],
+   "info": "마이크론 +7.2%",
+   "topic": "보드게임",
+   "with": [
+    "nvda_biz",
+    "intc_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:16+09:00",
+   "type": "coffee",
+   "actor": "ker_fin_ra",
+   "target": "f4_pantry",
+   "text": "고양이 잘 지내요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ]
+   ],
+   "info": null,
+   "topic": "고양이 집사",
+   "with": [
+    "mc_biz",
+    "pfe_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:16+09:00",
+   "type": "coffee",
+   "actor": "lab_5_s",
+   "target": "a2_pantry",
+   "text": "전시 다녀오셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "전시 다녀오셨어요?"
+    ],
+    [
+     "1",
+     "현대미술관 갔다 왔어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(미술관 순례)",
+   "with": [
+    "lab_7",
+    "lab_5_r"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:17+09:00",
+   "type": "coffee",
+   "actor": "tsla_fin_ra",
+   "target": "lobby_cafe",
+   "text": "들었어요? 테슬라 +3.4%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 테슬라 +3.4%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "피아노 레슨 계속하세요?"
+    ],
+    [
+     "1",
+     "쇼팽 녹턴 들어갔어요."
+    ]
+   ],
+   "info": "테슬라 +3.4%",
+   "topic": "피아노",
+   "with": [
+    "brief_3"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:17+09:00",
+   "type": "coffee",
+   "actor": "sns_2_ra",
+   "target": "f3_pantry",
+   "text": "요즘도 붓 잡으세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 붓 잡으세요?"
+    ],
+    [
+     "1",
+     "주말마다 한 장씩 써요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(서예)",
+   "with": [
+    "sns_1_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:18+09:00",
+   "type": "coffee",
+   "actor": "pltr_biz_ra",
+   "target": "f5_pantry",
+   "text": "들었어요? 팔란티어 +6.5%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 팔란티어 +6.5%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "요즘도 테니스 치세요?"
+    ],
+    [
+     "1",
+     "복식 졌어요. 서브가 문제예요."
+    ]
+   ],
+   "info": "팔란티어 +6.5%",
+   "topic": "테니스",
+   "with": [
+    "spcx_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:20+09:00",
+   "type": "meeting",
+   "actor": "sns_0",
+   "target": "f3_meeting",
+   "text": "말한 것보다 뺀 것을 봅시다.",
+   "demo": true,
+   "dur": 20,
+   "title": "발언 행간 읽기",
+   "dlg": [
+    [
+     "A",
+     "말한 것보다 뺀 것을 봅시다."
+    ],
+    [
+     "1",
+     "지난번에 쓰던 단어가 이번엔 없습니다."
+    ],
+    [
+     "A",
+     "누구 들으라고 한 말일까요?"
+    ],
+    [
+     "0",
+     "규제 당국을 의식한 것 같습니다."
+    ],
+    [
+     "3",
+     "그건 추측이죠. 근거 등급은요?"
+    ],
+    [
+     "0",
+     "C로 적고, 확인할 신호를 달겠습니다."
+    ],
+    [
+     "A",
+     "좋아요. 추측은 추측이라고 씁시다."
+    ]
+   ],
+   "with": [
+    "sns_1",
+    "sns_2",
+    "sns_3",
+    "reg_0",
+    "reg_2"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:20+09:00",
+   "type": "meeting",
+   "actor": "office_8",
+   "target": "hkg_meeting",
+   "text": "홍콩 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "홍콩 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "홍콩 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_8_d",
+    "office_8_l1",
+    "office_8_l2",
+    "office_8_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:20+09:00",
+   "type": "meeting",
+   "actor": "office_6",
+   "target": "sha_meeting",
+   "text": "상하이 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "상하이 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "상하이 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "좋아요. 본사엔 열 시에 올립니다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_6_d",
+    "office_6_l1",
+    "office_6_l2",
+    "office_6_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:20+09:00",
+   "type": "meeting",
+   "actor": "office_1",
+   "target": "sin_meeting",
+   "text": "싱가포르 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "싱가포르 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "싱가포르 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "좋아요. 본사엔 열 시에 올립니다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_1_d",
+    "office_1_l1",
+    "office_1_l2",
+    "office_1_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:20+09:00",
+   "type": "coffee",
+   "actor": "quant_1",
+   "target": "q8_pantry",
+   "text": "이 근처 새로 연 빵집 가 봤어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "이 근처 새로 연 빵집 가 봤어요?"
+    ],
+    [
+     "1",
+     "어제 갔는데 줄이 길어요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "quant_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:23+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "라떼 두 잔 나갑니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T10:23+09:00",
+   "type": "coffee",
+   "actor": "lab_sec2",
+   "target": "a1_pantry",
+   "text": "수영 아침반 다니세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "수영 아침반 다니세요?"
+    ],
+    [
+     "1",
+     "접영 배우기 시작했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(수영)",
+   "with": [
+    "lab_3_s",
+    "macro_8_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:25+09:00",
+   "type": "coffee",
+   "actor": "spcx_sr",
+   "target": "f5_pantry",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "1",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "0",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "1",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "head_growth",
+    "spcx_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:25+09:00",
+   "type": "coffee",
+   "actor": "mc_sr",
+   "target": "f4_pantry",
+   "text": "첼로 소리 좋던데요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "첼로 소리 좋던데요."
+    ],
+    [
+     "1",
+     "아직 활 쓰는 게 서툴러요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(첼로)",
+   "with": [
+    "kr_sr",
+    "ker_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:25+09:00",
+   "type": "coffee",
+   "actor": "cost_biz_ra",
+   "target": "f4_pantry",
+   "text": "이번 주말 산 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "이번 주말 산 가세요?"
+    ],
+    [
+     "1",
+     "북한산 갑니다. 같이 가요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(등산)",
+   "with": [
+    "kr_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:25+09:00",
+   "type": "coffee",
+   "actor": "macro_6_ra",
+   "target": "m7_pantry",
+   "text": "들었어요? 아마존 +3.7%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 아마존 +3.7%래요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "요즘 읽는 소설 있어요?"
+    ],
+    [
+     "1",
+     "우주 엘리베이터 얘기요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "아마존 +3.7%",
+   "topic": "같은 취미(SF 소설)",
+   "with": [
+    "macro_12_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:25+09:00",
+   "type": "coffee",
+   "actor": "macro_2",
+   "target": "m7_pantry",
+   "text": "보드게임 모임 언제예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보드게임 모임 언제예요?"
+    ],
+    [
+     "1",
+     "금요일 저녁이요. 오세요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(보드게임)",
+   "with": [
+    "oil_1"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:25+09:00",
+   "type": "coffee",
+   "actor": "macro_9",
+   "target": "m7_pantry",
+   "text": "요즘도 요리하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 요리하세요?"
+    ],
+    [
+     "1",
+     "라타투이 했는데 망했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(프랑스 요리)",
+   "with": [
+    "macro_11",
+    "macro_3"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:26+09:00",
+   "type": "coffee",
+   "actor": "ant_fin",
+   "target": "lobby_cafe",
+   "text": "앤트로픽 +4.6%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "앤트로픽 +4.6%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "요즘도 붓 잡으세요?"
+    ],
+    [
+     "1",
+     "주말마다 한 장씩 써요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "앤트로픽 +4.6%",
+   "topic": "같은 취미(서예)",
+   "with": [
+    "tsla_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:26+09:00",
+   "type": "coffee",
+   "actor": "reg_1_ra",
+   "target": "f3_pantry",
+   "text": "요즘 그쪽 팀은 어때요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 그쪽 팀은 어때요?"
+    ],
+    [
+     "1",
+     "보고 일정이 빡빡해요. 그쪽은요?"
+    ],
+    [
+     "0",
+     "저희는 회의가 좀 늘었어요."
+    ],
+    [
+     "1",
+     "서로 비슷하네요. 자주 얘기해요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "with": [
+    "msft_fin_ra",
+    "reg_2_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:27+09:00",
+   "type": "report",
+   "actor": "lab_deputy",
+   "target": "lab_head",
+   "text": "언론·미디어 연구 노트 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T10:27+09:00",
+   "type": "coffee",
+   "actor": "lly_sr",
+   "target": "f4_pantry",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "1",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "0",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "1",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "head_health"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:29+09:00",
+   "type": "coffee",
+   "actor": "chair_sec1",
+   "target": "ph_lounge",
+   "text": "첼로 소리 좋던데요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "첼로 소리 좋던데요."
+    ],
+    [
+     "1",
+     "아직 활 쓰는 게 서툴러요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(첼로)",
+   "with": [
+    "chair_sec2",
+    "chair_sec3"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:29+09:00",
+   "type": "coffee",
+   "actor": "brief_1",
+   "target": "f2_pantry",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "1",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "0",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "1",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "brief_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:29+09:00",
+   "type": "coffee",
+   "actor": "lab_3",
+   "target": "a1_pantry",
+   "text": "체스 앱 레이팅 올랐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "체스 앱 레이팅 올랐어요?"
+    ],
+    [
+     "1",
+     "드디어 1800 넘었어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(체스)",
+   "with": [
+    "lab_2_s",
+    "lab_2_r"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:30+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "오늘 원두 괜찮아요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T10:31+09:00",
+   "type": "coffee",
+   "actor": "lab_intl_3",
+   "target": "a3_pantry",
+   "text": "어제 바둑 중계 보셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "어제 바둑 중계 보셨어요?"
+    ],
+    [
+     "1",
+     "끝내기에서 뒤집혔죠."
+    ]
+   ],
+   "info": null,
+   "topic": "바둑",
+   "with": [
+    "lab_intl_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:32+09:00",
+   "type": "approve",
+   "actor": "lab_head",
+   "target": "lab_deputy",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T10:32+09:00",
+   "type": "coffee",
+   "actor": "tsm_sr",
+   "target": "s6_pantry",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "1",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "0",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "1",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "head_semi"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:33+09:00",
+   "type": "coffee",
+   "actor": "alab_biz",
+   "target": "lobby_cafe",
+   "text": "들었어요? 아스테라랩스 +14.7%래요!",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 아스테라랩스 +14.7%래요!"
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "이번 주말 산 가세요?"
+    ],
+    [
+     "1",
+     "북한산 갑니다. 같이 가요."
+    ]
+   ],
+   "info": "아스테라랩스 +14.7%",
+   "topic": "등산",
+   "with": [
+    "intc_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:35+09:00",
+   "type": "coffee",
+   "actor": "alab_biz_ra",
+   "target": "s6_pantry",
+   "text": "들었어요? 아스테라랩스 +14.7%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 아스테라랩스 +14.7%래요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "요트 시즌 끝났죠?"
+    ],
+    [
+     "1",
+     "봄까지 육지 생활이에요."
+    ]
+   ],
+   "info": "아스테라랩스 +14.7%",
+   "topic": "요트",
+   "with": [
+    "intc_biz",
+    "intc_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:35+09:00",
+   "type": "coffee",
+   "actor": "or_biz",
+   "target": "f4_pantry",
+   "text": "날이 많이 추워졌죠?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "날이 많이 추워졌죠?"
+    ],
+    [
+     "1",
+     "코트 꺼냈어요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "mc_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T10:40+09:00",
+   "type": "report",
+   "actor": "office_7_ops",
+   "target": "office_7",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "출처 확인했어요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T10:45+09:00",
+   "type": "approve",
+   "actor": "office_7",
+   "target": "office_7_ops",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T10:50+09:00",
+   "type": "meeting",
+   "actor": "jnj_sr",
+   "target": "f4_meeting",
+   "text": "존슨앤존슨 심층 분석",
+   "demo": true,
+   "dur": 25,
+   "title": "존슨앤존슨 심층 분석",
+   "dlg": [],
+   "with": [
+    "jnj_fin",
+    "jnj_biz",
+    "head_health",
+    "jnj_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:00+09:00",
+   "type": "report",
+   "actor": "sns_0",
+   "target": "cio",
+   "text": "주요 인사 발언 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "반대편에 선 사람은 뭐라고 할까요?"
+    ],
+    [
+     "A",
+     "가장 강한 반론을 세 번째 장에 실었습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "답이 준비돼 있네요. 통과입니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T11:05+09:00",
+   "type": "consult",
+   "actor": "reg_0",
+   "target": "head_semi",
+   "text": "수출 통제 일정 공유드립니다.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-18T11:05+09:00",
+   "type": "approve",
+   "actor": "cio",
+   "target": "sns_0",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T11:18+09:00",
+   "type": "work_start",
+   "actor": "jnj_sr",
+   "target": null,
+   "text": "존슨앤존슨 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-18T11:20+09:00",
+   "type": "client_request",
+   "actor": "client_1",
+   "target": "client_desk",
+   "text": "종목 요청서 접수했습니다.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-18T11:20+09:00",
+   "type": "meeting",
+   "actor": "office_5",
+   "target": "hcm_meeting",
+   "text": "호찌민 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "호찌민 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "호찌민 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_5_d",
+    "office_5_l1",
+    "office_5_l2",
+    "office_5_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:25+09:00",
+   "type": "consult",
+   "actor": "jnj_sr",
+   "target": "macro_10",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-18T11:30+09:00",
+   "type": "consult",
+   "actor": "client_1",
+   "target": "client_head",
+   "text": "요청 형식 검사 끝났습니다.",
+   "demo": true,
+   "dur": 5
+  },
+  {
+   "t": "2026-12-18T11:30+09:00",
+   "type": "lunch",
+   "actor": "spcx_fin",
+   "target": "canteen",
+   "text": "아침에 봤는데 팔란티어 +6.5%요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 팔란티어 +6.5%요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "연말에 휴가 가세요?"
+    ],
+    [
+     "1",
+     "1월에 며칠 쉬려고요."
+    ]
+   ],
+   "info": "팔란티어 +6.5%",
+   "topic": "일상",
+   "table": 7,
+   "with": [
+    "spcx_biz",
+    "meta_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:30+09:00",
+   "type": "lunch",
+   "actor": "macro_8",
+   "target": "canteen",
+   "text": "들었어요? S&P 500 +3.2%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "들었어요? S&P 500 +3.2%래요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "퍼즐 다 맞추셨어요?"
+    ],
+    [
+     "1",
+     "천 피스 중에 하늘만 남았어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "S&P 500 +3.2%",
+   "topic": "같은 취미(퍼즐)",
+   "table": 8,
+   "with": [
+    "head_macro",
+    "intc_biz_ra",
+    "macro_1_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:31+09:00",
+   "type": "lunch",
+   "actor": "goog_sr",
+   "target": "canteen",
+   "text": "아침에 봤는데 알파벳 C +5.1%요!",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 알파벳 C +5.1%요!"
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "1",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "0",
+     "첫 문장이요. 결론부터!"
+    ],
+    [
+     "1",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "0",
+     "반대 근거를 먼저 찾아 둬요!"
+    ]
+   ],
+   "info": "알파벳 C +5.1%",
+   "topic": "일 배우기",
+   "table": 10,
+   "with": [
+    "goog_fin",
+    "hr_2"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:31+09:00",
+   "type": "lunch",
+   "actor": "kr_sr",
+   "target": "canteen",
+   "text": "연말에 휴가 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "연말에 휴가 가세요?"
+    ],
+    [
+     "1",
+     "1월에 며칠 쉬려고요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "table": 11,
+   "with": [
+    "ker_biz",
+    "ker_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:32+09:00",
+   "type": "lunch",
+   "actor": "lab_6",
+   "target": "canteen",
+   "text": "피아노 레슨 계속하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "피아노 레슨 계속하세요?"
+    ],
+    [
+     "1",
+     "쇼팽 녹턴 들어갔어요."
+    ]
+   ],
+   "info": null,
+   "topic": "피아노",
+   "table": 4,
+   "with": [
+    "lab_5",
+    "lab_6_r",
+    "lab_4_s"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:32+09:00",
+   "type": "lunch",
+   "actor": "lab_3",
+   "target": "canteen",
+   "text": "체스 앱 레이팅 올랐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "체스 앱 레이팅 올랐어요?"
+    ],
+    [
+     "1",
+     "드디어 1800 넘었어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(체스)",
+   "table": 5,
+   "with": [
+    "lab_2_s",
+    "lab_head"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:33+09:00",
+   "type": "lunch",
+   "actor": "aapl_sr",
+   "target": "canteen",
+   "text": "회사 적응은 좀 됐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": null,
+   "topic": "신입 적응",
+   "table": 0,
+   "with": [
+    "ant_biz_ra",
+    "msft_biz",
+    "amzn_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:33+09:00",
+   "type": "lunch",
+   "actor": "reg_2_ra",
+   "target": "canteen",
+   "text": "그 팀은 아침 보고 몇 시에 해요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "그 팀은 아침 보고 몇 시에 해요?"
+    ],
+    [
+     "1",
+     "여섯 시 반부터요. 질문이 많아요."
+    ],
+    [
+     "0",
+     "저희 과장님도 그래요."
+    ],
+    [
+     "1",
+     "다음에 노하우 공유해요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "table": 6,
+   "with": [
+    "quant_2_ra",
+    "hr_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:34+09:00",
+   "type": "lunch",
+   "actor": "nvda_fin",
+   "target": "canteen",
+   "text": "하아… 들었어요? 엔비디아 +11.8%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "하아… 들었어요? 엔비디아 +11.8%래요."
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "하아… 요즘도 테니스 치세요?"
+    ],
+    [
+     "1",
+     "복식 졌어요. 서브가 문제예요."
+    ],
+    [
+     "0",
+     "하아… 다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "엔비디아 +11.8%",
+   "topic": "같은 취미(테니스)",
+   "table": 3,
+   "with": [
+    "comp_2",
+    "audit_sec2"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:34+09:00",
+   "type": "lunch",
+   "actor": "comp_0",
+   "target": "canteen",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "1",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "0",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "1",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "table": 9,
+   "with": [
+    "audit_head",
+    "tsm_sr",
+    "macro_9"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:35+09:00",
+   "type": "lunch",
+   "actor": "oil_2",
+   "target": "canteen",
+   "text": "들었어요? WTI 유가 +4.0%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "들었어요? WTI 유가 +4.0%래요."
+    ],
+    [
+     "1",
+     "처음 들어요. 확인해 볼게요."
+    ],
+    [
+     "0",
+     "화분 새싹 났어요?"
+    ],
+    [
+     "1",
+     "몬스테라 새잎 났어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "WTI 유가 +4.0%",
+   "topic": "같은 취미(식물 키우기)",
+   "table": 1,
+   "with": [
+    "macro_6_ra",
+    "oil_2_ra",
+    "reg_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:35+09:00",
+   "type": "lunch",
+   "actor": "amzn_biz",
+   "target": "canteen",
+   "text": "들었어요? 앤트로픽 +4.6%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 앤트로픽 +4.6%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "요즘 어떻게 지내세요?"
+    ],
+    [
+     "1",
+     "푹 잤어요. 그게 다예요."
+    ]
+   ],
+   "info": "앤트로픽 +4.6%",
+   "topic": "일상",
+   "table": 2,
+   "with": [
+    "spcx_biz_ra",
+    "amzn_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T11:40+09:00",
+   "type": "report",
+   "actor": "office_8_d",
+   "target": "office_8",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "출처 확인했어요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T11:40+09:00",
+   "type": "report",
+   "actor": "office_6_ops",
+   "target": "office_6",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "반대 근거는요?"
+    ],
+    [
+     "A",
+     "그건 아직…"
+    ],
+    [
+     "B",
+     "보완해서 다시 오세요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T11:40+09:00",
+   "type": "report",
+   "actor": "office_1_ops",
+   "target": "office_1",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T11:45+09:00",
+   "type": "approve",
+   "actor": "office_8",
+   "target": "office_8_d",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T11:45+09:00",
+   "type": "reject",
+   "actor": "office_6",
+   "target": "office_6_ops",
+   "text": "보완 지시",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T11:45+09:00",
+   "type": "approve",
+   "actor": "office_1",
+   "target": "office_1_ops",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T12:00+09:00",
+   "type": "meeting",
+   "actor": "tsla_sr",
+   "target": "f5_meeting",
+   "text": "테슬라 심층 분석",
+   "demo": true,
+   "dur": 25,
+   "title": "테슬라 심층 분석",
+   "dlg": [],
+   "with": [
+    "tsla_fin",
+    "tsla_biz",
+    "head_growth",
+    "tsla_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:05+09:00",
+   "type": "report",
+   "actor": "office_6_ops",
+   "target": "office_6",
+   "text": "보완해서 다시 올립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T12:08+09:00",
+   "type": "approve",
+   "actor": "office_6",
+   "target": "office_6_ops",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T12:11+09:00",
+   "type": "lunch",
+   "actor": "mc_biz_ra",
+   "target": "canteen",
+   "text": "체스 앱 레이팅 올랐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "체스 앱 레이팅 올랐어요?"
+    ],
+    [
+     "1",
+     "드디어 1800 넘었어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(체스)",
+   "table": 8,
+   "with": [
+    "or_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:12+09:00",
+   "type": "lunch",
+   "actor": "lab_0_r",
+   "target": "canteen",
+   "text": "고양이 잘 지내요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(고양이 집사)",
+   "table": 4,
+   "with": [
+    "lab_1_s",
+    "aapl_fin_ra",
+    "lab_1"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:12+09:00",
+   "type": "lunch",
+   "actor": "meta_sr",
+   "target": "canteen",
+   "text": "들었어요? 메타 +3.8%래요!",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 메타 +3.8%래요!"
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요!"
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": "메타 +3.8%",
+   "topic": "신입 적응",
+   "table": 7,
+   "with": [
+    "sns_2_ra",
+    "meta_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:13+09:00",
+   "type": "lunch",
+   "actor": "lab_intl_1",
+   "target": "canteen",
+   "text": "요즘도 붓 잡으세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "요즘도 붓 잡으세요?"
+    ],
+    [
+     "1",
+     "주말마다 한 장씩 써요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(서예)",
+   "table": 0,
+   "with": [
+    "lab_intl_2",
+    "mu_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:13+09:00",
+   "type": "lunch",
+   "actor": "brief_1",
+   "target": "canteen",
+   "text": "그쪽 데스크 분위기 궁금했어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "그쪽 데스크 분위기 궁금했어요."
+    ],
+    [
+     "1",
+     "조용한데 마감 때만 시끄러워요."
+    ],
+    [
+     "0",
+     "저희는 반대예요."
+    ],
+    [
+     "1",
+     "한번 놀러 오세요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "table": 5,
+   "with": [
+    "head_semi",
+    "lab_0",
+    "head_bigtech"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:13+09:00",
+   "type": "lunch",
+   "actor": "comp_1",
+   "target": "canteen",
+   "text": "요즘 듣는 판 있어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "요즘 듣는 판 있어요?"
+    ],
+    [
+     "1",
+     "브람스 교향곡 초판 구했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(클래식 LP 수집)",
+   "table": 6,
+   "with": [
+    "comp_4"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:13+09:00",
+   "type": "lunch",
+   "actor": "or_biz",
+   "target": "canteen",
+   "text": "요즘 듣는 판 있어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "요즘 듣는 판 있어요?"
+    ],
+    [
+     "1",
+     "브람스 교향곡 초판 구했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요!"
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(클래식 LP 수집)",
+   "table": 10,
+   "with": [
+    "jnj_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:13+09:00",
+   "type": "lunch",
+   "actor": "hr_1",
+   "target": "canteen",
+   "text": "요즘 그쪽 팀은 어때요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "요즘 그쪽 팀은 어때요?"
+    ],
+    [
+     "1",
+     "보고 일정이 빡빡해요. 그쪽은요?"
+    ],
+    [
+     "0",
+     "저희는 회의가 좀 늘었어요."
+    ],
+    [
+     "1",
+     "서로 비슷하네요. 자주 얘기해요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "table": 11,
+   "with": [
+    "pltr_biz",
+    "amzn_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:14+09:00",
+   "type": "lunch",
+   "actor": "lly_sr",
+   "target": "canteen",
+   "text": "들었어요? 화이자 +2.0%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 화이자 +2.0%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ]
+   ],
+   "info": "화이자 +2.0%",
+   "topic": "고양이 집사",
+   "table": 3,
+   "with": [
+    "mc_biz",
+    "head_consumer",
+    "jnj_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:14+09:00",
+   "type": "lunch",
+   "actor": "tsm_fin_ra",
+   "target": "canteen",
+   "text": "들었어요? TSMC +7.1%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "들었어요? TSMC +7.1%래요."
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요!"
+    ],
+    [
+     "0",
+     "요트 시즌 끝났죠?"
+    ],
+    [
+     "1",
+     "봄까지 육지 생활이에요!"
+    ]
+   ],
+   "info": "TSMC +7.1%",
+   "topic": "요트",
+   "table": 9,
+   "with": [
+    "intc_fin_ra",
+    "tsm_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:15+09:00",
+   "type": "lunch",
+   "actor": "ce",
+   "target": "canteen",
+   "text": "회사 적응은 좀 됐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": null,
+   "topic": "신입 적응",
+   "table": 1,
+   "with": [
+    "goog_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:15+09:00",
+   "type": "lunch",
+   "actor": "records_2",
+   "target": "canteen",
+   "text": "보드게임 모임 언제예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 40,
+   "dlg": [
+    [
+     "0",
+     "보드게임 모임 언제예요?"
+    ],
+    [
+     "1",
+     "금요일 저녁이요. 오세요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(보드게임)",
+   "table": 2,
+   "with": [
+    "nvda_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T12:28+09:00",
+   "type": "work_start",
+   "actor": "tsla_sr",
+   "target": null,
+   "text": "테슬라 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-18T12:35+09:00",
+   "type": "consult",
+   "actor": "tsla_sr",
+   "target": "macro_3",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-18T12:40+09:00",
+   "type": "report",
+   "actor": "office_5_ops",
+   "target": "office_5",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "출처 확인했어요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T12:45+09:00",
+   "type": "approve",
+   "actor": "office_5",
+   "target": "office_5_ops",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T12:50+09:00",
+   "type": "meeting",
+   "actor": "office_9",
+   "target": "mum_meeting",
+   "text": "뭄바이 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "뭄바이 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "뭄바이 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_9_d",
+    "office_9_l1",
+    "office_9_l2",
+    "office_9_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:10+09:00",
+   "type": "meeting",
+   "actor": "pltr_sr",
+   "target": "f5_meeting",
+   "text": "팔란티어 심층 분석",
+   "demo": true,
+   "dur": 25,
+   "title": "팔란티어 심층 분석",
+   "dlg": [],
+   "with": [
+    "pltr_biz",
+    "head_growth",
+    "pltr_fin_ra",
+    "pltr_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:10+09:00",
+   "type": "meeting",
+   "actor": "lab_4",
+   "target": "lab_meeting",
+   "text": "이번 주 연구 노트 발표합니다.",
+   "demo": true,
+   "dur": 30,
+   "title": "연구 노트 세미나",
+   "with": [
+    "lab_head",
+    "lab_7",
+    "lab_8"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:35+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "아메리카노 준비됐어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T13:35+09:00",
+   "type": "coffee",
+   "actor": "lab_2_s",
+   "target": "a1_pantry",
+   "text": "요즘 어떻게 지내세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 어떻게 지내세요?"
+    ],
+    [
+     "1",
+     "푹 잤어요. 그게 다예요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "lab_0_s",
+    "lab_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:36+09:00",
+   "type": "coffee",
+   "actor": "lab_1",
+   "target": "a1_pantry",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "1",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "0",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "1",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "0",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "lab_1_s",
+    "lab_0_r"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:37+09:00",
+   "type": "coffee",
+   "actor": "macro_9",
+   "target": "m7_pantry",
+   "text": "그쪽 데스크 분위기 궁금했어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "그쪽 데스크 분위기 궁금했어요."
+    ],
+    [
+     "1",
+     "조용한데 마감 때만 시끄러워요."
+    ],
+    [
+     "0",
+     "저희는 반대예요."
+    ],
+    [
+     "1",
+     "한번 놀러 오세요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "with": [
+    "oil_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:38+09:00",
+   "type": "work_start",
+   "actor": "pltr_sr",
+   "target": null,
+   "text": "팔란티어 시나리오 정리합니다.",
+   "demo": true,
+   "dur": 30
+  },
+  {
+   "t": "2026-12-18T13:38+09:00",
+   "type": "coffee",
+   "actor": "aapl_fin",
+   "target": "f5_pantry",
+   "text": "회사 적응은 좀 됐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": null,
+   "topic": "신입 적응",
+   "with": [
+    "ant_fin_ra",
+    "aapl_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:38+09:00",
+   "type": "coffee",
+   "actor": "intc_biz",
+   "target": "s6_pantry",
+   "text": "들었어요? 인텔 +9.2%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 인텔 +9.2%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "요즘 잠은 좀 자요?"
+    ],
+    [
+     "1",
+     "여섯 시간이면 선방이죠."
+    ]
+   ],
+   "info": "인텔 +9.2%",
+   "topic": "일상",
+   "with": [
+    "alab_biz_ra",
+    "nvda_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:38+09:00",
+   "type": "coffee",
+   "actor": "or_biz",
+   "target": "lobby_cafe",
+   "text": "체스 앱 레이팅 올랐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "체스 앱 레이팅 올랐어요?"
+    ],
+    [
+     "1",
+     "하아… 드디어 1800 넘었어요."
+    ]
+   ],
+   "info": null,
+   "topic": "체스",
+   "with": [
+    "or_fin",
+    "or_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:40+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "라떼 두 잔 나갑니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T13:41+09:00",
+   "type": "coffee",
+   "actor": "mu_biz_ra",
+   "target": "s6_pantry",
+   "text": "들었어요? 마이크론 +7.2%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 마이크론 +7.2%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "수영 아침반 다니세요?"
+    ],
+    [
+     "1",
+     "접영 배우기 시작했어요."
+    ]
+   ],
+   "info": "마이크론 +7.2%",
+   "topic": "수영",
+   "with": [
+    "tsm_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:41+09:00",
+   "type": "coffee",
+   "actor": "lab_6",
+   "target": "a2_pantry",
+   "text": "피아노 레슨 계속하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "피아노 레슨 계속하세요?"
+    ],
+    [
+     "1",
+     "쇼팽 녹턴 들어갔어요."
+    ]
+   ],
+   "info": null,
+   "topic": "피아노",
+   "with": [
+    "lab_5"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:43+09:00",
+   "type": "coffee",
+   "actor": "sns_2_ra",
+   "target": "lobby_cafe",
+   "text": "그 팀은 아침 보고 몇 시에 해요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "그 팀은 아침 보고 몇 시에 해요?"
+    ],
+    [
+     "1",
+     "여섯 시 반부터요. 질문이 많아요."
+    ],
+    [
+     "0",
+     "저희 과장님도 그래요."
+    ],
+    [
+     "1",
+     "다음에 노하우 공유해요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "with": [
+    "mu_fin",
+    "sns_3"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:44+09:00",
+   "type": "coffee",
+   "actor": "lab_7_r",
+   "target": "a2_pantry",
+   "text": "요즘도 요리하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 요리하세요?"
+    ],
+    [
+     "1",
+     "라타투이 했는데 망했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(프랑스 요리)",
+   "with": [
+    "lab_4_r",
+    "lab_5_r"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:45+09:00",
+   "type": "consult",
+   "actor": "pltr_sr",
+   "target": "macro_1",
+   "text": "거시 민감도 같이 봐 주세요.",
+   "demo": true,
+   "dur": 6
+  },
+  {
+   "t": "2026-12-18T13:45+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "오늘 원두 괜찮아요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T13:45+09:00",
+   "type": "coffee",
+   "actor": "head_macro",
+   "target": "m7_pantry",
+   "text": "S&P 500 +3.2%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "S&P 500 +3.2%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": "S&P 500 +3.2%",
+   "topic": "신입 적응",
+   "with": [
+    "macro_1_ra",
+    "macro_8"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:45+09:00",
+   "type": "coffee",
+   "actor": "lab_intl_2",
+   "target": "a3_pantry",
+   "text": "요즘도 붓 잡으세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 붓 잡으세요?"
+    ],
+    [
+     "1",
+     "주말마다 한 장씩 써요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(서예)",
+   "with": [
+    "lab_intl_1"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:45+09:00",
+   "type": "coffee",
+   "actor": "audit_sec1",
+   "target": "c9_pantry",
+   "text": "연말에 휴가 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "연말에 휴가 가세요?"
+    ],
+    [
+     "1",
+     "1월에 며칠 쉬려고요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "audit_sec2"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:46+09:00",
+   "type": "coffee",
+   "actor": "goog_sr",
+   "target": "f5_pantry",
+   "text": "들었어요? 알파벳 C +5.1%래요!",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 알파벳 C +5.1%래요!"
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "요즘도 라운딩 나가세요?"
+    ],
+    [
+     "1",
+     "바람 때문에 엉망이었어요."
+    ]
+   ],
+   "info": "알파벳 C +5.1%",
+   "topic": "골프",
+   "with": [
+    "aapl_fin_ra",
+    "msft_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:47+09:00",
+   "type": "coffee",
+   "actor": "meta_sr",
+   "target": "f5_pantry",
+   "text": "아침에 봤는데 메타 +3.8%요!",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 메타 +3.8%요!"
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "요즘 듣는 판 있어요?"
+    ],
+    [
+     "1",
+     "브람스 교향곡 초판 구했어요."
+    ]
+   ],
+   "info": "메타 +3.8%",
+   "topic": "클래식 LP 수집",
+   "with": [
+    "pltr_biz",
+    "msft_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:48+09:00",
+   "type": "coffee",
+   "actor": "lly_biz_ra",
+   "target": "lobby_cafe",
+   "text": "요즘도 라운딩 나가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "요즘도 라운딩 나가세요?"
+    ],
+    [
+     "1",
+     "바람 때문에 엉망이었어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(골프)",
+   "with": [
+    "records_3"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:49+09:00",
+   "type": "coffee",
+   "actor": "macro_5",
+   "target": "m7_pantry",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "1",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "0",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "1",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "0",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "macro_5_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:49+09:00",
+   "type": "coffee",
+   "actor": "quant_1",
+   "target": "q8_pantry",
+   "text": "회사 적응은 좀 됐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": null,
+   "topic": "신입 적응",
+   "with": [
+    "quant_2_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:50+09:00",
+   "type": "coffee",
+   "actor": "intc_biz_ra",
+   "target": "s6_pantry",
+   "text": "이번 주말 산 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "이번 주말 산 가세요?"
+    ],
+    [
+     "1",
+     "북한산 갑니다. 같이 가요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요!"
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(등산)",
+   "with": [
+    "intc_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:51+09:00",
+   "type": "coffee",
+   "actor": "nvda_biz_ra",
+   "target": "s6_pantry",
+   "text": "엔비디아 +11.8%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "엔비디아 +11.8%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "요트 시즌 끝났죠?"
+    ],
+    [
+     "1",
+     "봄까지 육지 생활이에요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "엔비디아 +11.8%",
+   "topic": "같은 취미(요트)",
+   "with": [
+    "intc_biz",
+    "mu_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:51+09:00",
+   "type": "coffee",
+   "actor": "ker_sr",
+   "target": "f4_pantry",
+   "text": "회사 적응은 좀 됐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": null,
+   "topic": "신입 적응",
+   "with": [
+    "lly_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:51+09:00",
+   "type": "coffee",
+   "actor": "admin_1",
+   "target": "b1_store",
+   "text": "그쪽 데스크 분위기 궁금했어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "그쪽 데스크 분위기 궁금했어요."
+    ],
+    [
+     "1",
+     "조용한데 마감 때만 시끄러워요."
+    ],
+    [
+     "0",
+     "저희는 반대예요."
+    ],
+    [
+     "1",
+     "한번 놀러 오세요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "with": [
+    "aapl_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:52+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "라떼 두 잔 나갑니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T13:53+09:00",
+   "type": "coffee",
+   "actor": "chairman",
+   "target": "ph_lounge",
+   "text": "연말에 휴가 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "연말에 휴가 가세요?"
+    ],
+    [
+     "1",
+     "1월에 며칠 쉬려고요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "chair_sec2"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:53+09:00",
+   "type": "coffee",
+   "actor": "mc_fin",
+   "target": "f4_pantry",
+   "text": "날이 많이 추워졌죠?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "날이 많이 추워졌죠?"
+    ],
+    [
+     "1",
+     "코트 꺼냈어요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "mc_biz",
+    "or_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:54+09:00",
+   "type": "coffee",
+   "actor": "brief_1",
+   "target": "f2_pantry",
+   "text": "요즘 어떻게 지내세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 어떻게 지내세요?"
+    ],
+    [
+     "1",
+     "푹 잤어요. 그게 다예요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "brief_2"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:55+09:00",
+   "type": "coffee",
+   "actor": "pfe_fin_ra",
+   "target": "lobby_cafe",
+   "text": "화이자 +2.0%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "화이자 +2.0%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "연말에 휴가 가세요?"
+    ],
+    [
+     "1",
+     "1월에 며칠 쉬려고요."
+    ]
+   ],
+   "info": "화이자 +2.0%",
+   "topic": "일상",
+   "with": [
+    "hr_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:57+09:00",
+   "type": "coffee",
+   "actor": "msft_fin_ra",
+   "target": "f5_pantry",
+   "text": "들었어요? 마이크로소프트 +4.0%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 마이크로소프트 +4.0%래요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "마이크로소프트 +4.0%",
+   "topic": "같은 취미(고양이 집사)",
+   "with": [
+    "head_growth"
+   ]
+  },
+  {
+   "t": "2026-12-18T13:57+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "오늘 원두 괜찮아요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T13:58+09:00",
+   "type": "coffee",
+   "actor": "ant_sr",
+   "target": "f5_pantry",
+   "text": "아침에 봤는데 앤트로픽 +4.6%요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 앤트로픽 +4.6%요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "요즘도 요리하세요?"
+    ],
+    [
+     "1",
+     "라타투이 했는데 망했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "앤트로픽 +4.6%",
+   "topic": "같은 취미(프랑스 요리)",
+   "with": [
+    "msft_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T14:00+09:00",
+   "type": "report",
+   "actor": "goog_sr",
+   "target": "head_bigtech",
+   "text": "알파벳 C 오후 점검 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "설비투자가 늘면 현금흐름은요? 이익만 보면 안 되죠."
+    ],
+    [
+     "A",
+     "잉여현금흐름 기준으로 다시 계산해 뒀습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "됐습니다. 이름 걸고 냅시다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:00+09:00",
+   "type": "coffee",
+   "actor": "macro_11",
+   "target": "lobby_cafe",
+   "text": "회사 적응은 좀 됐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": null,
+   "topic": "신입 적응",
+   "with": [
+    "oil_2"
+   ]
+  },
+  {
+   "t": "2026-12-18T14:05+09:00",
+   "type": "approve",
+   "actor": "head_bigtech",
+   "target": "goog_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:06+09:00",
+   "type": "report",
+   "actor": "intc_sr",
+   "target": "head_semi",
+   "text": "인텔 오후 점검 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "공급이 풀리면 이 마진 가정, 그대로 갑니까?"
+    ],
+    [
+     "A",
+     "아니요. 공급 정상화 시나리오에서 마진을 낮춰 잡았습니다."
+    ],
+    [
+     "B",
+     "그 가정이 틀리면 언제 알 수 있죠?"
+    ],
+    [
+     "A",
+     "확인 시점과 숫자를 반증 조건에 적었습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:10+09:00",
+   "type": "report",
+   "actor": "office_9_ops",
+   "target": "office_9",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "출처 확인했어요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:11+09:00",
+   "type": "approve",
+   "actor": "head_semi",
+   "target": "intc_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:12+09:00",
+   "type": "report",
+   "actor": "tsla_sr",
+   "target": "head_growth",
+   "text": "테슬라 오후 점검 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "이 성장률, 누가 믿어 줍니까? 근거 등급이 뭐죠?"
+    ],
+    [
+     "A",
+     "회사 발표를 그대로 옮겼습니다…"
+    ],
+    [
+     "B",
+     "질문 하나에 무너지면 안 되죠. 고쳐 오세요."
+    ],
+    [
+     "A",
+     "죄송합니다. 바로 고치겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:15+09:00",
+   "type": "approve",
+   "actor": "office_9",
+   "target": "office_9_ops",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T14:17+09:00",
+   "type": "reject",
+   "actor": "head_growth",
+   "target": "tsla_sr",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "이 성장률, 누가 믿어 줍니까? 근거 등급이 뭐죠?",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:18+09:00",
+   "type": "report",
+   "actor": "ker_sr",
+   "target": "head_consumer",
+   "text": "케링 오후 점검 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "환율 효과를 걷어내면 남는 게 있어요?"
+    ],
+    [
+     "A",
+     "환율은 아직 반영을…"
+    ],
+    [
+     "B",
+     "AURUM 이름으로 그렇게 못 나갑니다. 다시."
+    ],
+    [
+     "A",
+     "죄송합니다. 바로 고치겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:19+09:00",
+   "type": "work_start",
+   "actor": "tsla_sr",
+   "target": null,
+   "text": "이번엔 질문 세 개까지 미리 준비하자.",
+   "demo": true,
+   "dur": 11,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T14:20+09:00",
+   "type": "meeting",
+   "actor": "office_10",
+   "target": "dxb_meeting",
+   "text": "두바이 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "두바이 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "두바이 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "좋아요. 본사엔 열 시에 올립니다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_10_d",
+    "office_10_l1",
+    "office_10_l2",
+    "office_10_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T14:23+09:00",
+   "type": "consult",
+   "actor": "tsla_fin",
+   "target": "tsla_sr",
+   "text": "보완 자료를 찾아 왔습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:23+09:00",
+   "type": "reject",
+   "actor": "head_consumer",
+   "target": "ker_sr",
+   "text": "질문에 답하지 못했다. 보완 지시.",
+   "demo": true,
+   "dur": 2,
+   "reason": "환율 효과를 걷어내면 남는 게 있어요?",
+   "dlg": [
+    [
+     "A",
+     "고쳐서 다시 오세요. 기다리겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:24+09:00",
+   "type": "report",
+   "actor": "pfe_sr",
+   "target": "head_health",
+   "text": "화이자 오후 점검 보고",
+   "demo": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "특허 끝난 뒤는요? 그 다음 해가 비어 있는데."
+    ],
+    [
+     "A",
+     "만료 연도별 매출 절벽 표를 붙였습니다."
+    ],
+    [
+     "B",
+     "이거 다른 데서도 다 하는 얘기 아닌가요?"
+    ],
+    [
+     "A",
+     "네, 그래서 저희만 본 자료를 따로 표시했습니다."
+    ],
+    [
+     "B",
+     "좋아요. 이게 AURUM 수준이죠. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:25+09:00",
+   "type": "work_start",
+   "actor": "ker_sr",
+   "target": null,
+   "text": "여기 근거가 비었네. 자료부터 찾자.",
+   "demo": true,
+   "dur": 11,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T14:29+09:00",
+   "type": "consult",
+   "actor": "ker_fin",
+   "target": "ker_sr",
+   "text": "보완 자료를 찾아 왔습니다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "B",
+     "여기 표, 숫자 한 번만 검산해 줘요."
+    ],
+    [
+     "A",
+     "두 번 했습니다. 맞습니다!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:29+09:00",
+   "type": "approve",
+   "actor": "head_health",
+   "target": "pfe_sr",
+   "text": "질문에 모두 답했다. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과!"
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:29+09:00",
+   "type": "rest",
+   "actor": "lab_2_r",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 6,
+   "dlg": [
+    [
+     "0",
+     "10분만 쉬자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:31+09:00",
+   "type": "report",
+   "actor": "tsla_sr",
+   "target": "head_growth",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "발표와 확인된 사실을 갈랐습니다. 추정에는 전부 C를 달았습니다."
+    ],
+    [
+     "B",
+     "이 버전이 훨씬 강합니다. 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:34+09:00",
+   "type": "approve",
+   "actor": "head_growth",
+   "target": "tsla_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:37+09:00",
+   "type": "report",
+   "actor": "ker_sr",
+   "target": "head_consumer",
+   "text": "지적받은 곳을 고쳐 다시 보고한다.",
+   "demo": true,
+   "dur": 3,
+   "dlg": [
+    [
+     "A",
+     "수정본입니다. 지적하신 곳부터 보여 드리겠습니다."
+    ],
+    [
+     "A",
+     "고정환율 표를 본문에 올렸습니다."
+    ],
+    [
+     "B",
+     "봐요, 할 수 있잖아요. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:40+09:00",
+   "type": "approve",
+   "actor": "head_consumer",
+   "target": "ker_sr",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "dur": 1,
+   "dlg": [
+    [
+     "A",
+     "통과! 수고했어요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T14:55+09:00",
+   "type": "rest",
+   "actor": "lab_8",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 14,
+   "dlg": [
+    [
+     "0",
+     "10분만 쉬자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:00+09:00",
+   "type": "coffee",
+   "actor": "lab_intl_4",
+   "target": "sky_lounge",
+   "text": "요즘 어떻게 지내세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "dlg": [
+    [
+     "0",
+     "요즘 어떻게 지내세요?"
+    ],
+    [
+     "1",
+     "푹 잤어요. 그게 다예요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "oil_2"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:03+09:00",
+   "type": "coffee",
+   "actor": "lab_3_r",
+   "target": "sky_lounge",
+   "text": "그 팀은 아침 보고 몇 시에 해요?",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "dlg": [
+    [
+     "0",
+     "그 팀은 아침 보고 몇 시에 해요?"
+    ],
+    [
+     "1",
+     "여섯 시 반부터요. 질문이 많아요."
+    ],
+    [
+     "0",
+     "저희 과장님도 그래요."
+    ],
+    [
+     "1",
+     "다음에 노하우 공유해요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "with": [
+    "vc_sec1"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:06+09:00",
+   "type": "coffee",
+   "actor": "lab_0_s",
+   "target": "sky_lounge",
+   "text": "그 팀은 아침 보고 몇 시에 해요?",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "dlg": [
+    [
+     "0",
+     "그 팀은 아침 보고 몇 시에 해요?"
+    ],
+    [
+     "1",
+     "여섯 시 반부터요. 질문이 많아요."
+    ],
+    [
+     "0",
+     "저희 과장님도 그래요."
+    ],
+    [
+     "1",
+     "다음에 노하우 공유해요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "with": [
+    "pltr_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:09+09:00",
+   "type": "coffee",
+   "actor": "lab_sec2",
+   "target": "sky_lounge",
+   "text": "수영 아침반 다니세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "dlg": [
+    [
+     "0",
+     "수영 아침반 다니세요?"
+    ],
+    [
+     "1",
+     "접영 배우기 시작했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(수영)",
+   "with": [
+    "pfe_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:12+09:00",
+   "type": "coffee",
+   "actor": "lab_5",
+   "target": "sky_lounge",
+   "text": "피아노 레슨 계속하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "dlg": [
+    [
+     "0",
+     "피아노 레슨 계속하세요?"
+    ],
+    [
+     "1",
+     "쇼팽 녹턴 들어갔어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(피아노)",
+   "with": [
+    "ta_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:15+09:00",
+   "type": "coffee",
+   "actor": "lab_intl_0",
+   "target": "sky_lounge",
+   "text": "요즘 그쪽 팀은 어때요?",
+   "demo": true,
+   "sim": true,
+   "dur": 30,
+   "dlg": [
+    [
+     "0",
+     "요즘 그쪽 팀은 어때요?"
+    ],
+    [
+     "1",
+     "보고 일정이 빡빡해요. 그쪽은요?"
+    ],
+    [
+     "0",
+     "저희는 회의가 좀 늘었어요."
+    ],
+    [
+     "1",
+     "서로 비슷하네요. 자주 얘기해요."
+    ]
+   ],
+   "info": null,
+   "topic": "다른 팀 사정",
+   "with": [
+    "qh"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:20+09:00",
+   "type": "meeting",
+   "actor": "office_11",
+   "target": "mow_meeting",
+   "text": "모스크바 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "모스크바 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "모스크바 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "좋아요. 본사엔 열 시에 올립니다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_11_d",
+    "office_11_l1",
+    "office_11_l2",
+    "office_11_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:20+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "아메리카노 준비됐어요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T15:20+09:00",
+   "type": "coffee",
+   "actor": "macro_9_ra",
+   "target": "m7_pantry",
+   "text": "요즘 좀 지쳐 보여요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 좀 지쳐 보여요."
+    ],
+    [
+     "1",
+     "하아… 반려가 이어지니까 힘드네요."
+    ],
+    [
+     "0",
+     "한 번에 다 고치려 하지 마요."
+    ],
+    [
+     "1",
+     "하아… 고마워요. 좀 나아졌어요."
+    ]
+   ],
+   "info": null,
+   "topic": "고민 상담",
+   "with": [
+    "nvda_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:20+09:00",
+   "type": "coffee",
+   "actor": "records_3",
+   "target": "b1_store",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "1",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "0",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "1",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "records_0",
+    "msft_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:20+09:00",
+   "type": "rest",
+   "actor": "records_2",
+   "target": "rest_b1",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 15,
+   "dlg": [
+    [
+     "0",
+     "잠깐 숨 돌리고."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:21+09:00",
+   "type": "coffee",
+   "actor": "amd_fin_ra",
+   "target": "s6_pantry",
+   "text": "아침에 봤는데 AMD +11.6%요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 AMD +11.6%요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요!"
+    ],
+    [
+     "0",
+     "요즘은 뭐 구우세요?"
+    ],
+    [
+     "1",
+     "스콘이요. 내일 가져올게요!"
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요!"
+    ]
+   ],
+   "info": "AMD +11.6%",
+   "topic": "같은 취미(베이킹)",
+   "with": [
+    "intc_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:23+09:00",
+   "type": "coffee",
+   "actor": "amzn_biz",
+   "target": "lobby_cafe",
+   "text": "아마존 +3.7%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "아마존 +3.7%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": "아마존 +3.7%",
+   "topic": "신입 적응",
+   "with": [
+    "macro_6_ra",
+    "msft_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:23+09:00",
+   "type": "coffee",
+   "actor": "jnj_biz_ra",
+   "target": "f4_pantry",
+   "text": "구내식당 오늘 메뉴 괜찮네요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "구내식당 오늘 메뉴 괜찮네요."
+    ],
+    [
+     "1",
+     "디저트까지 나오더라고요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "mc_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:23+09:00",
+   "type": "coffee",
+   "actor": "head_macro",
+   "target": "m7_pantry",
+   "text": "아침에 봤는데 S&P 500 +3.2%요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 S&P 500 +3.2%요."
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "그쪽 데스크 분위기 궁금했어요."
+    ],
+    [
+     "1",
+     "조용한데 마감 때만 시끄러워요."
+    ],
+    [
+     "0",
+     "저희는 반대예요."
+    ],
+    [
+     "1",
+     "한번 놀러 오세요."
+    ]
+   ],
+   "info": "S&P 500 +3.2%",
+   "topic": "다른 팀 사정",
+   "with": [
+    "oil_1"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:25+09:00",
+   "type": "coffee",
+   "actor": "amd_sr",
+   "target": "s6_pantry",
+   "text": "AMD +11.6%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "AMD +11.6%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "AMD +11.6%",
+   "topic": "같은 취미(고양이 집사)",
+   "with": [
+    "nvda_biz",
+    "tsm_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:26+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "라떼 두 잔 나갑니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T15:26+09:00",
+   "type": "coffee",
+   "actor": "scout_0",
+   "target": "f3_pantry",
+   "text": "고양이 잘 지내요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(고양이 집사)",
+   "with": [
+    "reg_1_ra",
+    "sns_1"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:26+09:00",
+   "type": "rest",
+   "actor": "admin_2",
+   "target": "rest_b1",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 13,
+   "dlg": [
+    [
+     "0",
+     "10분만 쉬자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:28+09:00",
+   "type": "coffee",
+   "actor": "kr_biz_ra",
+   "target": "f4_pantry",
+   "text": "피아노 레슨 계속하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "피아노 레슨 계속하세요?"
+    ],
+    [
+     "1",
+     "쇼팽 녹턴 들어갔어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(피아노)",
+   "with": [
+    "kr_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:29+09:00",
+   "type": "coffee",
+   "actor": "pltr_fin_ra",
+   "target": "lobby_cafe",
+   "text": "들었어요? 앤트로픽 +4.6%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 앤트로픽 +4.6%래요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "요즘도 붓 잡으세요?"
+    ],
+    [
+     "1",
+     "주말마다 한 장씩 써요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "앤트로픽 +4.6%",
+   "topic": "같은 취미(서예)",
+   "with": [
+    "goog_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:30+09:00",
+   "type": "coffee",
+   "actor": "office_7_d",
+   "target": "tyo_pantry",
+   "text": "첼로 소리 좋던데요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "첼로 소리 좋던데요."
+    ],
+    [
+     "1",
+     "아직 활 쓰는 게 서툴러요."
+    ]
+   ],
+   "topic": "첼로",
+   "with": [
+    "office_7_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:30+09:00",
+   "type": "coffee",
+   "actor": "ker_fin",
+   "target": "f4_pantry",
+   "text": "요즘 어떻게 지내세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 어떻게 지내세요?"
+    ],
+    [
+     "1",
+     "푹 잤어요. 그게 다예요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "cost_sr",
+    "kr_biz"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:30+09:00",
+   "type": "rest",
+   "actor": "oil_2_ra",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 12,
+   "dlg": [
+    [
+     "0",
+     "10분만 쉬자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:33+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "라떼 두 잔 나갑니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T15:33+09:00",
+   "type": "coffee",
+   "actor": "lab_1_r",
+   "target": "a1_pantry",
+   "text": "요즘 어떻게 지내세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 어떻게 지내세요?"
+    ],
+    [
+     "1",
+     "푹 잤어요. 그게 다예요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "lab_0"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:33+09:00",
+   "type": "coffee",
+   "actor": "lab_0_r",
+   "target": "a1_pantry",
+   "text": "고양이 잘 지내요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(고양이 집사)",
+   "with": [
+    "lab_1_s"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:34+09:00",
+   "type": "coffee",
+   "actor": "mu_fin",
+   "target": "s6_pantry",
+   "text": "들었어요? 마이크론 +7.2%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 마이크론 +7.2%래요."
+    ],
+    [
+     "1",
+     "오, 처음 들어요. 고마워요."
+    ],
+    [
+     "0",
+     "구내식당 오늘 메뉴 괜찮네요."
+    ],
+    [
+     "1",
+     "디저트까지 나오더라고요."
+    ]
+   ],
+   "info": "마이크론 +7.2%",
+   "topic": "일상",
+   "with": [
+    "amd_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:35+09:00",
+   "type": "coffee",
+   "actor": "or_fin",
+   "target": "f4_pantry",
+   "text": "하아… 요즘도 붓 잡으세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "하아… 요즘도 붓 잡으세요?"
+    ],
+    [
+     "1",
+     "주말마다 한 장씩 써요."
+    ]
+   ],
+   "info": null,
+   "topic": "서예",
+   "with": [
+    "head_consumer"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:35+09:00",
+   "type": "coffee",
+   "actor": "quant_1",
+   "target": "q8_pantry",
+   "text": "날이 많이 추워졌죠?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "날이 많이 추워졌죠?"
+    ],
+    [
+     "1",
+     "코트 꺼냈어요."
+    ]
+   ],
+   "info": null,
+   "topic": "일상",
+   "with": [
+    "quant_2"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:36+09:00",
+   "type": "coffee",
+   "actor": "nvda_sr",
+   "target": "lobby_cafe",
+   "text": "아침에 봤는데 엔비디아 +11.8%요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 엔비디아 +11.8%요."
+    ],
+    [
+     "1",
+     "우리 쪽에도 영향 있겠네요."
+    ],
+    [
+     "0",
+     "요즘 그쪽 팀은 어때요?"
+    ],
+    [
+     "1",
+     "보고 일정이 빡빡해요. 그쪽은요?"
+    ],
+    [
+     "0",
+     "저희는 회의가 좀 늘었어요."
+    ],
+    [
+     "1",
+     "서로 비슷하네요. 자주 얘기해요."
+    ]
+   ],
+   "info": "엔비디아 +11.8%",
+   "topic": "다른 팀 사정",
+   "with": [
+    "macro_4",
+    "head_semi"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:36+09:00",
+   "type": "coffee",
+   "actor": "lab_4",
+   "target": "a2_pantry",
+   "text": "대회 준비 잘돼요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "대회 준비 잘돼요?"
+    ],
+    [
+     "1",
+     "하프 기록 줄이는 중이에요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(마라톤)",
+   "with": [
+    "lab_8_s",
+    "lab_8"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:36+09:00",
+   "type": "coffee",
+   "actor": "lab_8_s",
+   "target": "a2_pantry",
+   "text": "첼로 소리 좋던데요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "첼로 소리 좋던데요."
+    ],
+    [
+     "1",
+     "아직 활 쓰는 게 서툴러요."
+    ]
+   ],
+   "info": null,
+   "topic": "첼로",
+   "with": [
+    "mu_sr",
+    "lab_6"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:37+09:00",
+   "type": "coffee",
+   "actor": "ant_fin_ra",
+   "target": "f5_pantry",
+   "text": "아침에 봤는데 앤트로픽 +4.6%요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "아침에 봤는데 앤트로픽 +4.6%요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "대회 준비 잘돼요?"
+    ],
+    [
+     "1",
+     "하프 기록 줄이는 중이에요."
+    ]
+   ],
+   "info": "앤트로픽 +4.6%",
+   "topic": "마라톤",
+   "with": [
+    "amzn_biz",
+    "tsla_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:37+09:00",
+   "type": "coffee",
+   "actor": "sns_0",
+   "target": "f3_pantry",
+   "text": "고양이 잘 지내요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ]
+   ],
+   "info": null,
+   "topic": "고양이 집사",
+   "with": [
+    "reg_1_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:39+09:00",
+   "type": "coffee",
+   "actor": "head_health",
+   "target": "f4_pantry",
+   "text": "들었어요? 화이자 +2.0%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 화이자 +2.0%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "1",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "0",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "1",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "0",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": "화이자 +2.0%",
+   "topic": "일 배우기",
+   "with": [
+    "jnj_sr",
+    "lly_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:40+09:00",
+   "type": "reprimand",
+   "actor": "amzn_sr",
+   "target": "amzn_fin",
+   "text": "출처 날짜가 빠졌어요. 기본이잖아요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "출처 날짜가 빠졌어요. 기본이잖아요."
+    ],
+    [
+     "B",
+     "바로 채우겠습니다. 다음엔 없습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:40+09:00",
+   "type": "report",
+   "actor": "office_10_l1",
+   "target": "office_10",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "반대 근거는요?"
+    ],
+    [
+     "A",
+     "그건 아직…"
+    ],
+    [
+     "B",
+     "보완해서 다시 오세요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:40+09:00",
+   "type": "coffee",
+   "actor": "macro_9",
+   "target": "m7_pantry",
+   "text": "요즘도 요리하세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 요리하세요?"
+    ],
+    [
+     "1",
+     "라타투이 했는데 망했어요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(프랑스 요리)",
+   "with": [
+    "macro_11",
+    "macro_3"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:42+09:00",
+   "type": "work_start",
+   "actor": "amzn_fin",
+   "target": null,
+   "text": "기본부터 다시 맞추겠습니다.",
+   "demo": true,
+   "dur": 12,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T15:42+09:00",
+   "type": "work_start",
+   "actor": "cafe_0",
+   "target": null,
+   "text": "오늘 원두 괜찮아요.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T15:42+09:00",
+   "type": "coffee",
+   "actor": "lab_intl_2",
+   "target": "a3_pantry",
+   "text": "요즘도 붓 잡으세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘도 붓 잡으세요?"
+    ],
+    [
+     "1",
+     "주말마다 한 장씩 써요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(서예)",
+   "with": [
+    "lab_intl_1",
+    "client_head"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:44+09:00",
+   "type": "coffee",
+   "actor": "goog_fin_ra",
+   "target": "f5_pantry",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "1",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "0",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "1",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "goog_fin"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:44+09:00",
+   "type": "coffee",
+   "actor": "admin_0",
+   "target": "f2_pantry",
+   "text": "회사 적응은 좀 됐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "회사 적응은 좀 됐어요?"
+    ],
+    [
+     "1",
+     "아직 층이 헷갈려요."
+    ],
+    [
+     "0",
+     "12층 식당만 알면 돼요."
+    ],
+    [
+     "1",
+     "그건 제일 먼저 외웠어요."
+    ]
+   ],
+   "info": null,
+   "topic": "신입 적응",
+   "with": [
+    "ant_biz_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:45+09:00",
+   "type": "reprimand",
+   "actor": "nvda_sr",
+   "target": "nvda_fin",
+   "text": "출처 날짜가 빠졌어요. 기본이잖아요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "출처 날짜가 빠졌어요. 기본이잖아요."
+    ],
+    [
+     "B",
+     "바로 채우겠습니다. 다음엔 없습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:45+09:00",
+   "type": "reject",
+   "actor": "office_10",
+   "target": "office_10_l1",
+   "text": "보완 지시",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T15:45+09:00",
+   "type": "coffee",
+   "actor": "macro_3",
+   "target": "lobby_cafe",
+   "text": "보고 때 제일 중요한 게 뭐예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "1",
+     "보고 때 제일 중요한 게 뭐예요?"
+    ],
+    [
+     "0",
+     "첫 문장이요. 결론부터."
+    ],
+    [
+     "1",
+     "질문은 어떻게 대비해요?"
+    ],
+    [
+     "0",
+     "반대 근거를 먼저 찾아 둬요."
+    ]
+   ],
+   "info": null,
+   "topic": "일 배우기",
+   "with": [
+    "macro_3_ra",
+    "lab_sec1"
+   ]
+  },
+  {
+   "t": "2026-12-18T15:47+09:00",
+   "type": "work_start",
+   "actor": "nvda_fin",
+   "target": null,
+   "text": "기본부터 다시 맞추겠습니다.",
+   "demo": true,
+   "dur": 12,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T15:50+09:00",
+   "type": "reprimand",
+   "actor": "ant_sr",
+   "target": "ant_fin_ra",
+   "text": "출처 날짜가 빠졌어요. 기본이잖아요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "출처 날짜가 빠졌어요. 기본이잖아요."
+    ],
+    [
+     "B",
+     "바로 채우겠습니다. 다음엔 없습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:52+09:00",
+   "type": "work_start",
+   "actor": "ant_fin_ra",
+   "target": null,
+   "text": "기본부터 다시 맞추겠습니다.",
+   "demo": true,
+   "dur": 12,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T15:55+09:00",
+   "type": "reprimand",
+   "actor": "or_sr",
+   "target": "or_fin",
+   "text": "정리한 표, 단위가 섞여 있어요. 이러면 전부 틀립니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "정리한 표, 단위가 섞여 있어요. 이러면 전부 틀립니다."
+    ],
+    [
+     "B",
+     "죄송합니다! 단위부터 다시 맞추겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T15:57+09:00",
+   "type": "work_start",
+   "actor": "or_fin",
+   "target": null,
+   "text": "기본부터 다시 맞추겠습니다.",
+   "demo": true,
+   "dur": 12,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T15:58+09:00",
+   "type": "rest",
+   "actor": "ker_fin_ra",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 6,
+   "dlg": [
+    [
+     "0",
+     "눈 좀 붙이자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:00+09:00",
+   "type": "reprimand",
+   "actor": "lly_sr",
+   "target": "lly_biz_ra",
+   "text": "출처 날짜가 빠졌어요. 기본이잖아요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "출처 날짜가 빠졌어요. 기본이잖아요."
+    ],
+    [
+     "B",
+     "바로 채우겠습니다. 다음엔 없습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:02+09:00",
+   "type": "work_start",
+   "actor": "lly_biz_ra",
+   "target": null,
+   "text": "기본부터 다시 맞추겠습니다.",
+   "demo": true,
+   "dur": 12,
+   "tag": "수정 중"
+  },
+  {
+   "t": "2026-12-18T16:05+09:00",
+   "type": "report",
+   "actor": "office_10_l1",
+   "target": "office_10",
+   "text": "보완해서 다시 올립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T16:08+09:00",
+   "type": "approve",
+   "actor": "office_10",
+   "target": "office_10_l1",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T16:08+09:00",
+   "type": "rest",
+   "actor": "lab_6_r",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 6,
+   "dlg": [
+    [
+     "0",
+     "10분만 쉬자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:17+09:00",
+   "type": "work_start",
+   "actor": "mc_sr",
+   "target": null,
+   "text": "LVMH 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-18T16:18+09:00",
+   "type": "work_start",
+   "actor": "ker_sr",
+   "target": null,
+   "text": "케링 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-18T16:19+09:00",
+   "type": "work_start",
+   "actor": "or_sr",
+   "target": null,
+   "text": "로레알 장전 점검합니다.",
+   "demo": true,
+   "dur": 20
+  },
+  {
+   "t": "2026-12-18T16:20+09:00",
+   "type": "praise",
+   "actor": "head_bigtech",
+   "target": "goog_sr",
+   "text": "이 문장, 우리 회사 교본에 넣고 싶네요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "이 문장, 우리 회사 교본에 넣고 싶네요."
+    ],
+    [
+     "B",
+     "AURUM 다니는 보람이 있네요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:25+09:00",
+   "type": "praise",
+   "actor": "head_semi",
+   "target": "intc_sr",
+   "text": "이 문장, 우리 회사 교본에 넣고 싶네요.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "이 문장, 우리 회사 교본에 넣고 싶네요."
+    ],
+    [
+     "B",
+     "AURUM 다니는 보람이 있네요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:27+09:00",
+   "type": "rest",
+   "actor": "scout_0",
+   "target": "rest_12",
+   "text": "잠깐 쉬었다 갈게요.",
+   "demo": true,
+   "sim": true,
+   "dur": 10,
+   "dlg": [
+    [
+     "0",
+     "눈 좀 붙이자."
+    ],
+    [
+     "0",
+     "이제 들어가 봐야지."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:30+09:00",
+   "type": "praise",
+   "actor": "head_growth",
+   "target": "pltr_sr",
+   "text": "방금 그 답변 좋았어요. 준비한 티가 납니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "방금 그 답변 좋았어요. 준비한 티가 납니다."
+    ],
+    [
+     "B",
+     "감사합니다! 더 잘하겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:30+09:00",
+   "type": "coffee",
+   "actor": "office_8_ops",
+   "target": "hkg_pantry",
+   "text": "이 근처 새로 연 빵집 가 봤어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "이 근처 새로 연 빵집 가 봤어요?"
+    ],
+    [
+     "1",
+     "어제 갔는데 줄이 길어요."
+    ]
+   ],
+   "topic": "일상",
+   "with": [
+    "office_8_l1"
+   ]
+  },
+  {
+   "t": "2026-12-18T16:30+09:00",
+   "type": "coffee",
+   "actor": "office_6_ops",
+   "target": "sha_pantry",
+   "text": "요즘 잠은 좀 자요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 잠은 좀 자요?"
+    ],
+    [
+     "1",
+     "여섯 시간이면 선방이죠."
+    ]
+   ],
+   "topic": "일상",
+   "with": [
+    "office_6_l1"
+   ]
+  },
+  {
+   "t": "2026-12-18T16:30+09:00",
+   "type": "coffee",
+   "actor": "office_1_d",
+   "target": "sin_pantry",
+   "text": "대회 준비 잘돼요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "대회 준비 잘돼요?"
+    ],
+    [
+     "1",
+     "하프 기록 줄이는 중이에요."
+    ]
+   ],
+   "topic": "마라톤",
+   "with": [
+    "office_1_l2"
+   ]
+  },
+  {
+   "t": "2026-12-18T16:35+09:00",
+   "type": "praise",
+   "actor": "head_consumer",
+   "target": "or_sr",
+   "text": "방금 그 답변 좋았어요. 준비한 티가 납니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "방금 그 답변 좋았어요. 준비한 티가 납니다."
+    ],
+    [
+     "B",
+     "감사합니다! 더 잘하겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:40+09:00",
+   "type": "praise",
+   "actor": "head_health",
+   "target": "pfe_sr",
+   "text": "방금 그 답변 좋았어요. 준비한 티가 납니다.",
+   "demo": true,
+   "dur": 2,
+   "dlg": [
+    [
+     "A",
+     "방금 그 답변 좋았어요. 준비한 티가 납니다."
+    ],
+    [
+     "B",
+     "감사합니다! 더 잘하겠습니다."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:40+09:00",
+   "type": "forecast_publish",
+   "actor": "quant_0",
+   "target": "quant_room",
+   "text": "파리 3종목 장전 확정 게시.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-18T16:40+09:00",
+   "type": "report",
+   "actor": "office_11_l1",
+   "target": "office_11",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "반대 근거는요?"
+    ],
+    [
+     "A",
+     "그건 아직…"
+    ],
+    [
+     "B",
+     "보완해서 다시 오세요."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T16:45+09:00",
+   "type": "reject",
+   "actor": "office_11",
+   "target": "office_11_l1",
+   "text": "보완 지시",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T17:05+09:00",
+   "type": "report",
+   "actor": "office_11_l1",
+   "target": "office_11",
+   "text": "보완해서 다시 올립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 3
+  },
+  {
+   "t": "2026-12-18T17:08+09:00",
+   "type": "approve",
+   "actor": "office_11",
+   "target": "office_11_l1",
+   "text": "보완 확인. 통과.",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T17:20+09:00",
+   "type": "meeting",
+   "actor": "office_4",
+   "target": "fra_meeting",
+   "text": "프랑크푸르트 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "프랑크푸르트 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "프랑크푸르트 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_4_d",
+    "office_4_l1",
+    "office_4_l2",
+    "office_4_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T17:20+09:00",
+   "type": "meeting",
+   "actor": "office_2",
+   "target": "par_meeting",
+   "text": "파리 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "파리 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "파리 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "좋아요. 본사엔 열 시에 올립니다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_2_d",
+    "office_2_l1",
+    "office_2_l2",
+    "office_2_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T17:30+09:00",
+   "type": "coffee",
+   "actor": "office_5_d",
+   "target": "hcm_pantry",
+   "text": "체스 앱 레이팅 올랐어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "체스 앱 레이팅 올랐어요?"
+    ],
+    [
+     "1",
+     "드디어 1800 넘었어요."
+    ]
+   ],
+   "topic": "체스",
+   "with": [
+    "office_5_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T18:20+09:00",
+   "type": "meeting",
+   "actor": "office_0",
+   "target": "lon_meeting",
+   "text": "런던 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "런던 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "런던 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_0_d",
+    "office_0_l1",
+    "office_0_l2",
+    "office_0_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T18:40+09:00",
+   "type": "report",
+   "actor": "office_4_d",
+   "target": "office_4",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T18:40+09:00",
+   "type": "report",
+   "actor": "office_2_l2",
+   "target": "office_2",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T18:45+09:00",
+   "type": "approve",
+   "actor": "office_4",
+   "target": "office_4_d",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T18:45+09:00",
+   "type": "approve",
+   "actor": "office_2",
+   "target": "office_2_l2",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T18:47+09:00",
+   "type": "dinner",
+   "actor": "comp_2",
+   "target": "dining_room",
+   "text": "들었어요? 엔비디아 +11.8%래요.",
+   "demo": true,
+   "sim": true,
+   "dur": 70,
+   "dlg": [
+    [
+     "0",
+     "들었어요? 엔비디아 +11.8%래요."
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "대회 준비 잘돼요?"
+    ],
+    [
+     "1",
+     "하프 기록 줄이는 중이에요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": "엔비디아 +11.8%",
+   "topic": "같은 취미(마라톤)",
+   "table": 1,
+   "with": [
+    "comp_0",
+    "audit_head"
+   ]
+  },
+  {
+   "t": "2026-12-18T18:51+09:00",
+   "type": "dinner",
+   "actor": "tsla_sr",
+   "target": "dining_room",
+   "text": "테슬라 +3.4%, 알고 계셨어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 70,
+   "dlg": [
+    [
+     "0",
+     "테슬라 +3.4%, 알고 계셨어요?"
+    ],
+    [
+     "1",
+     "그럼 오늘 보고에 넣어야겠다."
+    ],
+    [
+     "0",
+     "그쪽 데스크 분위기 궁금했어요."
+    ],
+    [
+     "1",
+     "조용한데 마감 때만 시끄러워요."
+    ],
+    [
+     "0",
+     "저희는 반대예요."
+    ],
+    [
+     "1",
+     "한번 놀러 오세요."
+    ]
+   ],
+   "info": "테슬라 +3.4%",
+   "topic": "다른 팀 사정",
+   "table": 0,
+   "with": [
+    "head_macro",
+    "msft_sr",
+    "goog_sr"
+   ]
+  },
+  {
+   "t": "2026-12-18T18:53+09:00",
+   "type": "dinner",
+   "actor": "lab_head",
+   "target": "dining_room",
+   "text": "요트 시즌 끝났죠?",
+   "demo": true,
+   "sim": true,
+   "dur": 70,
+   "dlg": [
+    [
+     "0",
+     "요트 시즌 끝났죠?"
+    ],
+    [
+     "1",
+     "봄까지 육지 생활이에요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "info": null,
+   "topic": "같은 취미(요트)",
+   "table": 2,
+   "with": [
+    "nvda_biz_ra",
+    "lab_deputy",
+    "intc_fin_ra"
+   ]
+  },
+  {
+   "t": "2026-12-18T19:00+09:00",
+   "type": "coffee",
+   "actor": "office_9_l2",
+   "target": "mum_pantry",
+   "text": "고양이 잘 지내요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "고양이 잘 지내요?"
+    ],
+    [
+     "1",
+     "새벽 네 시에 깨워요."
+    ]
+   ],
+   "topic": "고양이 집사",
+   "with": [
+    "office_9_d"
+   ]
+  },
+  {
+   "t": "2026-12-18T19:40+09:00",
+   "type": "report",
+   "actor": "office_0_d",
+   "target": "office_0",
+   "text": "현지 동향 보고드립니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 5,
+   "dlg": [
+    [
+     "A",
+     "결론부터 보고드리겠습니다."
+    ],
+    [
+     "B",
+     "근거는요?"
+    ],
+    [
+     "A",
+     "표와 출처 붙였습니다."
+    ],
+    [
+     "B",
+     "좋습니다. 통과."
+    ]
+   ]
+  },
+  {
+   "t": "2026-12-18T19:45+09:00",
+   "type": "approve",
+   "actor": "office_0",
+   "target": "office_0_d",
+   "text": "통과",
+   "demo": true,
+   "sim": true,
+   "dur": 1
+  },
+  {
+   "t": "2026-12-18T20:30+09:00",
+   "type": "coffee",
+   "actor": "office_10_d",
+   "target": "dxb_pantry",
+   "text": "요즘 듣는 판 있어요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "요즘 듣는 판 있어요?"
+    ],
+    [
+     "1",
+     "브람스 교향곡 초판 구했어요."
+    ]
+   ],
+   "topic": "클래식 LP 수집",
+   "with": [
+    "office_10_l2"
+   ]
+  },
+  {
+   "t": "2026-12-18T21:30+09:00",
+   "type": "coffee",
+   "actor": "office_11_l1",
+   "target": "mow_pantry",
+   "text": "보드게임 모임 언제예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보드게임 모임 언제예요?"
+    ],
+    [
+     "1",
+     "금요일 저녁이요. 오세요."
+    ]
+   ],
+   "topic": "보드게임",
+   "with": [
+    "office_11_l2"
+   ]
+  },
+  {
+   "t": "2026-12-18T22:20+09:00",
+   "type": "work_start",
+   "actor": "alab_fin_ra",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/ALAB"
+  },
+  {
+   "t": "2026-12-18T22:22+09:00",
+   "type": "work_start",
+   "actor": "pltr_fin",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/PLTR"
+  },
+  {
+   "t": "2026-12-18T22:22+09:00",
+   "type": "work_start",
+   "actor": "meta_fin_ra",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/META"
+  },
+  {
+   "t": "2026-12-18T22:24+09:00",
+   "type": "work_start",
+   "actor": "cost_biz",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/COST"
+  },
+  {
+   "t": "2026-12-18T22:24+09:00",
+   "type": "work_start",
+   "actor": "tsla_biz_ra",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/TSLA"
+  },
+  {
+   "t": "2026-12-18T22:26+09:00",
+   "type": "work_start",
+   "actor": "amd_biz_ra",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/AMD"
+  },
+  {
+   "t": "2026-12-18T22:27+09:00",
+   "type": "work_start",
+   "actor": "aapl_biz",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/AAPL"
+  },
+  {
+   "t": "2026-12-18T22:27+09:00",
+   "type": "work_start",
+   "actor": "mu_biz",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/MU"
+  },
+  {
+   "t": "2026-12-18T22:29+09:00",
+   "type": "work_start",
+   "actor": "msft_fin",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/MSFT"
+  },
+  {
+   "t": "2026-12-18T22:29+09:00",
+   "type": "work_start",
+   "actor": "jnj_fin_ra",
+   "target": null,
+   "text": "미국 장전 점검합니다.",
+   "demo": true,
+   "dur": 35,
+   "ref": "#/stock/JNJ"
+  },
+  {
+   "t": "2026-12-18T23:12+09:00",
+   "type": "forecast_publish",
+   "actor": "quant_1_ra",
+   "target": "quant_room",
+   "text": "미국 20종목 장전 확정 게시.",
+   "demo": true
+  },
+  {
+   "t": "2026-12-18T23:20+09:00",
+   "type": "meeting",
+   "actor": "office_3",
+   "target": "nyc_meeting",
+   "text": "뉴욕 아침 회의 시작합니다.",
+   "demo": true,
+   "sim": true,
+   "dur": 20,
+   "title": "뉴욕 지사 아침 회의",
+   "dlg": [
+    [
+     "A",
+     "뉴욕 아침 회의 시작합니다."
+    ],
+    [
+     "0",
+     "현지 언론 동향 정리했습니다."
+    ],
+    [
+     "1",
+     "현지 시장 마감 요약 올렸습니다."
+    ],
+    [
+     "A",
+     "본사 해외협력실에 바로 공유합시다."
+    ]
+   ],
+   "kind": "정기",
+   "with": [
+    "office_3_d",
+    "office_3_l1",
+    "office_3_l2",
+    "office_3_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T23:30+09:00",
+   "type": "coffee",
+   "actor": "office_4_l1",
+   "target": "fra_pantry",
+   "text": "보드게임 모임 언제예요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "보드게임 모임 언제예요?"
+    ],
+    [
+     "1",
+     "금요일 저녁이요. 오세요."
+    ],
+    [
+     "0",
+     "다음에 같이 해요."
+    ],
+    [
+     "1",
+     "좋아요. 날 잡아요."
+    ]
+   ],
+   "topic": "같은 취미(보드게임)",
+   "with": [
+    "office_4_ops"
+   ]
+  },
+  {
+   "t": "2026-12-18T23:30+09:00",
+   "type": "coffee",
+   "actor": "office_2_l2",
+   "target": "par_pantry",
+   "text": "이번 주말 산 가세요?",
+   "demo": true,
+   "sim": true,
+   "dur": 8,
+   "dlg": [
+    [
+     "0",
+     "이번 주말 산 가세요?"
+    ],
+    [
+     "1",
+     "북한산 갑니다. 같이 가요."
+    ]
+   ],
+   "topic": "등산",
+   "with": [
+    "office_2_d"
+   ]
+  }
+ ]
+}

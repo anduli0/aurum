@@ -1,0 +1,126 @@
+{
+ "by": "intc_biz",
+ "thesis": "서버 칩은 없어서 못 팔지만 더딘 증산과 PC 침체가 실적을 누른다",
+ "items": [
+  {
+   "part": "sells",
+   "at": "2026-10-29",
+   "fact": "2026년 3분기 매출은 16.5 billion 달러로 1년 전보다 21% 늘었다. PC용 칩 부문은 8.1 billion 달러로 5% 줄었고, 서버와 AI 부문은 7.3 billion 달러로 78% 늘었다.",
+   "read": "늘어난 매출은 사실상 모두 서버에서 나왔다. 두 부문의 크기가 거의 같아져, 이제 PC가 나빠지는 속도보다 서버가 더 빨리 늘어야 회사 전체가 자란다. 서버 매출이 한 분기라도 멈추면 이 판단은 바뀐다.",
+   "name": "Intel Reports Third-Quarter 2026 Financial Results",
+   "publisher": "인텔",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+   "seen": ["Client Computing and Physical AI Group", "Data Center and AI", "Intersegment eliminations"]
+  },
+  {
+   "part": "sells",
+   "at": "2026-10-29",
+   "fact": "분기 보고서를 보면 3분기 서버 칩은 판매량이 10% 느는 데 그쳤지만 평균 판매 단가가 54% 올랐다. 비싼 제품의 비중이 커진 영향이 가장 컸고 가격 인상도 보탰다. PC용 칩은 판매량이 14% 줄고 단가는 9% 올랐다.",
+   "read": "서버 성장의 대부분은 수량이 아니라 값에서 나왔다. 공급이 달리는 동안은 이익률에 좋지만, 비싼 제품으로 옮겨 가는 효과는 해마다 되풀이되지 않는다. 내년에는 판매량이 단가를 이어받아야 성장이 이어진다.",
+   "name": "Form 10-Q (2026년 3분기 보고서)",
+   "publisher": "인텔",
+   "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000191/intc-20260926.htm",
+   "seen": ["ASP increases of 54%", "Server volume increased 10%", "14% decrease in volume"]
+  },
+  {
+   "part": "tech",
+   "at": "2026-10-29",
+   "fact": "인텔은 2026년 초 18A 공정으로 만든 첫 제품을 대량 생산했고, 개량판인 18A-P는 6월에 시험 양산에 들어갔다. 다음 공정 14A는 개발을 끝까지 하기로 했지만 공장 증설 규모는 확정된 주문량에 맞춘다. 3분기에 외부 고객에게서 번 생산 매출은 $411 million이다.",
+   "read": "공정 기술은 제 제품에 쓰는 단계까지 왔지만 남의 칩을 만들어 버는 돈은 아직 작고, 그마저 한 번뿐인 계약의 몫이 컸다. 이름이 밝혀진 대형 고객이 14A 물량을 확정하면 파운드리를 비용이 아니라 성장 사업으로 다시 보겠다.",
+   "name": "Form 10-Q (2026년 3분기 보고서)",
+   "publisher": "인텔",
+   "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000191/intc-20260926.htm",
+   "seen": ["risk production", "completing development of Intel 14A", "non-recurring foundry contract"]
+  },
+  {
+   "part": "tech",
+   "at": "2026-12-22",
+   "fact": "인텔의 AI 추론용 칩 Crescent Island에 중국 클라우드 회사들이 $16 billion에서 $22 billion어치를 사겠다는 뜻을 보였다고 로이터를 인용해 전했다. 확정 주문은 아직 없다. 양산은 2027년 2분기로 예상되고 생산은 대만 TSMC가 맡는다.",
+   "read": "성사되면 인텔이 AI 칩에서 처음으로 큰 매출을 내지만 지금은 기대일 뿐이다. 미국의 수출 허가와 중국의 수입 제한, 메모리 확보를 모두 넘어야 한다. 확정 주문과 수출 허가가 함께 나오기 전에는 실적 전망에 넣지 않는다.",
+   "name": "Intel reportedly lands up to $22 billion in Crescent Island commitments",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+   "seen": ["have not yet placed firm orders", "second quarter of 2027", "N3P"]
+  },
+  {
+   "part": "demand",
+   "at": "2026-10-29",
+   "fact": "회사가 내다본 4분기 매출은 $15.0 billion에서 $16.0 billion, 조정 매출총이익률은 38.0%로 3분기의 44.1%보다 낮다. 서버용 Xeon은 수요를 맞출 공급을 늘리는 것이 급하고, PC 둔화는 적어도 내년 상반기까지 이어진다고 보았다.",
+   "read": "서버는 만드는 만큼 팔리는데 PC 주문이 줄어 공장 고정비가 이익률을 깎는다. 4분기 이익률이 전망보다 높게 나오면 증산이 PC 공백을 메우기 시작한 것으로 본다. 그 전까지는 매출보다 이익률 회복이 더디다고 가정한다.",
+   "name": "Intel Reports Third-Quarter 2026 Financial Results (전망)",
+   "publisher": "인텔",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1786/intel-reports-third-quarter-2026-financial-results",
+   "seen": ["Business Outlook", "unlock additional supply", "PC slowdown continuing"]
+  },
+  {
+   "part": "demand",
+   "at": "2026-12-02",
+   "fact": "시장조사 회사 IDC는 세계 PC 출하가 2026년 13.9% 줄어 255 million대, 2027년에는 11.2% 더 줄어 227 million대가 된다고 내다봤다. 메모리 부족이 주된 까닭이고 2028년 하반기 전에는 풀리지 않는다고 보았다.",
+   "read": "인텔은 PC 둔화가 적어도 내년 상반기까지라고 했지만 밖에서는 더 길게 본다. PC용 칩이 내년 하반기에 되살아난다는 가정은 빼는 편이 안전하다. 메모리 값이 먼저 꺾이면 그때 다시 본다.",
+   "name": "Smartphones and PCs Forecast to Drop by Double Digits in 2027",
+   "publisher": "IDC",
+   "url": "https://www.idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027/",
+   "seen": ["PC shipments drop 13.9%", "227 million", "second half of 2028"]
+  },
+  {
+   "part": "people",
+   "at": "2026-11-18",
+   "fact": "마이크로소프트는 인텔과 장기 계약을 맺고 다음 서버 칩 Diamond Rapids를 포함한 Xeon 물량을 여러 해 확보했다. 직접 설계한 Azure용 칩에 인텔의 EMIB 기술을 쓴다고 공개한 첫 회사이기도 하다. 금액과 물량은 적혀 있지 않다.",
+   "read": "큰 고객이 아직 나오지 않은 제품까지 미리 잡을 만큼 서버 칩 확보가 급하다는 뜻으로 본다. 다만 같은 회사가 AMD의 새 서버 칩도 함께 들인다. 인텔만 고른 것이 아니므로 물량이 공개되기 전에는 점유율 회복으로 읽지 않는다.",
+   "name": "Microsoft and Intel deepen collaboration to deliver differentiated Azure",
+   "publisher": "마이크로소프트",
+   "url": "https://news.microsoft.com/source/2026/11/18/microsoft-and-intel-deepen-collaboration-to-deliver-differentiated-azure-infrastructure/",
+   "seen": ["Diamond Rapids", "first-party silicon", "supply capacity"]
+  },
+  {
+   "part": "people",
+   "at": "2026-12",
+   "fact": "게임 장터 Steam이 이용자 컴퓨터를 조사한 2026년 마지막 달 결과에서 윈도 PC의 인텔 CPU 비중은 53.10%, AMD는 46.90%였다. 넉 달 전에는 인텔이 54.47%, AMD가 45.52%였다.",
+   "read": "인텔의 데스크톱 칩 출하 점유율은 최근 크게 뛰었지만 게임 이용자가 돌아온 흔적은 아직 없다. 쓰던 PC까지 세는 조사라 늦게 움직이는 점은 감안한다. 새 데스크톱 칩이 나온 뒤에도 비중이 그대로면 PC 점유율 반등을 믿지 않는다.",
+   "name": "Steam Hardware & Software Survey: December 2026",
+   "publisher": "Valve (Steam)",
+   "url": "https://store.steampowered.com/hwsurvey/processormfg/",
+   "seen": ["GenuineIntel", "AuthenticAMD", "PROCESSOR VENDOR (WINDOWS)"]
+  },
+  {
+   "part": "rival",
+   "at": "2026-11-15",
+   "fact": "Mercury Research 집계에서 3분기 인텔의 서버 칩 출하 점유율은 64.5%로 1년 전 72.20%에서 내려왔고 AMD는 35.5%로 가장 높았다. 데스크톱에서는 인텔이 한 분기 만에 5%포인트를 되찾아 70.1%가 됐다.",
+   "read": "값이 비싸고 수요가 넘치는 서버에서 몫을 내주고, 줄어드는 PC에서 몫을 되찾은 셈이라 좋은 교환이 아니다. 다만 주력 서버 칩끼리만 견주면 AMD가 빼앗는 속도는 느려졌다. 다음 집계에서 인텔 서버 점유율이 멈추면 생각을 바꾸겠다.",
+   "name": "Intel reclaims overall CPU market share for the first time since 2025",
+   "publisher": "Tom's Hardware (Mercury Research 집계)",
+   "url": "https://www.tomshardware.com/pc-components/cpus/intel-reclaims-overall-cpu-market-share-for-the-first-time-since-2025-massive-desktop-gains-offset-amds-record-server-and-mobile-growth",
+   "seen": ["Mercury Research", "record 35.5%", "smallest sequential gain"]
+  },
+  {
+   "part": "rival",
+   "at": "2026-11-10",
+   "fact": "AMD는 새 서버 칩인 6세대 EPYC을 정식으로 팔기 시작했다. 최고 제품의 성능이 인텔 Xeon 6980P의 최대 2.2배라고 주장했으며, 마이크로소프트와 오라클의 클라우드에도 곧 들어간다고 밝혔다.",
+   "read": "성능 비교는 AMD가 내놓은 것이라 깎아 들어야 하지만 먼저 나왔다는 사실은 그대로다. 인텔의 맞상대 Diamond Rapids는 해가 바뀌어야 나온다. 그사이 인텔을 지키는 것은 성능보다 공급 부족이어서, AMD 물량이 풀릴수록 불리하다.",
+   "name": "AMD Showcases 6th Gen AMD EPYC Processors",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1305/amd-showcases-6th-gen-amd-epyc-processors-to-lead-next-era-of-ai-and-enterprise-computing",
+   "seen": ["general availability", "6980P", "Microsoft Azure and OCI"]
+  },
+  {
+   "part": "boss",
+   "at": "2026-12-03",
+   "fact": "재무 책임자는 주력 서버 칩 Granite Rapids의 생산 능력을 2027년에 두 배 넘게 늘려도 수요에 못 미친다고 말했다. 10월 이스라엘 공장 폭발 사고로 줄어드는 매출은 두 분기에 걸쳐 약 $600 million으로 어림했다.",
+   "read": "경영진은 수요가 아니라 생산을 회사의 약한 고리로 보고 돈을 쓴다. 방향은 맞지만 사고 한 번에 서버 물량이 흔들릴 만큼 여유가 없다. 내년 상반기 서버 매출이 사고 영향을 덮고 늘어나는지가 실행력을 가르는 첫 시험이다.",
+   "name": "Intel's new Israeli chip plant appears to be moving forward",
+   "publisher": "Calcalist",
+   "url": "https://www.calcalistech.com/ctechnews/article/769v931o3",
+   "seen": ["more than double Granite Rapids capacity", "roughly $600 million", "Fab 28"]
+  },
+  {
+   "part": "boss",
+   "at": "2026-08-11",
+   "fact": "인텔은 새 주식을 한 주에 $95씩 팔아 $20 billion을 마련하기로 했다. 처음 알린 $15 billion보다 늘린 규모이며, 돈은 설비 투자와 운영 자금 등에 쓸 수 있다고 밝혔다.",
+   "read": "빚 대신 주식으로 증산 자금을 먼저 마련해 공장 투자를 멈출 위험은 줄었다. 대신 주식 수가 늘어 기존 주주의 몫은 얇아졌다. 이 돈이 서버 칩 물량 증가로 이어지지 않으면 비싼 선택이 되고, 다시 주식을 판다면 부정적으로 본다.",
+   "name": "Intel Announces Upsize and Pricing of $20 Billion Common Stock Offering",
+   "publisher": "인텔",
+   "url": "https://www.intc.com/news-events/press-releases/detail/1779/intel-announces-upsize-and-pricing-of-20-billion-common",
+   "seen": ["$95 per share", "capital expenditures", "upsized to $20 billion"]
+  }
+ ]
+}

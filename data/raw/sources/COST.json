@@ -1,0 +1,33 @@
+{
+ "at": "2027-01-02T17:22+09:00",
+ "by": "cost_biz",
+ "how": "self",
+ "got": [
+  {
+   "id": "interest",
+   "name": "제품 관심도",
+   "publisher": "위키미디어 재단 조회 통계",
+   "fact": "영문 위키백과의 코스트코 문서를 최근 4주 동안 본 횟수는 53,247회로, 한 해 전 같은 4주보다 25% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 12%p 높다.",
+   "url": "https://en.wikipedia.org/wiki/Costco",
+   "why": "사람들이 이 제품을 전보다 더 찾아보는지"
+  },
+  {
+   "id": "fedreg",
+   "name": "연방관보",
+   "publisher": "미국 연방정부",
+   "fact": "최근 60일 미국 연방관보에 소비재 관세 관련 문서가 24건 실렸다. 가장 최근 것은 2027-01-04자다.",
+   "url": "https://www.federalregister.gov/documents/2027/01/04/2026-26695/carbon-steel-butt-weld-pipe-fittings-from-brazil-china-japan-taiwan-and-thailand-institution-of",
+   "why": "아직 가격에 덜 비친 규제 변화"
+  },
+  {
+   "id": "ratings",
+   "name": "앱 평점",
+   "publisher": "애플 앱스토어",
+   "fact": "미국 앱스토어에서 코스트코 앱의 평점은 5점 만점에 4.9점, 평가한 사람은 1,359,990명이다.",
+   "url": "https://apps.apple.com/us/app/id535509415",
+   "why": "쓰는 사람이 만족하는지"
+  }
+ ],
+ "miss": [],
+ "decision": {}
+}

@@ -1,0 +1,18 @@
+{"sig": "c7c0ccea5ac9", "decided_by": "claude-code agent", "people": [{
+ "id": "chair_sec3",
+ "intent": "점심 뒤에도 숫자 다섯 개는 사실 줄에만 두고, 오후 보고에서 원인 해석은 가설로 내린다.",
+ "coffee_with": [],
+ "lunch_with": [],
+ "chats": [],
+ "topic": "사실 줄과 가설 줄",
+ "meeting_stance": "agree",
+ "meeting_line": "오후 보고는 숫자 다섯 개를 사실 줄에만 두고, 원인 해석은 가설 줄로 내립시다",
+ "meeting_why": "마이크론 -2.6%, 앤트로픽 -5.7%, 유가 +5.6%, 금리 +14bp, 달러 +0.5%는 수치일 뿐 원인은 확인되지 않았습니다",
+ "meeting_flip": "리서치 쪽에서 출처가 붙은 원인이 올라오면 그 문장은 사실 줄로 올립니다",
+ "dm": null,
+ "memo": null,
+ "request": null,
+ "board": null,
+ "rest": false,
+ "lesson": "가설 줄을 보고서 앞에 먼저 세우면 오너가 사실과 구분해 읽는다."
+}]}

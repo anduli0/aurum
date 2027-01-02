@@ -1,0 +1,422 @@
+{
+ "at": "2027-01-02T12:06+09:00",
+ "fin": {
+  "quarterlyInventory": [
+   [
+    "2025-06-30",
+    4426900000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    4543300000.0,
+    "EUR"
+   ],
+   [
+    "2026-06-30",
+    4935100000.0,
+    "EUR"
+   ]
+  ],
+  "annualFreeCashFlow": [
+   [
+    "2022-12-31",
+    4935100000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    6115900000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    6644300000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    7161600000.0,
+    "EUR"
+   ]
+  ],
+  "quarterlyAccountsReceivable": [
+   [
+    "2025-06-30",
+    6575800000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    5500300000.0,
+    "EUR"
+   ],
+   [
+    "2026-06-30",
+    6634400000.0,
+    "EUR"
+   ]
+  ],
+  "annualOperatingCashFlow": [
+   [
+    "2022-12-31",
+    6278300000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    7604600000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    8286000000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    8656900000.0,
+    "EUR"
+   ]
+  ],
+  "annualResearchAndDevelopment": [
+   [
+    "2022-12-31",
+    1138600000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    1288900000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    1354700000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    1380600000.0,
+    "EUR"
+   ]
+  ],
+  "annualInventory": [
+   [
+    "2022-12-31",
+    4079400000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    4482400000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    4630100000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    4543300000.0,
+    "EUR"
+   ]
+  ],
+  "annualOperatingRevenue": [
+   [
+    "2022-12-31",
+    38260600000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    41182500000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    43486800000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    44052000000.0,
+    "EUR"
+   ]
+  ],
+  "annualCashAndCashEquivalents": [
+   [
+    "2022-12-31",
+    2617700000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    4288100000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    4052300000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    9865000000.0,
+    "EUR"
+   ]
+  ],
+  "annualCapitalExpenditure": [
+   [
+    "2022-12-31",
+    -1343200000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    -1488700000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    -1641700000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    -1495300000.0,
+    "EUR"
+   ]
+  ],
+  "annualTotalDebt": [
+   [
+    "2022-12-31",
+    5650900000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    8692000000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    8495000000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    11916100000.0,
+    "EUR"
+   ]
+  ],
+  "annualGrossProfit": [
+   [
+    "2022-12-31",
+    27683200000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    30415500000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    32259800000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    32738600000.0,
+    "EUR"
+   ]
+  ],
+  "annualAccountsReceivable": [
+   [
+    "2022-12-31",
+    4755500000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    5092700000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    5601800000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    5500300000.0,
+    "EUR"
+   ]
+  ],
+  "quarterlyCashAndCashEquivalents": [
+   [
+    "2025-06-30",
+    4821900000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    9865000000.0,
+    "EUR"
+   ],
+   [
+    "2026-06-30",
+    4048800000.0,
+    "EUR"
+   ]
+  ],
+  "quarterlyTotalDebt": [
+   [
+    "2025-06-30",
+    8828100000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    11916100000.0,
+    "EUR"
+   ],
+   [
+    "2026-06-30",
+    16712600000.0,
+    "EUR"
+   ]
+  ],
+  "annualNetIncome": [
+   [
+    "2022-12-31",
+    5706600000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    6184000000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    6408700000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    6127200000.0,
+    "EUR"
+   ]
+  ],
+  "annualOperatingIncome": [
+   [
+    "2022-12-31",
+    7456800000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    8143300000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    8687500000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    8891900000.0,
+    "EUR"
+   ]
+  ],
+  "annualRepurchaseOfCapitalStock": [
+   [
+    "2022-12-31",
+    -502300000.0,
+    "EUR"
+   ],
+   [
+    "2023-12-31",
+    -503300000.0,
+    "EUR"
+   ],
+   [
+    "2024-12-31",
+    -497500000.0,
+    "EUR"
+   ],
+   [
+    "2025-12-31",
+    -501500000.0,
+    "EUR"
+   ]
+  ]
+ },
+ "news": {
+  "오너 활동": {
+   "n": 5,
+   "links": [
+    {
+     "at": "2026-12-31T10:48+00:00",
+     "source": "AD HOC NEWS",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZmJHZjVRM2swM2FYUEI3Qk1aejYwZzVJZFFISlJpWlVrSG51SkVteVJ4UEZjOS1FNlAwQkIxT3pqZ2VCZm1MQTExS0E4TnlvLTdTSDZtb2N0dEZ3LUZwU3hFNFBqd0pIUURVVkVRMFZ6ZGNCOUwxTVJtTmpwS1FjRmVONDVaNXFVckFMNEdtQ2p1dDdTUlc3dHU2VmRGZGtHSDRaYmZwOHJ4WnNvZmFsWEwyckFIaTVmNWs5Z3RtREhONEJGTEt5cThkZFBvdw?oc=5"
+    },
+    {
+     "at": "2026-12-24T22:23+00:00",
+     "source": "Billionaires.Africa",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQM09GdGFHb1dVd2FnSVhsN0FwYlNIU0Q0dHZKRVZ6dUdwVkxVS29mU2ZBcVJGMTBwc1NRT0p4c2xHLTFBZC1ldXhEWWJPYWxnM3czblBPSGdWRnNEb2FrRGplSnZ4bE5xT3FqR0Q0UWJQMnpzMTNxTHB1NTVhYXB1S05WWF9wMUlnLVpjc2N3X3lLa3VRSnpJS1FXeU1jZUsxREgyRnNNRkxvWXI2VjNUTFNUNTdPMlZIbWZOU2tpS1MzTkQ1b1VuWnFWc0Z1eVpu?oc=5"
+    },
+    {
+     "at": "2026-12-24T08:43+00:00",
+     "source": "Idéal Investisseur",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNSlRRUHNhbEpVMHJUc3duSzRqWGZ5RW1xWG5DQVQyQ2JIWUdqT3liVE1jMExiT3ppZmZYWWp1N0trczkwWnZXcm95eXpZblFBZGhENUEySm42d1BIOW92ZEc3Mjk2djQ5YXd5Tk1TdU9nTlFVR0JIOENqOEJuS0VjaUVjMnNCTktkZmJrSHU3dGxIV2lOdG0xc2tBUWZ0eE80RVU2WTRDbzZVSG1xRlkxeDJaVlhVbFcwQXJoQ1VXUmxwY3pGX0RnbldYeTlJZHRoTjA3dF9rNmJkOUxJXzNPTVhyTEE?oc=5"
+    }
+   ]
+  },
+  "실적·가이던스": {
+   "n": 5,
+   "links": [
+    {
+     "at": "2027-01-01T02:01+00:00",
+     "source": "IndexBox",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPWlRfdnN3ZFd0YWNUemttY2pLcWN5Y0hOTFpaZVFteVNVdWJxWWR5bWJTRDdtRXFMeUVCT0ZLRE1YQ2FhTE00d3dveUdMbUVuVkZYUmowbzlDZFd4SWpsSEctTmRpRU1JMWF3eWhOdlR6VjRJN2pOVHppUDhaS1lRRTFFRGpGVjVpWmZCS2VjZ0N6bUtIMjFKWGpIZHp6UXpRVGVhaGdhTnJaVjJvdkdBeGpaeHpFeEtwNjRWWGZhZ2h2U3JvNkhQLTdhb09ZeXI1bkNldW9DdVk4NUpNVTlN?oc=5"
+    },
+    {
+     "at": "2026-12-28T11:31+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZllRQno5T09sWUxBTjQycWN3Zlp3aUhETXFzWFA1RmNFbVFhY0pqNGxIMDVNNjFQdGhiOFZjNmdzTHloaFhnOHhvV1Q2eGEzNjZSWDZxZVM1ZVZtV0dIb1hldWtVZlk2STMycktWNnk4YWhrcFlqNUk0Z2hoZnl5OGYtRXJEYm4xWkllRWpEcmlSakxh?oc=5"
+    },
+    {
+     "at": "2026-12-28T09:17+00:00",
+     "source": "Straits Research",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPb2ZlSURrYzJRbG81Y3g1Y1ozN01NT3FLMEM3enI3dG9MaHdnRHhPOHVJS1piTHdjN2Nab2hKcDJIYXNzdUVROXY4UkctTmZ2VV82bjZncWU3ajhTZFI4YkdLc3hNVjhkXzc5RW9vNjY4VFBVSWNVSFB2bXg4NGJha1Fn?oc=5"
+    }
+   ]
+  },
+  "신기술·산업": {
+   "n": 1,
+   "links": [
+    {
+     "at": "2026-12-30T12:54+00:00",
+     "source": "yespress.io",
+     "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFB4Tng2NEp0Qk1tcHZ1RmE4WEh4eExJX1Y5elVsV1pUNVozNkZhQ2NrMnhDZjBrb29maExycmFNZk1LQQ?oc=5"
+    }
+   ]
+  },
+  "규제·소송": {
+   "n": 1,
+   "links": [
+    {
+     "at": "2027-01-01T07:29+00:00",
+     "source": "Luxus Plus",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQVzJyV2JCdVc5NnppVWJ0bDExUFNVRHMyTy1ybmNkMm95eHpSRTlzNVBkV3lYV2RmWDRhc3NvRXNmVmdYWWVYRVY4WGRxVGJLbGVnN3g5Q3dNcFBzLUJRMjNSOS1ybExxYWVJbDlpemhpcGdiRm5EdUYtZFlQMjlEaV94b0I4MmRBSS1TWG1mdjY0dzlFQlNTZDF2RWswMm9JTUk4OGxaWTBkSWlBT3J5UlZ5SnJJYUU2czFhbm1mVmNqeTRBLWt4TjQ1cWNGNGhfNnpVdVBuVkxPTThk?oc=5"
+    }
+   ]
+  }
+ },
+ "news_n": 63
+}

@@ -1,0 +1,2953 @@
+{
+ "ticker": "MSFT",
+ "name": "마이크로소프트",
+ "en": "Microsoft",
+ "exchange": "NASDAQ",
+ "currency": "USD",
+ "desk": "bigtech",
+ "desk_name": "빅테크·플랫폼",
+ "senior": "msft_sr",
+ "team": [
+  "msft_sr",
+  "msft_fin",
+  "msft_biz"
+ ],
+ "head": "head_bigtech",
+ "price": 457.31,
+ "price_date": "2026-12-31",
+ "live": false,
+ "band": 30,
+ "quote_time": "2027-01-01T06:00+09:00",
+ "early": false,
+ "obs": 2513,
+ "tags": [
+  "휴장"
+ ],
+ "horizons": [
+  {
+   "hz": "open",
+   "label": "시가 예측",
+   "status": "휴장"
+  },
+  {
+   "hz": "close",
+   "label": "종가 예측",
+   "status": "휴장"
+  },
+  {
+   "label": "1주",
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "base": 457.31,
+   "median": 457.89,
+   "lo": 450.26,
+   "hi": 465.65,
+   "bands": {
+    "30": [
+     450.26,
+     465.65
+    ],
+    "10": [
+     455.39,
+     460.41
+    ],
+    "5": [
+     456.64,
+     459.14
+    ]
+   },
+   "quant": {
+    "median": 457.85,
+    "p_up": 51
+   },
+   "p_up": 51,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 457.85,
+   "band": 30,
+   "near": {
+    "5": [
+     446.44,
+     469.34,
+     43
+    ],
+    "10": [
+     435.0,
+     480.78,
+     75
+    ],
+    "20": [
+     412.1,
+     503.68,
+     98
+    ],
+    "30": [
+     389.21,
+     526.57,
+     99
+    ]
+   },
+   "conf_hit": 53.4,
+   "chg": 0.1,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "1개월",
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 457.31,
+   "median": 459.75,
+   "lo": 444.58,
+   "hi": 475.44,
+   "bands": {
+    "30": [
+     444.58,
+     475.44
+    ],
+    "10": [
+     454.75,
+     464.81
+    ],
+    "5": [
+     457.25,
+     462.27
+    ]
+   },
+   "quant": {
+    "median": 459.6,
+    "p_up": 52
+   },
+   "p_up": 52,
+   "conf": "낮음",
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 464.15,
+   "band": 30,
+   "near": {
+    "5": [
+     448.26,
+     471.24,
+     23
+    ],
+    "10": [
+     436.76,
+     482.74,
+     43
+    ],
+    "20": [
+     413.78,
+     505.73,
+     75
+    ],
+    "30": [
+     390.79,
+     528.71,
+     91
+    ]
+   },
+   "conf_hit": 49.1,
+   "chg": 0.5,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3개월",
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 457.31,
+   "median": 464.22,
+   "lo": 438.9,
+   "hi": 491.0,
+   "bands": {
+    "30": [
+     438.9,
+     491.0
+    ],
+    "10": [
+     455.81,
+     472.79
+    ],
+    "5": [
+     460.0,
+     468.48
+    ]
+   },
+   "quant": {
+    "median": 464.22,
+    "p_up": 54
+   },
+   "p_up": 54,
+   "conf": "보통",
+   "reason": "종목팀 의견 3건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 469.37,
+   "band": 30,
+   "near": {
+    "5": [
+     452.61,
+     475.83,
+     14
+    ],
+    "10": [
+     441.01,
+     487.43,
+     27
+    ],
+    "20": [
+     417.8,
+     510.64,
+     51
+    ],
+    "30": [
+     394.59,
+     533.85,
+     70
+    ]
+   },
+   "conf_hit": 58.2,
+   "chg": 1.5,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "6개월",
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "base": 457.31,
+   "median": 471.38,
+   "lo": 436.01,
+   "hi": 509.61,
+   "bands": {
+    "30": [
+     436.01,
+     509.61
+    ],
+    "10": [
+     459.54,
+     483.52
+    ],
+    "5": [
+     465.44,
+     477.4
+    ]
+   },
+   "quant": {
+    "median": 471.24,
+    "p_up": 70
+   },
+   "p_up": 70,
+   "conf": "높음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄",
+   "prev_median": 475.91,
+   "band": 30,
+   "near": {
+    "5": [
+     459.6,
+     483.16,
+     10
+    ],
+    "10": [
+     447.81,
+     494.95,
+     20
+    ],
+    "20": [
+     424.24,
+     518.52,
+     38
+    ],
+    "30": [
+     400.67,
+     542.09,
+     54
+    ]
+   },
+   "conf_hit": 66.3,
+   "chg": 3.1,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "12개월",
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 457.31,
+   "median": 486.03,
+   "lo": 435.5,
+   "hi": 542.43,
+   "bands": {
+    "30": [
+     435.5,
+     542.43
+    ],
+    "10": [
+     468.94,
+     503.75
+    ],
+    "5": [
+     477.42,
+     494.79
+    ]
+   },
+   "quant": {
+    "median": 485.59,
+    "p_up": 69
+   },
+   "p_up": 69,
+   "conf": "보통",
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 485.59에서 +0.1% 옮김",
+   "prev_median": 499.27,
+   "band": 30,
+   "near": {
+    "5": [
+     473.88,
+     498.18,
+     7
+    ],
+    "10": [
+     461.73,
+     510.33,
+     14
+    ],
+    "20": [
+     437.43,
+     534.63,
+     28
+    ],
+    "30": [
+     413.13,
+     558.93,
+     40
+    ]
+   },
+   "conf_hit": 73.2,
+   "chg": 6.3,
+   "status": "진행 중",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "2년",
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "base": 457.31,
+   "median": 516.95,
+   "lo": 442.15,
+   "hi": 604.4,
+   "bands": {
+    "30": [
+     442.15,
+     604.4
+    ],
+    "10": [
+     491.26,
+     543.98
+    ],
+    "5": [
+     503.97,
+     530.27
+    ]
+   },
+   "quant": {
+    "median": 516.48,
+    "p_up": 71
+   },
+   "p_up": 71,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 516.48에서 +0.1% 옮김",
+   "prev_median": 516.48,
+   "band": 30,
+   "near": {
+    "5": [
+     504.03,
+     529.87,
+     5
+    ],
+    "10": [
+     491.1,
+     542.8,
+     10
+    ],
+    "20": [
+     465.26,
+     568.65,
+     20
+    ],
+    "30": [
+     439.41,
+     594.49,
+     29
+    ]
+   },
+   "conf_hit": 73.2,
+   "chg": 13.0,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "3년",
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "base": 457.31,
+   "median": 550.09,
+   "lo": 453.94,
+   "hi": 666.6,
+   "bands": {
+    "30": [
+     453.94,
+     666.6
+    ],
+    "10": [
+     516.68,
+     585.66
+    ],
+    "5": [
+     533.16,
+     567.56
+    ]
+   },
+   "quant": {
+    "median": 549.59,
+    "p_up": 71
+   },
+   "p_up": 71,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 549.59에서 +0.1% 옮김",
+   "prev_median": 549.59,
+   "band": 30,
+   "near": {
+    "5": [
+     536.34,
+     563.84,
+     4
+    ],
+    "10": [
+     522.59,
+     577.59,
+     8
+    ],
+    "20": [
+     495.08,
+     605.1,
+     16
+    ],
+    "30": [
+     467.58,
+     632.6,
+     24
+    ]
+   },
+   "conf_hit": 73.2,
+   "chg": 20.3,
+   "status": "미성숙",
+   "called": false,
+   "call": "중립",
+   "actual": null
+  },
+  {
+   "label": "5년",
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "base": 457.31,
+   "median": 622.88,
+   "lo": 485.72,
+   "hi": 798.77,
+   "bands": {
+    "30": [
+     485.72,
+     798.77
+    ],
+    "10": [
+     574.35,
+     675.51
+    ],
+    "5": [
+     598.17,
+     648.61
+    ]
+   },
+   "quant": {
+    "median": 622.32,
+    "p_up": 71
+   },
+   "p_up": 71,
+   "conf": "낮음",
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 622.32에서 +0.1% 옮김",
+   "prev_median": 628.49,
+   "band": 30,
+   "near": {
+    "5": [
+     607.31,
+     638.45,
+     3
+    ],
+    "10": [
+     591.74,
+     654.02,
+     6
+    ],
+    "20": [
+     560.59,
+     685.17,
+     12
+    ],
+    "30": [
+     529.45,
+     716.31,
+     19
+    ]
+   },
+   "conf_hit": 73.2,
+   "chg": 36.2,
+   "status": "미성숙",
+   "called": false,
+   "call": "매수",
+   "actual": null
+  }
+ ],
+ "facts": [
+  "최근 20거래일 종가 수익률 -4.0% [1]. 추세를 연장한 산식은 소급 채점에서 성적이 더 나빠 채택하지 않았고, 기준 예측에는 장기 기대수익(연 6%)만 반영한다.",
+  "연환산 변동성은 최근(EWMA) 31%, 장기 28%다 [1]. 즉, 짧은 기간의 범위는 최근 값, 긴 기간은 장기 값에 가깝게 잡힌다.",
+  "52주 고점 대비 -17.7%, 저점 대비 +29.6% 위치다 [1]."
+ ],
+ "counter": [
+  "종가가 재검토선($421.40~$501.59)을 벗어나면 한 달의 평소 움직임을 넘은 것으로 보고 목표가를 다시 낸다.",
+  "실적 발표일이 기간 안에 들어오면 범위를 넓힌다 (실적 일정 제공처 미연동으로 아직 적용하지 못함)."
+ ],
+ "house": {
+  "1m": {
+   "key": "MSFT|1m|2026-12-31|정기|b30",
+   "ticker": "MSFT",
+   "hz": "1m",
+   "label": "1개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "base": 457.31,
+   "median": 459.75,
+   "lo": 444.58,
+   "hi": 475.44,
+   "band": 30,
+   "p_up": 52,
+   "conf": "낮음",
+   "sigma": 0.0871,
+   "early": false,
+   "conf_hit": 49.1,
+   "bands": {
+    "30": [
+     444.58,
+     475.44
+    ],
+    "10": [
+     454.75,
+     464.81
+    ],
+    "5": [
+     457.25,
+     462.27
+    ]
+   },
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 464.15,
+   "views": [
+    {
+     "id": "head_bigtech",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 83.44,
+     "q": 1.0,
+     "why": [],
+     "reason": "신기술 보도는 늘었지만 건수만으로는 옮기지 않는다"
+    },
+    {
+     "id": "msft_sr",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 66.37,
+     "q": 1.05,
+     "why": [],
+     "reason": "닮은 과거 20번 중 12번 올랐지만 10년물 5.20%(+14bp)"
+    },
+    {
+     "id": "msft_biz",
+     "tilt": 1,
+     "at": "2027-01-01",
+     "adj": 1.02,
+     "w": 45.6,
+     "q": 1.05,
+     "why": [],
+     "reason": "닮은 과거 20번 중 12번 상승, 가운데 값 +2.1%, 공매도 몫 26.0%"
+    },
+    {
+     "id": "msft_fin",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 41.94,
+     "q": 1.1,
+     "why": [],
+     "reason": "상승 확률 52%, 중앙값 464.15달러로 퀀트와 같은 방향이다."
+    }
+   ],
+   "quant": {
+    "median": 459.6,
+    "p_up": 52
+   },
+   "baseline": {
+    "median": 459.6,
+    "p_up": 52
+   }
+  },
+  "3m": {
+   "key": "MSFT|3m|2026-12-31|정기|b30",
+   "ticker": "MSFT",
+   "hz": "3m",
+   "label": "3개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "base": 457.31,
+   "median": 464.22,
+   "lo": 438.9,
+   "hi": 491.0,
+   "band": 30,
+   "p_up": 54,
+   "conf": "보통",
+   "sigma": 0.14553,
+   "early": false,
+   "conf_hit": 58.2,
+   "bands": {
+    "30": [
+     438.9,
+     491.0
+    ],
+    "10": [
+     455.81,
+     472.79
+    ],
+    "5": [
+     460.0,
+     468.48
+    ]
+   },
+   "reason": "종목팀 의견 3건을 반영해 기준 예측과 같게 봄",
+   "prev_median": 469.37,
+   "views": [
+    {
+     "id": "msft_sr",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 66.37,
+     "q": 1.05,
+     "why": [],
+     "reason": "종가 457.31이 50일 평균보다 -6.6%, 매물대 아래"
+    },
+    {
+     "id": "msft_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 45.6,
+     "q": 1.05,
+     "why": [],
+     "reason": "종가 462.17이 매물대 483.21~497.73 아래, 관보 16건 미분류"
+    },
+    {
+     "id": "msft_fin",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 41.94,
+     "q": 1.1,
+     "why": [],
+     "reason": "상승 확률 54%, 중앙값 468.82달러. 원문 없이 더 걸 근거가 없다."
+    }
+   ],
+   "quant": {
+    "median": 464.22,
+    "p_up": 54
+   },
+   "baseline": {
+    "median": 464.22,
+    "p_up": 54
+   }
+  },
+  "12m": {
+   "key": "MSFT|12m|2026-12-31|정기|b30",
+   "ticker": "MSFT",
+   "hz": "12m",
+   "label": "12개월",
+   "stage": "정기",
+   "kind": "quant_baseline",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "base": 457.31,
+   "median": 486.03,
+   "lo": 435.5,
+   "hi": 542.43,
+   "band": 30,
+   "p_up": 69,
+   "conf": "보통",
+   "sigma": 0.28492,
+   "early": false,
+   "conf_hit": 73.2,
+   "bands": {
+    "30": [
+     435.5,
+     542.43
+    ],
+    "10": [
+     468.94,
+     503.75
+    ],
+    "5": [
+     477.42,
+     494.79
+    ]
+   },
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 485.59에서 +0.1% 옮김",
+   "prev_median": 499.27,
+   "views": [
+    {
+     "id": "msft_sr",
+     "tilt": 1,
+     "at": "2027-01-01",
+     "adj": 0.83,
+     "w": 69.72,
+     "q": 1.103,
+     "why": [
+      "친한 사이(마이크로소프트 재무 담당 애널리스트)인데도 다르게 말해 높여 봄",
+      "평소 낙관적이라 상향을 덜어 봄"
+     ],
+     "reason": "분기 매출 19% 증가·영업이익률 46.8%인데 석 달 -11%"
+    },
+    {
+     "id": "msft_biz",
+     "tilt": 0,
+     "at": "2027-01-01",
+     "adj": 0,
+     "w": 45.6,
+     "q": 1.05,
+     "why": [],
+     "reason": "분기 매출 19% 증가, 자사주 223억 달러로 69%에 동의"
+    },
+    {
+     "id": "msft_fin",
+     "tilt": -1,
+     "at": "2027-01-01",
+     "adj": -1.15,
+     "w": 44.04,
+     "q": 1.155,
+     "why": [
+      "친한 사이(마이크로소프트 수석)인데도 다르게 말해 높여 봄",
+      "평소 낙관적이라 하향을 더 무겁게 봄"
+     ],
+     "reason": "상승 확률 69%지만 마진 원문을 못 봐서 한 칸 낮춘다."
+    }
+   ],
+   "quant": {
+    "median": 485.59,
+    "p_up": 69
+   },
+   "baseline": {
+    "median": 485.59,
+    "p_up": 69
+   }
+  }
+ },
+ "dossier": [
+  {
+   "item": "회계",
+   "state": "확인",
+   "note": "영업현금흐름 1,829억 달러, 순이익 1,337억 달러. 매출채권은 16% 늘었다(매출은 18% 늘었다).",
+   "links": []
+  },
+  {
+   "item": "재무",
+   "state": "확인",
+   "note": "2026년 6월 결산 매출 3,318억 달러, 전년보다 18% 늘었다. 영업이익률 46.8%(전년 45.6%). 순차입금 359억 달러.",
+   "links": []
+  },
+  {
+   "item": "미시 Risk·시나리오",
+   "state": "확인",
+   "note": "과거 최악의 한 달은 -26.3%, 하위 1% 충격은 -16.0%다. 규제·소송 보도 0건.",
+   "links": []
+  },
+  {
+   "item": "오너 활동",
+   "state": "일부 확인",
+   "note": "한 해 자사주 매입 223억 달러. 최근 14일 관련 보도 6건을 분류했다. 내부자 거래 신고 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2027-01-01T22:23+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxOOHZkRGlVUnU0cEtzbVVIMDhxeUI3OFlXelZybGJJUGF4c3U3TkRVWGR1MmU4Z25DdVIyMk96Z3lFTWxJaDlLV0ZweGFTbjdRVFlTU3NVN2dwSFljZWVxQTZCT3l4NUNnMVp6WWVzY2FDYUFxc3VZbENMQ2VGQUswaTQtcmJOQUcyNEoxXzdDZmd4blM4cEJFZlU4NzBweDdYWGJHWUE4anhIamFSMzYtX0ROcEFOdjE4cldiRk5PS0xlMHBuVnlwUnJPX0g0S1ZNY2drX3B5eWtFUWxvUnFaMEVGT1dTTnA1NlJXQmkxNTk0N3M4NXFfUDdFNmZkdjRjWkNSSnZtRlItMVlULVlUb0ZNNlRlT185c3p5NHRNYTFJMzQ1MnZaSkdDSFFtNlM0b1JJeHVqTTdxSU1vdTVLTEFxdldIWExySW41Y3VaQQ?oc=5"
+    },
+    {
+     "at": "2026-12-30T08:23+00:00",
+     "source": "Benzinga",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRXowUENWOXVGTkdVblVHRXhyVkNSSWZ2aWtPekhBS3lZR1pYcV8xQTFFVExsS01Rb3lCSERfTUtxTWk3NFJCbjlPeHV1cTBBclhtem01eGk3SlpYRklVb3pjUDZOYVNsTlBIS0pQbFdlWUlJMklxSzRWU0JjLWVhZUhldnNyZ0Z1a1ppVWpCdC16bXo0bUV2UHpTLXFqWXdyUnhRWGlBbVcyRFhmbDA4dy04c2ZaQUM3REhOWGNDRE1aZw?oc=5"
+    },
+    {
+     "at": "2026-12-29T04:50+00:00",
+     "source": "TheStreet",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOb0NyY3dMdXhpV1hwTmQ2NERfNzF1Xy1leE9tMWt4OURtZElVVXN3b3h2NUFzRW5xbmp1OEJnWXo5X3FkeTJxSURtUFBqVlpyVlhFVHVHSGQ4Sy1mOTg0UTNHS0h4bHAybGFrQzFZejNrLVQ3cjByNWs5d19QT1NPMkhrc2VtMnE3MWg1SjlwdzdHS1BTZjA2a3ZsVjA?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "신기술·산업",
+   "state": "확인",
+   "note": "연구개발비 356억 달러, 매출의 10.7%. 최근 14일 관련 보도 25건을 분류했다.",
+   "links": [
+    {
+     "at": "2027-01-01T13:04+00:00",
+     "source": "Seeking Alpha",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaUZ6ZWYxdjNIOXN6Smt5cU9USldncHF2eHZoZFdMbEhUYTJtRGQ2aWZDYjNWNWVrMlBKZ2Z3c1hvVGwyWFRULWJyUkhRVGQwRzBJVWxfV0Z6RlJmTkp1c3Q3NkJjN29LeGNEZWhCR05FOEtzR0ZhcWw5ajEtWXZIbVJpZkJzWUhJX1N4bWxJV1NCZFI0ekdGVW82anVERE44?oc=5"
+    },
+    {
+     "at": "2026-12-31T15:33+00:00",
+     "source": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNX0tsRHVBQ3ZuRVZxSjE2VUI1Y3Ffdmszam5maDh4emZVdkdYUmZ1S2tGM1h4ZmYwQzhtR1E3QmNxeXdOZ2xuTjFFNDRIbkVGdnJKaFRzWHJMNEVrbHJMT2hkdGpNcXB2YjQtckN0NVlUMGRGcUtmNFZ0bTZJOXMtbTRuX2VDSmQ3ajdHbTRpYWstalNRbGljcE5VNGVPWU9SR2xKRVVMYjkyY2ViYmpTT1lDYlhnaTB4em9ZaHB3?oc=5"
+    },
+    {
+     "at": "2026-12-31T13:37+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQb2Q2eTAyRWQzZWFqX1BuQ2s5S1VYT0QxQ24yUnlOcklZZDRVcDRfMmVtbEthQlpXQUR6UTVyaHVIODdTV0tickZpNVAzMlJqRWFyX0J4OV9FcjNySTl2am4yOFdtZlJ0SDdMN0c3NW5id3RWdW9VTzdPelpCbkh5eU9rN0p1WFE3NmtGZXJ0aF80bEg2QkJyc1Y3OXZYVHctUnFweXM1RVdkSTlxeW1yME9GeHRHa2xzaUItOW5YRENtLUNxU3VqRng4bUdOdGFUQ01zdHdfdWMzYlRrNlRHd2pZS1JPV252RUx4MQ?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "가이던스와 실적",
+   "state": "일부 확인",
+   "note": "2026년 9월 분기 매출 923억 달러, 1년 전보다 19% 늘었다. 최근 14일 관련 보도 7건을 분류했다. 회사가 낸 전망 원문은 보지 못했다.",
+   "links": [
+    {
+     "at": "2026-12-31T14:58+00:00",
+     "source": "Traders Union",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbjc0TGdxYlhfN2ZCNHMzX3U1MDNPRmdndkdaQnljNU1fNVJCcWs1c1hZUTlNenphS3RPaGxyLTQ5SjlWTmplMFNHTUtRLUZCVk9SenRiak1WdHl0aHNhclpFaEpyQWEwdUJ3VzhGRDJyVVk0bmRSd0NrYWdMdlZ2bUk1azl2TUx2eUg1TTN2ajJ6WThr?oc=5"
+    },
+    {
+     "at": "2026-12-30T17:15+00:00",
+     "source": "Traders Union",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONzh0QzJOaHBFS2RXODJjcFBYdjJYVzVMOFdnUS1RbU9CYlZ4a3FVRTY3WDlXNndvdUEwOUxaVnR1M3Ryd2RjekNlT0g3c2REc1pQOWxpbjN5TVcwMjRmcER2Nnd1aFNhWGpzbC1HRmE0VTlBdjdGVkluVW9NdFVJYldEdGRTeGw0OVA0QzNqb2lHM0Y0?oc=5"
+    },
+    {
+     "at": "2026-12-30T16:35+00:00",
+     "source": "BigGo Finance",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vYjNHbXYzZ19ia2VBcDNoVGExRFg0TkozNG1DWW9Eejh3Y0cxUVprbjBfbFR6MmFsaVNoM1pOcklYODJfTWJNMmVFbmxTTm5Gb1dlRkt5cnZnRThsWnZHVndITG9ES3ZhVFQ0cEp0NkppX1RsR1E?oc=5"
+    }
+   ]
+  },
+  {
+   "item": "공시·트렌드",
+   "state": "확인",
+   "note": "회사와 당국이 최근 30일 동안 직접 낸 발표와 기록은 7건이고, 가장 최근 것은 12월 21일 마이크로소프트 애저에서 나왔다.",
+   "links": [
+    {
+     "at": "2026-12-21",
+     "source": "마이크로소프트 애저",
+     "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
+    },
+    {
+     "at": "2026-12-18",
+     "source": "마이크로소프트 애저",
+     "url": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/"
+    },
+    {
+     "at": "2026-12-17",
+     "source": "마이크로소프트 애저",
+     "url": "https://azure.microsoft.com/en-us/blog/inside-the-ai-datacenter-how-microsoft-and-nvidia-engineer-for-scale/"
+    }
+   ]
+  },
+  {
+   "item": "무엇으로 버는가",
+   "state": "확인",
+   "note": "2027 회계연도 첫 분기(2026년 여름 석 달) 매출은 923억 달러로 19%, 영업이익은 459억 달러로 21% 늘었다. 클라우드 전체 매출은 639억 달러로 30%, 그중 Azure는 48% 늘었다. 기기·소비자 부문은 155억 달러로 3% 줄었고 윈도우와 기기 매출은 22% 감소했다. 이제 이 회사는 윈도우가 아니라 클라우드를 빌려주고 돈을 번다. 소비자 부문이 줄어도 전체가 크는 것은 Azure 덕분이다. 그래서 Azure 성장률이 꺾이는 분기가 오면 다른 사업으로는 메우기 어렵다고 본다. 회사가 낸 분기 보고서에서 OpenAI와의 거래로 잡힌 매출은 100억 달러로 전체의 약 11%였다. 6월에 끝난 직전 회계연도에는 한 해 241억 달러였다. OpenAI가 Azure를 쓰고 낸 돈과 매출을 나눠 준 몫이 섞여 있으며, 회사는 각각 얼마인지 밝히지 않았다. 한 고객이 매출의 이만큼을 차지하면 그 고객의 자금 사정이 곧 마이크로소프트의 위험이 된다. 이 비중이 내려가면서도 Azure 성장률이 유지되면 걱정을 덜 수 있다. 비중이 더 오르면 성장률이 높아도 그만큼 깎아서 본다.",
+   "links": [
+    {
+     "at": "2026-10-28",
+     "source": "Microsoft",
+     "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast"
+    },
+    {
+     "at": "2026-10-28",
+     "source": "GeekWire",
+     "url": "https://www.geekwire.com/2026/bigger-than-bing-or-xbox-microsofts-openai-haul-reaches-10b-in-quarterly-revenue/"
+    }
+   ]
+  },
+  {
+   "item": "기술과 제품",
+   "state": "확인",
+   "note": "나델라 CEO는 11월 행사에서 직접 만든 코딩용 AI 모델 Code 2를 내놓고, 최고 성능 모델보다 훨씬 적은 비용으로 기업의 일상적인 코딩을 처리한다고 소개했다. 믿을 만한 고객에게는 자체 모델을 통째로 넘겨주는 길도 열었고, 메타의 최신 모델도 Azure에서 팔기로 했다. 남의 모델을 되팔면 이익을 나눠야 하지만 자체 모델을 쓰면 그 몫이 남는다. OpenAI 의존을 줄이는 길이기도 하다. 다만 성능과 비용은 회사의 설명이다. 고객이 실제로 자체 모델을 고르는 비율이 나오지 않으면 이익률 개선으로 셈하지 않는다. 자체 AI 칩 Maia 200은 이미 코파일럿 같은 실제 서비스를 돌리고 있다. 회사는 다음 칩 Maia 300을 2027년에 내놓아 자사 서비스의 주력으로 삼을 계획이며, 같은 전력으로 앞선 GPU 장비보다 40% 많은 일을 할 것으로 예상한다. AI 서비스의 원가는 칩값과 전기료가 좌우한다. 자체 칩이 계획대로 깔리면 엔비디아에 내는 돈이 줄고 클라우드 이익률이 버틸 힘이 생긴다. 아직은 회사의 예상치다. Maia 300의 설치가 미뤄지면 GPU를 더 사야 하므로 이 판단을 거둔다.",
+   "links": [
+    {
+     "at": "2026-11-17",
+     "source": "Microsoft",
+     "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/"
+    },
+    {
+     "at": "2026-10-12",
+     "source": "Microsoft",
+     "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/"
+    }
+   ]
+  },
+  {
+   "item": "수요와 공급 전망",
+   "state": "확인",
+   "note": "후드 CFO는 2026년 10~12월 Azure 성장률을 환율 영향을 빼고 49~50%로 내다보며, 고객 수요가 여전히 공급을 넘는다고 말했다. 외부 업체에서 빌리기로 한 GPU 일부는 2027년 상반기로 밀렸다. 계약은 됐지만 아직 매출로 잡히지 않은 금액은 6,770억 달러다. 지금 Azure 성장을 막는 것은 주문이 아니라 설비다. 밀린 GPU가 상반기에 들어오면 쌓인 계약이 매출로 바뀌는 속도가 빨라진다. 납품이 또 밀리면 회사가 기존 설비를 아껴 쓰는 것만으로 전망을 맞춰야 해서 실망이 나올 수 있다. 2026년 상반기 북미 주요 지역에서 짓고 있는 임대용 데이터센터는 7,481 MW였고 그중 80% 넘게 완공 전에 임차인이 정해졌다. 전력 부족으로 완공은 늦어지고 있다. 조사 회사는 새로 열리는 설비의 많은 부분이 값비싼 AI 서비스용이라고 설명했다. 짓기도 전에 팔린다는 것은 클라우드 회사들이 값을 내릴 까닭이 없다는 뜻이다. 동시에 마이크로소프트도 돈이 있다고 바로 설비를 늘릴 수 없다. 완공 전에 계약되는 비율이 떨어지기 시작하면 수요가 식는 첫 신호로 받아들이겠다.",
+   "links": [
+    {
+     "at": "2026-10-28",
+     "source": "Microsoft",
+     "url": "https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+    },
+    {
+     "at": "2026-11-03",
+     "source": "Data Center Knowledge",
+     "url": "https://datacenterknowledge.com/cloud/cloud-revenue-hits-168b-as-ai-capacity-expands"
+    }
+   ]
+  },
+  {
+   "item": "고객 반응",
+   "state": "확인",
+   "note": "블룸버그가 사내 회의 내용을 아는 사람들에게 취재한 바로는 코파일럿을 매주 쓰는 기업 이용자가 8,000만명을 넘어 한 해 전의 두 배 이상이 됐다. 돈을 내는 이용자는 상반기 말 기준 3,000만명 남짓으로, 오피스를 쓰는 기업 이용자 4.5억명에 비하면 적다. 담당 임원은 고객의 부정적 인식과 싸워 왔다고 인정했다. 써 보는 사람은 빠르게 늘었지만 돈을 내는 사람은 아직 열에 하나가 안 된다. 뒤집으면 더 팔 자리가 크게 남아 있다. 다음 실적 발표에서 유료 이용자 수를 다시 공개하는지를 본다. 지난 분기처럼 말하지 않으면 전환이 더딘 것으로 읽겠다. 코파일럿은 정액 구독료에 더해 쓴 만큼 내는 요금을 넓히고 있다. 웰스파고의 기술 책임자는 전 직원에게 한꺼번에 열어 주는 것은 나쁜 전략이라며 직무를 골라 시험하고 사용 한도를 두었다고 했다. 한 설문에서는 조직 1,666곳 가운데 72%가 지난 한 해 AI 사용 예산을 넘겼다. 쓴 만큼 받는 요금은 매출을 키우지만 손님은 이미 한도를 걸어 두고 있다. 대기업이 시험을 끝내고 한도를 올리는지가 내년 성장의 갈림길이다. 예산을 넘긴 고객이 사용을 줄이기 시작하면 이용자가 늘어도 매출은 따라오지 못한다.",
+   "links": [
+    {
+     "at": "2026-12-16",
+     "source": "Bloomberg (Deccan Chronicle 게재)",
+     "url": "https://www.deccanchronicle.com/amp/technology/microsofts-copilot-ai-passes-80-million-active-weekly-users-2014453"
+    },
+    {
+     "at": "2026-12-01",
+     "source": "Computerworld",
+     "url": "https://www.computerworld.com/article/4253670/how-copilot-customers-are-navigating-the-shift-to-usage-based-billing.html"
+    }
+   ]
+  },
+  {
+   "item": "경쟁",
+   "state": "확인",
+   "note": "시너지 리서치가 집계한 2026년 3분기 세계 클라우드 점유율은 아마존 26%, 마이크로소프트 19%, 구글 16%다. 시장은 한 해 전보다 55% 커졌고, 마이크로소프트와 구글은 아마존보다 훨씬 빨리 컸다. 오라클과 AI 전용 신생 업체들은 상위 세 곳 아래에서 가장 빠르게 늘었다. 마이크로소프트는 아마존을 따라가는 동시에 구글과 신생 업체에 쫓기는 자리다. 시장 전체가 커서 지금은 모두가 자란다. 공급이 풀려 시장 성장이 느려지면 그때부터는 점유율 싸움이 되고, 값을 깎는 쪽이 나올 수 있다. 아마존의 클라우드 AWS는 2026년 3분기 매출이 460억 달러로 39% 늘었고, CEO는 2027년과 2028년 성장률을 모두 40%가 넘을 것으로 내다봤다. AWS는 OpenAI와 새 계약을 맺었고 OpenAI의 최신 모델도 팔기 시작했다. OpenAI 모델을 쓰려면 Azure로 와야 한다는 이점이 사라졌다. 이제 Azure는 모델 독점이 아니라 오피스와의 연결, 값, 설비로 손님을 잡아야 한다. 아마존의 성장률이 Azure를 앞지르는 분기가 나오면 경쟁에서 밀리는 것으로 판단을 바꾼다.",
+   "links": [
+    {
+     "at": "2026-10-30",
+     "source": "TechInsights (Synergy Research Group)",
+     "url": "https://techinsights.com/blog/global-cloud-market-q3-2026-growth"
+    },
+    {
+     "at": "2026-10-29",
+     "source": "Amazon",
+     "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+    }
+   ]
+  },
+  {
+   "item": "경영진의 추진력",
+   "state": "확인",
+   "note": "경영진은 2026년 7~9월 설비에 452억 달러를 썼고 10~12월에는 500억 달러 넘게 쓰겠다고 했다. 2026년 한 해로는 약 1,700억 달러다. 2027 회계연도에도 투자하고 남는 현금은 흑자를 지키되, 조건이 좋으면 외부 자금도 끌어 쓰겠다고 밝혔다. 벌어들인 현금 안에서 투자한다는 선은 지키고 있다. 그러나 외부 자금을 미리 꺼낸 것은 투자가 더 커진다는 예고로 들린다. 남는 현금이 적자로 돌아서는데 Azure 성장률이 오르지 않으면 투자가 지나쳤다고 판단하겠다. 마이크로소프트는 미국, 영국, 캐나다, 인도의 일부 조직에서 일정 직급 이하 직원에게 스스로 그만두면 돈과 경력 상담을 지원하는 제도를 처음 내놓았다. 어느 조직이 참여할지는 사업의 우선순위와 인력 수요에 따라 다르다. 설비에 큰돈을 쓰는 동안 사람에 드는 비용은 조이겠다는 뜻으로 본다. 이익률을 지키는 데는 도움이 된다. 다만 스스로 나가는 방식은 남아야 할 사람이 먼저 떠날 수 있다. 영업이나 AI 개발 쪽의 이탈이 알려지면 좋게 보지 않겠다.",
+   "links": [
+    {
+     "at": "2026-10-28",
+     "source": "Microsoft",
+     "url": "https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+    },
+    {
+     "at": "2026-10-26",
+     "source": "Microsoft",
+     "url": "https://blogs.microsoft.com/blog/2026/10/26/introducing-a-voluntary-exit-offer/"
+    }
+   ]
+  },
+  {
+   "item": "산업 동향",
+   "state": "확인",
+   "note": "최근 14일 빅테크·플랫폼 산업 보도 66건 가운데 어조가 밝은 것은 9건, 어두운 것은 1건입니다. 가장 많이 다뤄진 주제는 자금·상장·지분으로, 전체의 17%입니다.",
+   "links": []
+  },
+  {
+   "item": "섹터 위치",
+   "state": "확인",
+   "note": "빅테크·플랫폼 섹터는 20거래일 동안 평균 +0.0% 움직여 S&P 500보다 1.8%p 앞섰습니다. 다섯 섹터 가운데 2번째이고, 5종목 중 2종목이 50일 평균 위에 있습니다.",
+   "links": []
+  },
+  {
+   "item": "차트·거래량",
+   "state": "확인",
+   "note": "마이크로소프트의 종가는 200일 평균보다 +1.2%, 50일 평균보다 -6.6% 떨어져 있습니다. 이동평균이 서로 엇갈린 상태입니다. 마이크로소프트에서 최근 120거래일 거래가 가장 많이 쌓인 값대는 483.21~497.73이고 전체 거래량의 20%가 여기서 오갔습니다. 지금 종가 457.31는 그 아래에 있습니다. 마이크로소프트의 마지막 거래일 거래량은 20일 평균의 0.6배였습니다. 최근 20거래일에 오른 날의 평균 거래량은 내린 날의 1.16배입니다.",
+   "links": []
+  },
+  {
+   "item": "계량 신호",
+   "state": "확인",
+   "note": "마이크로소프트의 지금(20일 수익률 -4.0%, 60일 수익률 -13.6%)과 가장 닮은 과거 20번을 찾으면, 그 뒤 한 달에 오른 것이 12번이고 가운데 값은 +3.1%였습니다. 마이크로소프트를 20일 평균 위에 있을 때만 보유하는 규칙으로 최근 500거래일을 다시 돌리면 +9%, 그냥 들고 있었으면 +9%였습니다. 규칙이 시장에 들어가 있던 날은 51%입니다. 수수료와 세금은 넣지 않았습니다.",
+   "links": []
+  },
+  {
+   "item": "앱 평점",
+   "state": "확인",
+   "note": "미국 앱스토어에서 마이크로소프트 코파일럿 앱의 평점은 5점 만점에 4.7점, 평가한 사람은 1,422,879명이다.",
+   "links": [
+    {
+     "at": "",
+     "source": "앱 평점 · 애플 앱스토어",
+     "url": "https://apps.apple.com/us/app/id541164041"
+    }
+   ]
+  },
+  {
+   "item": "일별 공매도 거래량",
+   "state": "확인",
+   "note": "12월 31일 장외·시설 거래 가운데 공매도로 나온 몫은 30.0%다.",
+   "links": [
+    {
+     "at": "",
+     "source": "일별 공매도 거래량 · 미국 금융산업규제국(FINRA)",
+     "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data"
+    }
+   ]
+  },
+  {
+   "item": "국채 수익률 곡선",
+   "state": "확인",
+   "note": "미국 국채 금리는 12/31/2026 기준 2년 4.98%, 10년 5.21%다. 10년에서 2년을 뺀 차이는 +0.23%p로, 긴 금리가 더 높다.",
+   "links": [
+    {
+     "at": "",
+     "source": "국채 수익률 곡선 · 미국 재무부",
+     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
+    }
+   ]
+  },
+  {
+   "item": "제품 관심도",
+   "state": "확인",
+   "note": "영문 위키백과의 마이크로소프트 코파일럿 문서를 최근 4주 동안 본 횟수는 20,460회로, 한 해 전 같은 4주보다 51% 적다. 담당 23종목의 가운데 값은 -37%였다. 이 제품의 관심은 다른 종목보다 14%p 낮다.",
+   "links": [
+    {
+     "at": "",
+     "source": "제품 관심도 · 위키미디어 재단 조회 통계",
+     "url": "https://en.wikipedia.org/wiki/Microsoft_Copilot"
+    }
+   ]
+  },
+  {
+   "item": "FY2027 1분기 실적 설명회",
+   "state": "확인",
+   "note": "회사는 2분기 Azure 성장률을 고정환율 기준 49~50%, 설비투자를 $50 billion 초과로 안내했고 역년 기준 지출은 약 $170 billion이라고 밝혔다.",
+   "links": [
+    {
+     "at": "",
+     "source": "FY2027 1분기 실적 설명회 · Microsoft",
+     "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+    }
+   ]
+  },
+  {
+   "item": "FY2027 1분기 실적 설명회(M365 좌석)",
+   "state": "확인",
+   "note": "유료 M365 상업용 좌석은 영업 실행 부진의 영향을 일부 받으며 5% 늘었다고 회사가 설명했다.",
+   "links": [
+    {
+     "at": "",
+     "source": "FY2027 1분기 실적 설명회(M365 좌석) · Microsoft",
+     "url": "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1"
+    }
+   ]
+  }
+ ],
+ "business": [
+  {
+   "part": "무엇으로 버는가",
+   "items": [
+    {
+     "part": "sells",
+     "at": "2026-10-28",
+     "fact": "2027 회계연도 첫 분기(2026년 여름 석 달) 매출은 923억 달러로 19%, 영업이익은 459억 달러로 21% 늘었다. 클라우드 전체 매출은 639억 달러로 30%, 그중 Azure(마이크로소프트의 클라우드 서비스)는 48% 늘었다. 기기·소비자 부문은 155억 달러로 3% 줄었고 윈도우와 기기 매출은 22% 감소했다.",
+     "read": "이제 이 회사는 윈도우가 아니라 클라우드를 빌려주고 돈을 번다. 소비자 부문이 줄어도 전체가 크는 것은 Azure 덕분이다. 그래서 Azure 성장률이 꺾이는 분기가 오면 다른 사업으로는 메우기 어렵다고 본다.",
+     "name": "Microsoft Announces First Quarter Results (FY27 Q1)",
+     "publisher": "Microsoft",
+     "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "e660dc1c3752",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "sells",
+     "at": "2026-10-28",
+     "fact": "회사가 낸 분기 보고서에서 OpenAI와의 거래로 잡힌 매출은 100억 달러로 전체의 약 11%였다. 6월에 끝난 직전 회계연도에는 한 해 241억 달러였다. OpenAI가 Azure를 쓰고 낸 돈과 매출을 나눠 준 몫이 섞여 있으며, 회사는 각각 얼마인지 밝히지 않았다.",
+     "read": "한 고객이 매출의 이만큼을 차지하면 그 고객의 자금 사정이 곧 마이크로소프트의 위험이 된다. 이 비중이 내려가면서도 Azure 성장률이 유지되면 걱정을 덜 수 있다. 비중이 더 오르면 성장률이 높아도 그만큼 깎아서 본다.",
+     "name": "Microsoft's OpenAI haul reaches $10B in quarterly revenue",
+     "publisher": "GeekWire",
+     "url": "https://www.geekwire.com/2026/bigger-than-bing-or-xbox-microsofts-openai-haul-reaches-10b-in-quarterly-revenue/",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "74878d0fc3c8",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "기술과 제품",
+   "items": [
+    {
+     "part": "tech",
+     "at": "2026-11-17",
+     "fact": "나델라 CEO는 11월 행사에서 직접 만든 코딩용 AI 모델 Code 2(마이크로소프트가 직접 만든 코딩용 AI 모델)를 내놓고, 최고 성능 모델보다 훨씬 적은 비용으로 기업의 일상적인 코딩을 처리한다고 소개했다. 믿을 만한 고객에게는 자체 모델을 통째로 넘겨주는 길도 열었고, 메타의 최신 모델도 Azure에서 팔기로 했다.",
+     "read": "남의 모델을 되팔면 이익을 나눠야 하지만 자체 모델을 쓰면 그 몫이 남는다. OpenAI 의존을 줄이는 길이기도 하다. 다만 성능과 비용은 회사의 설명이다. 고객이 실제로 자체 모델을 고르는 비율이 나오지 않으면 이익률 개선으로 셈하지 않는다.",
+     "name": "Ignite 2026: Building the frontier ecosystem",
+     "publisher": "Microsoft",
+     "url": "https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "b3c74c43839e",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "tech",
+     "at": "2026-10-12",
+     "fact": "자체 AI 칩 Maia 200(마이크로소프트가 직접 만든 AI 칩)은 이미 코파일럿(마이크로소프트가 제품마다 넣은 AI 비서) 같은 실제 서비스를 돌리고 있다. 회사는 다음 칩 Maia 300(마이크로소프트가 다음에 내놓을 AI 칩)을 2027년에 내놓아 자사 서비스의 주력으로 삼을 계획이며, 같은 전력으로 앞선 GPU(AI 계산에 널리 쓰이는 그래픽 처리 칩) 장비보다 40% 많은 일을 할 것으로 예상한다.",
+     "read": "AI 서비스의 원가는 칩값과 전기료가 좌우한다. 자체 칩이 계획대로 깔리면 엔비디아에 내는 돈이 줄고 클라우드 이익률이 버틸 힘이 생긴다. 아직은 회사의 예상치다. Maia 300의 설치가 미뤄지면 GPU를 더 사야 하므로 이 판단을 거둔다.",
+     "name": "Microsoft to expand Azure Maia system to multi-gigawatt deployments",
+     "publisher": "Microsoft",
+     "url": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "c589511218b8",
+     "grade": "원문",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "수요와 공급 전망",
+   "items": [
+    {
+     "part": "demand",
+     "at": "2026-10-28",
+     "fact": "후드 CFO는 2026년 10~12월 Azure 성장률을 환율 영향을 빼고 49~50%로 내다보며, 고객 수요가 여전히 공급을 넘는다고 말했다. 외부 업체에서 빌리기로 한 GPU 일부는 2027년 상반기로 밀렸다. 계약은 됐지만 아직 매출로 잡히지 않은 금액은 6,770억 달러다.",
+     "read": "지금 Azure 성장을 막는 것은 주문이 아니라 설비다. 밀린 GPU가 상반기에 들어오면 쌓인 계약이 매출로 바뀌는 속도가 빨라진다. 납품이 또 밀리면 회사가 기존 설비를 아껴 쓰는 것만으로 전망을 맞춰야 해서 실망이 나올 수 있다.",
+     "name": "Microsoft FY27 First Quarter Earnings Conference Call",
+     "publisher": "Microsoft",
+     "url": "https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "287a61b674ee",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "demand",
+     "at": "2026-11-03",
+     "fact": "2026년 상반기 북미 주요 지역에서 짓고 있는 임대용 데이터센터는 7,481 MW였고 그중 80% 넘게 완공 전에 임차인이 정해졌다. 전력 부족으로 완공은 늦어지고 있다. 조사 회사는 새로 열리는 설비의 많은 부분이 값비싼 AI 서비스용이라고 설명했다.",
+     "read": "짓기도 전에 팔린다는 것은 클라우드 회사들이 값을 내릴 까닭이 없다는 뜻이다. 동시에 마이크로소프트도 돈이 있다고 바로 설비를 늘릴 수 없다. 완공 전에 계약되는 비율이 떨어지기 시작하면 수요가 식는 첫 신호로 받아들이겠다.",
+     "name": "Cloud Revenue Hits $168B as AI Capacity Expands",
+     "publisher": "Data Center Knowledge",
+     "url": "https://datacenterknowledge.com/cloud/cloud-revenue-hits-168b-as-ai-capacity-expands",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "58ff86cb288e",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "고객 반응",
+   "items": [
+    {
+     "part": "people",
+     "at": "2026-12-16",
+     "fact": "블룸버그가 사내 회의 내용을 아는 사람들에게 취재한 바로는 코파일럿을 매주 쓰는 기업 이용자가 8,000만명을 넘어 한 해 전의 두 배 이상이 됐다. 돈을 내는 이용자는 상반기 말 기준 3,000만명 남짓으로, 오피스를 쓰는 기업 이용자 4.5억명에 비하면 적다. 담당 임원은 고객의 부정적 인식과 싸워 왔다고 인정했다.",
+     "read": "써 보는 사람은 빠르게 늘었지만 돈을 내는 사람은 아직 열에 하나가 안 된다. 뒤집으면 더 팔 자리가 크게 남아 있다. 다음 실적 발표에서 유료 이용자 수를 다시 공개하는지를 본다. 지난 분기처럼 말하지 않으면 전환이 더딘 것으로 읽겠다.",
+     "name": "Microsoft's Copilot AI Passes 80 Million Active Weekly Users",
+     "publisher": "Bloomberg (Deccan Chronicle 게재)",
+     "url": "https://www.deccanchronicle.com/amp/technology/microsofts-copilot-ai-passes-80-million-active-weekly-users-2014453",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "7b9d7a943e04",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "people",
+     "at": "2026-12-01",
+     "fact": "코파일럿은 정액 구독료에 더해 쓴 만큼 내는 요금을 넓히고 있다. 웰스파고(미국에서 손꼽히는 대형 은행)의 기술 책임자는 전 직원에게 한꺼번에 열어 주는 것은 나쁜 전략이라며 직무를 골라 시험하고 사용 한도를 두었다고 했다. 한 설문에서는 조직 1,666곳 가운데 72%가 지난 한 해 AI 사용 예산을 넘겼다.",
+     "read": "쓴 만큼 받는 요금은 매출을 키우지만 손님은 이미 한도를 걸어 두고 있다. 대기업이 시험을 끝내고 한도를 올리는지가 내년 성장의 갈림길이다. 예산을 넘긴 고객이 사용을 줄이기 시작하면 이용자가 늘어도 매출은 따라오지 못한다.",
+     "name": "How Copilot customers are navigating the shift to usage-based billing",
+     "publisher": "Computerworld",
+     "url": "https://www.computerworld.com/article/4253670/how-copilot-customers-are-navigating-the-shift-to-usage-based-billing.html",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "799ee9c2e68a",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경쟁",
+   "items": [
+    {
+     "part": "rival",
+     "at": "2026-10-30",
+     "fact": "시너지 리서치(클라우드 시장 규모를 조사하는 회사)가 집계한 2026년 3분기 세계 클라우드 점유율은 아마존 26%, 마이크로소프트 19%, 구글 16%다. 시장은 한 해 전보다 55% 커졌고, 마이크로소프트와 구글은 아마존보다 훨씬 빨리 컸다. 오라클과 AI 전용 신생 업체들은 상위 세 곳 아래에서 가장 빠르게 늘었다.",
+     "read": "마이크로소프트는 아마존을 따라가는 동시에 구글과 신생 업체에 쫓기는 자리다. 시장 전체가 커서 지금은 모두가 자란다. 공급이 풀려 시장 성장이 느려지면 그때부터는 점유율 싸움이 되고, 값을 깎는 쪽이 나올 수 있다.",
+     "name": "Cloud Infrastructure Services Market, Q3 2026 Update",
+     "publisher": "TechInsights (Synergy Research Group)",
+     "url": "https://techinsights.com/blog/global-cloud-market-q3-2026-growth",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "7f3d717b3aa4",
+     "grade": "보도",
+     "stale": false
+    },
+    {
+     "part": "rival",
+     "at": "2026-10-29",
+     "fact": "아마존의 클라우드 AWS(아마존의 클라우드 서비스)는 2026년 3분기 매출이 460억 달러로 39% 늘었고, CEO는 2027년과 2028년 성장률을 모두 40%가 넘을 것으로 내다봤다. AWS는 OpenAI와 새 계약을 맺었고 OpenAI의 최신 모델도 팔기 시작했다.",
+     "read": "OpenAI 모델을 쓰려면 Azure로 와야 한다는 이점이 사라졌다. 이제 Azure는 모델 독점이 아니라 오피스와의 연결, 값, 설비로 손님을 잡아야 한다. 아마존의 성장률이 Azure를 앞지르는 분기가 나오면 경쟁에서 밀리는 것으로 판단을 바꾼다.",
+     "name": "Amazon.com Announces Third Quarter Results",
+     "publisher": "Amazon",
+     "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "d5daba1f646d",
+     "grade": "보도",
+     "stale": false
+    }
+   ]
+  },
+  {
+   "part": "경영진의 추진력",
+   "items": [
+    {
+     "part": "boss",
+     "at": "2026-10-28",
+     "fact": "경영진은 2026년 7~9월 설비에 452억 달러를 썼고 10~12월에는 500억 달러 넘게 쓰겠다고 했다. 2026년 한 해로는 약 1,700억 달러다. 2027 회계연도에도 투자하고 남는 현금은 흑자를 지키되, 조건이 좋으면 외부 자금도 끌어 쓰겠다고 밝혔다.",
+     "read": "벌어들인 현금 안에서 투자한다는 선은 지키고 있다. 그러나 외부 자금을 미리 꺼낸 것은 투자가 더 커진다는 예고로 들린다. 남는 현금이 적자로 돌아서는데 Azure 성장률이 오르지 않으면 투자가 지나쳤다고 판단하겠다.",
+     "name": "Microsoft FY27 First Quarter Earnings Conference Call",
+     "publisher": "Microsoft",
+     "url": "https://microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "a9b24096cd11",
+     "grade": "원문",
+     "stale": false
+    },
+    {
+     "part": "boss",
+     "at": "2026-10-26",
+     "fact": "마이크로소프트는 미국, 영국, 캐나다, 인도의 일부 조직에서 일정 직급 이하 직원에게 스스로 그만두면 돈과 경력 상담을 지원하는 제도를 처음 내놓았다. 어느 조직이 참여할지는 사업의 우선순위와 인력 수요에 따라 다르다.",
+     "read": "설비에 큰돈을 쓰는 동안 사람에 드는 비용은 조이겠다는 뜻으로 본다. 이익률을 지키는 데는 도움이 된다. 다만 스스로 나가는 방식은 남아야 할 사람이 먼저 떠날 수 있다. 영업이나 AI 개발 쪽의 이탈이 알려지면 좋게 보지 않겠다.",
+     "name": "Introducing a Voluntary Exit Offer",
+     "publisher": "Microsoft",
+     "url": "https://blogs.microsoft.com/blog/2026/10/26/introducing-a-voluntary-exit-offer/",
+     "by": "msft_biz",
+     "on": "2027-01-02",
+     "h": "54158b881bba",
+     "grade": "원문",
+     "stale": false
+    }
+   ]
+  }
+ ],
+ "thesis": "클라우드 수요는 넘치고, 남은 숙제는 OpenAI 쏠림과 늦어지는 설비다",
+ "next_event": "미확인 (실적 일정 제공처 미연동)",
+ "chart": {
+  "d": [
+   "2025-12-18",
+   "2025-12-19",
+   "2025-12-22",
+   "2025-12-23",
+   "2025-12-24",
+   "2025-12-26",
+   "2025-12-29",
+   "2025-12-30",
+   "2025-12-31",
+   "2026-01-02",
+   "2026-01-05",
+   "2026-01-06",
+   "2026-01-07",
+   "2026-01-08",
+   "2026-01-09",
+   "2026-01-12",
+   "2026-01-13",
+   "2026-01-14",
+   "2026-01-15",
+   "2026-01-16",
+   "2026-01-20",
+   "2026-01-21",
+   "2026-01-22",
+   "2026-01-23",
+   "2026-01-26",
+   "2026-01-27",
+   "2026-01-28",
+   "2026-01-29",
+   "2026-01-30",
+   "2026-02-02",
+   "2026-02-03",
+   "2026-02-04",
+   "2026-02-05",
+   "2026-02-06",
+   "2026-02-09",
+   "2026-02-10",
+   "2026-02-11",
+   "2026-02-12",
+   "2026-02-13",
+   "2026-02-17",
+   "2026-02-18",
+   "2026-02-19",
+   "2026-02-20",
+   "2026-02-23",
+   "2026-02-24",
+   "2026-02-25",
+   "2026-02-26",
+   "2026-02-27",
+   "2026-03-02",
+   "2026-03-03",
+   "2026-03-04",
+   "2026-03-05",
+   "2026-03-06",
+   "2026-03-09",
+   "2026-03-10",
+   "2026-03-11",
+   "2026-03-12",
+   "2026-03-13",
+   "2026-03-16",
+   "2026-03-17",
+   "2026-03-18",
+   "2026-03-19",
+   "2026-03-20",
+   "2026-03-23",
+   "2026-03-24",
+   "2026-03-25",
+   "2026-03-26",
+   "2026-03-27",
+   "2026-03-30",
+   "2026-03-31",
+   "2026-04-01",
+   "2026-04-02",
+   "2026-04-06",
+   "2026-04-07",
+   "2026-04-08",
+   "2026-04-09",
+   "2026-04-10",
+   "2026-04-13",
+   "2026-04-14",
+   "2026-04-15",
+   "2026-04-16",
+   "2026-04-17",
+   "2026-04-20",
+   "2026-04-21",
+   "2026-04-22",
+   "2026-04-23",
+   "2026-04-24",
+   "2026-04-27",
+   "2026-04-28",
+   "2026-04-29",
+   "2026-04-30",
+   "2026-05-01",
+   "2026-05-04",
+   "2026-05-05",
+   "2026-05-06",
+   "2026-05-07",
+   "2026-05-08",
+   "2026-05-11",
+   "2026-05-12",
+   "2026-05-13",
+   "2026-05-14",
+   "2026-05-15",
+   "2026-05-18",
+   "2026-05-19",
+   "2026-05-20",
+   "2026-05-21",
+   "2026-05-22",
+   "2026-05-26",
+   "2026-05-27",
+   "2026-05-28",
+   "2026-05-29",
+   "2026-06-01",
+   "2026-06-02",
+   "2026-06-03",
+   "2026-06-04",
+   "2026-06-05",
+   "2026-06-08",
+   "2026-06-09",
+   "2026-06-10",
+   "2026-06-11",
+   "2026-06-12",
+   "2026-06-15",
+   "2026-06-16",
+   "2026-06-17",
+   "2026-06-18",
+   "2026-06-22",
+   "2026-06-23",
+   "2026-06-24",
+   "2026-06-25",
+   "2026-06-26",
+   "2026-06-29",
+   "2026-06-30",
+   "2026-07-01",
+   "2026-07-02",
+   "2026-07-06",
+   "2026-07-07",
+   "2026-07-08",
+   "2026-07-09",
+   "2026-07-10",
+   "2026-07-13",
+   "2026-07-14",
+   "2026-07-15",
+   "2026-07-16",
+   "2026-07-17",
+   "2026-07-20",
+   "2026-07-21",
+   "2026-07-22",
+   "2026-07-23",
+   "2026-07-24",
+   "2026-07-27",
+   "2026-07-28",
+   "2026-07-29",
+   "2026-07-30",
+   "2026-07-31",
+   "2026-08-03",
+   "2026-08-04",
+   "2026-08-05",
+   "2026-08-06",
+   "2026-08-07",
+   "2026-08-10",
+   "2026-08-11",
+   "2026-08-12",
+   "2026-08-13",
+   "2026-08-14",
+   "2026-08-17",
+   "2026-08-18",
+   "2026-08-19",
+   "2026-08-20",
+   "2026-08-21",
+   "2026-08-24",
+   "2026-08-25",
+   "2026-08-26",
+   "2026-08-27",
+   "2026-08-28",
+   "2026-08-31",
+   "2026-09-01",
+   "2026-09-02",
+   "2026-09-03",
+   "2026-09-04",
+   "2026-09-08",
+   "2026-09-09",
+   "2026-09-10",
+   "2026-09-11",
+   "2026-09-14",
+   "2026-09-15",
+   "2026-09-16",
+   "2026-09-17",
+   "2026-09-18",
+   "2026-09-21",
+   "2026-09-22",
+   "2026-09-23",
+   "2026-09-24",
+   "2026-09-25",
+   "2026-09-28",
+   "2026-09-29",
+   "2026-09-30",
+   "2026-10-01",
+   "2026-10-02",
+   "2026-10-05",
+   "2026-10-06",
+   "2026-10-07",
+   "2026-10-08",
+   "2026-10-09",
+   "2026-10-12",
+   "2026-10-13",
+   "2026-10-14",
+   "2026-10-15",
+   "2026-10-16",
+   "2026-10-19",
+   "2026-10-20",
+   "2026-10-21",
+   "2026-10-22",
+   "2026-10-23",
+   "2026-10-26",
+   "2026-10-27",
+   "2026-10-28",
+   "2026-10-29",
+   "2026-10-30",
+   "2026-11-02",
+   "2026-11-03",
+   "2026-11-04",
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-28",
+   "2026-12-29",
+   "2026-12-30",
+   "2026-12-31"
+  ],
+  "c": [
+   483.98,
+   485.92,
+   484.92,
+   486.85,
+   488.02,
+   487.71,
+   487.1,
+   487.48,
+   483.62,
+   472.94,
+   472.85,
+   478.51,
+   483.47,
+   478.11,
+   479.28,
+   477.18,
+   470.67,
+   459.38,
+   456.66,
+   459.86,
+   454.52,
+   444.11,
+   451.14,
+   465.95,
+   470.28,
+   480.58,
+   481.63,
+   433.5,
+   430.29,
+   423.37,
+   411.21,
+   414.19,
+   393.67,
+   401.14,
+   413.6,
+   413.27,
+   404.37,
+   401.84,
+   401.32,
+   396.86,
+   399.6,
+   398.46,
+   397.23,
+   384.47,
+   389.0,
+   400.6,
+   401.72,
+   392.74,
+   398.55,
+   403.93,
+   405.2,
+   410.68,
+   408.96,
+   409.41,
+   405.76,
+   404.88,
+   401.86,
+   395.55,
+   399.95,
+   399.41,
+   391.79,
+   389.02,
+   381.87,
+   383.0,
+   372.74,
+   371.04,
+   365.97,
+   356.77,
+   358.96,
+   370.17,
+   369.37,
+   373.46,
+   372.88,
+   372.29,
+   374.33,
+   373.07,
+   370.87,
+   384.37,
+   393.11,
+   411.22,
+   420.26,
+   422.79,
+   418.07,
+   424.16,
+   432.92,
+   415.75,
+   424.62,
+   424.82,
+   429.25,
+   424.46,
+   407.78,
+   414.44,
+   413.62,
+   411.38,
+   413.96,
+   420.77,
+   415.12,
+   412.66,
+   407.77,
+   405.21,
+   409.43,
+   421.92,
+   423.54,
+   417.42,
+   421.06,
+   419.09,
+   418.57,
+   416.03,
+   412.67,
+   426.99,
+   450.24,
+   460.52,
+   441.31,
+   427.34,
+   428.05,
+   416.67,
+   411.74,
+   403.41,
+   397.36,
+   390.34,
+   390.74,
+   399.76,
+   393.83,
+   378.91,
+   379.4,
+   367.34,
+   373.94,
+   365.46,
+   352.83,
+   372.97,
+   368.57,
+   373.02,
+   384.28,
+   390.49,
+   386.74,
+   388.84,
+   383.34,
+   384.36,
+   385.1,
+   390.99,
+   384.93,
+   395.63,
+   401.1,
+   393.82,
+   402.29,
+   397.75,
+   390.34,
+   381.58,
+   381.7,
+   389.1,
+   393.35,
+   390.54,
+   451.1,
+   464.72,
+   487.65,
+   492.81,
+   487.46,
+   499.86,
+   499.99,
+   506.06,
+   503.81,
+   492.43,
+   496.88,
+   495.4,
+   480.35,
+   481.63,
+   484.31,
+   481.15,
+   483.24,
+   487.31,
+   491.71,
+   496.37,
+   505.06,
+   513.53,
+   507.29,
+   501.02,
+   496.82,
+   510.12,
+   499.7,
+   493.95,
+   491.65,
+   492.44,
+   495.63,
+   505.41,
+   497.12,
+   490.3,
+   497.75,
+   493.78,
+   501.61,
+   498.0,
+   500.59,
+   497.93,
+   516.17,
+   509.22,
+   508.96,
+   512.9,
+   512.8,
+   517.53,
+   525.18,
+   529.3,
+   529.76,
+   522.61,
+   535.07,
+   541.15,
+   543.45,
+   533.69,
+   539.44,
+   529.05,
+   533.52,
+   531.87,
+   532.95,
+   521.08,
+   524.51,
+   532.6,
+   531.33,
+   531.01,
+   530.14,
+   521.91,
+   507.12,
+   520.99,
+   555.8,
+   535.93,
+   530.61,
+   545.18,
+   533.16,
+   521.13,
+   523.0,
+   523.88,
+   517.99,
+   506.24,
+   508.29,
+   498.3,
+   484.52,
+   492.5,
+   496.13,
+   489.93,
+   492.85,
+   487.2,
+   475.46,
+   476.54,
+   467.11,
+   450.0,
+   458.57,
+   476.88,
+   457.89,
+   441.6,
+   439.91,
+   428.19,
+   422.28,
+   422.29,
+   439.2,
+   452.15,
+   458.76,
+   458.91,
+   460.21,
+   466.63,
+   463.73,
+   461.84,
+   462.17,
+   457.31
+  ]
+ },
+ "history": [
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2026-12-28",
+   "median": 452.69,
+   "lo": 423.06,
+   "hi": 484.39,
+   "p_up": 51,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-01-21",
+   "median": 454.42,
+   "lo": 399.71,
+   "hi": 516.61,
+   "p_up": 52,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-03-23",
+   "median": 458.98,
+   "lo": 376.72,
+   "hi": 559.22,
+   "p_up": 54,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-06-23",
+   "median": 465.92,
+   "lo": 357.97,
+   "hi": 606.43,
+   "p_up": 56,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2027-12-21",
+   "median": 480.11,
+   "lo": 332.74,
+   "hi": 692.75,
+   "p_up": 58,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2028-12-18",
+   "median": 510.53,
+   "lo": 303.17,
+   "hi": 859.71,
+   "p_up": 62,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2029-12-18",
+   "median": 543.26,
+   "lo": 286.23,
+   "hi": 1031.08,
+   "p_up": 64,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-19T17:44:09+09:00",
+   "as_of": "2026-12-18",
+   "target": "2031-12-18",
+   "median": 615.15,
+   "lo": 268.29,
+   "hi": 1410.48,
+   "p_up": 68,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-04",
+   "median": 467.19,
+   "lo": 439.2,
+   "hi": 496.96,
+   "p_up": 51,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-01-27",
+   "median": 468.97,
+   "lo": 415.97,
+   "hi": 528.72,
+   "p_up": 52,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-03-30",
+   "median": 473.68,
+   "lo": 390.97,
+   "hi": 573.89,
+   "p_up": 54,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-06-29",
+   "median": 480.84,
+   "lo": 370.28,
+   "hi": 624.42,
+   "p_up": 56,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2027-12-28",
+   "median": 495.48,
+   "lo": 343.75,
+   "hi": 714.19,
+   "p_up": 58,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2028-12-22",
+   "median": 526.88,
+   "lo": 313.29,
+   "hi": 886.08,
+   "p_up": 62,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2029-12-24",
+   "median": 560.66,
+   "lo": 295.88,
+   "hi": 1062.39,
+   "p_up": 64,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-27T23:15:40+09:00",
+   "as_of": "2026-12-24",
+   "target": "2031-12-24",
+   "median": 634.85,
+   "lo": 277.46,
+   "hi": 1452.61,
+   "p_up": 68,
+   "reason": "기준 종가 452.15 → 466.63 반영, 중앙값 +3.2%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-05",
+   "median": 463.24,
+   "lo": 436.12,
+   "hi": 492.05,
+   "p_up": 51,
+   "reason": "기준 종가 466.63 → 462.69 반영, 중앙값 -0.8%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-01-28",
+   "median": 468.97,
+   "lo": 415.97,
+   "hi": 528.72,
+   "p_up": 52,
+   "reason": "변경 폭 -0.84%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-03-31",
+   "median": 473.68,
+   "lo": 390.97,
+   "hi": 573.89,
+   "p_up": 54,
+   "reason": "변경 폭 -0.84%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-06-30",
+   "median": 480.84,
+   "lo": 370.28,
+   "hi": 624.42,
+   "p_up": 56,
+   "reason": "변경 폭 -0.84%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2027-12-29",
+   "median": 495.48,
+   "lo": 343.75,
+   "hi": 714.19,
+   "p_up": 58,
+   "reason": "변경 폭 -0.84%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2028-12-28",
+   "median": 526.88,
+   "lo": 313.29,
+   "hi": 886.08,
+   "p_up": 62,
+   "reason": "변경 폭 -0.77%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2029-12-28",
+   "median": 560.66,
+   "lo": 295.88,
+   "hi": 1062.39,
+   "p_up": 64,
+   "reason": "변경 폭 -0.77%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-28T23:45:34+09:00",
+   "as_of": "2026-12-28",
+   "target": "2031-12-26",
+   "median": 634.85,
+   "lo": 277.46,
+   "hi": 1452.61,
+   "p_up": 68,
+   "reason": "변경 폭 -0.82%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 462.56,
+   "lo": 454.04,
+   "hi": 471.24,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2026-12-30",
+   "median": 462.67,
+   "lo": 450.56,
+   "hi": 475.1,
+   "p_up": 50,
+   "reason": "첫 예측"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 463.11,
+   "lo": 436.76,
+   "hi": 491.05,
+   "p_up": 51,
+   "reason": "기준 종가 462.69 → 462.56 반영, 중앙값 -0.0%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 468.97,
+   "lo": 415.97,
+   "hi": 528.72,
+   "p_up": 52,
+   "reason": "변경 폭 -0.87%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 473.68,
+   "lo": 390.97,
+   "hi": 573.89,
+   "p_up": 54,
+   "reason": "변경 폭 -0.87%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 480.84,
+   "lo": 370.28,
+   "hi": 624.42,
+   "p_up": 56,
+   "reason": "변경 폭 -0.87%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 495.48,
+   "lo": 343.75,
+   "hi": 714.19,
+   "p_up": 58,
+   "reason": "변경 폭 -0.87%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 526.88,
+   "lo": 313.29,
+   "hi": 886.08,
+   "p_up": 62,
+   "reason": "변경 폭 -0.80%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 560.66,
+   "lo": 295.88,
+   "hi": 1062.39,
+   "p_up": 64,
+   "reason": "변경 폭 -0.83%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T00:24:28+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 634.85,
+   "lo": 277.46,
+   "hi": 1452.61,
+   "p_up": 68,
+   "reason": "변경 폭 -0.85%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 465.08,
+   "lo": 439.26,
+   "hi": 492.43,
+   "p_up": 51,
+   "reason": "기준 종가 462.56 → 464.53 반영, 중앙값 +0.4%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 468.97,
+   "lo": 415.97,
+   "hi": 528.72,
+   "p_up": 52,
+   "reason": "변경 폭 -0.45%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 473.68,
+   "lo": 390.97,
+   "hi": 573.89,
+   "p_up": 54,
+   "reason": "변경 폭 -0.45%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 480.84,
+   "lo": 370.28,
+   "hi": 624.42,
+   "p_up": 56,
+   "reason": "변경 폭 -0.45%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 495.48,
+   "lo": 343.75,
+   "hi": 714.19,
+   "p_up": 58,
+   "reason": "변경 폭 -0.45%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 526.88,
+   "lo": 313.29,
+   "hi": 886.08,
+   "p_up": 62,
+   "reason": "변경 폭 -0.40%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 560.66,
+   "lo": 295.88,
+   "hi": 1062.39,
+   "p_up": 64,
+   "reason": "변경 폭 -0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-30T23:57:27+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 634.85,
+   "lo": 277.46,
+   "hi": 1452.61,
+   "p_up": 68,
+   "reason": "변경 폭 -0.43%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-06",
+   "median": 462.39,
+   "lo": 448.34,
+   "hi": 476.88,
+   "p_up": 51,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-01-29",
+   "median": 464.15,
+   "lo": 436.78,
+   "hi": 493.24,
+   "p_up": 52,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-04-01",
+   "median": 468.82,
+   "lo": 424.42,
+   "hi": 517.87,
+   "p_up": 54,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-07-01",
+   "median": 475.91,
+   "lo": 414.96,
+   "hi": 545.8,
+   "p_up": 70,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2027-12-30",
+   "median": 490.4,
+   "lo": 404.58,
+   "hi": 594.42,
+   "p_up": 69,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2028-12-29",
+   "median": 521.84,
+   "lo": 396.63,
+   "hi": 686.58,
+   "p_up": 71,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2029-12-28",
+   "median": 555.17,
+   "lo": 396.42,
+   "hi": 777.48,
+   "p_up": 71,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T00:54:45+09:00",
+   "as_of": "2026-12-29",
+   "target": "2031-12-29",
+   "median": 628.49,
+   "lo": 406.49,
+   "hi": 971.71,
+   "p_up": 71,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "open",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 462.17,
+   "lo": 457.67,
+   "hi": 466.71,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "close",
+   "stage": "잠정",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 462.28,
+   "lo": 456.06,
+   "hi": 468.59,
+   "p_up": 50,
+   "reason": "구간 기준을 80%에서 50%로 좁히고 상승 확률 산식을 바꿈 (오너 지시)"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-01-07",
+   "median": 462.72,
+   "lo": 449.04,
+   "hi": 476.81,
+   "p_up": 51,
+   "reason": "기준 종가 461.84 → 462.17 반영, 중앙값 +0.1%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-02-01",
+   "median": 464.15,
+   "lo": 436.78,
+   "hi": 493.24,
+   "p_up": 52,
+   "reason": "변경 폭 +0.07%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-04-02",
+   "median": 468.82,
+   "lo": 424.42,
+   "hi": 517.87,
+   "p_up": 54,
+   "reason": "변경 폭 +0.07%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-07-02",
+   "median": 475.91,
+   "lo": 414.96,
+   "hi": 545.8,
+   "p_up": 70,
+   "reason": "변경 폭 +0.07%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2026-12-31T15:47:11+09:00",
+   "as_of": "2026-12-30",
+   "target": "2027-12-31",
+   "median": 494.73,
+   "lo": 408.15,
+   "hi": 599.67,
+   "p_up": 70,
+   "reason": "변경 폭 +0.07%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2028-12-29",
+   "median": 521.84,
+   "lo": 396.63,
+   "hi": 686.58,
+   "p_up": 71,
+   "reason": "변경 폭 +0.05%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2029-12-28",
+   "median": 555.17,
+   "lo": 396.42,
+   "hi": 777.48,
+   "p_up": 71,
+   "reason": "변경 폭 +0.05%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2026-12-31T08:30:50+09:00",
+   "as_of": "2026-12-30",
+   "target": "2031-12-30",
+   "median": 628.49,
+   "lo": 406.49,
+   "hi": 971.71,
+   "p_up": 71,
+   "reason": "변경 폭 +0.07%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "open",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 462.17,
+   "lo": 457.67,
+   "hi": 466.71,
+   "p_up": 50,
+   "reason": "기준 종가 462.17 → 462.17 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "장전 확정",
+   "issued_at": "2026-12-31T20:35:24+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 462.28,
+   "lo": 456.06,
+   "hi": 468.59,
+   "p_up": 50,
+   "reason": "기준 종가 462.17 → 462.17 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "open",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 462.17,
+   "lo": 457.67,
+   "hi": 466.71,
+   "p_up": 50,
+   "reason": "기준 종가 462.17 → 462.17 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "close",
+   "stage": "지각",
+   "issued_at": "2026-12-31T23:15:23+09:00",
+   "as_of": "2026-12-30",
+   "target": "2026-12-31",
+   "median": 462.28,
+   "lo": 456.06,
+   "hi": 468.59,
+   "p_up": 50,
+   "reason": "기준 종가 462.17 → 462.17 반영, 중앙값 +0.0%"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 457.85,
+   "lo": 444.59,
+   "hi": 471.52,
+   "p_up": 51,
+   "reason": "기준 종가 462.17 → 457.31 반영, 중앙값 -1.1%"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 464.15,
+   "lo": 436.78,
+   "hi": 493.24,
+   "p_up": 52,
+   "reason": "변경 폭 -0.98%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 469.37,
+   "lo": 424.92,
+   "hi": 518.48,
+   "p_up": 54,
+   "reason": "변경 폭 -0.98%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 475.91,
+   "lo": 414.96,
+   "hi": 545.8,
+   "p_up": 70,
+   "reason": "변경 폭 -0.98%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 499.27,
+   "lo": 411.9,
+   "hi": 605.17,
+   "p_up": 71,
+   "reason": "변경 폭 -0.98%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 516.48,
+   "lo": 392.85,
+   "hi": 679.0,
+   "p_up": 71,
+   "reason": "기준 종가 462.17 → 457.31 반영, 중앙값 -1.0%"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 549.59,
+   "lo": 392.64,
+   "hi": 769.28,
+   "p_up": 71,
+   "reason": "기준 종가 462.17 → 457.31 반영, 중앙값 -1.0%"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-01T06:10:19+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 628.49,
+   "lo": 406.49,
+   "hi": 971.71,
+   "p_up": 71,
+   "reason": "변경 폭 -0.98%가 안정화 기준(±1%) 미만이라 직전 수치 유지"
+  },
+  {
+   "hz": "1w",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-01-08",
+   "median": 457.89,
+   "lo": 450.26,
+   "hi": 465.65,
+   "p_up": 51,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "1m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-02-02",
+   "median": 459.75,
+   "lo": 444.58,
+   "hi": 475.44,
+   "p_up": 52,
+   "reason": "종목팀 의견 4건을 반영해 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "3m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-04-05",
+   "median": 464.22,
+   "lo": 438.9,
+   "hi": 491.0,
+   "p_up": 54,
+   "reason": "종목팀 의견 3건을 반영해 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "6m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2027-07-06",
+   "median": 471.38,
+   "lo": 436.01,
+   "hi": 509.61,
+   "p_up": 70,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측과 같게 봄"
+  },
+  {
+   "hz": "12m",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-01-03",
+   "median": 486.03,
+   "lo": 435.5,
+   "hi": 542.43,
+   "p_up": 69,
+   "reason": "종목팀 의견 3건을 반영해 기준 예측 485.59에서 +0.1% 옮김"
+  },
+  {
+   "hz": "2y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2028-12-29",
+   "median": 516.95,
+   "lo": 442.15,
+   "hi": 604.4,
+   "p_up": 71,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 516.48에서 +0.1% 옮김"
+  },
+  {
+   "hz": "3y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2029-12-31",
+   "median": 550.09,
+   "lo": 453.94,
+   "hi": 666.6,
+   "p_up": 71,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 549.59에서 +0.1% 옮김"
+  },
+  {
+   "hz": "5y",
+   "stage": "정기",
+   "issued_at": "2027-01-02T11:45:22+09:00",
+   "as_of": "2026-12-31",
+   "target": "2031-12-31",
+   "median": 622.88,
+   "lo": 485.72,
+   "hi": 798.77,
+   "p_up": 71,
+   "reason": "앞뒤 기간의 의견을 이어 기준 예측 622.32에서 +0.1% 옮김"
+  }
+ ],
+ "track": {
+  "open": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 0.78,
+   "rw_mae": 0.78,
+   "skill": 0.0,
+   "hit": 52.6,
+   "cover": 46.2,
+   "cover10": 17.2,
+   "cover5": 11.0,
+   "near5": 96.2,
+   "near10": 99.0,
+   "near20": 99.8,
+   "near30": 100.0,
+   "say5": 96.3,
+   "say10": 99.0,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 0.384,
+   "enough": true
+  },
+  "close": {
+   "n": 500,
+   "n_eff": 500.0,
+   "mae": 1.28,
+   "rw_mae": 1.28,
+   "skill": 0.0,
+   "hit": 51.6,
+   "cover": 38.4,
+   "cover10": 14.6,
+   "cover5": 7.6,
+   "near5": 87.0,
+   "near10": 98.4,
+   "near20": 99.4,
+   "near30": 99.8,
+   "say5": 84.2,
+   "say10": 97.8,
+   "say20": 99.0,
+   "say30": 99.0,
+   "pin": 0.621,
+   "enough": true
+  },
+  "1w": {
+   "n": 496,
+   "n_eff": 99.2,
+   "mae": 3.09,
+   "rw_mae": 3.1,
+   "skill": 0.0,
+   "hit": 53.4,
+   "cover": 34.1,
+   "cover10": 13.7,
+   "cover5": 7.1,
+   "near5": 55.2,
+   "near10": 81.5,
+   "near20": 96.8,
+   "near30": 99.0,
+   "say5": 50.5,
+   "say10": 80.3,
+   "say20": 97.1,
+   "say30": 98.9,
+   "pin": 1.491,
+   "enough": true
+  },
+  "1m": {
+   "n": 480,
+   "n_eff": 22.9,
+   "mae": 6.95,
+   "rw_mae": 6.87,
+   "skill": -0.011,
+   "hit": 46.7,
+   "cover": 29.6,
+   "cover10": 10.0,
+   "cover5": 4.8,
+   "near5": 25.0,
+   "near10": 47.1,
+   "near20": 77.7,
+   "near30": 87.3,
+   "say5": 25.8,
+   "say10": 48.6,
+   "say20": 79.7,
+   "say30": 93.3,
+   "pin": 3.327,
+   "enough": false
+  },
+  "3m": {
+   "n": 438,
+   "n_eff": 7.0,
+   "mae": 12.69,
+   "rw_mae": 12.6,
+   "skill": -0.007,
+   "hit": 55.3,
+   "cover": 29.2,
+   "cover10": 7.5,
+   "cover5": 3.0,
+   "near5": 11.4,
+   "near10": 26.5,
+   "near20": 49.1,
+   "near30": 62.6,
+   "say5": 14.8,
+   "say10": 29.0,
+   "say20": 54.3,
+   "say30": 73.4,
+   "pin": 6.046,
+   "enough": false
+  },
+  "6m": {
+   "n": 375,
+   "n_eff": 3.0,
+   "mae": 19.95,
+   "rw_mae": 19.83,
+   "skill": -0.006,
+   "hit": 58.7,
+   "cover": 11.2,
+   "cover10": 3.7,
+   "cover5": 1.6,
+   "near5": 3.7,
+   "near10": 9.6,
+   "near20": 17.1,
+   "near30": 25.3,
+   "say5": 10.5,
+   "say10": 20.8,
+   "say20": 40.3,
+   "say30": 57.4,
+   "pin": 9.384,
+   "enough": false
+  },
+  "12m": {
+   "n": 249,
+   "n_eff": 1.0,
+   "mae": 11.99,
+   "rw_mae": 8.08,
+   "skill": -0.483,
+   "hit": 36.5,
+   "cover": 61.4,
+   "cover10": 20.1,
+   "cover5": 8.0,
+   "near5": 11.6,
+   "near10": 27.3,
+   "near20": 61.0,
+   "near30": 82.7,
+   "say5": 7.4,
+   "say10": 14.6,
+   "say20": 28.7,
+   "say30": 42.0,
+   "pin": 6.055,
+   "enough": false
+  }
+ },
+ "sources": [
+  {
+   "n": 1,
+   "name": "Yahoo Finance 일봉",
+   "url": "https://finance.yahoo.com/quote/MSFT/history"
+  }
+ ],
+ "disclaimer": "AURUM의 예측은 AI가 만든 확률적 추정이며 투자 권유가 아닙니다. 투자 판단과 책임은 이용자에게 있습니다."
+}

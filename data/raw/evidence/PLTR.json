@@ -1,0 +1,650 @@
+{
+ "at": "2027-01-02T11:11+09:00",
+ "fin": {
+  "quarterlyCashAndCashEquivalents": [
+   [
+    "2025-09-30",
+    1615967000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1423796000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    2291631000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    2030047000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    3619414000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyCapitalExpenditure": [
+   [
+    "2025-09-30",
+    -6792000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    -13272000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    -7401000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    -14554000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    -8014000.0,
+    "USD"
+   ]
+  ],
+  "annualCashAndCashEquivalents": [
+   [
+    "2022-12-31",
+    2598540000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    831047000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    2098524000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1423796000.0,
+    "USD"
+   ]
+  ],
+  "annualOperatingCashFlow": [
+   [
+    "2022-12-31",
+    223737000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    712183000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    1153865000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    2134473000.0,
+    "USD"
+   ]
+  ],
+  "annualResearchAndDevelopment": [
+   [
+    "2022-12-31",
+    359679000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    404624000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    507878000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    557677000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyOperatingCashFlow": [
+   [
+    "2025-09-30",
+    507664000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    777295000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    899165000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1216167000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    1204570000.0,
+    "USD"
+   ]
+  ],
+  "annualTotalDebt": [
+   [
+    "2022-12-31",
+    249404000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    229392000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    239219000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    229338000.0,
+    "USD"
+   ]
+  ],
+  "annualOperatingIncome": [
+   [
+    "2022-12-31",
+    -161201000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    119966000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    310403000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1414015000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyTotalDebt": [
+   [
+    "2025-09-30",
+    235436000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    229338000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    211977000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    211400000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    225267000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyResearchAndDevelopment": [
+   [
+    "2025-09-30",
+    144191000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    143554000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    160981000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    192513000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    219720000.0,
+    "USD"
+   ]
+  ],
+  "annualOperatingRevenue": [
+   [
+    "2022-12-31",
+    1905871000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    2225012000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    2865507000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    4475446000.0,
+    "USD"
+   ]
+  ],
+  "annualCapitalExpenditure": [
+   [
+    "2022-12-31",
+    -40027000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    -15114000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    -12634000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    -33882000.0,
+    "USD"
+   ]
+  ],
+  "annualAccountsReceivable": [
+   [
+    "2022-12-31",
+    258346000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    364784000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    575048000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1042065000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyFreeCashFlow": [
+   [
+    "2025-09-30",
+    500872000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    764023000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    891764000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1201613000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    1196556000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyGrossProfit": [
+   [
+    "2025-09-30",
+    973785000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1190836000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    1416785000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1638594000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    1930125000.0,
+    "USD"
+   ]
+  ],
+  "annualFreeCashFlow": [
+   [
+    "2022-12-31",
+    183710000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    697069000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    1141231000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    2100591000.0,
+    "USD"
+   ]
+  ],
+  "annualRepurchaseOfCapitalStock": [
+   [
+    "2022-12-31",
+    0.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    0.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    -64196000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    -74985000.0,
+    "USD"
+   ]
+  ],
+  "annualNetIncome": [
+   [
+    "2022-12-31",
+    -373705000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    209825000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    462190000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1625033000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyRepurchaseOfCapitalStock": [
+   [
+    "2025-06-30",
+    -18596000.0,
+    "USD"
+   ],
+   [
+    "2025-09-30",
+    -19195000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    -19196000.0,
+    "USD"
+   ]
+  ],
+  "annualGrossProfit": [
+   [
+    "2022-12-31",
+    1497322000.0,
+    "USD"
+   ],
+   [
+    "2023-12-31",
+    1793907000.0,
+    "USD"
+   ],
+   [
+    "2024-12-31",
+    2299517000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    3686269000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyAccountsReceivable": [
+   [
+    "2025-09-30",
+    1005910000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1042065000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    1405588000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1485249000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    1883498000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyNetIncome": [
+   [
+    "2025-09-30",
+    475599000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    608676000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    870527000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1061890000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    1128012000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyOperatingIncome": [
+   [
+    "2025-09-30",
+    393256000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    575394000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    753998000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    912004000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    1084845000.0,
+    "USD"
+   ]
+  ],
+  "quarterlyOperatingRevenue": [
+   [
+    "2025-09-30",
+    1181092000.0,
+    "USD"
+   ],
+   [
+    "2025-12-31",
+    1406802000.0,
+    "USD"
+   ],
+   [
+    "2026-03-31",
+    1632583000.0,
+    "USD"
+   ],
+   [
+    "2026-06-30",
+    1935464000.0,
+    "USD"
+   ],
+   [
+    "2026-09-30",
+    2313411000.0,
+    "USD"
+   ]
+  ]
+ },
+ "news": {
+  "오너 활동": {
+   "n": 3,
+   "links": [
+    {
+     "at": "2026-12-30T18:29+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSi12ZjZHcF91ZG9CVVdrMTd1OFdUOXhuVHVfdFJYMWROMjhSTXpsV1NJeWVSQjBuTTY3SGxYWkFNQ0VUUkdSV01iZzlxZV9PTmtXZ3dKSHpGZm0wV19zYUEyZW1VdXZkQVFxUEYwXzd4SkF4RV9CR1hpTEtyVERoX2NaSzUzQjI4RnBmaUR3SmNfOTBoR1lv?oc=5"
+    },
+    {
+     "at": "2026-12-24T15:27+00:00",
+     "source": "24/7 Wall St.",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZTNwSHMzdzVfdUVSQ2xxUVhUdEtVSUdxa2FDcFRlWTdfd0EwVDhYa0RkV2ZaRE83SWZHcWs5V19CcFdGWEZjQ0trV19tRG1odmdscW1Sd2ZDZWJDbkpmNVZDazA5TG9YM19NdmZXY1J0MzBKTmIwb3o5SnBFV2Z0d2VlblljVGJQTDJ5N2R6NnFtVEFMYm5iODIwMkZoU24wbHJCeU1ER1FNMHV3dU1hT2wyaTQ?oc=5"
+    },
+    {
+     "at": "2026-12-21T08:00+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSlN0clVxNTM0bG9CWDJoNXlGVmxFU1hRVmUyeVZkQVBvZXhYZXFxVUVMbEZSRllYMlIxWWt2N1haM01mSzl1a011TG9WUjBJbS1UR3JEZzNLd3g2SFd0S1hLRk5feUJpeFFOVmo4OUxqZjU1MG5ydTcwazFUTU1QT3JLV091dUI4ZUNmdE9oblJQdzd3QjJudEtFTTRCNHpZdUE?oc=5"
+    }
+   ]
+  },
+  "실적·가이던스": {
+   "n": 8,
+   "links": [
+    {
+     "at": "2027-01-01T12:07+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOElEUDhvODNhankyTzk1X2YwMmx4QVgyM2U4Vk04dks5LXlmQW9aTUpUMW13Tmh2Q1p4MTA4ekpWTzUyU1FuZVF6MVhfSVRvOGoxWFYyU3BzeTBXNXZTMW43WjUzcXBsZS1LU0lYeUo0SjMxMmt2YTE3ZWpscjR0WWwwNGR2MDM3N1Vzd0stU0ZXd3RtREdQaWdYZ21aWFU?oc=5"
+    },
+    {
+     "at": "2026-12-31T15:00+00:00",
+     "source": "The Globe and Mail",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOaE5QYWJIVmtVUzIydGFBQUVNSEF0VGd0QmE3N20yMk50d2ZFaWRDZlpUMTZDTTJybi1fZ3FTc25md1EtZGZ3alozTE9FTDdadGtUQ2N1cU9EaXNfdDUzMnd4MmxiMEIzUGlwV2ZrcW5nODVfTFFCYnM4aVNHTC1qWGFEU3dCYklaM2dKV0xJMXFTc0tuSHJrWGd2S0U1YzhwR0Jucy1rd2JlXzEwVXNXNGZVOG4zY0NGbGdSekMwZmJxRDRzR1BqLWJKc3ByY254cDI0UTBTNTIxbG83Zk9FeG5OcmxhdDZpcm9reHl3?oc=5"
+    },
+    {
+     "at": "2026-12-31T14:42+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPVkE4SmozcVJpVUNfOUJHV1d5VGxiTGpGMEFndVdwUmRDZWdkZnJfOVhFLWZCNG9uU1VQRzFkSlM4eUxpYUZabDJleE5PNG9PN05RbTdHUHBQckw5Yndqeng1RUdzcWJ1Mm5fNnYwT2VzQmlieEkwNm1IY3lWNG54aGVTSjBmazBhTEUxVnhUY3JBZ3QwR2U5NG8tWFpWck84?oc=5"
+    }
+   ]
+  },
+  "신기술·산업": {
+   "n": 17,
+   "links": [
+    {
+     "at": "2026-12-31T21:26+00:00",
+     "source": "Stocks Down Under",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5saDRRQzdRNDhsQl9nUVdjY2pPT2hpb21seGZORmJ5aExnd2dmenppYkp1anNEaGlLd1h6c21zd25GZDJDRV9kLWloSTVvSzhZT2YxSEk1ZXJOcUFqZjlZRWduNXZabWpadGdIMkczaE9SdUtKNW9mdWcybw?oc=5"
+    },
+    {
+     "at": "2026-12-31T10:05+00:00",
+     "source": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVGxtTU93a2dGTVBvSEFHRkV1ZzdnRWFwWlZGM0Njam1vVFMxY3pFTnczNlYwV2lpMGc3bFFYSHNnWU9VeGZTV1U4MlVuOWE0VzNUYm9WNzNyclBZb3lMTGZpX3htY3d6QTRsb1pJNlJjQk5zSWRVZzhXRmcxNXJDQ2d0Z0tpRDZUQU9wS2xPc3lmMk1lclZtSHcyWQ?oc=5"
+    },
+    {
+     "at": "2026-12-31T08:15+00:00",
+     "source": "Moomoo",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOeDRKeHpEQWhjM0xEUFJhd2pFSmRTN05GLW14LTVQYzdnVWRaaUtWT0Vad1VBWDBlcC12dWg1ZGFlVkNKekdfM3FQSjc1VE9EQUhhdU81a09McXFtLUFrUjhEeUdaV3RwbVhjcDRGU05CR2paSVc1MF9zdEt6LVB5b1JVRmdFdVNOdHVCaWI2elJIMzZNai1qeEFlT3pjWUxMVUdneWJn?oc=5"
+    }
+   ]
+  },
+  "규제·소송": {
+   "n": 0,
+   "links": []
+  }
+ },
+ "news_n": 100
+}

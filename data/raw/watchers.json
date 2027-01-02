@@ -1,0 +1,169 @@
+{
+ "at": "2027-01-02T23:03:13+09:00",
+ "sites": [
+  {
+   "name": "자산시장 종합 관측소",
+   "url": "https://anduli0.github.io/market-watcher/",
+   "ok": true,
+   "as_of": "2027-01-02T21:00"
+  },
+  {
+   "name": "미국 증시 관측소",
+   "url": "https://anduli0.github.io/us-watcher/",
+   "ok": true,
+   "as_of": "2027-01-02T10:36"
+  },
+  {
+   "name": "럭셔리 관측소",
+   "url": "https://anduli0.github.io/gucci-intel-site/",
+   "ok": true,
+   "as_of": "2027-01-02"
+  },
+  {
+   "name": "금리 관측소",
+   "url": "https://anduli0.github.io/fed-watcher/",
+   "ok": true,
+   "via": "자산시장 종합 관측소"
+  },
+  {
+   "name": "환율 관측소",
+   "url": "https://krw-watcher.onrender.com/",
+   "ok": true,
+   "via": "자산시장 종합 관측소"
+  },
+  {
+   "name": "한국 증시 관측소",
+   "url": "https://anduli0.github.io/kospi-watcher/",
+   "ok": true,
+   "via": "자산시장 종합 관측소"
+  }
+ ],
+ "regime": {
+  "name": "경기침체 위험",
+  "confidence": 70,
+  "headline": "위험회피 우위 — 원화 현금·금·현금 등 방어자산 비중 확대"
+ },
+ "signals": [
+  {
+   "watcher": "FED_WATCHER",
+   "target": "US_POLICY_RATE_PATH",
+   "hz": "6M",
+   "dir": "UP",
+   "confidence": 97,
+   "move": "50.0",
+   "unit": "BPS"
+  },
+  {
+   "watcher": "FED_WATCHER",
+   "target": "US_POLICY_RATE_PATH",
+   "hz": "12M",
+   "dir": "UP",
+   "confidence": 96,
+   "move": "50.0",
+   "unit": "BPS"
+  },
+  {
+   "watcher": "FED_WATCHER",
+   "target": "US_POLICY_RATE_PATH",
+   "hz": "3Y",
+   "dir": "NEUTRAL",
+   "confidence": 0,
+   "move": "0.0",
+   "unit": "BPS"
+  },
+  {
+   "watcher": "FED_WATCHER",
+   "target": "US_POLICY_RATE_PATH",
+   "hz": "10Y",
+   "dir": "NEUTRAL",
+   "confidence": 0,
+   "move": "0.0",
+   "unit": "BPS"
+  },
+  {
+   "watcher": "KRW_WATCHER",
+   "target": "USD_KRW",
+   "hz": "1W",
+   "dir": "NEUTRAL",
+   "confidence": 51,
+   "move": "5.0",
+   "unit": "KRW"
+  },
+  {
+   "watcher": "KRW_WATCHER",
+   "target": "USD_KRW",
+   "hz": "1M",
+   "dir": "NEUTRAL",
+   "confidence": 59,
+   "move": "5.0",
+   "unit": "KRW"
+  },
+  {
+   "watcher": "KRW_WATCHER",
+   "target": "USD_KRW",
+   "hz": "3M",
+   "dir": "DOWN",
+   "confidence": 23,
+   "move": "-50.0",
+   "unit": "KRW"
+  },
+  {
+   "watcher": "KRW_WATCHER",
+   "target": "USD_KRW",
+   "hz": "12M",
+   "dir": "NEUTRAL",
+   "confidence": 43,
+   "move": "-5.0",
+   "unit": "KRW"
+  },
+  {
+   "watcher": "KOSPI_WATCHER",
+   "target": "KOSPI200",
+   "hz": "D5",
+   "dir": "NEUTRAL",
+   "confidence": 46,
+   "move": null,
+   "unit": null
+  },
+  {
+   "watcher": "US_WATCHER",
+   "target": "US_EQUITY",
+   "hz": "NOWCAST",
+   "dir": "DOWN",
+   "confidence": 47,
+   "move": "-35.7",
+   "unit": "SCORE"
+  }
+ ],
+ "us": {
+  "score": -35.7,
+  "regime": "구조적 약세",
+  "confidence": 47
+ },
+ "luxury": {
+  "date": "2027-01-02",
+  "groups": {
+   "Beauty": 11,
+   "Gucci": 7,
+   "Hermes-Chanel": 8,
+   "Independents": 10,
+   "Jewelry": 8,
+   "Kering": 10,
+   "LVMH": 8
+  },
+  "brands": [
+   "Balenciaga",
+   "Bottega Veneta",
+   "Brunello Cucinelli",
+   "Burberry",
+   "Cartier",
+   "Celine",
+   "Chanel",
+   "De Beers (A Diamond Is Forever)",
+   "Dior",
+   "Dior Beauty",
+   "Emporio Armani",
+   "Extrait de parfum (category)"
+  ]
+ }
+}
