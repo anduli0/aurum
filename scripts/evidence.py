@@ -237,7 +237,7 @@ def series(s):
     led = house.latest(s["ticker"])
     hz = [(lab, led[k]) for k, lab in (("1m", "1개월"), ("3m", "3개월"), ("6m", "6개월"), ("12m", "12개월")) if k in led]
     if len(hz) > 1:
-        line("범위", f"기간별 목표가와 ±10% 가격 ({UNIT.get(s['currency'], s['currency'])})", [f"{a} {quant.near(r)['10'][0]:.2f}~{r['median']:.2f}~{quant.near(r)['10'][1]:.2f}" for a, r in hz], "AURUM 예측 원장", f"가운데 점이 목표가이고 막대는 그 ±10%다. 실제 가격이 막대 안에서 끝날 확률은 " + ", ".join(f"{a} {quant.near(r)['10'][2]}%" for a, r in hz) + "로 본다. 기간이 길수록 모르는 것이 많아 낮아진다.")
+        line("범위", f"기간별 목표가와 ±10% 가격 ({UNIT.get(s['currency'], s['currency'])})", [f"{a} {quant.near(r)['20'][0]:.2f}~{r['median']:.2f}~{quant.near(r)['20'][1]:.2f}" for a, r in hz], "AURUM 예측 원장", f"가운데 점이 목표가이고 막대는 그 ±10%다. 실제 가격이 막대 안에서 끝날 확률은 " + ", ".join(f"{a} {quant.near(r)['10'][2]}%" for a, r in hz) + "로 본다. 기간이 길수록 모르는 것이 많아 낮아진다.")
     desk = [x for x in read_json(COMPANY / "universe.json")["stocks"] if x["desk"] == s["desk"]]
     p = [(x["name"], (house.latest(x["ticker"]).get("12m") or {}).get("p_up")) for x in desk]
     p = sorted(((a, b) for a, b in p if b is not None), key=lambda x: -x[1])

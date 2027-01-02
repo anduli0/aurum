@@ -2,6 +2,7 @@
 import pathlib
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 import house
@@ -93,7 +94,7 @@ class TargetTest(unittest.TestCase):
         self.assertIn("| 12개월 후 | $112.50 | +12.5% | 61% |\n산식은 $102.00다.", y)
 
     def test_limit_and_no_views(self):
-        self.assertAlmostEqual(self.issue({("X", "12m"): [self.v("a", 390)]})[1]["12m"]["median"], 102 * 2.718281828 ** .3, places=1)  # 한도는 1 시그마
+        self.assertAlmostEqual(self.issue({("X", "12m"): [self.v("a", 390)]})[1]["12m"]["median"], 102 * 2.718281828 ** .75, places=1)  # 산식에서 2.5 시그마보다 먼 값만 거른다
         n, L = self.issue({})
         self.assertEqual((n, L["12m"]["median"]), (0, 102.0))
 
@@ -323,6 +324,38 @@ class RemarkFitTest(unittest.TestCase):
         self.assertIn("줄", c["comments"][0]["text"])
         quant = next(x for x in remarks.TOPIC if __import__("re").search(x[0], "퀀트팀 직원 4명 채용"))
         self.assertFalse([a for v in quant[2].values() for a, _ in v if "줄이" in a or "옆자리" in a])
+
+class SkillTest(unittest.TestCase):
+    """누구의 눈이 맞았는지 배운다: 적으면 조금만, 쌓이면 더. 한도는 0.5~1.8배."""
+    def test_learning(self):
+        import house
+        win = [{"id": "a", "driver": "사업·기술", "gain": .5, "in5": 1, "base5": 0, "in20": 1, "base20": 0}]
+        lose = [{"id": "b", "driver": "위험", "gain": -.5, "in5": 0, "base5": 1, "in20": 0, "base20": 1}]
+        few, many = house.skill(win + lose, "id"), house.skill((win + lose) * 30, "id")
+        self.assertTrue(1 < few["a"] < 1.3 and .7 < few["b"] < 1)
+        self.assertEqual((many["a"], many["b"]), (1.8, .5))
+        self.assertGreater(house.skill(win * 10, "driver")["사업·기술"], 1.4)
+
+
+class PatientTest(unittest.TestCase):
+    def test_retry_busy_not_blocked(self):
+        import urllib.error
+        import feeds
+        n = []
+        def busy():
+            n.append(1)
+            if len(n) < 3:
+                raise urllib.error.HTTPError("u", 503, "busy", {}, None)
+            return "ok"
+        def blocked():
+            n.append(1)
+            raise urllib.error.HTTPError("u", 403, "no", {}, None)
+        with mock.patch.object(feeds.time, "sleep"):
+            self.assertEqual((feeds.patient(busy), len(n)), ("ok", 3))
+            n.clear()
+            self.assertRaises(urllib.error.HTTPError, feeds.patient, blocked)
+            self.assertEqual(len(n), 1)  # 막는 곳은 다시 두드리지 않는다
+
 
 if __name__ == "__main__":
     unittest.main()

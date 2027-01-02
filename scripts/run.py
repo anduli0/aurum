@@ -69,7 +69,7 @@ def main(offline=False):
         real.append(events.ev(s.isoformat(timespec="minutes"), "work_start", actor, room, f"{name} 시작합니다.",
                               run_t=s.isoformat(timespec="seconds"), dur=3))
         real.append(events.ev(e_.isoformat(timespec="minutes"), "work_done" if ok else "alert", actor, room,
-                              f"{name} {'끝났습니다' if ok else '실패했습니다'}.", run_t=e_.isoformat(timespec="seconds")))
+                              f"{name} 끝났습니다." if ok else f"{name}: 상대 서버가 혼잡해 이번에는 받지 못했습니다. 앞서 받은 자료를 쓰고 곧 다시 받겠습니다." if re.search(r"429|50\d|timed out|혼잡", res) else f"{name} 실패했습니다.", run_t=e_.isoformat(timespec="seconds")))
         return res if ok else None
 
     col, extra = None, {}
@@ -223,7 +223,7 @@ def quant_report(t0, stocks, bt):
     body = f"""핵심 요약: 오늘 기준 예측에서 12개월 상승 확률이 가장 높은 종목은 {top[0]['name']}({top[0]['ticker']}) {top[1]['p_up']}%, 가장 낮은 종목은 {bot[0]['name']}({bot[0]['ticker']}) {bot[1]['p_up']}%다 [1]. 이 차이는 두 가지에서 나온다. 하나는 그 종목이 과거 12개월 단위로 실제로 오른 빈도이고, 다른 하나는 변동성의 크기다. 종목팀의 의견은 들어가지 않은 값이며, 의견을 얹은 회사 목표가는 종목 노트와 데일리에 싣는다.
 
 ## 1. 크게 흔들려 맞히기 어려운 종목은 {vol[0][0]['name']}, {vol[1][0]['name']}, {vol[2][0]['name']} 순이다
-{vol[0][0]['name']}의 1개월 목표가는 {fmt_price(vol[0][2]['median'], vol[0][0]['currency'])}이고, 실제 가격이 그 ±10%인 {fmt_price(quant.near(vol[0][2])['10'][0], vol[0][0]['currency'])}~{fmt_price(quant.near(vol[0][2])['10'][1], vol[0][0]['currency'])} 안에서 끝날 확률은 {quant.near(vol[0][2])['10'][2]}%다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 흔들림을 1.5배 크게 잡은 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
+{vol[0][0]['name']}의 1개월 목표가는 {fmt_price(vol[0][2]['median'], vol[0][0]['currency'])}이고, 실제 가격이 그 ±10%인 {fmt_price(quant.near(vol[0][2])['20'][0], vol[0][0]['currency'])}~{fmt_price(quant.near(vol[0][2])['20'][1], vol[0][0]['currency'])} 안에서 끝날 확률은 {quant.near(vol[0][2])['20'][2]}%다 [1]. 이에 이 종목들은 같은 크기의 가격 변화가 생겨도 예측 변경으로 이어지는 문턱이 높다. 다만 상장 초기 종목은 이력이 짧아 특례로 흔들림을 1.5배 크게 잡은 값이므로, 변동성 자체가 그만큼 크다고 단정할 수 없다.
 
 ## 2. 소급 산출 기준으로 기준선을 이긴 기간은 {', '.join(win) or '없다'}
 과거 약 500거래일 동안 매일 그날까지의 자료만으로 기준 예측을 냈다고 가정하고 채점했다 [1]. 기준선(어제 종가 그대로)보다 오차가 컸던 기간은 {', '.join(lose) or '없다'}다. 물론 이것은 애널리스트 조정이 없는 기준 예측의 성적이며, 단기 기간에서 기준선과 거의 같은 값이 나오는 것은 설계상 당연하다. 본 분석의 판단은 기준 예측이 "의견 없는 상태"의 출발점으로 제 역할을 하고 있다는 것이다.
@@ -232,7 +232,7 @@ def quant_report(t0, stocks, bt):
 {('미국 정규장은 오늘 휴장이다. 이에 미국 종목의 오늘 시가·종가 예측은 내지 않았다.' if us_open is None else '미국 20종목의 오늘 시가·종가 예측을 원장에 기록했다. 개장 15분 전 이후에 기록된 것은 지각으로 표시하고 채점에서 뺀다.')}
 
 ## 주석
-- 목표가 ±10%: 목표가보다 10% 싼 값부터 10% 비싼 값까지. 그 안에서 끝날 확률은 그 종목이 평소 얼마나 흔들리는지로 셈한다. ±5%와 ±30%도 같다.
+- 목표가 ±10%: 목표가보다 10% 싼 값부터 10% 비싼 값까지. 그 안에서 끝날 확률은 그 종목이 평소 얼마나 흔들리는지로 셈한다. 다른 폭도 같다.
 - EWMA 변동성: 최근 수익률에 큰 가중을 두는 변동성 추정(감쇠 0.94).
 - 스킬 점수: 1 − (AURUM 오차 ÷ 기준선 오차). 0보다 크면 기준선보다 낫다.
 
@@ -267,16 +267,16 @@ def export(t0, uni, scores, bt, notes, log, col, real):
         today = t0.date()
         hz_out = []
         for hz, label, _, years in HORIZONS:
-            f = latest.get(hz)
+            f, label = latest.get(hz), {"open": "시가 예측", "close": "종가 예측"}.get(hz, label)  # 이미 나온 값과 헷갈리지 않게
             if f and hz in ("open", "close") and f["target"] < today.isoformat() and f["key"] not in sc:
                 f = None  # 지난 장의 예측을 오늘 것처럼 보이지 않는다
             if not f:
                 hz_out.append({"hz": hz, "label": label, "status": notes.get(s["ticker"], {}).get(hz, "산출 불가")})
                 continue
             st = "채점 완료" if f["key"] in sc else ("지각" if f["stage"] == "지각" else ("미성숙" if years else "진행 중"))
-            hz_out.append({**{k: f[k] for k in ("hz", "label", "stage", "issued_at", "as_of", "target", "base", "median", "lo",
+            hz_out.append({"label": label, **{k: f[k] for k in ("hz", "stage", "issued_at", "as_of", "target", "base", "median", "lo",
                                                 "hi", "bands", "quant", "p_up", "conf", "reason", "prev_median")}, "band": quant.BAND, "near": quant.near(f), "conf_hit": f.get("conf_hit"),
-                           "chg": round((f["median"] / price - 1) * 100, 1), "status": st,
+                           "chg": round((f["median"] / price - 1) * 100, 1), "status": st, "call": None if hz in ("open", "close") else f.get("call") or __import__("target").opinion((f["median"] / f["base"] - 1) * 100, quant.trading_days_between(s["market"], dt.date.fromisoformat(f["as_of"]), dt.date.fromisoformat(f["target"])), quant.sigma_of(f)),
                            "actual": sc[f["key"]]["actual"] if f["key"] in sc else None})
         s_obj = quant.Series(px)
         i = len(px["d"]) - 1
@@ -339,8 +339,9 @@ def export(t0, uni, scores, bt, notes, log, col, real):
                      "by_ticker": by_tk, "by_desk": by_desk, "calibration": quant.calibration([r for r in allbt if r["hz"] in ("1m", "3m")]),
                      "note": "소급 산출: 과거 각 날짜에 그날까지의 자료만으로 기준 예측을 냈다고 보고 채점한 값. 예측 원장과 섞지 않는다."},
         "long": long_hz,
-        "value_add": [{"hz": hz_name[hz], "quant": va[hz][0], "final": va[hz][1], "note": f"만기 {va[hz][2]}건"} if hz in va else {"hz": hz_name[hz], "quant": None, "final": None, "note": "첫 만기 전"}
+        "value_add": [{"hz": hz_name[hz], "quant": va[hz][0], "final": va[hz][1], "q10": va[hz][3], "f10": va[hz][4], "note": f"만기 {va[hz][2]}건"} if hz in va else {"hz": hz_name[hz], "quant": None, "final": None, "note": "첫 만기 전"}
                       for hz in ("1w", "1m", "3m", "12m")],
+        "eyes": {"check": house.check(house.graded()), "n": len(house.graded()), "who": house.skill(house.graded(), "id"), "driver": house.skill(house.graded(), "driver")},
         "lessons": [],
     })
 

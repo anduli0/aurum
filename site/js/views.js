@@ -69,7 +69,7 @@ function houseView(f, S) {
   const call = v => v.target ? `<b class="${v.tilt > 0 ? 'up' : v.tilt < 0 ? 'down' : ''}">${price(v.target, f.currency)}</b>` : v.tilt > 0 ? '<span class="up">상향</span>' : v.tilt < 0 ? '<span class="down">하향</span>' : '동의';
   return `<div style="margin-top:22px"><h2 class="sec">목표가를 정한 사람들</h2>
     ${H.slice().reverse().map((r, i) => `<details class="acc hv" ${i ? '' : 'open'}><summary><span><b>${esc(r.label)} ${price(r.median, f.currency)}</b><br><span class="muted small">산식만으로는 ${price(r.baseline.median, f.currency)} · 의견 ${r.views.length}건</span></span></summary>
-      ${r.drivers ? `<table class="t steps"><tr><td>산식의 기준 예측</td><td class="n">${price(r.baseline.median, f.currency)}</td></tr>${Object.entries(r.drivers).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n ${v > 0 ? 'up' : 'down'}">${v > 0 ? '+' : ''}${v.toFixed(1)}%p</td></tr>`).join('')}<tr><td><b>회사 목표가</b></td><td class="n"><b>${price(r.median, f.currency)}</b></td></tr></table>` : ''}
+      ${r.drivers ? `<table class="t steps"><tr><td>퀀트 산식이 낸 값 <small class="faint">견줄 기준</small></td><td class="n">${price(r.baseline.median, f.currency)}</td></tr>${Object.entries(r.drivers).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n ${v > 0 ? 'up' : 'down'}">${v > 0 ? '+' : ''}${v.toFixed(1)}%p</td></tr>`).join('')}<tr><td><b>회사 목표가</b></td><td class="n"><b>${price(r.median, f.currency)}</b></td></tr></table>` : ''}
       <ul>${r.views.map(v => `<li><div><button class="facebtn" data-staff="${v.id}">${face(S.get(v.id))}<span>${esc(S.get(v.id)?.title || v.id)}</span></button>${call(v)}</div><p>${esc(v.reason)}</p>${v.drivers ? `<small>${Object.entries(v.drivers).map(([k, x]) => `${esc(k)} ${x > 0 ? '+' : ''}${x}%p`).join(' · ')}</small>` : ''}${v.doc ? '<small>결재선에서 상사의 지적을 받고 고친 가격</small>' : ''}${v.why?.length ? `<small>가중치 ×${v.q.toFixed(2)}: ${v.why.map(esc).join(', ')}</small>` : ''}</li>`).join('')}</ul></details>`).join('')}
     <p class="small muted">만기에 산식보다 실제 가격에 가까웠으면 평판과 파워가 오르고, 멀었으면 깎입니다. 낮에 낸 가격은 다음 종가의 목표가부터 들어갑니다.</p></div>`;
 }
@@ -78,7 +78,7 @@ export async function viewStock(main, tk) {
   let f, reps, track, sx; const S = await staff();
   try { [f, reps, track, sx] = await Promise.all([api(`forecast/${tk}.json`), api('reports/index.json'), api('track/summary.json'), api('stress.json').catch(() => null)]); }
   catch (e) { return loadErr(main, `${tk}: ${e.message}`); }
-  const st = { hz: '12m', tab: 'fc' };
+  const st = { hz: '3m', tab: 'fc' }; // 처음 보이는 시점: 사업의 변화가 드러날 만큼 길고, 맞힐 확률이 아직 남아 있는 3개월
   const cur = f.currency;
   main.innerHTML = h`<div class="stock-head"><div>
       <div class="eyebrow">${esc(f.desk_name)} 데스크 · ${esc(f.exchange)} · ${f.currency}</div>
@@ -95,7 +95,7 @@ export async function viewStock(main, tk) {
       <h2 class="sec" style="margin-top:22px">기간별 목표가</h2><ul class="fl">${f.horizons.map(x => x.median == null ? `<li class="off"><div><b>${esc(x.label)}</b></div><div>${esc(x.status)}</div></li>` :
         `<li class="${x.hz === st.hz ? 'on' : ''}"><div><b>${esc(x.label)}</b><small>${x.target.slice(2).replaceAll('-', '.')}</small></div><div><b class="clickable" data-why="${x.hz}">${price(x.median, cur)}</b>${chg(x.chg)}</div>
         <div class="fl-p"><span class="${x.p_up >= 50 ? 'up' : 'down'}">${x.p_up >= 50 ? `오를 확률 ${x.p_up}%` : `내릴 확률 ${100 - x.p_up}%`}</span><small>신뢰도 ${esc(x.conf)}${x.conf_hit != null ? ` · 과거 적중 ${Math.round(x.conf_hit)}%` : ''}</small></div>${x.status !== '진행 중' || x.stage && x.stage !== '정기' ? `<div class="fl-t"><span class="tag ${statTag(x.status)}">${esc(x.status)}</span>${x.stage && x.stage !== '정기' ? ` <span class="tag">${esc(x.stage)}</span>` : ''}</div>` : ''}</li>`).join('')}</ul>
-      <p class="small faint">발행 ${sel?.issued_at ? kstDate(sel.issued_at) + ' ' + hhmm(sel.issued_at) : '—'} KST. 수치를 누르면 변경 사유가 보입니다.<br>목표가는 그날의 종가를 가격 하나로 짚은 것이고, 틀릴 수 있습니다. ±5%·±10%·±30%는 목표가에서 그만큼 싸거나 비싼 가격이고, 옆의 확률은 실제 가격이 그 안에서 끝날 확률입니다. 과거 적중률은 같은 산식이 최근 500거래일 동안 방향을 맞힌 비율이며, 이 종목과 전 종목의 성적을 섞은 값입니다. 상승장이 끌어올린 몫이 들어 있습니다.</p>
+      <p class="small faint">발행 ${sel?.issued_at ? kstDate(sel.issued_at) + ' ' + hhmm(sel.issued_at) : '—'} KST. 수치를 누르면 변경 사유가 보입니다.<br>목표가는 그날의 종가를 가격 하나로 짚은 것이고, 틀릴 수 있습니다. 5% 범위는 목표가에서 위로 2.5%, 아래로 2.5%까지입니다. 확률은 그 종목이 평소 얼마나 흔들리는지로 셈합니다.</p>
       ${houseView(f, S)}
       ${(x => x ? `<div class="panel" style="margin-top:16px"><h2 class="sec">스트레스테스트</h2><p>과거 최악의 한 달 <b class="down">${x.worst_1m}%</b>, 하위 1% 한 달 <b class="down">${x.tail1_1m}%</b>${x.band_lo_1m != null ? `. 1개월 재검토선의 아래쪽은 ${x.band_lo_1m}%로, 1% 꼬리 충격보다 ${x.gap}%p 얕습니다` : ''}.</p><p class="small muted">스트레스테스트 시나리오팀 · 과거 ${x.obs}개 한 달 구간</p></div>` : '')((sx?.rows || []).find(r => r.ticker === tk))}
       <div class="grid2" style="margin-top:22px">
@@ -136,7 +136,7 @@ function why(f, hz, S) {
   const x = f.horizons.find(y => y.hz === hz), cur = f.currency;
   const prev = f.history.filter(r => r.hz === hz);
   openModal(`<div class="sheet-body"><div class="eyebrow">${esc(f.name)} · ${esc(after(x.label))} · 변경 사유</div>
-    <h2 class="title" style="font-size:22px">${price(x.median, cur)} <span class="small muted">±10% ${price(x.near['10'][0], cur)}~${price(x.near['10'][1], cur)} · 그 안에서 끝날 확률 ${x.near['10'][2]}%</span></h2>
+    <h2 class="title" style="font-size:22px">${price(x.median, cur)} <span class="small muted">±10% ${price(x.near['20'][0], cur)}~${price(x.near['20'][1], cur)} · 그 안에서 끝날 확률 ${x.near['20'][2]}%</span></h2>
     <dl class="kv2"><dt>직전 예측</dt><dd class="num">${x.prev_median ? price(x.prev_median, cur) : '없음 (첫 예측)'}</dd>
     <dt>바뀐 폭</dt><dd>${x.prev_median ? chg((x.median / x.prev_median - 1) * 100, 2) : '—'}</dd>
     <dt>사유</dt><dd>${esc(x.reason)}</dd><dt>결재자</dt><dd>${who(S.get('quant_0'))} </dd></dl>
@@ -144,14 +144,16 @@ function why(f, hz, S) {
     <table class="t">${prev.slice(-8).reverse().map(r => `<tr><td class="num small">${kstDate(r.issued_at)} ${hhmm(r.issued_at)}</td><td class="n">${price(r.median, cur)}</td><td class="small muted">${esc(r.reason)}</td></tr>`).join('')}</table></div>`);
 }
 
-const BAND = [['5', .5], ['10', .3], ['30', .14]];  // 목표가에서 ±몇 %. 표의 색 표시와 차트가 같은 색이다
+const BAND = [['5', .5], ['10', .34], ['20', .22], ['30', .12]];  // 범위의 폭 %. 5% 범위는 목표가에서 위로 2.5%, 아래로 2.5%. 표의 색 표시와 차트가 같은 색이다
 // 목표가와 ±5·10·30% 가격, 기간 고르기, 차트
-// 투자의견: 12개월 목표가가 15% 넘게 높으면 매수, 10% 넘게 낮으면 매도, 그 사이는 중립 (업무지침 제19조, scripts/target.py 의 opinion 과 같은 기준)
-const opinion = c => c >= 15 ? ['매수', 'up'] : c <= -10 ? ['매도', 'down'] : ['중립', ''];
+// 시점 고르기: 열 개를 단기·중기·장기로 묶고, 고른 갈래의 시점만 보인다
+const SPAN = [['단기', ['open', 'close', '1w']], ['중기', ['1m', '3m', '6m']], ['장기', ['12m', '2y', '3y', '5y']]], FIRST = { 단기: '1w', 중기: '3m', 장기: '12m' };
+const hzPick = (f, hz) => { const has = k => f.horizons.some(x => x.hz === k && x.median != null), G = SPAN.map(([n, L]) => [n, L.filter(has)]).filter(g => g[1].length), on = G.find(g => g[1].includes(hz)) || G[0];
+  return `<div data-hzs><div class="co-sets three">${G.map(([n, L]) => `<button data-h="${L.includes(FIRST[n]) ? FIRST[n] : L[0]}" class="${n === on[0] ? 'on' : ''}">${n}</button>`).join('')}</div><div class="chips hz">${on[1].map(k => `<button data-h="${k}" class="${k === hz ? 'on' : ''}">${esc(f.horizons.find(x => x.hz === k).label)}</button>`).join('')}</div></div>`; };
 function targetBox(f, hz) {
   const sel = f.horizons.find(x => x.hz === hz), cur = f.currency;
-  return `${sel?.median ? `<div class="tp"><div class="tp-h"><span>${esc(sel.label)} 목표가</span><b>${price(sel.median, cur)}</b><em>${chg(sel.chg)}</em>${hz === '12m' ? `<span class="op ${opinion(sel.chg)[1]}">${opinion(sel.chg)[0]} 의견</span>` : ''}</div>${hz === '12m' ? '<p class="op-n">의견은 12개월 목표가와 지금 가격의 차이로 적은 회사의 생각일 뿐이며, 사고팔라는 권유가 아닙니다.</p>' : ''}
-      <div class="tp-b"><p>이 안에서 끝날 확률</p>${BAND.map(([b, o]) => `<div><i style="background:rgba(27,79,156,${o})"></i><b>±${b}%</b><span>${sel.near[b].slice(0, 2).map(v => price(v, cur)).join(' ~ ')}</span><em><u style="width:${sel.near[b][2]}%"></u></em><strong>${sel.near[b][2]}%</strong></div>`).join('')}</div></div>` : ''}<div class="chips hz" data-hzs>${f.horizons.filter(x => x.median != null).map(x => `<button data-h="${x.hz}" class="${x.hz === hz ? 'on' : ''}">${esc(x.label)}</button>`).join('')}</div>
+  return `${sel?.median ? `<div class="tp"><div class="tp-h"><span>${esc(sel.label)} 목표가</span><b>${price(sel.median, cur)}</b><em>${chg(sel.chg)}</em>${sel.call ? `<span class="op ${{ 매수: 'up', 매도: 'down' }[sel.call] || ''}">${sel.call}</span>` : ''}</div>${sel.call ? `<p class="op-n">${esc(after(sel.label))}를 보고 담당자들이 낸 의견일 뿐이며, 사고팔라는 권유가 아닙니다.</p>` : ''}
+      <div class="tp-b"><p><span>목표가를 가운데 둔 폭</span>이 안에서 끝날 확률</p>${BAND.map(([b, o]) => `<div><i style="background:rgba(27,79,156,${o})"></i><b>${b}%</b><span>${sel.near[b].slice(0, 2).map(v => price(v, cur)).join(' ~ ')}</span><em><u style="width:${sel.near[b][2]}%"></u></em><strong>${sel.near[b][2]}%</strong></div>`).join('')}</div></div>` : ''}${hzPick(f, hz)}
       <div class="chart-box">${fanChart(f, hz)}</div>`;
 }
 const bindHz = (el, pick) => el.querySelectorAll('[data-hzs] button').forEach(b => b.onclick = () => pick(b.dataset.h));
@@ -171,11 +173,11 @@ function fanChart(f, sel) {
   const yt = []; for (let v = Math.ceil(y0 / step) * step; v <= y1; v += step) yt.push(v);
   const axis = v => price(v, f.currency).replace(step >= 1 ? /\.\d+$/ : /$^/, '');
   const wide = s => s.length * fs * .6;  // 글자가 잘리지 않게 가장 긴 가격에 맞춰 여백을 잡는다
-  const tag = end ? [...BAND.slice().reverse().map(([b]) => [end.near[b][1], `+${b}%`]), [end.median, ''], ...BAND.map(([b]) => [end.near[b][0], `−${b}%`])].map(([v, b]) => ({ v, b, s: price(v, f.currency) })) : [];
+  const tag = end ? [...BAND.slice().reverse().map(([b]) => [end.near[b][1], `+${b / 2}%`]), [end.median, ''], ...BAND.map(([b]) => [end.near[b][0], `−${b / 2}%`])].map(([v, b]) => ({ v, b, s: price(v, f.currency) })) : [];
   const P = { l: Math.max(...yt.map(v => wide(axis(v)))) + 12, r: tag.length ? Math.max(...tag.map(g => wide(g.s))) + fs * 2.7 + 20 : sm ? 12 : 20, t: 30, b: sm ? 34 : 30 };
   const X = t => P.l + (t - x0) / (x1 - x0) * (Wd - P.l - P.r), Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (Hd - P.t - P.b);
   if (tag.length) {  // 목표가를 가운데 두고 위아래로 겹치지 않게 벌린다
-    const gap = fs + 4, m = 3;
+    const gap = fs + 3, m = BAND.length;
     tag.forEach(g => g.y = Y(g.v));
     for (let i = m - 1; i >= 0; i--) tag[i].y = Math.min(tag[i].y, tag[i + 1].y - gap);
     for (let i = m + 1; i < tag.length; i++) tag[i].y = Math.max(tag[i].y, tag[i - 1].y + gap);
@@ -186,10 +188,10 @@ function fanChart(f, sel) {
   const area = k => { const x = X(Date.parse(end.target)), [lo, hi] = end.near[k]; return `${X(lp[0])},${Y(lp[1])} ${x},${Y(hi)} ${x},${Y(lo)}`; };
   const years = []; for (let y = new Date(x0).getFullYear() + 1; Date.UTC(y, 0, 1) < x1; y++) years.push(Date.UTC(y, 0, 1));
   const ex = Wd - P.r;
-  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${esc(f.name)} 가격과 목표가${end ? `. ${esc(end.label)} 목표가 ${price(end.median, f.currency)}, 그 ±10%인 ${end.near['10'].slice(0, 2).map(v => price(v, f.currency)).join('에서 ')} 안에서 끝날 확률 ${end.near['10'][2]}%` : ''}">
+  return `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="${esc(f.name)} 가격과 목표가${end ? `. ${esc(end.label)} 목표가 ${price(end.median, f.currency)}, 그 ±10%인 ${end.near['20'].slice(0, 2).map(v => price(v, f.currency)).join('에서 ')} 안에서 끝날 확률 ${end.near['20'][2]}%` : ''}">
     ${yt.map(v => `<line x1="${P.l}" x2="${ex}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e9ee"/><text x="${P.l - 7}" y="${Y(v) + fs * .35}" text-anchor="end" font-size="${fs}" fill="#6b7684">${axis(v)}</text>`).join('')}
     ${years.map(t => `<line x1="${X(t)}" x2="${X(t)}" y1="${P.t}" y2="${Hd - P.b}" stroke="#e6e9ee" stroke-dasharray="2 4"/><text x="${X(t)}" y="${Hd - 10}" text-anchor="middle" font-size="${fs}" fill="#6b7684">${new Date(t).getFullYear()}</text>`).join('')}
-    ${end ? [['30', .14], ['10', .2], ['5', .26]].map(([k, o]) => `<polygon points="${area(k)}" fill="rgba(27,79,156,${o})"/>`).join('') : ''}
+    ${end ? [['30', .1], ['20', .12], ['10', .16], ['5', .22]].map(([k, o]) => `<polygon points="${area(k)}" fill="rgba(27,79,156,${o})"/>`).join('') : ''}
     <polyline points="${[[lp[0], lp[1]], ...pts.map(p => [Date.parse(p.target), p.median])].map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}" fill="none" stroke="#1b4f9c" stroke-width="1.6" stroke-dasharray="5 4"/>
     <polyline points="${hist.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="#191f28" stroke-width="${sm ? 1.8 : 1.4}"/>
     ${end ? `<line x1="${ex}" x2="${ex}" y1="${Y(end.near['30'][0])}" y2="${Y(end.near['30'][1])}" stroke="#1b4f9c" stroke-width="2"/>` : ''}${pts.map(p => `<circle cx="${X(Date.parse(p.target))}" cy="${Y(p.median)}" r="${p.hz === sel ? 4.5 : 2.6}" fill="${p.hz === sel ? '#1b4f9c' : '#0f0e0c'}" stroke="#1b4f9c"/>`).join('')}
@@ -215,9 +217,9 @@ function overlayChart(f) {
 }
 
 function trackTable(rows) {
-  return `<div class="scroll-x"><table class="t wide"><tr><th>기간</th><th class="n">표본</th><th class="n">유효 표본</th><th class="n">평균 오차</th><th class="n">기준선 오차</th><th class="n">방향 적중</th><th class="n">±5% 안</th><th class="n">±10% 안</th><th class="n">±30% 안</th><th class="n">스킬</th></tr>
+  return `<div class="scroll-x"><table class="t wide"><tr><th>기간</th><th class="n">표본</th><th class="n">유효 표본</th><th class="n">평균 오차</th><th class="n">기준선 오차</th><th class="n">방향 적중</th><th class="n">5% 범위</th><th class="n">10% 범위</th><th class="n">20% 범위</th><th class="n">스킬</th></tr>
   ${rows.map(r => r.n ? `<tr><td>${esc(r.label)}</td><td class="n">${r.n.toLocaleString()}</td><td class="n">${r.n_eff}</td><td class="n">${r.mae}%</td><td class="n">${r.rw_mae}%</td>
-    <td class="n">${r.hit}%</td>${[5, 10, 30].map(b => r[`near${b}`] == null ? '<td class="n">—</td>' : `<td class="n">${Math.round(r[`near${b}`])}% <span class="faint small">예고 ${Math.round(r[`say${b}`])}%</span></td>`).join('')}
+    <td class="n">${r.hit}%</td>${[5, 10, 20].map(b => r[`near${b}`] == null ? '<td class="n">—</td>' : `<td class="n">${Math.round(r[`near${b}`])}% <span class="faint small">예고 ${Math.round(r[`say${b}`])}%</span></td>`).join('')}
     <td class="n ${r.enough ? (r.skill > 0 ? 'up' : r.skill < 0 ? 'down' : '') : ''}">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}${r.enough ? '' : ` <span class="faint small">표본 부족</span>`}</td></tr>` :
     `<tr><td>${esc(r.label)}</td><td colspan="9" class="faint">표본 없음 (n=0)</td></tr>`).join('')}</table></div>`;
 }
@@ -339,7 +341,7 @@ export async function viewReport(main, id) {
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${who(S.get(r.author))}</div>
     <div class="stamps" data-replay role="button" tabindex="0" aria-label="도장을 누르면 보고 장면을 재생합니다" style="cursor:pointer">${r.approval.map(a => { const s = S.get(a.who); return `<div class="stamp" data-ap><div class="seal ${a.result === '미가동' ? 'off' : 'ok'}">${a.result === '미가동' ? '미가동' : a.result === '반려' ? '반려' : roleOf(a.step, r.kind)}${face(s)}</div>${esc(s?.title || '')}</div>`; }).join('')}</div>
     ${r.approval.some(a => a.talk || a.changes) ? `<details class="acc" style="margin-top:16px"><summary><b>결재 기록</b><span class="muted small">오간 의견과 고친 곳 ${r.approval.reduce((n, a) => n + (a.changes?.length || 0), 0)}건</span></summary><p style="padding:14px 16px 0;margin:0"><button class="btn on" id="rec">▶ 보고 녹화 보기</button></p>${signLog(r, S)}</details>` : ''}
-    <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div id="tgt">${targetBox(fc, '12m')}</div><table class="t"><tr><th>시점</th><th class="n">목표가</th><th class="n">현재가 대비</th><th class="n">±10% 안 확률</th></tr>${fc.horizons.filter(x => x.median != null).map(x => `<tr><td style="white-space:nowrap">${esc(x.label)}</td><td class="n"><b>${price(x.median, fc.currency)}</b></td><td class="n">${chg(x.chg)}</td><td class="n">${x.near["10"][2]}%</td></tr>`).join("")}</table><p class="small faint">목표가와 차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p>
+    <hr class="rule"><div class="reader"><article class="prose">${fc ? `<div id="tgt">${targetBox(fc, '3m')}</div><table class="t"><tr><th>시점</th><th class="n">목표가</th><th class="n">현재가 대비</th><th class="n">의견</th><th class="n">10% 범위</th></tr>${fc.horizons.filter(x => x.median != null).map(x => `<tr><td style="white-space:nowrap">${esc(x.label)}</td><td class="n"><b>${price(x.median, fc.currency)}</b></td><td class="n">${chg(x.chg)}</td><td class="n ${{ 매수: "up", 매도: "down" }[x.call] || ""}">${x.call || "–"}</td><td class="n">${x.near["10"][2]}%</td></tr>`).join("")}</table><p class="small faint">목표가와 차트는 최신 예측 기준이라 발행 당시 본문 수치와 다를 수 있습니다.</p>` : ''}${html}<p class="small muted" style="border-top:1px solid var(--line);padding-top:14px">${esc(r.disclaimer)}</p>
       ${(() => { const ap = r.approval.filter(a => a.result !== '미가동'), fin = ap.at(-1), fs = fin && S.get(fin.who), no = fin?.result === '반려';
         return fin ? `<div class="signoff" data-replay role="button" tabindex="0" aria-label="보고 과정을 녹화로 다시 보기"><div class="so-who"><span>${no ? '반려' : '최종 책임'}</span><b>${esc(fs?.title || '')}</b><em>${esc(fs?.name || '')}</em></div><div class="so-seal ${no ? 'no' : ''}">${no ? '반려' : esc(roleOf(fin.step, r.kind))}</div></div>
         <p class="route">보고 경로 · ${ap.map(a => `${esc(roleOf(a.step, r.kind))} ${esc(S.get(a.who)?.title || '')}`).join(' → ')}</p>` : ''; })()}</article>
@@ -362,26 +364,26 @@ export async function viewTrack(main, q) {
   main.innerHTML = `<div class="eyebrow">성적표 · 기준 ${kstDate(t.as_of)} ${hhmm(t.as_of)}</div><h1 class="title">성적표</h1>
     <div class="stat-row"><div><div class="k">원장 기록</div><div class="v">${lv.ledger_rows.toLocaleString()}</div><div class="s">채점 완료 ${lv.overall.n || 0}건</div></div>
       <div><div class="k">방향 적중 · 소급</div><div class="v">${o.hit}%</div><div class="s">n=${o.n.toLocaleString()}</div></div>
-      <div><div class="k">목표가 ±5% 안 · 소급</div><div class="v">${Math.round(o.near5)}%</div><div class="s">예고한 확률은 ${Math.round(o.say5)}%. 둘이 가까울수록 정직</div></div>
+      <div><div class="k">10% 범위(±5%) 안 · 소급</div><div class="v">${Math.round(o.near10)}%</div><div class="s">예고한 확률은 ${Math.round(o.say10)}%. 둘이 가까울수록 정직</div></div>
       <div><div class="k">스킬 점수 · 소급</div><div class="v ${o.skill > 0 ? 'up' : o.skill < 0 ? 'down' : ''}">${o.skill > 0 ? '+' : ''}${o.skill.toFixed(3)}</div><div class="s">0 초과면 기준선보다 나음</div></div></div>
     ${tabsHtml([['all', '전체'], ['hz', '기간별'], ['tk', '종목별'], ['who', '직원별'], ['les', '자체 개선']], pre ? 'tk' : 'all')}<div id="tb"></div>`;
   const tb = main.querySelector('#tb');
   const draw = k => {
     if (k === 'all') tb.innerHTML = `<div class="grid2"><div class="panel"><h2 class="sec"><span class="rn">I</span>보정 곡선</h2>${calib(bt.calibration)}
       <p class="small muted">말한 상승 확률과 실제로 오른 비율. 지금은 확률이 50%대에 몰려 변별력이 거의 없습니다.</p></div>
-      <div class="panel"><h2 class="sec"><span class="rn">II</span>회사 목표가는 산식보다 나은가</h2><table class="t"><tr><th>기간</th><th class="n">산식의 오차</th><th class="n">회사 목표가의 오차</th><th>비고</th></tr>${t.value_add.map(v => `<tr><td>${esc(v.hz)}</td><td class="n">${v.quant == null ? '—' : v.quant + '%'}</td><td class="n ${v.final == null ? '' : v.final < v.quant ? 'up' : 'warn'}">${v.final == null ? '—' : v.final + '%'}</td><td class="small faint">${esc(v.note)}</td></tr>`).join('')}</table>
+      <div class="panel"><h2 class="sec"><span class="rn">II</span>회사 목표가는 산식보다 나은가</h2><table class="t"><tr><th>기간</th><th class="n">산식의 오차</th><th class="n">회사의 오차</th><th class="n">10% 범위 안 산식 → 회사</th><th>비고</th></tr>${t.value_add.map(v => `<tr><td>${esc(v.hz)}</td><td class="n">${v.quant == null ? '—' : v.quant + '%'}</td><td class="n ${v.final == null ? '' : v.final < v.quant ? 'up' : 'warn'}">${v.final == null ? '—' : v.final + '%'}</td><td class="n ${v.f10 == null ? '' : v.f10 > v.q10 ? 'up' : v.f10 < v.q10 ? 'warn' : ''}">${v.f10 == null ? '—' : `${v.q10}% → ${v.f10}%`}</td><td class="small faint">${esc(v.note)}</td></tr>`).join('')}</table>
       <h2 class="sec" style="margin-top:20px"><span class="rn">III</span>미성숙 기간</h2>${t.long.map(l => `<p class="small" style="margin:4px 0">${esc(l.label)} · <span class="tag">미성숙</span> 만기 ${l.first_maturity || '—'}</p>`).join('')}</div></div>
       <p class="small faint" style="margin-top:14px">${esc(bt.note)}</p>`;
     if (k === 'hz') tb.innerHTML = `<h2 class="sec"><span class="rn">A</span>예측 원장 (실제)</h2>${lv.overall.n ? trackTable(lv.by_hz) : '<div class="empty"><b>아직 만기가 된 원장 예측이 없습니다</b>첫 채점은 다음 거래일 종가가 들어온 뒤 생깁니다.</div>'}
       <h2 class="sec" style="margin-top:28px"><span class="rn">B</span>소급 산출</h2>${trackTable(bt.by_hz)}`;
     if (k === 'tk') {
       tb.innerHTML = `<p class="small muted">1주·1개월·3개월 기간을 합친 소급 성적.</p><div class="scroll-x"><table class="t"><tr><th>종목</th><th>담당 수석</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">±10% 안</th><th class="n">스킬</th></tr>
-      ${bt.by_ticker.map(r => !r.n ? `<tr><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td colspan="4" class="faint">채점할 만큼 이력이 쌓이지 않았습니다</td></tr>` : `<tr class="click ${r.ticker === pre ? 'on' : ''}" data-tk="${r.ticker}" style="${r.ticker === pre ? 'outline:1px solid var(--acc-d)' : ''}"><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near10)}%</td><td class="n ${r.enough ? (r.skill > 0 ? 'up' : 'down') : ''}">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}${r.enough ? '' : ' <span class="faint small">표본 부족</span>'}</td></tr>`).join('')}</table></div>`;
+      ${bt.by_ticker.map(r => !r.n ? `<tr><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td colspan="4" class="faint">채점할 만큼 이력이 쌓이지 않았습니다</td></tr>` : `<tr class="click ${r.ticker === pre ? 'on' : ''}" data-tk="${r.ticker}" style="${r.ticker === pre ? 'outline:1px solid var(--acc-d)' : ''}"><td>${esc(r.name)} <span class="faint num small">${r.ticker}</span></td><td>${who(S.get(r.senior))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near20)}%</td><td class="n ${r.enough ? (r.skill > 0 ? 'up' : 'down') : ''}">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}${r.enough ? '' : ' <span class="faint small">표본 부족</span>'}</td></tr>`).join('')}</table></div>`;
       tb.querySelectorAll('[data-tk]').forEach(r => r.onclick = e => { if (!e.target.closest('[data-staff]')) location.hash = `#/stock/${r.dataset.tk}`; });
     }
     if (k === 'who') tb.innerHTML = `
       <div class="scroll-x"><table class="t"><tr><th>데스크</th><th>과장</th><th class="n">표본</th><th class="n">방향 적중</th><th class="n">±10% 안</th><th class="n">스킬</th><th class="n">파워</th></tr>
-      ${bt.by_desk.map(r => `<tr><td>${esc(r.name)}</td><td>${who(S.get(r.head))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near10)}%</td><td class="n">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}</td><td class="n">${S.get(r.head).power}</td></tr>`).join('')}</table></div>`;
+      ${bt.by_desk.map(r => `<tr><td>${esc(r.name)}</td><td>${who(S.get(r.head))}</td><td class="n">${r.n}</td><td class="n">${r.hit}%</td><td class="n">${Math.round(r.near20)}%</td><td class="n">${r.skill > 0 ? '+' : ''}${r.skill?.toFixed(3)}</td><td class="n">${S.get(r.head).power}</td></tr>`).join('')}</table></div>`;
     if (k === 'les') Promise.all([api('improve.json'), api('writing.json').catch(() => []), api('selfcheck.json').catch(() => null)]).then(([m, wr, sc]) => { const nm = x => x.replace(/\|/g, ' · ');
       tb.innerHTML = `${sc ? `<div class="sc"><h2 class="sec">회사가 스스로 찾은 것</h2><p class="small muted">화면은 휴대폰과 컴퓨터 폭으로 ${sc.views ? `${sc.views}곳을 ` : ''}직접 열어 글자가 잘리거나 겹친 곳을 찾고, 자료와 수집, 리포트도 함께 점검합니다.${sc.ui_at ? ` 마지막 화면 점검은 ${kstDate(sc.ui_at)} ${hhmm(sc.ui_at)}입니다.` : ''}</p>
         <div class="stat-row"><div><div class="k">고칠 것</div><div class="v">${sc.open.length}</div><div class="s">담당자가 차례로 고칩니다</div></div><div><div class="k">고친 것</div><div class="v">${sc.fixed_n}</div><div class="s">다시 점검해 사라진 것만 셉니다</div></div></div>
@@ -660,7 +662,7 @@ export async function viewAbout(main) {
         ['5F', '2 · 종목팀', '담당자의 목표가', '수석과 담당 애널리스트가 1·3·12개월 목표가를 가격 하나로 낸다.'],
         ['9F', '3 · 위원회', '회사 목표가', '직급·평판·성적에 성격과 관계를 더해 가중하고, 회사의 가격 하나를 정한다.'],
         ['8F', '4 · Quant', '나란히 채점', '기준 예측과 회사 목표가를 따로 채점한다. 맞힌 사람은 평판과 파워가 오른다.']].map(([f, k, b, s]) => `<button onclick="location.hash='#/floor/${f}'"><span class="k">${k}</span><b>${b}</b><span>${s}</span></button>`).join('')}
-      </div><p class="small muted">회사 목표가는 담당자들이 낸 가격을 가중해 정합니다. 기준 예측에서 옮길 수 있는 폭은 그 기간의 평소 움직임(1 시그마)까지, 성격과 관계가 한 사람의 가중치를 바꾸는 폭은 30%까지입니다. 만기 성적이 쌓이면 담당자의 가격을 얼마나 믿을지도 스스로 조정합니다. 장기 기대수익은 연 6%로 두고, 최근 변동성(EWMA)과 장기 변동성을 기간에 따라 섞어, 실제 가격이 목표가의 ±5%·±10%·±30% 안에서 끝날 확률을 셈합니다. 6개월 이상 기간의 상승 확률에는 그 종목이 과거 같은 기간에 실제로 오른 빈도를 섞습니다. 상장 후 250거래일 미만이면 흔들림을 1.5배 크게 잡습니다.</p></div></section>
+      </div><p class="small muted">회사 목표가는 담당 애널리스트들이 분석해 낸 가격을 파워와 지난 성적으로 가중해 정합니다. 퀀트의 산식은 견줄 기준이고 만기에는 서로를 검증합니다. 산식에서 평소 움직임의 2.5배보다 먼 값만 거르고, 성격과 관계가 한 사람의 가중치를 바꾸는 폭은 30%까지입니다. 만기 성적이 쌓이면 담당자의 가격을 얼마나 믿을지도 스스로 조정합니다. 장기 기대수익은 연 6%로 두고, 최근 변동성(EWMA)과 장기 변동성을 기간에 따라 섞어, 실제 가격이 목표가의 ±5%·±10%·±30% 안에서 끝날 확률을 셈합니다. 6개월 이상 기간의 상승 확률에는 그 종목이 과거 같은 기간에 실제로 오른 빈도를 섞습니다. 상장 후 250거래일 미만이면 흔들림을 1.5배 크게 잡습니다.</p></div></section>
     <section class="about-sec"><div class="lab">III<b>채점 방법</b></div><div><p>모든 예측은 발행 시각과 함께 추가 전용 원장에 기록하고 고치지 않습니다. 만기가 되면 절대 오차율, 방향 적중, 범위에 든 비율, 분위수 손실로 자동 채점합니다. 대표 성적은 기준선(어제 종가 그대로) 대비 스킬 점수입니다.</p>
       <p>긴 기간은 매일 낸 예측의 기간이 겹쳐 독립된 표본이 아닙니다. 그래서 겹침을 감안한 유효 표본 수를 함께 적고, 표본이 30 미만이면 색을 입히지 않습니다. 개장 15분 전 이후에 기록된 오늘 예측은 지각으로 표시하고 채점에서 뺍니다.</p></div></section>
     <section class="about-sec"><div class="lab">IV<b>한계와 면책</b></div><div><p>예측은 적중을 보장하지 않습니다. 단기 기간에서 기준선을 이기기는 매우 어렵고, 기준선을 못 이기는 기간은 성적표에 그대로 보입니다. 시세는 무료 제공처의 지연 시세이며, 모든 시각은 KST입니다. 빌딩 화면의 업무 연출은 이벤트 기록의 재연이고, AI 부서 가동 전의 장면은 시연으로 표시합니다.</p>

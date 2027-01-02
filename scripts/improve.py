@@ -53,9 +53,9 @@ def step(st, cands, settled, day):
 
 
 def off(sig, mean, y):
-    """(확률의 오차: 목표가 ±5·10·30% 안에서 끝날 확률과 실제의 차이 제곱, 가격의 오차)"""
+    """(확률의 오차: 목표가의 폭 5·10·20·30% 범위 안에서 끝날 확률과 실제의 차이 제곱, 가격의 오차)"""
     N, gap = NormalDist().cdf, abs(math.exp(y - mean) - 1)
-    return sum((N(math.log(1 + k) / sig) - N(math.log(1 - k) / sig) - (gap <= k)) ** 2 for k in (.05, .10, .30)), abs(math.exp(mean - y) - 1)
+    return sum((N(math.log(1 + k) / sig) - N(math.log(1 - k) / sig) - (gap <= k)) ** 2 * w for k, w in ((.025, 2), (.05, 2), (.10, 2), (.15, 1))), abs(math.exp(mean - y) - 1)
 
 
 def honest(f, px, s, h):

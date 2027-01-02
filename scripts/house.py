@@ -7,7 +7,8 @@
      성격: 외향·성실은 목소리 크기, 예민한 사람이 지쳐 있으면 확신을 낮춘다. 늘 낙관적인 사람의 상향은 조금 깎고, 신중한 사람의 상향은 조금 높게 친다(하향은 반대).
      관계: 친한 사이가 같은 방향이면 겹친 의견으로 보아 낮추고, 경쟁 상대가 같은 결론이거나 친한데도 다르게 말하면 높인다.
      성격·관계의 영향은 가중치 ±30% 안으로 묶는다. 사람마다 무엇이 얼마나 반영됐는지 원장에 함께 적는다(q, adj, why).
-  3. 회사 목표가 = 기준 예측 × exp(의견이 옮긴 폭의 가중 평균). 한도는 그 기간의 평소 움직임(1 시그마). 방향만 낸 의견은 한 단계에 연 2%p로 친다.
+  3. 회사 목표가 = 담당 애널리스트들이 낸 가격의 가중 평균(셈은 기준 예측 × exp(의견이 옮긴 폭의 가중 평균)). 산식은 견줄 기준이고, 평소 움직임의 2.5배보다 먼 값만 거른다.
+     만기가 오면 애널리스트의 예측으로 산식도 검증한다(check): 누가 더 가까웠는지, 산식이 어느 쪽으로 치우쳤는지를 퀀트와 모델 검증팀이 받아 본다. 방향만 낸 의견은 한 단계에 연 2%p로 친다.
      만기 성적이 쌓이면 의견을 얼마나 믿을지(improve 의 tilt_scale)가 스스로 늘고 준다. 의견이 없는 기간은 앞뒤 기간의 폭을 이어 지그재그를 막는다.
   4. 원장 data/forecasts/house/<티커>.jsonl 에 추가 전용으로 기록한다. 기준 예측 줄은 그대로 두어 둘을 따로 채점한다.
      새 종가가 나올 때 한 번 정하고, 낮에 나온 의견은 다음 종가의 목표가에 들어간다 (리포트와 화면의 가격이 저마다 달라지지 않게).
@@ -29,6 +30,7 @@ ROOT = DATA / "forecasts" / "house"
 HZ = ("1m", "3m", "12m")
 PER_TILT = 0.02  # tilt 1 = 기대수익 연 2%p
 KEEP = 30        # 한 번 낸 의견이 살아 있는 날수
+FAR = 2.5        # 산식의 기준 예측에서 이만큼(그 기간의 평소 움직임의 배수)보다 먼 값은 잘못 쓴 것으로 본다
 DRIVERS = ("사업·기술", "수요·공급", "고객·시장 반응", "경영진", "실적·재무", "이미 들어간 기대", "위험")  # 목표가를 옮긴 까닭. 담당자가 저마다 몇 %p 로 보는지 나눠 적는다
 CURVE = ("1w", "1m", "3m", "6m", "12m", "2y", "3y", "5y")
 
@@ -65,6 +67,31 @@ def factors(vs, S, traits, stress, rel):
     return vs
 
 
+def graded():
+    """만기가 온 목표가의 성적 [{id, ticker, hz, gain, in10, base10, driver}]. gain: 산식보다 얼마나 더 다가갔나(-1~1, 그 기간의 평소 움직임으로 나눈 값)"""
+    p = ROOT / "_scores.jsonl"
+    return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+
+
+def check(rows):
+    """애널리스트의 예측으로 산식을 검증한다 {기간: {n, closer: 애널리스트가 산식보다 가까웠던 비율 %, side: 산식에서 옮긴 쪽이 맞았던 비율 %, bias: 산식이 실제보다 낮았던 폭 %(음수면 높았다)}}"""
+    G = {}
+    for r in rows:
+        if "lean" in r:
+            G.setdefault(r["hz"], []).append(r)
+    return {hz: {"n": len(v), "closer": round(sum(r["gain"] > 0 for r in v) / len(v) * 100), "side": round(sum(r["lean"] * r["real"] > 0 for r in v) / len(v) * 100), "bias": round(sum(r["real"] for r in v) / len(v) * 100, 1)} for hz, v in G.items()}
+
+
+def skill(rows, key):
+    """성적에서 배운 무게 {이름: 배수 0.5~1.8}. 건수가 적으면 1에 가깝다: 열 건이 쌓여야 절반쯤 믿는다.
+    AURUM 만의 것: 같은 산식을 쓰는 누구나 할 수 있는 말이 아니라, 우리 사람들의 어떤 통찰이 실제로 맞았는지를 센다 (오너 지시 2027-01-02)"""
+    G = {}
+    for r in rows:
+        if r.get(key):
+            G.setdefault(r[key], []).append(.5 * r["gain"] + .25 * (r["in5"] - r["base5"]) + .25 * (r["in20"] - r["base20"]))  # 5% 범위와 20% 범위 안에 들게 했는가도 함께 본다. 산식과 같은 값을 적으면 0이다
+    return {k: round(max(.5, min(1.8, 1 + 2 * sum(v) / len(v) * len(v) / (len(v) + 10))), 2) for k, v in G.items()}
+
+
 def collect(day=None):
     """최근 KEEP일의 의견을 종목·기간별로 모은다. 사람마다 마지막으로 낸 것. {(ticker, hz): [{id, tilt, target, at, reason, w, q, adj, why}]}"""
     import agents
@@ -82,24 +109,32 @@ def collect(day=None):
         for i, p in ((agents.load(d) or {}).get("people") or {}).items():
             for v in p.get("views") or []:
                 if i in S:
-                    got[(v["ticker"], v["hz"], i)] = {"id": i, "tilt": v["tilt"], **{k: v[k] for k in ("target", "width", "drivers") if v.get(k)}, "at": d.isoformat(), "reason": v["reason"].replace("p_up", "상승 확률")}
+                    got[(v["ticker"], v["hz"], i)] = {"id": i, "tilt": v["tilt"], **{k: v[k] for k in ("target", "width", "drivers", "call") if v.get(k)}, "at": d.isoformat(), "reason": v["reason"].replace("p_up", "상승 확률")}
         for v in work.views(d):  # 상사의 검사를 통과한 종목 산출물. 본인이 직접 낸 의견이 있으면 그것이 먼저다
             if v["id"] in S:
                 got.setdefault((v["ticker"], "12m", v["id"]), {"id": v["id"], "tilt": v["tilt"], "at": d.isoformat(), "reason": v["reason"]})
     out = {}
     for (t, hz, _), v in got.items():
         out.setdefault((t, hz), []).append(v)
+    R = graded()
+    who, eye = skill(R, "id"), skill(R, "driver")
     for vs in out.values():
         factors(vs, S, {i: p.get("traits") for i, p in P.items()}, {i: p.get("stress", 0) for i, p in P.items()}, rel)
         for v in vs:
             p = P.get(v["id"], {})
             v["w"] = round(max(1, S[v["id"]]["power"] + p.get("bonus", 0)) * (0.5 + p.get("rep", 50) / 100) * v["q"], 2)
+            top = max(v["drivers"], key=lambda k: abs(v["drivers"][k])) if v.get("drivers") else None
+            k = who.get(v["id"], 1) * eye.get(top, 1)
+            if abs(k - 1) >= .05:
+                v["w"] = round(v["w"] * max(.4, min(2.2, k)), 2)
+                v["why"] = [*v["why"], f"지난 목표가의 성적과 '{top}'을 본 판단의 성적에 따라 무게를 {k:.1f}배로 봄" if top in eye else f"지난 목표가의 성적에 따라 무게를 {k:.1f}배로 봄"]
     return out
 
 
 def issue(stock, views, now=None, again=False):
     """기준 예측 최신 줄에 의견을 얹어 회사 목표가를 원장에 추가한다. 같은 기준일·기간이면 다시 내지 않는다.
     again: 결재선에서 작성자가 목표가를 고쳤을 때만. 앞줄은 그대로 두고 고친 줄(|r1, |r2…)을 덧붙인다."""
+    import target
     now = now or now_kst()
     t = stock["ticker"]
     p = ROOT / f"{t}.jsonl"
@@ -121,7 +156,8 @@ def issue(stock, views, now=None, again=False):
         b, vs = last.get(hz), views.get((t, hz))
         if b and vs:
             pull = lambda v: trust * (math.log(v["target"] / b["median"]) * (v["adj"] / v["tilt"] if v["tilt"] else 1) if v.get("target") else PER_TILT * v["adj"] * days[hz] / 252)
-            move[hz] = max(-b["sigma"], min(b["sigma"], sum(v["w"] * pull(v) for v in vs) / sum(v["w"] for v in vs)))
+            far = FAR * b["sigma"]  # 애널리스트들의 판단이 회사 목표가를 정한다. 산식에서 터무니없이 먼 값만 거른다 (오너 지시 2027-01-02: 산식에만 근거하지 않는다)
+            move[hz] = max(-far, min(far, sum(v["w"] * pull(v) for v in vs) / sum(v["w"] for v in vs)))
     if not move and wide == 1:
         return []
     line = [(0, 0.0)] + sorted((days[hz], x) for hz, x in move.items())
@@ -142,11 +178,11 @@ def issue(stock, views, now=None, again=False):
         B = quant.bands(med, sig * wide)
         rows.append({"key": key, "ticker": t, "hz": hz, "label": b["label"], "stage": b["stage"], "kind": "house",
                      "issued_at": now.isoformat(timespec="seconds"), "as_of": b["as_of"], "target": b["target"], "base": b["base"],
-                     "median": med, "lo": B[str(quant.BAND)][0], "hi": B[str(quant.BAND)][1], "band": quant.BAND, "bands": B, "p_up": p_up,
+                     "median": med, "call": target.vote(vs) or target.opinion((med / b["base"] - 1) * 100, days[hz], sig), "lo": B[str(quant.BAND)][0], "hi": B[str(quant.BAND)][1], "band": quant.BAND, "bands": B, "p_up": p_up,
                      "sigma": round(sig * wide, 5), **({"width": wide} if wide != 1 else {}), "shift": round(shift, 4), "baseline": {"median": b["median"], "p_up": b["p_up"]}, "prev_median": old.get(hz) or b.get("prev_median"),
                      "reason": (f"종목팀 의견 {len(vs)}건을 반영해" if vs else "앞뒤 기간의 의견을 이어") + (f" 기준 예측 {b['median']:,.2f}에서 {(math.exp(shift) - 1) * 100:+.1f}% 옮김" if abs(shift) >= .0005 else " 기준 예측과 같게 봄") + (f". 퀀트팀이 범위의 폭을 {wide}배로 봄" if wide != 1 else ""),
                      **({"drivers": x} if vs and (x := bridge(vs, shift)) else {}),
-                     "views": [{k: v[k] for k in ("id", "tilt", "target", "drivers", "doc", "at", "adj", "w", "q", "why", "reason") if k in v} for v in sorted(vs, key=lambda v: -v["w"])]})
+                     "views": [{k: v[k] for k in ("id", "tilt", "target", "call", "drivers", "doc", "at", "adj", "w", "q", "why", "reason") if k in v} for v in sorted(vs, key=lambda v: -v["w"])]})
     if rows:
         ROOT.mkdir(parents=True, exist_ok=True)
         with p.open("a", encoding="utf-8") as fh:
@@ -272,7 +308,7 @@ def record(stocks):
 
 
 def value_add(stocks):
-    """만기가 온 회사 목표가와 같은 날 기준 예측의 평균 오차(%). {기간: (기준, 회사, 건수)}"""
+    """만기가 온 회사 목표가와 같은 날 기준 예측. {기간: (기준의 평균 오차 %, 회사의 평균 오차 %, 건수, 기준이 10% 범위 안에 든 비율, 회사가 든 비율)}"""
     E = {}
     for s in stocks:
         px = market.load(s["ticker"])
@@ -280,8 +316,8 @@ def value_add(stocks):
         for r in rows(s["ticker"]).values():
             if r["target"] in idx:
                 a = px["c"][idx[r["target"]]]
-                E.setdefault(r["hz"], []).append((abs(r["baseline"]["median"] - a) / a, abs(r["median"] - a) / a))
-    return {hz: (round(sum(x for x, _ in e) / len(e) * 100, 2), round(sum(y for _, y in e) / len(e) * 100, 2), len(e)) for hz, e in E.items()}
+                E.setdefault(r["hz"], []).append((abs(r["baseline"]["median"] - a) / a, abs(r["median"] - a) / a, abs(a / r["baseline"]["median"] - 1) <= .05, abs(a / r["median"] - 1) <= .05))
+    return {hz: (round(sum(x[0] for x in e) / len(e) * 100, 2), round(sum(x[1] for x in e) / len(e) * 100, 2), len(e), round(sum(x[2] for x in e) / len(e) * 100), round(sum(x[3] for x in e) / len(e) * 100)) for hz, e in E.items()}
 
 
 def read(t):
@@ -298,7 +334,7 @@ def settle(stocks):
     done_p = ROOT / "_settled.json"
     done = set(read_json(done_p) or [])
     A, B = st.setdefault("agents", {}), st.setdefault("bonus", {})
-    log = []
+    log, seen = [], []
     for stock in stocks:
         px = market.load(stock["ticker"])
         idx = {d: k for k, d in enumerate(px["d"])}
@@ -312,10 +348,26 @@ def settle(stocks):
                     continue
                 done.add(once)
                 hit = abs(v["target"] - a) < abs(r["baseline"]["median"] - a) if v.get("target") else (v["tilt"] > 0) == (a > r["base"])
-                A[v["id"]]["rep"] = round(min(100, max(0, A[v["id"]].get("rep", 50) + (2 if hit else -2))), 1)
-                B[v["id"]] = B.get(v["id"], 0) + (1 if hit else -1)
+                if v.get("target"):
+                    b0, s0 = r["baseline"]["median"], max(r.get("sigma") or .05, .02) * a
+                    seen.append({"id": v["id"], "ticker": stock["ticker"], "hz": r["hz"], "at": v.get("at"), "due": r["target"], "lean": round(math.log(v["target"] / b0), 4), "real": round(math.log(a / b0), 4), "gain": round(max(-1, min(1, (abs(b0 - a) - abs(v["target"] - a)) / s0)), 3),
+                                 "in5": int(abs(a / v["target"] - 1) <= .025), "base5": int(abs(a / b0 - 1) <= .025), "in20": int(abs(a / v["target"] - 1) <= .1), "base20": int(abs(a / b0 - 1) <= .1), **({"driver": max(v["drivers"], key=lambda k: abs(v["drivers"][k]))} if v.get("drivers") else {})})
+                big = abs(math.log(a / r["base"])) >= (r.get("sigma") or 9)  # 평소보다 크게 움직였는가
+                idle = v.get("call") == "중립" or not v.get("call") and v.get("target") and abs(v["target"] / r["baseline"]["median"] - 1) < .01
+                if idle:  # 아무 예측도 하지 않은 것은 맞힌 것이 아니다. 크게 움직인 종목 앞에서 몸을 사렸으면 잃는다 (오너 지시 2027-01-02)
+                    gain = -1 if big else 0
+                elif v.get("call"):
+                    gain = 1 if (a > r["base"] * 1.005) == (v["call"] == "매수") and abs(a / r["base"] - 1) > .005 else -1
+                    gain = gain * 2 if hit == (gain > 0) else gain  # 방향과 가격이 함께 맞으면 두 배
+                else:
+                    gain = 1 if hit else -1
+                A[v["id"]]["rep"] = round(min(100, max(0, A[v["id"]].get("rep", 50) + 2 * gain)), 1)
+                B[v["id"]] = B.get(v["id"], 0) + gain
                 log.append({"id": v["id"], "ticker": stock["ticker"], "hz": r["hz"], "hit": hit, "key": r["key"]})
             done.add(r["key"])
+    if seen:
+        with (ROOT / "_scores.jsonl").open("a", encoding="utf-8", newline="\n") as fh:  # 추가 전용
+            fh.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in seen)
     if log:
         write_json(st_p, st)
         write_json(done_p, sorted(done))

@@ -353,12 +353,12 @@ class ConstructionSeatTest(unittest.TestCase):
 
 
 class OpinionTest(unittest.TestCase):
-    def test_same_rule_in_site_and_report(self):
-        import re
+    """투자의견: 시점마다 낸다. 담당자의 의견이 있으면 무게대로 모으고, 없으면 평소 오르는 만큼을 빼고 본다."""
+    def test_call(self):
         import target
-        self.assertEqual([target.opinion(x) for x in (15, 14.9, -9.9, -10)], ["매수", "중립", "중립", "매도"])
-        js = (Path(__file__).resolve().parents[1] / "site" / "js" / "views.js").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"c >= (\d+) \? \['매수'.*?c <= -(\d+) \? \['매도'", js), [("15", "10")])
+        self.assertEqual([target.opinion(x, 252, .3) for x in (12, 6, -1)], ["매수", "중립", "매도"])
+        V = lambda *L: [{"call": c, "w": w} for c, w in L]
+        self.assertEqual((target.vote(V(("매수", 60), ("중립", 50))), target.vote(V(("매도", 80), ("매수", 30))), target.vote([{"w": 1}])), ("매수", "매도", None))
 
 
 class SignerTest(unittest.TestCase):

@@ -53,16 +53,24 @@ POS = re.compile(r"surge|soar|record|boost|win|rall|gain|strong|optimis|bullish|
 NEG = re.compile(r"fall|drop|warn|risk|fear|crash|cut|lawsuit|sue|probe|slump|concern|threat|war|ban|weak|problem|worse|layoff|dangerous|delay|violat", re.I)
 
 
-def _rss(q, within="2d"):
-    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:" + within, "hl": "en-US", "gl": "US", "ceid": "US:en"})
-    for i in range(3):
+def patient(fn, tries=3, rest=8):
+    """상대 서버가 혼잡하거나(429, 5xx) 연결이 늦을 때 쉬었다 다시 한다. 막는 답(401, 403, 404)이면 바로 그만둔다."""
+    for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AURUM-research"}), timeout=20) as r:
-                return ET.fromstring(r.read())
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or i == 2:
+            return fn()
+        except OSError as e:  # URLError, HTTPError, 시간 초과는 모두 OSError 다
+            code = getattr(e, "code", None)
+            if i == tries - 1 or code is not None and code != 429 and code < 500:
                 raise
-            time.sleep(12 * (i + 1))  # 요청이 잦다는 응답이면 쉬었다 다시
+            time.sleep(rest * (i + 1))
+
+
+def _rss(q, within="2d", tries=3):
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:" + within, "hl": "en-US", "gl": "US", "ceid": "US:en"})
+    def get():
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AURUM-research"}), timeout=20) as r:
+            return ET.fromstring(r.read())
+    return patient(get, tries)
 
 
 def classify(title):
@@ -120,9 +128,11 @@ def crowd(ticker):
 def collect_voices():
     now, out, fail, cfail, crowds = now_kst(), [], [], [], {}
     for name, group, q, tickers in staffing.WATCHLIST:
+        if len(fail) >= 3 and not out:  # 첫 세 사람이 모두 막히면 그 서버가 쉬어야 하는 때다. 더 두드리지 않고 다음 갱신에 다시 간다
+            break
         try:
             items = []
-            for it in _rss(q).iter("item"):
+            for it in _rss(q, tries=1 if fail and not out else 3).iter("item"):
                 title = it.findtext("title") or ""
                 at = email.utils.parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST)
                 if now - at > dt.timedelta(days=2):
@@ -157,7 +167,7 @@ def collect_voices():
             fail.append({"ticker": name, "error": str(e)[:120]})
         time.sleep(2.5)
     if not out:
-        raise RuntimeError(f"보도를 하나도 받지 못함: {fail[0]['error']}")
+        raise RuntimeError(f"상대 서버가 혼잡해 이번에는 받지 못함. 앞서 받은 자료를 그대로 씀: {fail[0]['error']}")
     write_json(DATA / "voices" / f"{now.date().isoformat()}.json", {"at": now.isoformat(timespec="minutes"), "people": out, "fail": fail, "crowd": {t: c for t, c in crowds.items() if c}})
     return {"ok": [x["name"] for x in out], "fail": fail, "at": now.isoformat(timespec="seconds"),
             "community": {"ok": sum("community" in x for x in out), "posts": sum(x.get("community", {}).get("n", 0) for x in out), "crowd": sum(bool(c) for c in crowds.values()), "fail": cfail[:5]}}
@@ -189,8 +199,10 @@ def collect_weather():
     q = urllib.parse.urlencode({"latitude": ",".join(str(CITIES[k][0]) for k in ids), "longitude": ",".join(str(CITIES[k][1]) for k in ids),
                                 "hourly": "temperature_2m,weather_code,precipitation,cloud_cover", "past_days": 1, "forecast_days": 1, "timezone": "Asia/Seoul"})
     req = urllib.request.Request(f"https://api.open-meteo.com/v1/forecast?{q}", headers={"User-Agent": "AURUM research bot"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        res = json.load(r)
+    def get():
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r)
+    res = patient(get, 3, 5)
     res = res if isinstance(res, list) else [res]
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%Y-%m-%dT%H:00")
     out = {"source": "Open-Meteo (https://open-meteo.com/)", "fetched_at": now, "cities": {}}

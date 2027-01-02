@@ -75,7 +75,7 @@ class QuantTest(unittest.TestCase):
         import quant
         f = {"median": 100.0, "sigma": .2, "lo": 90.0, "hi": 111.0}
         N = quant.near(f)
-        self.assertEqual(N["10"][:2], [90.0, 110.0])
+        self.assertEqual((N["20"][:2], N["5"][:2]), ([90.0, 110.0], [97.5, 102.5]))  # 5% 범위는 위아래 2.5%
         self.assertTrue(N["5"][2] < N["10"][2] < N["30"][2])
         self.assertEqual(quant.near({**f, "median": 500.0})["10"][2], N["10"][2])  # 확률은 목표가가 아니라 흔들림에서 나온다
         b = quant.bands(100.0, .2)["30"]
@@ -88,7 +88,7 @@ class QuantTest(unittest.TestCase):
         self.assertTrue(.24 < inside["30"] < .37 and .06 < inside["10"] < .15 and .02 < inside["5"] < .09, inside)
 
     def test_old_band_rows_not_mixed_into_coverage(self):
-        r = {"err": .1, "rw": .1, "hit": True, "in": True, "gap": 1, "say": [50, 80, 99], "pin": .1, "up": True, "p": 60, "hz": "1m"}
+        r = {"err": .1, "rw": .1, "hit": True, "in": True, "gap": 1, "say": [50, 80, 90, 99], "pin": .1, "up": True, "p": 60, "hz": "1m"}
         self.assertIsNone(aggregate([{**r, "band": 80}])["cover"])
 
     def test_headline_classifier(self):

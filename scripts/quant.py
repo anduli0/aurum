@@ -16,7 +16,7 @@ BANDS = (30, 10, 5)                   # 발행 범위: 실제 가격이 그 안�
 BAND = BANDS[0]                       # lo, hi 에 적는 범위
 Z = {b: NormalDist().inv_cdf(0.5 + b / 200) for b in BANDS}
 ZB = Z[BAND]
-NEAR = (5, 10, 30)                    # 화면과 글에 쓰는 범위: 목표가에서 ±몇 % (2027-01-02 오너 지시). 30·10·5% 확률 범위는 원장과 채점 안에서만 쓴다
+NEAR = (5, 10, 20, 30)                # 화면과 글에 쓰는 범위의 전체 폭 %. 5% 범위는 목표가에서 위로 2.5%, 아래로 2.5% 다 (2027-01-02 오너 지시). 30·10·5% 확률 범위는 원장과 채점 안에서만 쓴다
 EMP_FROM = 126                        # 이 기간부터 상승 확률에 과거 상승 빈도를 섞는다
 DRIFT = 0.06 / 252                    # 일 단위 기대 로그수익 (주식 장기 사전값)
 LAMBDA = 0.94                         # EWMA 감쇠
@@ -37,14 +37,14 @@ def sigma_of(f):
 
 
 def near(f):
-    """목표가의 ±5·10·30% 가격과, 실제 가격이 그 안에서 끝날 확률 {"5": [아래, 위, 확률 %]}"""
+    """목표가를 가운데 둔 폭 5·10·20·30% 의 가격과, 실제 가격이 그 안에서 끝날 확률 {"5": [아래, 위, 확률 %]}. 폭 5% 는 ±2.5%"""
     s, N = max(sigma_of(f), 1e-6), NormalDist().cdf
-    return {str(k): [round(f["median"] * (1 - k / 100), 2), round(f["median"] * (1 + k / 100), 2), min(99, max(1, round((N(math.log(1 + k / 100) / s) - N(math.log(1 - k / 100) / s)) * 100)))] for k in NEAR}
+    return {str(k): [round(f["median"] * (1 - k / 200), 2), round(f["median"] * (1 + k / 200), 2), min(99, max(1, round((N(math.log(1 + k / 200) / s) - N(math.log(1 - k / 200) / s)) * 100)))] for k in NEAR}
 
 
-def landed(o, k=5):
-    """성적을 말로: 목표가 ±k% 안에서 끝난 비율과 그때 예고한 확률"""
-    return f"목표가 ±{k}% 안에서 끝난 비율은 {o[f'near{k}']:.0f}%(예고한 확률은 {o[f'say{k}']:.0f}%)" if o.get(f"near{k}") is not None else f"평균 오차는 {o.get('mae')}%"
+def landed(o, k=10):
+    """성적을 말로: 목표가의 폭 k% 범위 안에서 끝난 비율과 그때 예고한 확률"""
+    return f"목표가의 {k}% 범위(±{k / 2:g}%) 안에서 끝난 비율은 {o[f'near{k}']:.0f}%(예고한 확률은 {o[f'say{k}']:.0f}%)" if o.get(f"near{k}") is not None else f"평균 오차는 {o.get('mae')}%"
 
 
 def guard(f):
@@ -364,7 +364,7 @@ def aggregate(rows):
         "hit": round(sum(r["hit"] for r in rows) / n * 100, 1),
         "cover": round(sum(r["in"] for r in cov) / len(cov) * 100, 1) if cov else None,
         **{f"cover{b}": round(sum(r[f"in{b}"] for r in cov) / len(cov) * 100, 1) if cov and all(f"in{b}" in r for r in cov) else None for b in BANDS[1:]},
-        **{f"near{b}": round(sum(r["gap"] <= b for r in rows) / n * 100, 1) for b in NEAR}, **{f"say{b}": round(sum(r["say"][j] for r in rows) / n, 1) for j, b in enumerate(NEAR)},
+        **{f"near{b}": round(sum(r["gap"] <= b / 2 for r in rows) / n * 100, 1) for b in NEAR}, **{f"say{b}": round(sum(r["say"][j] for r in rows) / n, 1) for j, b in enumerate(NEAR)},
         "pin": round(sum(r["pin"] for r in rows) / n * 100, 3),
         "enough": n_eff >= 30,
     }

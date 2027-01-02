@@ -108,7 +108,7 @@ export async function viewBuilding(main) {
     const go = k => l.filter(p => p.dir === k).length, way = [go('in') && `출근길 ${go('in')}명`, go('out') && `퇴근길 ${go('out')}명`].filter(Boolean); main.querySelector('#bw').textContent = [`본부 ${here[0]}명 · 연구소 ${here[1]}명 근무 중`, ...way].join(' · '); // 거리에 사람이 없으면 출퇴근은 적지 않는다
     requestAnimationFrame(street);
   }
-  const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; el.textContent = nowLabel(); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
+  const tick = () => { const el = main.querySelector('#sdate'); if (!el) return; const n = nowKst(), w = wx('SEL', todayKst(), n.getHours() * 60 + n.getMinutes()); el.textContent = nowLabel() + (w ? ` · 서울 ${w.temp.toFixed(0)}° ${w.name}` : ''); setTimeout(tick, 15000); }; // 오른쪽 아래 현재 날짜·시각 (KST)
   const was = REPLAY.at; // 층에서 다시 보던 시각이 있으면 건물도 그 시각부터
   if (was && days.includes(was.day)) { if (was.day !== cur.day) cur = await load(was.day); sp = was.speed; hold = was.paused; scene(null); seek(was.T); main.querySelectorAll('#bx button').forEach(x => x.classList.toggle('on', +x.dataset.s === sp)); }
   draw(); requestAnimationFrame(street); tick();
@@ -249,7 +249,7 @@ function renderTower(el, floors, sum, hour, roster, T, w, [gStage, gMonth, risin
     </svg>`;
   const nk = nowKst(), off = T - nk.getHours() * 60 - nk.getMinutes(); // 장면 보기에서는 세 도시 시계를 함께 옮긴다
   const ny = marketState('America/New_York', 570, 960, off), pa = marketState('Europe/Paris', 540, 1050, off);
-  document.getElementById('clocks').innerHTML = `${w ? `<div title="Open-Meteo 관측·분석값 (${w.at.slice(11)} 기준)"><b>${w.temp.toFixed(0)}°</b><span>서울 · ${w.name}</span></div>` : ''}<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
+  document.getElementById('clocks').innerHTML = `<div><b>${ny.t}</b><span>뉴욕 · ${ny.st}</span></div><div><b>${pa.t}</b><span>파리 · ${pa.st}</span></div>`;
   el.querySelectorAll('.floor-hit').forEach(g => {
     const id = g.dataset.floor, f = sum.get(id), fl = byId[id];
     const about = `<b>${id} ${esc(fl.name)}</b><br><span class="muted small">${esc(fl.desc)}</span><br>현재 ${f.present}명${f.tasks.length ? ` · 진행 ${f.tasks.length}건<br>${esc(f.tasks[0].iv.ev.text)}${f.tasks[0].iv.demo ? ' <span class="tag demo">시뮬레이션</span>' : ''}` : ''}`;

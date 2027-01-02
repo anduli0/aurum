@@ -14,9 +14,23 @@ SLOTS = (10 * 60 + 40, 11 * 60 + 15, 14 * 60 + 10, 15 * 60 + 20, 16 * 60 + 30, 1
 GAP = .05  # 산식과 이만큼 다르면 맞춰 본다
 
 
-def opinion(up):
-    """투자의견. up: 12개월 목표가가 지금보다 몇 % 높은가. 의견일 뿐이며 권유가 아니다 (오너 허락 2027-01-02)"""
-    return "매수" if up >= 15 else "매도" if up <= -10 else "중립"
+CALL = {"매수": 1, "중립": 0, "매도": -1}
+
+
+def opinion(up, days, sigma):
+    """의견을 낸 사람이 없을 때의 투자의견. up: 목표가가 지금보다 몇 % 높은가. 주식이 그 기간에 보통 오르는 만큼(연 6%)을 빼고, 그 종목의 평소 움직임의 8% 를 넘으면 한쪽을 고른다.
+    의견일 뿐이며 권유가 아니다 (오너 허락 2027-01-02)"""
+    more, step = up - 6 * days / 252, 8 * sigma
+    return "매수" if more >= step else "매도" if more <= -step else "중립"
+
+
+def vote(vs):
+    """담당자들이 낸 의견(call)을 무게대로 모은 회사의 의견. 낸 사람이 없으면 None"""
+    L = [(CALL[v["call"]], v["w"]) for v in vs if v.get("call") in CALL]
+    if not L:
+        return None
+    x = sum(c * w for c, w in L) / sum(w for _, w in L)
+    return "매수" if x > .2 else "매도" if x < -.2 else "중립"
 
 
 def quant_of(t):
