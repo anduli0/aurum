@@ -1,132 +1,126 @@
 {
  "by": "amd_biz",
- "thesis": "데이터센터가 성장을 이끌고 PC와 게임은 버팀목에 그친다",
+ "thesis": "서버 CPU로 벌면서 AI 서버로 커지는 회사, 속도는 부품 확보가 정한다",
  "items": [
   {
    "part": "sells",
-   "fact": "2026년 3분기(9월 26일 마감) 매출은 13.4십억 달러로 전년 동기보다 45% 늘었다. 데이터센터 부문이 8.5십억 달러로 97% 뛰어 가장 컸고, EPYC 서버 CPU와 새로 나온 Instinct MI450 시리즈 GPU가 이끌었다.",
-   "read": "이 회사의 무게중심은 이미 PC가 아니라 데이터센터로 넘어왔다. 서버 CPU 수요와 GPU 출하가 계속 붙어 있는 한 매출 성장은 이 부문이 정하고, 우리는 그 흐름이 꺾일 근거를 아직 찾지 못했다.",
-   "name": "AMD 2026년 3분기 실적 발표",
-   "publisher": "AMD (GlobeNewswire, MFN 게재)",
-   "url": "https://mfn.se/all/a/advanced-micro-devices/amd-reports-third-quarter-2026-financial-results-f24509e4",
-   "seen": [
-    "Data Center segment revenue was a record",
-    "Instinct",
-    "MI450",
-    "Embedded segment revenue"
-   ]
+   "at": "2026-11-03",
+   "fact": "2026년 3분기 매출은 13.4 billion 달러로 1년 전보다 45% 늘었다. 데이터센터가 8.5 billion 달러로 97% 늘어 가장 컸고, PC와 게임은 3.7 billion 달러로 8% 줄었으며, 임베디드는 1.1 billion 달러로 29% 늘었다.",
+   "read": "이제 이 회사의 실적은 데이터센터가 정한다. PC와 게임이 줄어도 전체가 크게 자랄 만큼 무게가 옮겨 갔다. 거꾸로 데이터센터 증가세가 꺾이면 그만큼을 메워 줄 다른 사업이 없다는 뜻이기도 해서, 분기마다 이 부문 성장률부터 확인한다.",
+   "name": "AMD Reports Third Quarter 2026 Financial Results",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+   "seen": ["Data Center segment revenue was a record", "Embedded segment revenue", "lower semi-custom and graphics revenue"]
   },
   {
    "part": "sells",
-   "fact": "2026년 3분기 클라이언트와 게이밍 부문 매출은 3.7십억 달러로 8% 줄었다. 클라이언트는 2.9십억 달러로 7% 늘었지만 게이밍은 773백만 달러로 40% 줄었고, 임베디드는 1.1십억 달러로 29% 늘었다.",
-   "read": "데이터센터 밖의 사업은 엇갈린다. 게이밍은 콘솔 주기에 묶여 줄고 임베디드는 항공·국방, 자동차 수요로 자란다. 다만 규모가 데이터센터에 한참 못 미쳐 전체 성장률에는 큰 변수가 되지 못한다.",
-   "name": "AMD 2026년 3분기 실적 발표(부문별)",
-   "publisher": "AMD (GlobeNewswire, MFN 게재)",
-   "url": "https://mfn.se/all/a/advanced-micro-devices/amd-reports-third-quarter-2026-financial-results-f24509e4",
-   "seen": [
-    "Gaming business revenue",
-    "semi-custom",
-    "aerospace and defense",
-    "Ryzen"
-   ]
+   "at": "2026-11-04",
+   "fact": "더 넥스트 플랫폼은 3분기 데이터센터 매출을 나눠 서버 CPU가 4.68 billion 달러, AI용 GPU가 3.43 billion 달러라고 추정했다. GPU를 더 못 파는 까닭은 주문이 아니라 HBM 배정을 넉넉히 받지 못하는 데 있다고 보았다.",
+   "read": "회사가 따로 밝히지 않는 숫자라 추정으로만 쓴다. 그래도 이때까지 돈을 더 번 쪽이 서버 CPU라는 점은 중요하다. AI 기대가 식어도 버틸 바탕이 있다는 뜻이다. HBM을 더 확보했다는 소식이 나오면 GPU 매출 예상을 올린다.",
+   "name": "AMD Cannot Catch Nvidia, But It Sure Can Make Some Money",
+   "publisher": "The Next Platform",
+   "url": "https://www.nextplatform.com/compute/2026/11/04/amd-cannot-catch-nvidia-but-it-sure-can-make-some-money/5307666",
+   "seen": ["HBM allocations", "total Epyc CPU sales", "Instinct GPU sales"]
   },
   {
    "part": "tech",
-   "fact": "로이터에 따르면 리사 수 CEO는 2026년 샌프란시스코 행사에서 2세대 AI 서버 Helios가 양산에 들어갔다고 밝혔다. Helios는 MI455X 가속기와 새 Venice CPU를 담고, 둘 다 TSMC가 만든다.",
-   "read": "GPU, CPU, 랙을 한 묶음으로 내놓는 구성이라 AMD가 단품 경쟁에서 시스템 경쟁으로 올라섰다. 공급이 TSMC 한 곳에 몰려 있다는 점은 일정 위험이지만, 양산이 실제 출하로 이어지면 내년 데이터센터 매출의 큰 줄기가 된다.",
-   "name": "AMD says its newest AI server is in full production, will ship in months",
-   "publisher": "로이터 (The Standard 게재)",
-   "url": "https://www.thestandard.com.hk/finance/article/338122/AMD-says-its-newest-AI-server-is-in-full-production-will-ship-in-months",
-   "seen": [
-    "Helios is in full production",
-    "MI455X",
-    "Venice",
-    "Taiwan Semiconductor"
-   ]
+   "at": "2026-12-02",
+   "fact": "AMD와 HPE는 HPE가 AI 서버 Helios를 내보내기 시작했다고 발표했다. 6세대 EPYC를 넣은 HPE 서버 네 가지도 새로 나오며, 열이 많이 나는 Helios를 물로 식히는 설계는 슈나이더 일렉트릭과 함께 만들고 있다.",
+   "read": "Helios가 대형 서버 회사의 판매망을 타기 시작했다. AI 회사 몇 곳에 기대던 매출이 일반 기업으로 넓어질 길이 열린 셈이다. 다만 발표문에 물량이 없어, 다음 실적에서 출하 규모가 확인돼야 평가를 더 높인다.",
+   "name": "AMD and HPE Accelerate AI Deployment and Enterprise Modernization",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers",
+   "seen": ["first OEMs to ship Helios", "Four new HPE ProLiant Gen13 servers", "Schneider Electric"]
+  },
+  {
+   "part": "tech",
+   "at": "2026-11-11",
+   "fact": "독립 시험 매체 포로닉스가 새 서버 CPU Venice의 두 제품을 엔비디아의 Vera와 견줬더니, 과학 계산 위주 시험의 평균 성능이 1.13배와 1.18배였다. 전기는 더 썼지만 같은 전력에서 낸 성능은 대체로 나았다.",
+   "read": "엔비디아가 새로 들어온 CPU 시장을 지킬 실력이 회사 밖의 시험에서도 확인됐다. 차이가 크지는 않고 두 칩을 시험한 때와 소프트웨어도 달라, 값을 마음대로 올릴 힘으로 보기에는 이르다. AI 작업 시험에서도 앞서면 서버 CPU 이익률을 더 좋게 본다.",
+   "name": "AMD EPYC 9006 Venice vs. NVIDIA Vera Benchmarks",
+   "publisher": "Phoronix",
+   "url": "https://www.phoronix.com/review/amd-venice-nvidia-vera/4",
+   "seen": ["1.13x the performance of the Vera 2P", "1.18x the performance of Vera", "consuming more power than Vera"]
+  },
+  {
+   "part": "demand",
+   "at": "2026-11-03",
+   "fact": "AMD는 4분기 매출을 약 17 billion 달러(오차 3%)로 내다봤다. 가운데 값은 1년 전보다 약 66%, 앞 분기보다 약 27% 많다. 조정 총이익률은 3분기 56%에서 약 55%로 내려갈 것으로 보았다.",
+   "read": "성장은 빨라지는데 이익률은 조금 낮아진다. 새 AI 서버가 많이 팔릴수록 처음에는 남는 몫이 얇아지는 탓으로 본다. 매출이 전망을 채우면서 총이익률이 55% 위를 지키면 예상을 올리고, 그 밑으로 내려가면 성장의 질을 다시 따진다.",
+   "name": "AMD 2026년 3분기 실적 발표의 4분기 전망",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+   "seen": ["Current Outlook", "plus or minus 3%", "sequential increase of approximately 27%"]
+  },
+  {
+   "part": "demand",
+   "at": "2026-12-23",
+   "fact": "TrendForce는 2027년 세계 AI 서버 출하 증가율 전망을 28–29%로 낮추고 2028년은 약 8%로 보았다. 미국의 수출 통제 강화, 데이터센터 정책 불안, HBM과 CPU 등 부품 부족을 까닭으로 들었다.",
+   "read": "회사의 밝은 전망과 시장 전체의 눈높이가 벌어지고 있다. AMD는 몫을 늘려 시장보다 빨리 클 수 있지만, 2028년까지 같은 속도를 이어 간다고 보지는 않는다. 대형 고객이 설치를 미룬다는 소식이 나오면 2027년 하반기 예상부터 낮춘다.",
+   "name": "2027 AI Server Shipment Growth Forecast Cut to 28–29%",
+   "publisher": "TrendForce (I-Connect007 게재)",
+   "url": "https://iconnect007.com/article/152880/2027-ai-server-shipment-growth-forecast-cut-to-2829/152877/ein",
+   "seen": ["lowered its forecast for global AI server shipment growth", "remain in short supply", "export controls"]
   },
   {
    "part": "people",
-   "fact": "2026년 3분기 발표에서 AMD는 Anthropic, Meta, Microsoft, OpenAI, Oracle Cloud Infrastructure가 첫 Helios 랙 제품에서 모델과 작업을 돌리고 있다고 밝혔다. HPE를 통해 Vultr도 첫 Helios 시스템을 들이기로 했다.",
-   "read": "대형 AI 고객이 여럿 실제 랙을 받아 쓰기 시작했다는 것은 납품 이전의 약속이 아니라 주문이 이어지는 단계에 들어섰다는 뜻이다. 고객이 한 곳에 쏠리지 않은 점이 수요의 질을 높인다.",
-   "name": "AMD 2026년 3분기 실적 발표(최근 소식)",
-   "publisher": "AMD (GlobeNewswire, MFN 게재)",
-   "url": "https://mfn.se/all/a/advanced-micro-devices/amd-reports-third-quarter-2026-financial-results-f24509e4",
-   "seen": [
-    "Anthropic, Meta, Microsoft, OpenAI",
-    "Helios",
-    "Vultr",
-    "HPE"
-   ]
+   "at": "2026-12-23",
+   "fact": "AMD 칩으로 슈퍼컴퓨터 엘 캐피탄을 돌리는 미국 로런스 리버모어 연구소가 2030년 가동할 다음 기계의 입찰을 열었다. 최고기술책임자는 답을 미리 정해 두지 않으며 누가 얼마에 팔겠다고 하느냐에 달렸다고 말했다.",
+   "read": "AMD 칩을 대규모로 써 본 고객도 다음 구매를 약속하지 않는다. 성능에 불만을 말한 것은 아니지만, 값과 물량이 맞지 않으면 다른 회사로 갈 수 있다는 뜻이다. AMD가 이 입찰을 다시 따내면 고객을 붙잡는 힘이 있다는 증거로 본다.",
+   "name": "Lawrence Livermore Keeps Its Options Wide Open",
+   "publisher": "The Next Platform",
+   "url": "https://www.nextplatform.com/hpc/2026/12/23/lawrence-livermore-keeps-its-options-wide-open-for-el-capitan-successor/5318348",
+   "seen": ["not have a predetermined answer", "economically driven", "El Capitan"]
   },
   {
    "part": "people",
-   "fact": "로이터에 따르면 OpenAI의 컴퓨팅 임원은 2026년 말부터 Helios를 대규모로 배치하고 2027년에 더 늘리겠다고 했다. AMD는 Anthropic에 MI450 칩을 최대 2기가와트 규모로 2027년 상반기부터 공급할 계획이다.",
-   "read": "두 대형 고객이 수년에 걸친 배치 계획을 공개했다. 주문이 한 번에 끝나지 않고 다음 세대 제품까지 이어지는 구조라, 우리는 수요 대기열이 길다고 본다.",
-   "name": "AMD says its newest AI server is in full production, will ship in months",
-   "publisher": "로이터 (The Standard 게재)",
-   "url": "https://www.thestandard.com.hk/finance/article/338122/AMD-says-its-newest-AI-server-is-in-full-production-will-ship-in-months",
-   "seen": [
-    "Katti",
-    "massive scale",
-    "two gigawatts",
-    "Anthropic"
-   ]
+   "at": "2026-07-25",
+   "fact": "AMD 소프트웨어를 날마다 쓰며 오류를 알려 온 SemiAnalysis는 한때 0%로 보던 성공 가능성을 크게 높여 잡았다. 떠났던 마이크로소프트도 돌아왔다고 전했다. 다만 Helios 생산이 더디고 사내 시험용 GPU가 모자란다고 꼬집었다.",
+   "read": "까다로운 사용자가 평가를 바꿨다는 점은 좋은 신호다. 남은 불만은 칩 성능보다 생산과 소프트웨어 시험에 몰려 있다. 몇 달 지난 평가라서, 첫 Helios 고객들이 설치를 크게 늘리는지로 이 걱정이 풀렸는지 가린다.",
+   "name": "Can AMD break the CUDA Moat? AMD Advancing AI 2026",
+   "publisher": "SemiAnalysis",
+   "url": "https://newsletter.semianalysis.com/p/can-amd-break-the-cuda-moat-amd-advancing",
+   "seen": ["great chance of success", "slow rack production ramp", "lack of stable GPU clusters", "Microsoft has since made an about face"]
   },
   {
    "part": "rival",
-   "fact": "Mercury Research 집계로 2026년 3분기 서버 x86 CPU에서 AMD 점유율은 35.50%, 인텔은 64.50%였고 AMD는 1년 전의 27.80%에서 올랐다. 데스크톱은 반대로 인텔이 70.10%, AMD가 29.90%였다.",
-   "read": "서버에서는 AMD가 인텔의 몫을 꾸준히 가져오고 있고, 이 시장이 AI 투자로 커지고 있어 점유율과 시장 규모가 함께 오른다. 데스크톱 후퇴는 이익이 작은 쪽의 일시적 흔들림이며 사업의 축은 서버에 있다.",
+   "at": "2026-11-17",
+   "fact": "엔비디아는 10월 25일 끝난 분기에 데이터센터 매출이 107.6 billion 달러로 110% 늘었다고 발표했다. 새 AI 서버 Vera Rubin도 출하해 마이크로소프트 애저와 오라클 클라우드 등에서 돌아가고 있다.",
+   "read": "AMD의 대형 고객이 엔비디아의 새 서버도 나란히 들이고 있다. AMD가 자라는 것은 엔비디아를 밀어내서가 아니라 시장이 함께 커지는 덕이 크다고 본다. 마이크로소프트나 오라클이 AMD 비중을 더 높인다고 밝히면 이 판단을 바꾼다.",
+   "name": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+   "publisher": "엔비디아",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+   "seen": ["Data Center revenue of $107.6 billion", "began shipping NVIDIA Vera Rubin NVL72", "Oracle Cloud Infrastructure"]
+  },
+  {
+   "part": "rival",
+   "at": "2026-11-15",
+   "fact": "Mercury Research 집계로 3분기 x86 서버 CPU 출하에서 AMD 몫은 35.50%로 1년 전 27.80%보다 늘었고 인텔은 64.50%였다. 데스크톱에서는 AMD가 29.90%로 앞 분기보다 5.1%포인트 밀렸다.",
+   "read": "이익이 큰 서버에서 인텔의 몫을 빼앗는 흐름이 이어진다. 데스크톱 후퇴는 아프지만 회사 전체를 흔들 크기는 아니다. 이 집계에는 Arm 방식 칩이 빠져 있어, 클라우드 회사의 자체 칩이 빠르게 늘면 실제 점유율은 덜 좋을 수 있다.",
    "name": "Intel reclaims overall CPU market share for the first time since 2025",
-   "publisher": "Tom's Hardware (Mercury Research 자료)",
+   "publisher": "Tom's Hardware (Mercury Research 집계)",
    "url": "https://www.tomshardware.com/pc-components/cpus/intel-reclaims-overall-cpu-market-share-for-the-first-time-since-2025-massive-desktop-gains-offset-amds-record-server-and-mobile-growth",
-   "seen": [
-    "Mercury Research",
-    "Server",
-    "Desktop",
-    "Dean McCarron"
-   ]
+   "seen": ["Mercury Research", "x86 CPU market shares", "Dean McCarron"]
   },
   {
    "part": "boss",
-   "fact": "리사 수 CEO는 2026년 7월에 Helios 출하가 3분기 말에 시작된다고 말했다. 2026년 3분기 발표에서는 매출이 회사 전망의 상단을 넘었다고 밝혔고, 4분기 매출은 약 17십억 달러를 제시했다.",
-   "read": "약속한 출하 시기 안에 첫 랙을 고객에게 넘겼고 분기 매출도 전망을 웃돌았다. 말한 것을 해내는 경영진이라는 기록이 쌓이고 있어, 4분기 전망도 같은 잣대로 믿을 만하다.",
-   "name": "AMD 2026년 3분기 실적 발표(경영진 발언)",
-   "publisher": "AMD (GlobeNewswire, MFN 게재)",
-   "url": "https://mfn.se/all/a/advanced-micro-devices/amd-reports-third-quarter-2026-financial-results-f24509e4",
-   "seen": [
-    "exceeding the high end of our guidance",
-    "fourth quarter",
-    "Jean Hu",
-    "first AMD Helios"
-   ]
+   "at": "2026-12-08",
+   "fact": "AMD는 데이터센터 사업을 키운 포러스트 노로드가 2027년 가을에 은퇴하고 그해 초부터 댄 맥나마라가 운영을 넘겨받는다고 발표했다. AI 조직은 밤시 보파나 아래 하나로 모으고, 페이페이 리가 연구를 이끈다.",
+   "read": "가장 중요한 사업의 책임자를 출하를 한창 늘리는 때에 바꾼다. 안에서 일하던 사람이 물려받고 앞 책임자도 여러 달 자문으로 남아, 큰 흔들림은 없을 것으로 본다. 새 책임자 아래서 Helios 출하 일정이 밀리면 이 판단을 거둔다.",
+   "name": "AMD Announces Executive Appointments and Leadership Transitions",
+   "publisher": "AMD",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1309/amd-announces-executive-appointments-and-leadership-transitions-to-support-next-phase-of-growth",
+   "seen": ["plans to retire in September 2027", "transition operational leadership to McNamara in January", "Fei-Fei Li will lead AMD Research"]
   },
   {
-   "part": "demand",
-   "fact": "AMD는 2026년 4분기 매출을 약 17십억 달러, 오차 3%로 내다봤다. 중간값은 전년 동기보다 약 66%, 직전 분기보다 약 27% 늘어난 값이고 조정 총이익률은 약 55%로 잡았다.",
-   "read": "회사 스스로 데이터센터 수요가 공급 계획을 앞선다고 보고 있다. 출하만 제때 따라가면 판매량이 늘어나는 국면이고, 가격을 깎을 이유가 적어 이익률은 유지될 가능성이 높다.",
-   "name": "AMD 2026년 3분기 실적 발표(전망)",
-   "publisher": "AMD (GlobeNewswire, MFN 게재)",
-   "url": "https://mfn.se/all/a/advanced-micro-devices/amd-reports-third-quarter-2026-financial-results-f24509e4",
-   "seen": [
-    "Current Outlook",
-    "plus or minus 3%",
-    "Non-GAAP gross margin",
-    "fourth quarter of 2026"
-   ]
-  },
-  {
-   "part": "demand",
-   "fact": "Mercury Research는 2026년 3분기 서버 CPU 출하가 전년 동기보다 20% 넘게 늘었다고 집계했다. 같은 자료에서 클라이언트 CPU는 4분기에 20% 넘게 줄 것으로 전망했고, Jon Peddie는 PC 사정이 2027년 상반기까지 어렵다고 보았다.",
-   "read": "서버 수요는 AMD에 유리하고 PC 수요는 메모리값 상승에 눌려 약하다. 수요가 갈라진 만큼 올해 매출의 무게는 서버 쪽에 더 실리고, PC 제품은 물량보다 가격 방어가 과제다.",
-   "name": "Intel reclaims overall CPU market share for the first time since 2025",
-   "publisher": "Tom's Hardware (Mercury Research, JPR 자료)",
-   "url": "https://www.tomshardware.com/pc-components/cpus/intel-reclaims-overall-cpu-market-share-for-the-first-time-since-2025-massive-desktop-gains-offset-amds-record-server-and-mobile-growth",
-   "seen": [
-    "server CPU shipments",
-    "in excess of 20%",
-    "Jon Peddie",
-    "component costs"
-   ]
+   "part": "boss",
+   "at": "2026-11-03",
+   "fact": "분기보고서에서 AMD가 부품과 생산, 클라우드 이용 등에 쓰기로 약속한 돈은 48,761 million 달러다. 협력사의 데이터센터 임차료도 최대 7.7 billion 달러까지 책임지기로 했고, OpenAI와 메타에 최대 320 million 주를 살 권리를 줬다.",
+   "read": "경영진은 수요를 믿고 먼저 크게 걸었다. 주문이 이어지면 물량을 쥔 쪽이 이기지만, 고객이 설치를 늦추면 재고와 임차료가 AMD 몫으로 돌아온다. 고객이 권리를 써서 주식이 늘면 주당 이익도 깎인다. 추진력은 높이 사되 이 위험을 함께 셈한다.",
+   "name": "AMD 2026년 3분기 분기보고서 (10-Q)",
+   "publisher": "AMD (미국 증권거래위원회 제출)",
+   "url": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000191/0000002488-26-000191.pdf",
+   "seen": ["Purchase commitments", "Data center lease guarantees", "warrants we have issued to OpenAI"]
   }
  ]
 }

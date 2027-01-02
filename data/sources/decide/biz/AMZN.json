@@ -1,123 +1,126 @@
 {
- "thesis": "AWS 증설 속도가 성장을 정하고 소매 이익률이 받쳐 준다",
  "by": "amzn_biz",
+ "thesis": "AWS를 짓는 대로 파는 동안 빌린 돈이 매출로 돌아오는지가 주가를 정한다",
  "items": [
   {
    "part": "sells",
-   "fact": "2026년 3분기 AWS 매출은 46.0십억 달러로 39% 늘었고 영업이익 17.8십억 달러를 냈다. 북미는 112.9십억 달러(6% 증가, 영업이익 8.7십억 달러), 국제는 43.1십억 달러(5% 증가, 영업이익 1.6십억 달러)였다.",
-   "read": "매출 규모는 북미 소매가 가장 크지만 이익은 AWS가 절반 넘게 낸다. 소매 이익이 늘어난 것도 분명한 호재이나, 앞으로 한 해의 숫자는 AWS 성장이 이어지는지에 가장 크게 달렸다.",
+   "at": "2026-10-29",
+   "fact": "2026년 3분기 영업이익 28.1 billion 달러 가운데 17.8 billion 달러가 AWS에서 나왔다. AWS 매출은 46.0 billion 달러로 39% 늘었다. 북미 매출은 112.9 billion 달러로 가장 크고, 북미 영업이익은 4.8 billion 달러에서 8.7 billion 달러로 늘었다.",
+   "read": "물건 파는 매출이 가장 크지만 이익의 절반 넘게 AWS가 번다. 북미 이익이 크게 늘어 소매도 이익을 보태는 사업이 되고 있다. AWS 성장이 꺾이거나 북미 이익률이 다시 낮아지면 이익 전망을 내려야 한다.",
    "name": "Amazon.com Announces Third Quarter Results",
-   "publisher": "Amazon (about Amazon)",
-   "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
-   "seen": [
-    "AWS segment sales increased",
-    "North America segment",
-    "International segment"
-   ]
+   "publisher": "Amazon",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+   "seen": ["AWS segment operating income was $17.8 billion", "North America segment operating income", "highest operating margin ever"]
+  },
+  {
+   "part": "sells",
+   "at": "2026-12-24",
+   "fact": "아마존은 같은 상품이 다른 쇼핑몰에서 더 싸면 그 판매자를 대표 판매 자리에서 뺄 수 있다. 미국 연방거래위원회(FTC)는 이것이 다른 곳의 할인을 막는다며, 아마존의 고객 신뢰 논리를 재판에서 받아들이지 말라고 요청했다. 재판은 석 달 남짓 뒤인 2027년 봄에 시작할 예정이다.",
+   "read": "외부 판매자 장사의 바탕이 되는 규칙이라 지면 소매 이익을 지켜 온 힘이 약해질 수 있다. 판사가 이 논리를 재판 전에 막으면 아마존은 주요 방어 수단 하나를 잃는다. 그 결정이 나오기 전까지 소매 이익률 상승을 길게 이어 그리지 않는 편이 안전하다.",
+   "name": "FTC asks judge to throw out Amazon’s ‘customer trust’ defense",
+   "publisher": "GeekWire",
+   "url": "https://www.geekwire.com/2026/ftc-asks-judge-to-throw-out-amazons-customer-trust-defense-before-antitrust-trial/",
+   "seen": ["Buy Box", "John H. Chun", "set to start March 29"]
   },
   {
    "part": "tech",
-   "fact": "AWS는 re:Invent에서 Trainium3와 짝을 이뤄 추론을 빠르게 하는 새 칩 Trainium3SR을 제한 미리보기로 내놓았고, Trainium4는 2027년 하반기에 나온다고 밝혔다. 또 14초마다 AI 칩 하나를 설치하며 2 million개의 Nvidia GPU를 2년 동안 더 들이겠다고 했다.",
-   "read": "자체 칩으로 추론까지 한 벌을 갖추면 외부 의존이 줄어 AWS의 원가와 이익률에 유리하다. 다만 제한 미리보기 단계라 당장 매출에 보태는 몫은 작고, 본격 기여는 다음 세대 칩의 일정을 지키는지에 달렸다.",
-   "name": "AWS Fills AI Chip Gap with Trainium3SR",
-   "publisher": "Data Center Knowledge",
-   "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr",
-   "seen": [
-    "Trainium3SR",
-    "limited preview",
-    "Trainium4"
-   ]
+   "at": "2026-12-01",
+   "fact": "아마존은 Trainium3에 답변 생성을 맡는 새 칩을 붙인 Trainium3SR을 제한 공개했다. 다음 칩 Trainium4는 계산 능력이 Trainium3의 10배가 될 것으로 보며 2027년 하반기에 낸다. 자체 칩 사업의 연 환산 매출은 2026년 2분기에 25 billion 달러를 넘었다.",
+   "read": "칩을 직접 만들면 밖에서 비싸게 사 오는 몫이 줄어 AWS 이익률에 도움이 된다. 아직 제한 공개라 새 칩이 당장 보탤 매출은 작다. Trainium4가 약속한 때에 나오는지가 갈림길이고, 늦어지면 비용을 줄인다는 기대를 낮춰야 한다.",
+   "name": "Amazon unveils Trainium3SR, a faster AI inference chip",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+   "seen": ["Trainium3SR is available today in limited preview", "second half of 2027", "$25 billion annual revenue run rate"]
+  },
+  {
+   "part": "tech",
+   "at": "2026-11-23",
+   "fact": "아마존은 칩 하나에서 더 많은 성능을 뽑아내는 Decart의 소프트웨어를 사고 창업자와 개발진을 데려오기로 했다. 값은 약 7.5 billion 달러로 보도됐고 회사는 밝히지 않았다. 아마존은 AI 칩 Trainium을 AWS 밖의 회사에도 직접 팔겠다는 뜻을 보였다.",
+   "read": "칩을 밖에 팔려면 쓰기 쉬운 소프트웨어가 있어야 하는데, 엔비디아에 뒤진 그 부분을 돈으로 메우려는 것이다. 성공하면 클라우드와 다른 새 매출이 생긴다. 당국 승인이 막히거나 큰 외부 고객이 나오지 않으면 비싼 인재 영입으로 끝난다.",
+   "name": "Amazon is buying Decart’s AI chip software",
+   "publisher": "GeekWire",
+   "url": "https://www.geekwire.com/2026/amazon-is-buying-decarts-ai-chip-software-for-a-reported-7-5b-and-bringing-its-founders-aboard/",
+   "seen": ["Decart Optimization Stack", "selling chips externally", "subject to regulatory clearance"]
+  },
+  {
+   "part": "demand",
+   "at": "2026-10-30",
+   "fact": "AWS의 수주 잔고는 578 billion 달러로 한 해 전의 두 배를 넘었다. 재시 최고경영자는 AI 칩을 약 14초마다 하나씩 설치하는데, 거의 설치하는 속도만큼 고객이 가져다 쓴다고 말했다. AWS 성장률은 여섯 분기 연속 높아졌다.",
+   "read": "주문은 이미 쌓여 있어 앞으로 매출은 데이터센터와 칩을 얼마나 빨리 넣느냐에 달렸다. 증설이 제때 되면 성장이 더 빨라질 수 있다. 잔고가 줄기 시작하거나 설치하고도 매출 증가가 느려지면 수요가 앞선다는 판단을 거둬야 한다.",
+   "name": "Q3 Earnings: Andy Jassy on why AWS growth keeps accelerating",
+   "publisher": "Amazon",
+   "url": "https://www.aboutamazon.com/news/company-news/aws-growth-ai-demand-q3-2026-earnings",
+   "seen": ["Backlog is $578 billion", "every 14 seconds", "sixth straight quarter"]
+  },
+  {
+   "part": "demand",
+   "at": "2026-09-28",
+   "fact": "어도비는 2026년 11월과 12월 미국 온라인 쇼핑 매출이 275.1 billion 달러로 6.7% 늘 것으로 내다봤다. 식료품은 10.3%, 전자제품은 5.9% 늘 것으로 보았다. 연말 쇼핑철이 시작되기 전에 낸 예측이다.",
+   "read": "온라인 쇼핑 전체가 한 자릿수로 느는 시장이라 아마존 소매가 더 빨리 크려면 남의 몫을 가져와야 한다. 식료품이 빨리 느는 쪽이어서 아마존이 신선식품 배송에 힘을 싣는 방향은 맞다. 연말 실제 집계가 이 예측을 밑돌면 소매 매출 눈높이를 낮춘다.",
+   "name": "U.S. Holiday Shopping Season to Hit Record $275.1 Billion Online",
+   "publisher": "Adobe",
+   "url": "https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record",
+   "seen": ["Adobe Analytics", "growing 6.7% year-over-year", "grocery ($26.1 billion"]
   },
   {
    "part": "people",
-   "fact": "ACSI 2026 조사에서 Amazon은 온라인 소매 82점으로 Nordstrom, Chewy와 공동 1위이며 전년보다 1% 내렸다. 배송 품질 83, 반품 용이성 80은 올해 처음 잰 항목이고 회사별 격차가 15에서 20점에 이른다.",
-   "read": "만족도는 높은 수준이지만 한 점 내려간 것은 경쟁사가 따라붙는다는 신호다. 배송과 반품은 새로 측정되고 회사별 격차가 큰 항목이라, 여기서 우위를 지키는 것이 재구매와 Prime 유지의 핵심이다.",
-   "name": "Retail and Consumer Shipping Study 2026",
-   "publisher": "ACSI (American Customer Satisfaction Index)",
-   "url": "https://theacsi.org/news-and-resources/press-releases/2026/01/27/press-release-retail-and-consumer-shipping-study-2026",
-   "seen": [
-    "Nordstrom",
-    "Chewy",
-    "ease of making returns"
-   ]
+   "at": "2026-11-01",
+   "fact": "재시 최고경영자가 AWS의 큰 묶음 용량은 2027년 치까지 거의 팔렸다고 말한 뒤, 한 개발자는 평범한 서버도 필요할 때 빌리기 어려워졌다고 적었다. 반면 한 클라우드 분석가는 일반 기업은 지금도 쓸 수 있어 다 팔렸다는 말과는 다르다고 했다.",
+   "read": "살 사람이 줄을 섰다는 뜻이지만, 작은 고객이 밀려나면 다른 클라우드를 함께 쓰는 계기가 된다. 온라인에 올라온 몇 사람의 말이라 전체 고객의 평가로 넓혀 보지는 않는다. 일반 서버 부족이 길어진다는 소식이 늘면 고객 이탈을 걱정해야 한다.",
+   "name": "AWS Capacity Largely Sold out through 2027",
+   "publisher": "InfoQ",
+   "url": "https://infoq.com/news/2026/11/aws-capacity-sold-out",
+   "seen": ["David Linthicum", "trouble getting enough on demand", "2027 is largely sold out"]
+  },
+  {
+   "part": "people",
+   "at": "2026-10-08",
+   "fact": "소비자 조사 회사 뉴머레이터에 따르면 아마존의 2026년 10월 할인 행사 구매자 55%가 할인에 아주 만족했다. 83%는 석 달 안에 연말 물건을 아마존에서 또 살 것으로 보았다. 55%는 사기 전에 다른 곳과 비교했고, 비교 상대는 월마트가 66%로 가장 많았다.",
+   "read": "다시 오겠다는 손님이 많아 연말 매출의 바탕은 단단하다. 다만 절반 넘게 견줘 보고 사니 습관만으로 사는 것은 아니다. 월마트와 값 차이가 벌어지면 주문이 옮겨 갈 수 있다. 다음 행사에서 만족 비율이 절반 아래로 내려가면 경고로 본다.",
+   "name": "Prime Big Deal Days 2026 Tracker",
+   "publisher": "Numerator",
+   "url": "https://www.numerator.com/prime-big-deal-days",
+   "seen": ["very or extremely satisfied", "compared prices and products at other retailers", "Walmart (66%)"]
   },
   {
    "part": "rival",
-   "fact": "Synergy Research에 따르면 2026년 3분기 세계 클라우드 인프라 지출은 167.7십억 달러로 55% 늘었고 Amazon 점유율은 26%로 1위다. Microsoft 19%, Google 16%가 뒤따르며 이 둘은 Amazon보다 훨씬 빠르게 자라고 있다.",
-   "read": "AWS는 규모로 1위지만 경쟁사 성장률이 더 높다는 점은 신경 쓰이는 대목이다. 그래도 시장 전체가 빠르게 커지고 있어 점유율이 조금 내려도 매출은 늘 수 있고, 변수는 용량이 풀리는 속도다.",
-   "name": "Global Cloud Market Reaches $167.7 Billion in Q3 as Growth Hits 55%",
+   "at": "2026-11-19",
+   "fact": "월마트의 2027 회계연도 3분기 미국 온라인 매출은 23% 늘었고, 외부 판매자가 입점해 파는 장터의 매출은 거의 50% 늘었다. 비지오와 바이브 몫을 뺀 미국 광고 매출도 36% 늘었다.",
+   "read": "월마트가 장터와 광고라는 아마존의 돈 되는 사업을 그대로 따라오고 있다. 이 속도가 이어지면 아마존은 배송비와 판매자 수수료에서 양보해야 할 수 있다. 아마존의 광고 성장이 함께 느려지면 경쟁에 밀린 신호로 보고 소매 이익률 전망을 낮춘다.",
+   "name": "Walmart Releases Q3 FY27 Earnings",
+   "publisher": "Walmart",
+   "url": "https://corporate.walmart.com/news/2026/11/walmart-releases-q3-fy27-earnings",
+   "seen": ["eCommerce growth of 23%", "nearly 50% growth in marketplace sales", "Walmart Connect advertising grew 36%"]
+  },
+  {
+   "part": "rival",
+   "at": "2026-10-30",
+   "fact": "시너지 리서치 추정으로 2026년 3분기 세계 클라우드 시장은 167.7 billion 달러로 55% 커졌다. 아마존이 26%로 1위이고 마이크로소프트 19%, 구글 16%다. 마이크로소프트와 구글은 아마존보다 훨씬 빠르게 컸다.",
+   "read": "AWS는 1위지만 뒤따르는 두 회사가 더 빨리 커서 몫을 내줄 위험이 있다. 시장이 워낙 빨리 커 매출은 계속 늘 수 있다. 증설이 풀린 뒤 AWS가 두 회사의 성장률을 따라잡으면 용량 탓이었다고 보고, 못 따라잡으면 경쟁에서 밀린 것으로 본다.",
+   "name": "Global Cloud Market Reaches $167.7 Billion in Q3 2026",
    "publisher": "TechInsights (Synergy Research Group)",
    "url": "https://www.techinsights.com/node/61958",
-   "seen": [
-    "Synergy Research Group",
-    "neoclouds",
-    "26%"
-   ]
-  },
-  {
-   "part": "rival",
-   "fact": "PYMNTS Intelligence 집계로 2026년 둘째 분기 미국 소매 지출에서 Amazon 비중은 9.6%로 역대 최고이고 Walmart는 7.5%로 내려갔다. 식품·식료품은 Walmart 21%, Amazon 3%이며 의류는 Amazon 17.8%, Walmart 6%다.",
-   "read": "주문해서 받는 구매가 늘수록 Amazon에 유리한 흐름이고 의류와 가구에서는 Walmart를 앞선다. 식료품은 여전히 Walmart의 자리여서, Amazon의 식료품 확대가 다음 시험대다.",
-   "name": "Amazon leads U.S. retail spending share, lags Walmart for grocery share",
-   "publisher": "Talk Business & Politics",
-   "url": "https://talkbusiness.net/2026/09/amazon-leads-u-s-retail-spending-share-lags-walmart-for-grocery-share/",
-   "seen": [
-    "Walmart",
-    "17.8%",
-    "Amazon is winning the order"
-   ]
+   "seen": ["Synergy Research Group", "substantially higher growth rates than Amazon", "neoclouds"]
   },
   {
    "part": "boss",
-   "fact": "Amazon은 2026년 현금 설비투자를 약 220십억 달러로 계속 예상하며, 최근 12개월 잉여현금흐름은 42.4십억 달러 유출이다. Jassy는 AWS 성장률이 2027년과 2028년에 40%를 넘을 것으로 내다봤다.",
-   "read": "투자한 만큼 수요가 따라오는지를 경영진이 스스로 숫자로 걸어 둔 셈이다. 지금은 AWS 성장이 가속해 투자가 정당화되지만, 성장이 기대에 못 미치면 잉여현금흐름 유출이 부담으로 돌아온다.",
-   "name": "Amazon.com Announces Third Quarter Results",
-   "publisher": "Amazon (about Amazon)",
-   "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
-   "seen": [
-    "capital expenditures",
-    "free cash flow",
-    "revenue growth rates of over 40%"
-   ]
+   "at": "2026-10-29",
+   "fact": "재시 최고경영자는 AWS 매출이 2027년과 2028년에 모두 40% 넘게 늘 것으로 내다봤다. 회사는 2026년 설비투자를 약 220 billion 달러로, 4분기 매출은 240.0 billion 달러에서 247.0 billion 달러, 영업이익은 28.5 billion 달러에서 33.5 billion 달러로 예상했다.",
+   "read": "두 해 앞 성장률을 숫자로 못 박은 것은 주문을 쥐고 있다는 자신감이면서, 앞으로 평가받을 잣대다. 4분기 영업이익이 예상 범위의 위쪽에 들면 투자 속도를 믿어 줄 만하다. 아래쪽에 머물면 늘어난 시설의 비용이 매출보다 먼저 온 것으로 본다.",
+   "name": "Amazon.com Announces Third Quarter Results (Guidance)",
+   "publisher": "Amazon",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+   "seen": ["over 40% both in 2027 and in 2028", "approximately $220 billion", "between $28.5 billion and $33.5 billion"]
   },
   {
    "part": "boss",
-   "fact": "Amazon은 Leo 위성 1,600기 넘게(전체의 절반)를 2026년 기한까지 쏘아야 했으나 발사 로켓 사정으로 지키지 못했고, FCC가 이 중간 목표를 면제했다. 전체 3,232기는 2029년까지 궤도에 올려야 한다.",
-   "read": "약속한 발사 속도를 지키지 못한 사례이고, 기한을 푸는 대가로 우선권도 잃었다. 서비스를 시작하더라도 Leo가 회사 숫자를 움직이기까지는 멀며, 발사 차질이 겹치면 투자만 늘 위험이 있다.",
-   "name": "FCC relaxes Amazon's satellite internet deadline",
-   "publisher": "Engadget",
-   "url": "https://engadget.com/2190255/fcc-relaxes-amazon-leo-satellite-launch-deadline",
-   "seen": [
-    "priority status",
-    "3,232",
-    "New Glenn"
-   ]
-  },
-  {
-   "part": "demand",
-   "fact": "Jassy의 주주서한에 따르면 AWS는 2025년에 3.9GW의 전력 용량을 더했고 2027년 말까지 총 용량을 두 배로 늘릴 예정이지만, 용량 부족으로 채우지 못한 수요가 남아 있다. Trainium2는 대부분 판매됐고 Trainium3는 거의 다 예약됐다.",
-   "read": "수요가 공급을 앞선다. 당분간 AWS 매출은 수요가 아니라 증설 속도가 정하므로 전력과 칩이 들어오는 만큼 매출로 옮겨질 가능성이 크다. 다만 증설이 늦으면 제약받은 고객이 다른 클라우드로 옮길 위험도 있다.",
-   "name": "AI demand is so high, AWS customers are trying to buy out its entire capacity",
-   "publisher": "Network World",
-   "url": "https://www.networkworld.com/article/4157477/ai-demand-is-so-high-aws-customers-are-trying-to-buy-out-its-entire-capacity.html",
-   "seen": [
-    "unserved demand",
-    "nearly fully-subscribed",
-    "largely sold out"
-   ]
-  },
-  {
-   "part": "demand",
-   "fact": "Amazon은 연말 분기 매출을 240.0십억에서 247.0십억 달러(12%에서 16% 증가), 영업이익을 28.5십억에서 33.5십억 달러로 내다봤고, 광고 매출은 십 퍼센트대 후반 증가를 예상했다. 2026년 10월 회사 발표 기준이다.",
-   "read": "회사 전망은 성장이 직전 분기와 비슷하거나 빨라진다는 쪽이다. 명절 수요가 소매를 받치고 AWS는 용량이 허용하는 만큼 늘 것이다. 구간이 넓은 만큼 소비 위축이나 메모리 부족이 하단을 끌어내릴 수 있다.",
-   "name": "Amazon.com Announces Third Quarter Results (Financial Guidance)",
-   "publisher": "Amazon (about Amazon)",
-   "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
-   "seen": [
-    "Fourth Quarter 2026 Guidance",
-    "Operating income is expected",
-    "Advertising revenue"
-   ]
+   "at": "2026-12-29",
+   "fact": "아마존의 장기 빚은 2026년 초 69 billion 달러에서 9월 말 약 181 billion 달러로 늘었고, 12월에는 전환사채로 13 billion 달러를 더 빌렸다. 재시는 2027년 투자를 더 크게 늘리겠다고 했다. 아마존은 OpenAI와 Anthropic에 투자했고 두 회사는 큰 클라우드 고객이기도 하다.",
+   "read": "버는 현금보다 더 쓰면서 빚으로 앞당겨 짓는 강한 승부다. 투자한 두 회사가 다시 큰 고객이라, 이들이 지갑을 닫으면 지분 가치와 클라우드 매출이 함께 줄고 빚이 남는다. 빌리는 이자가 오르거나 두 회사의 계약이 줄면 평가를 낮춘다.",
+   "name": "The year in Amazon: New highs, record layoffs and a $220 billion spending spree",
+   "publisher": "GeekWire",
+   "url": "https://www.geekwire.com/2026/the-year-in-amazon-new-highs-record-layoffs-and-a-220-billion-spending-spree/",
+   "seen": ["up from $69 billion at the start of the year", "convertible bonds", "two of its biggest cloud customers"]
   }
  ]
 }
