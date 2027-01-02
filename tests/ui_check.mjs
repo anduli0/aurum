@@ -27,7 +27,7 @@ const VIEWS = [['#/'], ['#/stocks'], ...some.flatMap(t => [[`#/stock/${t}`], [`#
 const LOOK = `
   const P = document.querySelector('#page') || document.body, bad = [], seen = new Set(), vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && +s.opacity > .05; };
   for (const e of P.querySelectorAll('.tabs, .co-sub, .co-sets')) { const q = [...e.children].filter(vis).map(x => x.getBoundingClientRect().top); if (q.length && Math.max(...q) - Math.min(...q) > 14) bad.push(['두 줄이 된 메뉴', e.textContent.replace(/\\s+/g, ' ').trim().slice(0, 60)]); }
-  P.querySelectorAll('details').forEach(d => d.open = true); await new Promise(r => setTimeout(r, 120));
+  P.querySelectorAll('details').forEach(d => d.open = true); P.querySelectorAll('.pl[aria-expanded=false]').forEach(b => b.click()); await new Promise(r => setTimeout(r, 120));
   const say = (k, t) => bad.push([k, String(t).replace(/\\s+/g, ' ').trim().slice(0, 60)]);
   P.querySelectorAll('.err').forEach(e => say('오류 글', e.textContent));
   const u = P.innerText.replace(P.querySelector('.sc')?.innerText || '@@', '').match(/.{0,20}(undefined|NaN|\\[object Object).{0,20}/); if (u) say('깨진 값', u[0]);

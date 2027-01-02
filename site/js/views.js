@@ -421,7 +421,7 @@ export async function viewOrg(main) {
   const all = [...S.values()];
   const node = (s, extra = '') => `<span class="node" data-staff="${s.id}" role="button" tabindex="0">${face(s)}${esc(s.title)} <small>${esc(s.name)}</small>${extra}</span>`;
   // 팀 안의 위아래: 사수가 같은 묶음에 있으면 그 아래로 들어간다. 실장 아래 선임연구원과 연구원, 지사장 아래 지사 사람들
-  const rank3 = list => { const ids = new Set(list.map(s => s.id)), kids = i => list.filter(s => s.rel?.mentor === i), all_ = i => kids(i).flatMap(k => [k, ...all_(k.id)]), row = s => { const K = kids(s.id); return `<li>${node(s)}${K.length ? `<details class="sub"><summary>아래 ${all_(s.id).length}명</summary><ul class="rail">${K.map(row).join('')}</ul></details>` : ''}</li>`; }; return list.filter(s => !ids.has(s.rel?.mentor)).map(row).join(''); };
+  const rank3 = list => { const ids = new Set(list.map(s => s.id)), kids = i => list.filter(s => s.rel?.mentor === i), all_ = i => kids(i).flatMap(k => [k, ...all_(k.id)]), row = s => { const K = kids(s.id); return `<li>${node(s)}${K.length ? `<button class="pl" aria-expanded="false" aria-label="${esc(s.title)} 아래 ${all_(s.id).length}명 펼치기">+${all_(s.id).length}</button><ul class="rail" hidden>${K.map(row).join('')}</ul>` : ''}</li>`; }; return list.filter(s => !ids.has(s.rel?.mentor)).map(row).join(''); };
   const group = (name, list, room) => `<li><details><summary><span class="node team">${esc(name)} <small>${list.length}명${room ? ' · ' + flOf(room) : ''}</small></span></summary>
     <ul class="rail">${rank3(list)}</ul>${room ? `<a class="small" style="color:var(--acc);margin-left:14px" href="#/floor/${flOf(room)}">층으로 가기 →</a>` : ''}</details></li>`;
   const by = f => all.filter(f);
@@ -465,7 +465,7 @@ export async function viewOrg(main) {
         qh: [team('Quant', 'Quant', 'quant_room'), team('기술적분석팀', '기술적분석', 'ta_desk')],
         hr_0: [group('HR', by(s => s.dept === 'HR' && s.id !== 'hr_0'), 'hr_desk'), team('정보공유팀', '정보공유', 'brief_desk'), team('기록연구팀', '기록연구', 'records_desk'), team('행정/서무', '행정/서무', 'ops_desk')],
         '부회장 직속': [group('부회장 비서실', by(s => s.room === 'vc_sec'), 'vc_sec'), team('클라이언트팀', '클라이언트', 'client_desk'), team('건물관리본부', '건물관리', 'facility_desk')],
-        lab_deputy: [group('연구실 9곳', by(s => s.room === 'labs' || s.room === 'labs_b'), 'labs'), group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room'), group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)],
+        lab_deputy: [rank3(by(s => s.room === 'labs' || s.room === 'labs_b')), group('해외협력실', by(s => s.room === 'situation_room'), 'situation_room'), group(`해외 지사 ${new Set([...S.values()].map(x => x.branch).filter(Boolean)).size}곳`, by(s => !!s.branch), null)],
         '연구소장 직속': [group('연구소장 비서실', by(s => s.room === 'lab_sec'), 'lab_sec')],
         '감사본부장 직속': [group('컴플라이언스 부문', by(s => s.room === 'compliance'), 'compliance'), group('감사본부장 비서실', by(s => s.room === 'audit_sec'), 'audit_sec')] };
       C['회장 직속'] = [group('회장 비서실', by(s => s.room === 'chair_sec'), 'chair_sec')];
@@ -489,6 +489,7 @@ export async function viewOrg(main) {
       `;
     if (k === 'rel') ob.innerHTML = relGraph(S);
   };
+  ob.addEventListener('click', e => { const b = e.target.closest('.pl'); if (!b) return; const u = b.nextElementSibling; u.hidden = !u.hidden; b.setAttribute('aria-expanded', !u.hidden); b.textContent = (u.hidden ? '+' : '−') + b.textContent.slice(1); });
   bindTabs(main, draw); draw('tree'); keepTab(main);
   ob.addEventListener('keydown', e => { const n = e.target.closest('[data-staff]'); if (n && e.key === 'Enter') n.click(); });
 }

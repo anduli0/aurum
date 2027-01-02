@@ -157,7 +157,7 @@ async function msg(el, D, P, S, seen, live, days = []) {
   const all = [];
   for (const d of days) { const X = d === D.date ? D : await api(`society/${d}.json`).catch(() => null); if (X) all.push(...X.messenger.filter(m => X !== D || seen(m))); }
   const people = [...new Set(all.flatMap(inv))].filter(i => i && S.get(i)).sort((x, y) => S.get(x).title.localeCompare(S.get(y).title, 'ko'));
-  el.innerHTML = `<details class="acc ms-who"><summary><b>누구의 메신저</b><span class="small muted" id="whol">전체</span></summary><div class="who-b"><input class="search-in" id="whoq" type="search" placeholder="이름이나 직책으로 찾기" aria-label="사람 찾기">
+  el.innerHTML = `<details class="acc ms-who"><summary><b>메신저 검색</b><span class="small muted" id="whol">전체</span></summary><div class="who-b"><input class="search-in" id="whoq" type="search" placeholder="이름이나 직책으로 찾기" aria-label="사람 찾기">
     <ul class="who-l"><li><button data-w="">전체</button></li>${people.map(i => `<li><button data-w="${i}">${esc(S.get(i).title)} <span class="faint small">${esc(S.get(i).name)}</span></button></li>`).join('')}</ul></div></details><div id="ms"></div>`;
   const show = id => { MSGR.set(location.hash + '#who', id); messenger(el.querySelector('#ms'), id ? roomsOf(all, id) : D.messenger.filter(seen), S, id || null); }; // 사람을 고르면 최근 7일
   const box = el.querySelector('.ms-who');
